@@ -1,0 +1,84 @@
+# Long memory — lasting facts and decisions
+
+Append only. Mark superseded entries with **[SUPERSEDED yyyy-mm-dd: reason]** instead of deleting them.
+
+## Project facts
+- 2026-12-05: Hippolangus is a phone app for language learning. First pair: Swedish → Italian. First user: Edvard. He has never built an app before.
+- 2026-12-05: Dev machine: git 2.53 is installed, with a global identity configured. Node.js v26.14.0 and npm 11.21.3 were installed the same day via winget (an admin prompt appeared). The GitHub CLI (gh) is not installed.
+- 2026-12-05: A new terminal may need a restart, or a PATH reload, before `node` is found.
+- 2026-12-05: Speech recognition facts (checked):
+  - Chrome for Android has "partial" Web Speech API support (caniuse), and there is no official language list.
+  - An unsupported language gives a `language-not-supported` error.
+  - `expo-speech-recognition` does not work in Expo Go; it needs a development build.
+
+## Decisions (with reasons)
+- 2026-12-05: **v1 scope = about 50 lessons at A1.** Long-term target: about 100 lessons to A2. Reason: a narrow, testable first goal.
+- 2026-12-05: **Must be testable on the computer like a phone app.** Reason: Edvard has no app-building experience and wants a simple test loop.
+- 2026-12-05: **Inspiration: Anki (efficiency) and Le Monde's *Fantastique* (story-driven lessons).** Pictures only, no video, because of budget. The app's own design must not copy *Fantastique*.
+- 2026-12-05: **Content comes from Edvard plus joint research.** He supplies excerpts and quotes he likes; story-driven lessons are central.
+- 2026-12-05: **More grammar than typical apps, taught through patterns.** Signature exercise: the verb trio (two verbs conjugated, the user conjugates the third). Easy levels use same-pattern trios (parlare/comunicare/sognare); harder levels use mixed-pattern trios (parlare/aprire/correre). Edvard will specify how it adapts to level.
+- 2026-12-05: **Peculiarities = etymology and word-building facts** (e.g. intensifiers: Swedish *jätte-*; Italian *-issimo*, *stra-*).
+- 2026-12-05: **Audio via computer-generated speech (TTS).** Speaking exercises use "say it aloud, then compare". Reason: free, and good enough for v1.
+- 2026-12-05: **Tolerant answer matching** (accents and small typos accepted but flagged), similar to Duolingo and *Fantastique*.
+- 2026-12-05: **FSRS (Anki's algorithm) schedules reviews.** Words are the top priority; grammar uses it too where it makes sense.
+- 2026-12-05: **"Rubber band" pacing.** Brief lessons that sample the material, with little repetition when answers are right; wrong answers bring the item and related grammar back more often. Default mix about 70% new / 30% review, adjusting to the error rate.
+- 2026-12-05: **Level-up needs about 5–6 criteria**, one of which is vocabulary mastery. The exact criteria are open (see todo).
+- 2026-12-05: **Fixed path first, then free choice** among a set of lessons once the basics are known.
+- 2026-12-05: **Focus and Chill modes.** Focus: answers weigh more in both directions. Chill: answers weigh less. Reason: answers given with full concentration reflect true knowledge better.
+- 2026-12-05: **One language pair now, built so more pairs can be added later.**
+- 2026-12-05: **Paywall later and generous; no paywall in v1.** The design should allow adding one later.
+- 2026-12-05: **"No fake dopamine" is not absolute.** Some motivating elements will be added; their design comes later.
+- 2026-12-05: **Make content cheap to produce.** Edvard sees an easy content workflow as the pivotal part of the code design.
+
+- 2026-12-05: **A2 goal reworded.** "A focused learner who answers mostly right reaches A2 in about 100 lessons." Reason: a fixed guarantee conflicts with rubber-band pacing.
+- 2026-12-05: **Mastery = two correct answers on separate days**, with no wrong answer in between. Reason: same-session repeats only show short-term memory.
+- 2026-12-05: **A1 word list ≈ 500 words.** Reason: popular CEFR guides cluster at A1 ≈ 500–700 and A2 ≈ 1,000–1,500; research tests give higher, recognition-based figures. Sources are in project-overview.md section 7.2.
+- 2026-12-05: **Old words come back woven into other questions** where possible, not only as separate flashcards.
+- 2026-12-05: **Answer strength.** Chill mode reduces it; more than 10 s on a multiple-choice or grammar question reduces it; the "I don't know" button gives 0. Claude designs the scale.
+- 2026-12-05: **Edvard has an Android phone.** He wants real speech recognition if it works for Italian.
+- 2026-12-05: **Inspiration app is Frantastique** (Gymglish, also sold as "Learn French with Le Monde"). Edvard had written "Fantastique".
+- 2026-12-05: **Working rule: when unsure of a fact, check real sources briefly before stating it.** (Edvard's request.)
+- 2026-12-05: **Edvard doesn't want to spend hours on setup.** Prefer the route with the least setup.
+
+### Panel outcome (2026-12-05), approved by Edvard
+- 2026-12-05: **USP: content made for Swedish speakers.** Shared Latin roots (fönster/finestra), false friends, grammar compared with Swedish. Reason: big apps explain through English and cannot copy this cheaply. Panel vote 9/9.
+- 2026-12-05: **Foundation first, layers later.** v1 engine = plain FSRS + in-session re-queue + a local log of every event. Answer strength, Focus/Chill weighting, the time factor and the 5–6 level criteria are moved to the long-term to-do. They will be tuned on the logged data and applied backwards over it. Reason: weights can't be calibrated without observations.
+- 2026-12-05: **The 10-second penalty is dropped.** Response time is still logged. Reason: it punishes slow, careful or interrupted learners (panel 9/9).
+- 2026-12-05: **One definition of "known", based on FSRS stability.** Reason: avoids two parallel truths; FSRS already models forgetting over time.
+- 2026-12-05: **No hostage-taking, no guilt.**
+  - Export, reviews and accessibility stay free.
+  - The story is never locked behind reviews.
+  - No "you'll forget X" warnings.
+  - Edvard's reasoning: a week off is already "penalised" naturally, because FSRS discounts knowledge over time, which brings a little more repetition before A2.
+- 2026-12-05: **Test the content before the code.** 5 lessons in plain text, used for 2 weeks, timing how long each lesson takes to write.
+- 2026-12-05: **HANDOFF.md was written by another tool**, not by Edvard or Claude Code. Its contents are input to be reviewed, not decisions.
+
+### HANDOFF.md review (2026-12-05), approved by Edvard
+- 2026-12-05: **project-overview.md is the single plan.** HANDOFF.md's technical parts moved to `docs/architecture.md`; HANDOFF.md is marked superseded but kept.
+- 2026-12-05: **Evaluation is a mix of self-evaluation and automatic checking.** Self-evaluation where the app can't check reliably (vocabulary reveal, speaking); automatic checking for everything else.
+- 2026-12-05: **Lesson anatomy.**
+  - Each lesson has a theme or area.
+  - It contains 1–2 short story chapters (like Frantastique), each followed by exercises: grammar, speaking, writing, multiple choice, listening.
+  - It ends with a vocabulary round: hidden translation → Reveal → self-rating → FSRS.
+- 2026-12-05: **Accents: a missing accent is never wrong.**
+  - Meaning-changing pairs (e/è, da/dà, si/sì…) count as Hard.
+  - Mild cases (perche, città, verrà) count as Good, with a flag.
+  - A wrong accent direction (verrá) is treated as mild.
+- 2026-12-05: **"I don't know" is neutral.** It does not lower the FSRS memory estimate; "Again" does. The exact mechanics are still to be confirmed.
+- 2026-12-05: **Content is written in YAML** and compiled to JSON. Reason: easier to edit by hand, allows comments.
+- 2026-12-05: **Excerpt licenseStatus:** `personal-only` / `public-domain` / `licensed`. A public build excludes `personal-only`.
+- 2026-12-05: **The first slice includes stories and an excerpt**, not only flashcards. Reason: they are the USP and must be tested first.
+- 2026-12-05: **Code goes in a private GitHub repo from the start.**
+- 2026-12-05: **A "flag this exercise" button writes a note to the event log.** There is no separate feedback system.
+- 2026-12-05: **Edvard knows a handful of Italian speakers** who can check content during the process.
+- 2026-12-05: **The tech route is a PWA. Node.js v26.14.0 LTS was installed via winget.**
+
+### Superseded
+- **[SUPERSEDED 2026-12-05: replaced by the FSRS-based definition of "known"]** Mastery = two correct answers on separate days.
+- **[SUPERSEDED 2026-12-05: the 10-second penalty was dropped; answer strength moved to long-term]** Answer strength with a >10 s reduction.
+
+## How things work
+- (nothing built yet)
+
+## Lessons learned
+- (none yet)

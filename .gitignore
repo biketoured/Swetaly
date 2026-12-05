@@ -1,0 +1,21 @@
+# Dependencies and build output
+node_modules/
+dist/
+dev-dist/
+coverage/
+
+# Environment and secrets: never commit
+.env
+.env.*
+*.pem
+*.key
+
+# Claude Code local settings
+.claude/settings.local.json
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.log
+.vscode/*
+!.vscode/extensions.json
