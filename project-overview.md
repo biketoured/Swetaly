@@ -25,7 +25,10 @@ Tags used below:
 - **[decided]** More grammar than typical apps, taught through patterns (see section 4).
 - **[decided]** "Peculiarities": short, interesting facts such as etymology and word-building patterns.
 - **[decided]** Minimal visuals: black-and-white icons, pictures for stories, a sleek colour theme.
-- **[decided]** Sessions of about 5 minutes.
+- **[decided 2026-12-05]** Lessons take about 8 minutes. Each lesson has two very short stories or one medium story, with activities around them.
+  - Each activity has an ET (expected time), and the session builder fills about 8 minutes using ET.
+  - Every lesson mixes lesson-specific content with FSRS-due, repetition and random elements.
+  - There is one section, and feedback comes immediately. A Frantastique-like feed (lesson / AI speaking / feedback) is a possible later change.
 - **[decided]** Paywall much later, and generous. The code should allow adding one without a rewrite.
 
 ## 2. Scope of v1

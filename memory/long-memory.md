@@ -73,7 +73,19 @@ Append only. Mark superseded entries with **[SUPERSEDED yyyy-mm-dd: reason]** in
 - 2026-12-05: **Edvard knows a handful of Italian speakers** who can check content during the process.
 - 2026-12-05: **The tech route is a PWA. Node.js v26.14.0 LTS was installed via winget.**
 
+### Session design (2026-12-05), decided by Edvard
+- 2026-12-05: **"I don't know" mechanics.**
+  - It never lowers the FSRS memory estimate.
+  - The item is always due again within the next 1–3 days: a learned item keeps its memory state; a new item does not stay "new" but is scheduled into that window.
+  - Every press is logged.
+  - Known risk: it can be used to dodge "Again". Check this in the log later.
+- 2026-12-05: **Every lesson mixes lesson-specific content with FSRS-due, repetition or random elements.**
+- 2026-12-05: **Lessons take about 8 minutes** (replaces "about 5"). Each lesson has two very short stories or one medium story, with the activities around them filling the rest. Every activity has an **ET (expected time)**, from conventional estimates and good guesses. The session builder fills about 8 minutes using ET.
+- 2026-12-05: **One section, immediate feedback, for now.** Edvard might later switch to a Frantastique-like feed with three sections: lesson, speaking with an AI bot, and feedback on the lesson. Kept in the long-term to-do.
+- 2026-12-05: **GitHub repository: https://github.com/biketoured/Swetaly.git** (private).
+
 ### Superseded
+- **[SUPERSEDED 2026-12-05: lessons are now about 8 minutes]** Sessions of about 5 minutes.
 - **[SUPERSEDED 2026-12-05: replaced by the FSRS-based definition of "known"]** Mastery = two correct answers on separate days.
 - **[SUPERSEDED 2026-12-05: the 10-second penalty was dropped; answer strength moved to long-term]** Answer strength with a >10 s reduction.
 

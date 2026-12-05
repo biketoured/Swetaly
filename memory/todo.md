@@ -7,14 +7,11 @@ Format: `- [ ] (date added) task — context`. When finished: `- [x] (date added
 # IMMINENT (short term)
 
 ## Decisions needed (Edvard)
-- [ ] (2026-12-05) **How "I don't know" works.** It is decided to be neutral; the mechanics are to be confirmed. Claude's proposal:
-  - New item: show the answer and keep the item "new".
-  - Already-learned item: don't change its FSRS memory, but bring it back next session.
-  - Log it in all cases.
-
-  Risk: users may press it to dodge "Again", which makes FSRS overestimate their knowledge.
-- [ ] (2026-12-05) **Lesson length vs 5 minutes.** 1–2 stories, their exercises and a vocabulary round probably take 8–12 minutes. Should "5 minutes" be the target, or should lessons be split into parts?
-- [ ] (2026-12-05) **How to connect to GitHub.** gh is not installed. Option (a): Edvard creates an empty private repo on github.com and the push logs in through the browser. Option (b): install gh.
+- [x] (2026-12-05, done 2026-12-05) "I don't know": no FSRS penalty, due again within 1–3 days.
+- [x] (2026-12-05, done 2026-12-05) Lesson length: about 8 minutes, with an ET per activity.
+- [x] (2026-12-05, done 2026-12-05) GitHub connection: repo `biketoured/Swetaly`.
+- [ ] (2026-12-05) **Repo name vs app name.** The GitHub repo is called "Swetaly" and the project folder "Hippolangus". Is Swetaly the new app name?
+- [ ] (2026-12-05) **ET table.** Draft expected times per activity type (e.g. multiple choice ≈ 10 s, typed translation ≈ 20 s, story chapter ≈ 60–120 s). Calibrate later against the response times in the event log.
 - [x] (2026-12-05, done 2026-12-05) HANDOFF.md questions answered; architecture moved to docs/architecture.md; HANDOFF marked superseded.
 - [ ] (2026-12-05) **Remaining panel items.** Sections 3–5 of `proposals/panel-final-for-approval.md`: contested items, new items N1–N9, business. The five convergence points are already approved.
 - [x] (2026-12-05, done 2026-12-05) Native-speaker check: Edvard knows a handful of Italian speakers. Add `checked_by` to the content files.
@@ -60,6 +57,7 @@ Format: `- [ ] (date added) task — context`. When finished: `- [x] (date added
 - [ ] (2026-12-05) Placement test (C8), hands-free/audio-only mode (C9), human voice recordings (B15), scripted spoken dialogues (N5).
 - [ ] (2026-12-05) One opt-in reminder (D5). Check first whether Chrome on Android can schedule local notifications without a push server.
 - [ ] (2026-12-05) Honest motivating elements beyond the progress screen.
+- [ ] (2026-12-05) **Maybe: a Frantastique-like feed** with three sections (lesson / speaking with an AI bot / feedback on the lesson). Edvard is undecided. An AI bot means per-user API costs and needs spending caps (N7).
 
 ## Business (before any public launch)
 - [ ] (2026-12-05) Copyright check of the excerpts.

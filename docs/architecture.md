@@ -62,7 +62,16 @@ The correct form is always shown, and the result always says why.
 
 No synonyms are accepted until a reviewed "also accepted" list exists. The "I was right" button overrules the checker, is logged, and flags the item for a content fix.
 
-**"I don't know" (decided 2026-12-05): neutral.** It does not lower the FSRS memory estimate the way "Again" does. Proposed mechanics are in `memory/todo.md` (to confirm).
+**"I don't know" (decided 2026-12-05): neutral, but it brings the item back soon.**
+- No FSRS rating is applied, so the memory estimate is not lowered the way "Again" lowers it.
+- The item's due date is overridden to fall within the next 1–3 days.
+- A new item does not stay "new"; it gets scheduled into that 1–3-day window.
+- Every press is logged as a `dont-know` event.
+- Known risk: it can be used to dodge "Again". Check in the log how often a "don't know" is followed by a correct answer.
+
+**Session composition:**
+- Each lesson takes about 8 minutes. Every activity has an `et` (expected time, in seconds) in the content, and the session builder fills the lesson using these.
+- A lesson mixes lesson-specific content (stories and their exercises) with FSRS-due reviews, repetition of mistakes and random elements.
 
 ## 6. Data: the event log is the master record
 - **Event (append-only):**
