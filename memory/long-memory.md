@@ -104,6 +104,20 @@ Append only. Mark superseded entries with **[SUPERSEDED yyyy-mm-dd: reason]** in
 - 2026-12-05: **The UI is translatable from day one.** All interface text goes through translation keys, with a language switcher; English and Swedish to start. The UI language is a separate setting from the learning pair. Reason: adding translation later means touching every screen.
 - 2026-12-05: **Panel expanded to 21 members** (10 experts, 11 personas), saved as reusable Claude Code agents in `.claude/agents/`, with a shared charter in `panel/charter.md`. Edvard wants all members used in the next task.
 
+- 2026-12-05: **UL + TL model.**
+  - The user picks a UL (user/interface language) and a TL (target language). The app is entirely in UL + TL, as in Frantastique.
+  - UL can be changed at any time, and the interface switches immediately. TL is Italian only for now.
+  - Starting ULs: English and Swedish. Explanations, translations and glosses follow the UL.
+  - Consequences, flagged to Edvard:
+    - every translation, gloss and explanation must exist in both ULs, roughly doubling that part of the content work;
+    - the Swedish-specific contrastive content (the USP) only applies when UL = Swedish.
+
+- **Repo round 2 facts (2026-12-05, from the panel; see `proposals/repo-review-2-digest.md`):**
+  - impara-italiano: code MIT, content and audio CC BY-SA 4.0. Treat its content as reference only; adapting it would force our content to be BY-SA (LEG). DEV: its code is not worth porting.
+  - Edge TTS audio (impara) has unclear commercial rights; pre-rendered audio, if ever, uses paid Azure voices. v1 uses browser voices only.
+  - Tatoeba sentences are CC BY: usable with per-sentence credit; their audio is not.
+  - Chrome on Android reportedly gives unreliable word-level TTS `boundary` events, so read-along highlights by sentence in v1 (to verify on the phone).
+
 ### Superseded
 - **[SUPERSEDED 2026-12-05: lessons are now about 8 minutes]** Sessions of about 5 minutes.
 - **[SUPERSEDED 2026-12-05: replaced by the FSRS-based definition of "known"]** Mastery = two correct answers on separate days.
@@ -115,3 +129,5 @@ Append only. Mark superseded entries with **[SUPERSEDED yyyy-mm-dd: reason]** in
 ## Lessons learned
 - 2026-12-05: **Commit messages.** Windows PowerShell 5.1 corrupts quotes inside native-command arguments (`git commit -m` with an apostrophe failed). Write the message to a file and use `git commit -F <file>`, or use the Bash tool.
 - 2026-12-05: **Python is not installed** on the dev machine (the `python` command opens the Microsoft Store). Use Node or the editor tools for scripted edits.
+- 2026-12-05: **Re-measure agents' numbers before passing them on.** In repo round 2 the UX agent's contrast figures were right (red vs green-mid 1.10, yellow on paper 2.11), but its suggested fix (`--soil` on `--yellow-soft`) measured 3.89 and fails WCAG 4.5. Script pattern: a 10-line WCAG contrast function run with `"/c/Program Files/nodejs/node.exe"`.
+- 2026-12-05: **Background agent output files were empty (0 bytes).** The reports arrive only as hand-back messages in the conversation, so read them there; don't rely on the `.output` files.

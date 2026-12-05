@@ -28,9 +28,14 @@ Technical companion to `project-overview.md`. The product plan lives in the over
    - Starting UI languages: **English and Swedish**, with a language switcher in the settings.
    - Dates, numbers and plurals are formatted for the chosen UI language.
    - Layouts must tolerate longer translations, since some languages run 30–40% longer than English.
-   - **The UI language is separate from the learning pair.** "Interface in English" and "learning Swedish → Italian" are two independent settings.
+   - **UL and TL (decided 2026-12-05).** The user picks a **UL (user language, the interface language)** and a **TL (target language, the language being learned)**.
+     - The whole app is in UL + TL, as in Frantastique: menus, instructions, explanations, translations and glosses are in UL; the learning material is in TL.
+     - UL can be changed at any time, and the interface switches immediately.
+     - TL is fixed to Italian for now, but stored as a setting so more TLs can be added later.
+     - Starting ULs: English and Swedish.
+   - This settles the earlier question: **explanations follow the UL.**
+   - Content therefore needs UL fields per language, e.g. `translation: {sv: …, en: …}`, and the validator flags a missing UL.
    - Proposed tool: i18next / react-i18next (believed MIT; license to be checked).
-   - Open: should grammar explanations follow the UI language or the learner's source language?
 
 ## 3. Content
 - Content is written in **YAML**, one file per lesson, and compiled to JSON by a script. YAML allows comments and doesn't break on a missing comma.
