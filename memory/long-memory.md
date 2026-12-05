@@ -93,4 +93,5 @@ Append only. Mark superseded entries with **[SUPERSEDED yyyy-mm-dd: reason]** in
 - (nothing built yet)
 
 ## Lessons learned
-- (none yet)
+- 2026-12-05: **Commit messages.** Windows PowerShell 5.1 corrupts quotes inside native-command arguments (`git commit -m` with an apostrophe failed). Write the message to a file and use `git commit -F <file>`, or use the Bash tool.
+- 2026-12-05: **Python is not installed** on the dev machine (the `python` command opens the Microsoft Store). Use Node or the editor tools for scripted edits.
