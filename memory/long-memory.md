@@ -12,6 +12,8 @@ Append only. Mark superseded entries with **[SUPERSEDED yyyy-mm-dd: reason]** in
   - `expo-speech-recognition` does not work in Expo Go; it needs a development build.
 
 ## Decisions (with reasons)
+- 2026-12-05: **Repo structure approved** (Edvard: "Sounds awesome, let's start!"). Three kinds of files kept apart: plan (docs/, proposals/, memory/), content (content/, YAML only, Edvard's workspace), code (src/ with a pure `core/` engine; imports flow core ← data ← features ← app, enforced by ESLint). Based on Bulletproof React (MIT). Reason: content is the bottleneck and must be writable without code; the engine must be testable alone.
+- 2026-12-05: **The content test is written directly in the YAML lesson format** (option A, taken from "let's start" after Claude recommended it). Reason: one piece of work tests both the lesson and the format.
 - 2026-12-05: **v1 scope = about 50 lessons at A1.** Long-term target: about 100 lessons to A2. Reason: a narrow, testable first goal.
 - 2026-12-05: **Must be testable on the computer like a phone app.** Reason: Edvard has no app-building experience and wants a simple test loop.
 - 2026-12-05: **Inspiration: Anki (efficiency) and Le Monde's *Fantastique* (story-driven lessons).** Pictures only, no video, because of budget. The app's own design must not copy *Fantastique*.
@@ -152,3 +154,4 @@ Append only. Mark superseded entries with **[SUPERSEDED yyyy-mm-dd: reason]** in
 - 2026-12-05: **Python is not installed** on the dev machine (the `python` command opens the Microsoft Store). Use Node or the editor tools for scripted edits.
 - 2026-12-05: **Re-measure agents' numbers before passing them on.** In repo round 2 the UX agent's contrast figures were right (red vs green-mid 1.10, yellow on paper 2.11), but its suggested fix (`--soil` on `--yellow-soft`) measured 3.89 and fails WCAG 4.5. Script pattern: a 10-line WCAG contrast function run with `"/c/Program Files/nodejs/node.exe"`.
 - 2026-12-05: **Background agent output files were empty (0 bytes).** The reports arrive only as hand-back messages in the conversation, so read them there; don't rely on the `.output` files.
+- 2026-12-05: **Content format check.** A throwaway script (js-yaml 4 in the scratchpad) parsed all content files and confirmed for L001: every story word found in the word list (67 tokens, 0 unknown), no duplicate IDs, all referenced notes exist, verb-grid answers equal the generated -are forms, ET 480 s. This script is the seed of `scripts/validate-content` once the app skeleton exists.

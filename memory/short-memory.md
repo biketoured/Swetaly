@@ -3,7 +3,7 @@
 _Last updated: 2026-12-05_
 
 ## Where things stand
-- Design phase is nearly done. No app code or content yet.
+- **Build has started (2026-12-05).** Structure approved (`docs/repo-structure.md`), v1 scope drafted (`docs/v1-scope.md`), and lesson 1 drafted in the YAML format (`content/`). No app code yet.
 - Node.js v26.14.0 is installed.
 - The git repo is pushed to the private GitHub repo https://github.com/biketoured/Swetaly (branch `main`).
 - Files:

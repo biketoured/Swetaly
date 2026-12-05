@@ -1,0 +1,11 @@
+# Desserts: fun facts. licenseStatus: own-text = written by us, free to use.
+# DRAFT 2026-12-05, written by Claude. Each fact needs its source checked before status: checked.
+
+facts:
+  - id: d-cappuccino-name
+    lesson: L001
+    status: draft
+    source: "TO VERIFY: an etymological dictionary, e.g. Treccani, entry 'cappuccino'"
+    licenseStatus: own-text
+    sv: "Cappuccino är uppkallad efter kapucinermunkarna. Deras bruna kåpor hade en luva, cappuccio, och kaffet med mjölkskum har ungefär samma färg."
+    en: ""

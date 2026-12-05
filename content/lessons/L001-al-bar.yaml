@@ -1,0 +1,131 @@
+# Lesson 1. DRAFT 2026-12-05, written by Claude.
+# Needs: Edvard's read-through, the story editor's view, and a native speaker's check (checked_by).
+
+id: L001
+schema: 1
+status: draft
+checked_by: null
+level: A1
+theme:
+  sv: "På baren"
+  en: ""
+grammar: [g-are-present]
+# Target words: every word in words/a1.yaml with lesson: L001 and target: true.
+
+chapters:
+  - id: L001-c1
+    title: {sv: "Ett glas mjölk", en: ""}
+    et: 90
+    lines:
+      - {id: L001-c1-01, who: marta, it: "Buongiorno! Cosa prende?",          sv: "God morgon! Vad får det lov att vara?"}
+      - {id: L001-c1-02, who: erik,  it: "Buongiorno. Un latte, per favore.", sv: "God morgon. En latte, tack."}
+      - {id: L001-c1-03, action: {sv: "Marta ställer fram ett stort glas kall mjölk.", en: ""}}
+      - {id: L001-c1-04, who: marta, it: "Ecco!",                              sv: "Varsågod!"}
+      - {id: L001-c1-05, who: erik,  it: "Ma... questo è latte!",              sv: "Men... det här är ju mjölk!"}
+      - {id: L001-c1-06, who: marta, it: "Sì. Un bicchiere di latte.",         sv: "Ja. Ett glas mjölk."}
+      - {id: L001-c1-07, who: erik,  it: "No, no! Un caffè... con latte?",     sv: "Nej, nej! En kaffe... med mjölk?"}
+      - {id: L001-c1-08, who: marta, it: "Ah! Un cappuccino?",                 sv: "Jaha! En cappuccino?"}
+      - {id: L001-c1-09, who: erik,  it: "Sì! Un cappuccino. Grazie!",         sv: "Ja! En cappuccino. Tack!"}
+    shows_notes: [n-latte, n-tack]     # offered as "fun-fact" boxes after the chapter
+
+  - id: L001-c2
+    title: {sv: "Jag jobbar här", en: ""}
+    et: 90
+    lines:
+      - {id: L001-c2-01, who: marta, it: "Lei non è italiano, vero?",                  sv: "Du är inte italienare, va?"}
+      - {id: L001-c2-02, who: erik,  it: "No, sono svedese. Mi chiamo Erik.",          sv: "Nej, jag är svensk. Jag heter Erik."}
+      - {id: L001-c2-03, who: marta, it: "Piacere! Io sono Marta. Lavoro qui.",        sv: "Trevligt! Jag heter Marta. Jag jobbar här."}
+      - {id: L001-c2-04, who: erik,  it: "Abito a Stoccolma, ma parlo un po' di italiano.", sv: "Jag bor i Stockholm, men jag pratar lite italienska."}
+      - {id: L001-c2-05, who: marta, it: "Un po'? Lei parla molto bene!",              sv: "Lite? Du pratar jättebra!"}
+      - {id: L001-c2-06, who: erik,  it: "No, no... parlo male.",                      sv: "Nej, nej... jag pratar dåligt."}
+      - {id: L001-c2-07, action: {sv: "Marta ler och ställer fram cappuccinon.", en: ""}}
+      - {id: L001-c2-08, who: marta, it: "Benvenuto a Camogli, Erik.",                 sv: "Välkommen till Camogli, Erik."}
+    shows_notes: [n-lei-formal, n-bar]
+
+exercises:
+  # ---- after chapter 1 ----
+  - id: L001-e01
+    after: L001-c1
+    type: choice
+    et: 15
+    prompt: {sv: "Vad får Erik först?", en: ""}
+    options:
+      - {sv: "Ett glas mjölk", correct: true}
+      - {sv: "En kopp kaffe", approved: false}
+      - {sv: "En cappuccino", approved: false}
+
+  - id: L001-e02
+    after: L001-c1
+    type: gap
+    et: 15
+    it: "Un cappuccino, ___!"
+    context: {sv: "Erik beställer.", en: ""}
+    options:
+      - {it: "per favore", correct: true}
+      - {it: "grazie", approved: false, feedback: {sv: "Grazie säger du när du har fått något. När du ber om något: per favore.", en: ""}}
+    notes: [n-tack]
+
+  # ---- after chapter 2 ----
+  - id: L001-e03
+    after: L001-c2
+    type: verb-grid
+    et: 60
+    models: [w-parlare, w-abitare]   # shown fully conjugated
+    verb: w-lavorare                 # the learner fills in all six persons
+    answers: ["lavoro", "lavori", "lavora", "lavoriamo", "lavorate", "lavorano"]
+    then:                            # one sentence that uses the verb (ITA: no drilling without meaning)
+      sv: "Jag jobbar här."
+      it: "Lavoro qui."
+      accept: ["Io lavoro qui."]
+
+  - id: L001-e04
+    after: L001-c2
+    type: translate
+    et: 25
+    sv: "Jag bor i Stockholm."
+    it: "Abito a Stoccolma."
+    accept: ["Io abito a Stoccolma."]
+
+  - id: L001-e05
+    after: L001-c2
+    type: translate
+    et: 25
+    sv: "Jag pratar lite italienska."
+    it: "Parlo un po' di italiano."
+    accept: ["Io parlo un po' di italiano.", "Parlo un po' d'italiano."]
+    common_errors:
+      - {it: "Parlo un pò di italiano.", result: accent-mild, notes: [n-po-apostrophe]}
+
+  - id: L001-e06
+    after: L001-c2
+    type: dictation
+    et: 25
+    line: L001-c2-05        # "Un po'? Lei parla molto bene!"
+
+  - id: L001-e07
+    after: L001-c2
+    type: listen-pair
+    et: 20
+    pair: ["sono", "sonno"]
+    meanings: {sv: ["(jag) är", "sömn"], en: ["", ""]}
+    needs_tts_check: true   # only if the phone voice makes the double n audible
+    notes: [n-double-consonants]
+
+  - id: L001-e08
+    after: L001-c2
+    type: speak
+    et: 25
+    sv: "Säg: Jag heter Erik och jag bor i Stockholm."
+    it: "Mi chiamo Erik e abito a Stoccolma."
+
+lesson_notes:
+  - id: n-double-consonants
+    type: contrast
+    misleads: []            # helps Swedes rather than misleading them
+    sv: "Dubbelkonsonanter uttalas längre, precis som i svenskans vit/vitt. Sono = jag är, sonno = sömn. Du hör redan skillnaden."
+    en: ""
+
+dessert: d-cappuccino-name
+
+# Expected time: chapters 180 + exercises 210 + vocabulary round 60 + dessert 30 = 480 s ≈ 8 min.
+# Lesson 1 has no reviews yet; from lesson 2 the review slot (≈60 s) is filled by the engine.

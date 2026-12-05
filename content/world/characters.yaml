@@ -1,0 +1,22 @@
+# Characters and places. DRAFT 2026-12-05, written by Claude; not yet reviewed by the story editor or Edvard.
+
+characters:
+  - id: erik
+    name: "Erik"
+    about:
+      sv: "Svensk, runt 40, har just flyttat till en liten stad i Ligurien. Försöker alltid tala italienska, ofta lite fel. Blygsam på svenskt vis."
+  - id: marta
+    name: "Marta"
+    about:
+      sv: "Driver baren på torget. Snabb, rak och road av Erik. Vet allt om alla i stan."
+
+# Who says tu or Lei to whom. The validator checks the verb forms against this table.
+address:
+  - {from: marta, to: erik, form: "Lei"}   # a new customer: formal
+  - {from: erik,  to: marta, form: "Lei"}
+
+places:
+  - {id: camogli,   name: "Camogli",   about: {sv: "En liten fiskeby i Ligurien, där historien utspelar sig."}}
+  - {id: stoccolma, name: "Stoccolma", about: {sv: "Stockholm på italienska."}}
+
+running_gags: []   # e.g. Erik and milk; count uses here once it recurs
