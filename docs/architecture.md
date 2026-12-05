@@ -23,6 +23,14 @@ Technical companion to `project-overview.md`. The product plan lives in the over
 6. Progress data never assumes an account exists, so accounts and sync can be added later.
 7. Cultural content is never rendered without valid source metadata.
 8. All tunable numbers (intervals, caps, thresholds) live in one config module.
+9. **Every UI text is translatable from day one (decided 2026-12-05).**
+   - No interface text is hard-coded. Every string goes through a translation key, and there is one file per UI language.
+   - Starting UI languages: **English and Swedish**, with a language switcher in the settings.
+   - Dates, numbers and plurals are formatted for the chosen UI language.
+   - Layouts must tolerate longer translations, since some languages run 30–40% longer than English.
+   - **The UI language is separate from the learning pair.** "Interface in English" and "learning Swedish → Italian" are two independent settings.
+   - Proposed tool: i18next / react-i18next (believed MIT; license to be checked).
+   - Open: should grammar explanations follow the UI language or the learner's source language?
 
 ## 3. Content
 - Content is written in **YAML**, one file per lesson, and compiled to JSON by a script. YAML allows comments and doesn't break on a missing comma.
@@ -91,7 +99,11 @@ No synonyms are accepted until a reviewed "also accepted" list exists. The "I wa
   - ids: `eventId`, `installId`, `schemaVersion`, `contentVersion`
   - `timestamp` and `type`, where type is one of `app-opened`, `session-started`, `session-finished`, `session-abandoned`, `answer`, `flag`, `override` or `export`
   - for answers: `itemId`, `exerciseId`, `skill`, `answer`, `result`, `rating`, `responseTimeMs` and `mode` (focus/chill)
-- **ItemState:** the FSRS card state for each item. It is a cache that can always be **recomputed from the log**.
+- **ItemState:** the FSRS card state **per item × direction**: `recognise` (it → sv) and `produce` (sv → it), decided 2026-12-05. The produce card is created once the recognise card is stable; "known" counts the produce state.
+- **"Your words" list (v1):**
+  - Each word shows a colour from `--red` (weak) through `--yellow` to `--green-mid` (strong); unseen and new words are `--sky-deep`.
+  - Each word also has a text label or symbol, so colour is never the only signal.
+- **ItemState details:** the FSRS card state for each item. It is a cache that can always be **recomputed from the log**.
 - **LearnerSettings:** source and target language, font size, speech rate, mic consent, mode.
 - **Export/import:** the full log as JSON, always free. An Anki export comes later.
 

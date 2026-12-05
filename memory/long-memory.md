@@ -96,6 +96,14 @@ Append only. Mark superseded entries with **[SUPERSEDED yyyy-mm-dd: reason]** in
 - 2026-12-05: **Colour palette is Edvard's own** (green / stone / soil / red / sky family). It is in docs/architecture.md §9a with measured contrast ratios.
 - 2026-12-05: **Never put local paths containing the Windows username into repo files.** A push was blocked by the safety check for exactly that reason.
 
+- 2026-12-05: **Two FSRS memories per word**, one for recognising (finestra → fönster) and one for producing (fönster → finestra). Reason: it fills a weak spot of other apps, the complaint "I recognise it but can't produce it". The production card starts once recognition is stable; "known" counts production.
+- 2026-12-05: **"Your words" list in v1.**
+  - Learned words are coloured from red (weak) to green (strong); unseen and new words are blue.
+  - Accessibility: red/green alone can't be read by colour-blind users (the most common type), so each word also shows a text label or symbol for its state.
+
+- 2026-12-05: **The UI is translatable from day one.** All interface text goes through translation keys, with a language switcher; English and Swedish to start. The UI language is a separate setting from the learning pair. Reason: adding translation later means touching every screen.
+- 2026-12-05: **Panel expanded to 21 members** (10 experts, 11 personas), saved as reusable Claude Code agents in `.claude/agents/`, with a shared charter in `panel/charter.md`. Edvard wants all members used in the next task.
+
 ### Superseded
 - **[SUPERSEDED 2026-12-05: lessons are now about 8 minutes]** Sessions of about 5 minutes.
 - **[SUPERSEDED 2026-12-05: replaced by the FSRS-based definition of "known"]** Mastery = two correct answers on separate days.
