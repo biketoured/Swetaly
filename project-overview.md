@@ -44,7 +44,7 @@ Tags used below:
 ```
 Open app
   └─► Today screen
-        - today's session (≈5 min), progress toward the next level,
+        - today's session (≈8 min), progress toward the next level,
           mode switch: Focus / Chill
         └─► Session builder (section 6) picks the session's contents:
               new material + reviews of due and weak items
@@ -87,6 +87,8 @@ Details are in `docs/architecture.md` §4.
 - Edvard will specify how the exercise adapts to the user's level.
 
 ### 4.2 Peculiarities **[decided idea]**
+
+Shown as a **fun-fact box inside lessons**. Etymology is a fun extra, not a main feature (decided 2026-12-05).
 - Etymology of words.
 - Word-building patterns. Edvard's example is Swedish *jätte-* as an intensifier (jättestor, jätterolig). The Italian counterparts for this language pair are *-issimo* (bellissimo) and the prefix *stra-* (strapieno).
 
@@ -124,7 +126,7 @@ A layer on top of FSRS that tracks weakness per grammar concept and per skill. W
 - By default lessons are brief and *sample* the material, with little repetition of items the user gets right.
 - Wrong answers make the item and related grammar come back more often. The path gets longer and daily sessions get more questions.
 - A user who is always right moves fast.
-- Default mix: about 70% new material and 30% review, shifting with the user's error rate.
+- **[decided 2026-12-05]** Default mix: about 70% new material and 30% review. Users who get more wrong get more review.
 
 ### 6.4 Focus mode and Chill mode **[decided idea; weighting open]**
 - **Focus:** the user commits to full concentration. Answers count *more*: rights speed progress up, wrongs slow it down more than usual.
@@ -187,7 +189,7 @@ This matters most for the project: once the code exists, content is the bottlene
 - Background to the PWA choice: a web app installable on the phone (PWA) or a cross-platform app (Expo / React Native). Reasons for PWA (checked 2026-12-05):
   - Speech recognition in Expo needs a native add-on (`expo-speech-recognition`) that does not run in the quick-test app Expo Go. It requires a custom "development build", which means installing Android Studio or using Expo's cloud build service.
   - A PWA gets speech recognition free from Chrome.
-  - Node.js is not installed on this computer. Both routes need it (about 5 minutes to install).
+  - (At decision time) Both routes needed Node.js, which was then installed on 2026-12-05.
   - Testing on the phone: the microphone requires HTTPS or `localhost`. Either connect the phone by USB and use Chrome port forwarding, or host the app on a free static host (needs Edvard's OK, since that publishes it).
 - **[decided]** Progress is stored on the device first. **[proposed]** The data model is designed so that accounts, sync and a paywall can be added later.
 - **[open]** Version control: the folder is not yet a git repository.

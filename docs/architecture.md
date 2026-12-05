@@ -69,7 +69,20 @@ No synonyms are accepted until a reviewed "also accepted" list exists. The "I wa
 - Every press is logged as a `dont-know` event.
 - Known risk: it can be used to dodge "Again". Check in the log how often a "don't know" is followed by a correct answer.
 
+**Word lookups (decided 2026-12-05):**
+- In stories, tappable words have a soft-coloured **dashed underline**. Tapping one shows the 1–2 most common meanings in a bar at the bottom.
+- A lookup is free and neutral: it is logged as a `lookup` event and gives no FSRS rating, positive or negative.
+
+**Self-ratings (decided 2026-12-05):**
+- A self-rating counts the same as an automatically checked answer.
+- Every rating is logged with its source (`auto` or `self`), and a weighting setting in the config module (default 1.0) allows a change later.
+
+**No timer or answer strength in v1 (decided 2026-12-05):**
+- No time penalty, no visible timer, no strength weighting.
+- Response time is still logged silently, so it can be analysed later.
+
 **Session composition:**
+- The default mix is **70% new, 30% review**. A user who gets more answers wrong gets a higher share of review.
 - Each lesson takes about 8 minutes. Every activity has an `et` (expected time, in seconds) in the content, and the session builder fills the lesson using these.
 - A lesson mixes lesson-specific content (stories and their exercises) with FSRS-due reviews, repetition of mistakes and random elements.
 
@@ -108,6 +121,60 @@ Because the log is the master record, any rule (answer strength, Focus/Chill wei
 - None of these: confetti, mascots, full-screen congratulations, social pressure.
 - The session stops after a short summary; "one more round" is a button, never automatic.
 - Show the app version on screen, so a stale offline cache is easy to spot.
+
+## 9a. Colour palette (Edvard's, 2026-12-05)
+
+```css
+:root {
+  --green: #1E3D2F;  --green-mid: #3A6B4A;  --green-light: #6da874;
+  --stone: #d4c5ac;  --stone-dark: #9b8f7f; --soil: #7A5C3E;
+  --red: #a0503b;    --red-warm: #cc7451;   --orange: #eea66b;
+  --yellow: #D4A94A; --yellow-soft: #E8CC7A;
+  --sky: #7AAFC4;    --sky-deep: #4A7A96;   --sky-pale: #B8D4E0;
+  --gray: #8A8E8C;   --gray-light: #C8CBC9;
+  --text: #1A1A18;   --text-muted: #242320; /* original value: #7A7260 */
+  --white: #FDFAF4;  --black: #111110;
+  --lavender: #9B8AB4; --sage: #7A8C6E;
+}
+```
+
+**Measured contrast (WCAG formula, computed 2026-12-05):**
+- 4.5 is the minimum for normal text.
+- 3 is the minimum for large text and UI shapes.
+
+| Pair | Ratio | Verdict |
+|---|---|---|
+| text on white (paper) | 16.7 | excellent |
+| text-muted `#242320` on white | 15.1 | almost the same as `--text`, so not visibly muted |
+| `#7A7260` (commented-out original) on white | 4.58 | passes for text; a real "muted" |
+| white on green (buttons) | 11.4 | excellent |
+| green-mid on white | 5.96 | passes |
+| red on white | 5.44 | passes |
+| soil on white | 5.88 | passes |
+| sky-deep on white | 4.46 | just under 4.5; OK for underlines and icons, not small text |
+| red-warm on white | 3.26 | UI and large text only |
+| gray / stone-dark on white | 3.19 / 3.04 | UI and large text only |
+| **sky on white** | **2.30** | **fails: don't use it for text or underlines on paper** |
+| text on yellow-soft / stone / sky-pale | 11.1 / 10.3 / 11.2 | excellent as box backgrounds |
+| dark mode: white / sky / green-light / red-warm on black | 18.1 / 7.9 / 6.8 / 5.6 | all pass |
+
+**Proposed roles (to confirm with Edvard):**
+
+| Role | Colour |
+|---|---|
+| page | `--white` |
+| text | `--text` |
+| muted text | `#7A7260` |
+| primary button | `--green` with white text |
+| links and accent | `--green-mid` |
+| correct | `--green-mid` |
+| wrong | `--red` |
+| flag (e.g. missing accent) | `--yellow` |
+| tap-word dashed underline | `--sky-deep` |
+| word popup | `--sky-pale` background |
+| fun-fact box | `--yellow-soft` background |
+| borders | `--stone` |
+| dark mode | `--black` page, `--white` text, `--green-light` / `--sky` / `--red-warm` as accents |
 
 ## 10. Handover criterion
 A colleague can clone the repository, run the install, start the app and run the tests by following only the README.

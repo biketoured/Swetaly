@@ -84,6 +84,18 @@ Append only. Mark superseded entries with **[SUPERSEDED yyyy-mm-dd: reason]** in
 - 2026-12-05: **One section, immediate feedback, for now.** Edvard might later switch to a Frantastique-like feed with three sections: lesson, speaking with an AI bot, and feedback on the lesson. Kept in the long-term to-do.
 - 2026-12-05: **GitHub repository: https://github.com/biketoured/Swetaly.git** (private).
 
+### Repo-review outcome (2026-12-05), decided by Edvard
+- 2026-12-05: **The panel's repo proposals (R1–R11) are approved overall.** Story reader, lookups logged separately, the paper look, the Today card in minutes, themed sections, the 4 a.m. day start, review caps, plain grading buttons, one build script, the corrupted-backup test, base-word tagging.
+- 2026-12-05: **Tap-a-word:** a soft-coloured dashed underline; tapping shows the 1–2 most common meanings. **A lookup is free and neutral** (no FSRS effect).
+- 2026-12-05: **Etymology is a fun-fact box inside lessons**, not a main feature.
+- 2026-12-05: **The 70/30 new/review split stays as the default**, shifting toward review for users who get more wrong.
+- 2026-12-05: **No timer and no answer strength for now.** Hidden or removed until the basics work. Response time is still logged silently.
+- 2026-12-05: **Self-ratings count the same as automatically checked answers**, with a weighting setting in the config for later.
+- 2026-12-05: **Practice that never changes the schedule:** yes to the principle (re-reading old stories counts only as exposure); no games for now.
+- 2026-12-05: **Paywall scope of the stories:** not decided yet; Edvard: "no need to decide yet".
+- 2026-12-05: **Colour palette is Edvard's own** (green / stone / soil / red / sky family). It is in docs/architecture.md §9a with measured contrast ratios.
+- 2026-12-05: **Never put local paths containing the Windows username into repo files.** A push was blocked by the safety check for exactly that reason.
+
 ### Superseded
 - **[SUPERSEDED 2026-12-05: lessons are now about 8 minutes]** Sessions of about 5 minutes.
 - **[SUPERSEDED 2026-12-05: replaced by the FSRS-based definition of "known"]** Mastery = two correct answers on separate days.

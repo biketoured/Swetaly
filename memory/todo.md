@@ -10,6 +10,9 @@ Format: `- [ ] (date added) task — context`. When finished: `- [x] (date added
 - [x] (2026-12-05, done 2026-12-05) "I don't know": no FSRS penalty, due again within 1–3 days.
 - [x] (2026-12-05, done 2026-12-05) Lesson length: about 8 minutes, with an ET per activity.
 - [x] (2026-12-05, done 2026-12-05) GitHub connection: repo `biketoured/Swetaly`.
+- [ ] (2026-12-05) **One FSRS memory per word, or two** (recognise vs produce)? Re-explained to Edvard with an example. Claude recommends two.
+- [ ] (2026-12-05) **"Your words" overview page: now or later?** Re-explained to Edvard. Claude recommends later (v2).
+- [ ] (2026-12-05) **Palette roles and `--text-muted`.** `#242320` is nearly the same as `--text` (contrast 15.1 vs 16.7). The commented-out `#7A7260` (4.58) is a real muted. Confirm the role mapping in docs/architecture.md §9a.
 - [ ] (2026-12-05) **Repo name vs app name.** The GitHub repo is called "Swetaly" and the project folder "Hippolangus". Is Swetaly the new app name?
 - [ ] (2026-12-05) **ET table.** Draft expected times per activity type (e.g. multiple choice ≈ 10 s, typed translation ≈ 20 s, story chapter ≈ 60–120 s). Calibrate later against the response times in the event log.
 - [x] (2026-12-05, done 2026-12-05) HANDOFF.md questions answered; architecture moved to docs/architecture.md; HANDOFF marked superseded.
