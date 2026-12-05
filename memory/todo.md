@@ -18,7 +18,9 @@ Format: `- [ ] (date added) task — context`. When finished: `- [x] (date added
 - [x] (2026-12-05, done 2026-12-05) Explanations follow the UL (the UL + TL model).
 - [ ] (2026-12-05) **What English-UL users get instead of the Swedish contrastive notes.** With UL = English, the Swedish-specific notes (fönster/finestra) don't apply. Options: English–Italian contrasts, notes shown only when UL = sv, or English UL as a secondary "lite" version. Also: is the UL switch a v1 must, given it doubles the translation work?
 - [x] (2026-12-05, done 2026-12-05) **Panel round on 5 repos** (impara-italiano, Anki-Android, hsknest, zmaj, marko). All 21 answered.
-- [ ] (2026-12-05) **Approve round-2 repo proposals:** G1–G21 and decisions Q6–Q16 in `proposals/repo-review-2-final.md`. Q6 (English content in v1?) blocks the content schema.
+- [x] (2026-12-05, done 2026-12-05) **Round-2 decisions Q6–Q16** recorded in docs/architecture.md and project-overview.md (Q6 sv-only content, en empty with fallback; Q7 one scheduler; Q8 keep neutral; Q9 keep self-rating for vocabulary; Q11 flag colour picked by Claude; Q12 same-pattern trios only; Q13 lesson "dessert"; Q14 later; Q15 Edvard on his own; Q16 yes).
+- [ ] (2026-12-05) **Round-2 G items not yet explicitly approved:** Edvard approved undo (G1), typo guard (G2), per-UL notes (G3), and the "others" bullet (read-along G6, double consonants G7, verb grid G8, backups G11). Ask about G4, G5, G9, G10, G12–G21.
+- [ ] (2026-12-05) **"Your words" design (Q10):** all 10 experts answered; merged into `proposals/your-words-design.md`. Waiting for Edvard: W1–W5 plus Y/N on the design.
 - [ ] (2026-12-05) **Write the v1 list and the "not" list** (panel Q16), after Edvard's round-2 decisions. Rule: a new item must push one out.
 - [ ] (2026-12-05) **Palette roles and `--text-muted`.** `#242320` is nearly the same as `--text` (contrast 15.1 vs 16.7). The commented-out `#7A7260` (4.58) is a real muted. Confirm the role mapping in docs/architecture.md §9a.
 - [ ] (2026-12-05) **Repo name vs app name.** The GitHub repo is called "Swetaly" and the project folder "Hippolangus". Is Swetaly the new app name?
@@ -33,6 +35,7 @@ Format: `- [ ] (date added) task — context`. When finished: `- [x] (date added
 - [x] (2026-12-05, done 2026-12-05) Panel convergence points 1–5 approved.
 
 ## Input needed from Edvard
+- [ ] (2026-12-05) **impara-italiano benchmark (Q15):** Edvard tries it on his own (English interface) and brings his insights to the project.
 - [ ] (2026-12-05) Screenshots of a Frantastique story lesson, if he has access.
 - [ ] (2026-12-05) First batch of cultural excerpts and quotes he likes, with sources.
 
@@ -57,6 +60,7 @@ Format: `- [ ] (date added) task — context`. When finished: `- [x] (date added
 # LONG TERM
 
 ## Learning-engine layers (tune on logged data first)
+- [ ] (2026-12-05) **4-week log check (Q8, Q9):** how often "I don't know" hits already-learned cards, and how self-ratings compare with checked answers for the same words.
 - [ ] (2026-12-05) **Answer strength.** Combine mode, response time (if the data shows it predicts forgetting) and "I don't know". The 10-second penalty is dropped.
 - [ ] (2026-12-05) **Chill/Focus weighting.** The switch is logged from v1; the weights come later. Focus must not feel like a stopwatch, and Chill must not feel second-class.
 - [ ] (2026-12-05) **Weakness layer** per grammar concept and per skill.
@@ -68,9 +72,18 @@ Format: `- [ ] (date added) task — context`. When finished: `- [x] (date added
 - [ ] (2026-12-05) Placement test (C8), hands-free/audio-only mode (C9), human voice recordings (B15), scripted spoken dialogues (N5).
 - [ ] (2026-12-05) One opt-in reminder (D5). Check first whether Chrome on Android can schedule local notifications without a push server.
 - [ ] (2026-12-05) Honest motivating elements beyond the progress screen.
+- [ ] (2026-12-05) **From repo round 2, §3 "Later" (Edvard, 2026-12-05):**
+  - Scripted dialogues where you play a story character (Q14; same as N5).
+  - Film or song clips as the lesson "dessert", if rights can be cleared (Q13).
+  - Word-by-word read-along highlighting (needs pre-recorded audio with timings).
+  - Pre-recorded audio named by a fingerprint of the Italian sentence. Free browser voices for testing; a paid voice (e.g. Azure) before going public, never the free Edge voices (unclear rights).
+  - Optional AI re-check of rejected answers with the learner's own key, which can only accept. Off by default; privacy notice; never in the main flow.
+  - Placement and skip-ahead tests (also C8). "I already know this" marking (recognition only). Next interval on grade buttons (advanced view). Import your own texts or a class word list. Anki export with typed-answer cards. Coverage vs an Italian frequency list (builds on R11).
+  - Content rule: dialect forms get "that's Calabrian; standard is …", not "wrong".
 - [ ] (2026-12-05) **Maybe: a Frantastique-like feed** with three sections (lesson / speaking with an AI bot / feedback on the lesson). Edvard is undecided. An AI bot means per-user API costs and needs spending caps (N7).
 
 ## Business (before any public launch)
+- [ ] (2026-12-05) **Pricing anchors (repo round 2, RET):** HSK Nest €10/month; Babbel ≈ €96/year; vendor data: year-one Education payer ≈ $23. Points to pricing well below Babbel.
 - [ ] (2026-12-05) Copyright check of the excerpts.
 - [ ] (2026-12-05) Market-size check (N9), payment channel and refund policy (N8), spending caps on cloud services (N7).
 - [ ] (2026-12-05) Free/paid line (E1), pricing (E2; personas want monthly or 6-month options too), newsletter demand test (E3).

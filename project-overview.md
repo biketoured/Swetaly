@@ -64,7 +64,8 @@ Open app
 **Lesson anatomy [decided 2026-12-05].**
 - Each lesson has a theme.
 - It contains 1–2 short story chapters, each followed by exercises (grammar, speaking, writing, multiple choice, listening). These are checked automatically.
-- It ends with a vocabulary round: hidden translation → Reveal → self-rating → FSRS.
+- Then a vocabulary round: hidden translation → Reveal → self-rating → FSRS. Self-rating is used only for vocabulary, and the same words are also checked automatically in the exercises (decided 2026-12-05).
+- **It ends with a "dessert" (decided 2026-12-05),** as in Frantastique: for now a fun fact or a quote. Short film or song clips are a long-term idea, because the rights are hard to get.
 
 Details are in `docs/architecture.md` §4.
 
@@ -76,13 +77,15 @@ Details are in `docs/architecture.md` §4.
 |---|---|---|
 | Vocabulary item | Word or phrase, translation, audio (TTS), optional picture, tags | *parlare* — tala |
 | Grammar concept | A rule or pattern, with linked exercises | -are verbs, present tense |
-| Verb trio | Three verbs shown side by side (section 4.1) | parlare / comunicare / sognare |
+| Verb trio | Three verbs shown side by side (section 4.1) | parlare / abitare / lavorare |
 | Story chapter | Short illustrated story in the target language, with questions, in the spirit of *Fantastique* | a chapter of a recurring story |
 | Cultural excerpt | Quote from a film, show, song or book, with source | supplied by Edvard |
 | Peculiarity | A short "nice to know" linked to a word or concept | etymology, word-building |
 
 ### 4.1 Verb trio exercise **[decided idea; details open]**
-- **Easy levels:** three verbs that conjugate the same way (parlare, comunicare, sognare). Two are shown fully conjugated; the user conjugates the third by analogy.
+- **Easy levels:** three verbs that conjugate the same way, including spelling (parlare, abitare, lavorare). Two are shown fully conjugated; the user conjugates the third by analogy.
+  - **Rule (decided 2026-12-05):** an easy trio only uses verbs whose forms truly follow the same pattern. Verbs with spelling changes, e.g. -care/-gare (*comunicare → comunichi*) or -gnare (*sognare → sogniamo*), never appear in a same-pattern trio. The c/g spelling rules are taught in their own grammar notes.
+  - The grid covers all six persons, including formal *Lei*, and each cell is marked right or wrong on its own (panel G8).
 - **Harder levels:** three verbs that conjugate differently (parlare, aprire, correre). The user has to spot which pattern applies.
 - Edvard will specify how the exercise adapts to the user's level.
 
@@ -199,7 +202,9 @@ This matters most for the project: once the code exists, content is the bottlene
 - Paywall (generous free tier)
 - Accounts and sync across devices
 - More language pairs
-- Competitive elements
+- Competitive elements (not yet decided)
 - Proper speech grading
+- Scripted dialogues where you play a story character (panel Q14)
+- Film or song clips as the lesson "dessert", if the rights can be cleared
 - Own visual style beyond the basic icons
 - Possible public launch in the app stores

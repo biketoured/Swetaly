@@ -118,6 +118,19 @@ Append only. Mark superseded entries with **[SUPERSEDED yyyy-mm-dd: reason]** in
   - Tatoeba sentences are CC BY: usable with per-sentence credit; their audio is not.
   - Chrome on Android reportedly gives unreliable word-level TTS `boundary` events, so read-along highlights by sentence in v1 (to verify on the phone).
 
+- **Round-2 repo decisions (Edvard, 2026-12-05):**
+  - Approved: undo (G1), typo guard (G2), contrast notes written per UL (G3), and read-along by sentence, double-consonant listening, six-person verb grid, two-layer backups.
+  - **Q6: v1 content is Swedish only.** The `en` field exists but stays empty; English UI falls back to Swedish content. Reason: Edvard is the only v1 user and writing is the bottleneck. English may become the default later.
+  - **Q7: mistakes repeat through ONE scheduler.** A wrong grammar or sentence exercise becomes an FSRS item for its grammar point, repeated with a sibling sentence. Reason: avoids a second scheduler (DA, PM).
+  - **Q8: "I don't know" stays neutral,** also for learned cards. Check the log after 4 weeks.
+  - **Q9: self-evaluation stays for vocabulary** (both directions). Reason: the same words are also checked automatically in exercises. The SLA researcher's warning (self-ratings correlate ≈0.47 with measured performance) was heard and set aside.
+  - **Q11: flag = `--yellow-soft` box, `--text` text, ⚑ icon in `--soil`.** Picked by Claude; Edvard may change it.
+  - **Q12: same-pattern verb trios use only verbs that truly agree, spelling included** (parlare/abitare/lavorare). c/g spelling rules go in grammar notes.
+  - **Q13: every lesson ends with a "dessert"** (fun fact or quote, as in Frantastique). Film/song clips are long-term because of rights.
+  - Q14 dialogues: long-term. Q15: Edvard tests impara-italiano on his own. Q16: write a v1 list and a "not" list.
+  - Free browser voices for testing; voice choice for a public app is decided before launch.
+- **[SUPERSEDED 2026-12-05 by Q6 above]** the earlier note that every translation, gloss and explanation must exist in both ULs in v1.
+
 ### Superseded
 - **[SUPERSEDED 2026-12-05: lessons are now about 8 minutes]** Sessions of about 5 minutes.
 - **[SUPERSEDED 2026-12-05: replaced by the FSRS-based definition of "known"]** Mastery = two correct answers on separate days.

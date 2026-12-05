@@ -27,12 +27,13 @@ _Last updated: 2026-12-05_
 - All three repos are GPL/AGPL, so no code can be reused, only ideas.
 - Consensus: HSK Nest's calm paper look, Zmaj's story reader, neither app's points machine.
 
-## Panel round on 5 repos (done 2026-12-05, awaiting approval)
+## Panel round on 5 repos (done 2026-12-05; decisions recorded)
 - Repos: impara-italiano, Anki-Android, hsknest, zmaj, marko. All 21 panel members answered.
 - Digest: `proposals/repo-review-2-digest.md`. Approval list: `proposals/repo-review-2-final.md` (G1–G21 to borrow, Q6–Q16 decisions).
 - Strongest signals: undo (8 members); typo guard so one keystroke that makes another valid form is wrong (7); contrast notes written per UL, not translated (5); 4 experts challenge English content in v1 (UI strings in both stays).
 - Challenges to earlier decisions: "I don't know" neutral (SLA), self-rated production cards (SLA), "Your words" colours fail for colour-blind users (UX, contrast 1.10 verified by me), verb trio comunicare is irregular in spelling (ITA).
 - I measured `--soil` on `--yellow-soft` at 3.89 (fails 4.5), so I corrected the UX agent's flag proposal in Q11.
+- Edvard decided Q6–Q16 the same evening (see long memory). Open: approval of G4, G5, G9, G10, G12–G21; the "Your words" design (Q10): panel merged into `proposals/your-words-design.md`, decisions W1–W5 waiting. Consensus: groups by FSRS stability (not daily recall chance), no red or "trouble" group, SVG fill icons, met = first graded answer.
 
 ## Open now
 - Decided late on 2026-12-05: "I don't know" (due within 1–3 days), lessons of about 8 minutes with an ET per activity, and the GitHub repo.

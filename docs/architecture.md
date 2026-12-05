@@ -34,7 +34,16 @@ Technical companion to `project-overview.md`. The product plan lives in the over
      - TL is fixed to Italian for now, but stored as a setting so more TLs can be added later.
      - Starting ULs: English and Swedish.
    - This settles the earlier question: **explanations follow the UL.**
-   - Content therefore needs UL fields per language, e.g. `translation: {sv: …, en: …}`, and the validator flags a missing UL.
+   - Content therefore needs UL fields per language, e.g. `translation: {sv: …, en: …}`.
+   - **v1 content is Swedish only (decided 2026-12-05, panel Q6).**
+     - The schema has an `en` field from day one, but it stays empty for now.
+     - The validator *requires* `sv` and ignores a missing `en`.
+     - If the user picks English, the menus and buttons are in English, while content (glosses, explanations, questions) falls back to Swedish.
+     - English may become the default later; adding it is then writing work, not code work.
+   - **Contrast and trap notes are written separately for each UL, never translated (decided 2026-12-05, panel G3).**
+     - Each note has its own ID and a tag for the ULs it applies to, e.g. `misleads: [sv]`.
+     - A Swedish note (fönster/finestra) is simply not shown to an English user. Later, English users get their own traps (*sono bene*, *parenti* ≠ parents).
+     - Nothing is ever matched by position in a list; always by ID.
    - Proposed tool: i18next / react-i18next (believed MIT; license to be checked).
 
 ## 3. Content
@@ -51,12 +60,25 @@ Lesson (one theme or area, e.g. "at the bar")
   ├─ 1–2 short story chapters, each followed by exercises:
   │    grammar (e.g. verb trio), speaking, writing, multiple choice, listening
   │    → automatically checked
-  └─ Vocabulary round at the end:
-       prompt → hidden translation → "Reveal" → user rates themself
-       (Again / Hard / Good / Easy) → FSRS
-       → self-evaluated
+  ├─ Vocabulary round:
+  │    prompt → hidden translation → "Reveal" → user rates themself
+  │    (Again / Hard / Good / Easy) → FSRS
+  │    → self-evaluated
+  └─ "Dessert" at the very end (decided 2026-12-05):
+       a fun fact or a quote, as in Frantastique. No rating.
+       (Film or song clips: long-term, rights needed.)
 ```
 Self-evaluation is used where the app can't check reliably (vocabulary reveal, speaking). Everything else is checked automatically.
+
+**Self-evaluation stays for vocabulary, both directions (decided 2026-12-05, panel Q9).**
+- The panel's researcher warned that self-ratings can overstate what you know.
+- Edvard's reason for keeping them: the same words are also checked automatically in the exercises, which acts as an outside check.
+- Every rating is logged with its source (`auto` or `self`), so the two can be compared later.
+
+**Read-along and listening (panel G6, G7, 2026-12-05):**
+- Stories can be read aloud by TTS one sentence at a time, with the current sentence highlighted, a speed control and an optional unscored "say it along" step. Word-by-word highlighting waits for v2.
+- Double-consonant listening (*caro/carro*, *sono/sonno*): one or two items per lesson, plus dictation of a sentence from the story. Only if the phone voice makes the difference clearly audible (speech test page).
+- Free browser voices for testing. Any voice choice for a public app is decided before launch.
 
 ## 5. Answer checking
 Steps: trim → normalise Unicode and whitespace → lowercase → remove harmless punctuation → exact compare → "also accepted" list → edit distance for small typos.
@@ -73,6 +95,12 @@ The correct form is always shown, and the result always says why.
 | Meaning-changing: the accent separates two words | e/è, da/dà, si/sì, la/là, ne/né, se/sé | **Hard** | flagged, with the two meanings |
 | Wrong accent direction | verrá → verrà | treated as mild → **Good** | flagged |
 
+**Typo guard (decided 2026-12-05, panel G2):**
+- A one-keystroke typo, including two swapped letters, gives "almost right", rated Good and flagged.
+- Not when the typo produces another valid Italian word or form (*parlo/parla*, *gatto/gatti*, *anno/ano*). That is `wrong`, with feedback on the form.
+- Single vs double consonant (*fato/fatto*, *caro/carro*) is a protected pair, handled like the meaning-changing accents: rated Hard and flagged.
+- This needs a list of all word forms per item, generated from the content and conjugation data.
+
 No synonyms are accepted until a reviewed "also accepted" list exists. The "I was right" button overrules the checker, is logged, and flags the item for a content fix.
 
 **"I don't know" (decided 2026-12-05): neutral, but it brings the item back soon.**
@@ -81,6 +109,17 @@ No synonyms are accepted until a reviewed "also accepted" list exists. The "I wa
 - A new item does not stay "new"; it gets scheduled into that 1–3-day window.
 - Every press is logged as a `dont-know` event.
 - Known risk: it can be used to dodge "Again". Check in the log how often a "don't know" is followed by a correct answer.
+- **Re-confirmed 2026-12-05 (panel Q8):** stays neutral, also for cards already learned. After 4 weeks of use, check in the log how often it hits learned cards. Because the log is the master record, a later change can be replayed over the full history.
+
+**Undo (decided 2026-12-05, panel G1):**
+- One tap undoes the last answer. An `undo` event cancels it in the log; nothing is deleted, and FSRS state is recomputed.
+- Only the last answer in the current session can be undone. Every undo is logged, so the undo rate can be checked.
+
+**Repeating mistakes across sessions: one scheduler (decided 2026-12-05, panel Q7):**
+- A wrongly answered grammar or sentence exercise becomes an FSRS item for its grammar point.
+- The repeat uses a different sentence with the same grammar tag, so the learner can't just memorise the answer.
+- Words are excluded, since FSRS already schedules them.
+- These repeats count against the review cap (R7). There is no second scheduler next to FSRS.
 
 **Word lookups (decided 2026-12-05):**
 - In stories, tappable words have a soft-coloured **dashed underline**. Tapping one shows the 1–2 most common meanings in a bar at the bottom.
@@ -102,12 +141,16 @@ No synonyms are accepted until a reviewed "also accepted" list exists. The "I wa
 ## 6. Data: the event log is the master record
 - **Event (append-only):**
   - ids: `eventId`, `installId`, `schemaVersion`, `contentVersion`
-  - `timestamp` and `type`, where type is one of `app-opened`, `session-started`, `session-finished`, `session-abandoned`, `answer`, `flag`, `override` or `export`
+  - `timestamp` and `type`, where type is one of `app-opened`, `session-started`, `session-finished`, `session-abandoned`, `answer`, `dont-know`, `lookup`, `exposure`, `undo`, `flag`, `override` or `export`
   - for answers: `itemId`, `exerciseId`, `skill`, `answer`, `result`, `rating`, `responseTimeMs` and `mode` (focus/chill)
 - **ItemState:** the FSRS card state **per item × direction**: `recognise` (it → sv) and `produce` (sv → it), decided 2026-12-05. The produce card is created once the recognise card is stable; "known" counts the produce state.
 - **"Your words" list (v1):**
-  - Each word shows a colour from `--red` (weak) through `--yellow` to `--green-mid` (strong); unseen and new words are `--sky-deep`.
-  - Each word also has a text label or symbol, so colour is never the only signal.
+  - **[SUPERSEDED 2026-12-05, see below]** Each word shows a colour from `--red` (weak) through `--yellow` to `--green-mid` (strong); unseen and new words are `--sky-deep`. Each word also has a text label or symbol, so colour is never the only signal.
+  - **Revised 2026-12-05 (panel Q10, Edvard: combine all three fixes; panel design for approval in `proposals/your-words-design.md`):**
+    - (a) Strength follows the **production** state; words only recognised get a "recognised" label.
+    - (b) Strength is shown as a fill icon (◯ ◔ ◑ ●), with words grouped under state headings; colour only decorates. Reason: `--red` vs `--green-mid` measures 1.10, so red-green colour-blind users can't tell them apart.
+    - (c) Only words the learner has met are listed, plus one line such as "480 still ahead", instead of a wall of unseen words.
+- **Backups (panel G11, 2026-12-05):** a snapshot inside the app before every migration (keep the last 5), and a "Back up now" button that sends a JSON file through Android's share menu. Settings shows the date of the last backup and never nags.
 - **ItemState details:** the FSRS card state for each item. It is a cache that can always be **recomputed from the log**.
 - **LearnerSettings:** source and target language, font size, speech rate, mic consent, mode.
 - **Export/import:** the full log as JSON, always free. An Anki export comes later.
@@ -186,7 +229,7 @@ Because the log is the master record, any rule (answer strength, Focus/Chill wei
 | links and accent | `--green-mid` |
 | correct | `--green-mid` |
 | wrong | `--red` |
-| flag (e.g. missing accent) | `--yellow` |
+| flag (e.g. missing accent) | `--yellow-soft` box, `--text` text (11.1), ⚑ icon in `--soil` (3.89 on yellow-soft, enough for an icon). Chosen by Claude 2026-12-05 (panel Q11); Edvard may change it. Plain `--yellow` on paper is 2.11 and fails. |
 | tap-word dashed underline | `--sky-deep` |
 | word popup | `--sky-pale` background |
 | fun-fact box | `--yellow-soft` background |
