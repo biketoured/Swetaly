@@ -1,19 +1,16 @@
-# A1 word list. DRAFT 2026-12-05, written by Claude. Needs native review.
-# target: true  = taught in a lesson and enters FSRS (shown in "Dina ord")
-# target: false = support word: glossed when tapped, not added to the list
-# conj: are     = regular -are verb; the build generates the six present forms
+# A1 dictionary. DRAFT, written by Claude; needs native review.
+# This is a plain dictionary: whether a word is NEW or KNOWN is decided per lesson (new_words / known_words).
+# conj: are = regular -are verb; the build generates the six present forms.
+# Nouns: article + noun, Swedish gloss in definite form (decided W5: "il libro – boken").
 
 words:
-  # ---- L001 target words ----
   - id: w-caffe
     it: "il caffè"
     pos: noun
     gender: m
     forms: ["caffè"]
-    sv: "kaffet"
+    sv: "kaffet; espresson"
     en: ""
-    lesson: L001
-    target: true
 
   - id: w-latte
     it: "il latte"
@@ -22,13 +19,11 @@ words:
     forms: ["latte"]
     sv: "mjölken"
     en: ""
-    lesson: L001
-    target: true
     notes:
       - id: n-latte
         type: trap
         misleads: [sv, en]
-        sv: "Latte betyder mjölk. Beställer du \"un latte\" i Italien får du ett glas mjölk. Kaffe med mycket mjölk heter caffellatte eller cappuccino."
+        sv: "Latte betyder mjölk. Beställer du \"un latte\" i Italien kan du få ett glas mjölk. Kaffe med mycket mjölk heter caffellatte eller cappuccino, och \"un caffè\" är en espresso."
         en: ""
 
   - id: w-bar
@@ -38,13 +33,11 @@ words:
     forms: ["bar"]
     sv: "baren"
     en: ""
-    lesson: L001
-    target: true
     notes:
       - id: n-bar
         type: contrast
         misleads: [sv]
-        sv: "En italiensk bar är mest ett kafé: man dricker kaffe, ofta stående vid disken, och äter en bulle. Alkohol finns, men det är inte en krog."
+        sv: "En italiensk bar är mest ett kafé: man dricker kaffe, ofta stående vid disken, och äter en brioche eller en bit focaccia. Alkohol finns, men det är inte en krog."
         en: ""
 
   - id: w-bicchiere
@@ -54,8 +47,6 @@ words:
     forms: ["bicchiere"]
     sv: "glaset"
     en: ""
-    lesson: L001
-    target: true
 
   - id: w-cappuccino
     it: "il cappuccino"
@@ -64,8 +55,6 @@ words:
     forms: ["cappuccino"]
     sv: "cappuccinon"
     en: ""
-    lesson: L001
-    target: true
 
   - id: w-buongiorno
     it: "buongiorno"
@@ -73,8 +62,6 @@ words:
     forms: ["buongiorno"]
     sv: "god morgon, goddag"
     en: ""
-    lesson: L001
-    target: true
 
   - id: w-per-favore
     it: "per favore"
@@ -82,13 +69,11 @@ words:
     forms: ["per favore"]
     sv: "tack (när man ber om något), snälla"
     en: ""
-    lesson: L001
-    target: true
     notes:
       - id: n-tack
         type: contrast
         misleads: [sv]
-        sv: "Svenskans \"tack\" blir två ord på italienska. När du ber om något: per favore (\"En kaffe, tack\" = Un caffè, per favore). När du har fått något: grazie."
+        sv: "Svenskans \"tack\" blir ofta två ord på italienska: per favore när du ber om något, grazie när du har fått det. På baren säger många också \"Un caffè, grazie\" redan när de beställer."
         en: ""
 
   - id: w-grazie
@@ -97,8 +82,13 @@ words:
     forms: ["grazie"]
     sv: "tack"
     en: ""
-    lesson: L001
-    target: true
+
+  - id: w-prego
+    it: "prego"
+    pos: phrase
+    forms: ["prego"]
+    sv: "varsågod; ingen orsak"
+    en: ""
 
   - id: w-si
     it: "sì"
@@ -106,13 +96,11 @@ words:
     forms: ["sì"]
     sv: "ja"
     en: ""
-    lesson: L001
-    target: true
     notes:
       - id: n-si-accent
         type: trap
         misleads: [sv, en]
-        sv: "Sì (ja) har accent. Utan accent är si ett annat ord (sig, man). Appen godtar si men flaggar det."
+        sv: "Sì (ja) har accent. Utan accent är si ett annat ord (sig, man: si chiama = hen heter). Appen godtar si men flaggar det."
         en: ""
 
   - id: w-no
@@ -121,8 +109,6 @@ words:
     forms: ["no"]
     sv: "nej"
     en: ""
-    lesson: L001
-    target: true
 
   - id: w-mi-chiamo
     it: "mi chiamo"
@@ -130,8 +116,6 @@ words:
     forms: ["mi chiamo"]
     sv: "jag heter"
     en: ""
-    lesson: L001
-    target: true
 
   - id: w-un-po
     it: "un po'"
@@ -139,8 +123,6 @@ words:
     forms: ["un po'"]
     sv: "lite"
     en: ""
-    lesson: L001
-    target: true
     notes:
       - id: n-po-apostrophe
         type: trap
@@ -154,8 +136,6 @@ words:
     conj: are
     sv: "att tala, att prata"
     en: ""
-    lesson: L001
-    target: true
 
   - id: w-abitare
     it: "abitare"
@@ -163,8 +143,6 @@ words:
     conj: are
     sv: "att bo"
     en: ""
-    lesson: L001
-    target: true
 
   - id: w-lavorare
     it: "lavorare"
@@ -172,32 +150,30 @@ words:
     conj: are
     sv: "att arbeta, att jobba"
     en: ""
-    lesson: L001
-    target: true
 
-  # ---- L001 support words (glossed, not taught yet) ----
-  - {id: w-un,        it: "un",        pos: article, forms: ["un"],        sv: "en, ett",            en: "", target: false}
-  - {id: w-il,        it: "il",        pos: article, forms: ["il"],        sv: "den, det (-en, -et)", en: "", target: false}
-  - {id: w-cosa,      it: "cosa",      pos: pronoun, forms: ["cosa"],      sv: "vad",                en: "", target: false}
-  - {id: w-prendere,  it: "prendere",  pos: verb,    forms: ["prende"],    sv: "att ta",             en: "", target: false}
-  - {id: w-ecco,      it: "ecco",      pos: phrase,  forms: ["ecco"],      sv: "här är, varsågod",   en: "", target: false}
-  - {id: w-ma,        it: "ma",        pos: conj,    forms: ["ma"],        sv: "men",                en: "", target: false}
-  - {id: w-questo,    it: "questo",    pos: pronoun, forms: ["questo"],    sv: "den här, det här",   en: "", target: false}
-  - {id: w-essere,    it: "essere",    pos: verb,    forms: ["sono", "sei", "è", "siamo", "siete"], sv: "att vara", en: "", target: false}
-  - {id: w-di,        it: "di",        pos: prep,    forms: ["di"],        sv: "av",                 en: "", target: false}
-  - {id: w-con,       it: "con",       pos: prep,    forms: ["con"],       sv: "med",                en: "", target: false}
-  - {id: w-lei,       it: "Lei",       pos: pronoun, forms: ["Lei"],       sv: "du, ni (artigt)",    en: "", target: false}
-  - {id: w-non,       it: "non",       pos: adverb,  forms: ["non"],       sv: "inte",               en: "", target: false}
-  - {id: w-italiano,  it: "italiano",  pos: adj,     forms: ["italiano", "italiana"], sv: "italiensk; italienska (språket)", en: "", target: false}
-  - {id: w-vero,      it: "vero",      pos: adj,     forms: ["vero"],      sv: "sann; …, eller hur?", en: "", target: false}
-  - {id: w-svedese,   it: "svedese",   pos: adj,     forms: ["svedese"],   sv: "svensk",             en: "", target: false}
-  - {id: w-piacere,   it: "piacere",   pos: phrase,  forms: ["piacere"],   sv: "trevligt (att träffas)", en: "", target: false}
-  - {id: w-io,        it: "io",        pos: pronoun, forms: ["io"],        sv: "jag",                en: "", target: false}
-  - {id: w-qui,       it: "qui",       pos: adverb,  forms: ["qui"],       sv: "här",                en: "", target: false}
-  - {id: w-a,         it: "a",         pos: prep,    forms: ["a"],         sv: "i, till",            en: "", target: false}
-  - {id: w-molto,     it: "molto",     pos: adverb,  forms: ["molto"],     sv: "mycket",             en: "", target: false}
-  - {id: w-bene,      it: "bene",      pos: adverb,  forms: ["bene"],      sv: "bra",                en: "", target: false}
-  - {id: w-male,      it: "male",      pos: adverb,  forms: ["male"],      sv: "dåligt",             en: "", target: false}
-  - {id: w-benvenuto, it: "benvenuto", pos: adj,     forms: ["benvenuto"], sv: "välkommen",          en: "", target: false}
-  - {id: w-e,         it: "e",         pos: conj,    forms: ["e"],         sv: "och",                en: "", target: false}   # not è (= är): accent pair
-  - {id: w-ah,        it: "ah",        pos: interj,  forms: ["ah"],        sv: "jaha, ah",           en: "", target: false}
+  # ---- small words (pos tells the validator they are grammar words) ----
+  - {id: w-un,        it: "un",        pos: article, forms: ["un"],        sv: "en, ett",                 en: ""}
+  - {id: w-il,        it: "il",        pos: article, forms: ["il"],        sv: "den, det (-en, -et)",     en: ""}
+  - {id: w-cosa,      it: "cosa",      pos: pronoun, forms: ["cosa"],      sv: "vad",                     en: ""}
+  - {id: w-prendere,  it: "prendere",  pos: verb,    forms: ["prende"],    sv: "att ta; beställa (på bar)", en: ""}
+  - {id: w-ecco,      it: "ecco",      pos: phrase,  forms: ["ecco"],      sv: "här är, varsågod",        en: ""}
+  - {id: w-ma,        it: "ma",        pos: conj,    forms: ["ma"],        sv: "men",                     en: ""}
+  - {id: w-e,         it: "e",         pos: conj,    forms: ["e"],         sv: "och",                     en: ""}   # not è (= är): accent pair
+  - {id: w-questo,    it: "questo",    pos: pronoun, forms: ["questo"],    sv: "den här, det här",        en: ""}
+  - {id: w-essere,    it: "essere",    pos: verb,    forms: ["sono", "sei", "è", "siamo", "siete"], sv: "att vara", en: ""}
+  - {id: w-di,        it: "di",        pos: prep,    forms: ["di"],        sv: "av; ofta oöversatt: un bicchiere di latte = ett glas mjölk", en: ""}
+  - {id: w-con,       it: "con",       pos: prep,    forms: ["con"],       sv: "med",                     en: ""}
+  - {id: w-lei,       it: "Lei",       pos: pronoun, forms: ["Lei"],       sv: "du, ni (artigt)",         en: ""}
+  - {id: w-non,       it: "non",       pos: adverb,  forms: ["non"],       sv: "inte",                    en: ""}
+  - {id: w-italiano,  it: "italiano",  pos: adj,     forms: ["italiano", "italiana"], sv: "italiensk; italienare; italienska (språket)", en: ""}
+  - {id: w-vero,      it: "vero",      pos: adj,     forms: ["vero"],      sv: "sann; …, eller hur?",     en: ""}
+  - {id: w-svedese,   it: "svedese",   pos: adj,     forms: ["svedese"],   sv: "svensk",                  en: ""}
+  - {id: w-piacere,   it: "piacere",   pos: phrase,  forms: ["piacere"],   sv: "trevligt (att träffas)",  en: ""}
+  - {id: w-io,        it: "io",        pos: pronoun, forms: ["io"],        sv: "jag",                     en: ""}
+  - {id: w-qui,       it: "qui",       pos: adverb,  forms: ["qui"],       sv: "här",                     en: ""}
+  - {id: w-a,         it: "a",         pos: prep,    forms: ["a"],         sv: "i, till (a + stad: a Roma)", en: ""}
+  - {id: w-molto,     it: "molto",     pos: adverb,  forms: ["molto"],     sv: "mycket",                  en: ""}
+  - {id: w-bene,      it: "bene",      pos: adverb,  forms: ["bene"],      sv: "bra",                     en: ""}
+  - {id: w-male,      it: "male",      pos: adverb,  forms: ["male"],      sv: "dåligt",                  en: ""}
+  - {id: w-benvenuto, it: "benvenuto", pos: adj,     forms: ["benvenuto"], sv: "välkommen",               en: ""}
+  - {id: w-ah,        it: "ah",        pos: interj,  forms: ["ah"],        sv: "jaha, ah",                en: ""}

@@ -5,7 +5,7 @@ facts:
   - id: d-cappuccino-name
     lesson: L001
     status: draft
-    source: "TO VERIFY: an etymological dictionary, e.g. Treccani, entry 'cappuccino'"
+    source: "Merriam-Webster (where do we get cappuccino from), Geopop, Wikipedia: checked by the story editor 2026-12-05; a native/dictionary check still open"
     licenseStatus: own-text
-    sv: "Cappuccino är uppkallad efter kapucinermunkarna. Deras bruna kåpor hade en luva, cappuccio, och kaffet med mjölkskum har ungefär samma färg."
+    sv: "Kapucinermunkarna fick sitt namn av luvan på kåpan, cappuccio. Drycken är troligen uppkallad efter kåpans bruna färg, men ingen vet säkert."
     en: ""

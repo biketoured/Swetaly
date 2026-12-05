@@ -1,0 +1,21 @@
+# Specials: small, customised grammar snippets that don't need a whole grammar point.
+# Prefix s-. Written per UL, never translated (misleads: [sv] = only shown to Swedish users).
+
+specials:
+  - id: s-lei-formal
+    misleads: [sv]
+    title: {sv: "Lei – artigt du", en: ""}
+    sv: "Lei (ofta med stort L i skrift) är ett artigt \"du\". Verbet står i samma form som för han/hon: Lei parla = du pratar (artigt). Säg Lei till främlingar, i butiker och på baren; tu till vänner och familj. Till en man: Lei è italiano; till en kvinna: Lei è italiana."
+    en: ""
+    examples:
+      - {it: "Lei parla molto bene!", sv: "Du pratar jättebra! (artigt)"}
+      - {it: "Lei non è italiano, vero?", sv: "Du är inte italienare, va?"}
+
+  - id: s-a-in-places
+    misleads: [sv, en]
+    title: {sv: "a eller in med platser", en: ""}
+    sv: "Städer tar a, länder och regioner tar in: abito a Camogli, abito in Svezia, in Liguria."
+    en: ""
+    examples:
+      - {it: "Abito a Stoccolma.", sv: "Jag bor i Stockholm."}
+      - {it: "Abito in Svezia.", sv: "Jag bor i Sverige."}

@@ -1,5 +1,7 @@
 # Words Swedes already know: who decides, and what a mark does (2026-12-05)
 
+> **Status 2026-12-05: dropped by Edvard after reading the panel** ("it would just confuse; let's keep all"). Replaced by per-lesson `known_words` (words spelled the same in Swedish, e.g. il bar, il cappuccino). K1–K5 are not needed.
+
 - **Edvard's idea:** words most Swedes already know are not drilled as new words. They still appear in stories in all their forms, and are glossed on tap.
 - **Who answered:** 5 experts (SLA, Italian teacher, UX, PM, devil's advocate) and 5 personas (Linnea, Marco, Jonas, Peter, Bengt). The personas are AI role-play, not user data.
 - **The list:** `frequent-words.md`.

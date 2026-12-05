@@ -25,10 +25,10 @@ blocks:
     sv: "På svenska heter det \"pratar\" oavsett vem: jag pratar, vi pratar. På italienska visar ändelsen vem det gäller, så ordet \"io\" (jag) behövs oftast inte: Parlo = jag pratar."
     en: ""
 
-  - id: n-lei-formal
-    type: contrast
+  - id: n-are-stress
+    type: tip
     misleads: [sv]
-    sv: "Lei (med stort L) är ett artigt \"du\". Verbet står i samma form som för han/hon: Lei parla = du pratar (artigt). Säg Lei till främlingar, i butiker och på baren; tu till vänner och familj."
+    sv: "Betoningen i loro-formen ligger långt fram: PAR-la-no, LA-vo-ra-no. Och i io-formen av abitare: À-bi-to, inte a-BI-to."
     en: ""
 
   - id: n-are-spelling

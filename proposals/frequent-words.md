@@ -1,6 +1,8 @@
 # The most frequent Italian words: combined list (2026-12-05)
 
-**Mark each word Swedes already know with x: `- [x]`** (to be confirmed with Edvard).
+> **Status 2026-12-05: Edvard dropped the "known words" idea for A1: all words are kept.** This list stays as a reference for choosing A1 words. It may be reused at A2, where words the learner should know could be reduced. Edvard edited "o" to "eller, antingen".
+
+**Mark each word Swedes already know with x: `- []`** (to be confirmed with Edvard).
 
 ## How this list was made
 - **Two sources, both downloaded and counted by Claude on 2026-12-05:**
@@ -15,217 +17,217 @@
 - **Licenses:** both lists are only used to *choose* words. We don't copy them into the app, and the glosses are our own.
 
 ## Part 1: frequent in both spoken and general Italian (134)
-- [ ] 1. **e**: och  ·  tal 1 · allmänt 2
-- [ ] 2. **di**: av, från (di + il = del, della …)  ·  tal 4 · allmänt 1
-- [ ] 3. **che**: att, som, vad  ·  tal 3 · allmänt 3
-- [ ] 4. **il, lo, la, l', i, gli, le**: den/det (bestämd artikel: -en, -et, -na)  ·  tal 5 · allmänt 4
-- [ ] 5. **non**: inte  ·  tal 2 · allmänt 7
-- [ ] 6. **a**: till, i, på (a + il = al, alla …)  ·  tal 7 · allmänt 5
-- [ ] 7. **un, una, uno**: en, ett  ·  tal 6 · allmänt 8
-- [ ] 8. **in**: i, in i (in + il = nel …)  ·  tal 10 · allmänt 6
-- [ ] 9. **per**: för, genom  ·  tal 8 · allmänt 9
-- [ ] 10. **essere**: att vara  ·  tal 9 · allmänt 10
-- [ ] 11. **si**: sig, man  ·  tal 13 · allmänt 11
-- [ ] 12. **avere**: att ha  ·  tal 12 · allmänt 15
-- [ ] 13. **con**: med  ·  tal 16 · allmänt 12
-- [ ] 14. **ma**: men  ·  tal 14 · allmänt 14
-- [ ] 15. **mi**: mig, mej  ·  tal 11 · allmänt 19
-- [ ] 16. **da**: från, hos, sedan (da + il = dal …)  ·  tal 20 · allmänt 13
-- [ ] 17. **se**: om (villkor)  ·  tal 19 · allmänt 18
-- [ ] 18. **come**: hur, som  ·  tal 21 · allmänt 16
-- [ ] 19. **ti**: dig, dej  ·  tal 18 · allmänt 27
-- [ ] 20. **ci**: oss; där  ·  tal 23 · allmänt 23
-- [ ] 21. **cosa**: sak; vad  ·  tal 15 · allmänt 31
-- [ ] 22. **questo**: den här, det här  ·  tal 24 · allmänt 22
-- [ ] 23. **io**: jag  ·  tal 22 · allmänt 26
-- [ ] 24. **solo**: bara; ensam  ·  tal 28 · allmänt 25
-- [ ] 25. **tutto**: allt, alla, hela  ·  tal 31 · allmänt 30
-- [ ] 26. **quando**: när  ·  tal 35 · allmänt 29
-- [ ] 27. **o**: eller  ·  tal 45 · allmänt 21
-- [ ] 28. **anche**: också  ·  tal 46 · allmänt 20
-- [ ] 29. **fare**: att göra  ·  tal 33 · allmänt 33
-- [ ] 30. **più**: mer, mest; (non … più) inte längre  ·  tal 51 · allmänt 17
-- [ ] 31. **me**: mig (betonat)  ·  tal 30 · allmänt 47
-- [ ] 32. **no**: nej  ·  tal 17 · allmänt 62
-- [ ] 33. **perché**: varför; därför att  ·  tal 42 · allmänt 38
-- [ ] 34. **ne**: av det, av dem, om det  ·  tal 39 · allmänt 43
-- [ ] 35. **mio**: min, mitt  ·  tal 29 · allmänt 56
-- [ ] 36. **quello**: den där, det där  ·  tal 43 · allmänt 45
-- [ ] 37. **su**: på, om (su + il = sul …)  ·  tal 66 · allmänt 24
-- [ ] 38. **prima**: före, förut, först  ·  tal 57 · allmänt 34
-- [ ] 39. **bene**: bra  ·  tal 25 · allmänt 67
-- [ ] 40. **ora**: nu; timme  ·  tal 37 · allmänt 55
-- [ ] 41. **suo**: hans, hennes, sin  ·  tal 58 · allmänt 35
-- [ ] 42. **chi**: vem  ·  tal 48 · allmänt 48
-- [ ] 43. **mai**: aldrig; någonsin  ·  tal 44 · allmänt 52
-- [ ] 44. **molto**: mycket  ·  tal 50 · allmänt 50
-- [ ] 45. **qui**: här  ·  tal 26 · allmänt 75
-- [ ] 46. **così**: så  ·  tal 61 · allmänt 41
-- [ ] 47. **tu**: du  ·  tal 27 · allmänt 80
-- [ ] 48. **te**: dig (betonat)  ·  tal 32 · allmänt 77
-- [ ] 49. **due, tre**: två, tre  ·  tal 69 · allmänt 40
-- [ ] 50. **loro**: de; deras  ·  tal 74 · allmänt 36
-- [ ] 51. **ancora**: ännu, igen  ·  tal 63 · allmänt 49
-- [ ] 52. **potere**: att kunna, få  ·  tal 56 · allmänt 57
-- [ ] 53. **grazie**: tack  ·  tal 47 · allmänt 68
-- [ ] 54. **cui**: vilken, som  ·  tal 88 · allmänt 28
-- [ ] 55. **sempre**: alltid  ·  tal 71 · allmänt 46
-- [ ] 56. **dire**: att säga  ·  tal 40 · allmänt 79
-- [ ] 57. **stare**: att må, vara, stå  ·  tal 49 · allmänt 76
-- [ ] 58. **dove**: var, vart  ·  tal 65 · allmänt 60
-- [ ] 59. **poi**: sedan  ·  tal 81 · allmänt 44
-- [ ] 60. **altro**: annan, andra  ·  tal 72 · allmänt 54
-- [ ] 61. **parte**: delen  ·  tal 89 · allmänt 37
-- [ ] 62. **anno**: året  ·  tal 87 · allmänt 39
-- [ ] 63. **quindi**: alltså, så  ·  tal 70 · allmänt 64
-- [ ] 64. **lui**: han  ·  tal 54 · allmänt 83
-- [ ] 65. **casa**: huset, hemmet  ·  tal 64 · allmänt 73
-- [ ] 66. **dopo**: efter  ·  tal 97 · allmänt 42
-- [ ] 67. **noi**: vi  ·  tal 68 · allmänt 71
-- [ ] 68. **tempo**: tiden; vädret  ·  tal 80 · allmänt 59
-- [ ] 69. **quanto**: hur mycket, så mycket som  ·  tal 85 · allmänt 58
-- [ ] 70. **andare**: att gå, åka  ·  tal 41 · allmänt 103
-- [ ] 71. **proprio**: precis, verkligen; egen  ·  tal 78 · allmänt 66
-- [ ] 72. **sapere**: att veta, kunna  ·  tal 34 · allmänt 111
-- [ ] 73. **vita**: livet  ·  tal 84 · allmänt 61
-- [ ] 74. **tra**: mellan, om (tid)  ·  tal 119 · allmänt 32
-- [ ] 75. **vi**: er  ·  tal 82 · allmänt 72
-- [ ] 76. **tuo**: din, ditt  ·  tal 53 · allmänt 102
-- [ ] 77. **lavoro**: arbetet, jobbet  ·  tal 92 · allmänt 69
-- [ ] 78. **senza**: utan  ·  tal 113 · allmänt 51
-- [ ] 79. **ogni**: varje  ·  tal 111 · allmänt 53
-- [ ] 80. **già**: redan  ·  tal 102 · allmänt 63
-- [ ] 81. **li**: dem (li vedo = jag ser dem)  ·  tal 77 · allmänt 90
-- [ ] 82. **poco**: lite (un po' = lite)  ·  tal 73 · allmänt 97
-- [ ] 83. **volta**: gången  ·  tal 96 · allmänt 78
-- [ ] 84. **allora**: då, så  ·  tal 55 · allmänt 123
-- [ ] 85. **qualcosa**: något  ·  tal 60 · allmänt 118
-- [ ] 86. **lei / Lei**: hon; du (artigt)  ·  tal 38 · allmänt 141
-- [ ] 87. **modo**: sättet  ·  tal 112 · allmänt 70
-- [ ] 88. **sì**: ja  ·  tal 36 · allmänt 147
-- [ ] 89. **niente**: ingenting  ·  tal 59 · allmänt 127
-- [ ] 90. **dovere**: att behöva, måste  ·  tal 75 · allmänt 114
-- [ ] 91. **vero**: sann  ·  tal 67 · allmänt 122
-- [ ] 92. **forse**: kanske  ·  tal 76 · allmänt 115
-- [ ] 93. **giorno**: dagen  ·  tal 110 · allmänt 81
-- [ ] 94. **via**: gatan, vägen; bort  ·  tal 106 · allmänt 85
-- [ ] 95. **volere**: att vilja  ·  tal 52 · allmänt 143
-- [ ] 96. **vedere**: att se  ·  tal 90 · allmänt 107
-- [ ] 97. **davvero**: verkligen  ·  tal 62 · allmänt 137
-- [ ] 98. **persona**: personen  ·  tal 132 · allmänt 74
-- [ ] 99. **qualche**: några, någon  ·  tal 114 · allmänt 98
-- [ ] 100. **meglio**: bättre  ·  tal 108 · allmänt 106
-- [ ] 101. **fuori**: ute, utanför  ·  tal 86 · allmänt 130
-- [ ] 102. **nuovo**: ny  ·  tal 122 · allmänt 95
-- [ ] 103. **tanto**: så mycket  ·  tal 125 · allmänt 93
-- [ ] 104. **grande**: stor  ·  tal 136 · allmänt 86
-- [ ] 105. **voi**: ni  ·  tal 93 · allmänt 132
-- [ ] 106. **qualcuno**: någon  ·  tal 91 · allmänt 135
-- [ ] 107. **certo**: säker; visst  ·  tal 79 · allmänt 148
-- [ ] 108. **sembrare**: att verka  ·  tal 109 · allmänt 119
-- [ ] 109. **oggi**: i dag  ·  tal 140 · allmänt 92
-- [ ] 110. **posto**: platsen  ·  tal 104 · allmänt 128
-- [ ] 111. **mondo**: världen  ·  tal 156 · allmänt 82
-- [ ] 112. **caso**: fallet  ·  tal 151 · allmänt 89
-- [ ] 113. **credere**: att tro  ·  tal 83 · allmänt 158
-- [ ] 114. **troppo**: för mycket  ·  tal 121 · allmänt 121
-- [ ] 115. **nessuno**: ingen  ·  tal 105 · allmänt 138
-- [ ] 116. **momento**: ögonblicket  ·  tal 130 · allmänt 113
-- [ ] 117. **venire**: att komma  ·  tal 147 · allmänt 100
-- [ ] 118. **stesso**: samma, själv  ·  tal 164 · allmänt 84
-- [ ] 119. **nostro**: vår, vårt  ·  tal 133 · allmänt 117
-- [ ] 120. **uomo**: mannen, människan  ·  tal 99 · allmänt 152
-- [ ] 121. **adesso**: nu  ·  tal 98 · allmänt 167
-- [ ] 122. **male**: dåligt; ont  ·  tal 123 · allmänt 144
-- [ ] 123. **bisogno**: behovet (ho bisogno = jag behöver)  ·  tal 101 · allmänt 168
-- [ ] 124. **gente**: folk, människor (grammatiskt singular)  ·  tal 145 · allmänt 125
-- [ ] 125. **tipo**: typen; typ  ·  tal 134 · allmänt 136
-- [ ] 126. **ecco**: här är, varsågod  ·  tal 117 · allmänt 160
-- [ ] 127. **sotto**: under  ·  tal 171 · allmänt 112
-- [ ] 128. **nome**: namnet  ·  tal 154 · allmänt 131
-- [ ] 129. **insieme**: tillsammans  ·  tal 161 · allmänt 133
-- [ ] 130. **problema**: problemet  ·  tal 155 · allmänt 156
-- [ ] 131. **nulla**: ingenting  ·  tal 158 · allmänt 154
-- [ ] 132. **famiglia**: familjen  ·  tal 163 · allmänt 153
-- [ ] 133. **donna**: kvinnan  ·  tal 159 · allmänt 162
-- [ ] 134. **dare**: att ge  ·  tal 172 · allmänt 150
+- [] 1. **e**: och  ·  tal 1 · allmänt 2
+- [] 2. **di**: av, från (di + il = del, della …)  ·  tal 4 · allmänt 1
+- [] 3. **che**: att, som, vad  ·  tal 3 · allmänt 3
+- [] 4. **il, lo, la, l', i, gli, le**: den/det (bestämd artikel: -en, -et, -na)  ·  tal 5 · allmänt 4
+- [] 5. **non**: inte  ·  tal 2 · allmänt 7
+- [] 6. **a**: till, i, på (a + il = al, alla …)  ·  tal 7 · allmänt 5
+- [] 7. **un, una, uno**: en, ett  ·  tal 6 · allmänt 8
+- [] 8. **in**: i, in i (in + il = nel …)  ·  tal 10 · allmänt 6
+- [] 9. **per**: för, genom  ·  tal 8 · allmänt 9
+- [] 10. **essere**: att vara  ·  tal 9 · allmänt 10
+- [] 11. **si**: sig, man  ·  tal 13 · allmänt 11
+- [] 12. **avere**: att ha  ·  tal 12 · allmänt 15
+- [] 13. **con**: med  ·  tal 16 · allmänt 12
+- [] 14. **ma**: men  ·  tal 14 · allmänt 14
+- [] 15. **mi**: mig, mej  ·  tal 11 · allmänt 19
+- [] 16. **da**: från, hos, sedan (da + il = dal …)  ·  tal 20 · allmänt 13
+- [] 17. **se**: om (villkor)  ·  tal 19 · allmänt 18
+- [] 18. **come**: hur, som  ·  tal 21 · allmänt 16
+- [] 19. **ti**: dig, dej  ·  tal 18 · allmänt 27
+- [] 20. **ci**: oss; där  ·  tal 23 · allmänt 23
+- [] 21. **cosa**: sak; vad  ·  tal 15 · allmänt 31
+- [] 22. **questo**: den här, det här  ·  tal 24 · allmänt 22
+- [] 23. **io**: jag  ·  tal 22 · allmänt 26
+- [] 24. **solo**: bara; ensam  ·  tal 28 · allmänt 25
+- [] 25. **tutto**: allt, alla, hela  ·  tal 31 · allmänt 30
+- [] 26. **quando**: när  ·  tal 35 · allmänt 29
+- [] 27. **o**: eller, antingen  ·  tal 45 · allmänt 21
+- [] 28. **anche**: också  ·  tal 46 · allmänt 20
+- [] 29. **fare**: att göra  ·  tal 33 · allmänt 33
+- [] 30. **più**: mer, mest; (non … più) inte längre  ·  tal 51 · allmänt 17
+- [] 31. **me**: mig (betonat)  ·  tal 30 · allmänt 47
+- [] 32. **no**: nej  ·  tal 17 · allmänt 62
+- [] 33. **perché**: varför; därför att  ·  tal 42 · allmänt 38
+- [] 34. **ne**: av det, av dem, om det  ·  tal 39 · allmänt 43
+- [] 35. **mio**: min, mitt  ·  tal 29 · allmänt 56
+- [] 36. **quello**: den där, det där  ·  tal 43 · allmänt 45
+- [] 37. **su**: på, om (su + il = sul …)  ·  tal 66 · allmänt 24
+- [] 38. **prima**: före, förut, först  ·  tal 57 · allmänt 34
+- [] 39. **bene**: bra  ·  tal 25 · allmänt 67
+- [] 40. **ora**: nu; timme  ·  tal 37 · allmänt 55
+- [] 41. **suo**: hans, hennes, sin  ·  tal 58 · allmänt 35
+- [] 42. **chi**: vem  ·  tal 48 · allmänt 48
+- [] 43. **mai**: aldrig; någonsin  ·  tal 44 · allmänt 52
+- [] 44. **molto**: mycket  ·  tal 50 · allmänt 50
+- [] 45. **qui**: här  ·  tal 26 · allmänt 75
+- [] 46. **così**: så  ·  tal 61 · allmänt 41
+- [] 47. **tu**: du  ·  tal 27 · allmänt 80
+- [] 48. **te**: dig (betonat)  ·  tal 32 · allmänt 77
+- [] 49. **due, tre**: två, tre  ·  tal 69 · allmänt 40
+- [] 50. **loro**: de; deras  ·  tal 74 · allmänt 36
+- [] 51. **ancora**: ännu, igen  ·  tal 63 · allmänt 49
+- [] 52. **potere**: att kunna, få  ·  tal 56 · allmänt 57
+- [] 53. **grazie**: tack  ·  tal 47 · allmänt 68
+- [] 54. **cui**: vilken, som  ·  tal 88 · allmänt 28
+- [] 55. **sempre**: alltid  ·  tal 71 · allmänt 46
+- [] 56. **dire**: att säga  ·  tal 40 · allmänt 79
+- [] 57. **stare**: att må, vara, stå  ·  tal 49 · allmänt 76
+- [] 58. **dove**: var, vart  ·  tal 65 · allmänt 60
+- [] 59. **poi**: sedan  ·  tal 81 · allmänt 44
+- [] 60. **altro**: annan, andra  ·  tal 72 · allmänt 54
+- [] 61. **parte**: delen  ·  tal 89 · allmänt 37
+- [] 62. **anno**: året  ·  tal 87 · allmänt 39
+- [] 63. **quindi**: alltså, så  ·  tal 70 · allmänt 64
+- [] 64. **lui**: han  ·  tal 54 · allmänt 83
+- [] 65. **casa**: huset, hemmet  ·  tal 64 · allmänt 73
+- [] 66. **dopo**: efter  ·  tal 97 · allmänt 42
+- [] 67. **noi**: vi  ·  tal 68 · allmänt 71
+- [] 68. **tempo**: tiden; vädret  ·  tal 80 · allmänt 59
+- [] 69. **quanto**: hur mycket, så mycket som  ·  tal 85 · allmänt 58
+- [] 70. **andare**: att gå, åka  ·  tal 41 · allmänt 103
+- [] 71. **proprio**: precis, verkligen; egen  ·  tal 78 · allmänt 66
+- [] 72. **sapere**: att veta, kunna  ·  tal 34 · allmänt 111
+- [] 73. **vita**: livet  ·  tal 84 · allmänt 61
+- [] 74. **tra**: mellan, om (tid)  ·  tal 119 · allmänt 32
+- [] 75. **vi**: er  ·  tal 82 · allmänt 72
+- [] 76. **tuo**: din, ditt  ·  tal 53 · allmänt 102
+- [] 77. **lavoro**: arbetet, jobbet  ·  tal 92 · allmänt 69
+- [] 78. **senza**: utan  ·  tal 113 · allmänt 51
+- [] 79. **ogni**: varje  ·  tal 111 · allmänt 53
+- [] 80. **già**: redan  ·  tal 102 · allmänt 63
+- [] 81. **li**: dem (li vedo = jag ser dem)  ·  tal 77 · allmänt 90
+- [] 82. **poco**: lite (un po' = lite)  ·  tal 73 · allmänt 97
+- [] 83. **volta**: gången  ·  tal 96 · allmänt 78
+- [] 84. **allora**: då, så  ·  tal 55 · allmänt 123
+- [] 85. **qualcosa**: något  ·  tal 60 · allmänt 118
+- [] 86. **lei / Lei**: hon; du (artigt)  ·  tal 38 · allmänt 141
+- [] 87. **modo**: sättet  ·  tal 112 · allmänt 70
+- [] 88. **sì**: ja  ·  tal 36 · allmänt 147
+- [] 89. **niente**: ingenting  ·  tal 59 · allmänt 127
+- [] 90. **dovere**: att behöva, måste  ·  tal 75 · allmänt 114
+- [] 91. **vero**: sann  ·  tal 67 · allmänt 122
+- [] 92. **forse**: kanske  ·  tal 76 · allmänt 115
+- [] 93. **giorno**: dagen  ·  tal 110 · allmänt 81
+- [] 94. **via**: gatan, vägen; bort  ·  tal 106 · allmänt 85
+- [] 95. **volere**: att vilja  ·  tal 52 · allmänt 143
+- [] 96. **vedere**: att se  ·  tal 90 · allmänt 107
+- [] 97. **davvero**: verkligen  ·  tal 62 · allmänt 137
+- [] 98. **persona**: personen  ·  tal 132 · allmänt 74
+- [] 99. **qualche**: några, någon  ·  tal 114 · allmänt 98
+- [] 100. **meglio**: bättre  ·  tal 108 · allmänt 106
+- [] 101. **fuori**: ute, utanför  ·  tal 86 · allmänt 130
+- [] 102. **nuovo**: ny  ·  tal 122 · allmänt 95
+- [] 103. **tanto**: så mycket  ·  tal 125 · allmänt 93
+- [] 104. **grande**: stor  ·  tal 136 · allmänt 86
+- [] 105. **voi**: ni  ·  tal 93 · allmänt 132
+- [] 106. **qualcuno**: någon  ·  tal 91 · allmänt 135
+- [] 107. **certo**: säker; visst  ·  tal 79 · allmänt 148
+- [] 108. **sembrare**: att verka  ·  tal 109 · allmänt 119
+- [] 109. **oggi**: i dag  ·  tal 140 · allmänt 92
+- [] 110. **posto**: platsen  ·  tal 104 · allmänt 128
+- [] 111. **mondo**: världen  ·  tal 156 · allmänt 82
+- [] 112. **caso**: fallet  ·  tal 151 · allmänt 89
+- [] 113. **credere**: att tro  ·  tal 83 · allmänt 158
+- [] 114. **troppo**: för mycket  ·  tal 121 · allmänt 121
+- [] 115. **nessuno**: ingen  ·  tal 105 · allmänt 138
+- [] 116. **momento**: ögonblicket  ·  tal 130 · allmänt 113
+- [] 117. **venire**: att komma  ·  tal 147 · allmänt 100
+- [] 118. **stesso**: samma, själv  ·  tal 164 · allmänt 84
+- [] 119. **nostro**: vår, vårt  ·  tal 133 · allmänt 117
+- [] 120. **uomo**: mannen, människan  ·  tal 99 · allmänt 152
+- [] 121. **adesso**: nu  ·  tal 98 · allmänt 167
+- [] 122. **male**: dåligt; ont  ·  tal 123 · allmänt 144
+- [] 123. **bisogno**: behovet (ho bisogno = jag behöver)  ·  tal 101 · allmänt 168
+- [] 124. **gente**: folk, människor (grammatiskt singular)  ·  tal 145 · allmänt 125
+- [] 125. **tipo**: typen; typ  ·  tal 134 · allmänt 136
+- [] 126. **ecco**: här är, varsågod  ·  tal 117 · allmänt 160
+- [] 127. **sotto**: under  ·  tal 171 · allmänt 112
+- [] 128. **nome**: namnet  ·  tal 154 · allmänt 131
+- [] 129. **insieme**: tillsammans  ·  tal 161 · allmänt 133
+- [] 130. **problema**: problemet  ·  tal 155 · allmänt 156
+- [] 131. **nulla**: ingenting  ·  tal 158 · allmänt 154
+- [] 132. **famiglia**: familjen  ·  tal 163 · allmänt 153
+- [] 133. **donna**: kvinnan  ·  tal 159 · allmänt 162
+- [] 134. **dare**: att ge  ·  tal 172 · allmänt 150
 
 ## Part 2: frequent in only one of the lists (78)
-- [ ] 1. **secondo**: andra; enligt  ·  tal – · allmänt 65
-- [ ] 2. **primo**: första  ·  tal – · allmänt 87
-- [ ] 3. **contro**: mot  ·  tal – · allmänt 88
-- [ ] 4. **mentre**: medan  ·  tal – · allmänt 91
-- [ ] 5. **città**: staden  ·  tal – · allmänt 94
-- [ ] 6. **ciao**: hej, hej då  ·  tal 94 · allmänt –
-- [ ] 7. **Dio**: Gud  ·  tal 95 · allmänt –
-- [ ] 8. **fine**: slutet; fin (il fine = syftet)  ·  tal – · allmänt 96
-- [ ] 9. **quale**: vilken  ·  tal – · allmänt 99
-- [ ] 10. **padre**: fadern, pappan  ·  tal 100 · allmänt –
-- [ ] 11. **storia**: historien  ·  tal – · allmänt 101
-- [ ] 12. **amico**: vännen  ·  tal 103 · allmänt –
-- [ ] 13. **fino**: ända till  ·  tal – · allmänt 104
-- [ ] 14. **foto**: fotot  ·  tal – · allmänt 105
-- [ ] 15. **signore**: herrn  ·  tal 107 · allmänt –
-- [ ] 16. **ciò**: det  ·  tal – · allmänt 108
-- [ ] 17. **meno**: mindre  ·  tal – · allmänt 109
-- [ ] 18. **però**: men, dock  ·  tal – · allmänt 110
-- [ ] 19. **dispiacere**: att beklaga (mi dispiace = jag beklagar, tyvärr)  ·  tal 115 · allmänt –
-- [ ] 20. **invece**: i stället  ·  tal – · allmänt 116
-- [ ] 21. **pensare**: att tänka, tro  ·  tal 116 · allmänt –
-- [ ] 22. **parlare**: att tala, prata  ·  tal 118 · allmänt –
-- [ ] 23. **oltre**: bortom, mer än  ·  tal – · allmänt 120
-- [ ] 24. **mamma**: mamman  ·  tal 120 · allmänt –
-- [ ] 25. **durante**: under (tid)  ·  tal – · allmänt 124
-- [ ] 26. **madre**: modern  ·  tal 124 · allmänt –
-- [ ] 27. **favore**: tjänsten (per favore = tack/snälla)  ·  tal 126 · allmänt –
-- [ ] 28. **legge**: lagen  ·  tal – · allmänt 126
-- [ ] 29. **succedere**: att hända (cos'è successo? = vad hände?)  ·  tal 127 · allmänt –
-- [ ] 30. **giusto**: rätt, rättvis  ·  tal 128 · allmänt –
-- [ ] 31. **aspettare**: att vänta  ·  tal 129 · allmänt –
-- [ ] 32. **alcuni**: några  ·  tal – · allmänt 129
-- [ ] 33. **ragazzo**: pojken, killen  ·  tal 131 · allmänt –
-- [ ] 34. **punto**: punkten  ·  tal – · allmänt 134
-- [ ] 35. **prego**: varsågod, ingen orsak  ·  tal 135 · allmänt –
-- [ ] 36. **sentire**: att höra, känna  ·  tal 137 · allmänt –
-- [ ] 37. **appena**: nyss, så snart  ·  tal 138 · allmänt –
-- [ ] 38. **verso**: mot, till  ·  tal – · allmänt 139
-- [ ] 39. **soldi**: pengarna  ·  tal 139 · allmänt –
-- [ ] 40. **comunque**: i alla fall  ·  tal – · allmänt 140
-- [ ] 41. **piacere**: att tycka om; trevligt  ·  tal 141 · allmänt –
-- [ ] 42. **idea**: idén  ·  tal 142 · allmänt –
-- [ ] 43. **video**: videon  ·  tal – · allmänt 142
-- [ ] 44. **figlio**: sonen, barnet  ·  tal 143 · allmänt –
-- [ ] 45. **accordo**: överenskommelsen (d'accordo = överens)  ·  tal 144 · allmänt –
-- [ ] 46. **numero**: numret  ·  tal – · allmänt 145
-- [ ] 47. **quasi**: nästan  ·  tal – · allmänt 146
-- [ ] 48. **sicuro**: säker  ·  tal 146 · allmänt –
-- [ ] 49. **guardare**: att titta  ·  tal 148 · allmänt –
-- [ ] 50. **dentro**: inne, i  ·  tal 149 · allmänt –
-- [ ] 51. **gruppo**: gruppen  ·  tal – · allmänt 149
-- [ ] 52. **trovare**: att hitta  ·  tal 150 · allmänt –
-- [ ] 53. **società**: samhället; företaget  ·  tal – · allmänt 151
-- [ ] 54. **forza**: kraften; kom igen!  ·  tal 152 · allmänt –
-- [ ] 55. **signora**: damen, frun  ·  tal 153 · allmänt –
-- [ ] 56. **paese**: landet, byn  ·  tal – · allmänt 155
-- [ ] 57. **prendere**: att ta  ·  tal 157 · allmänt –
-- [ ] 58. **circa**: ungefär  ·  tal – · allmänt 157
-- [ ] 59. **governo**: regeringen  ·  tal – · allmänt 159
-- [ ] 60. **bastare**: att räcka (basta! = sluta!)  ·  tal 160 · allmänt –
-- [ ] 61. **esempio**: exemplet  ·  tal – · allmänt 161
-- [ ] 62. **subito**: genast  ·  tal 162 · allmänt –
-- [ ] 63. **italiano**: italiensk; italienska  ·  tal – · allmänt 163
-- [ ] 64. **possibile**: möjlig  ·  tal – · allmänt 164
-- [ ] 65. **ragione**: förnuftet (hai ragione = du har rätt)  ·  tal 165 · allmänt –
-- [ ] 66. **rispetto**: respekten (rispetto a = jämfört med)  ·  tal – · allmänt 165
-- [ ] 67. **capire**: att förstå  ·  tal 166 · allmänt –
-- [ ] 68. **sistema**: systemet  ·  tal – · allmänt 166
-- [ ] 69. **notte**: natten  ·  tal 167 · allmänt –
-- [ ] 70. **testa**: huvudet  ·  tal 168 · allmänt –
-- [ ] 71. **servire**: att behövas, tjäna  ·  tal 169 · allmänt –
-- [ ] 72. **serie**: serien  ·  tal – · allmänt 169
-- [ ] 73. **almeno**: åtminstone  ·  tal – · allmänt 170
-- [ ] 74. **tesoro**: skatten; älskling  ·  tal 170 · allmänt –
-- [ ] 75. **nazionale**: nationell  ·  tal – · allmänt 171
-- [ ] 76. **generale**: allmän; generalen  ·  tal – · allmänt 172
-- [ ] 77. **guerra**: kriget  ·  tal – · allmänt 173
-- [ ] 78. **infatti**: mycket riktigt, just det  ·  tal – · allmänt 174
+- [] 1. **secondo**: andra; enligt  ·  tal – · allmänt 65
+- [] 2. **primo**: första  ·  tal – · allmänt 87
+- [] 3. **contro**: mot  ·  tal – · allmänt 88
+- [] 4. **mentre**: medan  ·  tal – · allmänt 91
+- [] 5. **città**: staden  ·  tal – · allmänt 94
+- [] 6. **ciao**: hej, hej då  ·  tal 94 · allmänt –
+- [] 7. **Dio**: Gud  ·  tal 95 · allmänt –
+- [] 8. **fine**: slutet; fin (il fine = syftet)  ·  tal – · allmänt 96
+- [] 9. **quale**: vilken  ·  tal – · allmänt 99
+- [] 10. **padre**: fadern, pappan  ·  tal 100 · allmänt –
+- [] 11. **storia**: historien  ·  tal – · allmänt 101
+- [] 12. **amico**: vännen  ·  tal 103 · allmänt –
+- [] 13. **fino**: ända till  ·  tal – · allmänt 104
+- [] 14. **foto**: fotot  ·  tal – · allmänt 105
+- [] 15. **signore**: herrn  ·  tal 107 · allmänt –
+- [] 16. **ciò**: det  ·  tal – · allmänt 108
+- [] 17. **meno**: mindre  ·  tal – · allmänt 109
+- [] 18. **però**: men, dock  ·  tal – · allmänt 110
+- [] 19. **dispiacere**: att beklaga (mi dispiace = jag beklagar, tyvärr)  ·  tal 115 · allmänt –
+- [] 20. **invece**: i stället  ·  tal – · allmänt 116
+- [] 21. **pensare**: att tänka, tro  ·  tal 116 · allmänt –
+- [] 22. **parlare**: att tala, prata  ·  tal 118 · allmänt –
+- [] 23. **oltre**: bortom, mer än  ·  tal – · allmänt 120
+- [] 24. **mamma**: mamman  ·  tal 120 · allmänt –
+- [] 25. **durante**: under (tid)  ·  tal – · allmänt 124
+- [] 26. **madre**: modern  ·  tal 124 · allmänt –
+- [] 27. **favore**: tjänsten (per favore = tack/snälla)  ·  tal 126 · allmänt –
+- [] 28. **legge**: lagen  ·  tal – · allmänt 126
+- [] 29. **succedere**: att hända (cos'è successo? = vad hände?)  ·  tal 127 · allmänt –
+- [] 30. **giusto**: rätt, rättvis  ·  tal 128 · allmänt –
+- [] 31. **aspettare**: att vänta  ·  tal 129 · allmänt –
+- [] 32. **alcuni**: några  ·  tal – · allmänt 129
+- [] 33. **ragazzo**: pojken, killen  ·  tal 131 · allmänt –
+- [] 34. **punto**: punkten  ·  tal – · allmänt 134
+- [] 35. **prego**: varsågod, ingen orsak  ·  tal 135 · allmänt –
+- [] 36. **sentire**: att höra, känna  ·  tal 137 · allmänt –
+- [] 37. **appena**: nyss, så snart  ·  tal 138 · allmänt –
+- [] 38. **verso**: mot, till  ·  tal – · allmänt 139
+- [] 39. **soldi**: pengarna  ·  tal 139 · allmänt –
+- [] 40. **comunque**: i alla fall  ·  tal – · allmänt 140
+- [] 41. **piacere**: att tycka om; trevligt  ·  tal 141 · allmänt –
+- [] 42. **idea**: idén  ·  tal 142 · allmänt –
+- [] 43. **video**: videon  ·  tal – · allmänt 142
+- [] 44. **figlio**: sonen, barnet  ·  tal 143 · allmänt –
+- [] 45. **accordo**: överenskommelsen (d'accordo = överens)  ·  tal 144 · allmänt –
+- [] 46. **numero**: numret  ·  tal – · allmänt 145
+- [] 47. **quasi**: nästan  ·  tal – · allmänt 146
+- [] 48. **sicuro**: säker  ·  tal 146 · allmänt –
+- [] 49. **guardare**: att titta  ·  tal 148 · allmänt –
+- [] 50. **dentro**: inne, i  ·  tal 149 · allmänt –
+- [] 51. **gruppo**: gruppen  ·  tal – · allmänt 149
+- [] 52. **trovare**: att hitta  ·  tal 150 · allmänt –
+- [] 53. **società**: samhället; företaget  ·  tal – · allmänt 151
+- [] 54. **forza**: kraften; kom igen!  ·  tal 152 · allmänt –
+- [] 55. **signora**: damen, frun  ·  tal 153 · allmänt –
+- [] 56. **paese**: landet, byn  ·  tal – · allmänt 155
+- [] 57. **prendere**: att ta  ·  tal 157 · allmänt –
+- [] 58. **circa**: ungefär  ·  tal – · allmänt 157
+- [] 59. **governo**: regeringen  ·  tal – · allmänt 159
+- [] 60. **bastare**: att räcka (basta! = sluta!)  ·  tal 160 · allmänt –
+- [] 61. **esempio**: exemplet  ·  tal – · allmänt 161
+- [] 62. **subito**: genast  ·  tal 162 · allmänt –
+- [] 63. **italiano**: italiensk; italienska  ·  tal – · allmänt 163
+- [] 64. **possibile**: möjlig  ·  tal – · allmänt 164
+- [] 65. **ragione**: förnuftet (hai ragione = du har rätt)  ·  tal 165 · allmänt –
+- [] 66. **rispetto**: respekten (rispetto a = jämfört med)  ·  tal – · allmänt 165
+- [] 67. **capire**: att förstå  ·  tal 166 · allmänt –
+- [] 68. **sistema**: systemet  ·  tal – · allmänt 166
+- [] 69. **notte**: natten  ·  tal 167 · allmänt –
+- [] 70. **testa**: huvudet  ·  tal 168 · allmänt –
+- [] 71. **servire**: att behövas, tjäna  ·  tal 169 · allmänt –
+- [] 72. **serie**: serien  ·  tal – · allmänt 169
+- [] 73. **almeno**: åtminstone  ·  tal – · allmänt 170
+- [] 74. **tesoro**: skatten; älskling  ·  tal 170 · allmänt –
+- [] 75. **nazionale**: nationell  ·  tal – · allmänt 171
+- [] 76. **generale**: allmän; generalen  ·  tal – · allmänt 172
+- [] 77. **guerra**: kriget  ·  tal – · allmänt 173
+- [] 78. **infatti**: mycket riktigt, just det  ·  tal – · allmänt 174

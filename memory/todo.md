@@ -23,7 +23,7 @@ Format: `- [ ] (date added) task — context`. When finished: `- [x] (date added
 - [x] (2026-12-05, done 2026-12-05) **"Your words" design (Q10, W1–W5)** approved; in docs/architecture.md §4 and §6.
 - [x] (2026-12-05, done 2026-12-05) **Repo structure** approved: `docs/repo-structure.md` (Bulletproof React adapted; content/ for Edvard, src/core pure engine). Folders are created as they are needed.
 - [x] (2026-12-05, done 2026-12-05) **v1 list and "not" list** drafted: `docs/v1-scope.md`. Edvard to read; go/stop criteria (N3) still his to set.
-- [ ] (2026-12-05) **Lesson 1 review:** `content/lessons/L001-al-bar.yaml` (+ words, grammar, characters, dessert). Edvard reads it for tone, difficulty and format; approves the 4 wrong options (`approved: false`); a native speaker checks the Italian; verify the cappuccino etymology source. Then lessons 2–5. Panel review merged in `proposals/L001-review.md` (story editor + teacher; nothing applied yet).
+- [x] (2026-12-05, done 2026-12-05) **Lesson 1 review:** Claude's L001 archived as an example with the panel fixes applied; Edvard will write the real stories.
 - [ ] (2026-12-05) **Palette roles and `--text-muted`.** `#242320` is nearly the same as `--text` (contrast 15.1 vs 16.7). The commented-out `#7A7260` (4.58) is a real muted. Confirm the role mapping in docs/architecture.md §9a.
 - [ ] (2026-12-05) **Repo name vs app name.** The GitHub repo is called "Swetaly" and the project folder "Hippolangus". Is Swetaly the new app name?
 - [ ] (2026-12-05) **ET table.** Draft expected times per activity type (e.g. multiple choice ≈ 10 s, typed translation ≈ 20 s, story chapter ≈ 60–120 s). Calibrate later against the response times in the event log.
@@ -37,7 +37,8 @@ Format: `- [ ] (date added) task — context`. When finished: `- [x] (date added
 - [x] (2026-12-05, done 2026-12-05) Panel convergence points 1–5 approved.
 
 ## Input needed from Edvard
-- [ ] (2026-12-05) **Mark known words** in `proposals/frequent-words.md` (134 + 78 words from two frequency lists), and decide K1–K5 in `proposals/known-words-panel.md` (panel: A as base, never grammar words, one production check per marked word).
+- [x] (2026-12-05, done 2026-12-05) **Known-words idea dropped** by Edvard after the panel: all words kept in A1. Per-lesson `known_words` (same spelling as Swedish) replaces it.
+- [ ] (2026-12-05) **Edvard writes the first story** in `content/drafts/` from `content/templates/lesson-builder.md` (example: `content/archive/L001-example/L001-lesson-builder.md`). Claude then builds the YAML lesson around it.
 - [ ] (2026-12-05) **impara-italiano benchmark (Q15):** Edvard tries it on his own (English interface) and brings his insights to the project.
 - [ ] (2026-12-05) Screenshots of a Frantastique story lesson, if he has access.
 - [ ] (2026-12-05) First batch of cultural excerpts and quotes he likes, with sources.
@@ -61,6 +62,8 @@ Format: `- [ ] (date added) task — context`. When finished: `- [x] (date added
 ---
 
 # LONG TERM
+
+- [ ] (2026-12-05) **A2 idea (Edvard):** at A2, reduce or remove words the learner should already know or can infer from context. Reference list: `proposals/frequent-words.md`. Panel cautions: never grammar words; understanding ≠ producing.
 
 ## Learning-engine layers (tune on logged data first)
 - [ ] (2026-12-05) **4-week log check (Q8, Q9):** how often "I don't know" hits already-learned cards, and how self-ratings compare with checked answers for the same words. Also (from the "Your words" panel): how many ●-words have failing grammar items for their forms (e.g. parlare ● while parlo fails); how often the "Your words" list is opened (needs a screen-view event; PM: under once a week → no more investment).

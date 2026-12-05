@@ -1,5 +1,7 @@
 # Lesson 1 review: story editor + Italian teacher (2026-12-05)
 
+> **Status 2026-12-05:** Edvard will write the stories himself; L001 is archived as an example in `content/archive/L001-example/`. The fixes in A1–A5, the load cut (bar/cappuccino/no as known words) and the hook were applied there. The reusable fixes (n-tack, glosses, specials, accepted answers and common errors) went into the shared content files.
+
 - **What was reviewed:** `content/lessons/L001-al-bar.yaml` and its word, grammar, character and dessert files.
 - **Nothing has been changed yet.** These are proposals, waiting for Edvard's own reading.
 - **How to use this file:** mark each line **Y** / **N** / **?**.

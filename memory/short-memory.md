@@ -4,7 +4,8 @@ _Last updated: 2026-12-05_
 
 ## Where things stand
 - **Build has started (2026-12-05).** Structure approved (`docs/repo-structure.md`), v1 scope drafted (`docs/v1-scope.md`), and lesson 1 drafted in the YAML format (`content/`). No app code yet.
-- Waiting for Edvard (2026-12-05 evening): his reading of L001 (+ panel fixes in `proposals/L001-review.md`); marks in `proposals/frequent-words.md`; K1–K5 in `proposals/known-words-panel.md`.
+- **New workflow (2026-12-05):** Edvard writes stories with `content/templates/lesson-builder.md` into `content/drafts/`; Claude builds the YAML lesson. Claude's L001 is archived as an example. Known-words idea dropped (per-lesson known_words instead).
+- Waiting for Edvard: his first story draft.
 - Node.js v26.14.0 is installed.
 - The git repo is pushed to the private GitHub repo https://github.com/biketoured/Swetaly (branch `main`).
 - Files:

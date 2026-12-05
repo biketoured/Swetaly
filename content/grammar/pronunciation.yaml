@@ -1,0 +1,13 @@
+# Pronunciation notes. Prefix p-.
+
+pronunciation:
+  - id: p-double-consonants
+    source: "Edvard, 2026-12-05"
+    misleads: []          # helps Swedes rather than misleading them
+    title: {sv: "Dubbelkonsonanter", en: ""}
+    sv: "Vas/vass liknar italienskans casa/cassa, men det finns en subtil skillnad: dubbelkonsonant i svenskan förvandlar ett långt a till ett kort och betonat a. Med dubbelkonsonant i italienskan stannar man dessutom i konsonantljudet en aning längre."
+    en: ""
+    examples:
+      - {it: "casa / cassa", sv: "huset / kassan"}
+      - {it: "sono / sonno", sv: "(jag/de) är / sömnen"}
+    check: "Teacher/native: in northern Italy (incl. Liguria) the s in casa is often voiced [z], so casa/cassa differ in two ways there."
