@@ -150,6 +150,7 @@ Append only. Mark superseded entries with **[SUPERSEDED yyyy-mm-dd: reason]** in
 - (nothing built yet)
 
 ## Lessons learned
+- 2026-12-05: **Frequency lists.** Raw lists can be downloaded directly: FrequencyWords 2018 it_50k (OpenSubtitles; spoken) and wordfreq large_it.msgpack.gz (merged written + spoken; decode with @msgpack/msgpack). Lists rank word FORMS; group them into dictionary words before use. The scripts live only in the scratchpad (temporary).
 - 2026-12-05: **Commit messages.** Windows PowerShell 5.1 corrupts quotes inside native-command arguments (`git commit -m` with an apostrophe failed). Write the message to a file and use `git commit -F <file>`, or use the Bash tool.
 - 2026-12-05: **Python is not installed** on the dev machine (the `python` command opens the Microsoft Store). Use Node or the editor tools for scripted edits.
 - 2026-12-05: **Re-measure agents' numbers before passing them on.** In repo round 2 the UX agent's contrast figures were right (red vs green-mid 1.10, yellow on paper 2.11), but its suggested fix (`--soil` on `--yellow-soft`) measured 3.89 and fails WCAG 4.5. Script pattern: a 10-line WCAG contrast function run with `"/c/Program Files/nodejs/node.exe"`.
