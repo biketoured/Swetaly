@@ -1,5 +1,10 @@
 # Inspiration repos, round 2: what the panel proposes (2026-12-05)
 
+> **Status: decided by Edvard 2026-12-05.**
+> - G1–G21 are all approved. G18 is adjusted: no dialogue, and the lesson ends with a dessert.
+> - Q6–Q16 are decided; see `memory/long-memory.md` and `docs/architecture.md`.
+> - Q10 led to `your-words-design.md`.
+
 - **Sources:** impara-italiano, Anki-Android, HSK Nest and Zmaj (second look), and Marko. The facts are in `repo-review-2-digest.md`.
 - **Who answered:** all 21 panel members. The 11 personas are AI role-play, so their views are a range of opinion, not user data.
 - **How to use this file:** mark each line **Y** (approve), **N** (deny) or **?** (discuss).

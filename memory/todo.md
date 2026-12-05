@@ -19,9 +19,9 @@ Format: `- [ ] (date added) task — context`. When finished: `- [x] (date added
 - [ ] (2026-12-05) **What English-UL users get instead of the Swedish contrastive notes.** With UL = English, the Swedish-specific notes (fönster/finestra) don't apply. Options: English–Italian contrasts, notes shown only when UL = sv, or English UL as a secondary "lite" version. Also: is the UL switch a v1 must, given it doubles the translation work?
 - [x] (2026-12-05, done 2026-12-05) **Panel round on 5 repos** (impara-italiano, Anki-Android, hsknest, zmaj, marko). All 21 answered.
 - [x] (2026-12-05, done 2026-12-05) **Round-2 decisions Q6–Q16** recorded in docs/architecture.md and project-overview.md (Q6 sv-only content, en empty with fallback; Q7 one scheduler; Q8 keep neutral; Q9 keep self-rating for vocabulary; Q11 flag colour picked by Claude; Q12 same-pattern trios only; Q13 lesson "dessert"; Q14 later; Q15 Edvard on his own; Q16 yes).
-- [ ] (2026-12-05) **Round-2 G items not yet explicitly approved:** Edvard approved undo (G1), typo guard (G2), per-UL notes (G3), and the "others" bullet (read-along G6, double consonants G7, verb grid G8, backups G11). Ask about G4, G5, G9, G10, G12–G21.
-- [ ] (2026-12-05) **"Your words" design (Q10):** all 10 experts answered; merged into `proposals/your-words-design.md`. Waiting for Edvard: W1–W5 plus Y/N on the design.
-- [ ] (2026-12-05) **Write the v1 list and the "not" list** (panel Q16), after Edvard's round-2 decisions. Rule: a new item must push one out.
+- [x] (2026-12-05, done 2026-12-05) **Round-2 G1–G21 all approved** (G18 adjusted: no dialogue, ends with dessert). Recorded in docs/architecture.md §3.
+- [x] (2026-12-05, done 2026-12-05) **"Your words" design (Q10, W1–W5)** approved; in docs/architecture.md §4 and §6.
+- [ ] (2026-12-05) **Write the v1 list and the "not" list** (panel Q16), after Edvard's round-2 decisions. Rule: a new item must push one out. All round-2 decisions are now in, so this is unblocked.
 - [ ] (2026-12-05) **Palette roles and `--text-muted`.** `#242320` is nearly the same as `--text` (contrast 15.1 vs 16.7). The commented-out `#7A7260` (4.58) is a real muted. Confirm the role mapping in docs/architecture.md §9a.
 - [ ] (2026-12-05) **Repo name vs app name.** The GitHub repo is called "Swetaly" and the project folder "Hippolangus". Is Swetaly the new app name?
 - [ ] (2026-12-05) **ET table.** Draft expected times per activity type (e.g. multiple choice ≈ 10 s, typed translation ≈ 20 s, story chapter ≈ 60–120 s). Calibrate later against the response times in the event log.
@@ -60,7 +60,7 @@ Format: `- [ ] (date added) task — context`. When finished: `- [x] (date added
 # LONG TERM
 
 ## Learning-engine layers (tune on logged data first)
-- [ ] (2026-12-05) **4-week log check (Q8, Q9):** how often "I don't know" hits already-learned cards, and how self-ratings compare with checked answers for the same words.
+- [ ] (2026-12-05) **4-week log check (Q8, Q9):** how often "I don't know" hits already-learned cards, and how self-ratings compare with checked answers for the same words. Also (from the "Your words" panel): how many ●-words have failing grammar items for their forms (e.g. parlare ● while parlo fails); how often the "Your words" list is opened (needs a screen-view event; PM: under once a week → no more investment).
 - [ ] (2026-12-05) **Answer strength.** Combine mode, response time (if the data shows it predicts forgetting) and "I don't know". The 10-second penalty is dropped.
 - [ ] (2026-12-05) **Chill/Focus weighting.** The switch is logged from v1; the weights come later. Focus must not feel like a stopwatch, and Chill must not feel second-class.
 - [ ] (2026-12-05) **Weakness layer** per grammar concept and per skill.

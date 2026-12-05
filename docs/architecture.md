@@ -54,6 +54,34 @@ Technical companion to `project-overview.md`. The product plan lives in the over
 - `checked_by`: who reviewed the Italian (native-speaker check).
 - Exercises are generated from sentences as drafts. Every auto-picked wrong option needs Edvard's approval.
 
+**Word entries and glosses (decided 2026-12-05, panel W5 and ITA):**
+- **Nouns are always shown with their article, and the Swedish gloss mirrors it with the definite form:** `il libro – boken`, `gli occhiali da sole – solglasögonen`.
+  - Edvard's reason: knowing *il libro* means knowing *un libro* and *i libri*, and without the gender you can't use the noun.
+  - Format: no parentheses. All 11 personas voted for this, because brackets make the article look optional. They are AI role-play, so treat this as a range of opinion, not user data.
+- Where *l'* hides the gender, write it out: *l'acqua – vattnet* (femininum).
+- Irregular plurals are shown: *l'uomo – gli uomini*.
+- Verbs are shown as the infinitive with "att": *parlare – att tala, att prata*. The form actually met is shown under it.
+- Fixed expressions are one entry each (*avere fame – vara hungrig*). Homographs are separate entries with separate strength (*la pesca* – persikan / fisket).
+- Glosses give 1–2 meanings, with no abbreviations.
+- Glosses are written by us; each word stores a `source` / `licence` field (LEG: copying a whole dictionary or word list can be protected under Swedish database law).
+- Merged or split words use a `replacedBy` map, checked by the validator, so progress is never lost.
+
+**Also approved from repo round 2 (Edvard, 2026-12-05; details in `proposals/repo-review-2-final.md`):**
+- **G4:** story words store only a word-list ID; the meaning is written once per UL in the word list. A story word with no link stops the build.
+- **G5:** native-speaker corrections live in `content/corrections/` keyed by ID, and are applied last, so they always win. Each UL text stores a fingerprint of the Italian it came from, so it is flagged when the Italian changes.
+- **G9:** tests that every UI key exists in sv and en, that placeholders and plurals match, and that Italian is never given a UL version. A fake 40%-longer development language. Every screen works at 320 px with 200% text. Italian text is marked `lang="it"`.
+- **G10:** follow the phone's reduce-motion setting, plus an in-app switch. Grade buttons are a full-width bottom bar, at least 56 px tall, with a size setting.
+- **G12:** app updates are offered only between lessons, plus a test that old logs survive new content.
+- **G13:** a rules file for the AI assistant in the repo, and `npm run check` as the single "done" command (under 1 minute).
+- **G14:** never the same exercise type twice in a row, except inside a story.
+- **G15:** words that keep failing (leeches) are re-taught with a note or new example, and listed for Edvard as possible content problems.
+- **G16:** "Looked up 3 times: add it?" A word met in a story never creates a duplicate card.
+- **G17:** resume exactly where you stopped, with a quiet progress bar and "about 3 min left".
+- **G18:** a story-based lesson template filled by expected time. **Adjusted:** scripted dialogues went to long-term (Q14), and the lesson now ends with a dessert (Q13). New default in seconds: chapter A 120 → 3 drills from chapter A 90 → chapter B 90 → capped reviews 60 → vocabulary 60 → dessert 30.
+- **G19:** a character list, a running-gag log and a *tu/Lei* table as content files, checked by the validator.
+- **G20:** FSRS target retention 0.90, in config, not shown to the user; no fitting to personal data before a few hundred reviews; log actual retention against the target.
+- **G21:** license hygiene: `THIRD-PARTY-NOTICES` and an in-app licences screen; CC BY-SA content is reference only; browser voices only in v1; Tatoeba sentences allowed with per-sentence credit.
+
 ## 4. Lesson anatomy (decided 2026-12-05)
 ```text
 Lesson (one theme or area, e.g. "at the bar")
@@ -74,6 +102,12 @@ Self-evaluation is used where the app can't check reliably (vocabulary reveal, s
 - The panel's researcher warned that self-ratings can overstate what you know.
 - Edvard's reason for keeping them: the same words are also checked automatically in the exercises, which acts as an outside check.
 - Every rating is logged with its source (`auto` or `self`), so the two can be compared later.
+
+**Self-rating has a ceiling (decided 2026-12-05, panel W1).**
+- Self-ratings move a word up or down, but can only bring it to ◑ (Växer, half full; see §6).
+- Once a word reaches ◑, it stops appearing in the self-rated vocabulary round. From then on it only appears in checked formats, where the learner must answer or use the word correctly: typed sv → it, a gap in a sentence, dictation, and so on.
+- Only a checked correct production answer can bring a word to ● (Sitter, "known").
+- **Consequence for content:** every word needs at least one checkable production format. The minimum is a typed sv → it prompt, which can be generated from the word entry itself, so this adds no writing.
 
 **Read-along and listening (panel G6, G7, 2026-12-05):**
 - Stories can be read aloud by TTS one sentence at a time, with the current sentence highlighted, a speed control and an optional unscored "say it along" step. Word-by-word highlighting waits for v2.
@@ -126,7 +160,7 @@ No synonyms are accepted until a reviewed "also accepted" list exists. The "I wa
 - A lookup is free and neutral: it is logged as a `lookup` event and gives no FSRS rating, positive or negative.
 
 **Self-ratings (decided 2026-12-05):**
-- A self-rating counts the same as an automatically checked answer.
+- A self-rating counts the same as an automatically checked answer, up to the ceiling in §4 (W1): self-ratings alone never take a word past ◑.
 - Every rating is logged with its source (`auto` or `self`), and a weighting setting in the config module (default 1.0) allows a change later.
 
 **No timer or answer strength in v1 (decided 2026-12-05):**
@@ -141,15 +175,27 @@ No synonyms are accepted until a reviewed "also accepted" list exists. The "I wa
 ## 6. Data: the event log is the master record
 - **Event (append-only):**
   - ids: `eventId`, `installId`, `schemaVersion`, `contentVersion`
-  - `timestamp` and `type`, where type is one of `app-opened`, `session-started`, `session-finished`, `session-abandoned`, `answer`, `dont-know`, `lookup`, `exposure`, `undo`, `flag`, `override` or `export`
+  - `timestamp` and `type`, where type is one of `app-opened`, `session-started`, `session-finished`, `session-abandoned`, `answer`, `dont-know`, `lookup`, `exposure`, `undo`, `reset`, `add-word`, `flag`, `override` or `export`
   - for answers: `itemId`, `exerciseId`, `skill`, `answer`, `result`, `rating`, `responseTimeMs` and `mode` (focus/chill)
 - **ItemState:** the FSRS card state **per item × direction**: `recognise` (it → sv) and `produce` (sv → it), decided 2026-12-05. The produce card is created once the recognise card is stable; "known" counts the produce state.
 - **"Your words" list (v1):**
   - **[SUPERSEDED 2026-12-05, see below]** Each word shows a colour from `--red` (weak) through `--yellow` to `--green-mid` (strong); unseen and new words are `--sky-deep`. Each word also has a text label or symbol, so colour is never the only signal.
-  - **Revised 2026-12-05 (panel Q10, Edvard: combine all three fixes; panel design for approval in `proposals/your-words-design.md`):**
-    - (a) Strength follows the **production** state; words only recognised get a "recognised" label.
+  - **Revised 2026-12-05 (panel Q10 and W1–W5; full design in `proposals/your-words-design.md`, approved):**
+    - (a) Strength follows the **production** state; words whose meaning is stable but that can't yet be produced are grouped as "Förstår".
     - (b) Strength is shown as a fill icon (◯ ◔ ◑ ●), with words grouped under state headings; colour only decorates. Reason: `--red` vs `--green-mid` measures 1.10, so red-green colour-blind users can't tell them apart.
-    - (c) Only words the learner has met are listed, plus one line such as "480 still ahead", instead of a wall of unseen words.
+    - (c) Only words the learner has met are listed, plus one line such as "455 ord till kommer i senare lektioner", instead of a wall of unseen words.
+  - **Groups (decided 2026-12-05).** They use FSRS **stability**, which only changes when you answer, never the daily recall chance, so a break doesn't drain the list. The numbers are config settings.
+
+    | Icon | Group | Rule |
+    |---|---|---|
+    | ● | Sitter / Solid | production stability ≥ `knownStabilityDays` = **21** (W2) **and** at least one checked correct production answer (W1). This is the app's single definition of "known". |
+    | ◑ | Växer / Growing | a production card exists, below ●. This is as far as self-ratings can take a word (W1). |
+    | ◔ | Förstår / Understood | recognise stability ≥ 7 days; production not started or still being learned |
+    | ◯ | Nya / New | met, recognise stability < 7 days |
+
+  - **"Met" (W3):** the first graded answer or "I don't know" for the word. Words that only appear as support in a story are not added. The learner can add one by hand from the word pop-up ("Lägg till i mina ord"), which is logged as an `add-word` event. G16's "looked up 3 times: add it?" prompt uses the same action.
+  - **Detail screen (W4):** the minimal version from the design file. No numbers, search or "practise this word" in v1.
+  - No "trouble" group, no red, SVG icons instead of Unicode characters, and A–Z inside each group.
 - **Backups (panel G11, 2026-12-05):** a snapshot inside the app before every migration (keep the last 5), and a "Back up now" button that sends a JSON file through Android's share menu. Settings shows the date of the last backup and never nags.
 - **ItemState details:** the FSRS card state for each item. It is a cache that can always be **recomputed from the log**.
 - **LearnerSettings:** source and target language, font size, speech rate, mic consent, mode.

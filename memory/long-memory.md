@@ -128,6 +128,14 @@ Append only. Mark superseded entries with **[SUPERSEDED yyyy-mm-dd: reason]** in
   - **Q12: same-pattern verb trios use only verbs that truly agree, spelling included** (parlare/abitare/lavorare). c/g spelling rules go in grammar notes.
   - **Q13: every lesson ends with a "dessert"** (fun fact or quote, as in Frantastique). Film/song clips are long-term because of rights.
   - Q14 dialogues: long-term. Q15: Edvard tests impara-italiano on his own. Q16: write a v1 list and a "not" list.
+  - **All G1–G21 approved** ("all that I have not dismissed nor mentioned"). G18 template adjusted by Claude: dialogue slot removed (Q14), chapter B 60→90 s, dessert 30 s; total ≈7.5 min.
+- **"Your words" decisions (Edvard, 2026-12-05; `proposals/your-words-design.md`):**
+  - Groups by FSRS **stability** (changes only on answers), never daily recall chance: a break must not drain the list. ● Sitter / ◑ Växer / ◔ Förstår / ◯ Nya. No red, no "trouble" group.
+  - **W1: self-rating can only take a word to ◑.** Then the word leaves the self-rated vocabulary round and appears only in checked formats; ● needs a checked correct production answer. Edvard's reasoning: self-rating boosts or lowers, but full mastery requires using the word correctly.
+  - **W2:** ● = production stability ≥ 21 days (Anki convention, config setting) = the single definition of "known".
+  - **W3:** "met" = first graded answer or "I don't know"; story-only words are not added unless the user adds them by hand.
+  - **W4:** minimal detail screen (word, audio, meanings, story sentence, flag). No numbers in v1.
+  - **W5: "il libro – boken"**: nouns with article, Swedish gloss in definite form, no parentheses (Edvard proposed parentheses, personas voted 11–0 against, Edvard had delegated the choice to that vote).
   - Free browser voices for testing; voice choice for a public app is decided before launch.
 - **[SUPERSEDED 2026-12-05 by Q6 above]** the earlier note that every translation, gloss and explanation must exist in both ULs in v1.
 

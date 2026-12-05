@@ -1,5 +1,13 @@
 # "Your words" (Dina ord): panel design for v1 (2026-12-05)
 
+> **Status: approved by Edvard 2026-12-05.**
+> - **W1:** self-rating can take a word only to ◑. After that, the word leaves the vocabulary round and appears only in checked formats; ● needs a checked correct production answer.
+> - **W2:** 21 days.
+> - **W3:** words that only appear in stories are not added, unless the user adds them by hand.
+> - **W4:** the minimal detail screen.
+> - **W5:** "il libro – boken", with no parentheses after an 11–0 persona vote.
+> - The decisions are recorded in `docs/architecture.md` §3, §4 and §6.
+
 - **Edvard's brief:** combine all three Q10 fixes:
   - (a) strength follows the production card;
   - (b) a fill icon and group headings, with colour as decoration only;

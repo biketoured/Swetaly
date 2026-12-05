@@ -33,7 +33,7 @@ _Last updated: 2026-12-05_
 - Strongest signals: undo (8 members); typo guard so one keystroke that makes another valid form is wrong (7); contrast notes written per UL, not translated (5); 4 experts challenge English content in v1 (UI strings in both stays).
 - Challenges to earlier decisions: "I don't know" neutral (SLA), self-rated production cards (SLA), "Your words" colours fail for colour-blind users (UX, contrast 1.10 verified by me), verb trio comunicare is irregular in spelling (ITA).
 - I measured `--soil` on `--yellow-soft` at 3.89 (fails 4.5), so I corrected the UX agent's flag proposal in Q11.
-- Edvard decided Q6–Q16 the same evening (see long memory). Open: approval of G4, G5, G9, G10, G12–G21; the "Your words" design (Q10): panel merged into `proposals/your-words-design.md`, decisions W1–W5 waiting. Consensus: groups by FSRS stability (not daily recall chance), no red or "trouble" group, SVG fill icons, met = first graded answer.
+- Edvard decided Q6–Q16 the same evening (see long memory). Open: approval of G4, G5, G9, G10, G12–G21; "Your words" (Q10, W1–W5) decided and recorded; G1–G21 all approved. Next: the v1 list and "not" list (Q16), then the 5-lesson content test.
 
 ## Open now
 - Decided late on 2026-12-05: "I don't know" (due within 1–3 days), lessons of about 8 minutes with an ET per activity, and the GitHub repo.
