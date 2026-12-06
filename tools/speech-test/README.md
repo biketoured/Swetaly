@@ -26,6 +26,7 @@ The microphone and file sharing only work on `https://` or on `localhost`. The s
 7. Stop the server with Ctrl+C. You can turn USB debugging off again afterwards.
 
 **How it fails:**
+- `node : The term 'node' is not recognized` means the terminal was opened before Node.js was installed. Close VS Code completely and reopen it, or run `& "C:\Program Files\nodejs\node.exe" tools/speech-test/serve.mjs`.
 - If the page doesn't load on the phone, port forwarding isn't active: check step 4, and that the cable is a data cable.
 - If speech recognition says `not-allowed`, the mic permission was refused: allow it in Chrome's site settings.
 - Recognition sends audio to Google's servers unless the phone does it on the device. This is the same privacy notice as in the architecture (§8).
