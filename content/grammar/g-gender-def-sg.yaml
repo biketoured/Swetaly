@@ -1,0 +1,40 @@
+# DRAFT 2026-12-06, written by Claude for L005 (the dinner: naming things on the table). Needs native review.
+id: g-gender-def-sg
+level: A1
+title:
+  sv: "Il, la, l': bestämd artikel och genus"
+  en: ""
+
+blocks:
+  - id: g-gender-def-sg-rule
+    type: rule
+    sv: "Alla substantiv på italienska är maskulina eller feminina. Den bestämda artikeln står före ordet: il för maskulina (oftast på -o), la för feminina (oftast på -a). Före en vokal blir både il och la till l'."
+    en: ""
+
+  - id: g-gender-def-sg-table
+    type: table
+    headers: ["artikel", "när", "exempel"]
+    persons: ["il", "la", "l'"]
+    forms: ["maskulinum, oftast -o", "femininum, oftast -a", "före vokal, båda genus"]
+    sv_persons: ["il vino, il nonno, il coltello", "la pasta, la nonna, la forchetta", "l'acqua (f), l'anno (m)"]
+
+  - id: n-article-front
+    type: contrast
+    misleads: [sv]
+    sv: "På svenska sitter den bestämda formen i slutet av ordet: vinet, hunden. På italienska står den före, som engelskans the: il vino, il cane. Glöm den inte. Cane ha fame låter som ett telegram; Il cane ha fame är en mening."
+    en: ""
+
+  - id: n-e-ending
+    type: trap
+    misleads: [sv]
+    sv: "Ord på -e kan vara båda: il cane och il pane är maskulina, men la fame och la sete (från L004) är feminina. Det syns inte på ordet. Lär dig därför artikeln tillsammans med ordet; i ordlistan står den alltid med."
+    en: ""
+
+  - id: n-en-ett
+    type: contrast
+    misleads: [sv]
+    sv: "Svenskans en och ett säger ingenting om il och la: en hund = il cane, en gaffel = la forchetta, ett vin = il vino, ett vatten = l'acqua (feminint). Två system som inte matchar; lita på ordlistan, inte på svenskan."
+    en: ""
+    more:
+      sv: "Det finns en fjärde form, lo, före s + konsonant och före z: lo zaino (ryggsäcken). Den kommer senare."
+      examples: []

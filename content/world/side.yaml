@@ -13,6 +13,10 @@ characters:   # one-off side-story people; "lesson" says where they appear
   - {id: chiara, name: "Chiara", first: L002, about: {sv: "Flickans mamma, runt 35. Familjen har en vinodling utanför en liten stad mellan Vicenza och Verona. Säger tu till Axel."}}
   - {id: giulia, name: "Giulia", first: L004, about: {sv: "Chiaras dotter, nio år. Kallas \"bambina\" (flickan) i L002–L003 innan hon säger sitt namn i L004 (Edvard, L003 §5 q4). Säger tu till Axel. Tar hans ryggsäck utan att fråga."}}
   - {id: bruno, name: "Bruno", first: L003, about: {sv: "Familjens stora hund. Gillar Axels tennissockor."}}
+  - {id: nonna, first: L003, about: {sv: "Giulias mormor, Chiaras mamma. Står i dörren i slutet av L003; lär Axel klippa druvor i L004. Säger tu till Axel. Vill bli kallad nonna, inte signora (L005). Har inget namn; sidorna visar \"Nonnan\"."}}
+  - {id: nonno, first: L005, about: {sv: "Giulias morfar, nonnans man. Äter tiramisù med fingrarna och har en konstig glasmanick med grappa i skåpet (Edvard, L005 §2). Säger tu till Axel. Sidorna visar \"Nonnon\"."}}
+  - {id: paola, name: "Paola", first: L004, about: {sv: "En släkting som kommer med den första bilen i L004 (Giulia ropar hennes namn). Tror att Axel är tysk (L005). Hur hon är släkt är inte bestämt (Claude, L005-utkast)."}}
+  - {id: escursionista, first: L005, about: {sv: "Vandraren: en tysk man i femtioårsåldern som bor i Livigno, i de italienska Alperna vid schweiziska gränsen (Edvard, L005; Livigno ligger i Italien, Edvard valde det 2026-12-06). Går på en vandringsled genom vingården mot Verona. Säger tu till Axel. Namn inte bestämt. Sidorna visar \"Vandraren\"."}}
   - {id: luca, name: "Luca", lesson: L001, about: {sv: "Teresas barnbarn, i tjugoårsåldern. Reser med henne till Venedig; pratar gärna i telefon."}}
 places:
   - {id: umea, name: "Umeå", first: L003, about: {sv: "Axels hemstad. Ingen italienare kan uttala den."}}
@@ -30,6 +34,10 @@ address:
   - {from: chiara, to: axel, form: tu, lesson: L003}
   - {from: nonna, to: axel, form: "tu (vieni, hai fame?)", lesson: L004}
   - {from: axel, to: nonna, form: "Lei (buongiorno, signora; e Lei?); only Giulia says nonna (L001 rule: nonna is for your own grandmother)", lesson: L004}
+  - {from: axel, to: nonna, form: "signora → nonna: she says 'Signora? Io sono la nonna!' at dinner, and he says 'Ciao, nonna!' when he leaves (L005 draft; Edvard's ending: speaking Italian made him one of the family)", lesson: L005}
+  - {from: nonno, to: axel, form: tu, lesson: L005}
+  - {from: escursionista, to: axel, form: "tu (sei italiano?, vieni?: hikers say tu)", lesson: L005}
+  - {from: axel, to: escursionista, form: "Lei (e Lei?: an older stranger)", lesson: L005}
   - {from: giulia, to: axel, form: tu, lesson: L004}
   - {from: axel, to: papa, form: "Lei (come sta?)", lesson: L003}
 running_gags:

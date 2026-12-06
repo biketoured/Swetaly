@@ -204,7 +204,7 @@ words:
 
   # ---- small words (pos tells the validator they are grammar words) ----
   - {id: w-un,        it: "un",        pos: article, forms: ["un"],        sv: "en, ett",                 en: ""}
-  - {id: w-il,        it: "il",        pos: article, forms: ["il"],        sv: "den, det (-en, -et)",     en: ""}
+  - {id: w-il,        it: "il, la, l'",  pos: article, forms: ["il", "la", "l'"], sv: "bestämd artikel: il vino = vinet, la pasta = pastan, l'acqua = vattnet", en: ""}   # one item with three forms (L005), as ho/hai/ha
   - {id: w-cosa,      it: "cosa",      pos: pronoun, forms: ["cosa"],      sv: "vad",                     en: ""}
   - {id: w-prendere,  it: "prendere",  pos: verb,    forms: ["prende"],    sv: "att ta; beställa (på bar)", en: ""}
   - {id: w-ecco,      it: "ecco",      pos: phrase,  forms: ["ecco"],      sv: "här är, varsågod",        en: ""}
@@ -445,3 +445,106 @@ words:
     sv: "det är en kanin! (c'è = det finns, där är; un = en)"
     en: ""
     # side chunk in L004 (Edvard's line); c'è and un are taught later.
+
+  # L005 (2026-12-06): the definite article il/la/l' (one item, as ho/hai/ha), il cane, la signora (entry above, from L001),
+  # il pane, l'acqua, la forchetta, il coltello, basta!, il nonno, tagliare; known la pasta; side words il ragù, la grappa, il tiramisù
+  - id: w-cane
+    it: "il cane"
+    pos: noun
+    gender: m
+    forms: ["cane"]
+    sv: "hunden"
+    en: ""
+
+  - id: w-pane
+    it: "il pane"
+    pos: noun
+    gender: m
+    forms: ["pane"]
+    sv: "brödet"
+    en: ""
+
+  - id: w-acqua
+    it: "l'acqua"
+    pos: noun
+    gender: f
+    forms: ["acqua"]
+    sv: "vattnet"
+    en: ""
+
+  - id: w-forchetta
+    it: "la forchetta"
+    pos: noun
+    gender: f
+    forms: ["forchetta"]
+    sv: "gaffeln"
+    en: ""
+
+  - id: w-coltello
+    it: "il coltello"
+    pos: noun
+    gender: m
+    forms: ["coltello"]
+    sv: "kniven"
+    en: ""
+
+  - id: w-basta
+    it: "basta!"
+    pos: interj
+    forms: ["basta"]
+    sv: "nog!, det räcker! (basta, grazie = nej tack, det räcker)"
+    en: ""
+    notes:
+      - id: n-basta
+        type: contrast
+        misleads: [sv]
+        sv: "Svenskan har lånat ordet: \"och därmed basta!\" Där låter det bestämt, nästan argt. På italienska är basta ett vardagsord: Basta, grazie! är det artiga sättet att säga nej tack, det räcker, när någon fyller på ditt glas eller din tallrik."
+        en: ""
+
+  - id: w-nonno
+    it: "il nonno"
+    pos: noun
+    gender: m
+    forms: ["nonno"]
+    sv: "morfadern, farfadern; (tilltal) morfar, farfar"
+    en: ""
+
+  - id: w-tagliare
+    it: "tagliare"
+    pos: verb
+    conj: are
+    sv: "att skära, att klippa (taglia! = skär!, till en du)"
+    en: ""
+    # taglia is both "he/she cuts" and the tu imperative "cut!"; gli as in p-gn-gli (L004).
+
+  - id: w-pasta
+    it: "la pasta"
+    pos: noun
+    gender: f
+    forms: ["pasta"]
+    sv: "pastan"
+    en: ""
+
+  - id: w-ragu
+    it: "il ragù"
+    pos: noun
+    gender: m
+    forms: ["ragù"]
+    sv: "ragùn (långkokt köttsås)"
+    en: ""
+
+  - id: w-grappa
+    it: "la grappa"
+    pos: noun
+    gender: f
+    forms: ["grappa"]
+    sv: "grappan (brännvin av druvrester)"
+    en: ""
+
+  - id: w-tiramisu
+    it: "il tiramisù"
+    pos: noun
+    gender: m
+    forms: ["tiramisù"]
+    sv: "tiramisùn (efterrätt med kaffe och mascarpone)"
+    en: ""

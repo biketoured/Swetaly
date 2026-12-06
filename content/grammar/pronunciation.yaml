@@ -10,6 +10,7 @@ pronunciation:
     examples:
       - {it: "casa / cassa", sv: "huset / kassan"}
       - {it: "sono / sonno", sv: "(jag/de) är / sömnen"}
+      - {it: "nonna / nona", sv: "mormodern / den nionde (L005; added by Claude 2026-12-06)"}
     check: "Teacher/native: in northern Italy (incl. Liguria) the s in casa is often voiced [z], so casa/cassa differ in two ways there."
 
   - id: p-ci-chi
