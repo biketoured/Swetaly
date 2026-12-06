@@ -1,0 +1,37 @@
+# DRAFT 2026-12-06, written by Claude for L003. Needs native review.
+id: g-non-questions
+level: A1
+title:
+  sv: "Non (inte) och enkla frågor"
+  en: ""
+
+blocks:
+  - id: g-non-questions-rule
+    type: rule
+    sv: "Inte = non, och non står alltid före verbet: non capisco (jag förstår inte), non sono tedesco (jag är inte tysk). Frågor har samma ordföljd som påståenden; bara tonen går upp: Sei tedesco. (Du är tysk.) Sei tedesco? (Är du tysk?)"
+    en: ""
+
+  - id: g-non-questions-words
+    type: table
+    verb: "frågeord"
+    persons: ["che cosa?", "chi?", "perché?", "come stai? / come sta?"]
+    forms: ["vad?", "vem?", "varför?", "hur mår du?"]
+    sv_persons: ["", "", "", ""]
+
+  - id: n-non-before-verb
+    type: contrast
+    misleads: [sv]
+    sv: "På svenska kommer \"inte\" efter verbet: jag förstår inte. På italienska kommer non före: non capisco. Säg det högt några gånger, så sitter det."
+    en: ""
+
+  - id: n-no-non
+    type: trap
+    misleads: [sv]
+    sv: "No = nej, non = inte. \"No capisco\" är fel (det är spanska). Rätt: non capisco. Men: Perché no? (Varför inte?) är rätt, eftersom inget verb följer."
+    en: ""
+
+  - id: n-question-tone
+    type: contrast
+    misleads: [sv]
+    sv: "Svenskan byter ordföljd i frågor (Du är tysk → Är du tysk?). Italienskan gör det inte: Sei tedesco? Frågan hörs bara på tonen, som stiger mot slutet."
+    en: ""

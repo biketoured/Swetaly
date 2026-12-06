@@ -10,8 +10,11 @@ characters:   # one-off side-story people; "lesson" says where they appear
   - {id: axel, name: "Axel", first: L001, about: {sv: "19 år, från Sverige, tågluffar genom Europa. Första dagen i Italien; planen var en enda dag. Kan bara ordet ciao (från en film)."}}
   - {id: teresa, name: "Teresa", lesson: L001, about: {sv: "Äldre dam från Vicenza. Vill bli hälsad med buongiorno av främlingar."}}
   - {id: giorgio, name: "Giorgio", first: L002, about: {sv: "Elegant klädd äldre herre, med hatt och tidning. Säger tu till Axel men uppskattar att Axel säger Lei. Tar strejker med ro: han är italienare."}}
+  - {id: chiara, name: "Chiara", first: L002, about: {sv: "Flickans mamma, runt 35. Familjen har en vinodling utanför en liten stad mellan Vicenza och Verona. Säger tu till Axel."}}
+  - {id: bruno, name: "Bruno", first: L003, about: {sv: "Familjens stora hund. Gillar Axels tennissockor."}}
   - {id: luca, name: "Luca", lesson: L001, about: {sv: "Teresas barnbarn, i tjugoårsåldern. Reser med henne till Venedig; pratar gärna i telefon."}}
 places:
+  - {id: umea, name: "Umeå", first: L003, about: {sv: "Axels hemstad. Ingen italienare kan uttala den."}}
   - {id: vicenza, name: "Vicenza", lesson: L001, about: {sv: "Stad i Veneto, mellan Verona och Padova. L001 utspelar sig på järnvägsstationen."}}
 address:
   - {from: axel, to: teresa, form: "ciao (wrong) → buongiorno, signora (right)", lesson: L001}

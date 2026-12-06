@@ -273,3 +273,84 @@ words:
     forms: ["mamma"]
     sv: "mamman; (tilltal) mamma"
     en: ""
+
+  # L003 (2026-12-06): capire, che cosa?, chi?, perché, il vino; cognates produrre, papà; side words
+  - id: w-capire
+    it: "capire"
+    pos: verb
+    conj: isc
+    sv: "att förstå"
+    en: ""
+    # L003 teaches the form capisco (non capisco); the -isc pattern comes later.
+
+  - id: w-che-cosa
+    it: "che cosa?"
+    pos: pronoun
+    forms: ["che cosa", "che cos'"]
+    sv: "vad?"
+    en: ""
+
+  - id: w-chi
+    it: "chi?"
+    pos: pronoun
+    forms: ["chi"]
+    sv: "vem?"
+    en: ""
+
+  - id: w-perche
+    it: "perché"
+    pos: adverb
+    forms: ["perché"]
+    sv: "varför; för att, därför att"
+    en: ""
+    notes:
+      - id: n-perche
+        type: contrast
+        misleads: [sv]
+        sv: "Perché betyder både varför och för att: Perché? – Perché sì! (Varför? – Därför!) Det är samma ord i frågan och i svaret, bara tonen skiljer. Accenten lutar åt höger, é, till skillnad från è (är)."
+        en: ""
+
+  - id: w-vino
+    it: "il vino"
+    pos: noun
+    gender: m
+    forms: ["vino"]
+    sv: "vinet"
+    en: ""
+
+  - id: w-produrre
+    it: "produrre"
+    pos: verb
+    forms: ["produce"]
+    sv: "att producera, att tillverka (produce = producerar)"
+    en: ""
+
+  - id: w-papa
+    it: "il papà"
+    pos: noun
+    gender: m
+    forms: ["papà"]
+    sv: "pappan; (tilltal) pappa"
+    en: ""
+
+  - id: w-vendemmia
+    it: "la vendemmia"
+    pos: noun
+    gender: f
+    forms: ["vendemmia"]
+    sv: "vinskörden"
+    en: ""
+
+  - id: w-aiutare
+    it: "aiutare"
+    pos: verb
+    conj: are
+    sv: "att hjälpa"
+    en: ""
+
+  - id: w-passare-del-tempo
+    it: "passare del tempo"
+    pos: phrase
+    forms: ["passare del tempo"]
+    sv: "tillbringa lite tid, stanna ett tag"
+    en: ""

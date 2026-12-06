@@ -25,3 +25,12 @@ facts:
     licenseStatus: own-text
     sv: "Varför säger man \"hon\" (Lei) till en man? Från slutet av 1400-talet talade man artigt inte till personen utan till en titel: la Vostra Signoria, ungefär \"Ers nåd\". Signoria är femininum, så man fortsatte med \"hon\": lei. 1938 förbjöd fascisterna Lei, som de felaktigt trodde var spanskt. Partikamrater skulle säga tu till varandra och voi till överordnade. Förbudet försvann med regimen, men Lei finns kvar."
     en: ""
+
+  - id: d-soave-svevi
+    lesson: L003
+    status: draft
+    title: {sv: "Un nome tedesco per un vino italiano? (Ett tyskt namn för ett italienskt vin?)", en: ""}
+    source: "Wikivoyage (it), 'Soave': the name may come from the Suavi (Svevi) named by Paul the Deacon (Historia Langobardorum), and a bull of Pope Eugene III (1145) calls the town Suavium; Dictionary of Medieval Names from European Sources (dmnes.org, 'Soave'): either Italian soave < Latin suavis, or from the Suebi. Not settled by any source. Title by Edvard (L003 §2). Native/source check open."
+    licenseStatus: own-text
+    sv: "Det vita vinet Soave kommer från småstaden Soave, mellan Vicenza och Verona, nära familjens vinodling i berättelsen. Soave betyder \"ljuv, mild\". Men stadens namn kan vara äldre än så: i en påvlig bulla från 1145 heter den Suavium, och många tror att det betyder svebernas land. Sveberna (italienska Svevi) var ett germanskt folk som kom till Italien med langobarderna på 500-talet. Ingen vet säkert. Men om det stämmer har Italiens kanske mest kända vita vin ett tyskt namn. Tedesco?"
+    en: ""
