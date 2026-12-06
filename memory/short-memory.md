@@ -10,7 +10,7 @@ _Last updated: 2026-12-06 (evening)_
   - Checker: 0 block, 0 warn. 41 Italian words, coverage 95.1% (at the limit). Tests: 11/11.
   - Next: step 6 → done, then L002's idea (Axel continues; essere singular; come sta? / e Lei? as promised in the L001 note).
 - **Unpushed:** 11 commits ahead of origin after this commit. Edvard pushes himself.
-- Edvard's old Roger sketch `content/drafts/L001` (no extension) is untouched, kept for the Roger arc (L011).
+- **Edvard's Roger sketch `content/drafts/L001` (no extension) is missing** (noticed 2026-12-06 after commit 1c06c3b; it existed after e493c47). It was never committed, and none of Claude's commands named it. Asked Edvard whether he moved or deleted it. The teacher's corrected version of its intro paragraph survives in `proposals/core-words-L1-10.md`.
 
 ## Recent sessions
 - 2026-12-05: vision, scoping, the panel (21 agents), repo reviews (approvals G1–G21, Q6–Q16 recorded), v1 scope, archived example L001.
