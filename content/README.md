@@ -2,10 +2,13 @@
 
 Everything the learner reads or hears lives here. No code knowledge is needed. Later, a script checks these files and turns them into app data; a broken file stops the build instead of reaching the phone.
 
-## How a lesson is made (decided 2026-12-05)
+## How a lesson is made (updated 2026-12-06)
+**Now:** lessons are written together in a 6-step loop: Claude proposes an idea → Edvard says what he wants → Claude drafts, runs the checker and 7 reviewers → Edvard answers questions → Claude refines → Edvard gives feedback. See `docs/lesson-workflow.md`; run it with `/lesson-loop`. Each lesson has a work file in `drafts/` (from `templates/lesson-workfile.md`).
+
+**Before (2026-12-05), still possible:**
 1. **Edvard writes the story.** He copies `templates/lesson-builder.md` to `drafts/L0XX-name.md` and fills in the story. He can also fill in new and known words, grammar, verb grid, specials, notes and dessert, or leave them for Claude.
 2. **Claude builds the rest** around the story and Edvard's wishes: the YAML lesson in `lessons/`, exercises, glosses, word and grammar entries, IDs and timing. Claude asks where something is unclear.
-3. The validator checks everything. Then Edvard reads it, and a native speaker checks the Italian (`checked_by`).
+3. The checker (`npm run check:content`) checks everything; `npm run pages` builds the review pages in `build/pages/`. Then Edvard reads it, and a native speaker checks the Italian (`checked_by`).
 
 A filled example of both formats is in `archive/L001-example/`.
 
@@ -13,13 +16,14 @@ A filled example of both formats is in `archive/L001-example/`.
 | Folder | What | Example |
 |---|---|---|
 | `templates/` | Edvard's lesson-builder template (markdown) | `lesson-builder.md` |
-| `drafts/` | Edvard's filled-in lesson builders | `L002-name.md` |
+| `drafts/` | One work file per lesson (the whole loop), or Edvard's filled-in lesson builders | `L002.md` |
 | `words/` | The dictionary: ID, Italian with article, forms, Swedish gloss, word notes | `a1.yaml` |
 | `grammar/` | Grammar points (`g-`), specials (`s-`, small grammar snippets), pronunciation (`p-`) | `g-are-present.yaml`, `specials.yaml` |
 | `archive/` | Examples and retired material, never shown in the app | `L001-example/` |
 | `lessons/` | One file per lesson: theme, story chapters, exercises, dessert | `L001-al-bar.yaml` |
-| `world/` | Characters, who says *tu* or *Lei* to whom, running gags | `characters.yaml` |
+| `world/` | One file per story arc: characters, places, who says *tu* or *Lei* to whom, running gags | `roger.yaml` |
 | `desserts/` | Fun facts and quotes, with source and license | `fun-facts.yaml` |
+| `curriculum.yaml` (file) | The plan for all 100 lessons: kind, arc, grammar, word budget; and the grammar points with what each requires | – |
 | `corrections/` | Native-speaker fixes, keyed by ID. They always win over the lesson files | (empty for now) |
 
 ## Rules
@@ -28,7 +32,9 @@ A filled example of both formats is in `archive/L001-example/`.
 3. **Italian is the master text.** `sv` is required. `en` stays empty (`""`) in v1, and English users see the Swedish.
 4. **Nouns always carry their article,** and the gloss mirrors it: `"il libro"` → `"boken"`.
 5. **Each lesson lists its `new_words` (taught, drilled, shown in "Dina ord") and `known_words` (same or nearly the same in Swedish, e.g. *il bar*: shown and glossed, never drilled).** Every other story word is a support word: glossed on tap, not drilled. Grammar words (articles, prepositions, pronouns) are never `known_words`.
-6. **Story words must exist in `words/`,** in one of their `forms`. A word that isn't found stops the build. Names of people and places are listed in `world/`.
+6. **Story words must exist in `words/`,** in one of their `forms` (regular verbs get their present forms from `conj: are|ere|ire|isc`). A word that isn't found stops the build. Names of people and places are listed in `world/`.
+   - **Every Italian word in a story must be taught by then:** a `new_word` of this or an earlier lesson, a `known_word`, a name or number, or one of at most 3 `side_words` (glossed, not drilled). The checker blocks anything else.
+   - **Lesson fields added 2026-12-06:** `kind: core | filler` (filler = review lesson, ≤ 3 new words), `arc: roger | students | hotel-roma | road-trip | sicily | side`, `side_words: [...]`, `scene: {sv: "…"}` (a Swedish scene card shown before the story), `names: [...]` (one-off names not in `world/`).
 7. **Notes are written per language, never translated.** Tag who they help: `misleads: [sv]`. A Swedish-only note simply isn't shown in English.
 8. **Status:** `draft` → `checked` (a native speaker has read it; put their name in `checked_by`) → `live`. Only `checked` and `live` lessons reach the app.
 9. **`et`** is the expected time in seconds. The lesson builder uses it to fill about 8 minutes.
