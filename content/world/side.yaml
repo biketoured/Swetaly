@@ -33,7 +33,7 @@ address:
   - {from: giulia, to: axel, form: tu, lesson: L004}
   - {from: axel, to: papa, form: "Lei (come sta?)", lesson: L003}
 running_gags:
-  - {id: tedesco, kept: "Edvard 2026-12-06 (L003 §5 q5): keep as decided, once per Axel lesson", sv: "Alla tror att Axel är tysk (sandaler och vita tennissockor). En gång per Axel-lektion; i hans sista lektion gissar någon äntligen \"svedese?\" direkt.", first: L002, by: "story editor, L002 review"}
+  - {id: tedesco, kept: "Edvard 2026-12-06 (L003 §5 q5): keep; L004 §5 q3: not every lesson, next at the L005 dinner", sv: "Alla tror att Axel är tysk (sandaler och vita tennissockor). Inte varje lektion (Edvard, L004: \"it would be too much to have it each lesson\"), men där det passar; nästa gång på middagen i L005. I hans sista lektion gissar någon äntligen \"svedese?\" direkt.", first: L002, by: "story editor, L002 review"}
 threads:   # a light thread through stand-alone stories (Edvard, 2026-12-06)
   - id: axel-interrail
     lessons: "L001 to about L005–L007 (end not decided; the goal is the F1 race at Monza, 4–6 Sep)"

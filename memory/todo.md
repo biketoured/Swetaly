@@ -46,6 +46,7 @@ Format: `- [ ] (date added) task — context`. When finished: `- [x] (date added
 ## Content test, before code (panel F1)
 - [ ] (2026-12-05) Write 5 lessons as plain text (story chapter, words, a verb trio, a peculiarity, a Swedish-Italian contrast), and time how long each takes to draft and edit (panel N4).
 - [ ] (2026-12-05) Edvard uses them daily for 2 weeks and notes which days he opened them unprompted and which parts he skipped.
+- [ ] (2026-12-06) **Readiness for the 5-lesson phone test:** `proposals/phone-test-readiness-2026-12-06.md`. The review pages show every answer and have no audio, so a learner view is needed. Open questions: form (A/B/C), testers, phone route, go/stop numbers, native check first. Evaluate together with D1 after L005.
 
 ## Build tasks (after the decisions above)
 - [x] (2026-12-05, done 2026-12-05) Install Node.js LTS (v26.14.0).
@@ -140,8 +141,10 @@ Format: `- [ ] (date added) task — context`. When finished: `- [x] (date added
 - [ ] (2026-12-06; postponed by Edvard to after L005) **Edvard: answer D1–D9** in `proposals/procedure-review-2026-12-06.md` (pause after L005 for the 2-week test; native check now; reviewers 7 → 5/3; arc outlines; flexible slots; checker tuning; automation; time logging; grade codes). Then Claude implements what he chooses before L004 step 3.
 - [x] (2026-12-06, done 2026-12-06: swap; the filler moves to L006) **Edvard: the L004 slot**: swap with L006 (avere-sg + pronouns io/tu/lui/lei, ho fame/sete/anni, cane, vieni, side coniglio) or keep the filler.
 - [ ] (2026-12-06) **L005 must open with *il cane*** (moved from L004 because articles come in L005); the dinner with the relatives is the natural L005 scene ("Things around us": naming things on the table). Ask Edvard whether the dinner is L005 (the vineyard was to last 1.5 lessons).
-- [ ] (2026-12-06; step 5 done without answers) **Edvard: answer L004 §5 q1–q3** (the numbers 0–20; is the dinner L005; the tedesco gag in L004) and give step-6 feedback.
+- [x] (2026-12-06, done 2026-12-06 in chat) **Edvard: answer L004 §5 q1–q3** (the numbers 0–20; is the dinner L005; the tedesco gag in L004) and give step-6 feedback.
 - [ ] (2026-12-06) **Native check, L004:** "Bruno non capisce! È tedesco!"; "Paola! Marco! Anna!" as the answer to "Chi è?"; "Giulia? Lei ha fame!"; bare "Coniglio!"; *tengo fame* as southern; the n-lei-she claim that capital Lei is an optional convention (Crusca, via the teacher).
 - [ ] (2026-12-06) **App and page requirements from the L004 review:** audio on every line, including the Swedish scene text (Oskar); skip or speed up audio of known words (Marco); dictation must accept h-less forms as typos (common_errors on dictation items, L004-e07); the review page's grey italics are hard to read (Oskar; see the font-size item).
 - [ ] (2026-12-06) **Ideas for L005 (L004 review):** Bruno runs off with one of Axel's white socks (teaches *il cane*); the nonna's flask at dinner ("Hai sete?" / "Perché no?"); a recipe word or two; Giulia counting aloud on her fingers.
 - [ ] (2026-12-06) **L005 must also teach *la signora*** (moved from L004 in step 5; L001 had promised it for L004).
+- [ ] (2026-12-06) **L008 must teach numbers 0–20** (moved from L004; Edvard: "put numbers in a later lesson"). The bar and prices fit.
+- [ ] (2026-12-06) **Verify before using: the Via Postumia** (Roman road, 148 BC, Genoa–Aquileia via Verona and Vicenza; today partly a walking route?) as the L005 dessert.

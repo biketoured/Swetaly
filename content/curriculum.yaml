@@ -235,7 +235,7 @@ lessons:
     new_max: 10
     grammar: [g-avere-sg]
     theme: Hungry and twenty
-    functions: age, hunger and thirst; numbers 0–20
+    functions: age, hunger and thirst (numbers 0–20 moved to L008; Edvard, 2026-12-06)
     chunks: ho fame, ho sete
   - id: L005
     kind: core
@@ -266,7 +266,7 @@ lessons:
     new_max: 10
     grammar: [g-indef-article]
     theme: At the bar
-    functions: order at a bar; ask the price
+    functions: "order at a bar; ask the price; numbers 0–20 (moved from L004 on Edvard's answer, 2026-12-06: put numbers in a later lesson)"
     chunks: vorrei, per favore, quanto costa?
   - id: L009
     kind: core
