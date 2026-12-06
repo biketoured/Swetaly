@@ -82,7 +82,8 @@ function noteHtml(n) {
   if (!n) return '';
   const title = sv(n.title);
   const ex = (n.examples ?? []).map(e => `<br><i>${esc(e.it)}</i> – ${esc(e.sv)}`).join('');
-  return `<div class="note">${title ? `<b>${esc(title)}</b><br>` : ''}${esc(sv(n))}${ex}</div>`;
+  const more = sv(n.more) ? `<details><summary>Läs mer</summary>${esc(sv(n.more))}${(n.more.examples ?? []).map(e => `<br><i>${esc(e.it)}</i> – ${esc(e.sv)}`).join('')}</details>` : '';
+  return `<div class="note">${title ? `<b>${esc(title)}</b><br>` : ''}${esc(sv(n))}${ex}${more}</div>`;
 }
 
 function grammarHtml(g) {

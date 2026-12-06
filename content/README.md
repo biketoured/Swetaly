@@ -35,7 +35,7 @@ A filled example of both formats is in `archive/L001-example/`.
 6. **Story words must exist in `words/`,** in one of their `forms` (regular verbs get their present forms from `conj: are|ere|ire|isc`). A word that isn't found stops the build. Names of people and places are listed in `world/`.
    - **Every Italian word in a story must be taught by then:** a `new_word` of this or an earlier lesson, a `known_word`, a name or number, or one of at most 3 `side_words` (glossed, not drilled). The checker blocks anything else.
    - **Lesson fields added 2026-12-06:** `kind: core | filler` (filler = review lesson, ≤ 3 new words), `arc: roger | students | hotel-roma | road-trip | sicily | side`, `side_words: [...]`, `scene: {sv: "…"}` (a Swedish scene card shown before the story), `names: [...]` (one-off names not in `world/`).
-7. **Notes are written per language, never translated.** Tag who they help: `misleads: [sv]`. A Swedish-only note simply isn't shown in English.
+7. **Notes are written per language, never translated.** Tag who they help: `misleads: [sv]`. A Swedish-only note simply isn't shown in English. A note or special can have `more: {sv: "…", examples: [...]}`: a "good to know" part shown only behind a "Läs mer" tap (added 2026-12-06, L002).
 8. **Status:** `draft` → `checked` (a native speaker has read it; put their name in `checked_by`) → `live`. Only `checked` and `live` lessons reach the app.
 9. **`et`** is the expected time in seconds. The lesson builder uses it to fill about 8 minutes.
 10. **Every wrong option in a multiple-choice exercise needs `approved: true`** from Edvard before the lesson can be `checked`.

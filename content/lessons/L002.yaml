@@ -60,12 +60,12 @@ chapters:
       - {id: L002-c2-10, action: {sv: "Flickan skrattar, som om det var den dummaste frågan i världen.", en: ""}}
       - {id: L002-c2-11, who: bambina, it: "Sì! Sono italiana!",                sv: "Ja! Jag är italienska!"}
       - {id: L002-c2-21, action: {sv: "Mamman lägger ifrån sig mobilen.", en: ""}}
-      - {id: L002-c2-12, who: mamma,   it: "Buongiorno! Lei è tedesco?",        sv: "God morgon! Är du tysk? (artigt)"}
+      - {id: L002-c2-12, who: mamma,   it: "Buongiorno! Sei tedesco?",          sv: "God morgon! Är du tysk?"}
       - {id: L002-c2-13, who: bambina, it: "No, mamma! È svedese!",             sv: "Nej, mamma! Han är svensk!"}
       - {id: L002-c2-19, action: {sv: "Axel nickar tacksamt. Äntligen någon som förstår.", en: ""}}
       - {id: L002-c2-22, who: axel,    it: "Sì, sono svedese. Buongiorno! Come sta?", sv: "Ja, jag är svensk. God morgon! Hur mår du? (artigt)"}
-      - {id: L002-c2-23, who: mamma,   it: "Bene, grazie. E Lei?",              sv: "Bra, tack. Och du? (artigt)"}
-      - {id: L002-c2-24, who: axel,    it: "Bene! Lei è italiana?",             sv: "Bra! Är du italienska? (artigt)"}
+      - {id: L002-c2-23, who: mamma,   it: "Bene, grazie. E tu?",               sv: "Bra, tack. Och du?"}
+      - {id: L002-c2-24, who: axel,    it: "Bene, grazie! E Lei? Lei è italiana?", sv: "Bra, tack! Och du? Är du italienska? (artigt)"}
       - {id: L002-c2-25, action: {sv: "Flickan himlar med ögonen.", en: ""}}
       - {id: L002-c2-14, action: {sv: "Giorgio kommer tillbaka med en kaffe. Han ser helt lugn ut.", en: ""}}
       - {id: L002-c2-15, who: giorgio, it: "Axel! Come stai?",                  sv: "Axel! Hur mår du?"}

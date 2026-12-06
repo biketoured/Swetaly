@@ -21,13 +21,17 @@ specials:
       - {it: "Abito in Svezia.", sv: "Jag bor i Sverige."}
 
   - id: s-gender-o-a
-    source: "Edvard, 2026-12-06 (L002 wish); examples corrected by Claude; needs native check"
+    source: "Edvard, 2026-12-06 (L002 wish; trimmed to ragazzo/ragazza by Edvard, L002 §5 Q1 = B); needs native check"
     misleads: [sv]
     title: {sv: "Tumregel: -o är oftast maskulint, -a oftast feminint", en: ""}
-    sv: "Ord som slutar på -o är oftast maskulina och ord på -a oftast feminina: italiano – italiana. I plural blir -o till -i och -a till -e: un ragazzo, tre ragazzi; una ragazza, tre ragazze; la donna, le donne. Ord på -e kan vara båda: svedese är samma för en man och en kvinna. Det är en bra utgångspunkt som ofta gäller, men det finns undantag (il problema, la mano). De dyker upp i senare lektioner."
+    sv: "Ord som slutar på -o är oftast maskulina och ord på -a oftast feminina: italiano – italiana, ragazzo (kille) – ragazza (tjej). Ord på -e kan vara båda: svedese är samma för en man och en kvinna. Det är en bra utgångspunkt som ofta gäller, men det finns undantag som dyker upp i senare lektioner."
     en: ""
     examples:
       - {it: "Giorgio è italiano. La bambina è italiana.", sv: "Giorgio är italienare. Flickan är italienska."}
-      - {it: "un ragazzo, tre ragazzi", sv: "en kille, tre killar"}
-      - {it: "una ragazza, tre ragazze", sv: "en tjej, tre tjejer"}
+      - {it: "ragazzo – ragazza", sv: "kille – tjej"}
       - {it: "Axel è svedese. Anna è svedese.", sv: "Axel är svensk. Anna är svensk. (samma form)"}
+    more:
+      sv: "Bra att veta: i plural blir -o till -i och -a till -e. Plural kommer ordentligt i en senare lektion."
+      examples:
+        - {it: "ragazzo → ragazzi", sv: "kille → killar"}
+        - {it: "ragazza → ragazze", sv: "tjej → tjejer"}

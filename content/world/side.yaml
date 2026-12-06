@@ -20,7 +20,7 @@ address:
   - {from: luca, to: axel, form: tu, lesson: L001}
   - {from: giorgio, to: axel, form: "tu (an older man to a backpacker; Edvard, 2026-12-06)", lesson: L002}
   - {from: axel, to: giorgio, form: "tu (slip) → Lei (the younger keeps Lei until offered tu)", lesson: L002}
-  - {from: mamma, to: axel, form: Lei, lesson: L002}
+  - {from: mamma, to: axel, form: "tu (Edvard's native speaker, 2026-12-06); Axel keeps Lei to her", lesson: L002}
   - {from: bambina, to: axel, form: tu, lesson: L002}
 running_gags:
   - {id: tedesco, sv: "Alla tror att Axel är tysk (sandaler och vita tennissockor). En gång per Axel-lektion; i hans sista lektion gissar någon äntligen \"svedese?\" direkt.", first: L002, by: "story editor, L002 review"}
