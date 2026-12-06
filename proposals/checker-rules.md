@@ -30,7 +30,7 @@
 | 3d | A grammar point recurs: ≥ 3 in its lesson, ≥ 1 in the next 2, ≥ 3 of the next 10 | – | warn |
 | 4 | Story length (Italian tokens) | L1–10: 40–80, ≤ 8 words/line · L11–30: 80–150, ≤ 10 · L31–50: 150–220, ≤ 14 · L51–100: 200–300, ≤ 18 [J] | warn outside; block above 1.5× the upper limit |
 | 5 | Side words | ≤ 3 types; tokens ≤ 5% (L1–10) / 2% (L11+); not counted in the 10-word cap | warn > 3, block > 5; a side word in ≥ 3 lessons → warn "promote it" |
-| 6 | L1–3 | 6–8 new words [J]; Italian only from T+C+N+≤2 S; each T word ≥ 3 times; Italian narration in L1–10 → warn | as stated |
+| 6 | L1–3 | 6–8 new words [J]; Italian only from T+C+N+S (side words as in rule 5; the old limit of ≤ 2 S was deleted by Edvard, 2026-12-06, L003 §5 q7); each T word ≥ 3 times; Italian narration in L1–10 → warn | as stated |
 
 ## Evidence in short
 - Strong: coverage predicts comprehension (as a trend, not a cliff); repetition and spacing help; retrieval beats reading (Nakata 2017; Kim & Webb 2022); explicit grammar helps (Norris & Ortega 2000; Spada & Tomita 2010).

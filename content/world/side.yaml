@@ -7,7 +7,7 @@ decided:
   - "Side stories come more often at the start, when a topic suits, and when the learner has a lot to repeat (Edvard, 2026-12-06)"
   - "The first 5–10 lessons are mostly stand-alone (Edvard, 2026-12-06)"
 characters:   # one-off side-story people; "lesson" says where they appear
-  - {id: axel, name: "Axel", first: L001, about: {sv: "19 år, från Sverige, tågluffar genom Europa. Första dagen i Italien; planen var en enda dag. Kan bara ordet ciao (från en film). Har gott om tid: Formel 1-loppet han ska se är två veckor bort (Edvard, L003). Vilket lopp är öppet (L003 §5)."}}
+  - {id: axel, name: "Axel", first: L001, about: {sv: "19 år, från Sverige, tågluffar genom Europa. Första dagen i Italien; planen var en enda dag. Kan bara ordet ciao (från en film). Reser i mitten av augusti. Har gott om tid: Formel 1-loppet i Monza (4–6 september 2026) är två veckor bort i L003 (Edvard, L003 §5 q1)."}}
   - {id: teresa, name: "Teresa", lesson: L001, about: {sv: "Äldre dam från Vicenza. Vill bli hälsad med buongiorno av främlingar."}}
   - {id: giorgio, name: "Giorgio", first: L002, about: {sv: "Elegant klädd äldre herre, med hatt och tidning. Säger tu till Axel men uppskattar att Axel säger Lei. Tar strejker med ro: han är italienare."}}
   - {id: chiara, name: "Chiara", first: L002, about: {sv: "Flickans mamma, runt 35. Familjen har en vinodling utanför en liten stad mellan Vicenza och Verona. Säger tu till Axel."}}
@@ -26,12 +26,14 @@ address:
   - {from: mamma, to: axel, form: "tu (Edvard's native speaker, 2026-12-06); Axel keeps Lei to her", lesson: L002}
   - {from: bambina, to: axel, form: tu, lesson: L002}
   - {from: papa, to: axel, form: tu, lesson: L003}
+  - {from: chiara, to: axel, form: tu, lesson: L003}
   - {from: axel, to: papa, form: "Lei (come sta?)", lesson: L003}
 running_gags:
-  - {id: tedesco, sv: "Alla tror att Axel är tysk (sandaler och vita tennissockor). En gång per Axel-lektion; i hans sista lektion gissar någon äntligen \"svedese?\" direkt.", first: L002, by: "story editor, L002 review"}
+  - {id: tedesco, kept: "Edvard 2026-12-06 (L003 §5 q5): keep as decided, once per Axel lesson", sv: "Alla tror att Axel är tysk (sandaler och vita tennissockor). En gång per Axel-lektion; i hans sista lektion gissar någon äntligen \"svedese?\" direkt.", first: L002, by: "story editor, L002 review"}
 threads:   # a light thread through stand-alone stories (Edvard, 2026-12-06)
   - id: axel-interrail
-    lessons: "L001 to about L005–L007 (end not decided)"
+    lessons: "L001 to about L005–L007 (end not decided; the goal is the F1 race at Monza, 4–6 Sep)"
+    vineyard: "Chiara's family vineyard between Vicenza and Verona, from L003 c2. Edvard: it lasts 'one and a half lessons' (L003 §5 q2). L004: an afternoon of work in the vineyard, during which Axel realises there is a dinner in the evening (q6). The girl is named Giulia in L004 (q4). La nonna appears at the end of L003, in the door of the house on the hilltop (q5); not named yet."
     sv: "Axel, 19, tågluffar genom Europa och tänkte stanna en enda dag i Italien. Han blir kvar längre än planerat och börjar intressera sig för landet. Varje lektion är en egen historia med nya platser och människor; Axel är den röda tråden."
     open:
       - "Why does Axel get stuck? (a train strike, a lost Interrail pass, a missed connection, a person he meets…)"

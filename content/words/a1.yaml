@@ -228,6 +228,7 @@ words:
   - {id: w-male,      it: "male",      pos: adverb,  forms: ["male"],      sv: "dåligt",                  en: ""}
   - {id: w-benvenuto, it: "benvenuto", pos: adj,     forms: ["benvenuto"], sv: "välkommen",               en: ""}
   - {id: w-ah,        it: "ah",        pos: interj,  forms: ["ah"],        sv: "jaha, ah",                en: ""}
+  - {id: w-eh,        it: "eh",        pos: interj,  forms: ["eh"],        sv: "eh (tvekan)",             en: ""}
 
   # L002 (2026-12-06): tedesco, come sta?, e Lei?, lo sciopero
   - id: w-tedesco
@@ -353,4 +354,17 @@ words:
     pos: phrase
     forms: ["passare del tempo"]
     sv: "tillbringa lite tid"
+    en: ""
+    notes:
+      - id: n-tempo
+        type: contrast
+        misleads: [sv]
+        sv: "Il tempo betyder både tid och väder: Ho tempo (Jag har tid), Che tempo fa? (Vad är det för väder?)."
+        en: ""
+
+  - id: w-ho-tempo
+    it: "ho tempo"
+    pos: phrase
+    forms: ["ho tempo"]
+    sv: "jag har tid"
     en: ""
