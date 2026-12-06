@@ -48,3 +48,11 @@ _Last updated: 2026-12-05_
   - project-overview.md still has the 70/30 split (§6.3) and "Competitive elements" (§10) until he decides.
 - Next big step: the content test (5 lessons as plain text), then scaffolding the app.
 - 2026-12-06: Edvard started draft `content/drafts/L00X` (Matteo and Silvia, a Tuscan village, Pizzeria Sorpresa) and asked Claude to write the pizzeria chapter with a pizza-name twist. Claude wrote chapter 2 only ("Quattro Stagioni" taken literally: "ci vuole un anno"), which ties in his grammar point ci vuole / ci vogliono and his special on *vorrei*. His chapter 1 is untouched; Italian fixes were proposed in chat, not applied. Drafts are not committed (Edvard's files).
+- 2026-12-06 (afternoon, working on my own by Edvard's mandate): built the lesson workflow.
+  - Docs: `docs/lesson-workflow.md`, a skill `/lesson-loop` (`.claude/skills/lesson-loop/`) and a work-file template.
+  - Tools: the checker `npm run check:content`, the review pages `npm run pages` (built in `build/pages/`, served by `npm run serve:pages` on port 8766), and 9 tests (`npm test`).
+  - Content: skeleton world files for the 5 arcs plus side stories.
+  - Research saved in `proposals/`: checker-rules, curriculum-research, core-words-L1-10.
+  - Two verification research jobs are running: an A1 grammar order from more sources, and CEFR-graded word lists (Kelly).
+  - Next: `content/curriculum.yaml` + `docs/curriculum.md` (the order, verified), then step 1 for L001.
+- 2026-12-06 (later): **Curriculum done:** `content/curriculum.yaml`, `docs/curriculum.md`. 70 core + 30 filler lessons. The order was verified against 13 courses + 8 syllabi, and the checker enforces it (a test covers it). **L001 work file created** (`content/drafts/L001.md`), at step 2: waiting for Edvard's wishes on the idea "Ciao eller buongiorno?". Open question for Edvard: which A1 exam the claim refers to (CILS recommended, the strictest).
