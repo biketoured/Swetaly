@@ -18,7 +18,7 @@
    - verb grid (six persons incl. *Lei*);
    - dictation;
    - double-consonant listening;
-   - speaking: say it aloud, then compare (speech recognition only if the phone test passes).
+   - speaking: say it aloud; speech recognition compares the transcript strictly with the target (phone test passed 2026-12-06; see architecture §4).
 3. Capped reviews (FSRS due items and repeated grammar mistakes).
 4. Vocabulary round with self-rating (ceiling at ◑).
 5. Dessert: a fun fact or a quote.

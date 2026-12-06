@@ -96,7 +96,14 @@ Lesson (one theme or area, e.g. "at the bar")
        a fun fact or a quote, as in Frantastique. No rating.
        (Film or song clips: long-term, rights needed.)
 ```
-Self-evaluation is used where the app can't check reliably (vocabulary reveal, speaking). Everything else is checked automatically.
+Self-evaluation is used where the app can't check reliably (vocabulary reveal, and speaking when recognition is unavailable). Everything else is checked automatically.
+
+**Speaking with speech recognition (decided 2026-12-06, from the phone test):**
+- The transcript is compared with the target **strictly**: the same normalising steps as typed answers (lowercase, punctuation removed, §5), then an exact match or an "also accepted" variant. No typo tolerance.
+- Reason: in the phone test, every correctly said sentence came back exact ("un cappuccino per favore"). Every attempt with a strong Swedish accent came back as something else ("con cappuccino…", "on cappuccino…", "un alieno…"). Edvard wants those to count as not correct.
+- The confidence score is ignored: it was 0.97 on wrong transcripts.
+- A mismatch shows "Jag hörde: …" and offers *try again*. Open: whether a mismatch may lead to self-rating, and whether speaking results feed FSRS at all (decide when speaking exercises are built).
+- Caveat: tested on one speaker. Beginners may get many mismatches; watch the logs.
 
 **Self-evaluation stays for vocabulary, both directions (decided 2026-12-05, panel Q9).**
 - The panel's researcher warned that self-ratings can overstate what you know.
@@ -111,7 +118,8 @@ Self-evaluation is used where the app can't check reliably (vocabulary reveal, s
 
 **Read-along and listening (panel G6, G7, 2026-12-05):**
 - Stories can be read aloud by TTS one sentence at a time, with the current sentence highlighted, a speed control and an optional unscored "say it along" step. Word-by-word highlighting waits for v2.
-- Double-consonant listening (*caro/carro*, *sono/sonno*): one or two items per lesson, plus dictation of a sentence from the story. Only if the phone voice makes the difference clearly audible (speech test page).
+- Double-consonant listening (*caro/carro*, *sono/sonno*): one or two items per lesson, plus dictation of a sentence from the story. **Confirmed for v1 (phone test 2026-12-06):** 20/20 correct in a blind test on the OnePlus 12 voice, at speeds 1.0 and 1.2. Caveat: one listener, one voice; papa/papà not yet heard.
+- **Phone test 2026-12-06:** start and end events fired for every sentence, so sentence highlighting works. The voice sent 0 word-boundary events, so word-by-word highlighting needs recorded audio (v2).
 - Free browser voices for testing. Any voice choice for a public app is decided before launch.
 
 ## 5. Answer checking
@@ -196,7 +204,7 @@ No synonyms are accepted until a reviewed "also accepted" list exists. The "I wa
   - **"Met" (W3):** the first graded answer or "I don't know" for the word. Words that only appear as support in a story are not added. The learner can add one by hand from the word pop-up ("Lägg till i mina ord"), which is logged as an `add-word` event. G16's "looked up 3 times: add it?" prompt uses the same action.
   - **Detail screen (W4):** the minimal version from the design file. No numbers, search or "practise this word" in v1.
   - No "trouble" group, no red, SVG icons instead of Unicode characters, and A–Z inside each group.
-- **Backups (panel G11, 2026-12-05):** a snapshot inside the app before every migration (keep the last 5), and a "Back up now" button that sends a JSON file through Android's share menu. Settings shows the date of the last backup and never nags.
+- **Backups (panel G11, 2026-12-05):** a snapshot inside the app before every migration (keep the last 5), and a "Back up now" button that sends the backup through Android's share menu **as a `.txt` file containing JSON** (phone test 2026-12-06: Chrome on Android refused a `.json` file with NotAllowedError, but shared a `.txt` file). Import accepts both file names. Persistent storage was refused for the uninstalled test page; retest after installing the PWA. Settings shows the date of the last backup and never nags.
 - **ItemState details:** the FSRS card state for each item. It is a cache that can always be **recomputed from the log**.
 - **LearnerSettings:** source and target language, font size, speech rate, mic consent, mode.
 - **Export/import:** the full log as JSON, always free. An Anki export comes later.
