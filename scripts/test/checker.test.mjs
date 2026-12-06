@@ -83,3 +83,13 @@ test('curriculum order: correct order passes', () => {
   } };
   assert.deepEqual(checkCurriculum(content).filter(f => f.level !== 'report'), []);
 });
+
+test('the real curriculum: 100 slots, 70 core + 30 filler, logical order intact', () => {
+  const c = loadContent(join(here, '..', '..'));
+  const out = checkCurriculum(c);
+  assert.deepEqual(out.filter(f => f.level === 'block'), []);
+  assert.equal(c.curriculum.lessons.length, 100);
+  assert.equal(c.curriculum.lessons.filter(l => l.kind === 'core').length, 70);
+  assert.equal(c.curriculum.lessons.filter(l => l.kind === 'filler').length, 30);
+  assert.ok(c.curriculum.lessons.every(l => (l.grammar ?? []).length <= 1), 'at most one new grammar point per slot');
+});

@@ -1,0 +1,45 @@
+# Curriculum: lessons 1–100 (2026-12-06)
+
+**Source of truth:** `content/curriculum.yaml` (all 100 slots and the 49 grammar points with what each requires). The full table, readable: `npm run pages` → `build/pages/index.html`.
+**Status:** built by Claude from verified research, as Edvard asked ("no approval checkpoint, but check the order against verifiable sources"). He can change anything; the checker re-verifies the order after every edit.
+
+## Shape (Edvard, 2026-12-06)
+- **100 lessons = 70 core + 30 filler.** The 70 core lessons reach **A1**. Core: ≤ 10 new drilled words (8 in L1–3) and ≤ 1 new grammar point. Filler: ≤ 3 new words, no new grammar; a stand-alone side story that recycles earlier words.
+- **Fillers come more often early:** after every 2 core lessons up to L58, then after every 3, and L100 is a final review. Each filler reviews the 2–3 core lessons before it. Rule of thumb from Edvard: also when a topic suits, or when the learner has a lot to repeat, so positions may move.
+- **Arcs:** L1–9 are stand-alone (narration in Swedish). Then the five arcs take turns in runs of 2–4 core lessons: Roger (from L11), students (L15), hotel in Rome (L26), Sicily (L35), road trip (L54). Each arc gets 10–14 core lessons and a finale in L96–99.
+- **New-word budget:** 3 × 8 + 67 × 10 + 30 × 3 = **784 drilled words** by L100.
+
+## How the order was decided
+1. **First pass** (`proposals/curriculum-research.md`): 9 sources: Nuovo Espresso 1/2, L'italiano all'università 1, ICoN A1, Il nuovo affresco italiano A1, Duolingo, CILS A1/A2, CELI 1, the Pavia acquisition sequence.
+2. **Independent check** (`proposals/curriculum-verification.md`): **13 course indexes** (adding Dieci, Chiaro!, Al dente, Bravissimo, Via del Corso, UniversItalia, Italiano Plus, Nuovissimo Progetto italiano, Volentieri, Nuovo Contatto) and **8 exam or institute syllabi** (CILS, CERT.IT, CELI Impatto, PLIDA, the joint CLIQ A1 syllabus, Genoa, Padova, IIC Seoul). Every placement is backed by a precedence count, e.g. "articulated prepositions before the passato prossimo: 10 of 10 courses".
+3. **Logic:** each grammar point lists what it needs (`requires`). The checker blocks any lesson that introduces a point before its prerequisites (tested: swapping the two passato-prossimo lessons is caught).
+
+## Where the evidence is strong, and we follow it
+essere first; -are → -ere → -ire; modals, *c'è*, *mi piace*, reflexives, time/days and articulated prepositions all **before** the passato prossimo; the passato prossimo at about two-thirds of A1 (here L64); the **imperfetto is not A1** (only *era / c'era* for understanding, L92).
+
+## Where sources disagree, and what we chose
+| Point | Evidence | Our choice and reason |
+|---|---|---|
+| *c'è / ci sono* | 7 early vs 5 mid/late | **Early (L26)**: corrects the first pass; needed to describe rooms and villages |
+| Possessives | 8 before vs 5 after the passato prossimo | **Before (L39–41, with family)**: Swedes drop the article (*mitt hus* → *la mia casa*) and need the longest exposure |
+| *mi piace* | grammar point mid-course in all books | **Chunk from L9**, system in L32: the stories need it early (Edvard named it) |
+| essere vs avere in the passato prossimo | 13/13 teach both in one unit; learners overuse *avere* | **Separate lessons, 4 lessons apart (L64, L68)**: one point per lesson, but close enough that *avere* doesn't become a habit |
+| lo/la/li/le | 6 after vs 5 before | **After (L79), mostly for understanding**: CILS and CERT.IT treat them as receptive at A1 |
+| Imperative | inside A1 in 6/9 books, CILS, CELI; A2 in CERT.IT | **Inside A1 (L86–90)**, near the end, as most books do |
+| *stare* + gerund | A2 in most books; A1 production in Genoa | **Included (L60)**: very useful in stories |
+
+## Reference exam: an open question for Edvard
+"A1" means different things: **CILS A1** requires the passato prossimo with the right auxiliary and the imperative; **CERT.IT A1** neither (accurately); **CELI Impatto A1** the imperative but no passato prossimo. The curriculum follows **CILS A1, the strictest**, so the claim holds for all three. Edvard can relax this.
+
+## Honest limits
+- **Volume:** 100 lessons × 8 minutes ≈ 13 hours of lessons. A classroom A1 course is 60–90 hours (IIC Seoul: 30 hours for the second half of A1 alone). Reviews outside lessons (FSRS) add time, but "A1 after 100 lessons" means **A1 grammar and core vocabulary covered**, not a certified level. Word count (784) is at the floor of A1 (Milton 2022: 500–800 words cannot go beyond A1; Duolingo: ~800 per level). See `proposals/word-lists.md`.
+- **Not accessible:** the Profilo della lingua italiana (the official inventory; print only). It is covered indirectly through CELI, CLIQ and CERT.IT, which cite it.
+- **AI research:** two agents read the sources; their counts were not re-checked by a human. The source links are in the two proposal files.
+
+## Choosing words for a lesson
+- Core words for L1–10: `proposals/core-words-L1-10.md` (teacher). Its lesson split is a starting point; the slots here move some points (e.g. articles before *avere*).
+- Later lessons: pick from the De Mauro *fondamentali* (~2,000 most common words; internal reference only, copyright) that the topic needs, in frequency order. Kelly's "A1" is a frequency band from a web corpus (it rates *pane* B1), so it is only one vote. See `proposals/word-lists.md`.
+- The PLIDA A1 "defining" topics (food and drink, shopping and paying, transport) are all covered by L56.
+
+## Changing the curriculum
+Edit `content/curriculum.yaml` (move a grammar point, change an arc, add a requirement) and run `npm run check:content`. A block means the order is broken; the message names the lesson and the missing prerequisite.

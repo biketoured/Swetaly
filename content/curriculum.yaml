@@ -1,0 +1,983 @@
+# Curriculum: all 100 lessons (generated 2026-12-06 from the verified research; now edited by hand).
+# Sources and reasons: docs/curriculum.md, proposals/curriculum-research.md, proposals/curriculum-verification.md.
+# 70 core lessons (≤ 10 new words, ≤ 1 new grammar point) reach A1; 30 filler lessons (≤ 3 new words, no new grammar)
+# recycle earlier words and come more often early on. The checker (npm run check:content) verifies that every grammar
+# point comes after the points it requires, and that each written lesson matches its slot.
+# kind: core | filler · arc: side | roger | students | hotel-roma | road-trip | sicily · core: number among the 70 core lessons
+# chunks: phrases taught as words before their grammar (they count against new_max).
+level_target: A1 (aligned with CILS A1, the strictest A1 exam; see docs/curriculum.md)
+grammar_points:
+  - id: g-essere-sg
+    title: {sv: "essere i singular: sono, sei, è"}
+    requires: []
+    note: "strong: lesson 1 in all 13 courses"
+  - id: g-non-questions
+    title: {sv: "non före verbet; frågeord (come, di dove, chi, che cosa)"}
+    requires: [g-essere-sg]
+    note: "strong: first 2 units"
+  - id: g-gender-def-sg
+    title: {sv: "genus -o/-a/-e och bestämd artikel il, la, l'"}
+    requires: []
+    note: "strong (gender); majority: definite before indefinite"
+  - id: g-avere-sg
+    title: {sv: "avere i singular: ho, hai, ha (ho fame, ho vent'anni)"}
+    requires: [g-essere-sg]
+    note: "strong: same unit as essere or 1–2 later"
+  - id: g-indef-article
+    title: {sv: "obestämd artikel un, una, uno, un'"}
+    requires: [g-gender-def-sg]
+    note: majority; within one unit of the definite article
+  - id: g-prep-di-a-in
+    title: {sv: "di, a, in: sono di…, abito a…, vado in…"}
+    requires: [g-essere-sg]
+    note: "strong: early"
+  - id: g-are-sg
+    title: {sv: "verb på -are, singular (parlo, parli, parla)"}
+    requires: [g-essere-sg]
+    note: "strong: -are first in 11/11"
+  - id: g-are-pl
+    title: {sv: "verb på -are, plural (parliamo, parlate, parlano)"}
+    requires: [g-are-sg]
+  - id: g-essere-avere-pl
+    title: {sv: essere och avere i plural}
+    requires: [g-essere-sg, g-avere-sg, g-are-pl]
+  - id: g-fare-stare
+    title: {sv: fare och stare}
+    requires: [g-are-pl]
+    note: "majority: with or soon after -are"
+  - id: g-adj-agreement-sg
+    title: {sv: "adjektiv i singular: italiano, italiana; grande"}
+    requires: [g-gender-def-sg, g-essere-sg]
+    note: majority; not required for accuracy by CILS A1
+  - id: g-plural-nouns
+    title: {sv: "substantiv i plural (-o → -i, -a → -e, -e → -i)"}
+    requires: [g-gender-def-sg]
+    note: strong
+  - id: g-def-article-pl
+    title: {sv: "bestämd artikel i plural: i, le, gli; lo"}
+    requires: [g-plural-nouns, g-gender-def-sg]
+    note: strong
+  - id: g-ere
+    title: {sv: "verb på -ere (prendere, leggere)"}
+    requires: [g-are-pl]
+    note: "strong: -ere before -ire"
+  - id: g-volere-potere
+    title: {sv: volere och potere + infinitiv}
+    requires: [g-are-pl]
+    note: majority; modals before the passato prossimo in 11/13
+  - id: g-ce-ci-sono
+    title: {sv: c'è och ci sono}
+    requires: [g-plural-nouns, g-indef-article]
+    note: majority early (7 vs 5); before the passato prossimo in 12/13
+  - id: g-ire-isc
+    title: {sv: "verb på -ire och -isc (dormire, capire)"}
+    requires: [g-ere]
+    note: strong
+  - id: g-andare-venire-uscire
+    title: {sv: "andare, venire, uscire"}
+    requires: [g-are-pl, g-ire-isc, g-prep-di-a-in]
+    note: majority
+  - id: g-mi-piace-piacciono
+    title: {sv: mi piace / mi piacciono (som system)}
+    requires: [g-def-article-pl, g-plural-nouns]
+    note: strong before the passato prossimo; used as a chunk from L7 (our choice)
+  - id: g-time-days
+    title: {sv: "klockan och veckodagar (alle tre, dalle … alle)"}
+    requires: [g-def-article-pl]
+    note: "strong: with or before reflexives"
+  - id: g-reflexive-present
+    title: {sv: "reflexiva verb i presens (mi alzo, ti chiami)"}
+    requires: [g-are-pl, g-ere, g-ire-isc]
+    note: "strong: before the passato prossimo in 11/13"
+  - id: g-frequency-adverbs
+    title: {sv: "hur ofta: sempre, spesso, non … mai"}
+    requires: [g-non-questions]
+  - id: g-dovere
+    title: {sv: dovere + infinitiv}
+    requires: [g-volere-potere]
+    note: "strong: before the passato prossimo"
+  - id: g-possessives
+    title: {sv: "possessiva pronomen: il mio, la mia"}
+    requires: [g-def-article-pl, g-adj-agreement-sg]
+    note: "disputed (8 early vs 5 late); our choice: before the passato prossimo, because Swedes drop the article"
+  - id: g-possessives-family
+    title: {sv: mia madre men la mia casa (familj utan artikel)}
+    requires: [g-possessives]
+    note: "strong: possessives taught with family in 9/9"
+  - id: g-prep-art-a-in
+    title: {sv: "a och in + artikel: al, alla, nel, nella"}
+    requires: [g-prep-di-a-in, g-def-article-pl]
+    note: "unanimous: before the passato prossimo"
+  - id: g-prep-art-di-da-su
+    title: {sv: "di, da, su + artikel: del, dal, sul"}
+    requires: [g-prep-art-a-in]
+  - id: g-questo-quello
+    title: {sv: questo och quello}
+    requires: [g-def-article-pl]
+    note: majority; CILS A1 productive
+  - id: g-adj-agreement-pl
+    title: {sv: adjektiv i plural}
+    requires: [g-adj-agreement-sg, g-plural-nouns]
+  - id: g-months-dates
+    title: {sv: "månader, datum, ordningstal"}
+    requires: [g-def-article-pl]
+    note: majority
+  - id: g-partitive
+    title: {sv: "del pane, dei pomodori: partitiv och mängder"}
+    requires: [g-prep-art-di-da-su]
+    note: "majority: late A1"
+  - id: g-weather
+    title: {sv: "vädret: fa caldo, piove, c'è il sole"}
+    requires: [g-fare-stare, g-ce-ci-sono]
+    note: CERT.IT A1 lists weather verbs
+  - id: g-conjunctions
+    title: {sv: "perché, quando, per + infinitiv"}
+    requires: [g-are-pl]
+    note: CILS A1 productive
+  - id: g-stare-gerund
+    title: {sv: "stare + gerundium: sto mangiando"}
+    requires: [g-fare-stare, g-ire-isc]
+    note: "Genoa A1 production; A2 in most books (our choice: useful for stories)"
+  - id: g-pp-avere
+    title: {sv: "passato prossimo med avere, regelbundna particip"}
+    requires: [g-essere-avere-pl, g-are-pl, g-ere, g-ire-isc]
+    note: "strong: ~70% into A1 (median); CILS A1 productive"
+  - id: g-pp-irregular
+    title: {sv: "oregelbundna particip (fatto, visto, preso)"}
+    requires: [g-pp-avere]
+    note: "majority: same or next unit"
+  - id: g-pp-essere
+    title: {sv: passato prossimo med essere (sono andato/andata) + böjning}
+    requires: [g-pp-avere, g-adj-agreement-pl, g-andare-venire-uscire]
+    note: "strong: same block as avere in 13/13; kept within 3 core lessons of avere"
+  - id: g-pp-time-expressions
+    title: {sv: "ieri, fa, scorso"}
+    requires: [g-pp-avere]
+    note: majority
+  - id: g-pp-gia-mai
+    title: {sv: "già, non ancora, mai med passato prossimo"}
+    requires: [g-pp-avere, g-frequency-adverbs]
+    note: majority
+  - id: g-pp-reflexive
+    title: {sv: passato prossimo av reflexiva verb (mi sono alzato)}
+    requires: [g-pp-essere, g-reflexive-present]
+    note: majority
+  - id: g-ci-place
+    title: {sv: ci = dit (ci vado)}
+    requires: [g-andare-venire-uscire]
+    note: "majority: late A1"
+  - id: g-direct-pronouns
+    title: {sv: "lo, la, li, le (mest för förståelse)"}
+    requires: [g-def-article-pl]
+    note: disputed (6 after vs 5 before the passato prossimo); receptive at A1 in CILS/CERT.IT
+  - id: g-ne-quantities
+    title: {sv: ne med mängder (ne vorrei due)}
+    requires: [g-partitive, g-direct-pronouns]
+    note: "majority: with the partitive or object pronouns"
+  - id: g-indirect-pronouns
+    title: {sv: gli och le med piacere (gli piace)}
+    requires: [g-mi-piace-piacciono, g-direct-pronouns]
+    note: disputed; chunk early, system late (our choice)
+  - id: g-imperative-tu
+    title: {sv: "imperativ, du-form (prendi, senti)"}
+    requires: [g-are-pl, g-ere, g-ire-isc]
+    note: "majority: inside A1 in 6/9 books, CILS and CELI; usually the last unit"
+  - id: g-imperative-negative
+    title: {sv: "nekad imperativ: non + infinitiv (non toccare!)"}
+    requires: [g-imperative-tu, g-non-questions]
+    note: "CILS A1: affirmative and negative"
+  - id: g-imperative-voi
+    title: {sv: "imperativ, ni-form (prendete)"}
+    requires: [g-imperative-tu]
+    note: "CILS A1: 2nd person plural"
+  - id: g-imperative-lei-chunks
+    title: {sv: "fasta artiga former: scusi, senta, mi dica"}
+    requires: [g-imperative-tu]
+    note: CERT.IT A1 fixed phrases
+  - id: g-imperfetto-receptive
+    title: {sv: "era, c'era (bara förståelse)"}
+    requires: [g-essere-avere-pl, g-pp-essere]
+    note: "strong: the imperfetto is A2; receptive era/c'era only"
+lessons:
+  - id: L001
+    kind: core
+    arc: side
+    core: 1
+    new_max: 8
+    grammar: []
+    theme: Greetings
+    functions: greet, say your name, say goodbye
+    chunks: ciao, buongiorno, mi chiamo, piacere, come stai?
+  - id: L002
+    kind: core
+    arc: side
+    core: 2
+    new_max: 8
+    grammar: [g-essere-sg]
+    theme: Who are you?
+    functions: say who you are and your nationality
+    chunks: sono svedese
+  - id: L003
+    kind: core
+    arc: side
+    core: 3
+    new_max: 8
+    grammar: [g-non-questions]
+    theme: Questions
+    functions: ask simple questions; say no
+  - id: L004
+    kind: filler
+    arc: side
+    new_max: 3
+    grammar: []
+    theme: "Side story: review of L001–L003"
+    functions: recycle owed words; no new grammar
+  - id: L005
+    kind: core
+    arc: side
+    core: 4
+    new_max: 10
+    grammar: [g-gender-def-sg]
+    theme: Things around us
+    functions: name things
+  - id: L006
+    kind: core
+    arc: side
+    core: 5
+    new_max: 10
+    grammar: [g-avere-sg]
+    theme: Hungry and twenty
+    functions: age, hunger and thirst; numbers 0–20
+    chunks: ho fame, ho sete
+  - id: L007
+    kind: filler
+    arc: side
+    new_max: 3
+    grammar: []
+    theme: "Side story: review of L005–L006"
+    functions: recycle owed words; no new grammar
+  - id: L008
+    kind: core
+    arc: side
+    core: 6
+    new_max: 10
+    grammar: [g-indef-article]
+    theme: At the bar
+    functions: order at a bar; ask the price
+    chunks: vorrei, per favore, quanto costa?
+  - id: L009
+    kind: core
+    arc: side
+    core: 7
+    new_max: 10
+    grammar: []
+    theme: I like it
+    functions: say what you like; suggest going somewhere
+    chunks: mi piace, ti piace?, andiamo!
+  - id: L010
+    kind: filler
+    arc: side
+    new_max: 3
+    grammar: []
+    theme: "Side story: review of L008–L009"
+    functions: recycle owed words; no new grammar
+  - id: L011
+    kind: core
+    arc: roger
+    core: 8
+    new_max: 10
+    grammar: [g-prep-di-a-in]
+    theme: Roger dreams of Italy
+    functions: say where you are from, live and go
+    chunks: vado in Italia
+  - id: L012
+    kind: core
+    arc: roger
+    core: 9
+    new_max: 10
+    grammar: [g-are-sg]
+    theme: Roger's Italian
+    functions: talk about job and languages
+  - id: L013
+    kind: filler
+    arc: side
+    new_max: 3
+    grammar: []
+    theme: "Side story: review of L011–L012"
+    functions: recycle owed words; no new grammar
+  - id: L014
+    kind: core
+    arc: roger
+    core: 10
+    new_max: 10
+    grammar: [g-are-pl]
+    theme: Arrival in Abruzzo
+    functions: talk about other people
+  - id: L015
+    kind: core
+    arc: students
+    core: 11
+    new_max: 10
+    grammar: [g-essere-avere-pl]
+    theme: We are students
+    functions: introduce others; describe a group
+  - id: L016
+    kind: filler
+    arc: side
+    new_max: 3
+    grammar: []
+    theme: "Side story: review of L014–L015"
+    functions: recycle owed words; no new grammar
+  - id: L017
+    kind: core
+    arc: students
+    core: 12
+    new_max: 10
+    grammar: [g-fare-stare]
+    theme: What are you doing?
+    functions: activities; how people are
+  - id: L018
+    kind: core
+    arc: students
+    core: 13
+    new_max: 10
+    grammar: [g-adj-agreement-sg]
+    theme: The new flatmate
+    functions: describe people and things
+  - id: L019
+    kind: filler
+    arc: side
+    new_max: 3
+    grammar: []
+    theme: "Side story: review of L017–L018"
+    functions: recycle owed words; no new grammar
+  - id: L020
+    kind: core
+    arc: roger
+    core: 14
+    new_max: 10
+    grammar: [g-plural-nouns]
+    theme: Market in the village
+    functions: buy food; simple quantities
+    chunks: un chilo di, mezzo chilo
+  - id: L021
+    kind: core
+    arc: roger
+    core: 15
+    new_max: 10
+    grammar: [g-def-article-pl]
+    theme: The neighbours
+    functions: talk about people in the village
+  - id: L022
+    kind: filler
+    arc: side
+    new_max: 3
+    grammar: []
+    theme: "Side story: review of L020–L021"
+    functions: recycle owed words; no new grammar
+  - id: L023
+    kind: core
+    arc: students
+    core: 16
+    new_max: 10
+    grammar: [g-ere]
+    theme: At the pizzeria
+    functions: order food and drink
+  - id: L024
+    kind: core
+    arc: students
+    core: 17
+    new_max: 10
+    grammar: [g-volere-potere]
+    theme: Can I…?
+    functions: ask permission; say what you want
+  - id: L025
+    kind: filler
+    arc: side
+    new_max: 3
+    grammar: []
+    theme: "Side story: review of L023–L024"
+    functions: recycle owed words; no new grammar
+  - id: L026
+    kind: core
+    arc: hotel-roma
+    core: 18
+    new_max: 10
+    grammar: [g-ce-ci-sono]
+    theme: The room
+    functions: describe a room or a hotel
+  - id: L027
+    kind: core
+    arc: hotel-roma
+    core: 19
+    new_max: 10
+    grammar: [g-ire-isc]
+    theme: The guests
+    functions: sleep, leave, understand, prefer
+  - id: L028
+    kind: filler
+    arc: side
+    new_max: 3
+    grammar: []
+    theme: "Side story: review of L026–L027"
+    functions: recycle owed words; no new grammar
+  - id: L029
+    kind: core
+    arc: hotel-roma
+    core: 20
+    new_max: 10
+    grammar: [g-andare-venire-uscire]
+    theme: Going out in Rome
+    functions: say where you go and when you come back
+  - id: L030
+    kind: core
+    arc: hotel-roma
+    core: 21
+    new_max: 10
+    grammar: []
+    theme: The bill
+    functions: numbers to 100; prices; paying
+    chunks: il conto, quanto costa?
+  - id: L031
+    kind: filler
+    arc: side
+    new_max: 3
+    grammar: []
+    theme: "Side story: review of L029–L030"
+    functions: recycle owed words; no new grammar
+  - id: L032
+    kind: core
+    arc: students
+    core: 22
+    new_max: 10
+    grammar: [g-mi-piace-piacciono]
+    theme: Free time
+    functions: likes and free time
+  - id: L033
+    kind: core
+    arc: students
+    core: 23
+    new_max: 10
+    grammar: [g-time-days]
+    theme: What time is it?
+    functions: time, days, opening hours, appointments
+  - id: L034
+    kind: filler
+    arc: side
+    new_max: 3
+    grammar: []
+    theme: "Side story: review of L032–L033"
+    functions: recycle owed words; no new grammar
+  - id: L035
+    kind: core
+    arc: sicily
+    core: 24
+    new_max: 10
+    grammar: [g-reflexive-present]
+    theme: A day in Sicily
+    functions: daily routine
+  - id: L036
+    kind: core
+    arc: sicily
+    core: 25
+    new_max: 10
+    grammar: [g-frequency-adverbs]
+    theme: Always, never
+    functions: how often
+  - id: L037
+    kind: filler
+    arc: side
+    new_max: 3
+    grammar: []
+    theme: "Side story: review of L035–L036"
+    functions: recycle owed words; no new grammar
+  - id: L038
+    kind: core
+    arc: sicily
+    core: 26
+    new_max: 10
+    grammar: [g-dovere]
+    theme: What we must do
+    functions: obligations; tasks at home
+  - id: L039
+    kind: core
+    arc: roger
+    core: 27
+    new_max: 10
+    grammar: [g-possessives]
+    theme: Roger's things
+    functions: possessions
+  - id: L040
+    kind: filler
+    arc: side
+    new_max: 3
+    grammar: []
+    theme: "Side story: review of L038–L039"
+    functions: recycle owed words; no new grammar
+  - id: L041
+    kind: core
+    arc: roger
+    core: 28
+    new_max: 10
+    grammar: [g-possessives-family]
+    theme: Roger's family
+    functions: family
+  - id: L042
+    kind: core
+    arc: hotel-roma
+    core: 29
+    new_max: 10
+    grammar: [g-prep-art-a-in]
+    theme: Where is…?
+    functions: places in town; where things are
+  - id: L043
+    kind: filler
+    arc: side
+    new_max: 3
+    grammar: []
+    theme: "Side story: review of L041–L042"
+    functions: recycle owed words; no new grammar
+  - id: L044
+    kind: core
+    arc: hotel-roma
+    core: 30
+    new_max: 10
+    grammar: [g-prep-art-di-da-su]
+    theme: From the hotel
+    functions: directions; from, to, on
+  - id: L045
+    kind: core
+    arc: hotel-roma
+    core: 31
+    new_max: 10
+    grammar: []
+    theme: Lost in Rome
+    functions: ask and give directions
+    chunks: giri a destra, sempre dritto, scusi
+  - id: L046
+    kind: filler
+    arc: side
+    new_max: 3
+    grammar: []
+    theme: "Side story: review of L044–L045"
+    functions: recycle owed words; no new grammar
+  - id: L047
+    kind: core
+    arc: students
+    core: 32
+    new_max: 10
+    grammar: [g-questo-quello]
+    theme: The clothes shop
+    functions: shopping for clothes; sizes
+  - id: L048
+    kind: core
+    arc: students
+    core: 33
+    new_max: 10
+    grammar: [g-adj-agreement-pl]
+    theme: Colours
+    functions: describe things in the plural
+  - id: L049
+    kind: filler
+    arc: side
+    new_max: 3
+    grammar: []
+    theme: "Side story: review of L047–L048"
+    functions: recycle owed words; no new grammar
+  - id: L050
+    kind: core
+    arc: sicily
+    core: 34
+    new_max: 10
+    grammar: [g-months-dates]
+    theme: The festa
+    functions: months, dates, birthdays
+  - id: L051
+    kind: core
+    arc: sicily
+    core: 35
+    new_max: 10
+    grammar: [g-partitive]
+    theme: At the market
+    functions: quantities; buying food
+  - id: L052
+    kind: filler
+    arc: side
+    new_max: 3
+    grammar: []
+    theme: "Side story: review of L050–L051"
+    functions: recycle owed words; no new grammar
+  - id: L053
+    kind: core
+    arc: sicily
+    core: 36
+    new_max: 10
+    grammar: []
+    theme: In the kitchen
+    functions: food and cooking
+  - id: L054
+    kind: core
+    arc: road-trip
+    core: 37
+    new_max: 10
+    grammar: [g-weather]
+    theme: Departure
+    functions: weather
+  - id: L055
+    kind: filler
+    arc: side
+    new_max: 3
+    grammar: []
+    theme: "Side story: review of L053–L054"
+    functions: recycle owed words; no new grammar
+  - id: L056
+    kind: core
+    arc: road-trip
+    core: 38
+    new_max: 10
+    grammar: []
+    theme: At the station
+    functions: tickets and transport
+    chunks: un biglietto per…, a che ora parte?
+  - id: L057
+    kind: core
+    arc: road-trip
+    core: 39
+    new_max: 10
+    grammar: [g-conjunctions]
+    theme: Why?
+    functions: give reasons; say when
+  - id: L058
+    kind: filler
+    arc: side
+    new_max: 3
+    grammar: []
+    theme: "Side story: review of L056–L057"
+    functions: recycle owed words; no new grammar
+  - id: L059
+    kind: core
+    arc: roger
+    core: 40
+    new_max: 10
+    grammar: []
+    theme: Roger's house
+    functions: house and home
+  - id: L060
+    kind: core
+    arc: roger
+    core: 41
+    new_max: 10
+    grammar: [g-stare-gerund]
+    theme: What is happening?
+    functions: describe what is going on
+  - id: L061
+    kind: filler
+    arc: side
+    new_max: 3
+    grammar: []
+    theme: "Side story: review of L059–L060"
+    functions: recycle owed words; no new grammar
+  - id: L062
+    kind: core
+    arc: hotel-roma
+    core: 42
+    new_max: 10
+    grammar: []
+    theme: A complaint
+    functions: services; problems in a room
+  - id: L063
+    kind: core
+    arc: hotel-roma
+    core: 43
+    new_max: 10
+    grammar: []
+    theme: At reception
+    functions: phone; booking
+  - id: L064
+    kind: core
+    arc: road-trip
+    core: 44
+    new_max: 10
+    grammar: [g-pp-avere]
+    theme: Yesterday
+    functions: tell what you did
+  - id: L065
+    kind: filler
+    arc: side
+    new_max: 3
+    grammar: []
+    theme: "Side story: review of L062–L064"
+    functions: recycle owed words; no new grammar
+  - id: L066
+    kind: core
+    arc: road-trip
+    core: 45
+    new_max: 10
+    grammar: []
+    theme: A postcard
+    functions: write a short postcard
+  - id: L067
+    kind: core
+    arc: road-trip
+    core: 46
+    new_max: 10
+    grammar: [g-pp-irregular]
+    theme: What did you see?
+    functions: tell what you saw and did
+  - id: L068
+    kind: core
+    arc: roger
+    core: 47
+    new_max: 10
+    grammar: [g-pp-essere]
+    theme: Where did Roger go?
+    functions: say where you went
+  - id: L069
+    kind: filler
+    arc: side
+    new_max: 3
+    grammar: []
+    theme: "Side story: review of L066–L068"
+    functions: recycle owed words; no new grammar
+  - id: L070
+    kind: core
+    arc: roger
+    core: 48
+    new_max: 10
+    grammar: [g-pp-time-expressions]
+    theme: Last week
+    functions: when things happened
+  - id: L071
+    kind: core
+    arc: students
+    core: 49
+    new_max: 10
+    grammar: [g-pp-gia-mai]
+    theme: Have you ever…?
+    functions: experiences
+  - id: L072
+    kind: core
+    arc: students
+    core: 50
+    new_max: 10
+    grammar: []
+    theme: The exam
+    functions: study and education
+  - id: L073
+    kind: filler
+    arc: side
+    new_max: 3
+    grammar: []
+    theme: "Side story: review of L070–L072"
+    functions: recycle owed words; no new grammar
+  - id: L074
+    kind: core
+    arc: sicily
+    core: 51
+    new_max: 10
+    grammar: [g-pp-reflexive]
+    theme: This morning
+    functions: what you did this morning
+  - id: L075
+    kind: core
+    arc: sicily
+    core: 52
+    new_max: 10
+    grammar: []
+    theme: Visitors
+    functions: invite; relations with others
+  - id: L076
+    kind: core
+    arc: road-trip
+    core: 53
+    new_max: 10
+    grammar: [g-ci-place]
+    theme: We are going there
+    functions: travel plans
+  - id: L077
+    kind: filler
+    arc: side
+    new_max: 3
+    grammar: []
+    theme: "Side story: review of L074–L076"
+    functions: recycle owed words; no new grammar
+  - id: L078
+    kind: core
+    arc: road-trip
+    core: 54
+    new_max: 10
+    grammar: []
+    theme: Car trouble
+    functions: "services: the garage; asking for help"
+  - id: L079
+    kind: core
+    arc: hotel-roma
+    core: 55
+    new_max: 10
+    grammar: [g-direct-pronouns]
+    theme: Lost and found
+    functions: objects; finding things
+  - id: L080
+    kind: core
+    arc: hotel-roma
+    core: 56
+    new_max: 10
+    grammar: [g-ne-quantities]
+    theme: Breakfast
+    functions: quantities at breakfast
+  - id: L081
+    kind: filler
+    arc: side
+    new_max: 3
+    grammar: []
+    theme: "Side story: review of L078–L080"
+    functions: recycle owed words; no new grammar
+  - id: L082
+    kind: core
+    arc: students
+    core: 57
+    new_max: 10
+    grammar: []
+    theme: At the pharmacy
+    functions: health and the body
+  - id: L083
+    kind: core
+    arc: students
+    core: 58
+    new_max: 10
+    grammar: [g-indirect-pronouns]
+    theme: Presents
+    functions: presents; what someone likes
+  - id: L084
+    kind: core
+    arc: roger
+    core: 59
+    new_max: 10
+    grammar: []
+    theme: At the post office
+    functions: "services: post office and bank"
+  - id: L085
+    kind: filler
+    arc: side
+    new_max: 3
+    grammar: []
+    theme: "Side story: review of L082–L084"
+    functions: recycle owed words; no new grammar
+  - id: L086
+    kind: core
+    arc: roger
+    core: 60
+    new_max: 10
+    grammar: [g-imperative-tu]
+    theme: Instructions
+    functions: give instructions
+  - id: L087
+    kind: core
+    arc: sicily
+    core: 61
+    new_max: 10
+    grammar: [g-imperative-negative]
+    theme: Don't touch!
+    functions: warnings
+  - id: L088
+    kind: core
+    arc: sicily
+    core: 62
+    new_max: 10
+    grammar: [g-imperative-voi]
+    theme: The recipe
+    functions: recipes
+  - id: L089
+    kind: filler
+    arc: side
+    new_max: 3
+    grammar: []
+    theme: "Side story: review of L086–L088"
+    functions: recycle owed words; no new grammar
+  - id: L090
+    kind: core
+    arc: hotel-roma
+    core: 63
+    new_max: 10
+    grammar: [g-imperative-lei-chunks]
+    theme: Excuse me, sir
+    functions: polite requests
+    chunks: scusi, senta, mi dica
+  - id: L091
+    kind: core
+    arc: hotel-roma
+    core: 64
+    new_max: 10
+    grammar: []
+    theme: Goodbye, hotel
+    functions: leave-taking; thanks
+  - id: L092
+    kind: core
+    arc: road-trip
+    core: 65
+    new_max: 10
+    grammar: [g-imperfetto-receptive]
+    theme: Once upon a time
+    functions: understand a short story in the past
+    chunks: c'era una volta, era
+  - id: L093
+    kind: filler
+    arc: side
+    new_max: 3
+    grammar: []
+    theme: "Side story: review of L090–L092"
+    functions: recycle owed words; no new grammar
+  - id: L094
+    kind: core
+    arc: road-trip
+    core: 66
+    new_max: 10
+    grammar: []
+    theme: Home again
+    functions: tell the trip
+  - id: L095
+    kind: core
+    arc: students
+    core: 67
+    new_max: 10
+    grammar: []
+    theme: The end of term
+    functions: students finale
+  - id: L096
+    kind: core
+    arc: sicily
+    core: 68
+    new_max: 10
+    grammar: []
+    theme: The last festa
+    functions: Sicily finale
+  - id: L097
+    kind: filler
+    arc: side
+    new_max: 3
+    grammar: []
+    theme: "Side story: review of L094–L096"
+    functions: recycle owed words; no new grammar
+  - id: L098
+    kind: core
+    arc: hotel-roma
+    core: 69
+    new_max: 10
+    grammar: []
+    theme: A new season
+    functions: hotel finale
+  - id: L099
+    kind: core
+    arc: roger
+    core: 70
+    new_max: 10
+    grammar: []
+    theme: Roger's year
+    functions: "Roger finale: his first paragraph, now readable in full"
+  - id: L100
+    kind: filler
+    arc: side
+    new_max: 3
+    grammar: []
+    theme: "Side story: review of L098–L099"
+    functions: recycle owed words; no new grammar
