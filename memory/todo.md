@@ -50,7 +50,7 @@ Format: `- [ ] (date added) task — context`. When finished: `- [x] (date added
 ## Build tasks (after the decisions above)
 - [x] (2026-12-05, done 2026-12-05) Install Node.js LTS (v26.14.0).
 - [ ] (2026-12-05) Set up the git repository and push it to a private GitHub repo. The local repo was initialised 2026-12-05; the GitHub connection is pending.
-- [ ] (2026-12-05) Speech test page: `it-IT` and `sv-SE` recognition plus Italian TTS voices on Edvard's Android phone in Chrome. Also test (from repo round 2): are double consonants (caro/carro, sono/sonno) clearly audible; do sentence-level start/end events fire reliably (word-level `boundary` events are reported unreliable); does sharing a backup file through the Android share menu work.
+- [ ] (2026-12-05) **Phone test page BUILT 2026-12-06: `tools/speech-test/` (see its README). Edvard runs it on his phone over USB and pastes the results.** Tests: Italian voices; blind double-consonant test (10 rounds); sentence read-along events; it-IT/sv-SE recognition; sharing a JSON file; persistent storage. Verified on the PC: script syntax OK, server returns 200 for the page and 404 otherwise. Not verified: anything on the phone.
 - [ ] (2026-12-05) Hosting and updates (panel N6): HTTPS is needed for the mic. USB port forwarding or a free static host (publishing needs Edvard's OK). New content versions must not break progress.
 - [ ] (2026-12-05) Content file format with permanent IDs (A2), the validation script, and a preview mode (B2).
 - [ ] (2026-12-05) Local event log as the master record (A1), persistent storage, and export/import (A3).

@@ -53,6 +53,7 @@ Hippolangus/
 │   └─ app/             app shell, routes, providers
 │
 ├─ tests/e2e/           whole-app browser tests
+├─ tools/              small standalone helpers, e.g. speech-test/ (phone capability test)
 └─ public/              app icon, manifest
 ```
 

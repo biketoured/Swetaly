@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hippolangus phone test</title>
+<style>
+  :root { --text:#1A1A18; --white:#FDFAF4; --green:#1E3D2F; --stone:#d4c5ac; --sky-pale:#B8D4E0; --red:#a0503b; --green-mid:#3A6B4A; }
+  body { font: 18px/1.5 system-ui, sans-serif; color: var(--text); background: var(--white); margin: 0 auto; padding: 12px; max-width: 640px; }
+  h1 { font-size: 22px; } h2 { font-size: 19px; margin-top: 28px; border-top: 1px solid var(--stone); padding-top: 12px; }
+  button, select { font: inherit; min-height: 44px; margin: 4px 4px 4px 0; padding: 6px 12px; border-radius: 6px; border: 1px solid var(--stone); background: #fff; }
+  button.primary { background: var(--green); color: var(--white); border-color: var(--green); }
+  .row { display: flex; flex-wrap: wrap; align-items: center; }
+  .sentence { padding: 4px 6px; border-radius: 4px; }
+  .sentence.on { background: var(--sky-pale); }
+  .ok { color: var(--green-mid); } .bad { color: var(--red); }
+  pre { white-space: pre-wrap; background: #fff; border: 1px solid var(--stone); padding: 8px; font-size: 14px; }
+  small { color: #7A7260; }
+</style>
+</head>
+<body>
+<h1>Hippolangus phone test</h1>
+<p><small>Tests what the app needs from Chrome on your phone. Nothing is sent anywhere by this page, except that speech recognition may send audio to Google (Chrome's own service). At the end, press "Copy results" and paste them to Claude.</small></p>
+<div id="env"></div>
+
+<h2>1. Italian voice</h2>
+<div class="row"><label for="voice">Voice:&nbsp;</label><select id="voice"></select></div>
+<div class="row"><label for="rate">Speed:&nbsp;</label><input id="rate" type="range" min="0.5" max="1.2" step="0.1" value="1"><span id="rateVal">1.0</span></div>
+
+<h2>2. Double consonants</h2>
+<p><small>First listen to each pair. Then run the blind test: the phone says one word of a random pair, you pick which. 10 rounds.</small></p>
+<div id="pairs"></div>
+<div class="row"><button class="primary" id="blindStart">Start blind test</button></div>
+<div id="blind"></div>
+
+<h2>3. Read-along, sentence by sentence</h2>
+<div id="story">
+  <span class="sentence">Buongiorno! Cosa prende?</span>
+  <span class="sentence">Un latte, per favore.</span>
+  <span class="sentence">Ma... questo è latte!</span>
+  <span class="sentence">Sì. Un bicchiere di latte.</span>
+</div>
+<div class="row"><button class="primary" id="readAlong">Read aloud</button></div>
+<div id="readResult"></div>
+
+<h2>4. Speech recognition</h2>
+<div class="row">
+  <select id="recLang"><option value="it-IT">Italian (it-IT)</option><option value="sv-SE">Swedish (sv-SE)</option></select>
+  <button class="primary" id="recStart">Start and speak</button>
+</div>
+<p><small>Try saying: "Un cappuccino, per favore."</small></p>
+<div id="recResult"></div>
+
+<h2>5. Share a backup file</h2>
+<div class="row"><button class="primary" id="share">Share test file</button></div>
+<div id="shareResult"></div>
+
+<h2>6. Storage</h2>
+<div class="row"><button class="primary" id="storage">Ask for persistent storage</button></div>
+<div id="storageResult"></div>
+
+<h2>Results</h2>
+<div class="row"><button class="primary" id="copy">Copy results</button></div>
+<pre id="results"></pre>
+
+<script>
+const R = { tested: new Date().toISOString(), env: {}, voices: {}, blind: null, readAlong: null, recognition: [], share: null, storage: null };
+const $ = id => document.getElementById(id);
+const show = () => { $('results').textContent = JSON.stringify(R, null, 2); };
+const say = (text, opts = {}) => new Promise(resolve => {
+  const u = new SpeechSynthesisUtterance(text);
+  const v = speechSynthesis.getVoices().find(v => v.name === $('voice').value);
+  if (v) u.voice = v;
+  u.lang = v ? v.lang : 'it-IT';
+  u.rate = Number($('rate').value);
+  Object.entries(opts).forEach(([k, f]) => u.addEventListener(k, f));
+  u.onend = () => resolve('end');
+  u.onerror = e => resolve('error:' + e.error);
+  speechSynthesis.speak(u);
+});
+
+// --- environment
+R.env = {
+  userAgent: navigator.userAgent,
+  secureContext: window.isSecureContext,
+  speechSynthesis: 'speechSynthesis' in window,
+  speechRecognition: !!(window.SpeechRecognition || window.webkitSpeechRecognition),
+  share: 'share' in navigator, indexedDB: 'indexedDB' in window,
+  reducedMotion: matchMedia('(prefers-reduced-motion: reduce)').matches
+};
+$('env').innerHTML = Object.entries(R.env).filter(([k]) => k !== 'userAgent')
+  .map(([k, v]) => `<span class="${v ? 'ok' : 'bad'}">${v ? '✓' : '✗'} ${k}</span>`).join(' · ');
+
+// --- voices (they load asynchronously on Android)
+function loadVoices() {
+  const all = speechSynthesis.getVoices();
+  const it = all.filter(v => v.lang.toLowerCase().startsWith('it'));
+  const sv = all.filter(v => v.lang.toLowerCase().startsWith('sv'));
+  R.voices = { total: all.length, italian: it.map(v => `${v.name} (${v.lang}${v.localService ? ', on device' : ', network'})`), swedish: sv.map(v => v.name) };
+  $('voice').innerHTML = (it.length ? it : all).map(v => `<option>${v.name}</option>`).join('');
+  show();
+}
+speechSynthesis.onvoiceschanged = loadVoices; loadVoices();
+$('rate').oninput = () => { $('rateVal').textContent = Number($('rate').value).toFixed(1); };
+
+// --- double consonants
+const PAIRS = [['caro', 'carro'], ['sono', 'sonno'], ['casa', 'cassa'], ['fato', 'fatto'], ['pena', 'penna'], ['papa', 'papà']];
+$('pairs').innerHTML = PAIRS.map(p => `<div class="row">${p.map(w => `<button data-say="${w}">🔊 ${w}</button>`).join('')}</div>`).join('');
+$('pairs').onclick = e => { const w = e.target.dataset.say; if (w) say(w); };
+$('blindStart').onclick = () => {
+  let round = 0, right = 0; const log = [];
+  const next = () => {
+    if (round === 10) { R.blind = { right, of: 10, rate: $('rate').value, voice: $('voice').value, log }; $('blind').innerHTML = `<p><b>${right} / 10 correct.</b></p>`; show(); return; }
+    const pair = PAIRS[Math.floor(Math.random() * PAIRS.length)];
+    const word = pair[Math.floor(Math.random() * 2)];
+    round++;
+    $('blind').innerHTML = `<p>Round ${round}/10: which word did you hear?</p><div class="row">${pair.map(w => `<button data-pick="${w}">${w}</button>`).join('')}<button data-again="1">🔊 again</button></div>`;
+    $('blind').onclick = e => {
+      if (e.target.dataset.again) { say(word); return; }
+      const pick = e.target.dataset.pick; if (!pick) return;
+      if (pick === word) right++;
+      log.push(`${word}→${pick}`); next();
+    };
+    say(word);
+  };
+  next();
+};
+
+// --- read-along
+$('readAlong').onclick = async () => {
+  const spans = [...document.querySelectorAll('.sentence')];
+  const stats = [];
+  for (const s of spans) {
+    const st = { text: s.textContent, start: false, end: false, boundaries: 0 };
+    s.classList.add('on');
+    const t0 = performance.now();
+    const result = await say(s.textContent, { start: () => st.start = true, boundary: () => st.boundaries++ });
+    st.end = result === 'end'; st.ms = Math.round(performance.now() - t0); if (result !== 'end') st.error = result;
+    s.classList.remove('on'); stats.push(st);
+  }
+  const ok = stats.every(s => s.start && s.end);
+  R.readAlong = { sentenceEventsReliable: ok, wordBoundaryEvents: stats.reduce((a, s) => a + s.boundaries, 0), stats };
+  $('readResult').innerHTML = `<p class="${ok ? 'ok' : 'bad'}">${ok ? '✓ Start and end fired for every sentence.' : '✗ Some sentence events were missing.'} Word-boundary events: ${R.readAlong.wordBoundaryEvents}.</p>`;
+  show();
+};
+
+// --- recognition
+$('recStart').onclick = () => {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) { R.recognition.push({ error: 'not available' }); $('recResult').innerHTML = '<p class="bad">✗ Not available in this browser.</p>'; show(); return; }
+  const rec = new SR(); rec.lang = $('recLang').value; rec.interimResults = false; rec.maxAlternatives = 3;
+  $('recResult').innerHTML = '<p>Listening…</p>';
+  rec.onresult = e => {
+    const alts = [...e.results[0]].map(a => `${a.transcript} (${a.confidence.toFixed(2)})`);
+    R.recognition.push({ lang: rec.lang, heard: alts }); $('recResult').innerHTML = `<p class="ok">✓ ${alts.join('<br>')}</p>`; show();
+  };
+  rec.onerror = e => { R.recognition.push({ lang: rec.lang, error: e.error }); $('recResult').innerHTML = `<p class="bad">✗ ${e.error}</p>`; show(); };
+  rec.start();
+};
+
+// --- share a file
+$('share').onclick = async () => {
+  const file = new File([JSON.stringify({ app: 'hippolangus', test: true, at: new Date().toISOString() })], 'hippolangus-test-backup.json', { type: 'application/json' });
+  const can = !!(navigator.canShare && navigator.canShare({ files: [file] }));
+  if (!can) { R.share = { canShareFiles: false }; $('shareResult').innerHTML = '<p class="bad">✗ This browser cannot share files.</p>'; show(); return; }
+  try { await navigator.share({ files: [file], title: 'Hippolangus test backup' }); R.share = { canShareFiles: true, shared: true }; $('shareResult').innerHTML = '<p class="ok">✓ Shared.</p>'; }
+  catch (e) { R.share = { canShareFiles: true, shared: false, error: e.name }; $('shareResult').innerHTML = `<p class="bad">✗ ${e.name}</p>`; }
+  show();
+};
+
+// --- storage
+$('storage').onclick = async () => {
+  const persisted = navigator.storage && navigator.storage.persist ? await navigator.storage.persist() : null;
+  const est = navigator.storage && navigator.storage.estimate ? await navigator.storage.estimate() : null;
+  R.storage = { persisted, quotaMB: est ? Math.round(est.quota / 1e6) : null };
+  $('storageResult').innerHTML = `<p class="${persisted ? 'ok' : 'bad'}">${persisted ? '✓' : '✗'} persistent: ${persisted}; quota ≈ ${R.storage.quotaMB} MB</p>`;
+  show();
+};
+
+$('copy').onclick = async () => { try { await navigator.clipboard.writeText(JSON.stringify(R, null, 2)); $('copy').textContent = 'Copied ✓'; } catch { $('copy').textContent = 'Copy failed: select the text below'; } };
+show();
+</script>
+</body>
+</html>
