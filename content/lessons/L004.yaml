@@ -23,7 +23,7 @@ pronunciation: [p-gn-gli]         # Edvard's gn/gli note (L004 §3); h is silent
 new_words:     # 10 items (slot max 10)
   [w-avere, w-io, w-lui, w-fame, w-sete, w-anno, w-vieni, w-nonna, w-come-ti-chiami, w-sto-bene]
 known_words: [w-mamma]
-side_words: [w-coniglio, w-ce-un-coniglio, w-ehi]   # coniglio and ehi: Edvard; c'è un coniglio: his line
+side_words: [w-coniglio, w-ce-un-coniglio, w-ehi, w-e]   # coniglio and ehi: Edvard; c'è un coniglio: his line; e (och): his step-6 edit "E Giulia?" (a grammar word may not be known_words, rule 5; known from the chunks E tu?/E Lei?)
 names: [Paola, Marco, Anna, Luigi, nove, diciannove]   # relatives' names; number words count as numbers (class N) until numbers get a slot (work file §5 q1)
 
 chapters:
@@ -78,7 +78,7 @@ chapters:
       - {id: L004-c2-14, action: {sv: "Giulia räknar på fingrarna. Fingrarna räcker inte.", en: ""}}
       - {id: L004-c2-15, who: giulia,  it: "Nonna! Lui ha diciannove anni!",    sv: "Mormor! Han är nitton år!"}
       - {id: L004-c2-17, action: {sv: "Nonnan pekar på Giulia, som har munnen full av druvor.", en: ""}}
-      - {id: L004-c2-18, who: nonna,   it: "Giulia? Lei ha fame!",              sv: "Giulia? Hon är hungrig!"}
+      - {id: L004-c2-18, who: nonna,   it: "E Giulia? Lei ha fame!",            sv: "Och Giulia? Hon är hungrig!"}
       - {id: L004-c2-16, action: {sv: "Alla skrattar. Då förstår Axel: i kväll blir det middag med hela släkten.", en: ""}}
       - {id: L004-c2-22, action: {sv: "Bara ett problem… Han tittar ner på sina sandaler och vita tennissockor, som har fått ett par fläckar av druvjuice.", en: ""}}
     shows_notes: [n-lei-she]
