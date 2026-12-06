@@ -65,6 +65,7 @@ export function analyse(content) {
           if (e.answers.map(a => a.toLowerCase()).join() !== expected.join()) add('warn', where, 'verb-grid', `exercise ${e.id}: answers ${e.answers.join(', ')} differ from the regular forms ${expected.join(', ')}`);
         }
       }
+      if (e.type === 'speak' && pos <= CONFIG.lightSpeakingUpTo && (e.mode !== 'repeat' || e.fsrs !== false)) add('warn', where, 'light-speaking', `exercise ${e.id}: in lessons 1–${CONFIG.lightSpeakingUpTo} speaking is judged lightly: set mode: repeat and fsrs: false (Edvard, 2026-12-06)`);
       if (e.type === 'choice' || e.type === 'gap') {
         if (!(e.options ?? []).some(o => o.correct)) add('block', where, 'exercise', `exercise ${e.id} has no correct option`);
       }

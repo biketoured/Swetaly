@@ -66,6 +66,15 @@ test('new-word limits and own-story uses', () => {
   assert.ok(has(findings, 'L001', 'new-unused', 'block'), 'w-acqua is never in the L001 story');
 });
 
+test('speaking in lessons 1–5 must be light (listen-and-repeat, no FSRS)', () => {
+  const c = basic();
+  const L = c.lessons.find(l => l.id === 'L001');
+  L.exercises = [{ id: 'L001-e09', after: 'L001-c1', type: 'speak', it: 'Ciao!' }];
+  assert.ok(has(analyse(c).findings, 'L001', 'light-speaking', 'warn'));
+  L.exercises = [{ id: 'L001-e09', after: 'L001-c1', type: 'speak', it: 'Ciao!', mode: 'repeat', fsrs: false }];
+  assert.ok(!has(analyse(c).findings, 'L001', 'light-speaking'));
+});
+
 test('curriculum order: a prerequisite must come in an earlier lesson', () => {
   const content = { curriculum: {
     grammar_points: [{ id: 'g-a' }, { id: 'g-b', requires: ['g-a'] }, { id: 'g-c', requires: ['g-x'] }],

@@ -7,7 +7,7 @@ decided:
   - "Side stories come more often at the start, when a topic suits, and when the learner has a lot to repeat (Edvard, 2026-12-06)"
   - "The first 5–10 lessons are mostly stand-alone (Edvard, 2026-12-06)"
 characters:   # one-off side-story people; "lesson" says where they appear
-  - {id: axel, name: "Axel", lesson: L001, about: {sv: "Ung svensk, första dagen i Italien. Kan bara ordet ciao (från en film). Väntar på tåget till Verona."}}
+  - {id: axel, name: "Axel", first: L001, about: {sv: "19 år, från Sverige, tågluffar genom Europa. Första dagen i Italien; planen var en enda dag. Kan bara ordet ciao (från en film)."}}
   - {id: teresa, name: "Teresa", lesson: L001, about: {sv: "Äldre dam från Vicenza. Vill bli hälsad med buongiorno av främlingar."}}
   - {id: luca, name: "Luca", lesson: L001, about: {sv: "Teresas barnbarn, i tjugoårsåldern. Reser med henne till Venedig; pratar gärna i telefon."}}
 places:
@@ -18,3 +18,10 @@ address:
   - {from: luca, to: teresa, form: tu, lesson: L001}
   - {from: luca, to: axel, form: tu, lesson: L001}
 running_gags: []
+threads:   # a light thread through stand-alone stories (Edvard, 2026-12-06)
+  - id: axel-interrail
+    lessons: "L001 to about L005–L007 (end not decided)"
+    sv: "Axel, 19, tågluffar genom Europa och tänkte stanna en enda dag i Italien. Han blir kvar längre än planerat och börjar intressera sig för landet. Varje lektion är en egen historia med nya platser och människor; Axel är den röda tråden."
+    open:
+      - "Why does Axel get stuck? (a train strike, a lost Interrail pass, a missed connection, a person he meets…)"
+      - "Which lesson ends his thread, and which story takes over?"

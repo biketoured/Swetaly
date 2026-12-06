@@ -6,7 +6,7 @@
 ## Shape (Edvard, 2026-12-06)
 - **100 lessons = 70 core + 30 filler.** The 70 core lessons reach **A1**. Core: ≤ 10 new drilled words (8 in L1–3) and ≤ 1 new grammar point. Filler: ≤ 3 new words, no new grammar; a stand-alone side story that recycles earlier words.
 - **Fillers come more often early:** after every 2 core lessons up to L58, then after every 3, and L100 is a final review. Each filler reviews the 2–3 core lessons before it. Rule of thumb from Edvard: also when a topic suits, or when the learner has a lot to repeat, so positions may move.
-- **Arcs:** L1–9 are stand-alone (narration in Swedish). Then the five arcs take turns in runs of 2–4 core lessons: Roger (from L11), students (L15), hotel in Rome (L26), Sicily (L35), road trip (L54). Each arc gets 10–14 core lessons and a finale in L96–99.
+- **Arcs:** L1–9 are stand-alone (narration in Swedish). **Update (Edvard, 2026-12-06):** the first 5–7 lessons follow **Axel**, 19, on an interrail trip, who gets stuck in Italy longer than planned and grows curious about the country. Each lesson is still a stand-alone story (new place, new people). Another story takes over later; the lesson is not decided. Then the five arcs take turns in runs of 2–4 core lessons: Roger (from L11), students (L15), hotel in Rome (L26), Sicily (L35), road trip (L54). Each arc gets 10–14 core lessons and a finale in L96–99.
 - **New-word budget:** 3 × 8 + 67 × 10 + 30 × 3 = **784 drilled words** by L100.
 
 ## How the order was decided

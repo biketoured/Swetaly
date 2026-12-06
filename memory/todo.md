@@ -95,7 +95,7 @@ Format: `- [ ] (date added) task — context`. When finished: `- [x] (date added
 - [ ] (2026-12-05) Free/paid line (E1), pricing (E2; personas want monthly or 6-month options too), newsletter demand test (E3).
 - [ ] (2026-12-05) Paywall, accounts and sync design.
 - [ ] (2026-12-05) **Public-release gate (legal, repo round 2):** license inventory checked on every build, THIRD-PARTY-NOTICES + in-app Licences screen, privacy policy and Google Play Data safety form, in-app "delete all data", Swedish terms of sale with 14-day cancellation, accessibility-law check. A lawyer reviews terms of sale and the excerpt list.
-- [ ] (2026-12-06) **Speaking exercises, two open choices** (decide when they are built): after a recognition mismatch, may the learner self-rate, or only retry? Do speaking results update FSRS at all? Context: architecture §4 "Speaking with speech recognition".
+- [ ] (2026-12-06; partly decided 2026-12-06: in L1–5 self-rating after a mismatch and no FSRS) **Speaking exercises, two open choices for L6+** (decide when they are built): after a recognition mismatch, may the learner self-rate, or only retry? Do speaking results update FSRS at all? Context: architecture §4 "Speaking with speech recognition".
 - [x] (2026-12-06, done 2026-12-06: docs/lesson-workflow.md, /lesson-loop) **Lesson-authoring workflow (Edvard's big request).** Goal: write lessons 1 → 100 one by one, together. Loop per lesson: (1) Claude proposes a simple idea based on difficulty and earlier lessons → (2) Edvard says what he wants → (3) Claude drafts and asks what it can't solve by search/common sense → (4) Edvard answers → (5) refined draft → (6) Edvard's feedback → done. Lessons 1–10: max ~10 new words each, only basic vocabulary (greetings, per favore, mi piace, andare …) plus a few fun side words; more varied stories (e.g. Pizzeria Sorpresa) after the ~50 core words. Review in a one-page scroll layout like the phone test page. Inspiration allowed from the shared repos (impara-italiano, Anki-Android, hsknest, zmaj, marko). Status: Claude asked Edvard 10 setup questions (2026-12-06); build after answers.
 - [x] (2026-12-06, done 2026-12-06) Version C put into L00X and L00X archived (commit ca70c5d).
 - [x] (2026-12-06, done 2026-12-06) **Edvard: answer step 2 for L001**: keep the idea, set it at Vicenza train station.
@@ -106,7 +106,7 @@ Format: `- [ ] (date added) task — context`. When finished: `- [x] (date added
 - [x] (2026-12-06, replaced by the Q1–Q3 item below) **Edvard: answer the L001 §5 questions**.
 - [x] (2026-12-06, done 2026-12-06: confirmed, source updated) **Dessert d-ciao-schiavo: read the Treccani entry for "ciao" directly** before status `checked`. So far: Wiktionary, Il Post, a newspaper citing Treccani.
 - [ ] (2026-12-06) **Edvard: push the local commits** (9+ ahead of origin). Also turn off USB debugging on the phone after the tests.
-- [ ] (2026-12-06) **Edvard: answer L001 §5 Q1–Q3** in `content/drafts/L001.md` (Q1 a light thread through L1–9, e.g. Axel travelling in Veneto; Q2 native check of the ending "Ciao, Teresa!"; Q3 speaking in L1–3: listen-and-repeat, no FSRS, self-rating after a mismatch). Then Claude runs step 5.
+- [x] (2026-12-06, done 2026-12-06: Axel thread; new ending; light speaking L1–5) **Edvard: answer L001 §5 Q1–Q3** in `content/drafts/L001.md` (Q1 a light thread through L1–9, e.g. Axel travelling in Veneto; Q2 native check of the ending "Ciao, Teresa!"; Q3 speaking in L1–3: listen-and-repeat, no FSRS, self-rating after a mismatch). Then Claude runs step 5.
 - [ ] (2026-12-06) **L002 must teach *come sta?* and *e Lei?*** The L001 note `n-ciao-register` promises it. Also reuse L001's owed words (ciao, buongiorno, mi chiamo, piacere, come stai?, bene, grazie, e tu?) in ≥ 2 of L002–L006.
 - [ ] (2026-12-06) **App requirements from the L001 review** (for the app build):
   - stop after a chapter and resume later (Amira);
@@ -120,3 +120,6 @@ Format: `- [ ] (date added) task — context`. When finished: `- [x] (date added
   - re-queued exercises keep their `after:` chapter (devil's advocate);
   - a word root line at the word reveal (Bengt, idea).
 - [ ] (2026-12-06) **Review page readability:** Swedish lines and notes are 15–16 px grey under 18 px Italian (Bengt). Consider the same size and a darker colour in `scripts/build-pages.mjs`.
+- [ ] (2026-12-06) **Edvard: feedback on the refined L001** (step 6, `content/drafts/L001.md` §6). Then Claude marks it done and proposes L002's idea (Axel's thread, *essere* singular, *sono svedese*, *come sta? / e Lei?*).
+- [ ] (2026-12-06) **Axel thread open questions** (`content/world/side.yaml` `threads`): why he gets stuck in Italy, and which lesson ends his thread. Can be decided lesson by lesson.
+- [ ] (2026-12-06) **Native check of L001** by Edvard's Italian speakers. Ask about Teresa's "Grazie, Axel! Ciao!" and Luca's "Come stai?" to a stranger his age.

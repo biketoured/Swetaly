@@ -26,6 +26,7 @@ export const CONFIG = {
   recycleWindow: 5,             // each new word should reappear in the story of …
   recycleMinLessons: 2,         // … at least 2 of the next 5 lessons
   neverReusedWindow: 20,        // a new word unseen in the next 20 lessons → warn
+  lightSpeakingUpTo: 5,         // lessons 1–5: speak items are listen-and-repeat (mode: repeat), not FSRS reviews (fsrs: false) (Edvard, 2026-12-06)
   grammarWordPos: ['article', 'prep', 'pronoun', 'conj'],  // never allowed as known_words (content rule 5)
 };
 

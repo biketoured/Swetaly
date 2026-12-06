@@ -1,5 +1,5 @@
 # L001: Ciao eller buongiorno? DRAFT by Claude (2026-12-06), step 3 of the lesson loop.
-# Work file: content/drafts/L001.md. Revised after the 7-agent review (§4). Edvard's wish: set at the train station in Vicenza.
+# Work file: content/drafts/L001.md. Revised after the 7-agent review (§4) and Edvard's answers (§5). Edvard's wish: set at the train station in Vicenza.
 # All Italian needs a native check before status: checked.
 
 id: L001
@@ -13,7 +13,7 @@ theme:
   sv: "Ciao eller buongiorno?"
   en: ""
 scene:
-  sv: "Vicenza, järnvägsstationen, en tidig morgon. Det är Axels första dag i Italien. Han kan ett enda italienskt ord: ciao, från en film. Han sitter på en bänk och väntar på tåget till Verona. Bredvid honom sitter en äldre dam med en stor resväska."
+  sv: "Vicenza, järnvägsstationen, en tidig morgon. Axel är 19 och tågluffar genom Europa. Planen: en enda dag i Italien, sedan vidare. Han kan ett enda italienskt ord: ciao, från en film. Han sitter på en bänk och väntar på tåget till Verona. Bredvid honom sitter en äldre dam med en stor resväska."
   en: ""
 grammar: []                       # slot L001: no grammar point; every new item is a fixed phrase
 specials: []
@@ -60,12 +60,9 @@ chapters:
       - {id: L001-c2-08, who: luca,   it: "Bene! Piacere!",                   sv: "Bra! Trevligt att träffas!"}
       - {id: L001-c2-09, action: {sv: "Tåget till Venedig rullar in. Luca pratar i telefon, så Axel lyfter upp Teresas tunga resväska på tåget.", en: ""}}
       - {id: L001-c2-10, who: teresa, it: "Grazie, Axel! Ciao!",              sv: "Tack, Axel! Hej då!"}
-      - {id: L001-c2-13, who: axel,   it: "Buongiorno…",                      sv: "God morgon…"}
-      - {id: L001-c2-14, action: {sv: "Teresa skrattar och avbryter honom.", en: ""}}
-      - {id: L001-c2-15, who: teresa, it: "Ciao, Axel!",                      sv: "Hej då, Axel!"}
-      - {id: L001-c2-11, action: {sv: "Ciao? Till honom? Axel ler.", en: ""}}
-      - {id: L001-c2-12, who: axel,   it: "Ciao, Teresa!",                    sv: "Hej då, Teresa!"}
-      - {id: L001-c2-16, action: {sv: "Tåget går. Axel sätter sig på bänken igen och väntar på sitt tåg till Verona.", en: ""}}
+      - {id: L001-c2-11, action: {sv: "Ciao? Till honom? Axel blir förvirrad. Innan han hinner svara stängs dörrarna.", en: ""}}
+      - {id: L001-c2-14, action: {sv: "Genom fönstret ler Teresa och vinkar lätt. Tåget går.", en: ""}}
+      - {id: L001-c2-16, action: {sv: "Axel står kvar på perrongen. Då förstår han: hon såg honom inte längre som en främling. Han hjälpte henne, och nu är han en vän.", en: ""}}
     shows_notes: [n-buongiorno-when]
 
 exercises:
