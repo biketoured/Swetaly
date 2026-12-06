@@ -52,7 +52,7 @@
 <div id="recResult"></div>
 
 <h2>5. Share a backup file</h2>
-<div class="row"><button class="primary" id="share">Share test file</button></div>
+<div class="row"><button class="primary" id="share">Share test file (.json)</button><button class="primary" id="shareTxt">Share test file (.txt)</button></div>
 <div id="shareResult"></div>
 
 <h2>6. Storage</h2>
@@ -165,6 +165,15 @@ $('share').onclick = async () => {
   if (!can) { R.share = { canShareFiles: false }; $('shareResult').innerHTML = '<p class="bad">✗ This browser cannot share files.</p>'; show(); return; }
   try { await navigator.share({ files: [file], title: 'Hippolangus test backup' }); R.share = { canShareFiles: true, shared: true }; $('shareResult').innerHTML = '<p class="ok">✓ Shared.</p>'; }
   catch (e) { R.share = { canShareFiles: true, shared: false, error: e.name }; $('shareResult').innerHTML = `<p class="bad">✗ ${e.name}</p>`; }
+  show();
+};
+
+// --- share the same content as .txt (Chrome on Android may only allow certain file types)
+$('shareTxt').onclick = async () => {
+  const file = new File([JSON.stringify({ app: 'hippolangus', test: true, at: new Date().toISOString() })], 'hippolangus-test-backup.txt', { type: 'text/plain' });
+  const can = !!(navigator.canShare && navigator.canShare({ files: [file] }));
+  try { await navigator.share({ files: [file], title: 'Hippolangus test backup' }); R.shareTxt = { canShareFiles: can, shared: true }; $('shareResult').innerHTML = '<p class="ok">✓ .txt shared.</p>'; }
+  catch (e) { R.shareTxt = { canShareFiles: can, shared: false, error: e.name }; $('shareResult').innerHTML = `<p class="bad">✗ .txt: ${e.name}</p>`; }
   show();
 };
 

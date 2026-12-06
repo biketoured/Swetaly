@@ -160,3 +160,17 @@ Append only. Mark superseded entries with **[SUPERSEDED yyyy-mm-dd: reason]** in
 - 2026-12-05: **Background agent output files were empty (0 bytes).** The reports arrive only as hand-back messages in the conversation, so read them there; don't rely on the `.output` files.
 - 2026-12-05: **Content format check.** A throwaway script (js-yaml 4 in the scratchpad) parsed all content files and confirmed for L001: every story word found in the word list (67 tokens, 0 unknown), no duplicate IDs, all referenced notes exist, verb-grid answers equal the generated -are forms, ET 480 s. This script is the seed of `scripts/validate-content` once the app skeleton exists.
 - 2026-12-06: **"node is not recognized" in Edvard's VS Code terminal** right after the winget install: the Machine PATH has `C:\Program Files\nodejs\`, but VS Code was started before the install, and its terminals inherit the old PATH. Fix: fully restart VS Code, or call `& "C:\Program Files\nodejs\node.exe"`. Added to tools/speech-test/README.md.
+
+## Phone test results, OnePlus 12 / Chrome 158 (2026-12-06; one phone, one listener)
+- Secure context on localhost via USB port forwarding: OK. One Italian voice (it_IT, on device), 92 voices in total, Swedish voice present.
+- Double consonants, blind test: 10/10 at rate 1.2 (chance 1/1024). Pairs drawn: casa/cassa, fato/fatto, caro/carro, pena/penna; sono/sonno and papa/papà not drawn. Supports G7 in v1.
+- Read-along: start/end events fired for all 4 sentences (2.4–3.4 s each). 0 word-boundary events → sentence-level read-along OK; word-level highlighting needs pre-rendered audio (v2).
+- Recognition it-IT: 4 of 8 attempts gave the target "un cappuccino per favore". Edvard says the other 4 were deliberately wrong; they came back as other Italian words at confidence 0.88–0.97 ("un alieno per favore", 0.97). So the transcript can tell right from wrong for him, but confidence says nothing about pronunciation. Rule: compare the transcript tolerantly with the target; a mismatch shows "I heard: …" and offers retry or self-rating, never marks wrong. Unknown: false mismatches for learners with a strong Swedish accent. sv-SE not tested.
+- Share: canShare true, but sharing a .json file gave NotAllowedError. Hypothesis: Chrome on Android only shares certain file types. A .txt button was added for a retest (pending).
+- Persistent storage: refused (expected for a page that is not installed; retest after PWA install). Quota ≈ 10.7 GB. Backups (G11) matter.
+- **Run 2 (same day, same phone):**
+  - **Double consonants:** 10/10 at rate 1.0. This run drew sono/sonno, pena/penna and casa/cassa as well. Over both runs it is **20/20**, and every pair except papa/papà has been heard.
+  - **Read-along:** same as run 1, start/end for all 4 sentences, 0 word-boundary events.
+  - **Recognition it-IT:** "con cappuccino", "in un cappuccino", "on cappuccino" and "un cappuccino per favore", at 0.90–0.97. Only 1 of 4 is exact; the short article *un* is the part that gets misheard. Unknown whether Edvard said all 4 correctly (asked).
+  - **Recognition sv-SE:** "en cappuccino tack" and "Kan jag få en cappuccino tack" were transcribed correctly (0.94).
+  - **Share:** .json failed again (NotAllowedError) and .txt shared fine. **Confirmed on this phone:** Chrome Android shares .txt but not .json, so backups must be shared as a .txt file containing JSON.
