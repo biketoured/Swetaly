@@ -1,0 +1,222 @@
+// The checker rules (proposals/checker-rules.md). Returns findings with a level:
+//   block  = the lesson cannot be marked done
+//   warn   = must be looked at; keep it only with a reason in the work file's log
+//   report = information
+import { linkLine, storyLines, conjugate, tokenize } from './content.mjs';
+import { CONFIG, blockFor } from '../checker-config.mjs';
+
+export const lessonNumber = id => Number(String(id).replace(/\D/g, '')) || 0;
+const pct = x => `${(x * 100).toFixed(1)}%`;
+
+// Strings in exercises that may contain Italian, to count encounters of new words.
+function exerciseItalian(e) {
+  const out = [];
+  const push = v => { if (typeof v === 'string') out.push(v); };
+  push(e.it); (e.answers ?? []).forEach(push); push(e.then?.it);
+  (e.options ?? []).forEach(o => push(o.it)); (e.pair ?? []).forEach(push);
+  return out;
+}
+
+export function analyse(content) {
+  const findings = [];
+  const add = (level, where, rule, msg) => findings.push({ level, where, rule, msg });
+  for (const p of content.problems) add('block', p.file, 'format', p.msg);
+
+  const taughtIn = new Map();        // wordId → lesson where it was taught
+  const cognates = new Set();        // known_words seen so far
+  const sideLessons = new Map();     // wordId → lessons that declared it as a side word
+  const results = [];
+
+  for (const L of content.lessons) {
+    const pos = lessonNumber(L.id);
+    const blk = blockFor(pos);
+    const kind = L.kind ?? 'core';
+    const T = new Set(L.new_words ?? []);
+    const own = new Set(L.known_words ?? []);
+    const C = new Set([...own, ...cognates]);
+    const S = new Set(L.side_words ?? []);
+    const K = new Set(taughtIn.keys());
+    const where = L.id;
+
+    // --- references
+    for (const id of [...T, ...own, ...S]) if (!content.words.has(id)) add('block', where, 'ref', `unknown word ID "${id}" (not in content/words)`);
+    for (const id of T) if (taughtIn.has(id)) add('block', where, 'new-twice', `"${id}" is already taught in ${taughtIn.get(id)}`);
+    for (const id of own) {
+      const w = content.words.get(id);
+      if (w && CONFIG.grammarWordPos.includes(w.pos)) add('warn', where, 'known-grammar-word', `"${id}" is a ${w.pos}; grammar words are never known_words (content rule 5)`);
+    }
+    for (const g of L.grammar ?? []) if (!content.grammar.has(g)) add('block', where, 'ref', `grammar point "${g}" has no file in content/grammar`);
+    for (const s of L.specials ?? []) if (!content.specials.has(s)) add('block', where, 'ref', `special "${s}" not found`);
+    for (const p of L.pronunciation ?? []) if (!content.pronunciation.has(p)) add('block', where, 'ref', `pronunciation point "${p}" not found`);
+    if (!L.dessert) add('warn', where, 'dessert', 'no dessert (every lesson ends with one, decision Q13)');
+    else if (!content.desserts.has(L.dessert)) add('block', where, 'ref', `dessert "${L.dessert}" not found`);
+    const lineIds = new Set((L.chapters ?? []).flatMap(ch => (ch.lines ?? []).map(l => l.id)));
+    for (const ch of L.chapters ?? []) for (const n of ch.shows_notes ?? []) if (!content.notes.has(n)) add('block', where, 'ref', `note "${n}" (chapter ${ch.id}) not found`);
+    for (const e of L.exercises ?? []) {
+      for (const n of e.notes ?? []) if (!content.notes.has(n)) add('block', where, 'ref', `note "${n}" (exercise ${e.id}) not found`);
+      for (const o of e.common_errors ?? []) for (const n of o.notes ?? []) if (!content.notes.has(n)) add('block', where, 'ref', `note "${n}" (exercise ${e.id}) not found`);
+      if (e.line && !lineIds.has(e.line)) add('block', where, 'ref', `exercise ${e.id} points to missing line ${e.line}`);
+      if (e.after && !(L.chapters ?? []).some(ch => ch.id === e.after)) add('block', where, 'ref', `exercise ${e.id}: chapter ${e.after} not found`);
+      if (e.type === 'verb-grid') {
+        for (const m of [...(e.models ?? []), e.verb]) if (m && !content.words.has(m)) add('block', where, 'ref', `exercise ${e.id}: verb "${m}" not found`);
+        const v = content.words.get(e.verb);
+        if (v?.conj && Array.isArray(e.answers)) {
+          const expected = conjugate(v.it, v.conj);
+          if (e.answers.map(a => a.toLowerCase()).join() !== expected.join()) add('warn', where, 'verb-grid', `exercise ${e.id}: answers ${e.answers.join(', ')} differ from the regular forms ${expected.join(', ')}`);
+        }
+      }
+      if (e.type === 'choice' || e.type === 'gap') {
+        if (!(e.options ?? []).some(o => o.correct)) add('block', where, 'exercise', `exercise ${e.id} has no correct option`);
+      }
+    }
+
+    // --- story words
+    const counts = { total: 0, T: 0, K: 0, C: 0, N: 0, S: 0, bad: 0 };
+    const tUses = new Map([...T].map(id => [id, 0]));
+    const sideTokens = new Map();
+    const used = new Set();
+    const missing = new Map();        // word text → {kind, ids, lines}: one finding per word, not per line
+    const miss = (kind, text, ids, lineId) => { const k = kind + "|" + text; if (!missing.has(k)) missing.set(k, { kind, text, ids, lines: [] }); missing.get(k).lines.push(lineId); };
+    const lines = storyLines(L);
+    if (lines.length === 0) add('block', where, 'story', 'the story has no Italian lines');
+    for (const line of lines) {
+      const items = linkLine(line.it, content.index, L.names ?? []);
+      if (line.narration && blk.swedishNarration) add('warn', where, 'narration', `${line.id}: Italian narration; lessons 1–10 narrate in Swedish (Edvard, 2026-12-06)`);
+      if (items.length > blk.wordsPerLine) add('warn', where, 'line-length', `${line.id}: ${items.length} words in one line (max ${blk.wordsPerLine} in this block)`);
+      for (const it of items) {
+        counts.total++;
+        if (it.name || it.number) { counts.N++; continue; }
+        if (it.unknown) { counts.bad++; miss('unknown', it.text, [], line.id); continue; }
+        const pick = it.ids.find(id => T.has(id)) ?? it.ids.find(id => K.has(id)) ?? it.ids.find(id => C.has(id)) ?? it.ids.find(id => S.has(id));
+        if (!pick) { counts.bad++; miss('untaught', it.text, it.ids, line.id); continue; }
+        used.add(pick);
+        if (T.has(pick)) { counts.T++; tUses.set(pick, tUses.get(pick) + 1); }
+        else if (K.has(pick)) counts.K++;
+        else if (C.has(pick)) counts.C++;
+        else { counts.S++; sideTokens.set(pick, (sideTokens.get(pick) ?? 0) + 1); }
+      }
+    }
+
+    for (const m of missing.values()) {
+      const at = m.lines.length > 3 ? `${m.lines.slice(0, 3).join(', ')} … (${m.lines.length}×)` : m.lines.join(', ');
+      if (m.kind === 'unknown') add('block', where, 'unknown-word', `"${m.text}" is not in the dictionary (misspelt, or add it to content/words): ${at}`);
+      else add('block', where, 'untaught', `"${m.text}" (${m.ids.join('/')}) is not taught yet: add it to new_words, known_words or side_words: ${at}`);
+    }
+
+    // exercise encounters of new words
+    const exUses = new Map([...T].map(id => [id, 0]));
+    for (const e of L.exercises ?? []) for (const s of exerciseItalian(e)) for (const it of linkLine(s, content.index, L.names ?? [])) {
+      for (const id of it.ids ?? []) if (exUses.has(id)) exUses.set(id, exUses.get(id) + 1);
+    }
+
+    // --- rules
+    const nNew = T.size;
+    if (nNew > CONFIG.newWordsHardMax) add('block', where, 'new-words', `${nNew} new words (max ${CONFIG.newWordsHardMax})`);
+    else if (kind === 'filler' && nNew > CONFIG.fillerNewMax) add('warn', where, 'new-words', `filler lesson with ${nNew} new words (filler lessons mostly repeat; aim ≤ ${CONFIG.fillerNewMax})`);
+    else if (nNew > blk.newMax) add('warn', where, 'new-words', `${nNew} new words (aim ≤ ${blk.newMax} in this block)`);
+    for (const [id, n] of tUses) {
+      if (n === 0) add('block', where, 'new-unused', `new word "${id}" never appears in the story`);
+      else if (n < blk.ownUsesMin) add('warn', where, 'new-once', `new word "${id}" appears ${n}× in the story (aim ≥ ${blk.ownUsesMin})`);
+      if (n > 0 && n + exUses.get(id) < 3) add('warn', where, 'new-encounters', `new word "${id}": ${n + exUses.get(id)} encounters in story + exercises (aim ≥ 3)`);
+    }
+    const g = (L.grammar ?? []).length;
+    if (g >= CONFIG.grammarNewBlock) add('block', where, 'grammar-load', `${g} new grammar points (max 1)`);
+    else if (g >= CONFIG.grammarNewWarn) add('warn', where, 'grammar-load', `${g} new grammar points (aim 1)`);
+    if ((L.specials ?? []).length >= CONFIG.specialsWarn) add('warn', where, 'specials', `${L.specials.length} new specials (aim ≤ 1)`);
+    if ((L.pronunciation ?? []).length >= CONFIG.pronunciationWarn) add('warn', where, 'pronunciation', `${L.pronunciation.length} new pronunciation points (aim ≤ 1)`);
+
+    if (S.size > CONFIG.sideTypesBlock) add('block', where, 'side-words', `${S.size} side words (max ${CONFIG.sideTypesBlock})`);
+    else if (S.size > CONFIG.sideTypesWarn) add('warn', where, 'side-words', `${S.size} side words (aim ≤ ${CONFIG.sideTypesWarn})`);
+    for (const id of S) {
+      if (!sideTokens.has(id)) add('warn', where, 'side-unused', `side word "${id}" is declared but not in the story`);
+      const ls = [...(sideLessons.get(id) ?? []), L.id]; sideLessons.set(id, ls);
+      if (ls.length >= CONFIG.sidePromoteAfterLessons) add('warn', where, 'side-promote', `side word "${id}" used as a side word in ${ls.join(', ')}: promote it to a new word?`);
+    }
+
+    const total = counts.total || 1;
+    const reread = (counts.K + counts.C + counts.N + counts.T) / total;
+    const firstRead = (counts.K + counts.C + counts.N) / total;
+    if (counts.S / total > blk.sideShare) add('warn', where, 'side-share', `side-word tokens are ${pct(counts.S / total)} of the story (max ${pct(blk.sideShare)})`);
+    if (counts.C / total > CONFIG.cognateShareWarn) add('warn', where, 'cognate-share', `cognates are ${pct(counts.C / total)} of the story (warn above ${pct(CONFIG.cognateShareWarn)})`);
+    if (reread < blk.rereadMin) add('warn', where, 'coverage', `re-read coverage ${pct(reread)} (aim ≥ ${pct(blk.rereadMin)})`);
+    if (blk.firstReadMin && firstRead < blk.firstReadMin) add('warn', where, 'first-read', `first-read coverage ${pct(firstRead)} (aim ≥ ${pct(blk.firstReadMin)})`);
+    const [lo, hi] = blk.tokens;
+    if (counts.total > hi * CONFIG.lengthBlockFactor) add('block', where, 'length', `${counts.total} Italian words; far over ${hi} for this block (block above ${Math.round(hi * CONFIG.lengthBlockFactor)})`);
+    else if (counts.total > hi || counts.total < lo) add('warn', where, 'length', `${counts.total} Italian words (aim ${lo}–${hi})`);
+    add('report', where, 'stats', `${counts.total} words · new ${nNew} · coverage re-read ${pct(reread)}, first read ${pct(firstRead)} · cognates ${counts.C} · names/numbers ${counts.N} · side ${counts.S}`);
+
+    // --- curriculum slot
+    const slot = content.curriculum?.lessons?.find(s => s.id === L.id);
+    if (content.curriculum && !slot) add('warn', where, 'curriculum', 'no slot for this lesson in content/curriculum.yaml');
+    if (slot) {
+      const planned = (slot.grammar ?? []).join(', '), actual = (L.grammar ?? []).join(', ');
+      if (planned !== actual) add('warn', where, 'curriculum', `grammar differs from the curriculum slot (planned: ${planned || 'none'}; lesson: ${actual || 'none'})`);
+      if ((slot.kind ?? 'core') !== kind) add('warn', where, 'curriculum', `kind "${kind}" but the slot says "${slot.kind}"`);
+      if (slot.new_max != null && nNew > slot.new_max) add('warn', where, 'curriculum', `${nNew} new words; the slot allows ${slot.new_max}`);
+    }
+
+    results.push({ id: L.id, lesson: L, position: pos, counts, reread, firstRead, used, newWords: [...T], tUses: Object.fromEntries(tUses) });
+    for (const id of T) taughtIn.set(id, L.id);
+    for (const id of own) cognates.add(id);
+  }
+
+  // --- recycling across lessons (rules 2b, 2d)
+  const owed = [];
+  results.forEach((r, i) => {
+    for (const id of r.newWords) {
+      const next = results.slice(i + 1, i + 1 + CONFIG.recycleWindow);
+      const hits = next.filter(x => x.used.has(id)).length;
+      if (next.length === CONFIG.recycleWindow) {
+        if (hits < CONFIG.recycleMinLessons) add('warn', r.id, 'recycling', `"${id}" reappears in ${hits} of the next ${CONFIG.recycleWindow} lessons (aim ≥ ${CONFIG.recycleMinLessons})`);
+      } else if (hits < CONFIG.recycleMinLessons) {
+        owed.push({ id, from: r.id, need: CONFIG.recycleMinLessons - hits, left: CONFIG.recycleWindow - next.length });
+      }
+      const far = results.slice(i + 1, i + 1 + CONFIG.neverReusedWindow);
+      if (far.length === CONFIG.neverReusedWindow && !far.some(x => x.used.has(id))) add('warn', r.id, 'never-reused', `"${id}" never reappears in the next ${CONFIG.neverReusedWindow} lessons: should it have been a side word?`);
+    }
+  });
+  if (owed.length && results.length) {
+    const last = results[results.length - 1].id;
+    add('report', last, 'owed-words', `words to reuse in the next lessons: ${owed.map(o => `${o.id} (from ${o.from}, ${o.need} more within ${o.left})`).join('; ')}`);
+  }
+
+  findings.push(...checkCurriculum(content));
+  return { findings, results, owed };
+}
+
+// The curriculum's logical order: every grammar point's prerequisites come in an earlier lesson.
+export function checkCurriculum(content) {
+  const out = [];
+  const cur = content.curriculum;
+  if (!cur) return out;
+  const add = (level, rule, msg) => out.push({ level, where: 'curriculum', rule, msg });
+  const points = new Map((cur.grammar_points ?? []).map(p => [p.id, p]));
+  const firstLesson = new Map();
+  const slots = [...(cur.lessons ?? [])].sort((a, b) => lessonNumber(a.id) - lessonNumber(b.id));
+  const seen = new Set();
+  for (const s of slots) {
+    if (seen.has(s.id)) add('block', 'duplicate-slot', `lesson ${s.id} appears twice`);
+    seen.add(s.id);
+    for (const g of s.grammar ?? []) {
+      if (!points.has(g)) { add('block', 'unknown-point', `${s.id}: grammar point "${g}" is not defined in grammar_points`); continue; }
+      if (firstLesson.has(g)) add('warn', 'point-twice', `${s.id}: "${g}" is already introduced in ${firstLesson.get(g)} (split it into separate points)`);
+      else firstLesson.set(g, s.id);
+    }
+  }
+  for (const s of slots) for (const g of s.grammar ?? []) {
+    for (const req of points.get(g)?.requires ?? []) {
+      if (!points.has(req)) { add('block', 'unknown-point', `"${g}" requires unknown point "${req}"`); continue; }
+      const at = firstLesson.get(req);
+      if (!at) add('block', 'order', `${s.id}: "${g}" requires "${req}", which no lesson introduces`);
+      else if (lessonNumber(at) >= lessonNumber(s.id)) add('block', 'order', `${s.id}: "${g}" requires "${req}", which only comes in ${at}`);
+    }
+  }
+  for (const p of points.values()) if (!firstLesson.has(p.id)) add('report', 'unused-point', `"${p.id}" is defined but no lesson introduces it`);
+  const kinds = {};
+  for (const s of slots) kinds[s.kind ?? 'core'] = (kinds[s.kind ?? 'core'] ?? 0) + 1;
+  const budget = slots.reduce((a, s) => a + (s.new_max ?? 0), 0);
+  add('report', 'totals', `${slots.length} lessons (${Object.entries(kinds).map(([k, n]) => `${k} ${n}`).join(', ')}); new-word budget ${budget}`);
+  return out;
+}
+
+export { tokenize };

@@ -1,0 +1,4 @@
+id: g-essere-sg
+title: {sv: "Essere i singular"}
+blocks:
+  - {id: g-essere-sg-rule, type: rule, sv: "sono, sei, è"}

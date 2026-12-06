@@ -1,0 +1,85 @@
+// Tests for the content loader and checker. Run: npm test
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { fileURLToPath } from 'node:url';
+import { dirname, join } from 'node:path';
+import { loadContent, conjugate, tokenize, linkLine } from '../lib/content.mjs';
+import { analyse, checkCurriculum } from '../lib/rules.mjs';
+
+const here = dirname(fileURLToPath(import.meta.url));
+const basic = () => loadContent(join(here, 'fixtures', 'basic'));
+const has = (findings, where, rule, level) => findings.some(f => f.where === where && f.rule === rule && (!level || f.level === level));
+
+test('regular -are forms, with the -iare and -care/-gare spelling rules', () => {
+  assert.deepEqual(conjugate('parlare', 'are'), ['parlo', 'parli', 'parla', 'parliamo', 'parlate', 'parlano']);
+  assert.deepEqual(conjugate('mangiare', 'are'), ['mangio', 'mangi', 'mangia', 'mangiamo', 'mangiate', 'mangiano']);
+  assert.deepEqual(conjugate('cercare', 'are'), ['cerco', 'cerchi', 'cerca', 'cerchiamo', 'cercate', 'cercano']);
+  assert.deepEqual(conjugate('pagare', 'are'), ['pago', 'paghi', 'paga', 'paghiamo', 'pagate', 'pagano']);
+  assert.deepEqual(conjugate('prendere', 'ere'), ['prendo', 'prendi', 'prende', 'prendiamo', 'prendete', 'prendono']);
+  assert.deepEqual(conjugate('capire', 'isc'), ['capisco', 'capisci', 'capisce', 'capiamo', 'capite', 'capiscono']);
+});
+
+test('tokenize keeps apostrophes inside and at the end of words, drops punctuation', () => {
+  assert.deepEqual(tokenize("Ma... questo è latte!"), ['ma', 'questo', 'è', 'latte']);
+  assert.deepEqual(tokenize("Parlo un po' di italiano."), ['parlo', 'un', "po'", 'di', 'italiano']);
+  assert.deepEqual(tokenize("Dov’è l'acqua?"), ["dov'è", "l'acqua"]);
+  assert.deepEqual(tokenize("«Ciao» — ciao"), ['ciao', 'ciao']);
+});
+
+test('linkLine: multiword entries, elision, names, numbers and unknown words', () => {
+  const c = basic();
+  const items = linkLine("Mi chiamo Roger. Dov'è l'acqua? 15 xyz, un po'", c.index);
+  assert.deepEqual(items.map(i => i.text), ['mi chiamo', 'roger', "dov'", 'è', "l'", 'acqua', '15', 'xyz', "un po'"]);
+  assert.deepEqual(items[0].ids, ['w-mi-chiamo']);
+  assert.equal(items[1].name, 'roger');
+  assert.equal(items[6].number, true);
+  assert.equal(items[7].unknown, true);
+  assert.deepEqual(items[8].ids, ['w-un-po']);
+  const place = linkLine('Benvenuti alla Pizzeria Sorpresa', c.index).at(-1);
+  assert.equal(place.name, 'pizzeria-sorpresa');
+});
+
+test('a clean lesson has no blocks', () => {
+  const { findings } = analyse(basic());
+  const blocks = findings.filter(f => f.where === 'L001' && f.level === 'block');
+  assert.deepEqual(blocks, []);
+});
+
+test('the checker blocks untaught words, unknown words and missing references', () => {
+  const { findings } = analyse(basic());
+  assert.ok(has(findings, 'L002', 'unknown-word', 'block'), 'di is not in the dictionary');
+  assert.ok(findings.some(f => f.where === 'L002' && f.rule === 'untaught' && f.msg.includes('"mangio"')), 'mangiare is not taught');
+  assert.ok(findings.some(f => f.where === 'L002' && f.rule === 'untaught' && f.msg.includes('"pizza"')));
+  assert.ok(has(findings, 'L002', 'ref', 'block'), 'dessert d-missing');
+});
+
+test('words taught in an earlier lesson count as known', () => {
+  const { findings } = analyse(basic());
+  assert.ok(!findings.some(f => f.where === 'L002' && f.msg.includes('"ciao"')), 'ciao was taught in L001');
+});
+
+test('new-word limits and own-story uses', () => {
+  const c = basic();
+  c.lessons[0].new_words = [...c.lessons[0].new_words, 'w-acqua', 'w-dove', 'w-pizza'];
+  const { findings } = analyse(c);
+  assert.ok(has(findings, 'L001', 'new-words', 'block'), '11 new words');
+  assert.ok(has(findings, 'L001', 'new-unused', 'block'), 'w-acqua is never in the L001 story');
+});
+
+test('curriculum order: a prerequisite must come in an earlier lesson', () => {
+  const content = { curriculum: {
+    grammar_points: [{ id: 'g-a' }, { id: 'g-b', requires: ['g-a'] }, { id: 'g-c', requires: ['g-x'] }],
+    lessons: [{ id: 'L001', grammar: ['g-b'] }, { id: 'L002', grammar: ['g-a'] }, { id: 'L003', grammar: ['g-c'] }],
+  } };
+  const out = checkCurriculum(content);
+  assert.ok(out.some(f => f.rule === 'order' && f.msg.includes('L001') && f.msg.includes('only comes in L002')));
+  assert.ok(out.some(f => f.rule === 'unknown-point' && f.msg.includes('g-x')));
+});
+
+test('curriculum order: correct order passes', () => {
+  const content = { curriculum: {
+    grammar_points: [{ id: 'g-a' }, { id: 'g-b', requires: ['g-a'] }],
+    lessons: [{ id: 'L001', grammar: ['g-a'] }, { id: 'L002', grammar: ['g-b'] }],
+  } };
+  assert.deepEqual(checkCurriculum(content).filter(f => f.level !== 'report'), []);
+});

@@ -1,0 +1,21 @@
+id: L001
+kind: core
+new_words: [w-buongiorno, w-ciao, w-essere, w-bene, w-grazie, w-e, w-tu, w-mi-chiamo]
+side_words: [w-nonna]
+grammar: [g-essere-sg]
+dessert: d-ciao
+chapters:
+  - id: L001-c1
+    lines:
+      - {id: L001-c1-01, who: roger, it: "Ciao! Buongiorno! Mi chiamo Roger.", sv: "Hej! Goddag! Jag heter Roger."}
+      - {id: L001-c1-02, who: assunta, it: "Buongiorno. Sono Assunta. E tu?", sv: "Goddag. Jag är Assunta. Och du?"}
+      - {id: L001-c1-03, who: roger, it: "Sono Roger! Ciao, nonna!", sv: "Jag är Roger! Hej, mormor!"}
+      - {id: L001-c1-04, action: {sv: "Assunta ler."}}
+      - {id: L001-c1-05, who: assunta, it: "Bene, bene. Grazie, Roger. E tu, bene?", sv: "Bra, bra. Tack, Roger. Och du, bra?"}
+      - {id: L001-c1-06, who: roger, it: "Bene, grazie! Ciao! Mi chiamo Roger!", sv: "Bra, tack! Hej! Jag heter Roger!"}
+      - {id: L001-c1-07, who: assunta, it: "Grazie. Buongiorno, tu!", sv: "Tack. Goddag, du!"}
+exercises:
+  - id: L001-e01
+    after: L001-c1
+    type: choice
+    options: [{it: "Ciao", correct: true}, {it: "Grazie"}]

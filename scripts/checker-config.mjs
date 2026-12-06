@@ -1,0 +1,34 @@
+// All checker thresholds in one place (architecture rule 8: tunables live in config).
+// Source: proposals/checker-rules.md (SLA researcher, 2026-12-06). Most numbers are judgement,
+// not research: retune them from the logs after ~10 lessons (lookups per 100 tokens).
+
+// Per lesson block, by path position (1-based). The first block whose `upTo` >= position applies.
+export const BLOCKS = [
+  { upTo: 3,   newMax: 8,  rereadMin: 0.95, firstReadMin: null, tokens: [40, 80],   wordsPerLine: 8,  sideShare: 0.05, ownUsesMin: 3, swedishNarration: true },
+  { upTo: 10,  newMax: 10, rereadMin: 0.95, firstReadMin: null, tokens: [40, 80],   wordsPerLine: 8,  sideShare: 0.05, ownUsesMin: 2, swedishNarration: true },
+  { upTo: 30,  newMax: 10, rereadMin: 0.98, firstReadMin: null, tokens: [80, 150],  wordsPerLine: 10, sideShare: 0.02, ownUsesMin: 2, swedishNarration: false },
+  { upTo: 50,  newMax: 10, rereadMin: 0.98, firstReadMin: 0.85, tokens: [150, 220], wordsPerLine: 14, sideShare: 0.02, ownUsesMin: 2, swedishNarration: false },
+  { upTo: 999, newMax: 10, rereadMin: 0.98, firstReadMin: 0.88, tokens: [200, 300], wordsPerLine: 18, sideShare: 0.02, ownUsesMin: 2, swedishNarration: false },
+];
+
+export const CONFIG = {
+  newWordsHardMax: 10,          // block above this, whatever the block says (Edvard, 2026-12-06)
+  fillerNewMax: 3,              // filler (review) lessons: few new words (Edvard, 2026-12-06) — warn above
+  lengthBlockFactor: 1.5,       // block when a story is longer than 1.5 × the block's upper limit
+  cognateShareWarn: 0.20,       // warn when cognates are more than 20% of tokens
+  sideTypesWarn: 3,
+  sideTypesBlock: 5,
+  sidePromoteAfterLessons: 3,   // a side word declared in this many lessons → "promote it to a new word"
+  grammarNewWarn: 2,            // new grammar points per lesson: warn at 2
+  grammarNewBlock: 3,           //                                 block at 3
+  specialsWarn: 2,              // more than 1 new special → warn
+  pronunciationWarn: 2,         // more than 1 new pronunciation point → warn
+  recycleWindow: 5,             // each new word should reappear in the story of …
+  recycleMinLessons: 2,         // … at least 2 of the next 5 lessons
+  neverReusedWindow: 20,        // a new word unseen in the next 20 lessons → warn
+  grammarWordPos: ['article', 'prep', 'pronoun', 'conj'],  // never allowed as known_words (content rule 5)
+};
+
+export function blockFor(position) {
+  return BLOCKS.find(b => position <= b.upTo);
+}

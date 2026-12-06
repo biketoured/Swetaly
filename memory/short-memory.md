@@ -47,3 +47,4 @@ _Last updated: 2026-12-05_
   - Still unapproved: the rest of section 1 (e.g. C5 "due reviews first, then a cap on new items" replacing the 70/30 split; dropping competitive elements), plus sections 2–5.
   - project-overview.md still has the 70/30 split (§6.3) and "Competitive elements" (§10) until he decides.
 - Next big step: the content test (5 lessons as plain text), then scaffolding the app.
+- 2026-12-06: Edvard started draft `content/drafts/L00X` (Matteo and Silvia, a Tuscan village, Pizzeria Sorpresa) and asked Claude to write the pizzeria chapter with a pizza-name twist. Claude wrote chapter 2 only ("Quattro Stagioni" taken literally: "ci vuole un anno"), which ties in his grammar point ci vuole / ci vogliono and his special on *vorrei*. His chapter 1 is untouched; Italian fixes were proposed in chat, not applied. Drafts are not committed (Edvard's files).

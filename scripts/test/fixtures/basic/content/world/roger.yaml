@@ -1,0 +1,6 @@
+arc: roger
+characters:
+  - {id: roger, name: "Roger"}
+  - {id: assunta, name: "Assunta"}
+places:
+  - {id: pizzeria-sorpresa, name: "Pizzeria Sorpresa"}

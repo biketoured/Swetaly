@@ -1,0 +1,19 @@
+words:
+  - {id: w-buongiorno, it: "buongiorno", pos: phrase, forms: ["buongiorno"], sv: "goddag"}
+  - {id: w-ciao, it: "ciao", pos: phrase, forms: ["ciao"], sv: "hej"}
+  - {id: w-essere, it: "essere", pos: verb, forms: ["sono", "sei", "è"], sv: "att vara"}
+  - {id: w-bene, it: "bene", pos: adverb, forms: ["bene"], sv: "bra"}
+  - {id: w-grazie, it: "grazie", pos: phrase, forms: ["grazie"], sv: "tack"}
+  - {id: w-e, it: "e", pos: conj, forms: ["e"], sv: "och"}
+  - {id: w-tu, it: "tu", pos: pronoun, forms: ["tu"], sv: "du"}
+  - {id: w-mi-chiamo, it: "mi chiamo", pos: phrase, forms: ["mi chiamo"], sv: "jag heter"}
+  - {id: w-come-stai, it: "come stai?", pos: phrase, forms: ["come stai"], sv: "hur mår du?"}
+  - {id: w-un-po, it: "un po'", pos: phrase, forms: ["un po'"], sv: "lite"}
+  - {id: w-un, it: "un", pos: article, forms: ["un"], sv: "en"}
+  - {id: w-acqua, it: "l'acqua", pos: noun, gender: f, forms: ["acqua"], sv: "vattnet"}
+  - {id: w-l, it: "l'", pos: article, forms: ["l'"], sv: "-en/-et"}
+  - {id: w-dove, it: "dove", pos: adverb, forms: ["dove", "dov'"], sv: "var"}
+  - {id: w-pizza, it: "la pizza", pos: noun, gender: f, forms: ["pizza"], sv: "pizzan"}
+  - {id: w-nonna, it: "la nonna", pos: noun, gender: f, forms: ["nonna"], sv: "mormor, farmor"}
+  - {id: w-mangiare, it: "mangiare", pos: verb, conj: are, sv: "äta"}
+  - {id: w-cercare, it: "cercare", pos: verb, conj: are, sv: "leta"}

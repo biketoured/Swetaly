@@ -1,0 +1,63 @@
+# Lesson workflow: how lessons 1–100 are written (2026-12-06)
+
+**Status:** draft for Edvard's approval. Built from his answers on 2026-12-06 (long memory, "Lesson-authoring decisions").
+
+**Who does what:** Edvard decides what each lesson is about and has the last word on everything. Claude drafts, checks, asks and refines. Seven panel agents review each draft.
+
+## The loop, one lesson at a time
+| Step | Who | What happens | Where it is written |
+|---|---|---|---|
+| 1. Idea | Claude | A short, simple idea for the next lesson, based on the curriculum slot (level, word budget, grammar, arc) and the earlier lessons. | work file §1 |
+| 2. Wishes | Edvard | What he really wants the lesson to be about: a few lines, or a filled `templates/lesson-builder.md` pasted in. | work file §2 |
+| 3. Draft | Claude | Story, new words, grammar, verb grid, specials, notes, exercises, dessert. Then the **checker** runs and the **7 reviewers** read it. Claude fixes what it can solve by searching or common sense. | work file §3–§4 |
+| 4. Questions | Claude → Edvard | Only what Claude couldn't settle. Numbered, each with options and a recommendation. Edvard writes his answer under each one. | work file §5 |
+| 5. Refined draft | Claude | The draft is updated in place; the log lists what changed and why. The checker runs again. | work file §3, §7 |
+| 6. Feedback | Edvard | He reads the lesson page and writes his feedback. Claude applies it. | work file §6 |
+| Done | Claude | The finished lesson goes to `content/lessons/L0NN.yaml`; new grammar to `content/grammar/`, the dessert to `content/desserts/`, new words to `content/words/`. The lesson page is rebuilt. Status `draft` until Edvard's native check. | content files |
+
+One lesson is finished before the next starts, because each lesson's words decide what the next one may use.
+
+## Files: everything for one lesson together, shared things collected
+| File | What | Why |
+|---|---|---|
+| `content/drafts/L0NN.md` | **The work file:** the whole conversation about one lesson (idea → wishes → draft → review → questions/answers → feedback → log). Made from `content/templates/lesson-workfile.md`. | One place per lesson; a new session or a colleague can resume cold. |
+| `content/lessons/L0NN.yaml` | **The finished lesson**, read by the app. Grammar and dessert are referenced by ID. | The app's source. |
+| `content/grammar/` | **All grammar** (points `g-`, specials `s-`, pronunciation `p-`), each with the lesson that introduces it. | Edvard: "all grammar in one place". |
+| `content/desserts/` | **All desserts.** | "All desserts in one place". |
+| `content/words/` | The dictionary. | One entry per word, reused by every lesson. |
+| `content/world/` | One file per story arc: characters, places, how each character speaks, running gags. | Stories stay consistent across 100 lessons. |
+| `docs/curriculum.md` | The plan for all 100 lessons. | Step 1 always starts from it. |
+
+**How they connect:** by IDs. The page builder joins them, so Edvard reads one scroll page per lesson with its grammar and dessert included, plus a grammar book, a dessert page and a curriculum overview.
+
+## The 7 reviewers (decided 2026-12-06)
+- **Experts, every lesson:** Italian teacher, story editor, SLA researcher, devil's advocate.
+- **Users:** Linnea (complete beginner) every lesson, plus two rotating personas.
+- **Rotation**, fixed so nobody is forgotten: lesson *n* uses persona number (2n−1) and (2n) in this list, counted round (every persona every 5 lessons):
+  1 Amira · 2 Bengt · 3 Elias · 4 Johan · 5 Jonas · 6 Karin · 7 Marco · 8 Oskar · 9 Peter · 10 Saga.
+  Example: L001 → Amira + Bengt; L002 → Elias + Johan; L006 → Amira + Bengt again.
+- Each reviewer gets the work file and answers in at most ~10 lines: **must fix / should fix / idea**. Claude merges the seven answers into §4 and acts on them; only real disagreements become questions for Edvard.
+- **Cost:** 7 agent runs per lesson, ~700 for the course. If that proves too slow, the first thing to cut is the devil's advocate on easy lessons (Edvard decides).
+
+## The checker (rules: `proposals/checker-rules.md`, pending approval)
+Runs on every draft and prints **block / warn / report**:
+- at most 10 new drilled words (6–8 in L1–3); new words used ≥ 2 times in their own story;
+- no word used before the lesson that teaches it (except cognates, names, ≤ 3 glossed side words);
+- coverage, story length and line length for the lesson's block;
+- at most 1 new grammar point;
+- an **"owed words" list**: earlier words that still need reuse in a story soon.
+
+**How it fails:** a broken file or unknown ID stops it with the file and line named. A **block** means the lesson can't be marked done; a **warn** must be answered in the log ("kept because …"). It catches unknown words and misspellings, **not** gender or agreement errors: the native check still has to.
+
+## Resuming in a new session
+Say "continue the lesson workflow". Claude reads `memory/short-memory.md`, `docs/curriculum.md` and the newest work file in `content/drafts/`, and picks up at the step recorded in that file's status line.
+
+## What can go wrong
+| Risk | Guard |
+|---|---|
+| Difficulty drifts over 100 lessons | Curriculum slot + checker, every lesson |
+| A word is taught but never seen again | Checker rules 2b–2d ("owed words") |
+| Story continuity breaks across arcs | `content/world/` files, read by Claude and the story editor before each draft |
+| AI Italian errors pass review | All reviewers are AI; status stays `draft` until Edvard's native check |
+| Work lost between sessions | Everything is in the work file, and committed after each step |
+| Edvard edits a file mid-step | Claude re-reads the work file before every step and never overwrites his text |

@@ -1,0 +1,19 @@
+{
+  "name": "hippolangus",
+  "private": true,
+  "version": "0.0.0",
+  "description": "Italian for Swedish speakers: content tools (checker, review pages). The app itself comes later.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "check:content": "node scripts/check-content.mjs",
+    "pages": "node scripts/build-pages.mjs",
+    "serve:pages": "node scripts/serve-pages.mjs",
+    "test": "node --test scripts/test/"
+  },
+  "dependencies": {
+    "js-yaml": "4.3.2"
+  }
+}

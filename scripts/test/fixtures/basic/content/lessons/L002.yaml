@@ -1,0 +1,10 @@
+id: L002
+kind: core
+new_words: [w-acqua, w-dove]
+dessert: d-missing
+chapters:
+  - id: L002-c1
+    lines:
+      - {id: L002-c1-01, who: roger, it: "Ciao! Dov'è l'acqua?", sv: "Hej! Var är vattnet?"}
+      - {id: L002-c1-02, who: assunta, it: "L'acqua? Mangio un po' di pizza.", sv: "Vattnet? Jag äter lite pizza."}
+      - {id: L002-c1-03, who: roger, it: "Acqua, acqua, dove, dove!", sv: "Vatten, vatten, var, var!"}

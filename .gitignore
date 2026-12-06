@@ -19,3 +19,8 @@ Thumbs.db
 *.log
 .vscode/*
 !.vscode/extensions.json
+
+# Claude working files (temporary, inside the project by Edvard's rule 2026-12-06)
+.scratch/
+# Generated review pages
+build/

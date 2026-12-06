@@ -175,3 +175,27 @@ Append only. Mark superseded entries with **[SUPERSEDED yyyy-mm-dd: reason]** in
   - **Recognition sv-SE:** "en cappuccino tack" and "Kan jag få en cappuccino tack" were transcribed correctly (0.94).
   - **Share:** .json failed again (NotAllowedError) and .txt shared fine. **Confirmed on this phone:** Chrome Android shares .txt but not .json, so backups must be shared as a .txt file containing JSON.
 - **Decision 2026-12-06: speech recognition is matched strictly.** Edvard confirmed that in run 2 he said the sentence correctly only in the attempt that came back exact; the others were a deliberately strong Swedish accent, which should not count as correct. So the short-word tolerance I had proposed was dropped. Exact match after normalising, or an accepted variant; confidence ignored; a mismatch shows "Jag hörde: …". Still open: may a mismatch lead to self-rating, and do speaking results feed FSRS.
+
+## Lesson-authoring decisions (Edvard, 2026-12-06)
+- **100 lessons in total, all planned now** (not 50 + later).
+- **A curriculum/progression map comes first**, built from established curricula; lessons are drafted from it.
+- **At most 10 new drilled words per lesson.**
+- **Core words:** from the frequency list (proposals/frequent-words.md) plus common phrases (mi piace, per favore, certo …).
+- **No single cast. Five story arcs plus side stories:** (1) Roger, a Swede who wants to move to Italy and, as the course progresses, moves to and lives in a small village in Abruzzo; (2) two students in a student city (like Matteo and Silvia); (3) a hotel in Rome; (4) someone on a road trip through Italy; (5) a couple living in Sicily. Plus small stand-alone side stories on a topic, as in Frantastique. Edvard's draft `content/drafts/L001` already starts Roger's arc.
+- **Pizzeria Sorpresa (L00X) goes to the lesson archive for now.**
+- **Review panel per lesson: 7 agents, 4 experts + 3 users.** Which ones: to be agreed.
+- **File layout left to Claude** ("find the most efficient"): wants all grammar collected in one place, all desserts in one place, and each lesson's content together.
+- **Review page: read-only one-page scroll layout** (like the phone test page) to start.
+- **Native-speaker check: Edvard handles it himself**; not part of the workflow.
+- **Follow-up answers (Edvard, 2026-12-06):**
+  - 100 lessons is the expected outcome; "70 lessons for A1" plus "30 filler lessons" outside the 5 main stories. (Whether lesson 100 ends at A1 or reaches A2: asked.)
+  - Arcs run flexibly 2–4 lessons in a row, depending on the plot. Lessons 1–5/10 are mostly stand-alone stories, because the arcs need more context and words.
+  - Side stories: more often in the beginning, when a topic suits, and when the learner has a lot to repeat.
+  - Reviewers: 4 experts (Italian teacher, story editor, SLA researcher, devil's advocate) + Linnea in every lesson + 2 rotating personas.
+  - Narration in Swedish in lessons 1–10; dialogue in Italian.
+  - Pizzeria Sorpresa: version C put into L00X and the draft archived in `content/archive/L00X-pizzeria-sorpresa/` (commit ca70c5d). Edvard had made no edits to C.
+- **Scope and mandate (Edvard, 2026-12-06, later the same day):**
+  - **70 lessons with new material reach A1. 30 filler lessons have few new words** and mostly recycle words already taught. So the whole course targets **A1**, not A2.
+  - **The curriculum needs no approval checkpoint.** But its order must be checked against **verifiable sources**, and the logical order (what depends on what) must be right. Spend time on it.
+  - **Claude may work on its own from now on.** Never edit files or folders outside `c:\Ego\Hippolangus`. Internet searches are allowed, within reason.
+  - So temporary files go to `.scratch/` inside the project (git-ignored), not the system temp folder.
