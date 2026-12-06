@@ -10,17 +10,18 @@ _Last updated: 2026-12-06 (evening)_
 - **L003 "Non capisco!" is done** (2026-12-06). 0 block, 3 warn kept (all from "Ho tempo!"); 79 words; coverage 94.9%. YAML stays status: draft until the native check.
 - **Procedure review done (2026-12-06):** 6 panel members; merged into `proposals/procedure-review-2026-12-06.md` with decisions D1–D9 waiting for Edvard (D1 = pause after L005 for the 2-week test). Fixed now: accent grading back to the decided rule (L002-e06, L003-e06), the n-no-non wording, and side.yaml's answered questions.
 - **L004 "Ho fame!" is done** (2026-12-06, "Yes, L004 done"). His step-6 edit "E Giulia? Lei ha fame!" made bare *e* a side word: 0 block, 1 warn kept (4 side words); 80 words; coverage 95.0%. Numbers 0–20 moved to L008 (bar, prices).
-- **L005 "Basta, grazie!" is at step 6** (2026-12-06): Edvard answered q1–q5 and edited the story; merged with 13 listed changes (§3 "Step 5"). Checker 0 block, 4 warn (93 words, 5 side words); q6 asks whether to keep them. Then done, then D1–D9 (postponed to after L005).
+- **L005 "Basta, grazie!" is done** (2026-12-06). With it, L001–L005 are done (Edvard: "I am done with the 5 first lessons"). Checker: 0 block, 9 warn, all kept (L002 1, L003 3, L004 1, L005 4).
+- **Next:** Edvard writes a draft proposal for the next lesson. Asked him which: slot L006 (a filler, but fillers are now written later) or the 6th core lesson (slot L008, g-indef-article, "At the bar", numbers 0–20), and what his "una/uno need not be taught" means for that slot.
 - **Procedure decisions D1–D9 wait until after L005** (Edvard: "Let's do L004 and L005 before evaluating. Keep these decision questions for that point").
 - **Untracked, not mine:** `proposals/phone-test-readiness-2026-12-06.md` (another session; its to-do item is line 49). Left uncommitted for Edvard.
-- **Unpushed:** 29 commits ahead of origin after the L005 step-5 commit. Edvard pushes himself.
+- **Unpushed:** 30 commits ahead of origin after the L005-done commit. Edvard pushes himself.
 
 ## Recent sessions
 - 2026-12-05: vision, scoping, the panel (21 agents), repo reviews (approvals G1–G21, Q6–Q16 recorded), v1 scope, archived example L001.
 - 2026-12-06: the phone test (speech recognition is matched strictly; .txt backups), Pizzeria Sorpresa archived, the lesson workflow, the curriculum, L001 and L002 done, L003 drafted, reviewed and at step 4.
 
 ## Open, waiting for Edvard (details in todo.md)
-- L005 step-6 feedback and §5 q6; then D1–D9 in proposals/procedure-review-2026-12-06.md. D1–D9 after L005.
+- Which lesson comes next (see above); D1–D9 in proposals/procedure-review-2026-12-06.md (postponed by Edvard to after L005: now due). D1–D9 after L005.
 - The reference exam for the A1 claim (CILS recommended).
 - The world-file `open:` questions (needed by about L011).
 - Older items: repo-review approvals R1–R11/Q1–Q5, the remaining panel sections 3–5, Swetaly vs Hippolangus, palette roles, go/stop criteria.

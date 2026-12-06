@@ -23,7 +23,7 @@ pronunciation: [p-double-consonants]   # nonna / nona; nonno, forchetta, coltell
 
 new_words:     # 10 items (slot max 10); the article il/la/l' is one item with three forms, as ho/hai/ha in L004
   [w-il, w-cane, w-signora, w-pane, w-acqua, w-forchetta, w-coltello, w-basta, w-nonno, w-ecco]   # ecco: Edvard's step-6 edits use it 4×; tagliare moved to side words to stay at 10
-known_words: [w-pasta]                                  # pasta = pasta
+known_words: [w-pasta, w-e]                             # pasta = pasta; e (och): Edvard, known (checker-config knownGrammarWords)
 side_words: [w-ragu, w-grappa, w-tiramisu, w-ancora, w-tagliare]   # Edvard's three (§2) + ancora (his "bonus", step 6) + tagliare (moved from new words for ecco); 5 = the block limit
 names: [Verona]
 
@@ -32,10 +32,11 @@ chapters:
     title: {sv: "Basta, grazie!", en: ""}
     et: 150
     lines:
-      - {id: L005-c1-01, action: {sv: "Efter dagens arbete fick Axel även hjälpa till med maten, vilket han gjorde med glädje (con piacere). Terrassen är full av släktingar, och alla vill lära Axel italienska. De pekar på allt som står på bordet.", en: ""}}
+      - {id: L005-c1-01, action: {sv: "Efter dagens arbete fick Axel även hjälpa till med maten, vilket han gjorde med glädje (con piacere). Han fick sitt rum, duscha och byta om. Terrassen är full av släktingar, och alla vill lära Axel italienska ord. De pekar på allt som står på bordet.", en: ""}}
       - {id: L005-c1-02, who: papa,    it: "Il vino!",                     sv: "Vinet!"}
       - {id: L005-c1-03, who: giulia,  it: "Il pane!",                     sv: "Brödet!"}
       - {id: L005-c1-04, who: chiara,  it: "L'acqua!",                     sv: "Vattnet!"}
+      - {id: L005-c1-31, who: anna,    it: "La forchetta e il coltello!",  sv: "Gaffeln och kniven!"}
       - {id: L005-c1-05, who: nonna,   it: "Ecco la pasta! Il ragù!",      sv: "Här är pastan! Ragun!"}
       - {id: L005-c1-06, action: {sv: "Nonnan har kokat ragun sedan i morse. Axel pekar under bordet, där Bruno ligger med nosen mot hans fötter.", en: ""}}
       - {id: L005-c1-07, who: axel,    it: "Il cane… non ha fame?",        sv: "Hunden… är han inte hungrig?"}
@@ -53,7 +54,7 @@ chapters:
       - {id: L005-c1-18, who: giulia,  it: "Ecco il coltello! Ecco la forchetta!", sv: "Här är kniven! Här är gaffeln!"}
       - {id: L005-c1-19, action: {sv: "Axel tackar Giulia och skär en liten, försiktig bit. Nonnan skakar på huvudet, tar kniven ifrån honom och skär en bit som är tre gånger så stor.", en: ""}}
       - {id: L005-c1-21, action: {sv: "Nonno äter sin bit med fingrarna.", en: ""}}
-      - {id: L005-c1-22, who: giulia,  it: "Nonno! Ecco la forchetta!",    sv: "Morfar! Här är gaffeln!"}
+      - {id: L005-c1-22, who: luigi,   it: "Nonno! Ecco la forchetta!",    sv: "Morfar! Här är gaffeln!"}
       - {id: L005-c1-23, action: {sv: "Nonno låtsas inte höra. Han går till ett skåp och kommer tillbaka med en specialgjord pipa av glas: grappan rinner runt i slingor och droppar till sist ner i ett litet glas.", en: ""}}
       - {id: L005-c1-24, who: axel,    it: "Che cos'è?",                   sv: "Vad är det?"}
       - {id: L005-c1-25, who: giulia,  it: "La grappa? Nonno, no!",        sv: "Grappan? Morfar, nej!"}

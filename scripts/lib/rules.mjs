@@ -43,7 +43,7 @@ export function analyse(content) {
     for (const id of T) if (taughtIn.has(id)) add('block', where, 'new-twice', `"${id}" is already taught in ${taughtIn.get(id)}`);
     for (const id of own) {
       const w = content.words.get(id);
-      if (w && CONFIG.grammarWordPos.includes(w.pos)) add('warn', where, 'known-grammar-word', `"${id}" is a ${w.pos}; grammar words are never known_words (content rule 5)`);
+      if (w && CONFIG.grammarWordPos.includes(w.pos) && !(CONFIG.knownGrammarWords ?? []).includes(id)) add('warn', where, 'known-grammar-word', `"${id}" is a ${w.pos}; grammar words are never known_words (content rule 5)`);
     }
     for (const g of L.grammar ?? []) if (!content.grammar.has(g)) add('block', where, 'ref', `grammar point "${g}" has no file in content/grammar`);
     for (const s of L.specials ?? []) if (!content.specials.has(s)) add('block', where, 'ref', `special "${s}" not found`);

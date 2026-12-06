@@ -22,8 +22,8 @@ pronunciation: [p-gn-gli]         # Edvard's gn/gli note (L004 §3); h is silent
 
 new_words:     # 10 items (slot max 10)
   [w-avere, w-io, w-lui, w-fame, w-sete, w-anno, w-vieni, w-nonna, w-come-ti-chiami, w-sto-bene]
-known_words: [w-mamma]
-side_words: [w-coniglio, w-ce-un-coniglio, w-ehi, w-e]   # coniglio and ehi: Edvard; c'è un coniglio: his line; e (och): his step-6 edit "E Giulia?" (a grammar word may not be known_words, rule 5; known from the chunks E tu?/E Lei?)
+known_words: [w-mamma, w-e]   # e (och): Edvard 2026-12-06, "an easy word that most swedes kind of know" (exception in checker-config knownGrammarWords)
+side_words: [w-coniglio, w-ce-un-coniglio, w-ehi]   # coniglio and ehi: Edvard; c'è un coniglio: his line
 names: [Paola, Marco, Anna, Luigi, nove, diciannove]   # relatives' names; number words count as numbers (class N) until numbers get a slot (work file §5 q1)
 
 chapters:
@@ -69,7 +69,7 @@ chapters:
       - {id: L004-c2-08, action: {sv: "De klipper hela eftermiddagen. På gården kör bilar upp, en efter en.", en: ""}}
       - {id: L004-c2-20, action: {sv: "Chiara bär ut stolar på terrassen. Många stolar. Axel pekar på den första bilen.", en: ""}}
       - {id: L004-c2-09, who: axel,    it: "Chi è?",                            sv: "Vem är det?"}
-      - {id: L004-c2-10, who: giulia,  it: "Paola! Marco! Anna!",              sv: "Paola! Marco! Anna!"}
+      - {id: L004-c2-10, who: giulia,  it: "Paola e Marco! Anna!",             sv: "Paola och Marco! Anna!"}
       - {id: L004-c2-11, who: axel,    it: "Che cosa? Non capisco!",            sv: "Vad? Jag förstår inte!"}
       - {id: L004-c2-21, action: {sv: "Giulia pekar på en pojke som kliver ur den sista bilen.", en: ""}}
       - {id: L004-c2-12, who: giulia,  it: "Luigi! Lui ha nove anni.",          sv: "Luigi! Han är nio år."}
