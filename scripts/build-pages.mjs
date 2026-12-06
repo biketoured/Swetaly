@@ -148,7 +148,7 @@ function lessonPage(r, content, findings) {
   const sideForms = new Map((L.side_words ?? []).flatMap(id => (content.words.get(id)?.forms ?? []).map(f => [f, content.words.get(id).sv])));
   // unnamed roles get a Swedish label (Linnea, L003 review); they are not added to the world file,
   // because a character name like "bambina" would then count as a name token in every story
-  const roles = { bambina: 'Flickan', papa: 'Pappan', mamma: 'Mamman', nonna: 'Nonnan', nonno: 'Nonnon', escursionista: 'Vandraren', tutti: 'Alla' };
+  const roles = { bambina: 'Flickan', papa: 'Pappan', mamma: 'Mamman', nonna: 'Nonnan', nonno: 'Nonno', escursionista: 'Vandraren', tutti: 'Alla' };
   const who = id => content.characters.get(id)?.name ?? roles[id] ?? id;
   const wordRow = id => { const w = content.words.get(id); return `<tr><td><b>${esc(w?.it ?? id)}</b></td><td>${esc(w?.sv ?? '?')}</td><td class="meta small">${esc(w?.pos ?? '')}${w?.gender ? ' ' + esc(w.gender) : ''}</td></tr>`; };
   let h = `<h1>${esc(L.id)} · ${esc(sv(L.theme) || L.title || '')}</h1>

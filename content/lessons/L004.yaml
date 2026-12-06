@@ -74,7 +74,7 @@ chapters:
       - {id: L004-c2-21, action: {sv: "Giulia pekar på en pojke som kliver ur den sista bilen.", en: ""}}
       - {id: L004-c2-12, who: giulia,  it: "Luigi! Lui ha nove anni.",          sv: "Luigi! Han är nio år."}
       - {id: L004-c2-23, who: giulia,  it: "Io ho nove anni! E tu?",            sv: "Jag är nio år! Och du?"}
-      - {id: L004-c2-13, who: axel,    it: "Diciannove.",                       sv: "Nitton."}
+      - {id: L004-c2-13, who: axel,    it: "Ho diciannove anni.",               sv: "Jag är nitton år."}
       - {id: L004-c2-14, action: {sv: "Giulia räknar på fingrarna. Fingrarna räcker inte.", en: ""}}
       - {id: L004-c2-15, who: giulia,  it: "Nonna! Lui ha diciannove anni!",    sv: "Mormor! Han är nitton år!"}
       - {id: L004-c2-17, action: {sv: "Nonnan pekar på Giulia, som har munnen full av druvor.", en: ""}}

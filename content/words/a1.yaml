@@ -207,7 +207,7 @@ words:
   - {id: w-il,        it: "il, la, l'",  pos: article, forms: ["il", "la", "l'"], sv: "bestämd artikel: il vino = vinet, la pasta = pastan, l'acqua = vattnet", en: ""}   # one item with three forms (L005), as ho/hai/ha
   - {id: w-cosa,      it: "cosa",      pos: pronoun, forms: ["cosa"],      sv: "vad",                     en: ""}
   - {id: w-prendere,  it: "prendere",  pos: verb,    forms: ["prende"],    sv: "att ta; beställa (på bar)", en: ""}
-  - {id: w-ecco,      it: "ecco",      pos: phrase,  forms: ["ecco"],      sv: "här är, varsågod",        en: ""}
+  - {id: w-ecco,      it: "ecco!",     pos: phrase,  forms: ["ecco"],      sv: "här är, varsågod (ecco il coltello! = här är kniven!)", en: ""}
   - {id: w-ma,        it: "ma",        pos: conj,    forms: ["ma"],        sv: "men",                     en: ""}
   - {id: w-e,         it: "e",         pos: conj,    forms: ["e"],         sv: "och",                     en: ""}   # not è (= är): accent pair
   - {id: w-questo,    it: "questo",    pos: pronoun, forms: ["questo"],    sv: "den här, det här",        en: ""}
@@ -548,3 +548,6 @@ words:
     forms: ["tiramisù"]
     sv: "tiramisun (efterrätt med kaffe och mascarpone)"
     en: ""
+
+  # L005 step 5 (2026-12-06, Edvard's edits): ancora (side word); ecco (entry above) becomes a new word
+  - {id: w-ancora,    it: "ancora",    pos: adverb,  forms: ["ancora"],    sv: "fortfarande; igen, mer (hai ancora sete? = är du fortfarande törstig?)", en: ""}
