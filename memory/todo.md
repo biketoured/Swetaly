@@ -107,7 +107,7 @@ Format: `- [ ] (date added) task — context`. When finished: `- [x] (date added
 - [x] (2026-12-06, done 2026-12-06: confirmed, source updated) **Dessert d-ciao-schiavo: read the Treccani entry for "ciao" directly** before status `checked`. So far: Wiktionary, Il Post, a newspaper citing Treccani.
 - [ ] (2026-12-06) **Edvard: push the local commits** (9+ ahead of origin). Also turn off USB debugging on the phone after the tests.
 - [x] (2026-12-06, done 2026-12-06: Axel thread; new ending; light speaking L1–5) **Edvard: answer L001 §5 Q1–Q3** in `content/drafts/L001.md` (Q1 a light thread through L1–9, e.g. Axel travelling in Veneto; Q2 native check of the ending "Ciao, Teresa!"; Q3 speaking in L1–3: listen-and-repeat, no FSRS, self-rating after a mismatch). Then Claude runs step 5.
-- [ ] (2026-12-06) **L002 must teach *come sta?* and *e Lei?*** The L001 note `n-ciao-register` promises it. Also reuse L001's owed words (ciao, buongiorno, mi chiamo, piacere, come stai?, bene, grazie, e tu?) in ≥ 2 of L002–L006.
+- [x] (2026-12-06, done 2026-12-06 in the L002 draft) **L002 must teach *come sta?* and *e Lei?*** The L001 note `n-ciao-register` promises it. Also reuse L001's owed words (ciao, buongiorno, mi chiamo, piacere, come stai?, bene, grazie, e tu?) in ≥ 2 of L002–L006.
 - [ ] (2026-12-06) **App requirements from the L001 review** (for the app build):
   - stop after a chapter and resume later (Amira);
   - a "can't talk now" button on speaking items, with no penalty (Amira);
@@ -123,4 +123,8 @@ Format: `- [ ] (date added) task — context`. When finished: `- [x] (date added
 - [x] (2026-12-06, done 2026-12-06: happy, L001 done) **Edvard: feedback on the refined L001** (step 6, `content/drafts/L001.md` §6). Then Claude marks it done and proposes L002's idea (Axel's thread, *essere* singular, *sono svedese*, *come sta? / e Lei?*).
 - [ ] (2026-12-06) **Axel thread open questions** (`content/world/side.yaml` `threads`): why he gets stuck in Italy, and which lesson ends his thread. Can be decided lesson by lesson.
 - [ ] (2026-12-06) **Native check of L001** by Edvard's Italian speakers. Ask about Teresa's "Grazie, Axel! Ciao!" and Luca's "Come stai?" to a stranger his age.
-- [ ] (2026-12-06) **Edvard: step 2 for L002** in `content/drafts/L002.md` §2: keep, change or replace "Lei è tedesco?", and say whether a train strike (*sciopero*) is why Axel gets stuck.
+- [x] (2026-12-06, done 2026-12-06: keep, strike yes, add -o/-a note) **Edvard: step 2 for L002** in `content/drafts/L002.md` §2: keep, change or replace "Lei è tedesco?", and say whether a train strike (*sciopero*) is why Axel gets stuck.
+- [ ] (2026-12-06; partly done 2026-12-06: rewritten from Linkiesta/Crusca, Cagliari, Molinelli/Raffaelli) **Dessert d-lei-signoria:** read the Accademia della Crusca text on *Lei / voi / tu* in full before status `checked`. Spanish influence as the origin is disputed, and the fascist ban needs a primary source.
+- [ ] (2026-12-06) **Edvard: answer L002 §5 Q1–Q2** in `content/drafts/L002.md`: Q1 split the -o/-a note (plurals to L020)? Q2 why Axel stays (the mother offers a room?). Then Claude runs step 5.
+- [ ] (2026-12-06) **Native-check list for L002:** do an elderly man and a mother say *Lei* to a 19-year-old backpacker, or *Sei tedesco?* (devil's advocate)? Is "E Lei? Lei è italiano?" acceptable (teacher prefers "È italiano?")?
+- [ ] (2026-12-06) **App ideas from the L002 review:** a one-line "last time" recap at the lesson start (Johan); a "can-do" line plus a progress count at the end (Elias); state honestly in the app description that the course targets A1, not A2 (Elias).

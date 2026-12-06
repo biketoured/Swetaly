@@ -17,3 +17,11 @@ facts:
     licenseStatus: own-text
     sv: "Ciao kommer från venetianskan, som talas i Veneto, där Vicenza ligger. Förr sa man s-ciavo, ordagrant \"(jag är er) slav\", ungefär \"till er tjänst\". Frasen nöttes ner till s-ciao och till sist ciao. Först var det en hälsning i norra Italien, i dag förstås den i hela världen. Det ödmjukaste ordet blev det mest vardagliga."
     en: ""
+
+  - id: d-lei-signoria
+    lesson: L002
+    status: draft
+    source: "Accademia della Crusca consulenza, reprinted by Linkiesta (2025-10, 'Tu, lei, voi: quale pronome scegliere? Risponde la Crusca'): to tu and voi 'si aggiunse l'espressione la Vostra Signoria', alternating with voi and lei. University of Cagliari handout: allocutive Lei from the second half of the 1400s via la Vostra Signoria + an anaphoric 3rd-person pronoun; under Fascism Lei was banned, 'considered erroneously of Spanish origin', in favour of Voi. P. Molinelli (Sheffield page), citing S. Raffaelli: ban by the regime in 1938 (January–April), tu among comrades, Voi to superiors; B. Cicognani, 'Abolizione del lei' (1938). Spanish influence as the origin is disputed, so it is not claimed. Checked 2026-12-06 from secondary sources; the Crusca original is not read in full."
+    licenseStatus: own-text
+    sv: "Varför säger man \"hon\" (Lei) till en man? Från slutet av 1400-talet talade man artigt inte till personen utan till en titel: la Vostra Signoria, ungefär \"Ers nåd\". Signoria är femininum, så man fortsatte med \"hon\": lei. 1938 förbjöd fascisterna Lei, som de felaktigt trodde var spanskt. Partikamrater skulle säga tu till varandra och voi till överordnade. Förbudet försvann med regimen, men Lei finns kvar."
+    en: ""

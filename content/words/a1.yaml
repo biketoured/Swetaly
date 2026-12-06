@@ -228,3 +228,48 @@ words:
   - {id: w-male,      it: "male",      pos: adverb,  forms: ["male"],      sv: "dåligt",                  en: ""}
   - {id: w-benvenuto, it: "benvenuto", pos: adj,     forms: ["benvenuto"], sv: "välkommen",               en: ""}
   - {id: w-ah,        it: "ah",        pos: interj,  forms: ["ah"],        sv: "jaha, ah",                en: ""}
+
+  # L002 (2026-12-06): tedesco, come sta?, e Lei?, lo sciopero
+  - id: w-tedesco
+    it: "tedesco"
+    pos: adj
+    forms: ["tedesco", "tedesca"]
+    sv: "tysk; tyska (språket)"
+    en: ""
+
+  - id: w-come-sta
+    it: "come sta?"
+    pos: phrase
+    forms: ["come sta"]
+    sv: "hur mår du? (artigt, till någon du säger Lei till)"
+    en: ""
+
+  - id: w-e-lei
+    it: "e Lei?"
+    pos: phrase
+    forms: ["e Lei"]
+    sv: "och du? (artigt)"
+    en: ""
+    # Taught as a chunk in L002, the polite twin of e tu? (L001).
+
+  - id: w-sciopero
+    it: "lo sciopero"
+    pos: noun
+    gender: m
+    forms: ["sciopero"]
+    sv: "strejken"
+    en: ""
+    notes:
+      - id: n-sciopero
+        type: culture
+        misleads: []
+        sv: "Strejker i kollektivtrafiken är vanliga i Italien och annonseras i förväg. Vissa tider måste regionaltågen ändå gå (fasce di garanzia): vardagar kl. 6–9 och 18–21. Ett tåg som redan rullar när strejken börjar kör bara till slutstationen om det hinner fram inom en timme, annars kan det stanna vid en tidigare station. Sök alltid på \"sciopero treni\" innan en resa."
+        en: ""
+
+  - id: w-mamma
+    it: "la mamma"
+    pos: noun
+    gender: f
+    forms: ["mamma"]
+    sv: "mamman; (tilltal) mamma"
+    en: ""

@@ -1,0 +1,163 @@
+# L002: Lei è tedesco? DRAFT by Claude (2026-12-06), step 3 of the lesson loop.
+# Work file: content/drafts/L002.md. Revised after the 7-agent review (§4). Edvard's wishes: the strike is why Axel gets stuck; a note on -o/-a and plurals.
+# All Italian needs a native check before status: checked.
+
+id: L002
+schema: 1
+kind: core
+arc: side                         # Axel thread, 2 of ~5–7 (world/side.yaml threads)
+status: draft
+checked_by: null
+level: A1
+theme:
+  sv: "Lei è tedesco?"
+  en: ""
+scene:
+  sv: "Samma morgon, en halvtimme senare. Axel sitter på det försenade tåget från Vicenza mot Verona, i sandaler och vita tennissockor. Mittemot honom sitter en elegant äldre herre med hatt och tidning. Den här gången tänker Axel på Teresa innan han säger något."
+  en: ""
+grammar: [g-essere-sg]
+specials: [s-gender-o-a]          # Edvard's wish (L002 §2)
+pronunciation: []
+
+new_words:     # 8 items (slot max 8)
+  [w-essere, w-svedese, w-italiano, w-tedesco, w-si, w-lei, w-come-sta, w-e-lei]
+known_words: [w-no, w-mamma]      # "no" is understood from English; "mamma" is the same in Swedish
+side_words: [w-sciopero]
+
+chapters:
+  - id: L002-c1
+    title: {sv: "Lei è tedesco?", en: ""}
+    et: 90
+    lines:
+      - {id: L002-c1-01, who: axel,    it: "Buongiorno!",                       sv: "God morgon!"}
+      - {id: L002-c1-02, action: {sv: "Herren tittar upp från tidningen, ner på Axels strumpor, och ler.", en: ""}}
+      - {id: L002-c1-03, who: giorgio, it: "Buongiorno! Lei è tedesco?",        sv: "God morgon! Är du tysk? (artigt)"}
+      - {id: L002-c1-04, who: axel,    it: "No, sono svedese.",                 sv: "Nej, jag är svensk."}
+      - {id: L002-c1-05, who: giorgio, it: "Svedese! Piacere. Mi chiamo Giorgio.", sv: "Svensk! Trevligt att träffas. Jag heter Giorgio."}
+      - {id: L002-c1-06, who: axel,    it: "Piacere! Mi chiamo Axel. E tu…",    sv: "Trevligt att träffas! Jag heter Axel. Och du…"}
+      - {id: L002-c1-07, action: {sv: "Giorgio höjer på ögonbrynen. Axel tänker på Teresa och börjar om.", en: ""}}
+      - {id: L002-c1-08, who: axel,    it: "E Lei? Lei è italiano?",            sv: "Och du? Är du italienare? (artigt)"}
+      - {id: L002-c1-15, action: {sv: "Giorgio ler, nöjd.", en: ""}}
+      - {id: L002-c1-09, who: giorgio, it: "Sì, sì, sono italiano.",            sv: "Ja, ja, jag är italienare."}
+      - {id: L002-c1-10, who: axel,    it: "Come sta?",                         sv: "Hur mår du? (artigt)"}
+      - {id: L002-c1-11, who: giorgio, it: "Bene, grazie. E Lei?",              sv: "Bra, tack. Och du? (artigt)"}
+      - {id: L002-c1-12, who: axel,    it: "Bene, grazie!",                     sv: "Bra, tack!"}
+    shows_notes: [n-lei-polite]
+
+  - id: L002-c2
+    title: {sv: "Sciopero", en: ""}
+    et: 100
+    lines:
+      - {id: L002-c2-01, action: {sv: "Klockan blir nio. Tåget stannar vid en liten station bland vinodlingarna och går inte vidare. En röst i högtalaren pratar snabbt. Alla stönar, utom Giorgio. Han viker lugnt ihop tidningen och pekar på en rubrik.", en: ""}}
+      - {id: L002-c2-02, who: giorgio, it: "Sciopero.",                         sv: "Strejk."}
+      - {id: L002-c2-03, who: axel,    it: "Sciopero?",                         sv: "Strejk?"}
+      - {id: L002-c2-04, action: {sv: "Inga fler tåg i dag. Alla kliver av.", en: ""}}
+      - {id: L002-c2-05, action: {sv: "På perrongen står en liten flicka med sin mamma. Flickan tittar nyfiket på Axel.", en: ""}}
+      - {id: L002-c2-06, who: bambina, it: "Ciao!",                             sv: "Hej!"}
+      - {id: L002-c2-07, who: axel,    it: "Ciao! Come stai?",                  sv: "Hej! Hur mår du?"}
+      - {id: L002-c2-08, who: bambina, it: "Bene! Sei tedesco?",                sv: "Bra! Är du tysk?"}
+      - {id: L002-c2-09, who: axel,    it: "No, sono svedese! E tu? Sei italiana?", sv: "Nej, jag är svensk! Och du? Är du italienska?"}
+      - {id: L002-c2-10, action: {sv: "Flickan skrattar, som om det var den dummaste frågan i världen.", en: ""}}
+      - {id: L002-c2-11, who: bambina, it: "Sì! Sono italiana!",                sv: "Ja! Jag är italienska!"}
+      - {id: L002-c2-12, who: mamma,   it: "Buongiorno! Lei è tedesco?",        sv: "God morgon! Är du tysk? (artigt)"}
+      - {id: L002-c2-13, who: bambina, it: "No, mamma! È svedese!",             sv: "Nej, mamma! Han är svensk!"}
+      - {id: L002-c2-19, action: {sv: "Axel nickar tacksamt. Äntligen någon som förstår.", en: ""}}
+      - {id: L002-c2-14, action: {sv: "Giorgio kommer tillbaka med en kaffe. Han ser helt lugn ut.", en: ""}}
+      - {id: L002-c2-15, who: giorgio, it: "Axel! Come sta?",                   sv: "Axel! Hur mår du? (artigt)"}
+      - {id: L002-c2-16, who: axel,    it: "Bene… E Lei, come sta?",            sv: "Bra… Och du, hur mår du? (artigt)"}
+      - {id: L002-c2-20, action: {sv: "Giorgio rycker på axlarna, van vid sånt.", en: ""}}
+      - {id: L002-c2-17, who: giorgio, it: "Bene! Sono italiano.",              sv: "Bra! Jag är italienare."}
+      - {id: L002-c2-18, action: {sv: "Inga tåg förrän i morgon. Flickans mamma pekar mot byn och säger något långt på italienska. Axel förstår inte ett ord.", en: ""}}
+    shows_notes: [n-e-accent, n-sciopero]
+
+exercises:
+  - id: L002-e01
+    after: L002-c1
+    type: gap
+    et: 15
+    it: "___ italiano?"
+    context: {sv: "Axel frågar Giorgio artigt om han är italienare.", en: ""}
+    options:
+      - {it: "È", correct: true}
+      - {it: "Sei", approved: false, feedback: {sv: "Sei hör till tu. Till Giorgio säger Axel Lei, och Lei tar samma form som han/hon: è.", en: ""}}
+      - {it: "Sono", approved: false, feedback: {sv: "Sono = jag är.", en: ""}}
+    notes: [n-lei-polite]
+
+  - id: L002-e02
+    after: L002-c2
+    type: gap
+    et: 15
+    it: "Sì! Sono italian___!"
+    context: {sv: "Flickan säger att hon är italienska.", en: ""}
+    options:
+      - {it: "a", correct: true}
+      - {it: "o", approved: false, feedback: {sv: "Italiano med -o är till en man eller pojke. Flickan säger italiana.", en: ""}}
+    notes: [s-gender-o-a]
+
+  - id: L002-e03
+    after: L002-c2
+    type: gap
+    et: 15
+    it: "E tu? ___ italiana?"
+    context: {sv: "Axel frågar den lilla flickan.", en: ""}
+    options:
+      - {it: "Sei", correct: true}
+      - {it: "È", approved: false, feedback: {sv: "Till ett barn säger man tu, och tu tar sei.", en: ""}}
+      - {it: "Sono", approved: false, feedback: {sv: "Sono = jag är.", en: ""}}
+
+  - id: L002-e04
+    after: L002-c2
+    type: choice
+    et: 15
+    prompt: {sv: "Du vill fråga en äldre herre du inte känner hur han mår. Vad säger du?", en: ""}
+    options:
+      - {it: "Come sta?", correct: true}
+      - {it: "Come stai?", approved: false, feedback: {sv: "Come stai? är du-formen, för barn, vänner och jämnåriga.", en: ""}}
+      - {it: "E tu?", approved: false, feedback: {sv: "E tu? är du-formen. Artigt: e Lei?", en: ""}}
+
+  - id: L002-e05
+    after: L002-c2
+    type: translate
+    et: 20
+    sv: "Jag är svensk."
+    it: "Sono svedese."
+    accept: ["Io sono svedese."]
+
+  - id: L002-e06
+    after: L002-c2
+    type: translate
+    et: 25
+    sv: "Är du italienare? (artigt, till en man)"
+    it: "Lei è italiano?"
+    accept: ["È italiano?"]
+    hint: {sv: "è: håll ner e-tangenten på mobilen.", en: ""}
+    common_errors:
+      - {it: "Lei e italiano?", feedback: {sv: "Med accent: è = är, e = och.", en: ""}, notes: [n-e-accent]}
+      - {it: "Lei é italiano?", result: accent-mild, feedback: {sv: "Accenten lutar åt andra hållet: è, inte é som i idé.", en: ""}, notes: [n-e-accent]}
+      - {it: "Sei italiano?", result: hard, feedback: {sv: "Grammatiskt rätt, men det är du-formen. Till en främling: Lei è italiano?", en: ""}}
+
+  - id: L002-e07
+    after: L002-c2
+    type: translate
+    et: 20
+    sv: "Hur mår du? (till flickan)"
+    it: "Come stai?"
+    common_errors:
+      - {it: "Come sta?", result: hard, feedback: {sv: "Det är den artiga formen. Till ett barn: come stai?", en: ""}}
+
+  - id: L002-e08
+    after: L002-c2
+    type: dictation
+    et: 20
+    line: L002-c2-17          # "Bene! Sono italiano."
+
+  - id: L002-e09
+    after: L002-c2
+    type: speak
+    mode: repeat              # L1–5: listen and repeat, text shown (Edvard, 2026-12-06)
+    fsrs: false
+    et: 20
+    sv: "Lyssna och säg efter. Du berättar var du kommer ifrån."
+    it: "No, sono svedese!"
+
+dessert: d-lei-signoria

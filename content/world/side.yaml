@@ -9,6 +9,7 @@ decided:
 characters:   # one-off side-story people; "lesson" says where they appear
   - {id: axel, name: "Axel", first: L001, about: {sv: "19 år, från Sverige, tågluffar genom Europa. Första dagen i Italien; planen var en enda dag. Kan bara ordet ciao (från en film)."}}
   - {id: teresa, name: "Teresa", lesson: L001, about: {sv: "Äldre dam från Vicenza. Vill bli hälsad med buongiorno av främlingar."}}
+  - {id: giorgio, name: "Giorgio", first: L002, about: {sv: "Elegant äldre herre från Verona, med hatt och tidning. Säger Lei till Axel. Tar strejker med ro: han är italienare."}}
   - {id: luca, name: "Luca", lesson: L001, about: {sv: "Teresas barnbarn, i tjugoårsåldern. Reser med henne till Venedig; pratar gärna i telefon."}}
 places:
   - {id: vicenza, name: "Vicenza", lesson: L001, about: {sv: "Stad i Veneto, mellan Verona och Padova. L001 utspelar sig på järnvägsstationen."}}
@@ -17,7 +18,11 @@ address:
   - {from: teresa, to: axel, form: "buongiorno → ciao at the end (she offers the informal greeting)", lesson: L001}
   - {from: luca, to: teresa, form: tu, lesson: L001}
   - {from: luca, to: axel, form: tu, lesson: L001}
-running_gags: []
+  - {from: giorgio, to: axel, form: Lei, lesson: L002}
+  - {from: axel, to: giorgio, form: "tu (slip) → Lei", lesson: L002}
+  - {from: bambina, to: axel, form: tu, lesson: L002}
+running_gags:
+  - {id: tedesco, sv: "Alla tror att Axel är tysk (sandaler och vita tennissockor). En gång per Axel-lektion; i hans sista lektion gissar någon äntligen \"svedese?\" direkt.", first: L002, by: "story editor, L002 review"}
 threads:   # a light thread through stand-alone stories (Edvard, 2026-12-06)
   - id: axel-interrail
     lessons: "L001 to about L005–L007 (end not decided)"

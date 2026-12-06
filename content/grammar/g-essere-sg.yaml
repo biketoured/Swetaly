@@ -1,0 +1,37 @@
+# DRAFT 2026-12-06, written by Claude for L002. Needs native review.
+id: g-essere-sg
+level: A1
+title:
+  sv: "Essere (att vara) i singular: sono, sei, è"
+  en: ""
+
+blocks:
+  - id: g-essere-sg-rule
+    type: rule
+    sv: "Essere = att vara. Lär dig de tre formerna som de är: sono = jag är, sei = du är, è = han/hon är. Lei (artigt du) tar samma form som han/hon: Lei è."
+    en: ""
+
+  - id: g-essere-sg-table
+    type: table
+    verb: essere
+    persons: ["io", "tu", "lui / lei / Lei"]
+    forms: ["sono", "sei", "è"]
+    sv_persons: ["jag", "du", "han / hon / du (artigt)"]
+
+  - id: n-essere-no-io
+    type: contrast
+    misleads: [sv]
+    sv: "Svenskan behöver \"jag\": jag är svensk. Italienskan klarar sig utan, eftersom sono redan betyder \"jag är\": Sono svedese. Io sono svedese går också, men då betonar man \"jag\"."
+    en: ""
+
+  - id: n-e-accent
+    type: trap
+    misleads: [sv, en]
+    sv: "Accenten ändrar ordet: è (med accent) = är, e (utan) = och. Lei è svedese = du är svensk. E Lei? = och du? Accenten lutar åt vänster: è, inte é som i idé. På mobilen: håll ner e-tangenten."
+    en: ""
+
+  - id: n-lei-polite
+    type: contrast
+    misleads: [sv]
+    sv: "Lei = artigt du, till både män och kvinnor: Lei è italiano? (till en man), Lei è italiana? (till en kvinna). Det skrivs ofta med stort L, men det hörs inte. Regeln är enkel: Lei tar han/hon-formen. Därför heter det Lei è och come sta? (artigt), men tu sei och come stai? (du-form). Som i L001: Lei till främlingar och äldre, tu till barn, vänner och jämnåriga."
+    en: ""
