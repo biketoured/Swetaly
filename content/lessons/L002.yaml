@@ -1,5 +1,5 @@
 # L002: Lei è tedesco? DRAFT by Claude (2026-12-06), step 3 of the lesson loop.
-# Work file: content/drafts/L002.md. Revised after the 7-agent review (§4). Edvard's wishes: the strike is why Axel gets stuck; a note on -o/-a and plurals.
+# Work file: content/drafts/L002.md. Revised after the 7-agent review (§4) and Edvard's edits and feedback (step 5–6). Edvard's wishes: the strike is why Axel gets stuck; a note on -o/-a and plurals.
 # All Italian needs a native check before status: checked.
 
 id: L002
@@ -13,7 +13,7 @@ theme:
   sv: "Lei è tedesco?"
   en: ""
 scene:
-  sv: "Samma morgon, en halvtimme senare. Axel sitter på det försenade tåget från Vicenza mot Verona, i sandaler och vita tennissockor. Mittemot honom sitter en elegant äldre herre med hatt och tidning. Den här gången tänker Axel på Teresa innan han säger något."
+  sv: "Samma morgon, en halvtimme senare. Axel sitter på det försenade tåget från Vicenza mot Verona, i sandaler och vita tennissockor. Mittemot honom sitter en elegant klädd äldre herre med hatt och tidning. Den här gången tänker Axel på Teresa innan han säger något."
   en: ""
 grammar: [g-essere-sg]
 specials: [s-gender-o-a]          # Edvard's wish (L002 §2)
@@ -31,16 +31,16 @@ chapters:
     lines:
       - {id: L002-c1-01, who: axel,    it: "Buongiorno!",                       sv: "God morgon!"}
       - {id: L002-c1-02, action: {sv: "Herren tittar upp från tidningen, ner på Axels strumpor, och ler.", en: ""}}
-      - {id: L002-c1-03, who: giorgio, it: "Buongiorno! Lei è tedesco?",        sv: "God morgon! Är du tysk? (artigt)"}
+      - {id: L002-c1-03, who: giorgio, it: "Buongiorno! Sei tedesco?",          sv: "God morgon! Är du tysk?"}
       - {id: L002-c1-04, who: axel,    it: "No, sono svedese.",                 sv: "Nej, jag är svensk."}
       - {id: L002-c1-05, who: giorgio, it: "Svedese! Piacere. Mi chiamo Giorgio.", sv: "Svensk! Trevligt att träffas. Jag heter Giorgio."}
       - {id: L002-c1-06, who: axel,    it: "Piacere! Mi chiamo Axel. E tu…",    sv: "Trevligt att träffas! Jag heter Axel. Och du…"}
-      - {id: L002-c1-07, action: {sv: "Giorgio höjer på ögonbrynen. Axel tänker på Teresa och börjar om.", en: ""}}
+      - {id: L002-c1-07, action: {sv: "Axel tänker på Teresa: Giorgio är äldre. Han börjar om.", en: ""}}
       - {id: L002-c1-08, who: axel,    it: "E Lei? Lei è italiano?",            sv: "Och du? Är du italienare? (artigt)"}
-      - {id: L002-c1-15, action: {sv: "Giorgio ler, nöjd.", en: ""}}
+      - {id: L002-c1-15, action: {sv: "Giorgio ler. Han säger tu till den unge svensken, men tycker om att bli kallad Lei.", en: ""}}
       - {id: L002-c1-09, who: giorgio, it: "Sì, sì, sono italiano.",            sv: "Ja, ja, jag är italienare."}
       - {id: L002-c1-10, who: axel,    it: "Come sta?",                         sv: "Hur mår du? (artigt)"}
-      - {id: L002-c1-11, who: giorgio, it: "Bene, grazie. E Lei?",              sv: "Bra, tack. Och du? (artigt)"}
+      - {id: L002-c1-11, who: giorgio, it: "Bene, grazie. E tu?",               sv: "Bra, tack. Och du?"}
       - {id: L002-c1-12, who: axel,    it: "Bene, grazie!",                     sv: "Bra, tack!"}
     shows_notes: [n-lei-polite]
 
@@ -51,23 +51,28 @@ chapters:
       - {id: L002-c2-01, action: {sv: "Klockan blir nio. Tåget stannar vid en liten station bland vinodlingarna och går inte vidare. En röst i högtalaren pratar snabbt. Alla stönar, utom Giorgio. Han viker lugnt ihop tidningen och pekar på en rubrik.", en: ""}}
       - {id: L002-c2-02, who: giorgio, it: "Sciopero.",                         sv: "Strejk."}
       - {id: L002-c2-03, who: axel,    it: "Sciopero?",                         sv: "Strejk?"}
-      - {id: L002-c2-04, action: {sv: "Inga fler tåg i dag. Alla kliver av.", en: ""}}
-      - {id: L002-c2-05, action: {sv: "På perrongen står en liten flicka med sin mamma. Flickan tittar nyfiket på Axel.", en: ""}}
+      - {id: L002-c2-04, action: {sv: "Axel vet inte hur man frågar vad det betyder. Folk kliver av; vissa suckar, andra ringar någon. Axel vandrar längs perrongen mot tunneln.", en: ""}}
+      - {id: L002-c2-05, action: {sv: "På perrongen står en liten flicka bredvid sin mamma, som sitter på en bänk och pratar i telefon. Flickan tittar nyfiket på Axel.", en: ""}}
       - {id: L002-c2-06, who: bambina, it: "Ciao!",                             sv: "Hej!"}
       - {id: L002-c2-07, who: axel,    it: "Ciao! Come stai?",                  sv: "Hej! Hur mår du?"}
       - {id: L002-c2-08, who: bambina, it: "Bene! Sei tedesco?",                sv: "Bra! Är du tysk?"}
       - {id: L002-c2-09, who: axel,    it: "No, sono svedese! E tu? Sei italiana?", sv: "Nej, jag är svensk! Och du? Är du italienska?"}
       - {id: L002-c2-10, action: {sv: "Flickan skrattar, som om det var den dummaste frågan i världen.", en: ""}}
       - {id: L002-c2-11, who: bambina, it: "Sì! Sono italiana!",                sv: "Ja! Jag är italienska!"}
+      - {id: L002-c2-21, action: {sv: "Mamman lägger ifrån sig mobilen.", en: ""}}
       - {id: L002-c2-12, who: mamma,   it: "Buongiorno! Lei è tedesco?",        sv: "God morgon! Är du tysk? (artigt)"}
       - {id: L002-c2-13, who: bambina, it: "No, mamma! È svedese!",             sv: "Nej, mamma! Han är svensk!"}
       - {id: L002-c2-19, action: {sv: "Axel nickar tacksamt. Äntligen någon som förstår.", en: ""}}
+      - {id: L002-c2-22, who: axel,    it: "Sì, sono svedese. Buongiorno! Come sta?", sv: "Ja, jag är svensk. God morgon! Hur mår du? (artigt)"}
+      - {id: L002-c2-23, who: mamma,   it: "Bene, grazie. E Lei?",              sv: "Bra, tack. Och du? (artigt)"}
+      - {id: L002-c2-24, who: axel,    it: "Bene! Lei è italiana?",             sv: "Bra! Är du italienska? (artigt)"}
+      - {id: L002-c2-25, action: {sv: "Flickan himlar med ögonen.", en: ""}}
       - {id: L002-c2-14, action: {sv: "Giorgio kommer tillbaka med en kaffe. Han ser helt lugn ut.", en: ""}}
-      - {id: L002-c2-15, who: giorgio, it: "Axel! Come sta?",                   sv: "Axel! Hur mår du? (artigt)"}
+      - {id: L002-c2-15, who: giorgio, it: "Axel! Come stai?",                  sv: "Axel! Hur mår du?"}
       - {id: L002-c2-16, who: axel,    it: "Bene… E Lei, come sta?",            sv: "Bra… Och du, hur mår du? (artigt)"}
       - {id: L002-c2-20, action: {sv: "Giorgio rycker på axlarna, van vid sånt.", en: ""}}
       - {id: L002-c2-17, who: giorgio, it: "Bene! Sono italiano.",              sv: "Bra! Jag är italienare."}
-      - {id: L002-c2-18, action: {sv: "Inga tåg förrän i morgon. Flickans mamma pekar mot byn och säger något långt på italienska. Axel förstår inte ett ord.", en: ""}}
+      - {id: L002-c2-18, action: {sv: "Inga tåg förrän i morgon. Flickans mamma pekar mot staden och säger något långt på italienska. Axel förstår inte ett ord.", en: ""}}
     shows_notes: [n-e-accent, n-sciopero]
 
 exercises:
