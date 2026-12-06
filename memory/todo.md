@@ -120,6 +120,7 @@ Format: `- [ ] (date added) task — context`. When finished: `- [x] (date added
   - re-queued exercises keep their `after:` chapter (devil's advocate);
   - a word root line at the word reveal (Bengt, idea).
 - [ ] (2026-12-06) **Review page readability:** Swedish lines and notes are 15–16 px grey under 18 px Italian (Bengt). Consider the same size and a darker colour in `scripts/build-pages.mjs`.
-- [ ] (2026-12-06) **Edvard: feedback on the refined L001** (step 6, `content/drafts/L001.md` §6). Then Claude marks it done and proposes L002's idea (Axel's thread, *essere* singular, *sono svedese*, *come sta? / e Lei?*).
+- [x] (2026-12-06, done 2026-12-06: happy, L001 done) **Edvard: feedback on the refined L001** (step 6, `content/drafts/L001.md` §6). Then Claude marks it done and proposes L002's idea (Axel's thread, *essere* singular, *sono svedese*, *come sta? / e Lei?*).
 - [ ] (2026-12-06) **Axel thread open questions** (`content/world/side.yaml` `threads`): why he gets stuck in Italy, and which lesson ends his thread. Can be decided lesson by lesson.
 - [ ] (2026-12-06) **Native check of L001** by Edvard's Italian speakers. Ask about Teresa's "Grazie, Axel! Ciao!" and Luca's "Come stai?" to a stranger his age.
+- [ ] (2026-12-06) **Edvard: step 2 for L002** in `content/drafts/L002.md` §2: keep, change or replace "Lei è tedesco?", and say whether a train strike (*sciopero*) is why Axel gets stuck.
