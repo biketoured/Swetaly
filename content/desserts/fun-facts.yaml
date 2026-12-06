@@ -34,3 +34,12 @@ facts:
     licenseStatus: own-text
     sv: "Det vita vinet Soave kommer från småstaden Soave, mellan Vicenza och Verona, nära familjens vinodling i berättelsen. Soave betyder \"ljuv, mild\", som i Mozarts Soave sia il vento (Må vinden vara mild) i operan Così fan tutte. Men stadens namn kan vara äldre än så: i en påvlig bulla från 1145 heter den Suavium, och många tror att det betyder svebernas land. Sveberna (italienska Svevi) var ett germanskt folk som kom till Italien med langobarderna på 500-talet. Svevi betyder också schwabare, som i kejsaren Federico II di Svevia. Ingen vet säkert. Men om det stämmer har vinet ett germanskt namn. Tedesco?"
     en: ""
+
+  - id: d-coniglio-cunicolo
+    lesson: L004
+    status: draft
+    title: {sv: "Kaninen och tunneln", en: ""}
+    source: "Wiktionary (it/en), 'coniglio' and 'cuniculus': coniglio < Latin cuniculus, a doublet of cunicolo (tunnel); cuniculus also meant a burrow or underground passage (mine, catacomb). Revista de Estudios de Lingüística (recyt.fecyt.es, art. 87850) citing Pisani 1932: cuniculus is probably an Iberian word (cf. Basque unchi); ancient writers gave the animal a Spanish origin. Checked by Claude 2026-12-06 via search summaries, not the full texts. Treccani not consulted yet."
+    licenseStatus: own-text
+    sv: "Coniglio, kanin, kommer från latinets cuniculus. Men cuniculus betydde också en gång under jorden: ett kaninbo, en gruva eller en hemlig tunnel. Därför har italienskan i dag två ord från samma rot: coniglio (kaninen) och cunicolo (tunneln). Ordet kom kanske från Spanien, precis som kaninerna. Romarna trodde i alla fall det. Bruno vet bara att kaninen försvann ner i ett hål."
+    en: ""

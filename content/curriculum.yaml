@@ -225,30 +225,33 @@ lessons:
     grammar: [g-non-questions]
     theme: Questions
     functions: ask simple questions; say no
+  # L004 and L006 swapped (Edvard, 2026-12-06): his L004 wishes (avere, pronouns, ho fame/sete/anni) need new
+  # elements, and he is "fine with creating a filler here later". L006 and L007 are now both fillers: settle at the
+  # procedure evaluation after L005 (proposals/procedure-review-2026-12-06.md, D5).
   - id: L004
-    kind: filler
-    arc: side
-    new_max: 3
-    grammar: []
-    theme: "Side story: review of L001–L003"
-    functions: recycle owed words; no new grammar
-  - id: L005
     kind: core
     arc: side
     core: 4
-    new_max: 10
-    grammar: [g-gender-def-sg]
-    theme: Things around us
-    functions: name things
-  - id: L006
-    kind: core
-    arc: side
-    core: 5
     new_max: 10
     grammar: [g-avere-sg]
     theme: Hungry and twenty
     functions: age, hunger and thirst; numbers 0–20
     chunks: ho fame, ho sete
+  - id: L005
+    kind: core
+    arc: side
+    core: 5
+    new_max: 10
+    grammar: [g-gender-def-sg]
+    theme: Things around us
+    functions: name things
+  - id: L006
+    kind: filler
+    arc: side
+    new_max: 3
+    grammar: []
+    theme: "Side story: review of L001–L005"
+    functions: recycle owed words; no new grammar
   - id: L007
     kind: filler
     arc: side

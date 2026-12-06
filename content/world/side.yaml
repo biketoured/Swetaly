@@ -11,6 +11,7 @@ characters:   # one-off side-story people; "lesson" says where they appear
   - {id: teresa, name: "Teresa", lesson: L001, about: {sv: "Äldre dam från Vicenza. Vill bli hälsad med buongiorno av främlingar."}}
   - {id: giorgio, name: "Giorgio", first: L002, about: {sv: "Elegant klädd äldre herre, med hatt och tidning. Säger tu till Axel men uppskattar att Axel säger Lei. Tar strejker med ro: han är italienare."}}
   - {id: chiara, name: "Chiara", first: L002, about: {sv: "Flickans mamma, runt 35. Familjen har en vinodling utanför en liten stad mellan Vicenza och Verona. Säger tu till Axel."}}
+  - {id: giulia, name: "Giulia", first: L004, about: {sv: "Chiaras dotter, nio år. Kallas \"bambina\" (flickan) i L002–L003 innan hon säger sitt namn i L004 (Edvard, L003 §5 q4). Säger tu till Axel. Tar hans ryggsäck utan att fråga."}}
   - {id: bruno, name: "Bruno", first: L003, about: {sv: "Familjens stora hund. Gillar Axels tennissockor."}}
   - {id: luca, name: "Luca", lesson: L001, about: {sv: "Teresas barnbarn, i tjugoårsåldern. Reser med henne till Venedig; pratar gärna i telefon."}}
 places:

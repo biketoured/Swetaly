@@ -1,0 +1,47 @@
+# DRAFT 2026-12-06, written by Claude for L004 (Edvard's wishes: avere, the subject pronouns, "ho fame"). Needs native review.
+id: g-avere-sg
+level: A1
+title:
+  sv: "Avere (att ha) i singular: ho, hai, ha"
+  en: ""
+
+blocks:
+  - id: g-avere-sg-rule
+    type: rule
+    sv: "Avere = att ha. Tre former att lära sig: ho = jag har, hai = du har, ha = han/hon har. Lei (artigt du) tar samma form som han/hon: Lei ha. Samma mönster som essere: sono, sei, è."
+    en: ""
+
+  - id: g-avere-sg-table
+    type: table
+    verb: avere
+    persons: ["io", "tu", "lui / lei / Lei"]
+    forms: ["ho", "hai", "ha"]
+    sv_persons: ["jag", "du", "han / hon / du (artigt)"]
+
+  - id: n-avere-states
+    type: contrast
+    misleads: [sv]
+    # Edvard's note (L004 §2), in his words where possible
+    sv: "Vissa känslor och tillstånd beskrivs som att man har dem, istället för att vara. Ho fame är bokstavligen \"jag har hunger\" (jag är hungrig). Ho sete = jag är törstig. Ho nove anni = jag är nio år, bokstavligen \"jag har nio år\". Säg aldrig \"sono fame\"."
+    en: ""
+    more:
+      sv: "Samma mönster finns i fler uttryck som kommer senare: ho caldo (jag är varm), ho freddo (jag fryser), ho sonno (jag är sömnig)."
+      examples: []
+
+  - id: n-h-silent
+    type: trap
+    misleads: [sv]
+    sv: "H uttalas aldrig på italienska: ho låter som o, hai som aj, ha som a. H:et finns bara i skrift, för att skilja orden åt: ho (jag har) och o (eller), ha (har) och a (till)."
+    en: ""
+
+  - id: n-lei-she
+    type: contrast
+    misleads: [sv]
+    sv: "Lei med stort L = du (artigt), som i L002. lei med litet l = hon. Det är samma ord och samma verbform: lei ha nove anni (hon är nio år), Lei ha fame? (är du hungrig?, artigt). Skillnaden hörs inte; sammanhanget avgör."
+    en: ""
+
+  - id: n-io-emphasis
+    type: contrast
+    misleads: [sv]
+    sv: "Io, tu, lui och lei behövs oftast inte, eftersom verbet redan säger vem: ho fame = jag är hungrig. Man säger io när man vill betona eller jämföra: Io? Io sono Giulia! Noi (vi) och voi (ni) kommer med pluralformerna."
+    en: ""

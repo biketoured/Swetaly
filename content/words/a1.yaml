@@ -214,7 +214,7 @@ words:
   - {id: w-essere,    it: "essere",    pos: verb,    forms: ["sono", "sei", "è", "siamo", "siete"], sv: "att vara", en: ""}
   - {id: w-di,        it: "di",        pos: prep,    forms: ["di"],        sv: "av; ofta oöversatt: un bicchiere di latte = ett glas mjölk", en: ""}
   - {id: w-con,       it: "con",       pos: prep,    forms: ["con"],       sv: "med",                     en: ""}
-  - {id: w-lei,       it: "Lei",       pos: pronoun, forms: ["Lei"],       sv: "du, ni (artigt)",         en: ""}
+  - {id: w-lei,       it: "Lei",       pos: pronoun, forms: ["Lei"],       sv: "du, ni (artigt); lei = hon", en: ""}   # one form, two uses: Lei (polite you, L002) and lei (she, L004)
   - {id: w-non,       it: "non",       pos: adverb,  forms: ["non"],       sv: "inte",                    en: ""}
   - {id: w-italiano,  it: "italiano",  pos: adj,     forms: ["italiano", "italiana"], sv: "italiensk; italienare; italienska (språket)", en: ""}
   - {id: w-vero,      it: "vero",      pos: adj,     forms: ["vero"],      sv: "sann; …, eller hur?",     en: ""}
@@ -367,4 +367,55 @@ words:
     pos: phrase
     forms: ["ho tempo"]
     sv: "jag har tid"
+    en: ""
+
+  # L004 (2026-12-06): avere, io (already listed above), lui, la fame, la sete, l'anno, vieni!, la nonna (promoted from side word); side word il coniglio
+  - id: w-avere
+    it: "avere"
+    pos: verb
+    forms: ["ho", "hai", "ha", "abbiamo", "avete", "hanno"]
+    sv: "att ha"
+    en: ""
+    # L004 teaches the singular (ho, hai, ha); the plural comes with g-essere-avere-pl.
+
+  - {id: w-lui,       it: "lui",       pos: pronoun, forms: ["lui"],       sv: "han",                     en: ""}
+
+  - id: w-fame
+    it: "la fame"
+    pos: noun
+    gender: f
+    forms: ["fame"]
+    sv: "hungern (ho fame = jag är hungrig)"
+    en: ""
+
+  - id: w-sete
+    it: "la sete"
+    pos: noun
+    gender: f
+    forms: ["sete"]
+    sv: "törsten (ho sete = jag är törstig)"
+    en: ""
+
+  - id: w-anno
+    it: "l'anno"
+    pos: noun
+    gender: m
+    forms: ["anno", "anni"]
+    sv: "året; anni = år (plural): ho nove anni = jag är nio år"
+    en: ""
+
+  - id: w-vieni
+    it: "vieni!"
+    pos: phrase
+    forms: ["vieni"]
+    sv: "kom! (till en du)"
+    en: ""
+    # a chunk from venire; the verb comes later.
+
+  - id: w-coniglio
+    it: "il coniglio"
+    pos: noun
+    gender: m
+    forms: ["coniglio"]
+    sv: "kaninen"
     en: ""
