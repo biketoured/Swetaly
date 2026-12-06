@@ -8,15 +8,16 @@ _Last updated: 2026-12-06 (evening)_
 - **L001 "Ciao eller buongiorno?" is done** (2026-12-06, Edvard happy). The lesson YAML stays `status: draft` until the native check.
 - **L002 "Lei è tedesco?" is done** (2026-12-06). Giorgio and the mother say *tu*, Axel keeps *Lei*. The -o/-a special is trimmed, with the plural behind "Läs mer". 1 warn is kept (*Lei* 2× standalone; the teacher advised it).
 - **L003 "Non capisco!" is done** (2026-12-06). 0 block, 3 warn kept (all from "Ho tempo!"); 79 words; coverage 94.9%. YAML stays status: draft until the native check.
-- **Next: the panel reviews the lesson procedure** (Edvard asked, 2026-12-06), then L004. Edvard's L004 wishes clash with the curriculum slot (L004 = filler, ≤ 3 new words); question raised.
-- **Unpushed:** 20 commits ahead of origin after this commit. Edvard pushes himself.
+- **Procedure review done (2026-12-06):** 6 panel members; merged into `proposals/procedure-review-2026-12-06.md` with decisions D1–D9 waiting for Edvard (D1 = pause after L005 for the 2-week test). Fixed now: accent grading back to the decided rule (L002-e06, L003-e06), the n-no-non wording, and side.yaml's answered questions.
+- **L004:** work file started (`content/drafts/L004.md`, his wishes in §2). Waiting for the slot choice (swap with L006 recommended = D5 A) before the draft.
+- **Unpushed:** 21 commits ahead of origin after this commit. Edvard pushes himself.
 
 ## Recent sessions
 - 2026-12-05: vision, scoping, the panel (21 agents), repo reviews (approvals G1–G21, Q6–Q16 recorded), v1 scope, archived example L001.
 - 2026-12-06: the phone test (speech recognition is matched strictly; .txt backups), Pizzeria Sorpresa archived, the lesson workflow, the curriculum, L001 and L002 done, L003 drafted, reviewed and at step 4.
 
 ## Open, waiting for Edvard (details in todo.md)
-- L004: filler slot vs his wishes (avere, pronouns, ho fame/sete/anni).
+- Procedure decisions D1–D9, and the L004 slot (swap with L006?).
 - The reference exam for the A1 claim (CILS recommended).
 - The world-file `open:` questions (needed by about L011).
 - Older items: repo-review approvals R1–R11/Q1–Q5, the remaining panel sections 3–5, Swetaly vs Hippolangus, palette roles, go/stop criteria.

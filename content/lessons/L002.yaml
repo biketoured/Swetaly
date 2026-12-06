@@ -137,7 +137,7 @@ exercises:
     accept: ["È italiano?"]
     hint: {sv: "è: håll ner e-tangenten på mobilen.", en: ""}
     common_errors:
-      - {it: "Lei e italiano?", feedback: {sv: "Med accent: è = är, e = och.", en: ""}, notes: [n-e-accent]}
+      - {it: "Lei e italiano?", result: accent-meaning, feedback: {sv: "Med accent: è = är, e = och.", en: ""}, notes: [n-e-accent]}
       - {it: "Lei é italiano?", result: accent-mild, feedback: {sv: "Accenten lutar åt andra hållet: è, inte é som i idé.", en: ""}, notes: [n-e-accent]}
       - {it: "Sei italiano?", result: hard, feedback: {sv: "Grammatiskt rätt, men det är du-formen. Till en främling: Lei è italiano?", en: ""}}
 

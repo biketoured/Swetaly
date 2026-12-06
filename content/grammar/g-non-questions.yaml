@@ -27,7 +27,7 @@ blocks:
   - id: n-no-non
     type: trap
     misleads: [sv]
-    sv: "No = nej, non = inte. \"No capisco\" är fel, som på spanska. Rätt: non capisco. No står för sig självt, i stället för en hel mening: No! (Nej!) Perché no? (Varför inte?)"
+    sv: "No = nej, non = inte. \"No capisco\" är fel; så låter det på spanska (no entiendo). På italienska: non capisco. No står för sig självt, i stället för en hel mening: No! (Nej!) Perché no? (Varför inte?)"
     en: ""
 
   - id: n-question-tone

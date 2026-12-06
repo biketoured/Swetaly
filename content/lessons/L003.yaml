@@ -142,7 +142,7 @@ exercises:
     sv: "Vem är det?"
     it: "Chi è?"
     common_errors:
-      - {it: "Chi e?", feedback: {sv: "Utan accent betyder e och. Är = è.", en: ""}, notes: [n-e-accent]}
+      - {it: "Chi e?", result: accent-meaning, feedback: {sv: "Utan accent betyder e och. Är = è.", en: ""}, notes: [n-e-accent]}
       - {it: "Chi é?", result: accent-mild, feedback: {sv: "Accenten lutar åt andra hållet: è, inte é som i idé.", en: ""}, notes: [n-e-accent]}
 
   - id: L003-e07
