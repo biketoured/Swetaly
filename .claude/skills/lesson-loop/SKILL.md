@@ -1,0 +1,40 @@
+---
+name: lesson-loop
+description: Run the Hippolangus lesson-writing loop (idea → Edvard's wishes → draft + checker + 7 reviewers → questions → refined draft → feedback → done) for the next lesson, or continue the step a lesson's work file is at. Use when Edvard says "next lesson", "continue the lesson workflow", "/lesson-loop" or names a lesson (L007).
+---
+
+# Lesson loop
+
+The process is defined in `docs/lesson-workflow.md`; the curriculum in `docs/curriculum.md` and `content/curriculum.yaml`; the checker rules in `proposals/checker-rules.md` and `scripts/checker-config.mjs`. Read those first in a new session, plus `memory/short-memory.md`.
+
+## 0. Find where we are
+- The current lesson is the newest `content/drafts/L0NN.md` work file whose status line is not `done`. If there is none, the next lesson is the first curriculum slot without a file in `content/lessons/`.
+- Re-read the work file before every step. Edvard edits it between steps; never overwrite his text (§2, §5 "Svar:", §6).
+
+## Step 1: idea
+1. Copy `content/templates/lesson-workfile.md` to `content/drafts/L0NN.md`.
+2. Fill §1 from the curriculum slot (kind, arc, grammar, functions, word budget) and run `npm run check:content -- --no-report` to get the **owed words** (words from the last 5 lessons that must reappear).
+3. Propose ONE simple idea (3 lines): situation, the joke or small twist, which owed words it naturally reuses. In L1–10: stand-alone and light, narration in Swedish.
+4. Status → `step 2 (waiting for Edvard's wishes)`. Commit. Tell Edvard in 3–5 lines.
+
+## Step 3: draft
+1. Write the story to Edvard's wishes, inside the slot: ≤ the slot's new words, ≤ 1 new grammar point, Italian narration only from L11, lines short (see the block table in `scripts/checker-config.mjs`).
+2. Write the lesson as YAML in `content/lessons/L0NN.yaml` (format: `content/README.md`, example: `content/archive/L001-example/L001-al-bar.yaml`; add `kind`, `arc`, `side_words`, `scene`). Add new dictionary entries to `content/words/`, the grammar point to `content/grammar/`, the dessert to `content/desserts/`, characters/places to `content/world/<arc>.yaml`.
+3. Run `npm run check:content -- --lesson L0NN` until there is **no block**. Every remaining warn gets a line in the work file log ("kept because …") or is fixed.
+4. Run `npm run pages` and paste the checker summary into §3.
+5. **Review by 7 agents, in parallel, in the background:** `panel-italian-teacher`, `panel-story-editor`, `panel-sla-researcher`, `panel-devils-advocate`, `persona-linnea`, plus two rotating personas: for lesson n, numbers (2n−1) and (2n) counted round in this list: 1 amira, 2 bengt, 3 elias, 4 johan, 5 jonas, 6 karin, 7 marco, 8 oskar, 9 peter, 10 saga (L001 → amira, bengt; L002 → elias, johan; L006 → amira, bengt).
+   Prompt for each: *"Review lesson L0NN of the Hippolangus course. Read content/drafts/L0NN.md (work file), content/lessons/L0NN.yaml and the previous lesson's YAML. You may read build/pages/L0NN.html. Answer in at most 10 lines, in English, as: MUST FIX / SHOULD FIX / IDEA, each with a one-line reason. Stay in your role. Do not edit any files."*
+6. Merge the seven answers into §4 (who said what, and what Claude did). Fix what can be solved by search or common sense. Only real choices and disagreements become questions.
+7. §5: numbered questions, each with options and a recommendation, an empty `Svar:` line under each. Status → `step 4 (waiting for answers)`. Commit. Tell Edvard how many questions and the most important one.
+
+## Step 5: refine
+Apply the answers. Update the draft in place; log every change with its reason in §7. Re-run checker and pages. Status → `step 6 (waiting for feedback)`. Commit.
+
+## Step 6 → done
+Apply Edvard's feedback, re-run checker (no block allowed) and pages, set the lesson YAML `status: draft` (it becomes `checked` only after Edvard's native check), status line → `done`, update `memory/short-memory.md`, commit, and propose the next lesson's idea (step 1 for L0NN+1).
+
+## Rules that always apply
+- Never edit outside `c:\Ego\Hippolangus`. Temporary files go to `.scratch/`.
+- Before committing, scan the staged files for the Windows user name and for `AppData` paths (the exact command is in Edvard's global instructions); such paths must never enter the repo.
+- Commit messages end with the Co-Authored-By line from the session instructions. Edvard pushes himself.
+- All Italian is AI-written until a native check: never claim it is correct, say "needs native check".

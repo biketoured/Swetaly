@@ -1,0 +1,15 @@
+arc: sicily
+status: skeleton
+title: {sv: "Paret på Sicilien"}
+premise:
+  sv: "Ett par som bor på Sicilien."
+decided:
+  - "Premise from Edvard, 2026-12-06"
+open:
+  - "Main characters: names, ages, how they speak"
+  - "Who says tu or Lei to whom"
+  - "Is any character Swedish or a foreigner (a stand-in for the learner)?"
+characters: []
+places: []
+address: []
+running_gags: []

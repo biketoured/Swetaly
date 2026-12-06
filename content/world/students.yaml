@@ -1,0 +1,23 @@
+arc: students
+status: skeleton
+title: {sv: "Studenterna"}
+premise:
+  sv: "Två studenter i en studentstad, ungefär som Matteo och Silvia."
+decided:
+  - "Two students in a student city (Edvard, 2026-12-06)"
+  - "Edvard's archived draft (archive/L00X-pizzeria-sorpresa) has Matteo, Silvia and Carlo, the joking owner of Pizzeria Sorpresa"
+open:
+  - "Are Matteo and Silvia this arc's students? Is Carlo and Pizzeria Sorpresa part of it?"
+  - "Which city? (e.g. Bologna, Padova, Pisa, Perugia: Perugia also has the university for foreigners)"
+  - "Are they Italian, or is one of them an exchange student (e.g. from Sweden, like the learner)?"
+characters:
+  - {id: matteo, name: "Matteo", about: {sv: "Student (från Edvards utkast)."}}
+  - {id: silvia, name: "Silvia", about: {sv: "Student (från Edvards utkast)."}}
+  - {id: carlo, name: "Carlo", about: {sv: "Driver Pizzeria Sorpresa och skämtar med gästerna (från Edvards utkast)."}}
+places:
+  - {id: pizzeria-sorpresa, name: "Pizzeria Sorpresa", about: {sv: "Carlos pizzeria, där man aldrig vet vad man får."}}
+address:
+  - {from: carlo, to: matteo, form: tu}
+  - {from: carlo, to: silvia, form: tu}
+running_gags:
+  - {id: sorpresa, sv: "Carlo lurar gästerna med pizzanamn (calzone = stor strumpa).", first: "archive L00X"}
