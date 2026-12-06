@@ -3,7 +3,7 @@
 A language-learning app for the phone, built for learning, not for distraction.
 First language pair: **Swedish → Italian** (a Swedish speaker learning Italian).
 
-Status: **design phase, nothing built yet** (2026-12-05).
+Status (2026-12-06): **content phase.** The design is decided; no app code yet. Built: the content format and checker, the review pages, the 100-lesson curriculum (`docs/curriculum.md`) and the lesson-writing loop (`docs/lesson-workflow.md`). Lesson 1 is being written (`content/drafts/L001.md`).
 
 Tags used below:
 - **[decided]**: agreed with Edvard.
@@ -170,7 +170,9 @@ FSRS should bring back old words now and then, preferably *inside* other questio
 ### 7.1 Mastery rule **[decided 2026-12-05; replaces "two correct answers on separate days"]**
 A word counts as known when its FSRS memory stability is above a threshold. That gives one definition of "known". FSRS already discounts knowledge over time, so a break leads to slightly more repetition without any separate penalty. The threshold is to be set.
 
-### 7.2 Size of the word list **[decided ≈500 for A1]**
+### 7.2 Size of the word list **[decided ≈500 for A1; superseded 2026-12-06]**
+
+> **Superseded 2026-12-06:** the course is now 100 lessons (70 core + 30 filler) aiming at A1, with ≤ 10 new drilled words per core lesson and ≤ 3 per filler: a budget of **784 drilled words**, at the floor of A1 in the research (see `docs/curriculum.md` and `proposals/word-lists.md`). The text below is the original 2026-12-05 decision.
 
 Sources checked 2026-12-05:
 - Popular guides (italki, practicetestgeeks, unanswered.io) cluster around **A1 ≈ 500–700** and **A2 ≈ 1,000–1,500** words.
@@ -178,9 +180,11 @@ Sources checked 2026-12-05:
 - Research-based vocabulary tests (Milton) give higher figures: A1 < 1,500 and A2 ≈ 1,500–2,500. These measure recognition, though, not active use.
 - Choice: about 500 words for A1, and about 1,000 more for A2.
 
-## 8. Content pipeline: making content cheap to produce **[proposed]**
+## 8. Content pipeline: making content cheap to produce **[decided and built 2026-12-06]**
 
 This matters most for the project: once the code exists, content is the bottleneck.
+
+**Built 2026-12-06:** content as YAML in `content/` (format: `content/README.md`); the checker `npm run check:content` (unknown or untaught words, word budget, repetitions, story length, curriculum order); review pages `npm run pages`; the curriculum `content/curriculum.yaml`; and the lesson loop (Claude's idea → Edvard's wishes → draft + checker + 7 reviewers → questions → refined draft → feedback), run with `/lesson-loop`. The original proposal:
 
 - Content lives in plain text files (one file per lesson, story chapter or word list) in a `content/` folder, separate from the code.
 - A validation script checks the files (missing translations, unknown grammar tags, broken references) before the app loads them.
@@ -195,7 +199,7 @@ This matters most for the project: once the code exists, content is the bottlene
   - (At decision time) Both routes needed Node.js, which was then installed on 2026-12-05.
   - Testing on the phone: the microphone requires HTTPS or `localhost`. Either connect the phone by USB and use Chrome port forwarding, or host the app on a free static host (needs Edvard's OK, since that publishes it).
 - **[decided]** Progress is stored on the device first. **[proposed]** The data model is designed so that accounts, sync and a paywall can be added later.
-- **[open]** Version control: the folder is not yet a git repository.
+- **[decided 2026-12-05]** Version control: git, pushed by Edvard to the private GitHub repo `biketoured/Swetaly`.
 
 ## 10. Later (not v1)
 

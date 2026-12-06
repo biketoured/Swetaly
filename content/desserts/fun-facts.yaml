@@ -3,9 +3,17 @@
 
 facts:
   - id: d-cappuccino-name
-    lesson: L001
+    lesson: null          # was the archived example L001 (archive/L001-example)
     status: draft
     source: "Merriam-Webster (where do we get cappuccino from), Geopop, Wikipedia: checked by the story editor 2026-12-05; a native/dictionary check still open"
     licenseStatus: own-text
     sv: "Kapucinermunkarna fick sitt namn av luvan på kåpan, cappuccio. Drycken är troligen uppkallad efter kåpans bruna färg, men ingen vet säkert."
+    en: ""
+
+  - id: d-ciao-schiavo
+    lesson: L001
+    status: draft
+    source: "Treccani, Vocabolario, \"ciao\" (read 2026-12-06): \"voce di origine veneta, da s-ciao, s-ciavo, propr. «(sono vostro) schiavo»\"; greeting on meeting or parting to people addressed with tu; \"un tempo frequente soprattutto nell’Italia settentr., ora di uso internazionale\". Also Wiktionary and Il Post (Itabolario, 2011-06-03). Native check of the Swedish wording open."
+    licenseStatus: own-text
+    sv: "Ciao kommer från venetianskan, som talas i Veneto, där Vicenza ligger. Förr sa man s-ciavo, ordagrant \"(jag är er) slav\", ungefär \"till er tjänst\". Frasen nöttes ner till s-ciao och till sist ciao. Först var det en hälsning i norra Italien, i dag förstås den i hela världen. Det ödmjukaste ordet blev det mest vardagliga."
     en: ""

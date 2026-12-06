@@ -1,0 +1,135 @@
+# L001: Ciao eller buongiorno? DRAFT by Claude (2026-12-06), step 3 of the lesson loop.
+# Work file: content/drafts/L001.md. Revised after the 7-agent review (§4). Edvard's wish: set at the train station in Vicenza.
+# All Italian needs a native check before status: checked.
+
+id: L001
+schema: 1
+kind: core
+arc: side
+status: draft
+checked_by: null
+level: A1
+theme:
+  sv: "Ciao eller buongiorno?"
+  en: ""
+scene:
+  sv: "Vicenza, järnvägsstationen, en tidig morgon. Det är Axels första dag i Italien. Han kan ett enda italienskt ord: ciao, från en film. Han sitter på en bänk och väntar på tåget till Verona. Bredvid honom sitter en äldre dam med en stor resväska."
+  en: ""
+grammar: []                       # slot L001: no grammar point; every new item is a fixed phrase
+specials: []
+pronunciation: [p-ci-chi]
+
+new_words:     # 8 items (slot max 8): drilled, FSRS cards, shown in "Dina ord"
+  [w-ciao, w-buongiorno, w-mi-chiamo, w-piacere, w-come-stai, w-bene, w-grazie, w-e-tu]
+known_words: []
+side_words: [w-nonna, w-signora]  # glossed on tap, not drilled (la signora becomes a new word in L004)
+
+chapters:
+  - id: L001-c1
+    title: {sv: "Ciao!", en: ""}
+    et: 90
+    lines:
+      - {id: L001-c1-01, who: axel,   it: "Ciao!",                    sv: "Hej!"}
+      - {id: L001-c1-02, who: teresa, it: "…Buongiorno.",             sv: "…God morgon."}
+      - {id: L001-c1-03, who: axel,   it: "Ciao! Come stai?",         sv: "Hej! Hur mår du?"}
+      - {id: L001-c1-04, action: {sv: "Damen tittar på tågtavlan. Hon svarar inte.", en: ""}}
+      - {id: L001-c1-05, who: axel,   it: "Mi chiamo Axel. E tu?",    sv: "Jag heter Axel. Och du?"}
+      - {id: L001-c1-14, action: {sv: "Damen vänder sig mot honom och säger, långsamt och tydligt:", en: ""}}
+      - {id: L001-c1-06, who: teresa, it: "Buongiorno.",              sv: "God morgon."}
+      - {id: L001-c1-07, action: {sv: "En ung man kommer springande längs perrongen.", en: ""}}
+      - {id: L001-c1-08, who: luca,   it: "Ciao, nonna!",             sv: "Hej, mormor!"}
+      - {id: L001-c1-15, action: {sv: "Damen lyser upp.", en: ""}}
+      - {id: L001-c1-09, who: teresa, it: "Ciao, Luca!",              sv: "Hej, Luca!"}
+      - {id: L001-c1-10, who: luca,   it: "Come stai?",               sv: "Hur mår du?"}
+      - {id: L001-c1-11, who: teresa, it: "Bene, grazie! E tu?",      sv: "Bra, tack! Och du?"}
+      - {id: L001-c1-12, who: luca,   it: "Bene, bene!",              sv: "Bra, bra!"}
+      - {id: L001-c1-13, action: {sv: "Axel tittar på dem. Han tänker efter.", en: ""}}
+    shows_notes: [n-ciao-register, p-ci-chi]
+
+  - id: L001-c2
+    title: {sv: "Buongiorno, signora!", en: ""}
+    et: 100
+    lines:
+      - {id: L001-c2-01, who: axel,   it: "Buongiorno, signora!",             sv: "God morgon!"}
+      - {id: L001-c2-02, action: {sv: "Damen ler för första gången.", en: ""}}
+      - {id: L001-c2-03, who: teresa, it: "Buongiorno! Mi chiamo Teresa.",    sv: "God morgon! Jag heter Teresa."}
+      - {id: L001-c2-04, who: axel,   it: "Piacere! Mi chiamo Axel.",         sv: "Trevligt att träffas! Jag heter Axel."}
+      - {id: L001-c2-05, who: teresa, it: "Piacere, Axel.",                   sv: "Trevligt att träffas, Axel."}
+      - {id: L001-c2-06, who: luca,   it: "Ciao, Axel! Mi chiamo Luca. Come stai?", sv: "Hej, Axel! Jag heter Luca. Hur mår du?"}
+      - {id: L001-c2-07, who: axel,   it: "Bene, grazie! E tu?",              sv: "Bra, tack! Och du?"}
+      - {id: L001-c2-08, who: luca,   it: "Bene! Piacere!",                   sv: "Bra! Trevligt att träffas!"}
+      - {id: L001-c2-09, action: {sv: "Tåget till Venedig rullar in. Luca pratar i telefon, så Axel lyfter upp Teresas tunga resväska på tåget.", en: ""}}
+      - {id: L001-c2-10, who: teresa, it: "Grazie, Axel! Ciao!",              sv: "Tack, Axel! Hej då!"}
+      - {id: L001-c2-13, who: axel,   it: "Buongiorno…",                      sv: "God morgon…"}
+      - {id: L001-c2-14, action: {sv: "Teresa skrattar och avbryter honom.", en: ""}}
+      - {id: L001-c2-15, who: teresa, it: "Ciao, Axel!",                      sv: "Hej då, Axel!"}
+      - {id: L001-c2-11, action: {sv: "Ciao? Till honom? Axel ler.", en: ""}}
+      - {id: L001-c2-12, who: axel,   it: "Ciao, Teresa!",                    sv: "Hej då, Teresa!"}
+      - {id: L001-c2-16, action: {sv: "Tåget går. Axel sätter sig på bänken igen och väntar på sitt tåg till Verona.", en: ""}}
+    shows_notes: [n-buongiorno-when]
+
+exercises:
+  - id: L001-e01
+    after: L001-c1
+    type: choice
+    et: 15
+    prompt: {sv: "I kapitel 1: vem säger Teresa ciao till?", en: ""}
+    options:
+      - {it: "Luca", correct: true}
+      - {it: "Axel", approved: false, feedback: {sv: "Till Axel, en främling, säger hon buongiorno.", en: ""}}
+
+  - id: L001-e02
+    after: L001-c1
+    type: gap
+    et: 15
+    it: "Come stai? — Bene, ___! E tu?"
+    context: {sv: "Luca frågar hur mormor mår. Vad svarar hon?", en: ""}
+    options:
+      - {it: "grazie", correct: true}
+      - {it: "buongiorno", approved: false, feedback: {sv: "Buongiorno är en hälsning. Tack heter grazie.", en: ""}}
+      - {it: "ciao", approved: false, feedback: {sv: "Ciao är en hälsning (hej, hej då). Tack heter grazie.", en: ""}}
+
+  - id: L001-e03
+    after: L001-c2
+    type: choice
+    et: 15
+    prompt: {sv: "Du kliver in i en liten butik. En äldre dam står bakom disken. Vad säger du?", en: ""}
+    options:
+      - {it: "Buongiorno, signora!", correct: true}
+      - {it: "Ciao, nonna!", approved: false, feedback: {sv: "Ciao till en äldre främling låter fräckt, och nonna säger man till sin egen mormor eller farmor.", en: ""}}
+      - {it: "Ciao! Come stai?", approved: false, feedback: {sv: "Både ciao och come stai? är du-former, för vänner och familj. Till en främling: buongiorno.", en: ""}}
+    notes: [n-ciao-register]
+
+  - id: L001-e04
+    after: L001-c2
+    type: translate
+    et: 25
+    sv: "Jag heter Teresa. Och du?"
+    it: "Mi chiamo Teresa. E tu?"
+    accept: ["Mi chiamo Teresa, e tu?", "Io mi chiamo Teresa. E tu?"]
+
+  - id: L001-e05
+    after: L001-c2
+    type: dictation
+    et: 25
+    line: L001-c1-11          # "Bene, grazie! E tu?": no ch/ce spellings in the first dictation (SLA review)
+
+  - id: L001-e06
+    after: L001-c2
+    type: translate
+    et: 25
+    sv: "Hej, Luca! Hur mår du?"
+    it: "Ciao, Luca! Come stai?"
+    accept: ["Ciao Luca, come stai?"]
+
+  - id: L001-e07
+    after: L001-c2
+    type: speak
+    mode: repeat              # listen, then say it with the Italian on screen (SLA review); not recall from Swedish
+    fsrs: false               # not a review in L001: a mismatch here mostly reports recogniser errors (SLA review)
+    et: 25
+    sv: "Lyssna och säg efter. Du hälsar på en äldre dam."
+    it: "Buongiorno, signora!"
+    notes: [p-ci-chi]
+
+dessert: d-ciao-schiavo

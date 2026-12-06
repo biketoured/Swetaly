@@ -165,7 +165,8 @@ function lessonPage(r, content, findings) {
   const wordNotes = (L.new_words ?? []).flatMap(id => content.words.get(id)?.notes ?? []);
   if (wordNotes.length) h += '<h3>Word notes</h3>' + wordNotes.map(noteHtml).join('');
   if ((L.grammar ?? []).length + (L.specials ?? []).length + (L.pronunciation ?? []).length) {
-    h += '<h2>Grammar</h2>';
+    const heads = [(L.grammar ?? []).length + (L.specials ?? []).length ? 'Grammar' : '', (L.pronunciation ?? []).length ? 'Pronunciation' : ''].filter(Boolean);
+    h += `<h2>${heads.join(' and ')}</h2>`;
     for (const g of L.grammar ?? []) h += content.grammar.has(g) ? grammarHtml(content.grammar.get(g)) : `<p class="block">Missing grammar point ${esc(g)}</p>`;
     for (const s of L.specials ?? []) h += noteHtml(content.specials.get(s));
     for (const p of L.pronunciation ?? []) h += noteHtml(content.pronunciation.get(p));

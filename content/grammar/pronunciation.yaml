@@ -11,3 +11,16 @@ pronunciation:
       - {it: "casa / cassa", sv: "huset / kassan"}
       - {it: "sono / sonno", sv: "(jag/de) är / sömnen"}
     check: "Teacher/native: in northern Italy (incl. Liguria) the s in casa is often voiced [z], so casa/cassa differ in two ways there."
+
+  - id: p-ci-chi
+    source: "Claude, 2026-12-06 (L001), after the L001 review (teacher, Linnea, Bengt, devil's advocate); needs native check"
+    misleads: [sv]
+    title: {sv: "Uttal: ciao och chiamo", en: ""}
+    sv: "C och g låter mjukt före i och e, som engelskans ch i church och j i John. Står ett obetonat i före a, o eller u hörs det inte: det visar bara det mjuka ljudet. Ciao låter ungefär \"tchao\", buongiorno \"bwon-JOR-no\" (j som i John, inte som i jord). Med h blir c och g hårda: chiamo låter ungefär \"k-jamo\", med ett hårt k (inte kj som i kjol). Svenska tj och dj (tjugo, djur) passar inte här."
+    en: ""
+    examples:
+      - {it: "ciao", sv: "hej (ungefär tchao)"}
+      - {it: "buongiorno", sv: "god morgon (ungefär bwon-JOR-no)"}
+      - {it: "piacere", sv: "trevligt att träffas (ce = tche)"}
+      - {it: "mi chiamo", sv: "jag heter (chi = ki)"}
+    check: "Teacher/native: are the English anchors right for Swedish readers who know some English? The audio carries the real sound."

@@ -62,6 +62,57 @@ words:
     forms: ["buongiorno"]
     sv: "god morgon, goddag"
     en: ""
+    notes:
+      - id: n-buongiorno-when
+        type: contrast
+        misleads: [sv]
+        sv: "Buongiorno säger man hela förmiddagen och ofta långt in på eftermiddagen, både när man kommer och när man går. Senare på dagen: buonasera."
+        en: ""
+
+  # L001 (2026-12-06): ciao, come stai?, e tu?, la nonna, la signora
+  - id: w-ciao
+    it: "ciao"
+    pos: phrase
+    forms: ["ciao"]
+    sv: "hej; hej då"
+    en: ""
+    notes:
+      - id: n-ciao-register
+        type: trap
+        misleads: [sv]
+        sv: "Sedan du-reformen säger vi hej och du till alla. Italienskan har kvar skillnaden: ciao, come stai? och e tu? är du-former, för vänner, familj, barn och jämnåriga. Till en äldre person du inte känner, i en butik eller hos din partners föräldrar första gången: buongiorno. De artiga formerna, come sta? och e Lei?, kommer i nästa lektion. Det är den äldre som erbjuder ciao. Säger hon det först, kan du svara ciao. Ciao betyder både hej och hej då."
+        en: ""
+
+  - id: w-come-stai
+    it: "come stai?"
+    pos: phrase
+    forms: ["come stai"]
+    sv: "hur mår du?"
+    en: ""
+
+  - id: w-e-tu
+    it: "e tu?"
+    pos: phrase
+    forms: ["e tu"]
+    sv: "och du?"
+    en: ""
+    # Taught as a chunk in L001; e (och) and tu (du) are taught as words later.
+
+  - id: w-nonna
+    it: "la nonna"
+    pos: noun
+    gender: f
+    forms: ["nonna"]
+    sv: "mormodern, farmodern; (tilltal) mormor, farmor"
+    en: ""
+
+  - id: w-signora
+    it: "la signora"
+    pos: noun
+    gender: f
+    forms: ["signora"]
+    sv: "damen, frun; (tilltal) artigt till en kvinna, utan namn"
+    en: ""
 
   - id: w-per-favore
     it: "per favore"

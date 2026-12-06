@@ -199,3 +199,22 @@ Append only. Mark superseded entries with **[SUPERSEDED yyyy-mm-dd: reason]** in
   - **The curriculum needs no approval checkpoint.** But its order must be checked against **verifiable sources**, and the logical order (what depends on what) must be right. Spend time on it.
   - **Claude may work on its own from now on.** Never edit files or folders outside `c:\Ego\Hippolangus`. Internet searches are allowed, within reason.
   - So temporary files go to `.scratch/` inside the project (git-ignored), not the system temp folder.
+
+## Lesson workflow and tooling (built 2026-12-06)
+- **The loop** (`docs/lesson-workflow.md`, skill `/lesson-loop`): 1 Claude's idea → 2 Edvard's wishes → 3 draft + checker + 7 reviewers → 4 Edvard answers questions → 5 refined draft → 6 Edvard's feedback → done. One work file per lesson, `content/drafts/L0NN.md` (template `content/templates/lesson-workfile.md`); the lesson itself is `content/lessons/L0NN.yaml`. Never overwrite Edvard's text in a work file (§2, "Svar:", §6).
+- **Reviewers per lesson:** teacher, story editor, SLA researcher, devil's advocate, Linnea, plus personas (2n−1) and (2n) counted round over amira, bengt, elias, johan, jonas, karin, marco, oskar, peter, saga.
+- **Checker** (`npm run check:content`, thresholds in `scripts/checker-config.mjs`): every Italian story word must be new in this lesson, taught earlier, a cognate (`known_words`), a name/number, or one of ≤ 3 side words; anything else blocks. Multiword entries count as one item. Exit 0 = no block, 1 = block, 2 = unreadable file. `npm run pages` builds `build/pages/` (atomic swap); `npm run serve:pages` serves it on 127.0.0.1:8766. `npm test`: 10 tests.
+- **Dependency:** js-yaml 4.3.2, pinned exactly; Node ≥ 22, ES modules.
+
+## Curriculum (built 2026-12-06)
+- `content/curriculum.yaml` is the source of truth; reasons in `docs/curriculum.md`. 100 slots: 70 core (≤ 10 new words, 8 in L1–3; ≤ 1 grammar point) + 30 filler (≤ 3 new words). Budget 784 drilled words.
+- Order verified against 13 course indexes and 8 exam/institute syllabi (`proposals/curriculum-verification.md`); each grammar point lists `requires`, and the checker blocks a point taught before its prerequisites.
+- Aligned with **CILS A1**, the strictest A1 exam (past tense with the right auxiliary + imperative). Open for Edvard to relax.
+- Honest limit: ≈ 13 hours of lessons vs 60–90 classroom hours for A1; claim "A1 grammar and core vocabulary covered", not a certified level.
+- **Word lists:** Kelly's Italian "A1" is only a frequency band (rates *pane* B1); De Mauro's NVdB *fondamentali* is the best filter but all-rights-reserved. Both internal reference only, never committed (legal panel to confirm).
+- **Agent web downloads:** the WebFetch tool saves fetched PDFs automatically under Claude's own project folder in the user profile (outside the repo). Not chosen by us; told to Edvard 2026-12-06.
+
+## Lesson decisions
+- **L001 (2026-12-06):** Edvard kept the idea "Ciao eller buongiorno?" but moved it from a bus stop ("felt Swedish") to **the train station in Vicenza**. Characters Axel (young Swede), Teresa (elderly local), Luca (her grandson) in `content/world/side.yaml`. Dessert: *ciao* < Venetian *s-ciavo* (Vicenza is in Veneto). Lesson: Italian settings over Swedish-feeling ones.
+- **Superseded (2026-12-06):** "Edvard writes the stories, Claude builds the YAML" (2026-12-05 workflow) is replaced by the lesson loop Edvard asked for on 2026-12-06: Claude proposes and drafts, Edvard steers at steps 2, 4 and 6. Edvard can still write a story himself at step 2. (Raised by the devil's advocate in the L001 review.)
+- **L001 review lessons (2026-12-06):** Swedish spelling approximations of Italian sounds mislead (tj = [ɕ], dj = [j], kj = [ɕ]); use English anchors (church, John) and let the audio carry the sound. Register notes must cover all du-forms (ciao, come stai?, e tu?), not just ciao, and say that the older person offers ciao. Speaking in L1–3: listen-and-repeat with the text shown, not an FSRS review (pending Edvard's Q3). Dessert facts: read the primary dictionary (Treccani) before writing dates.

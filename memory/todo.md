@@ -38,7 +38,7 @@ Format: `- [ ] (date added) task — context`. When finished: `- [x] (date added
 
 ## Input needed from Edvard
 - [x] (2026-12-05, done 2026-12-05) **Known-words idea dropped** by Edvard after the panel: all words kept in A1. Per-lesson `known_words` (same spelling as Swedish) replaces it.
-- [ ] (2026-12-05) **Edvard writes the first story** in `content/drafts/` from `content/templates/lesson-builder.md` (example: `content/archive/L001-example/L001-lesson-builder.md`). Claude then builds the YAML lesson around it.
+- [x] (2026-12-05, superseded 2026-12-06 by the lesson loop) **Edvard writes the first story** in `content/drafts/` from `content/templates/lesson-builder.md` (example: `content/archive/L001-example/L001-lesson-builder.md`). Claude then builds the YAML lesson around it.
 - [ ] (2026-12-05) **impara-italiano benchmark (Q15):** Edvard tries it on his own (English interface) and brings his insights to the project.
 - [ ] (2026-12-05) Screenshots of a Frantastique story lesson, if he has access.
 - [ ] (2026-12-05) First batch of cultural excerpts and quotes he likes, with sources.
@@ -52,11 +52,11 @@ Format: `- [ ] (date added) task — context`. When finished: `- [x] (date added
 - [ ] (2026-12-05) Set up the git repository and push it to a private GitHub repo. The local repo was initialised 2026-12-05; the GitHub connection is pending.
 - [x] (2026-12-05, done 2026-12-06) Phone test page `tools/speech-test/` built and run twice on Edvard's OnePlus 12. Results in long memory ("Phone test results"). Open follow-ups: retest persistent storage after the PWA is installed; test speech recognition with a beginner's accent.
 - [ ] (2026-12-05) Hosting and updates (panel N6): HTTPS is needed for the mic. USB port forwarding or a free static host (publishing needs Edvard's OK). New content versions must not break progress.
-- [ ] (2026-12-05) Content file format with permanent IDs (A2), the validation script, and a preview mode (B2).
+- [x] (2026-12-05, done 2026-12-06) Content file format with permanent IDs (A2), the validation script (`npm run check:content`) and a preview (`npm run pages`).
 - [ ] (2026-12-05) Local event log as the master record (A1), persistent storage, and export/import (A3).
 - [ ] (2026-12-05) FSRS library (e.g. ts-fsrs; check license and maintenance), plus a fake clock and simulated learner (A6).
-- [ ] (2026-12-05) Find an A1 Italian word list (≈500 words) and check its license.
-- [ ] (2026-12-05) Draft the list of A1 grammar concepts.
+- [x] (2026-12-05, done 2026-12-06) Find an A1 Italian word list: `proposals/word-lists.md` (Kelly weak, De Mauro best, both internal only; legal check open below).
+- [x] (2026-12-05, done 2026-12-06) Draft the list of A1 grammar concepts: 49 points in `content/curriculum.yaml`.
 - [ ] (2026-12-05) Prototype: a 5-lesson vertical slice end to end (F2), with a checkpoint at lesson 15.
 
 ---
@@ -96,9 +96,27 @@ Format: `- [ ] (date added) task — context`. When finished: `- [x] (date added
 - [ ] (2026-12-05) Paywall, accounts and sync design.
 - [ ] (2026-12-05) **Public-release gate (legal, repo round 2):** license inventory checked on every build, THIRD-PARTY-NOTICES + in-app Licences screen, privacy policy and Google Play Data safety form, in-app "delete all data", Swedish terms of sale with 14-day cancellation, accessibility-law check. A lawyer reviews terms of sale and the excerpt list.
 - [ ] (2026-12-06) **Speaking exercises, two open choices** (decide when they are built): after a recognition mismatch, may the learner self-rate, or only retry? Do speaking results update FSRS at all? Context: architecture §4 "Speaking with speech recognition".
-- [ ] (2026-12-06) **Lesson-authoring workflow (Edvard's big request).** Goal: write lessons 1 → 100 one by one, together. Loop per lesson: (1) Claude proposes a simple idea based on difficulty and earlier lessons → (2) Edvard says what he wants → (3) Claude drafts and asks what it can't solve by search/common sense → (4) Edvard answers → (5) refined draft → (6) Edvard's feedback → done. Lessons 1–10: max ~10 new words each, only basic vocabulary (greetings, per favore, mi piace, andare …) plus a few fun side words; more varied stories (e.g. Pizzeria Sorpresa) after the ~50 core words. Review in a one-page scroll layout like the phone test page. Inspiration allowed from the shared repos (impara-italiano, Anki-Android, hsknest, zmaj, marko). Status: Claude asked Edvard 10 setup questions (2026-12-06); build after answers.
+- [x] (2026-12-06, done 2026-12-06: docs/lesson-workflow.md, /lesson-loop) **Lesson-authoring workflow (Edvard's big request).** Goal: write lessons 1 → 100 one by one, together. Loop per lesson: (1) Claude proposes a simple idea based on difficulty and earlier lessons → (2) Edvard says what he wants → (3) Claude drafts and asks what it can't solve by search/common sense → (4) Edvard answers → (5) refined draft → (6) Edvard's feedback → done. Lessons 1–10: max ~10 new words each, only basic vocabulary (greetings, per favore, mi piace, andare …) plus a few fun side words; more varied stories (e.g. Pizzeria Sorpresa) after the ~50 core words. Review in a one-page scroll layout like the phone test page. Inspiration allowed from the shared repos (impara-italiano, Anki-Android, hsknest, zmaj, marko). Status: Claude asked Edvard 10 setup questions (2026-12-06); build after answers.
 - [x] (2026-12-06, done 2026-12-06) Version C put into L00X and L00X archived (commit ca70c5d).
-- [ ] (2026-12-06) **Edvard: answer step 2 for L001** in `content/drafts/L001.md` §2 (keep, change or replace the idea).
+- [x] (2026-12-06, done 2026-12-06) **Edvard: answer step 2 for L001**: keep the idea, set it at Vicenza train station.
 - [ ] (2026-12-06) **Edvard: reference exam for the A1 claim.** CILS A1 (the strictest: past tense + imperative), CERT.IT or CELI? See `docs/curriculum.md`.
 - [ ] (2026-12-06) **Legal panel: word-list terms.** De Mauro NVdB is all-rights-reserved and Kelly is CC BY-NC-SA. Both are used as internal references only and are never committed or shipped. Confirm this is fine.
 - [ ] (2026-12-06) **Edvard: open questions in the world files** (`content/world/*.yaml`, the `open:` lists): Roger's age/job/village, the students' city, characters for the hotel, road trip and Sicily arcs.
+- [x] (2026-12-06, done 2026-12-06) **L001 step 3 → 4 (Claude):** merge the 7 reviews into `content/drafts/L001.md` §4, write the §5 questions, status → step 4, commit.
+- [x] (2026-12-06, replaced by the Q1–Q3 item below) **Edvard: answer the L001 §5 questions**.
+- [x] (2026-12-06, done 2026-12-06: confirmed, source updated) **Dessert d-ciao-schiavo: read the Treccani entry for "ciao" directly** before status `checked`. So far: Wiktionary, Il Post, a newspaper citing Treccani.
+- [ ] (2026-12-06) **Edvard: push the local commits** (9+ ahead of origin). Also turn off USB debugging on the phone after the tests.
+- [ ] (2026-12-06) **Edvard: answer L001 §5 Q1–Q3** in `content/drafts/L001.md` (Q1 a light thread through L1–9, e.g. Axel travelling in Veneto; Q2 native check of the ending "Ciao, Teresa!"; Q3 speaking in L1–3: listen-and-repeat, no FSRS, self-rating after a mismatch). Then Claude runs step 5.
+- [ ] (2026-12-06) **L002 must teach *come sta?* and *e Lei?*** The L001 note `n-ciao-register` promises it. Also reuse L001's owed words (ciao, buongiorno, mi chiamo, piacere, come stai?, bene, grazie, e tu?) in ≥ 2 of L002–L006.
+- [ ] (2026-12-06) **App requirements from the L001 review** (for the app build):
+  - stop after a chapter and resume later (Amira);
+  - a "can't talk now" button on speaking items, with no penalty (Amira);
+  - a "slower" button on every line (Bengt);
+  - an audio-only replay (Amira);
+  - the learner's own name in speaking (Amira, Linnea);
+  - Swedish glosses no harder to read than the Italian (Bengt);
+  - typed items in L1 do not count toward the production memory (SLA);
+  - lenient spelling or word tiles in early dictation (Linnea);
+  - re-queued exercises keep their `after:` chapter (devil's advocate);
+  - a word root line at the word reveal (Bengt, idea).
+- [ ] (2026-12-06) **Review page readability:** Swedish lines and notes are 15–16 px grey under 18 px Italian (Bengt). Consider the same size and a darker colour in `scripts/build-pages.mjs`.
