@@ -28,6 +28,9 @@ address:
   - {from: bambina, to: axel, form: tu, lesson: L002}
   - {from: papa, to: axel, form: tu, lesson: L003}
   - {from: chiara, to: axel, form: tu, lesson: L003}
+  - {from: nonna, to: axel, form: "tu (vieni, hai fame?)", lesson: L004}
+  - {from: axel, to: nonna, form: "Lei (buongiorno, signora; e Lei?); only Giulia says nonna (L001 rule: nonna is for your own grandmother)", lesson: L004}
+  - {from: giulia, to: axel, form: tu, lesson: L004}
   - {from: axel, to: papa, form: "Lei (come sta?)", lesson: L003}
 running_gags:
   - {id: tedesco, kept: "Edvard 2026-12-06 (L003 §5 q5): keep as decided, once per Axel lesson", sv: "Alla tror att Axel är tysk (sandaler och vita tennissockor). En gång per Axel-lektion; i hans sista lektion gissar någon äntligen \"svedese?\" direkt.", first: L002, by: "story editor, L002 review"}
