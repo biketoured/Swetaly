@@ -1,4 +1,4 @@
-# DRAFT 2026-12-06, written by Claude for L003. Needs native review.
+# DRAFT 2026-12-06, written by Claude for L003; revised after the 7-agent review. Needs native review.
 id: g-non-questions
 level: A1
 title:
@@ -8,30 +8,42 @@ title:
 blocks:
   - id: g-non-questions-rule
     type: rule
-    sv: "Inte = non, och non står alltid före verbet: non capisco (jag förstår inte), non sono tedesco (jag är inte tysk). Frågor har samma ordföljd som påståenden; bara tonen går upp: Sei tedesco. (Du är tysk.) Sei tedesco? (Är du tysk?)"
+    sv: "Inte = non, och non står alltid före verbet: non capisco (jag förstår inte), non sono tedesco (jag är inte tysk), non è papà (det är inte pappa). Frågor har samma ordföljd som påståenden; bara tonen går upp: Sei tedesco. (Du är tysk.) Sei tedesco? (Är du tysk?)"
     en: ""
 
   - id: g-non-questions-words
     type: table
-    verb: "frågeord"
-    persons: ["che cosa?", "chi?", "perché?", "come stai? / come sta?"]
-    forms: ["vad?", "vem?", "varför?", "hur mår du?"]
-    sv_persons: ["", "", "", ""]
+    headers: ["frågeord", "svenska", "exempel"]
+    persons: ["che cosa?", "chi?", "perché?", "come?"]
+    forms: ["vad?", "vem?", "varför? / för att", "hur?"]
+    sv_persons: ["Che cosa? Non capisco!", "Chi è? – È papà! (chi går också om ett husdjur med namn: Chi è? – Bruno!)", "Perché? – Perché sì!", "Come stai? (hur mår du?)"]
 
   - id: n-non-before-verb
     type: contrast
     misleads: [sv]
-    sv: "På svenska kommer \"inte\" efter verbet: jag förstår inte. På italienska kommer non före: non capisco. Säg det högt några gånger, så sitter det."
+    sv: "På svenska kommer \"inte\" efter verbet: jag förstår inte. På italienska kommer non före: non capisco, non sono, non è. Säg det högt några gånger, så sitter det."
     en: ""
 
   - id: n-no-non
     type: trap
     misleads: [sv]
-    sv: "No = nej, non = inte. \"No capisco\" är fel (det är spanska). Rätt: non capisco. Men: Perché no? (Varför inte?) är rätt, eftersom inget verb följer."
+    sv: "No = nej, non = inte. \"No capisco\" är fel, som på spanska. Rätt: non capisco. No står för sig självt, i stället för en hel mening: No! (Nej!) Perché no? (Varför inte?)"
     en: ""
 
   - id: n-question-tone
     type: contrast
     misleads: [sv]
-    sv: "Svenskan byter ordföljd i frågor (Du är tysk → Är du tysk?). Italienskan gör det inte: Sei tedesco? Frågan hörs bara på tonen, som stiger mot slutet."
+    sv: "Svenskan byter ordföljd i frågor (Du är tysk → Är du tysk?). Italienskan gör det inte: È tedesco? Frågan hörs bara på tonen, som stiger mot slutet."
+    en: ""
+
+  - id: n-ch-k
+    type: trap
+    misleads: [sv]
+    sv: "Ch uttalas k, som i L001 (chiamo): che = ke, chi = ki, perché = per-KÉ, Chiara = k-JA-ra (k + ja, inte kj som i kjol). Aldrig tj som i kedja, och inte som engelskt ch."
+    en: ""
+
+  - id: n-cosa-come
+    type: contrast
+    misleads: []
+    sv: "I vardagligt tal hör du ofta bara Cosa? (Vad?) eller Come? (Va? Hur sa?) i stället för Che cosa?. Alla tre är rätt."
     en: ""

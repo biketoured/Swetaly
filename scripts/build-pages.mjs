@@ -90,7 +90,8 @@ function grammarHtml(g) {
   let h = `<h3 id="${esc(g.id)}">${esc(sv(g.title))} <span class="tag">${esc(g.id)}</span></h3>`;
   for (const b of g.blocks ?? []) {
     if (b.type === 'table') {
-      h += `<table><tr><th>person</th><th>${esc(b.verb ?? '')}</th><th>svenska</th></tr>` +
+      // optional `headers` for tables that are not verb tables (e.g. a question-word list)
+      h += `<table><tr>${(b.headers ?? ['person', b.verb ?? '', 'svenska']).map(x => `<th>${esc(x)}</th>`).join('')}</tr>` +
         (b.persons ?? []).map((p, i) => `<tr><td>${esc(p)}</td><td>${esc(b.forms?.[i] ?? b.endings?.[i] ?? '')}</td><td>${esc(b.sv_persons?.[i] ?? '')}</td></tr>`).join('') + '</table>';
     } else if (b.type === 'rule') h += `<p>${esc(sv(b))}</p>`;
     else h += noteHtml(b);
@@ -145,7 +146,10 @@ function lessonPage(r, content, findings) {
   const nBlock = fs.filter(f => f.level === 'block').length, nWarn = fs.filter(f => f.level === 'warn').length;
   const newForms = new Set((L.new_words ?? []).flatMap(id => content.words.get(id)?.forms ?? []));
   const sideForms = new Map((L.side_words ?? []).flatMap(id => (content.words.get(id)?.forms ?? []).map(f => [f, content.words.get(id).sv])));
-  const who = id => content.characters.get(id)?.name ?? id;
+  // unnamed roles get a Swedish label (Linnea, L003 review); they are not added to the world file,
+  // because a character name like "bambina" would then count as a name token in every story
+  const roles = { bambina: 'Flickan', papa: 'Pappan', mamma: 'Mamman' };
+  const who = id => content.characters.get(id)?.name ?? roles[id] ?? id;
   const wordRow = id => { const w = content.words.get(id); return `<tr><td><b>${esc(w?.it ?? id)}</b></td><td>${esc(w?.sv ?? '?')}</td><td class="meta small">${esc(w?.pos ?? '')}${w?.gender ? ' ' + esc(w.gender) : ''}</td></tr>`; };
   let h = `<h1>${esc(L.id)} · ${esc(sv(L.theme) || L.title || '')}</h1>
 <p class="meta">${esc(L.kind ?? 'core')}${L.arc ? ' · ' + esc(L.arc) : ''} · ${esc(L.level ?? '')} · status: ${esc(L.status ?? 'draft')} · ${r.counts.total} Italian words · new ${r.newWords.length} · coverage after the lesson ${(r.reread * 100).toFixed(0)}%</p>

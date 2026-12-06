@@ -1,4 +1,4 @@
-# L003: Non capisco! DRAFT by Claude (2026-12-06), step 3 of the lesson loop.
+# L003: Non capisco! DRAFT by Claude (2026-12-06), step 3 of the lesson loop; revised after the 7-agent review (§4).
 # Work file: content/drafts/L003.md. Edvard's wishes: the vineyard and harvest; "passare del tempo", "aiutare";
 # a note on perché (question and answer); dessert title "Un nome tedesco per un vino italiano?".
 # All Italian needs a native check before status: checked.
@@ -18,7 +18,7 @@ scene:
   en: ""
 grammar: [g-non-questions]
 specials: []
-pronunciation: []
+pronunciation: []                 # ch = k is a note in g-non-questions (n-ch-k)
 
 new_words:     # 6 items (slot max 8)
   [w-non, w-capire, w-che-cosa, w-chi, w-perche, w-vino]
@@ -33,53 +33,60 @@ chapters:
       - {id: L003-c1-01, who: axel,    it: "Che cosa? Non capisco!",        sv: "Vad? Jag förstår inte!"}
       - {id: L003-c1-02, action: {sv: "Mamman skrattar och börjar om, långsamt.", en: ""}}
       - {id: L003-c1-03, who: chiara,  it: "Mi chiamo Chiara. E tu?",       sv: "Jag heter Chiara. Och du?"}
-      - {id: L003-c1-04, who: axel,    it: "Axel. Sono svedese. Umeå!",     sv: "Axel. Jag är svensk. Umeå!"}
+      - {id: L003-c1-04, who: axel,    it: "Axel. Piacere! Sono svedese. Umeå!", sv: "Axel. Trevligt att träffas! Jag är svensk. Umeå!"}
       - {id: L003-c1-05, who: chiara,  it: "Che cosa?",                     sv: "Vad?"}
-      - {id: L003-c1-06, action: {sv: "Axel säger det igen, långsamt. Ingen förstår.", en: ""}}
+      - {id: L003-c1-06, action: {sv: "Axel säger det igen, långsamt: U-me-å. Chiara försöker. Det blir något helt annat.", en: ""}}
       - {id: L003-c1-07, who: bambina, it: "Non capisco!",                  sv: "Jag förstår inte!"}
       - {id: L003-c1-08, action: {sv: "Alla skrattar. Chiara visar en bild på telefonen: en man och en stor hund mitt i en vinodling.", en: ""}}
       - {id: L003-c1-09, who: axel,    it: "Chi è?",                        sv: "Vem är det?"}
       - {id: L003-c1-10, who: bambina, it: "È papà!",                       sv: "Det är pappa!"}
-      - {id: L003-c1-16, action: {sv: "Axel pekar på hunden.", en: ""}}
-      - {id: L003-c1-11, who: axel,    it: "Chi è?",                        sv: "Vem är det?"}
-      - {id: L003-c1-12, who: bambina, it: "Bruno!",                        sv: "Bruno! (hunden)"}
-      - {id: L003-c1-13, who: chiara,  it: "Papà produce vino.",            sv: "Pappa gör vin."}
-      - {id: L003-c1-14, who: axel,    it: "Vino? Vino italiano?",            sv: "Vin? Italienskt vin?"}
-      - {id: L003-c1-15, who: bambina, it: "Sì! Vino italiano!",              sv: "Ja! Italienskt vin!"}
-    shows_notes: [n-non-before-verb, n-question-tone]
+      - {id: L003-c1-16, action: {sv: "Axel pekar på hunden och ler.", en: ""}}
+      - {id: L003-c1-11, who: axel,    it: "Chi è? Papà?",                  sv: "Vem är det? Pappa?"}
+      - {id: L003-c1-12, who: bambina, it: "No! Non è papà! È Bruno!",      sv: "Nej! Det är inte pappa! Det är Bruno! (hunden)"}
+      - {id: L003-c1-13, who: chiara,  it: "Papà produce vino.",            sv: "Pappa producerar vin."}
+      - {id: L003-c1-14, who: axel,    it: "Vino? Vino italiano?",          sv: "Vin? Italienskt vin?"}
+      - {id: L003-c1-15, who: bambina, it: "Sì! Vino italiano!",            sv: "Ja! Italienskt vin!"}
+    shows_notes: [n-non-before-verb, n-ch-k, n-cosa-come]
 
   - id: L003-c2
     title: {sv: "Perché? Perché sì!", en: ""}
-    et: 100
+    et: 110
     lines:
       - {id: L003-c2-01, who: bambina, it: "Vendemmia!",                    sv: "Vinskörd!"}
       - {id: L003-c2-02, who: axel,    it: "Che cosa?",                     sv: "Vad?"}
       - {id: L003-c2-03, action: {sv: "Flickan låtsas klippa av druvklasar och äta dem, en i taget.", en: ""}}
-      - {id: L003-c2-04, who: chiara,  it: "Aiutare papà… passare del tempo… sì?", sv: "Hjälpa pappa… stanna ett tag… ja?"}
+      - {id: L003-c2-04, who: chiara,  it: "Aiutare papà… passare del tempo… sì?", sv: "Hjälpa pappa… tillbringa lite tid… ja?"}
+      - {id: L003-c2-17, action: {sv: "Axel förstår ungefär: de vill att han hjälper till med skörden och stannar ett tag. Han, en främling i tennissockor?", en: ""}}
       - {id: L003-c2-05, who: axel,    it: "Perché?",                       sv: "Varför?"}
-      - {id: L003-c2-06, who: bambina, it: "Perché sì!",                    sv: "Därför!"}
+      - {id: L003-c2-06, who: bambina, it: "Perché sì!",                    sv: "Därför! (ordagrant: för att ja)"}
       - {id: L003-c2-07, who: axel,    it: "Non capisco… No, no, grazie!",  sv: "Jag förstår inte… Nej, nej, tack!"}
       - {id: L003-c2-08, who: chiara,  it: "Perché no?",                    sv: "Varför inte?"}
-      - {id: L003-c2-09, action: {sv: "Axel tänker: inga tåg, ingen säng, inga pengar till hotell. Men flickan har redan tagit hans ryggsäck och springer mot bilen.", en: ""}}
-      - {id: L003-c2-10, action: {sv: "En timme senare står Axel i sandaler och vita tennissockor mitt i en vinodling. En stor man och en stor hund kommer emot honom.", en: ""}}
+      - {id: L003-c2-18, who: axel,    it: "Perché… non capisco!",          sv: "För att… jag förstår inte!"}
+      - {id: L003-c2-09, action: {sv: "Chiara skrattar och visar bilden igen: vinodlingen, solen, Bruno. Axel tänker. Formel 1-loppet han ska se är först om två veckor, och fram till dess har han inga planer alls.", en: ""}}
+      - {id: L003-c2-19, who: axel,    it: "Sì… perché no!",                sv: "Ja… varför inte!"}
+      - {id: L003-c2-20, action: {sv: "Flickan har redan tagit hans ryggsäck och springer mot bilen. Längre bort på perrongen lyfter Giorgio på hatten.", en: ""}}
+      - {id: L003-c2-21, who: giorgio, it: "Ciao, Axel!",                   sv: "Hej då, Axel!"}
+      - {id: L003-c2-10, action: {sv: "En timme senare, en het dag i slutet av augusti, står Axel i sandaler och vita tennissockor mitt i en vinodling. En stor man och en stor hund kommer emot honom.", en: ""}}
       - {id: L003-c2-11, who: axel,    it: "Buongiorno! Come sta?",         sv: "God morgon! Hur mår du? (artigt)"}
       - {id: L003-c2-12, who: papa,    it: "Bene, grazie! E tu?",           sv: "Bra, tack! Och du?"}
-      - {id: L003-c2-15, who: axel,    it: "Bene!",                         sv: "Bra!"}
+      - {id: L003-c2-15, who: axel,    it: "Bene, grazie!",                 sv: "Bra, tack!"}
       - {id: L003-c2-16, who: papa,    it: "Chiara, chi è? È tedesco?",     sv: "Chiara, vem är det? Är han tysk?"}
-      - {id: L003-c2-13, who: bambina, it: "No, papà! È svedese!",          sv: "Nej, pappa! Han är svensk!"}
+      - {id: L003-c2-13, who: axel,    it: "No! Non sono tedesco! Sono svedese!", sv: "Nej! Jag är inte tysk! Jag är svensk!"}
+      - {id: L003-c2-22, who: bambina, it: "Umeå!",                         sv: "Umeå!"}
+      - {id: L003-c2-23, who: papa,    it: "Che cosa?",                     sv: "Vad?"}
       - {id: L003-c2-14, action: {sv: "Bruno nosar på tennissockorna. Axels enda dag i Italien har blivit en vinskörd.", en: ""}}
-    shows_notes: [n-perche, n-no-non]
+    shows_notes: [n-perche, n-no-non, n-question-tone]
 
 exercises:
   - id: L003-e01
     after: L003-c1
     type: choice
     et: 15
-    prompt: {sv: "Axel förstår inte. Vad säger han?", en: ""}
+    prompt: {sv: "Flickan säger att hunden inte är pappa. Vad säger hon?", en: ""}
     options:
-      - {it: "Non capisco!", correct: true}
-      - {it: "Capisco non!", approved: false, feedback: {sv: "Non står före verbet: non capisco.", en: ""}}
-      - {it: "No capisco!", approved: false, feedback: {sv: "No = nej. Inte = non: non capisco.", en: ""}}
+      - {it: "Non è papà!", correct: true}
+      - {it: "È non papà!", approved: false, feedback: {sv: "Non står före verbet: non è.", en: ""}}
+      - {it: "No è papà!", approved: false, feedback: {sv: "No = nej. Inte = non: non è papà.", en: ""}}
     notes: [n-non-before-verb]
 
   - id: L003-e02
@@ -97,24 +104,22 @@ exercises:
     after: L003-c2
     type: gap
     et: 15
-    it: "Perché? — ___ sì!"
-    context: {sv: "Flickan svarar Axel.", en: ""}
+    it: "No, ___ sono italiano."
+    context: {sv: "Någon frågar om du är italienare. Det är du inte.", en: ""}
     options:
-      - {it: "Perché", correct: true}
-      - {it: "Che cosa", approved: false, feedback: {sv: "Svaret använder samma ord som frågan: Perché? – Perché sì!", en: ""}}
-      - {it: "Chi", approved: false, feedback: {sv: "Chi = vem.", en: ""}}
-    notes: [n-perche]
+      - {it: "non", correct: true}
+      - {it: "no", approved: false, feedback: {sv: "No = nej och står för sig själv. Före ett verb säger man non: non sono.", en: ""}}
+    notes: [n-no-non]
 
   - id: L003-e04
     after: L003-c2
     type: translate
     et: 20
-    sv: "Jag förstår inte."
-    it: "Non capisco."
-    accept: ["Io non capisco."]
+    sv: "Varför inte?"
+    it: "Perché no?"
     common_errors:
-      - {it: "No capisco.", feedback: {sv: "No = nej. Inte = non.", en: ""}, notes: [n-no-non]}
-      - {it: "Capisco non.", feedback: {sv: "Non står före verbet.", en: ""}, notes: [n-non-before-verb]}
+      - {it: "Perché non?", feedback: {sv: "Inget verb följer, så det blir no: perché no?", en: ""}, notes: [n-no-non]}
+      - {it: "Perche no?", result: accent-mild, feedback: {sv: "Med accent: perché (é som i idé).", en: ""}, notes: [n-perche]}
 
   - id: L003-e05
     after: L003-c2
@@ -125,6 +130,7 @@ exercises:
     accept: ["Io non sono tedesco.", "Non sono tedesca."]
     common_errors:
       - {it: "Sono non tedesco.", feedback: {sv: "Non står före verbet: non sono.", en: ""}, notes: [n-non-before-verb]}
+      - {it: "No sono tedesco.", feedback: {sv: "No = nej. Inte = non: non sono.", en: ""}, notes: [n-no-non]}
 
   - id: L003-e06
     after: L003-c2
@@ -133,7 +139,8 @@ exercises:
     sv: "Vem är det?"
     it: "Chi è?"
     common_errors:
-      - {it: "Chi e?", result: accent-mild, feedback: {sv: "Med accent: è = är.", en: ""}, notes: [n-e-accent]}
+      - {it: "Chi e?", feedback: {sv: "Utan accent betyder e och. Är = è.", en: ""}, notes: [n-e-accent]}
+      - {it: "Chi é?", result: accent-mild, feedback: {sv: "Accenten lutar åt andra hållet: è, inte é som i idé.", en: ""}, notes: [n-e-accent]}
 
   - id: L003-e07
     after: L003-c2
@@ -147,7 +154,7 @@ exercises:
     mode: repeat              # L1–5: listen and repeat, text shown (Edvard, 2026-12-06)
     fsrs: false
     et: 20
-    sv: "Lyssna och säg efter. Du förstår ingenting."
-    it: "Che cosa? Non capisco!"
+    sv: "Lyssna och säg efter. Du rättar pappan."
+    it: "No! Non sono tedesco! Sono svedese!"
 
 dessert: d-soave-svevi

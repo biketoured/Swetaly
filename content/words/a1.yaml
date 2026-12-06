@@ -279,7 +279,7 @@ words:
     it: "capire"
     pos: verb
     conj: isc
-    sv: "att förstå"
+    sv: "att förstå (capisco = jag förstår)"
     en: ""
     # L003 teaches the form capisco (non capisco); the -isc pattern comes later.
 
@@ -307,7 +307,7 @@ words:
       - id: n-perche
         type: contrast
         misleads: [sv]
-        sv: "Perché betyder både varför och för att: Perché? – Perché sì! (Varför? – Därför!) Det är samma ord i frågan och i svaret, bara tonen skiljer. Accenten lutar åt höger, é, till skillnad från è (är)."
+        sv: "Perché betyder både varför och för att: Perché? – Perché non capisco! (Varför? – För att jag inte förstår!) Barnens svar: Perché sì! (Därför!, ordagrant: för att ja). Samma ord i frågan och i svaret; bara tonen skiljer. Accenten är é som i idé, inte è (är), och betoningen ligger sist: per-KÉ."
         en: ""
 
   - id: w-vino
@@ -352,5 +352,5 @@ words:
     it: "passare del tempo"
     pos: phrase
     forms: ["passare del tempo"]
-    sv: "tillbringa lite tid, stanna ett tag"
+    sv: "tillbringa lite tid"
     en: ""
