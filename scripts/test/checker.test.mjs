@@ -93,6 +93,13 @@ test('curriculum order: correct order passes', () => {
   assert.deepEqual(checkCurriculum(content).filter(f => f.level !== 'report'), []);
 });
 
+test('linkLine on the real dictionary: an elided word splits before multiword matching', () => {
+  const c = loadContent(join(here, '..', '..'));
+  assert.deepEqual(linkLine("Che cos'è?", c.index).map(i => i.text), ["che cos'", 'è']);
+  assert.deepEqual(linkLine("C'è un coniglio!", c.index).map(i => i.text), ["c'è un coniglio"]);
+  assert.deepEqual(linkLine("L'acqua!", c.index).map(i => i.text), ["l'", 'acqua']);
+});
+
 test('the real curriculum: 100 slots, 70 core + 30 filler, logical order intact', () => {
   const c = loadContent(join(here, '..', '..'));
   const out = checkCurriculum(c);

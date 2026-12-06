@@ -10,17 +10,17 @@ _Last updated: 2026-12-06 (evening)_
 - **L003 "Non capisco!" is done** (2026-12-06). 0 block, 3 warn kept (all from "Ho tempo!"); 79 words; coverage 94.9%. YAML stays status: draft until the native check.
 - **Procedure review done (2026-12-06):** 6 panel members; merged into `proposals/procedure-review-2026-12-06.md` with decisions D1–D9 waiting for Edvard (D1 = pause after L005 for the 2-week test). Fixed now: accent grading back to the decided rule (L002-e06, L003-e06), the n-no-non wording, and side.yaml's answered questions.
 - **L004 "Ho fame!" is done** (2026-12-06, "Yes, L004 done"). His step-6 edit "E Giulia? Lei ha fame!" made bare *e* a side word: 0 block, 1 warn kept (4 side words); 80 words; coverage 95.0%. Numbers 0–20 moved to L008 (bar, prices).
-- **L005 is at step 2** (`content/drafts/L005.md`): Edvard's plan quoted (the dinner, then a backpacker on a hiking trail through the vineyard toward Verona). Backpacker: a German man in his fifties living in Livigno; Edvard wrote "Swiss alps", but Livigno is in Italy, so asked which he means. Via Postumia checked (the modern route runs Vicenza – Lonigo – Zevio – Verona). Open: how many Axel lessons remain.
+- **L005 "Basta, grazie!" is at step 4** (2026-12-06): 7 reviews merged in §4, most fixes made (e05, the hiker's route, exercises, "Che cos'è?" via a checker fix, n-basta, new note n-article-address). Checker 0 block, 0 warn, 80 words; tests 12/12. Waiting for Edvard's answers to §5 q1–q5. After L005: D1–D9 (Edvard postponed them to this point).
 - **Procedure decisions D1–D9 wait until after L005** (Edvard: "Let's do L004 and L005 before evaluating. Keep these decision questions for that point").
 - **Untracked, not mine:** `proposals/phone-test-readiness-2026-12-06.md` (another session; its to-do item is line 49). Left uncommitted for Edvard.
-- **Unpushed:** 26 commits ahead of origin after this commit. Edvard pushes himself.
+- **Unpushed:** 28 commits ahead of origin once the L005 step-4 commit is made. Edvard pushes himself.
 
 ## Recent sessions
 - 2026-12-05: vision, scoping, the panel (21 agents), repo reviews (approvals G1–G21, Q6–Q16 recorded), v1 scope, archived example L001.
 - 2026-12-06: the phone test (speech recognition is matched strictly; .txt backups), Pizzeria Sorpresa archived, the lesson workflow, the curriculum, L001 and L002 done, L003 drafted, reviewed and at step 4.
 
 ## Open, waiting for Edvard (details in todo.md)
-- Livigno (Italy, or a Swiss town?) before the L005 draft. D1–D9 after L005.
+- L005 §5 q1–q5; then D1–D9 in proposals/procedure-review-2026-12-06.md. D1–D9 after L005.
 - The reference exam for the A1 claim (CILS recommended).
 - The world-file `open:` questions (needed by about L011).
 - Older items: repo-review approvals R1–R11/Q1–Q5, the remaining panel sections 3–5, Swetaly vs Hippolangus, palette roles, go/stop criteria.

@@ -36,46 +36,48 @@ chapters:
       - {id: L005-c1-02, who: papa,    it: "Il vino!",                     sv: "Vinet!"}
       - {id: L005-c1-03, who: giulia,  it: "Il pane!",                     sv: "Brödet!"}
       - {id: L005-c1-04, who: chiara,  it: "L'acqua!",                     sv: "Vattnet!"}
-      - {id: L005-c1-05, who: nonna,   it: "La pasta! Il ragù!",           sv: "Pastan! Ragùn!"}
-      - {id: L005-c1-06, action: {sv: "Nonnan har kokat ragùn sedan i morse. Axel pekar under bordet, där Bruno ligger med nosen mot hans fötter.", en: ""}}
+      - {id: L005-c1-05, who: nonna,   it: "La pasta! Il ragù!",           sv: "Pastan! Ragun!"}
+      - {id: L005-c1-06, action: {sv: "Nonnan har kokat ragun sedan i morse. Axel pekar under bordet, där Bruno ligger med nosen mot hans fötter.", en: ""}}
       - {id: L005-c1-07, who: axel,    it: "Il cane?",                     sv: "Hunden?"}
       - {id: L005-c1-08, who: giulia,  it: "Il cane ha fame!",             sv: "Hunden är hungrig!"}
       - {id: L005-c1-09, action: {sv: "Hon smugglar ner lite pasta till Bruno. Mittemot sitter Paola och tittar länge på Axels vita tennissockor.", en: ""}}
       - {id: L005-c1-10, who: paola,   it: "È tedesco?",                   sv: "Är han tysk?"}
       - {id: L005-c1-11, who: tutti,   it: "No! È svedese!",               sv: "Nej! Han är svensk!"}
       - {id: L005-c1-12, action: {sv: "Nonnan fyller Axels glas. För tredje gången.", en: ""}}
-      - {id: L005-c1-13, who: axel,    it: "Basta, grazie, signora!",      sv: "Det räcker, tack! (artigt)"}
+      - {id: L005-c1-13, who: axel,    it: "Basta, grazie, signora!",      sv: "Det räcker, tack, signora! (artigt)"}
       - {id: L005-c1-14, who: nonna,   it: "Signora? Io sono la nonna!",   sv: "Signora? Jag är ju nonna!"}
-      - {id: L005-c1-15, action: {sv: "Hon fyller på ändå. Sedan ställer Chiara en stor tiramisù på bordet.", en: ""}}
-      - {id: L005-c1-16, who: chiara,  it: "Taglia il tiramisù!",          sv: "Skär tiramisùn!"}
+      - {id: L005-c1-15, action: {sv: "Axel vet inte vad han ska säga. Hon fyller på ändå. Sedan ställer Chiara en stor tiramisù på bordet.", en: ""}}
+      - {id: L005-c1-16, who: chiara,  it: "Taglia il tiramisù!",          sv: "Skär tiramisun!"}
       - {id: L005-c1-17, who: axel,    it: "Il coltello?",                 sv: "Kniven?"}
       - {id: L005-c1-18, who: giulia,  it: "Il coltello! La forchetta!",   sv: "Kniven! Gaffeln!"}
-      - {id: L005-c1-19, action: {sv: "Axel skär en liten, försiktig bit. Nonnan skakar på huvudet.", en: ""}}
-      - {id: L005-c1-20, who: nonna,   it: "Taglia! Taglia!",              sv: "Skär! Skär! (en större bit)"}
+      - {id: L005-c1-19, action: {sv: "Axel skär en liten, försiktig bit. Nonnan skakar på huvudet och visar med händerna: en mycket större bit.", en: ""}}
+      - {id: L005-c1-20, who: nonna,   it: "Taglia! Taglia!",              sv: "Skär, skär!"}
       - {id: L005-c1-21, action: {sv: "Nonnon äter sin bit med fingrarna.", en: ""}}
       - {id: L005-c1-22, who: giulia,  it: "Nonno! La forchetta!",         sv: "Morfar! Gaffeln!"}
       - {id: L005-c1-23, action: {sv: "Nonnon låtsas inte höra. Han går till ett skåp och kommer tillbaka med en konstig manick av glas.", en: ""}}
-      - {id: L005-c1-24, who: axel,    it: "Che cosa?",                    sv: "Vad?"}
+      - {id: L005-c1-24, who: axel,    it: "Che cos'è?",                   sv: "Vad är det?"}
       - {id: L005-c1-25, who: giulia,  it: "La grappa! Nonno, no!",        sv: "Grappan! Morfar, nej!"}
-      - {id: L005-c1-26, who: nonno,   it: "Axel! Hai sete?",              sv: "Axel! Är du törstig?"}
-      - {id: L005-c1-27, who: axel,    it: "Basta! Non ho sete!",          sv: "Det räcker! Jag är inte törstig!"}
+      - {id: L005-c1-26, who: nonno,   it: "Hai sete?",                    sv: "Är du törstig?"}
+      - {id: L005-c1-27, who: axel,    it: "Basta, grazie! Non ho sete!",  sv: "Det räcker, tack! Jag är inte törstig!"}
       - {id: L005-c1-28, who: tutti,   it: "Perché no?",                   sv: "Varför inte?"}
       - {id: L005-c1-29, action: {sv: "Det är det sista Axel minns av kvällen.", en: ""}}
-    shows_notes: [n-article-front, n-e-ending, n-basta]
+    shows_notes: [n-article-front, n-e-ending, n-basta, n-article-address]
 
   - id: L005-c2
     title: {sv: "Ciao, nonna!", en: ""}
     et: 100
     lines:
-      - {id: L005-c2-01, action: {sv: "Nästa morgon vaknar Axel i en solstol på terrassen, med en filt över sig och ett dunkande huvud. På stigen mellan raderna kommer en man i femtioårsåldern gående, med stor ryggsäck och vandringskängor.", en: ""}}
+      - {id: L005-c2-01, action: {sv: "Nästa morgon vaknar Axel i en solstol på terrassen. Han har en filt över sig och ett dunkande huvud.", en: ""}}
+      - {id: L005-c2-15, action: {sv: "På stigen mellan raderna kommer en man i femtioårsåldern gående, med stor ryggsäck, kängor och ullstrumpor.", en: ""}}
       - {id: L005-c2-02, who: escursionista, it: "Buongiorno! Sei italiano?", sv: "God morgon! Är du italienare?"}
-      - {id: L005-c2-03, who: axel,    it: "No, sono svedese. E Lei?",     sv: "Nej, jag är svensk. Och du? (artigt)"}
+      - {id: L005-c2-16, action: {sv: "Italiano? Det har ingen frågat förut.", en: ""}}
+      - {id: L005-c2-03, who: axel,    it: "Sono svedese. E Lei?",         sv: "Jag är svensk. Och du? (artigt: Axel är yngre)"}
       - {id: L005-c2-04, who: escursionista, it: "Tedesco!",                sv: "Tysk!"}
-      - {id: L005-c2-05, action: {sv: "Från köksfönstret hörs Giulias skratt.", en: ""}}
+      - {id: L005-c2-05, action: {sv: "Giulia tittar ut genom köksfönstret: först på mannens kängor och ullstrumpor, sedan på Axels vita tennissockor. Hon skrattar.", en: ""}}
       - {id: L005-c2-06, who: giulia,  it: "Lui è tedesco!",               sv: "Han är tysk!"}
-      - {id: L005-c2-07, action: {sv: "Mannen bor i Livigno, uppe i Alperna, och går hela vägen till fots. Han pekar längs stigen.", en: ""}}
+      - {id: L005-c2-07, action: {sv: "Mannen har gått i tio dagar från Adriatiska havet, längs en gammal romersk väg, och ska sedan hem till Livigno i Alperna. Han pekar västerut längs stigen.", en: ""}}
       - {id: L005-c2-08, who: escursionista, it: "Verona. Vieni?",         sv: "Verona. Kommer du med?"}
-      - {id: L005-c2-09, action: {sv: "Verona! Dit skulle Axel från början. Han tittar upp mot huset. Nonnan står redan i dörren, med en påse.", en: ""}}
+      - {id: L005-c2-09, action: {sv: "Verona! Dit skulle Axel från början. Giulia kommer springande med hans ryggsäck och vill inte släppa den. Nonnan står i dörren, med en påse.", en: ""}}
       - {id: L005-c2-10, who: nonna,   it: "Il pane! L'acqua! Il vino!",   sv: "Brödet! Vattnet! Vinet!"}
       - {id: L005-c2-11, action: {sv: "Hon kramar honom länge.", en: ""}}
       - {id: L005-c2-12, who: nonna,   it: "Ciao, Axel!",                  sv: "Hej då, Axel!"}
@@ -84,81 +86,38 @@ chapters:
     shows_notes: [n-en-ett]
 
 exercises:
+  # Order: article items spread out and two of them after c2 (SLA, Peter); answers are new sentences except the dictation and the speak item.
   - id: L005-e01
     after: L005-c1
     type: gap
     et: 15
-    it: "___ cane ha fame."
-    context: {sv: "Giulia pratar om Bruno.", en: ""}
+    it: "___ cane ha sete."
+    context: {sv: "Bruno har sprungit efter en kanin hela dagen.", en: ""}
     options:
       - {it: "Il", correct: true}
       - {it: "La", approved: false, feedback: {sv: "Cane är maskulint: il cane. Ord på -e kan vara båda, så lär dig artikeln med ordet.", en: ""}}
       - {it: "L'", approved: false, feedback: {sv: "L' används bara före vokal: l'acqua. Cane börjar på c: il cane.", en: ""}}
     notes: [n-e-ending]
 
-  - id: L005-e02
-    after: L005-c1
-    type: choice
-    et: 15
-    prompt: {sv: "Du vill ha vattnet. Vad heter det?", en: ""}
-    options:
-      - {it: "l'acqua", correct: true}
-      - {it: "la acqua", approved: false, feedback: {sv: "Före vokal blir la till l': l'acqua.", en: ""}}
-      - {it: "il acqua", approved: false, feedback: {sv: "Acqua är feminint, och före vokal blir artikeln l': l'acqua.", en: ""}}
-
-  - id: L005-e03
-    after: L005-c1
-    type: gap
-    et: 15
-    it: "Nonno! ___ forchetta!"
-    context: {sv: "Giulia vill att morfar äter med gaffel.", en: ""}
-    options:
-      - {it: "La", correct: true}
-      - {it: "Il", approved: false, feedback: {sv: "Forchetta slutar på -a och är feminint: la forchetta.", en: ""}}
-      - {it: "L'", approved: false, feedback: {sv: "L' bara före vokal. Forchetta börjar på f: la forchetta.", en: ""}}
-
-  - id: L005-e04
-    after: L005-c1
-    type: gap
-    et: 15
-    it: "Axel! ___ coltello! Taglia il pane!"
-    context: {sv: "Chiara räcker Axel kniven.", en: ""}
-    options:
-      - {it: "Il", correct: true}
-      - {it: "La", approved: false, feedback: {sv: "Coltello slutar på -o och är maskulint: il coltello.", en: ""}}
-      - {it: "L'", approved: false, feedback: {sv: "L' bara före vokal. Coltello börjar på c: il coltello.", en: ""}}
-
   - id: L005-e05
     after: L005-c1
     type: choice
     et: 20
-    prompt: {sv: "Nonnan fyller ditt glas för fjärde gången. Säg artigt att det räcker.", en: ""}
+    prompt: {sv: "Du äter på en trattoria i Verona. Servitrisen, en äldre dam du aldrig har träffat, fyller på ditt glas. Säg artigt att det räcker.", en: ""}
     options:
       - {it: "Basta, grazie, signora!", correct: true}
-      - {it: "Basta, grazie, nonna!", approved: false, feedback: {sv: "Nonna säger man till sin egen mormor eller farmor, tills hon själv ber dig om det.", en: ""}}
-      - {it: "Ciao, signora!", approved: false, feedback: {sv: "Ciao är hej eller hej då, och passar inte med signora (L001). Det räcker = basta.", en: ""}}
+      - {it: "Basta, grazie, nonna!", approved: false, feedback: {sv: "Nonna säger man till sin egen mormor eller farmor, eller när hon själv ber om det, som nonnan på vingården. Till en främling: signora.", en: ""}}
+      - {it: "Ciao, signora!", approved: false, feedback: {sv: "Ciao är hej eller hej då och passar inte med signora (L001). Det räcker = basta, grazie.", en: ""}}
 
-  - id: L005-e06
+  - id: L005-e03
     after: L005-c1
-    type: translate
-    et: 25
-    sv: "Hunden är hungrig."
-    it: "Il cane ha fame."
-    common_errors:
-      - {it: "Cane ha fame.", feedback: {sv: "Svenskan sätter artikeln i slutet (hunden). Italienskan sätter den före: il cane.", en: ""}, notes: [n-article-front]}
-      - {it: "Il cane è fame.", feedback: {sv: "Hunger har man: il cane ha fame (L004).", en: ""}, notes: [n-avere-states]}
-      - {it: "La cane ha fame.", feedback: {sv: "Cane är maskulint: il cane.", en: ""}, notes: [n-e-ending]}
-      - {it: "Il cane a fame.", result: typo, feedback: {sv: "Med h: ha (har). H:et hörs inte, men det skrivs.", en: ""}, notes: [n-h-silent]}
-
-  - id: L005-e07
-    after: L005-c1
-    type: translate
-    et: 20
-    sv: "Det räcker, tack! (till någon som fyller på ditt glas)"
-    it: "Basta, grazie!"
-    accept: ["Basta, grazie, signora!", "No, grazie, basta!", "Grazie, basta!"]
-    common_errors:
-      - {it: "Basta, per favore!", feedback: {sv: "Per favore när du ber om något, grazie när du tackar. Här tackar du nej: basta, grazie.", en: ""}, notes: [n-tack]}
+    type: choice
+    et: 15
+    prompt: {sv: "Chiara räcker dig kniven och gaffeln. Vilket är rätt?", en: ""}
+    options:
+      - {it: "il coltello, la forchetta", correct: true}
+      - {it: "la coltello, il forchetta", approved: false, feedback: {sv: "Tvärtom: coltello slutar på -o (il), forchetta på -a (la).", en: ""}}
+      - {it: "il coltello, il forchetta", approved: false, feedback: {sv: "Forchetta slutar på -a och är feminint: la forchetta.", en: ""}}
 
   - id: L005-e08
     after: L005-c1
@@ -168,15 +127,59 @@ exercises:
     common_errors:
       - {it: "Signora? Io sono la nona!", result: typo, feedback: {sv: "Dubbelt n: nonna (mormor). Nona betyder den nionde. Hör hur n:et hålls kvar i nonna.", en: ""}}
 
+  - id: L005-e06
+    after: L005-c1
+    type: translate
+    et: 25
+    sv: "Morfar är törstig. (du berättar om honom)"
+    it: "Il nonno ha sete."
+    common_errors:
+      - {it: "Nonno ha sete.", feedback: {sv: "När du talar om honom behövs artikeln: il nonno. Bara när du talar till honom säger du Nonno!", en: ""}, notes: [n-article-address]}
+      - {it: "Il nonno è sete.", feedback: {sv: "Törst har man: il nonno ha sete (L004).", en: ""}, notes: [n-avere-states]}
+      - {it: "Il nonno a sete.", result: typo, feedback: {sv: "Med h: ha (har). H:et hörs inte, men det skrivs.", en: ""}, notes: [n-h-silent]}
+      - {it: "Il nono ha sete.", result: typo, feedback: {sv: "Dubbelt n: nonno. Nono betyder den nionde.", en: ""}}
+
+  - id: L005-e07
+    after: L005-c1
+    type: translate
+    et: 20
+    sv: "Det räcker, tack! (till någon som fyller på ditt glas)"
+    it: "Basta, grazie!"
+    accept: ["Basta, grazie, signora!", "No, grazie, basta!", "Grazie, basta!", "Basta così, grazie!"]
+    common_errors:
+      - {it: "Basta!", feedback: {sv: "Bara basta låter lika bryskt som på svenska. Grazie gör det artigt: basta, grazie.", en: ""}, notes: [n-basta]}
+
+  - id: L005-e02
+    after: L005-c2
+    type: choice
+    et: 15
+    prompt: {sv: "Nonnan packar en påse åt Axel. Vad heter vattnet?", en: ""}
+    options:
+      - {it: "l'acqua", correct: true}
+      - {it: "la acqua", approved: false, feedback: {sv: "Före vokal blir la till l': l'acqua.", en: ""}}
+      - {it: "il acqua", approved: false, feedback: {sv: "Acqua är feminint, och före vokal blir artikeln l': l'acqua.", en: ""}}
+
   - id: L005-e09
     after: L005-c2
     type: choice
     et: 15
     prompt: {sv: "Vandraren frågar: Sei italiano? Vad svarar Axel?", en: ""}
     options:
-      - {it: "No, sono svedese. E Lei?", correct: true}
-      - {it: "No, sono tedesco. E Lei?", approved: false, feedback: {sv: "Det är vandraren som är tysk. Axel är svensk: sono svedese.", en: ""}}
-      - {it: "No, ho svedese. E Lei?", approved: false, feedback: {sv: "Svensk är man: sono svedese (L004: ho är jag har).", en: ""}}
+      - {it: "Sono svedese. E Lei?", correct: true}
+      - {it: "Sono tedesco. E Lei?", approved: false, feedback: {sv: "Det är vandraren som är tysk. Axel är svensk: sono svedese.", en: ""}}
+      - {it: "Ho svedese. E Lei?", approved: false, feedback: {sv: "Svensk är man: sono svedese (L004: ho är jag har).", en: ""}}
+
+  - id: L005-e04
+    after: L005-c2
+    type: gap
+    et: 15
+    it: "___ pane, Giulia!"
+    context: {sv: "Axel ber Giulia skicka brödet.", en: ""}
+    options:
+      - {it: "Il", correct: true}
+      - {it: "La", approved: false, feedback: {sv: "Pane är maskulint: il pane. Ett ord på -e, så artikeln måste man lära sig.", en: ""}}
+      - {it: "L'", approved: false, feedback: {sv: "L' bara före vokal. Pane börjar på p: il pane.", en: ""}}
+    notes: [n-e-ending]
 
   - id: L005-e10
     after: L005-c2
@@ -184,7 +187,7 @@ exercises:
     mode: repeat              # L1–5: listen and repeat, text shown (Edvard, 2026-12-06)
     fsrs: false
     et: 20
-    sv: "Lyssna och säg efter. Nonnan fyller ditt glas igen. Betoningen: BAS-ta, GRA-tsie."
+    sv: "Lyssna och säg efter. Någon fyller ditt glas igen. Uttal: BAS-ta, GRAT-tsje (två stavelser)."
     it: "Basta, grazie!"
 
 dessert: d-grappa-vinacce

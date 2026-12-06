@@ -498,7 +498,7 @@ words:
       - id: n-basta
         type: contrast
         misleads: [sv]
-        sv: "Svenskan har lånat ordet: \"och därmed basta!\" Där låter det bestämt, nästan argt. På italienska är basta ett vardagsord: Basta, grazie! är det artiga sättet att säga nej tack, det räcker, när någon fyller på ditt glas eller din tallrik."
+        sv: "Svenskan har lånat ordet: \"och därmed basta!\" Bara basta! låter lika bryskt på italienska: sluta nu! Det är grazie som gör det artigt. Basta, grazie! (eller basta così, grazie) är det vanliga sättet att säga nej tack, det räcker, när någon fyller på ditt glas eller din tallrik."
         en: ""
 
   - id: w-nonno
@@ -530,7 +530,7 @@ words:
     pos: noun
     gender: m
     forms: ["ragù"]
-    sv: "ragùn (långkokt köttsås)"
+    sv: "ragun (långkokt köttsås)"
     en: ""
 
   - id: w-grappa
@@ -546,5 +546,5 @@ words:
     pos: noun
     gender: m
     forms: ["tiramisù"]
-    sv: "tiramisùn (efterrätt med kaffe och mascarpone)"
+    sv: "tiramisun (efterrätt med kaffe och mascarpone)"
     en: ""

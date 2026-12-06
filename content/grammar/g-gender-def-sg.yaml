@@ -8,14 +8,14 @@ title:
 blocks:
   - id: g-gender-def-sg-rule
     type: rule
-    sv: "Alla substantiv på italienska är maskulina eller feminina. Den bestämda artikeln står före ordet: il för maskulina (oftast på -o), la för feminina (oftast på -a). Före en vokal blir både il och la till l'."
+    sv: "Alla substantiv (saker, djur, personer) på italienska är maskulina eller feminina, ungefär han-ord och hon-ord. Den bestämda artikeln står före ordet: il för maskulina (oftast på -o), la för feminina (oftast på -a). Före en vokal blir artikeln l': l'acqua, l'anno."
     en: ""
 
   - id: g-gender-def-sg-table
     type: table
     headers: ["artikel", "när", "exempel"]
     persons: ["il", "la", "l'"]
-    forms: ["maskulinum, oftast -o", "femininum, oftast -a", "före vokal, båda genus"]
+    forms: ["maskulinum, oftast -o", "femininum, oftast -a", "före vokal (båda genus)"]
     sv_persons: ["il vino, il nonno, il coltello", "la pasta, la nonna, la forchetta", "l'acqua (f), l'anno (m)"]
 
   - id: n-article-front
@@ -33,8 +33,14 @@ blocks:
   - id: n-en-ett
     type: contrast
     misleads: [sv]
-    sv: "Svenskans en och ett säger ingenting om il och la: en hund = il cane, en gaffel = la forchetta, ett vin = il vino, ett vatten = l'acqua (feminint). Två system som inte matchar; lita på ordlistan, inte på svenskan."
+    sv: "Svenskans en-ord och ett-ord säger ingenting om il och la: hunden (en-ord) = il cane, gaffeln (en-ord) = la forchetta, vinet (ett-ord) = il vino, vattnet (ett-ord) = l'acqua (feminint). Två system som inte matchar; lita på ordlistan, inte på svenskan."
     en: ""
     more:
-      sv: "Det finns en fjärde form, lo, före s + konsonant och före z: lo zaino (ryggsäcken). Den kommer senare."
+      sv: "Det finns en fjärde form, lo, före s + konsonant och före z: lo zaino (ryggsäcken). Den kommer senare. Egentligen är det lo och la som blir l' före vokal: l'anno är ett förkortat lo anno. Il förkortas aldrig."
       examples: []
+
+  - id: n-article-address
+    type: contrast
+    misleads: [sv]
+    sv: "När du talar till någon faller artikeln bort: Nonno!, Ciao, nonna!, Grazie, signora! När du talar om personen är den med: Il nonno ha sete. Io sono la nonna! Säg alltså aldrig Ciao, la nonna!"
+    en: ""

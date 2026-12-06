@@ -156,7 +156,15 @@ function buildIndex(words, characters, places) {
 // Links one Italian line to items: {text, ids:[wordIds]} | {text, name} | {text, number} | {text, unknown}.
 // A multiword entry (per favore) is one item. Longest match wins.
 export function linkLine(text, index, extraNames = []) {
-  const toks = tokenize(text);
+  // Split elided words up front (cos'è → cos' + è), so a multiword entry can match across the split
+  // ("che cos'è" → "che cos'" + "è"). A token that is itself a word or part of a multiword entry
+  // (c'è in "c'è un coniglio") stays whole. (L005 review, 2026-12-06)
+  const multiToks = index.multiToks ?? (index.multiToks = new Set([...index.multi.keys()].flatMap(k => k.split(' '))));
+  const toks = tokenize(text).flatMap(t => {
+    if (index.single.has(t) || multiToks.has(t) || index.names.has(t)) return [t];
+    const m = t.match(/^(\p{L}+')(\p{L}.*)$/u);
+    return m && (index.single.has(m[1]) || index.single.has(m[2]) || multiToks.has(m[1])) ? [m[1], m[2]] : [t];
+  });
   const extra = new Set(extraNames.map(n => tokenize(n).join(' ')));
   const out = [];
   let i = 0;
