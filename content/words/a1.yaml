@@ -419,3 +419,29 @@ words:
     forms: ["coniglio"]
     sv: "kaninen"
     en: ""
+
+  # L004 step 5 (2026-12-06, Edvard's edits): come ti chiami?, sto bene; side words ehi!, c'è un coniglio
+  - id: w-come-ti-chiami
+    it: "come ti chiami?"
+    pos: phrase
+    forms: ["come ti chiami"]
+    sv: "vad heter du? (till en du; svaret: mi chiamo …)"
+    en: ""
+
+  - id: w-sto-bene
+    it: "sto bene"
+    pos: phrase
+    forms: ["sto bene"]
+    sv: "jag mår bra (svar på come stai? / come sta?)"
+    en: ""
+    # a chunk from stare; the verb comes with g-fare-stare.
+
+  - {id: w-ehi,       it: "ehi!",      pos: interj,  forms: ["ehi"],       sv: "hallå!, hörru!",          en: ""}
+
+  - id: w-ce-un-coniglio
+    it: "c'è un coniglio!"
+    pos: phrase
+    forms: ["c'è un coniglio"]
+    sv: "det är en kanin! (c'è = det finns, där är; un = en)"
+    en: ""
+    # side chunk in L004 (Edvard's line); c'è and un are taught later.

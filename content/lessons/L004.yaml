@@ -1,4 +1,4 @@
-# L004: Ho fame! DRAFT by Claude (2026-12-06), step 3 of the lesson loop; revised after the 7-agent review (§4).
+# L004: Ho fame! DRAFT by Claude (2026-12-06), step 3 of the lesson loop; revised after the 7-agent review (§4) and Edvard's edits (step 5).
 # Work file: content/drafts/L004.md. Edvard's wishes: the afternoon in the vineyard; io, tu, lui, lei; avere;
 # "ho fame, ho sete, ho nove anni"; vieni (to Axel and to the dog); side word il coniglio.
 # The slot was swapped with L006 (core avere-sg; Edvard 2026-12-06). All Italian needs a native check.
@@ -18,12 +18,12 @@ scene:
   en: ""
 grammar: [g-avere-sg]
 specials: []
-pronunciation: []                 # h is silent: a note in g-avere-sg (n-h-silent)
+pronunciation: [p-gn-gli]         # Edvard's gn/gli note (L004 §3); h is silent: a note in g-avere-sg (n-h-silent)
 
-new_words:     # 9 items (slot max 10)
-  [w-avere, w-io, w-lui, w-fame, w-sete, w-anno, w-vieni, w-nonna, w-signora]
-known_words: []
-side_words: [w-coniglio]
+new_words:     # 10 items (slot max 10)
+  [w-avere, w-io, w-lui, w-fame, w-sete, w-anno, w-vieni, w-nonna, w-come-ti-chiami, w-sto-bene]
+known_words: [w-mamma]
+side_words: [w-coniglio, w-ce-un-coniglio, w-ehi]   # coniglio and ehi: Edvard; c'è un coniglio: his line
 names: [Paola, Marco, Anna, Luigi, nove, diciannove]   # relatives' names; number words count as numbers (class N) until numbers get a slot (work file §5 q1)
 
 chapters:
@@ -33,23 +33,27 @@ chapters:
     lines:
       - {id: L004-c1-01, who: bambina, it: "Ciao, Axel! Come stai?",            sv: "Hej, Axel! Hur mår du?"}
       - {id: L004-c1-18, action: {sv: "En timme i bilen med henne, och Axel inser att han aldrig har frågat vad hon heter.", en: ""}}
-      - {id: L004-c1-02, who: axel,    it: "Bene, grazie! E tu… chi sei?",      sv: "Bra, tack! Och du… vem är du?"}
-      - {id: L004-c1-03, who: giulia,  it: "Io? Io sono Giulia!",               sv: "Jag? Jag är Giulia!"}
-      - {id: L004-c1-04, action: {sv: "En liten, gammal dam kommer nerför backen med en korg. Det är damen från dörren. Giulia har redan berättat allt om Axel för henne.", en: ""}}
-      - {id: L004-c1-15, who: axel,    it: "Buongiorno, signora! Come sta?",    sv: "God dag! Hur mår du? (artigt)"}
-      - {id: L004-c1-05, who: nonna,   it: "Bene! Vieni, Axel!",                sv: "Bra! Kom, Axel!"}
-      - {id: L004-c1-06, action: {sv: "Nonnan visar hur man gör: ett snabbt klipp, och klasen ligger i korgen. Axel försöker. Det tar lång tid.", en: ""}}
-      - {id: L004-c1-19, action: {sv: "Han äter en druva. Och en till. Och en till.", en: ""}}
+      - {id: L004-c1-02, who: axel,    it: "Bene, grazie! E tu… come ti chiami?", sv: "Bra, tack! Och du… vad heter du?"}
+      - {id: L004-c1-03, who: giulia,  it: "Sto bene. Mi chiamo Giulia!",       sv: "Jag mår bra. Jag heter Giulia!"}
+      - {id: L004-c1-04, action: {sv: "En liten, gammal dam kommer nerför backen med en korg. Det är damen från dörren. Giulia springer emot henne.", en: ""}}
+      - {id: L004-c1-21, who: giulia,  it: "Nonna!",                            sv: "Mormor!"}
+      - {id: L004-c1-15, who: axel,    it: "Buongiorno! Come sta?",             sv: "God dag! Hur mår du? (artigt)"}
+      - {id: L004-c1-22, who: nonna,   it: "Sto bene. Come ti chiami?",         sv: "Jag mår bra. Vad heter du?"}
+      - {id: L004-c1-23, who: axel,    it: "Axel.",                             sv: "Axel."}
+      - {id: L004-c1-05, who: nonna,   it: "Vieni! Vieni, Axel!",               sv: "Kom! Kom, Axel!"}
+      - {id: L004-c1-06, action: {sv: "Nonnan visar hur man gör: ett snabbt klipp, och klasen ligger i korgen.", en: ""}}
+      - {id: L004-c1-19, action: {sv: "Axel klipper ett par klasar och passar på att äta ett par druvor som lossnar och faller ned på marken.", en: ""}}
       - {id: L004-c1-07, who: nonna,   it: "Hai fame?",                         sv: "Är du hungrig? (Har du hunger?)"}
       - {id: L004-c1-08, who: axel,    it: "No… non ho fame.",                  sv: "Nej… jag är inte hungrig."}
-      - {id: L004-c1-09, who: giulia,  it: "Nonna! Lui ha fame!",               sv: "Mormor! Han är hungrig!"}
+      - {id: L004-c1-09, who: giulia,  it: "Mamma! Lui ha fame!",               sv: "Mamma! Han är hungrig!"}
       - {id: L004-c1-10, action: {sv: "Nonnan skrattar och räcker Axel en flaska.", en: ""}}
       - {id: L004-c1-11, who: nonna,   it: "Hai sete?",                         sv: "Är du törstig?"}
-      - {id: L004-c1-12, who: axel,    it: "Sì, ho sete. Grazie, signora! E Lei?", sv: "Ja, jag är törstig. Tack! Och du? (artigt)"}
-      - {id: L004-c1-13, who: nonna,   it: "Io? Ho sete!",                      sv: "Jag? Jag är törstig!"}
+      - {id: L004-c1-12, who: axel,    it: "Sì, ho sete. Grazie! E Lei?",       sv: "Ja, jag är törstig. Tack! Och du? (artigt)"}
+      - {id: L004-c1-13, who: nonna,   it: "Io? Io ho sete!",                   sv: "Jag? Jag är törstig!"}
       - {id: L004-c1-14, action: {sv: "Hon blinkar och tar en klunk ur flaskan. Det är inte vatten.", en: ""}}
       - {id: L004-c1-16, who: axel,    it: "Vino?",                             sv: "Vin?"}
       - {id: L004-c1-17, who: nonna,   it: "Sì! Perché no?",                    sv: "Ja! Varför inte?"}
+      - {id: L004-c1-20, action: {sv: "Nonnan säger det på ett sätt som signalerar att en klunk vitvin eller två aldrig skadar. Vinet är utblandat och ganska sött.", en: ""}}
     shows_notes: [n-avere-states, n-h-silent, n-io-emphasis]
 
   - id: L004-c2
@@ -57,13 +61,11 @@ chapters:
     et: 110
     lines:
       - {id: L004-c2-01, action: {sv: "Plötsligt skäller Bruno. Något brunt skuttar mellan raderna.", en: ""}}
-      - {id: L004-c2-02, who: giulia,  it: "Coniglio!",                         sv: "Kanin!"}
+      - {id: L004-c2-02, who: giulia,  it: "Coniglio! C'è un coniglio!",        sv: "Kanin! Det är en kanin!"}
       - {id: L004-c2-03, action: {sv: "Bruno rusar efter kaninen. Pappan ropar från andra raden.", en: ""}}
-      - {id: L004-c2-04, who: papa,    it: "Bruno! Vieni!",                     sv: "Bruno! Kom!"}
+      - {id: L004-c2-04, who: papa,    it: "Ehi, Bruno! Vieni! Bruno, vieni!",  sv: "Hallå, Bruno! Kom! Bruno, kom!"}
       - {id: L004-c2-05, action: {sv: "Bruno kommer inte.", en: ""}}
-      - {id: L004-c2-06, who: giulia,  it: "Papà, Bruno non capisce! È tedesco!", sv: "Pappa, Bruno förstår inte! Han är tysk!"}
-      - {id: L004-c2-07, action: {sv: "Alla skrattar, utom Axel. Han tittar ner på sina strumpor.", en: ""}}
-      - {id: L004-c2-19, action: {sv: "En timme senare kommer Bruno tillbaka, utan kanin. Kaninen försvann ner i ett hål.", en: ""}}
+      - {id: L004-c2-19, action: {sv: "En timme senare kommer Bruno tillbaka, utan kanin, och lägger sig i skuggan. Kaninen försvann ner i ett hål.", en: ""}}
       - {id: L004-c2-08, action: {sv: "De klipper hela eftermiddagen. På gården kör bilar upp, en efter en.", en: ""}}
       - {id: L004-c2-20, action: {sv: "Chiara bär ut stolar på terrassen. Många stolar. Axel pekar på den första bilen.", en: ""}}
       - {id: L004-c2-09, who: axel,    it: "Chi è?",                            sv: "Vem är det?"}
@@ -78,7 +80,7 @@ chapters:
       - {id: L004-c2-17, action: {sv: "Nonnan pekar på Giulia, som har munnen full av druvor.", en: ""}}
       - {id: L004-c2-18, who: nonna,   it: "Giulia? Lei ha fame!",              sv: "Giulia? Hon är hungrig!"}
       - {id: L004-c2-16, action: {sv: "Alla skrattar. Då förstår Axel: i kväll blir det middag med hela släkten.", en: ""}}
-      - {id: L004-c2-22, action: {sv: "Han tittar på sina sandaler och vita tennissockor. Han har inget annat att ta på sig.", en: ""}}
+      - {id: L004-c2-22, action: {sv: "Bara ett problem… Han tittar ner på sina sandaler och vita tennissockor, som har fått ett par fläckar av druvjuice.", en: ""}}
     shows_notes: [n-lei-she]
 
 exercises:
@@ -86,13 +88,23 @@ exercises:
     after: L004-c1
     type: gap
     et: 15
-    it: "Sì, signora, ___ fame!"
-    context: {sv: "Axel erkänner för nonnan att han är hungrig.", en: ""}
+    it: "No… non ___ fame."
+    context: {sv: "Axel låtsas att han inte är hungrig.", en: ""}
     options:
       - {it: "ho", correct: true}
-      - {it: "sono", approved: false, feedback: {sv: "På italienska har man hunger: ho fame. Sono fame går inte.", en: ""}}
+      - {it: "sono", approved: false, feedback: {sv: "På italienska har man hunger: non ho fame. Sono fame går inte.", en: ""}}
       - {it: "hai", approved: false, feedback: {sv: "Hai = du har. Jag har = ho.", en: ""}}
     notes: [n-avere-states]
+
+  - id: L004-e10
+    after: L004-c1
+    type: choice
+    et: 15
+    prompt: {sv: "Du vill veta vad Giulia heter. Vad frågar du?", en: ""}
+    options:
+      - {it: "Come ti chiami?", correct: true}
+      - {it: "Come stai?", approved: false, feedback: {sv: "Come stai? = hur mår du? Vad heter du? = come ti chiami?", en: ""}}
+      - {it: "Mi chiamo?", approved: false, feedback: {sv: "Mi chiamo = jag heter. Till någon annan: come ti chiami?", en: ""}}
 
   - id: L004-e02
     after: L004-c1
@@ -112,7 +124,7 @@ exercises:
     prompt: {sv: "Bruno springer efter en kanin. Vad ropar du?", en: ""}
     options:
       - {it: "Bruno, vieni!", correct: true}
-      - {it: "Bruno, chi sei?", approved: false, feedback: {sv: "Chi sei? = vem är du? Kom! = vieni!", en: ""}}
+      - {it: "Bruno, come ti chiami?", approved: false, feedback: {sv: "Come ti chiami? = vad heter du? Kom! = vieni!", en: ""}}
       - {it: "Bruno, hai fame?", approved: false, feedback: {sv: "Hai fame? = är du hungrig? Kom! = vieni!", en: ""}}
 
   - id: L004-e03
@@ -157,21 +169,20 @@ exercises:
     after: L004-c2
     type: translate
     et: 20
-    sv: "Är du hungrig? (till Giulia)"
-    it: "Hai fame?"
-    accept: ["Tu hai fame?"]
+    sv: "Jag mår bra. (svar på come stai?)"
+    it: "Sto bene."
+    accept: ["Bene.", "Io sto bene."]
     common_errors:
-      - {it: "Ha fame?", result: hard, feedback: {sv: "Det är den artiga formen. Till ett barn: hai fame?", en: ""}}
-      - {it: "Sei fame?", feedback: {sv: "Hunger har man: hai fame?", en: ""}, notes: [n-avere-states]}
-      - {it: "Ai fame?", result: typo, feedback: {sv: "Med h: hai (du har). H:et hörs inte, men det skrivs.", en: ""}, notes: [n-h-silent]}
+      - {it: "Sono bene.", feedback: {sv: "Hur man mår säger man med sto: sto bene. Sono bene går inte.", en: ""}}
+      - {it: "Ho bene.", feedback: {sv: "Hunger och törst har man, men hur man mår säger man med sto: sto bene.", en: ""}}
 
   - id: L004-e07
     after: L004-c2
     type: dictation
     et: 20
-    line: L004-c1-09          # "Nonna! Lui ha fame!"
+    line: L004-c1-09          # "Mamma! Lui ha fame!"
     common_errors:            # the app must accept these as near-misses (h is silent)
-      - {it: "Nonna! Lui a fame!", result: typo, feedback: {sv: "Med h: ha (han har). Utan h betyder a till. H:et hörs inte.", en: ""}, notes: [n-h-silent]}
+      - {it: "Mamma! Lui a fame!", result: typo, feedback: {sv: "Med h: ha (han har). Utan h betyder a till. H:et hörs inte.", en: ""}, notes: [n-h-silent]}
 
   - id: L004-e08
     after: L004-c2

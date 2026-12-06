@@ -24,3 +24,18 @@ pronunciation:
       - {it: "piacere", sv: "trevligt att träffas (ce = tche)"}
       - {it: "mi chiamo", sv: "jag heter (chi = ki)"}
     check: "Teacher/native: are the English anchors right for Swedish readers who know some English? The audio carries the real sound."
+
+  - id: p-gn-gli
+    source: "Edvard, 2026-12-06 (L004 §3, his wording); the English anchor for gli is Claude's; needs native check"
+    misleads: [sv]
+    title: {sv: "Uttal: gn och gli", en: ""}
+    sv: "Italienskans gn-ljud låter nästan som om de säger bokstaven j och n samtidigt. Italienskans gli-ljud finns inte i svenskan; det lär man sig bäst genom att lyssna på exempel. (Ungefär som lli i engelskans million, men med tungan tryckt mot gommen.)"
+    en: ""
+    examples:     # for demonstration only; not words to learn (Edvard)
+      - {it: "ragno", sv: "spindeln"}
+      - {it: "sognare", sv: "att drömma"}
+      - {it: "agnello", sv: "lammet"}
+      - {it: "coniglio", sv: "kaninen"}
+      - {it: "tagliare", sv: "att klippa, skära"}
+      - {it: "famiglia", sv: "familjen"}
+    check: "Teacher/native: is the million anchor useful or misleading? The audio carries the real sound."
