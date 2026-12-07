@@ -636,24 +636,19 @@ words:
   - {id: w-piu,          it: "più",          pos: adverb, forms: ["più"],          sv: "mer (più latte = mer mjölk)", en: ""}
   - {id: w-cosi,         it: "così",         pos: adverb, forms: ["così"],         sv: "så, så här (sì, così! = ja, så!)", en: ""}
   - {id: w-grazie-mille, it: "grazie mille", pos: phrase, forms: ["grazie mille"], sv: "tack så mycket (ordagrant: tusen tack)", en: ""}
-  - {id: w-dove,         it: "dove?",        pos: adverb, forms: ["dove", "dov'"], sv: "var? (dov'è? = var är?)", en: ""}
+  - {id: w-dove,         it: "dove?",        pos: adverb, forms: ["dove", "dov'"], sv: "var? (dov'è? = dove + è = var är?)", en: ""}
   - id: w-come
     it: "come?"
     pos: adverb
     forms: ["come"]
     sv: "hur?; come? = va?, förlåt? (som i come stai?)"
     en: ""
-    notes:
-      - id: n-come-what
-        type: contrast
-        misleads: [sv]
-        sv: "Come? betyder hur?, men ensamt är det också det vanliga, artiga sättet att säga va? eller förlåt? när man inte hörde. Cosa? går också, men låter mer burdust."
-        en: ""
+    # shown in L003's note n-cosa-come ("Come? (Va? Hur sa?)"), first drilled in L007 (devil's advocate, L007 review)
   - {id: w-andiamo,      it: "andiamo!",     pos: phrase, forms: ["andiamo"],      sv: "nu går vi!, kom nu! (av andare, att gå)", en: ""}
   - {id: w-me,           it: "me",           pos: pronoun, forms: ["me"],          sv: "mig (efter preposition: per me = till mig)", en: ""}
   - {id: w-tuo,          it: "tuo",          pos: adj,    forms: ["tuo", "tua"],   sv: "din, ditt (tuo med il-ord, tua med la-ord)", en: ""}
   - {id: w-tutto-bene,   it: "tutto bene?",  pos: phrase, forms: ["tutto bene"],   sv: "är allt bra?; tutto bene = allt är bra", en: ""}
-  - {id: w-panino,       it: "il panino",    pos: noun, gender: m, forms: ["panino"], sv: "smörgåsen (fralla med fyllning; panini = flera)", en: ""}
+  - {id: w-panino,       it: "il panino",    pos: noun, gender: m, forms: ["panino"], sv: "smörgåsen (fralla med fyllning). En panino, två panini: svenskans en panini är italienskans plural.", en: ""}
   - {id: w-caffellatte,  it: "il caffellatte", pos: noun, gender: m, forms: ["caffellatte"], sv: "kaffe med mycket varm mjölk (det svenskar kallar latte)", en: ""}
   - {id: w-bravo,        it: "bravo!",       pos: interj, forms: ["bravo"],        sv: "bra!, duktigt! (brava till en kvinna)", en: ""}
   - {id: w-riposare,     it: "riposare",     pos: verb, conj: are,                 sv: "att vila (vorrei riposare = jag skulle vilja vila)", en: ""}
@@ -669,5 +664,5 @@ words:
       - id: n-scontrino
         type: culture
         misleads: []
-        sv: "På många italienska barer, och alltid på Autogrill, betalar man först i kassan (la cassa) och lämnar sedan kvittot i baren. Baristan tar inte emot pengar. Lo scontrino, för s + konsonant (L006)."
+        sv: "På många italienska barer, och oftast på Autogrill, betalar man först i kassan (la cassa) och lämnar sedan kvittot i baren. Baristan tar inte emot pengar. Lo scontrino, för s + konsonant (L006)."
         en: ""

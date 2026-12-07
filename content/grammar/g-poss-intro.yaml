@@ -10,7 +10,7 @@ title:
 blocks:
   - id: g-poss-intro-rule
     type: rule
-    sv: "Mio (min) och tuo (din) böjs efter saken, inte efter den som äger den. Il pane är ett il-ord: il pane è mio, il pane è tuo. L'acqua är ett la-ord: l'acqua è mia, l'acqua è tua."
+    sv: "Mio (min) och tuo (din) böjs efter saken, inte efter den som äger den. Il pane är ett il-ord: il pane è mio, il pane è tuo. La bottiglia är ett la-ord: la bottiglia è mia, la bottiglia è tua."
     en: ""
 
   - id: g-poss-intro-table
@@ -22,15 +22,10 @@ blocks:
 
   - id: n-poss-thing
     type: contrast
-    misleads: []          # helps Swedes: min/mitt also follows the thing (min flaska, mitt bröd)
-    sv: "Det fungerar som svenskans min och mitt: min flaska, mitt bröd. Det är saken som bestämmer formen. Axel säger l'acqua è mia, och hans väninna skulle säga precis samma sak."
-    en: ""
-
-  - id: n-la-mia
-    type: trap
-    misleads: [sv]
-    sv: "Står mia framför ordet, är artikeln kvar: è la mia bottiglia (det är min flaska). På svenska försvinner den."
+    misleads: [sv]        # min/mitt also follows the thing, but Swedish en/ett does not map onto il/la (SLA, L007 review)
+    sv: "Som svenskans min och mitt: det är saken som bestämmer formen, inte den som äger den. Vandraren säger il pane è tuo till Axel, och Axel säger la bottiglia è tua till vandraren. Men genus följer inte svenskan: vattnet är ett ett-ord, men l'acqua är ett la-ord, så det blir l'acqua è mia."
     en: ""
     more:
-      sv: "Il mio caffè, la mia bottiglia: artikel + mio/mia + ordet. Släktord i singular är undantaget (mio zio, mio nonno; L006). Mer om det i en senare lektion."
+      sv: "Står mia framför ordet, är la kvar: la mia bottiglia = min flaska. Släktord är undantaget: mio zio (L006). Mer om det i en senare lektion."
       examples: []
+
