@@ -1,10 +1,10 @@
 # Curriculum: all 100 lessons (generated 2026-12-06 from the verified research; now edited by hand).
 # Sources and reasons: docs/curriculum.md, proposals/curriculum-research.md, proposals/curriculum-verification.md.
-# 70 core lessons (≤ 10 new words, ≤ 1 new grammar point) reach A1; 30 filler lessons (≤ 3 new words, no new grammar)
+# 71 core lessons (≤ 10 new words, ≤ 1 new grammar point) reach A1; 29 filler lessons (≤ 3 new words, no new grammar)
 # recycle earlier words and come more often early on. The checker (npm run check:content) verifies that every grammar
 # point comes after the points it requires, and that each written lesson matches its slot.
 # kind: core | filler · arc: side | axel | jacob | roger | students | hotel-roma | sicily · core: number among the 70 core lessons
-# (Edvard, 2026-12-07: Axel replaces the road trip as story #4; Jacob is story #6. Fillers are written after the core lessons.)
+# (Edvard, 2026-12-07: Axel replaces the road trip as story #4; Jacob is story #6. Fillers are written after the core lessons. 2026-12-07: L008 became a core lesson, so 71 + 29.)
 # chunks: phrases taught as words before their grammar (they count against new_max).
 level_target: A1 (aligned with CILS A1, the strictest A1 exam; see docs/curriculum.md)
 grammar_points:
@@ -263,24 +263,29 @@ lessons:
     core: 7
     new_max: 10
     grammar: []
+    theme: "On the road to Verona (Jacob at an Autogrill; Axel and the hiker on foot)"
+    functions: ask for things (vorrei); ask where; say whose something is (è mio, è tua)
+    chunks: andiamo!, vorrei, grazie mille
+    # was the L009 slot (theme "I like it"). Edvard, 2026-12-07: the meeting moves to L008; L007 is the road to Verona,
+    # with vorrei ("Vorrei un panino", "Vorrei riposare un po'") and a brief intro to mio/mia/tuo/tua (full point: L039).
+    # mi piace / ti piace? moved to L008. Option A in content/drafts/L007.md: the old L008 filler is dropped.
+  - id: L008
+    kind: core
+    arc: jacob
+    core: 8
+    new_max: 10
+    grammar: []
     theme: "Verona: Jacob meets Axel"
     functions: say what you like; suggest going somewhere
-    chunks: mi piace, ti piace?, andiamo!
-    # was the L009 slot (theme "I like it"); Edvard 2026-12-07: Jacob crosses paths with Axel in Verona, where his zio lives
-  - id: L008
-    kind: filler
-    arc: side
-    new_max: 3
-    grammar: []
-    theme: "Side story: review of L001–L005"
-    functions: recycle owed words; no new grammar
-    # was L006; fillers are written after the core lessons (Edvard, 2026-12-06)
+    chunks: mi piace, ti piace?
+    # Edvard, 2026-12-07: Jacob and Axel meet here, not in L007. This replaced the filler "review of L001–L005";
+    # the two fillers below now cover L001–L008, so no later lesson number changed. Core numbers after this: +1.
   - id: L009
     kind: filler
     arc: side
     new_max: 3
     grammar: []
-    theme: "Side story: review of L005–L007"
+    theme: "Side story: review of L001–L005"
     functions: recycle owed words; no new grammar
     # was L007
   - id: L010
@@ -288,12 +293,12 @@ lessons:
     arc: side
     new_max: 3
     grammar: []
-    theme: "Side story: review of L006–L007"
+    theme: "Side story: review of L006–L008"
     functions: recycle owed words; no new grammar
   - id: L011
     kind: core
     arc: roger
-    core: 8
+    core: 9
     new_max: 10
     grammar: [g-prep-di-a-in]
     theme: Roger dreams of Italy
@@ -302,7 +307,7 @@ lessons:
   - id: L012
     kind: core
     arc: roger
-    core: 9
+    core: 10
     new_max: 10
     grammar: [g-are-sg]
     theme: Roger's Italian
@@ -317,7 +322,7 @@ lessons:
   - id: L014
     kind: core
     arc: roger
-    core: 10
+    core: 11
     new_max: 10
     grammar: [g-are-pl]
     theme: Arrival in Abruzzo
@@ -325,7 +330,7 @@ lessons:
   - id: L015
     kind: core
     arc: students
-    core: 11
+    core: 12
     new_max: 10
     grammar: [g-essere-avere-pl]
     theme: We are students
@@ -340,7 +345,7 @@ lessons:
   - id: L017
     kind: core
     arc: students
-    core: 12
+    core: 13
     new_max: 10
     grammar: [g-fare-stare]
     theme: What are you doing?
@@ -348,7 +353,7 @@ lessons:
   - id: L018
     kind: core
     arc: students
-    core: 13
+    core: 14
     new_max: 10
     grammar: [g-adj-agreement-sg]
     theme: The new flatmate
@@ -363,7 +368,7 @@ lessons:
   - id: L020
     kind: core
     arc: roger
-    core: 14
+    core: 15
     new_max: 10
     grammar: [g-plural-nouns]
     theme: Market in the village
@@ -372,7 +377,7 @@ lessons:
   - id: L021
     kind: core
     arc: roger
-    core: 15
+    core: 16
     new_max: 10
     grammar: [g-def-article-pl]
     theme: The neighbours
@@ -387,7 +392,7 @@ lessons:
   - id: L023
     kind: core
     arc: students
-    core: 16
+    core: 17
     new_max: 10
     grammar: [g-ere]
     theme: At the pizzeria
@@ -395,7 +400,7 @@ lessons:
   - id: L024
     kind: core
     arc: students
-    core: 17
+    core: 18
     new_max: 10
     grammar: [g-volere-potere]
     theme: Can I…?
@@ -410,7 +415,7 @@ lessons:
   - id: L026
     kind: core
     arc: hotel-roma
-    core: 18
+    core: 19
     new_max: 10
     grammar: [g-ce-ci-sono]
     theme: The room
@@ -418,7 +423,7 @@ lessons:
   - id: L027
     kind: core
     arc: hotel-roma
-    core: 19
+    core: 20
     new_max: 10
     grammar: [g-ire-isc]
     theme: The guests
@@ -433,7 +438,7 @@ lessons:
   - id: L029
     kind: core
     arc: hotel-roma
-    core: 20
+    core: 21
     new_max: 10
     grammar: [g-andare-venire-uscire]
     theme: Going out in Rome
@@ -441,7 +446,7 @@ lessons:
   - id: L030
     kind: core
     arc: hotel-roma
-    core: 21
+    core: 22
     new_max: 10
     grammar: []
     theme: The bill
@@ -457,7 +462,7 @@ lessons:
   - id: L032
     kind: core
     arc: students
-    core: 22
+    core: 23
     new_max: 10
     grammar: [g-mi-piace-piacciono]
     theme: Free time
@@ -465,7 +470,7 @@ lessons:
   - id: L033
     kind: core
     arc: students
-    core: 23
+    core: 24
     new_max: 10
     grammar: [g-time-days]
     theme: What time is it?
@@ -480,7 +485,7 @@ lessons:
   - id: L035
     kind: core
     arc: sicily
-    core: 24
+    core: 25
     new_max: 10
     grammar: [g-reflexive-present]
     theme: A day in Sicily
@@ -488,7 +493,7 @@ lessons:
   - id: L036
     kind: core
     arc: sicily
-    core: 25
+    core: 26
     new_max: 10
     grammar: [g-frequency-adverbs]
     theme: Always, never
@@ -503,7 +508,7 @@ lessons:
   - id: L038
     kind: core
     arc: sicily
-    core: 26
+    core: 27
     new_max: 10
     grammar: [g-dovere]
     theme: What we must do
@@ -511,7 +516,7 @@ lessons:
   - id: L039
     kind: core
     arc: roger
-    core: 27
+    core: 28
     new_max: 10
     grammar: [g-possessives]
     theme: Roger's things
@@ -526,7 +531,7 @@ lessons:
   - id: L041
     kind: core
     arc: roger
-    core: 28
+    core: 29
     new_max: 10
     grammar: [g-possessives-family]
     theme: Roger's family
@@ -534,7 +539,7 @@ lessons:
   - id: L042
     kind: core
     arc: hotel-roma
-    core: 29
+    core: 30
     new_max: 10
     grammar: [g-prep-art-a-in]
     theme: Where is…?
@@ -549,7 +554,7 @@ lessons:
   - id: L044
     kind: core
     arc: hotel-roma
-    core: 30
+    core: 31
     new_max: 10
     grammar: [g-prep-art-di-da-su]
     theme: From the hotel
@@ -557,7 +562,7 @@ lessons:
   - id: L045
     kind: core
     arc: hotel-roma
-    core: 31
+    core: 32
     new_max: 10
     grammar: []
     theme: Lost in Rome
@@ -573,7 +578,7 @@ lessons:
   - id: L047
     kind: core
     arc: students
-    core: 32
+    core: 33
     new_max: 10
     grammar: [g-questo-quello]
     theme: The clothes shop
@@ -581,7 +586,7 @@ lessons:
   - id: L048
     kind: core
     arc: students
-    core: 33
+    core: 34
     new_max: 10
     grammar: [g-adj-agreement-pl]
     theme: Colours
@@ -596,7 +601,7 @@ lessons:
   - id: L050
     kind: core
     arc: sicily
-    core: 34
+    core: 35
     new_max: 10
     grammar: [g-months-dates]
     theme: The festa
@@ -604,7 +609,7 @@ lessons:
   - id: L051
     kind: core
     arc: sicily
-    core: 35
+    core: 36
     new_max: 10
     grammar: [g-partitive]
     theme: At the market
@@ -619,7 +624,7 @@ lessons:
   - id: L053
     kind: core
     arc: sicily
-    core: 36
+    core: 37
     new_max: 10
     grammar: []
     theme: In the kitchen
@@ -627,7 +632,7 @@ lessons:
   - id: L054
     kind: core
     arc: axel
-    core: 37
+    core: 38
     new_max: 10
     grammar: [g-weather]
     theme: Departure
@@ -642,7 +647,7 @@ lessons:
   - id: L056
     kind: core
     arc: axel
-    core: 38
+    core: 39
     new_max: 10
     grammar: []
     theme: At the station
@@ -651,7 +656,7 @@ lessons:
   - id: L057
     kind: core
     arc: axel
-    core: 39
+    core: 40
     new_max: 10
     grammar: [g-conjunctions]
     theme: Why?
@@ -666,7 +671,7 @@ lessons:
   - id: L059
     kind: core
     arc: roger
-    core: 40
+    core: 41
     new_max: 10
     grammar: []
     theme: Roger's house
@@ -674,7 +679,7 @@ lessons:
   - id: L060
     kind: core
     arc: roger
-    core: 41
+    core: 42
     new_max: 10
     grammar: [g-stare-gerund]
     theme: What is happening?
@@ -689,7 +694,7 @@ lessons:
   - id: L062
     kind: core
     arc: hotel-roma
-    core: 42
+    core: 43
     new_max: 10
     grammar: []
     theme: A complaint
@@ -697,7 +702,7 @@ lessons:
   - id: L063
     kind: core
     arc: hotel-roma
-    core: 43
+    core: 44
     new_max: 10
     grammar: []
     theme: At reception
@@ -705,7 +710,7 @@ lessons:
   - id: L064
     kind: core
     arc: axel
-    core: 44
+    core: 45
     new_max: 10
     grammar: [g-pp-avere]
     theme: Yesterday
@@ -720,7 +725,7 @@ lessons:
   - id: L066
     kind: core
     arc: axel
-    core: 45
+    core: 46
     new_max: 10
     grammar: []
     theme: A postcard
@@ -728,7 +733,7 @@ lessons:
   - id: L067
     kind: core
     arc: axel
-    core: 46
+    core: 47
     new_max: 10
     grammar: [g-pp-irregular]
     theme: What did you see?
@@ -736,7 +741,7 @@ lessons:
   - id: L068
     kind: core
     arc: roger
-    core: 47
+    core: 48
     new_max: 10
     grammar: [g-pp-essere]
     theme: Where did Roger go?
@@ -751,7 +756,7 @@ lessons:
   - id: L070
     kind: core
     arc: roger
-    core: 48
+    core: 49
     new_max: 10
     grammar: [g-pp-time-expressions]
     theme: Last week
@@ -759,7 +764,7 @@ lessons:
   - id: L071
     kind: core
     arc: students
-    core: 49
+    core: 50
     new_max: 10
     grammar: [g-pp-gia-mai]
     theme: Have you ever…?
@@ -767,7 +772,7 @@ lessons:
   - id: L072
     kind: core
     arc: students
-    core: 50
+    core: 51
     new_max: 10
     grammar: []
     theme: The exam
@@ -782,7 +787,7 @@ lessons:
   - id: L074
     kind: core
     arc: sicily
-    core: 51
+    core: 52
     new_max: 10
     grammar: [g-pp-reflexive]
     theme: This morning
@@ -790,7 +795,7 @@ lessons:
   - id: L075
     kind: core
     arc: sicily
-    core: 52
+    core: 53
     new_max: 10
     grammar: []
     theme: Visitors
@@ -798,7 +803,7 @@ lessons:
   - id: L076
     kind: core
     arc: axel
-    core: 53
+    core: 54
     new_max: 10
     grammar: [g-ci-place]
     theme: We are going there
@@ -813,7 +818,7 @@ lessons:
   - id: L078
     kind: core
     arc: axel
-    core: 54
+    core: 55
     new_max: 10
     grammar: []
     theme: Car trouble
@@ -821,7 +826,7 @@ lessons:
   - id: L079
     kind: core
     arc: hotel-roma
-    core: 55
+    core: 56
     new_max: 10
     grammar: [g-direct-pronouns]
     theme: Lost and found
@@ -829,7 +834,7 @@ lessons:
   - id: L080
     kind: core
     arc: hotel-roma
-    core: 56
+    core: 57
     new_max: 10
     grammar: [g-ne-quantities]
     theme: Breakfast
@@ -844,7 +849,7 @@ lessons:
   - id: L082
     kind: core
     arc: students
-    core: 57
+    core: 58
     new_max: 10
     grammar: []
     theme: At the pharmacy
@@ -852,7 +857,7 @@ lessons:
   - id: L083
     kind: core
     arc: students
-    core: 58
+    core: 59
     new_max: 10
     grammar: [g-indirect-pronouns]
     theme: Presents
@@ -860,7 +865,7 @@ lessons:
   - id: L084
     kind: core
     arc: roger
-    core: 59
+    core: 60
     new_max: 10
     grammar: []
     theme: At the post office
@@ -875,7 +880,7 @@ lessons:
   - id: L086
     kind: core
     arc: roger
-    core: 60
+    core: 61
     new_max: 10
     grammar: [g-imperative-tu]
     theme: Instructions
@@ -883,7 +888,7 @@ lessons:
   - id: L087
     kind: core
     arc: sicily
-    core: 61
+    core: 62
     new_max: 10
     grammar: [g-imperative-negative]
     theme: Don't touch!
@@ -891,7 +896,7 @@ lessons:
   - id: L088
     kind: core
     arc: sicily
-    core: 62
+    core: 63
     new_max: 10
     grammar: [g-imperative-voi]
     theme: The recipe
@@ -906,7 +911,7 @@ lessons:
   - id: L090
     kind: core
     arc: hotel-roma
-    core: 63
+    core: 64
     new_max: 10
     grammar: [g-imperative-lei-chunks]
     theme: Excuse me, sir
@@ -915,7 +920,7 @@ lessons:
   - id: L091
     kind: core
     arc: hotel-roma
-    core: 64
+    core: 65
     new_max: 10
     grammar: []
     theme: Goodbye, hotel
@@ -923,7 +928,7 @@ lessons:
   - id: L092
     kind: core
     arc: axel
-    core: 65
+    core: 66
     new_max: 10
     grammar: [g-imperfetto-receptive]
     theme: Once upon a time
@@ -939,7 +944,7 @@ lessons:
   - id: L094
     kind: core
     arc: axel
-    core: 66
+    core: 67
     new_max: 10
     grammar: []
     theme: Home again
@@ -947,7 +952,7 @@ lessons:
   - id: L095
     kind: core
     arc: students
-    core: 67
+    core: 68
     new_max: 10
     grammar: []
     theme: The end of term
@@ -955,7 +960,7 @@ lessons:
   - id: L096
     kind: core
     arc: sicily
-    core: 68
+    core: 69
     new_max: 10
     grammar: []
     theme: The last festa
@@ -970,7 +975,7 @@ lessons:
   - id: L098
     kind: core
     arc: hotel-roma
-    core: 69
+    core: 70
     new_max: 10
     grammar: []
     theme: A new season
@@ -978,7 +983,7 @@ lessons:
   - id: L099
     kind: core
     arc: roger
-    core: 70
+    core: 71
     new_max: 10
     grammar: []
     theme: Roger's year

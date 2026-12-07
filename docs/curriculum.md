@@ -4,7 +4,7 @@
 **Status:** built by Claude from verified research, as Edvard asked ("no approval checkpoint, but check the order against verifiable sources"). He can change anything; the checker re-verifies the order after every edit.
 
 ## Shape (Edvard, 2026-12-06)
-- **100 lessons = 70 core + 30 filler.** The 70 core lessons reach **A1**. Core: ≤ 10 new drilled words (8 in L1–3) and ≤ 1 new grammar point. Filler: ≤ 3 new words, no new grammar; a stand-alone side story that recycles earlier words. Core lessons are done first. Fillers are done later, and they are detached from the main stories, so a user who is flawless and never needs repetition will not miss any story.
+- **100 lessons = 71 core + 29 filler** (L008 became core on 2026-12-07; it was 70 + 30). The 71 core lessons reach **A1**. Core: ≤ 10 new drilled words (8 in L1–3) and ≤ 1 new grammar point. Filler: ≤ 3 new words, no new grammar; a stand-alone side story that recycles earlier words. Core lessons are done first. Fillers are done later, and they are detached from the main stories, so a user who is flawless and never needs repetition will not miss any story.
 - **Arcs:** L1–9 are stand-alone (narration in Swedish). **Update (Edvard, 2026-12-06):** the first 5–7 lessons follow **Axel**, 19, on an interrail trip, who gets stuck in Italy longer than planned and grows curious about the country. Each lesson is still a stand-alone story (new place, new people). Another story takes over later; the lesson is not decided. Then the five arcs take turns in runs of 2–4 core lessons: Roger (from L11), students (L15), hotel in Rome (L26), Sicily (L35), road trip (L54). **Update (Edvard, 2026-12-07):** Axel replaces the road trip as story #4 (L001–L005 are its start; the road-trip runs from L54 are now labelled Axel), and **Jacob** (34, Italian-American, on a motorbike, exploring his roots) is story #6, from L006; in L007 he meets Axel in Verona. Core L006–L007 were swapped with the fillers (now L008–L009). How the six stories share the remaining slots is not decided yet. Each arc gets 10–14 core lessons and a finale in L96–99.
 - **New-word budget:** 3 × 8 + 67 × 10 + 30 × 3 = **784 drilled words** by L100.
 
@@ -21,7 +21,7 @@ essere first; -are → -ere → -ire; modals, *c'è*, *mi piace*, reflexives, ti
 |---|---|---|
 | *c'è / ci sono* | 7 early vs 5 mid/late | **Early (L26)**: corrects the first pass; needed to describe rooms and villages |
 | Possessives | 8 before vs 5 after the passato prossimo | **Before (L39–41, with family)**: Swedes drop the article (*mitt hus* → *la mia casa*) and need the longest exposure |
-| *mi piace* | grammar point mid-course in all books | **Chunk from L9**, system in L32: the stories need it early (Edvard named it) |
+| *mi piace* | grammar point mid-course in all books | **Chunk from L8** (moved 2026-12-07; it was L9), system in L32: the stories need it early (Edvard named it) |
 | essere vs avere in the passato prossimo | 13/13 teach both in one unit; learners overuse *avere* | **Separate lessons, 4 lessons apart (L64, L68)**: one point per lesson, but close enough that *avere* doesn't become a habit |
 | lo/la/li/le | 6 after vs 5 before | **After (L79), mostly for understanding**: CILS and CERT.IT treat them as receptive at A1 |
 | Imperative | inside A1 in 6/9 books, CILS, CELI; A2 in CERT.IT | **Inside A1 (L86–90)**, near the end, as most books do |
