@@ -7,12 +7,12 @@ decided:
   - "Story #6 (Edvard, 2026-12-07). L006: Jacob at the bar in a small village in Emilia-Romagna; he orders 'un latte, per favore' and gets milk. L007: he crosses paths with Axel in Verona, where his zio lives."
 open:
   - "Where in the US is he from? Which relatives, and where (the village in L006 is not named)?"
-  - "His zio in Verona: name, age, how they are related (mother's or father's side)."
+  - "His zio in Verona: name, age. Draft (L006 step 4): mother's side (morfar from Modena, morbror in Verona, Edvard wrote morbror); Jacob has never met him. To confirm (L006 §5 q1)."
   - "How his story shares the slots with the other five (no slots after L007 yet)."
 characters:
   - {id: jacob, name: "Jacob", first: L006, about: {sv: "34 år, italiensk-amerikan. Två månader i Italien, kan bara några ord italienska. Reser på motorcykel och hälsar på släktingar; hans zio bor i Verona (Edvard, 2026-12-07)."}}
   - {id: rosa, name: "Rosa", first: L006, about: {sv: "Driver baren på torget i byn i bergen ovanför Modena. Säger Lei till Jacob. (Claude, L006-utkast; namnet kan ändras.)"}}
-  - {id: vecchio, first: L006, about: {sv: "En gammal man vid disken med en tidning. Fotbollsälskare. Säger tu till Jacob (ciao, americano). Sidorna visar \"Den gamle mannen\"."}}
+  - {id: vecchio, first: L006, about: {sv: "En gammal man vid disken med en tidning. Fotbollsälskare. Säger tu till Jacob (ciao, americano). Sidorna visar \"Gubben\" (story editor, L006-review)."}}
 places: []
 address:
   - {from: rosa, to: jacob, form: "Lei (a barista to an adult stranger)", lesson: L006}

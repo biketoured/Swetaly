@@ -212,7 +212,7 @@ words:
   - {id: w-e,         it: "e",         pos: conj,    forms: ["e"],         sv: "och",                     en: ""}   # not è (= är): accent pair
   - {id: w-questo,    it: "questo",    pos: pronoun, forms: ["questo"],    sv: "den här, det här",        en: ""}
   - {id: w-essere,    it: "essere",    pos: verb,    forms: ["sono", "sei", "è", "siamo", "siete"], sv: "att vara", en: ""}
-  - {id: w-di,        it: "di",        pos: prep,    forms: ["di"],        sv: "av; ofta oöversatt: un bicchiere di latte = ett glas mjölk", en: ""}
+  - {id: w-di,        it: "di",        pos: prep,    forms: ["di"],        sv: "från (è di Modena = är från Modena); av; ofta oöversatt: un po' di latte = lite mjölk", en: ""}
   - {id: w-con,       it: "con",       pos: prep,    forms: ["con"],       sv: "med",                     en: ""}
   - {id: w-lei,       it: "Lei",       pos: pronoun, forms: ["Lei"],       sv: "du, ni (artigt); lei = hon", en: ""}   # one form, two uses: Lei (polite you, L002) and lei (she, L004)
   - {id: w-non,       it: "non",       pos: adverb,  forms: ["non"],       sv: "inte",                    en: ""}
@@ -582,7 +582,7 @@ words:
       - id: n-mio-family
         type: contrast
         misleads: [sv]
-        sv: "Mio liknar svenskans min. Med släktord i singular står det utan artikel: mio zio, mio nonno. Annars brukar artikeln vara med: il mio caffè (mitt kaffe)."
+        sv: "Mio liknar svenskans min. Med släktord i singular står det oftast utan artikel: mio zio, mio padre. Med nonno, nonna, mamma och papà går båda: mio nonno eller il mio nonno. Annars brukar artikeln vara med: il mio caffè (mitt kaffe)."
         en: ""
     # pos adj: a possessive adjective (aggettivo possessivo), so it may be a known word (content rule 5 covers article, prep, pronoun, conj)
 
@@ -606,7 +606,7 @@ words:
     it: "visitare"
     pos: verb
     conj: are
-    sv: "att besöka, att hälsa på"
+    sv: "att besöka, att hälsa på (visito = jag hälsar på)"
     en: ""
 
   - id: w-stadio
