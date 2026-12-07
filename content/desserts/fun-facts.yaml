@@ -61,3 +61,12 @@ facts:
     licenseStatus: own-text
     sv: "Kaffenamnen på en italiensk bar är vanliga ord. Latte = mjölk (som Jacob fick lära sig). Vill du ha det svenskar kallar latte, säg caffellatte eller latte macchiato: mjölk \"fläckad\" med kaffe. Macchiato = fläckad: en espresso med en fläck mjölk. Ristretto = koncentrerad: mindre vatten. Lungo = lång: mer vatten. Doppio = dubbel. Corretto = korrigerad: en espresso som har \"rättats till\" med en skvätt sprit, ofta grappa. Cappuccino kommer från kapucinermunkarna och den bruna färgen på deras kåpor. Och americano? Det sägs att amerikanska soldater under andra världskriget tyckte att espresson var för stark och spädde ut den med varmt vatten."
     en: ""
+
+  - id: d-via-postumia
+    lesson: L007
+    status: draft
+    title: {sv: "Den gamla romerska vägen", en: ""}
+    source: "Wikipedia (it/en 'Via Postumia'); siviaggia.it 'Via Postumia: 940 km lungo l'antica strada romana'; greenme.it; waymarking.com (Arco dei Gavi). Read via search summaries by Claude, 2026-12-07. Sources differ on the route's length (about 930–940 km) and on which stretches date from 148 BC; the text avoids both details. Needs a source check."
+    licenseStatus: own-text
+    sv: "Vägen som Axel och vandraren går på heter Via Postumia. Romarna byggde den år 148 före Kristus, under konsuln Spurius Postumius Albinus, tvärs över norra Italien: från Genua vid Medelhavet till Aquileia vid Adriatiska havet, förbi Cremona, Verona och Vicenza. I Verona står fortfarande en romersk port vid vägen, Arco dei Gavi. I dag går det att vandra hela sträckan, över 900 kilometer. Den kallas ibland Italiens Santiagoled."
+    en: ""

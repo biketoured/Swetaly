@@ -1,0 +1,36 @@
+# DRAFT 2026-12-07, written by Claude for L007 from Edvard's brief ("some brief intro to mio, mia tuo tua"; §5-style
+# answer "A, but it could be useful to introduce la + mia in a subtle way, like Sì, è la mia bottiglia di vino").
+# A short first look; the full point is g-possessives (L039) and g-possessives-family (L041). Needs native review.
+id: g-poss-intro
+level: A1
+title:
+  sv: "Mio, tuo: min och din"
+  en: ""
+
+blocks:
+  - id: g-poss-intro-rule
+    type: rule
+    sv: "Mio (min) och tuo (din) böjs efter saken, inte efter den som äger den. Il pane är ett il-ord: il pane è mio, il pane è tuo. L'acqua är ett la-ord: l'acqua è mia, l'acqua è tua."
+    en: ""
+
+  - id: g-poss-intro-table
+    type: table
+    headers: ["ordet har", "min", "din"]
+    persons: ["il (maskulint)", "la (feminint)"]
+    forms: ["mio", "mia"]
+    sv_persons: ["tuo", "tua"]
+
+  - id: n-poss-thing
+    type: contrast
+    misleads: []          # helps Swedes: min/mitt also follows the thing (min flaska, mitt bröd)
+    sv: "Det fungerar som svenskans min och mitt: min flaska, mitt bröd. Det är saken som bestämmer formen. Axel säger l'acqua è mia, och hans väninna skulle säga precis samma sak."
+    en: ""
+
+  - id: n-la-mia
+    type: trap
+    misleads: [sv]
+    sv: "Står mia framför ordet, är artikeln kvar: è la mia bottiglia (det är min flaska). På svenska försvinner den."
+    en: ""
+    more:
+      sv: "Il mio caffè, la mia bottiglia: artikel + mio/mia + ordet. Släktord i singular är undantaget (mio zio, mio nonno; L006). Mer om det i en senare lektion."
+      examples: []

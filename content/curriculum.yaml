@@ -28,6 +28,10 @@ grammar_points:
     title: {sv: "obestämd artikel un, una, uno, un'"}
     requires: [g-gender-def-sg]
     note: majority; within one unit of the definite article
+  - id: g-poss-intro
+    title: {sv: "mio, tuo: en första titt (è mio, è tua)"}
+    requires: [g-gender-def-sg]
+    note: "Edvard, 2026-12-07 (L007): a brief intro after è; the full point is g-possessives (L039)"
   - id: g-prep-di-a-in
     title: {sv: "di, a, in: sono di…, abito a…, vado in…"}
     requires: [g-essere-sg]
@@ -262,7 +266,7 @@ lessons:
     arc: jacob
     core: 7
     new_max: 10
-    grammar: []
+    grammar: [g-poss-intro]
     theme: "On the road to Verona (Jacob at an Autogrill; Axel and the hiker on foot)"
     functions: ask for things (vorrei); ask where; say whose something is (è mio, è tua)
     chunks: andiamo!, vorrei, grazie mille

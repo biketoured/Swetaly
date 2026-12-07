@@ -13,6 +13,8 @@ characters:
   - {id: jacob, name: "Jacob", first: L006, about: {sv: "34 år, italiensk-amerikan. Två månader i Italien, kan bara några ord italienska. Reser på motorcykel och hälsar på släktingar; hans zio bor i Verona (Edvard, 2026-12-07)."}}
   - {id: rosa, name: "Rosa", first: L006, about: {sv: "Driver baren på torget i byn i bergen ovanför Modena. Säger Lei till Jacob. (Claude, L006-utkast; namnet kan ändras.)"}}
   - {id: vecchio, first: L006, about: {sv: "En gammal man vid disken med en tidning. Fotbollsälskare. Säger tu till Jacob (ciao, americano). Sidorna visar \"Gubben\" (story editor, L006-review)."}}
+  - {id: barista, first: L007, about: {sv: "Baristan på ett Autogrill norr om Modena. Vill se kvittot först. Sidorna visar \"Baristan\"."}}
+  - {id: cassiera, first: L007, about: {sv: "Kassörskan på samma Autogrill. Säger Lei till Jacob och hör att han är amerikan. Sidorna visar \"Kassörskan\"."}}
 places: []
 address:
   - {from: rosa, to: jacob, form: "Lei (a barista to an adult stranger)", lesson: L006}

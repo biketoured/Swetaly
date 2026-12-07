@@ -100,12 +100,12 @@ test('linkLine on the real dictionary: an elided word splits before multiword ma
   assert.deepEqual(linkLine("L'acqua!", c.index).map(i => i.text), ["l'", 'acqua']);
 });
 
-test('the real curriculum: 100 slots, 70 core + 30 filler, logical order intact', () => {
+test('the real curriculum: 100 slots, 71 core + 29 filler (L008 became core, Edvard 2026-12-07), logical order intact', () => {
   const c = loadContent(join(here, '..', '..'));
   const out = checkCurriculum(c);
   assert.deepEqual(out.filter(f => f.level === 'block'), []);
   assert.equal(c.curriculum.lessons.length, 100);
-  assert.equal(c.curriculum.lessons.filter(l => l.kind === 'core').length, 70);
-  assert.equal(c.curriculum.lessons.filter(l => l.kind === 'filler').length, 30);
+  assert.equal(c.curriculum.lessons.filter(l => l.kind === 'core').length, 71);
+  assert.equal(c.curriculum.lessons.filter(l => l.kind === 'filler').length, 29);
   assert.ok(c.curriculum.lessons.every(l => (l.grammar ?? []).length <= 1), 'at most one new grammar point per slot');
 });
