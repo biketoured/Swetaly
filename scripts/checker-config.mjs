@@ -28,7 +28,8 @@ export const CONFIG = {
   neverReusedWindow: 20,        // a new word unseen in the next 20 lessons → warn
   lightSpeakingUpTo: 5,         // lessons 1–5: speak items are listen-and-repeat (mode: repeat), not FSRS reviews (fsrs: false) (Edvard, 2026-12-06)
   grammarWordPos: ['article', 'prep', 'pronoun', 'conj'],  // never allowed as known_words (content rule 5) …
-  knownGrammarWords: ['w-e'],   // … except these. Edvard, 2026-12-06: "e" is "an easy word that most swedes kind of know about"
+  knownGrammarWords: ['w-e', 'w-un'],   // … except these. Edvard, 2026-12-06: "e" is "an easy word that most swedes kind of know about";
+                                        // 2026-12-06: "Una and uno is easy for swedes so I do not think it needs to be taught" (w-un = un/una/uno/un')
 };
 
 export function blockFor(position) {

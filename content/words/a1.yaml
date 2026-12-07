@@ -203,8 +203,8 @@ words:
     en: ""
 
   # ---- small words (pos tells the validator they are grammar words) ----
-  - {id: w-un,        it: "un",        pos: article, forms: ["un"],        sv: "en, ett",                 en: ""}
-  - {id: w-il,        it: "il, la, l'",  pos: article, forms: ["il", "la", "l'"], sv: "bestämd artikel: il vino = vinet, la pasta = pastan, l'acqua = vattnet", en: ""}   # one item with three forms (L005), as ho/hai/ha
+  - {id: w-un,        it: "un, una, uno, un'", pos: article, forms: ["un", "una", "uno", "un'"], sv: "obestämd artikel: un caffè = en kaffe, una grappa = en grappa", en: ""}   # one item, four forms (L006); known on Edvard's word (checker-config knownGrammarWords)
+  - {id: w-il,        it: "il, la, l'",  pos: article, forms: ["il", "la", "l'", "lo"], sv: "bestämd artikel: il vino = vinet, la pasta = pastan, l'acqua = vattnet, lo zio = farbrodern", en: ""}   # one item (L005: il, la, l'; lo added in L006 with Edvard's note n-lo-uno), as ho/hai/ha
   - {id: w-cosa,      it: "cosa",      pos: pronoun, forms: ["cosa"],      sv: "vad",                     en: ""}
   - {id: w-prendere,  it: "prendere",  pos: verb,    forms: ["prende"],    sv: "att ta; beställa (på bar)", en: ""}
   - {id: w-ecco,      it: "ecco!",     pos: phrase,  forms: ["ecco"],      sv: "här är, varsågod (ecco il coltello! = här är kniven!)", en: ""}
@@ -551,3 +551,76 @@ words:
 
   # L005 step 5 (2026-12-06, Edvard's edits): ancora (side word); ecco (entry above) becomes a new word
   - {id: w-ancora,    it: "ancora",    pos: adverb,  forms: ["ancora"],    sv: "fortfarande; igen, mer (hai ancora sete? = är du fortfarande törstig?)", en: ""}
+
+  # L006 (2026-12-07, Edvard's list): new latte, cappuccino (entries above), subito, con (above), senza, per, va bene, un po' (above), di (above),
+  # per favore (above; needed for his "un latte, per favore"); known americano, caffè (above), mio; side la motocicletta, lo zio, visitare, lo stadio
+  - {id: w-subito,    it: "subito",    pos: adverb,  forms: ["subito"],    sv: "genast, på en gång",      en: ""}
+  - {id: w-senza,     it: "senza",     pos: prep,    forms: ["senza"],     sv: "utan",                    en: ""}
+  - {id: w-per,       it: "per",       pos: prep,    forms: ["per"],       sv: "för, till (per me = till mig)", en: ""}
+
+  - id: w-va-bene
+    it: "va bene"
+    pos: phrase
+    forms: ["va bene"]
+    sv: "okej, det går bra"
+    en: ""
+
+  - id: w-americano
+    it: "americano"
+    pos: adj
+    forms: ["americano", "americana"]
+    sv: "amerikansk; amerikan; (på bar) un americano = espresso med varmt vatten"
+    en: ""
+
+  - id: w-mio
+    it: "mio"
+    pos: adj
+    forms: ["mio", "mia"]
+    sv: "min, mitt (mio zio = min farbror/morbror)"
+    en: ""
+    notes:
+      - id: n-mio-family
+        type: contrast
+        misleads: [sv]
+        sv: "Mio liknar svenskans min. Med släktord i singular står det utan artikel: mio zio, mio nonno. Annars brukar artikeln vara med: il mio caffè (mitt kaffe)."
+        en: ""
+    # pos adj: a possessive adjective (aggettivo possessivo), so it may be a known word (content rule 5 covers article, prep, pronoun, conj)
+
+  - id: w-zio
+    it: "lo zio"
+    pos: noun
+    gender: m
+    forms: ["zio"]
+    sv: "farbrodern, morbrodern"
+    en: ""
+
+  - id: w-motocicletta
+    it: "la motocicletta"
+    pos: noun
+    gender: f
+    forms: ["motocicletta"]
+    sv: "motorcykeln (i vardagligt tal oftast la moto)"
+    en: ""
+
+  - id: w-visitare
+    it: "visitare"
+    pos: verb
+    conj: are
+    sv: "att besöka, att hälsa på"
+    en: ""
+
+  - id: w-stadio
+    it: "lo stadio"
+    pos: noun
+    gender: m
+    forms: ["stadio"]
+    sv: "stadion, idrottsarenan"
+    en: ""
+
+  - id: w-zucchero
+    it: "lo zucchero"
+    pos: noun
+    gender: m
+    forms: ["zucchero"]
+    sv: "sockret"
+    en: ""

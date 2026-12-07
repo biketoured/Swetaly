@@ -1,6 +1,6 @@
 # L0NN: <working title>
 
-**Status:** step 1 (idea) · **Arc:** <Roger / students / hotel / road trip / Sicily / side story> · **Level:** <A1 / A2> · **Date started:** <YYYY-MM-DD>
+**Status:** step 1 (idea) · **Arc:** <Axel / Jacob / Roger / students / hotel / Sicily / side story> · **Level:** <A1 / A2> · **Date started:** <YYYY-MM-DD>
 <!-- Claude updates the status line after every step: 1 idea → 2 wishes → 3 draft → 4 questions → 5 refined → 6 feedback → done -->
 
 ## 1. Idea (Claude)

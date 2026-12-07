@@ -1,0 +1,38 @@
+# DRAFT 2026-12-07, written by Claude for L006 from Edvard's notes (L006 §2). Needs native review.
+# Edvard: "Una and uno is easy for swedes so I do not think it needs to be taught": so a short point, and the forms count as known words.
+id: g-indef-article
+level: A1
+title:
+  sv: "Un, una: obestämd artikel"
+  en: ""
+
+blocks:
+  - id: g-indef-article-rule
+    type: rule
+    # Edvard's rule, in his words where possible
+    sv: "Feminina ord som har la som artikel har alltid una. För maskulina ord som har artikeln il används alltid un. Una grappa, un caffè, un cappuccino."
+    en: ""
+
+  - id: g-indef-article-table
+    type: table
+    headers: ["bestämd", "obestämd", "exempel"]
+    persons: ["il", "la", "lo", "l' (feminint)"]
+    forms: ["un", "una", "uno", "un'"]
+    sv_persons: ["un caffè, un cappuccino", "una grappa, una forchetta", "uno zio, uno stadio", "un'acqua (l'acqua)"]
+
+  - id: n-read-gender
+    type: contrast
+    misleads: [sv]
+    # Edvard's note
+    sv: "Ju fler gånger man läser ett ord, desto enklare blir det att automatiskt minnas vilket genus ordet har."
+    en: ""
+
+  - id: n-lo-uno
+    type: trap
+    misleads: [sv]
+    # Edvard's note, with the rule narrowed to s + consonant (il sole, il sale take il)
+    sv: "Italienarna tycker att ord som börjar på s + konsonant eller på z ska ha en egen artikel. Därför heter sockret lo zucchero, farbrodern eller morbrodern lo zio och fotbollsstadion lo stadio. Obestämt blir det uno: uno zio. Men s + vokal tar vanlig il: il sole (solen)."
+    en: ""
+    more:
+      sv: "Före ett maskulint ord på vokal blir det un utan apostrof (un amico, en vän), men före ett feminint blir det un' med apostrof (un'amica, en väninna). Det felet gör även italienare."
+      examples: []

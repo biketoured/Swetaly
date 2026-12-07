@@ -1,0 +1,25 @@
+arc: axel
+status: started
+title: {sv: "Axel i Italien"}
+premise:
+  sv: "Axel, 19, tågluffar genom Europa och tänkte stanna en enda dag i Italien. Han blir kvar längre än planerat och börjar intressera sig för landet. Målet är Formel 1-loppet i Monza (4–6 september 2026)."
+decided:
+  - "Axel replaces the road trip as story #4 (Edvard, 2026-12-07: 'Replace #4 with Axel'). The road-trip premise ('someone makes a road trip through Italy') is dropped; it is in git history (content/world/road-trip.yaml)."
+  - "L001–L005 are the start of this story (re-tagged from the side stories, 2026-12-07)."
+  - "In L007 Axel crosses paths with Jacob in Verona, where Jacob's zio lives (Edvard, 2026-12-07)."
+open:
+  - "How the story goes on after Verona, and when it reaches Monza."
+  - "How Axel's lessons share the slots with the other five stories (the curriculum still has the road-trip runs from L054; now labelled axel)."
+characters: []   # Axel and the people of L001–L005 are listed in side.yaml
+places: []
+address: []
+running_gags: []
+threads:   # moved from side.yaml 2026-12-07
+  - id: axel-interrail
+    lessons: "L001 to about L005–L007 (end not decided; the goal is the F1 race at Monza, 4–6 Sep)"
+    vineyard: "Chiara's family vineyard in the Colli Berici, between Vicenza and Verona (Edvard, L005 §5 q4: 'let's just say Colli Berici'; the modern Via Postumia walking route passes there), from L003 c2. Edvard: it lasts 'one and a half lessons' (L003 §5 q2). L004: an afternoon of work in the vineyard, during which Axel realises there is a dinner in the evening (q6). The girl is named Giulia in L004 (q4). La nonna appears at the end of L003, in the door of the house on the hilltop (q5); not named yet."
+    sv: "Axel, 19, tågluffar genom Europa och tänkte stanna en enda dag i Italien. Han blir kvar längre än planerat och börjar intressera sig för landet. Från L003 är han några dagar på familjens vingård (L003 c2 och L004), sedan vidare mot Monza. Axel är den röda tråden."
+    open:
+      # answered: why Axel gets stuck = the train strike (L002), and he chooses to stay because the F1 race at Monza is two weeks away (L003; Edvard)
+      - "Which lesson ends his thread, and which story takes over? (L003 §5 q2: proposal is the vineyard as base until Monza, L007)"
+      # answered: Monza (Edvard, L003 §5 q1); L003 is around 20 August, and the family picks early grapes

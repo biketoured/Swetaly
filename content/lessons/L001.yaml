@@ -5,7 +5,7 @@
 id: L001
 schema: 1
 kind: core
-arc: side
+arc: axel                         # Axel's story (axel.yaml); re-tagged from side 2026-12-07
 status: draft
 checked_by: null
 level: A1

@@ -7,7 +7,7 @@
 id: L005
 schema: 1
 kind: core
-arc: side                         # Axel thread, 5 of ~5–7 (world/side.yaml threads)
+arc: axel                         # Axel's story (axel.yaml); re-tagged from side 2026-12-07
 status: draft
 checked_by: null
 level: A1

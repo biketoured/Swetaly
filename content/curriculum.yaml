@@ -3,7 +3,8 @@
 # 70 core lessons (≤ 10 new words, ≤ 1 new grammar point) reach A1; 30 filler lessons (≤ 3 new words, no new grammar)
 # recycle earlier words and come more often early on. The checker (npm run check:content) verifies that every grammar
 # point comes after the points it requires, and that each written lesson matches its slot.
-# kind: core | filler · arc: side | roger | students | hotel-roma | road-trip | sicily · core: number among the 70 core lessons
+# kind: core | filler · arc: side | axel | jacob | roger | students | hotel-roma | sicily · core: number among the 70 core lessons
+# (Edvard, 2026-12-07: Axel replaces the road trip as story #4; Jacob is story #6. Fillers are written after the core lessons.)
 # chunks: phrases taught as words before their grammar (they count against new_max).
 level_target: A1 (aligned with CILS A1, the strictest A1 exam; see docs/curriculum.md)
 grammar_points:
@@ -201,7 +202,7 @@ grammar_points:
 lessons:
   - id: L001
     kind: core
-    arc: side
+    arc: axel
     core: 1
     new_max: 8
     grammar: []
@@ -210,7 +211,7 @@ lessons:
     chunks: ciao, buongiorno, mi chiamo, piacere, come stai?
   - id: L002
     kind: core
-    arc: side
+    arc: axel
     core: 2
     new_max: 8
     grammar: [g-essere-sg]
@@ -219,7 +220,7 @@ lessons:
     chunks: sono svedese
   - id: L003
     kind: core
-    arc: side
+    arc: axel
     core: 3
     new_max: 8
     grammar: [g-non-questions]
@@ -230,7 +231,7 @@ lessons:
   # procedure evaluation after L005 (proposals/procedure-review-2026-12-06.md, D5).
   - id: L004
     kind: core
-    arc: side
+    arc: axel
     core: 4
     new_max: 10
     grammar: [g-avere-sg]
@@ -239,50 +240,55 @@ lessons:
     chunks: ho fame, ho sete
   - id: L005
     kind: core
-    arc: side
+    arc: axel
     core: 5
     new_max: 10
     grammar: [g-gender-def-sg]
     theme: Things around us
     functions: name things
   - id: L006
+    kind: core
+    arc: jacob
+    core: 6
+    new_max: 10
+    grammar: [g-indef-article]
+    theme: At the bar
+    functions: "order at a bar (Edvard, 2026-12-07: Jacob orders 'un latte, per favore' and gets milk)"
+    chunks: per favore, va bene, un po'
+    # was the L008 slot; swapped 2026-12-07 so the core lessons come first. Numbers 0–20, quanto costa? and vorrei
+    # are not in Edvard's L006 brief: still to place (memory/todo.md).
+  - id: L007
+    kind: core
+    arc: jacob
+    core: 7
+    new_max: 10
+    grammar: []
+    theme: "Verona: Jacob meets Axel"
+    functions: say what you like; suggest going somewhere
+    chunks: mi piace, ti piace?, andiamo!
+    # was the L009 slot (theme "I like it"); Edvard 2026-12-07: Jacob crosses paths with Axel in Verona, where his zio lives
+  - id: L008
     kind: filler
     arc: side
     new_max: 3
     grammar: []
     theme: "Side story: review of L001–L005"
     functions: recycle owed words; no new grammar
-  - id: L007
+    # was L006; fillers are written after the core lessons (Edvard, 2026-12-06)
+  - id: L009
     kind: filler
     arc: side
     new_max: 3
     grammar: []
-    theme: "Side story: review of L005–L006"
+    theme: "Side story: review of L005–L007"
     functions: recycle owed words; no new grammar
-  - id: L008
-    kind: core
-    arc: side
-    core: 6
-    new_max: 10
-    grammar: [g-indef-article]
-    theme: At the bar
-    functions: "order at a bar; ask the price; numbers 0–20 (moved from L004 on Edvard's answer, 2026-12-06: put numbers in a later lesson)"
-    chunks: vorrei, per favore, quanto costa?
-  - id: L009
-    kind: core
-    arc: side
-    core: 7
-    new_max: 10
-    grammar: []
-    theme: I like it
-    functions: say what you like; suggest going somewhere
-    chunks: mi piace, ti piace?, andiamo!
+    # was L007
   - id: L010
     kind: filler
     arc: side
     new_max: 3
     grammar: []
-    theme: "Side story: review of L008–L009"
+    theme: "Side story: review of L006–L007"
     functions: recycle owed words; no new grammar
   - id: L011
     kind: core
@@ -620,7 +626,7 @@ lessons:
     functions: food and cooking
   - id: L054
     kind: core
-    arc: road-trip
+    arc: axel
     core: 37
     new_max: 10
     grammar: [g-weather]
@@ -635,7 +641,7 @@ lessons:
     functions: recycle owed words; no new grammar
   - id: L056
     kind: core
-    arc: road-trip
+    arc: axel
     core: 38
     new_max: 10
     grammar: []
@@ -644,7 +650,7 @@ lessons:
     chunks: un biglietto per…, a che ora parte?
   - id: L057
     kind: core
-    arc: road-trip
+    arc: axel
     core: 39
     new_max: 10
     grammar: [g-conjunctions]
@@ -698,7 +704,7 @@ lessons:
     functions: phone; booking
   - id: L064
     kind: core
-    arc: road-trip
+    arc: axel
     core: 44
     new_max: 10
     grammar: [g-pp-avere]
@@ -713,7 +719,7 @@ lessons:
     functions: recycle owed words; no new grammar
   - id: L066
     kind: core
-    arc: road-trip
+    arc: axel
     core: 45
     new_max: 10
     grammar: []
@@ -721,7 +727,7 @@ lessons:
     functions: write a short postcard
   - id: L067
     kind: core
-    arc: road-trip
+    arc: axel
     core: 46
     new_max: 10
     grammar: [g-pp-irregular]
@@ -791,7 +797,7 @@ lessons:
     functions: invite; relations with others
   - id: L076
     kind: core
-    arc: road-trip
+    arc: axel
     core: 53
     new_max: 10
     grammar: [g-ci-place]
@@ -806,7 +812,7 @@ lessons:
     functions: recycle owed words; no new grammar
   - id: L078
     kind: core
-    arc: road-trip
+    arc: axel
     core: 54
     new_max: 10
     grammar: []
@@ -916,7 +922,7 @@ lessons:
     functions: leave-taking; thanks
   - id: L092
     kind: core
-    arc: road-trip
+    arc: axel
     core: 65
     new_max: 10
     grammar: [g-imperfetto-receptive]
@@ -932,7 +938,7 @@ lessons:
     functions: recycle owed words; no new grammar
   - id: L094
     kind: core
-    arc: road-trip
+    arc: axel
     core: 66
     new_max: 10
     grammar: []

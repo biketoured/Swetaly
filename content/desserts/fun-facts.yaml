@@ -52,3 +52,12 @@ facts:
     licenseStatus: own-text
     sv: "När vinet är pressat blir skal, kärnor och stjälkar kvar. På italienska heter de vinacce. Bönderna i norra Italien slängde dem inte, utan brände dem till en stark sprit: grappa. Namnet kommer troligen från graspa, ett gammalt norditalienskt ord för druvklasen. I Bassano del Grappa, i Veneto, öppnade Bortolo Nardini 1779 en grappabar vid den gamla träbron. Den finns kvar än i dag. I dag är namnet skyddat i EU: grappa ska vara gjord på druvor från Italien. Kanske kommer nonnons grappa från förra årets druvor, från samma rader som Axel klippte i går. Mer än så minns Axel inte av kvällen. Och tiramisùn? Den får en egen efterrätt i en senare lektion."
     en: ""
+
+  - id: d-caffe-nomi
+    lesson: L006
+    status: draft
+    title: {sv: "Vad heter kaffet egentligen?", en: ""}
+    source: "Edvard's wish (L006 §2): 'translations of a bunch of coffee names'. The translations are plain dictionary meanings (Treccani / any Italian dictionary; to verify in the native check). Cappuccino: d-cappuccino-name (Merriam-Webster, Geopop, Wikipedia; story editor 2026-12-05). The americano story (US soldiers in Italy in the Second World War thinning espresso with water) is widely told but not documented; written as 'sägs'. Corretto = espresso 'corrected' with a spirit, often grappa (Wikipedia 'Caffè corretto'). Checked by Claude from memory and common references only, 2026-12-07; needs a source check."
+    licenseStatus: own-text
+    sv: "Kaffenamnen på en italiensk bar är vanliga ord. Latte = mjölk (som Jacob fick lära sig). Macchiato = fläckad: en espresso med en fläck mjölk. Ristretto = koncentrerad: mindre vatten. Lungo = lång: mer vatten. Doppio = dubbel. Corretto = korrigerad: en espresso som har \"rättats till\" med en skvätt sprit, ofta grappa. Cappuccino kommer från kapucinermunkarna och den bruna färgen på deras kåpor. Och americano? Det sägs att amerikanska soldater under andra världskriget tyckte att espresson var för stark och spädde ut den med varmt vatten."
+    en: ""
