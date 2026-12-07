@@ -77,10 +77,18 @@ words:
     sv: "hej; hej då"
     en: ""
     notes:
+      # Edvard's text, 2026-12-07 (split into "Du" and "Ni" at his headings)
       - id: n-ciao-register
         type: trap
         misleads: [sv]
-        sv: "Sedan du-reformen säger vi hej och du till alla. Italienskan har kvar skillnaden: ciao, come stai? och e tu? är du-former, för vänner, familj, barn och jämnåriga. Till en äldre person du inte känner, i en butik eller hos din partners föräldrar första gången: buongiorno. De artiga formerna, come sta? och e Lei?, kommer i nästa lektion. Det är den äldre som erbjuder ciao. Säger hon det först, kan du svara ciao. Ciao betyder både hej och hej då."
+        title: {sv: "Du", en: ""}
+        sv: "Sedan du-reformen i Sverige säger vi \"hej\" och \"du\" till alla. Men italienskan har kvar särbehandlingen: \"ciao, come stai?\" och \"e tu?\" är i du-form och används för vänner, familj, barn och jämnåriga."
+        en: ""
+      - id: n-ciao-ni
+        type: trap
+        misleads: [sv]
+        title: {sv: "Ni", en: ""}
+        sv: "Men till en äldre person du inte känner, ett butiksbiträde eller hos din partners föräldrar första gången anses det artigt att säga buongiorno eller buonasera istället för ciao. De artiga formerna, \"come sta?\" och \"e Lei?\", kommer i nästa lektion. Om en främling erbjuder dig ciao kan du svara ciao. Ciao betyder både hej och hej då."
         en: ""
 
   - id: w-come-stai
@@ -264,7 +272,7 @@ words:
       - id: n-sciopero
         type: culture
         misleads: []
-        sv: "Strejker i kollektivtrafiken är vanliga i Italien och annonseras i förväg. Vissa tider måste regionaltågen ändå gå (fasce di garanzia): vardagar kl. 6–9 och 18–21. Ett tåg som redan rullar när strejken börjar kör bara till slutstationen om det hinner fram inom en timme, annars kan det stanna vid en tidigare station. Sök alltid på \"sciopero treni\" innan en resa."
+        sv: "Strejker i kollektivtrafiken är vanliga i Italien och annonseras i förväg. Sök alltid på \"sciopero treni\" innan en resa."   # shortened by Edvard 2026-12-07
         en: ""
 
   - id: w-mamma

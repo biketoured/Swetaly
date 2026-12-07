@@ -16,7 +16,7 @@ scene:
   sv: "Samma morgon, en halvtimme senare. Axel sitter på det försenade tåget från Vicenza mot Verona, i sandaler och vita tennissockor. Mittemot honom sitter en elegant klädd äldre herre med hatt och tidning. Den här gången tänker Axel på Teresa innan han säger något."
   en: ""
 grammar: [g-essere-sg]
-specials: [s-gender-o-a]          # Edvard's wish (L002 §2)
+specials: []                      # s-gender-o-a removed by Edvard 2026-12-07 ("too much at once"); still in specials.yaml, unplaced
 pronunciation: []
 
 new_words:     # 8 items (slot max 8)
@@ -73,7 +73,7 @@ chapters:
       - {id: L002-c2-20, action: {sv: "Giorgio rycker på axlarna, van vid sånt.", en: ""}}
       - {id: L002-c2-17, who: giorgio, it: "Bene! Sono italiano.",              sv: "Bra! Jag är italienare."}
       - {id: L002-c2-18, action: {sv: "Inga tåg förrän i morgon. Flickans mamma pekar mot staden och säger något långt på italienska. Axel förstår inte ett ord.", en: ""}}
-    shows_notes: [n-e-accent, n-sciopero]
+    shows_notes: [p-e-open-closed, n-sciopero]   # Edvard 2026-12-07: his pronunciation text replaces n-e-accent here; n-e-accent stays in the grammar and the e06 feedback
 
 exercises:
   - id: L002-e01
@@ -87,17 +87,6 @@ exercises:
       - {it: "Sei", approved: false, feedback: {sv: "Sei hör till tu. Till Giorgio säger Axel Lei, och Lei tar samma form som han/hon: è.", en: ""}}
       - {it: "Sono", approved: false, feedback: {sv: "Sono = jag är.", en: ""}}
     notes: [n-lei-polite]
-
-  - id: L002-e02
-    after: L002-c2
-    type: gap
-    et: 15
-    it: "Sì! Sono italian___!"
-    context: {sv: "Flickan säger att hon är italienska.", en: ""}
-    options:
-      - {it: "a", correct: true}
-      - {it: "o", approved: false, feedback: {sv: "Italiano med -o är till en man eller pojke. Flickan säger italiana.", en: ""}}
-    notes: [s-gender-o-a]
 
   - id: L002-e03
     after: L002-c2

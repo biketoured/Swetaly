@@ -13,6 +13,27 @@ pronunciation:
       - {it: "nonna / nona", sv: "mormor eller farmor / den nionde (L005; added by Claude, wording by Edvard, 2026-12-06)"}
     check: "Teacher/native: in northern Italy (incl. Liguria) the s in casa is often voiced [z], so casa/cassa differ in two ways there."
 
+  - id: p-e-open-closed
+    source: "Edvard, 2026-12-07 (L002 chapter 2 'Bra att veta', his wording; his *è = är* asterisks dropped, as the pages show text, not markdown). Shown via L002-c2 shows_notes, not as a lesson pronunciation point."
+    misleads: [sv]
+    title: {sv: "E eller è", en: ""}
+    sv: "Italienskan har som svenskan två e-ljud. È är öppet, ungefär som ordet läsa, eller är (è betyder ju också han/hon/det/ni ÄR, passande nog). E är lite slutnare, likt e i svenskans snett eller eld. Lyssna och härma. Viktigast är att skriva è rätt."   # Edvard's final text, 2026-12-07
+    en: ""
+    check: "Open points for the native check (Claude, 2026-12-07, on Edvard's final text): (1) 'är' is a risky sound anchor: before r, Swedish ä is [æ], more open than [ɛ], and colloquial 'är' is often said [eː], the closed sound. The meaning link è = är is a fine memory aid. (2) In Central Swedish the short e in snett/eld equals short ä [ɛ], the same quality as läsa's ä but shorter, so for most Swedes the anchors contrast length rather than openness. In dialects that keep short e and ä apart (e.g. Finland Swedish) they work. (3) 'ni ÄR': è goes with formal Lei (one person); plural ni = siete. Earlier teacher review 2026-12-07: è = open [ɛ], é = close [e] (it.wikipedia 'Accento grafico'). The conjunction e is CLOSE [e] (Treccani gives 〈é〉; unstressed vowels are close-mid, en.wikipedia 'Italian phonology'), so 'en blandning av e och ä' is wrong. Claude's earlier note calling it defensible was wrong. The Swedish anchors bredda/släppa have short [ɛ] (short e = short ä in Central Swedish), which is the OPEN sound, the opposite of the target. 'Används sällan' is wrong for è (one of the most frequent words) and misleading for é (rare as a written accent, but the close sound is common). Teacher's rewrite pending Edvard's choice. Native check still needed."
+
+  - id: p-vowels-sv
+    source: "Edvard's idea, 2026-12-07, fact-checked by Claude (en.wikipedia 'Italian phonology' and 'Swedish phonology'); Edvard's correction: closed e lies between Swedish le and lä. Unplaced: meant for a future Uttal page in the main menu (todo.md, long term). Needs native check."
+    misleads: [sv]
+    title: {sv: "Vokaler: svenska ljud som inte finns i italienskan", en: ""}
+    sv: "Svenskans långa e (le, Emil), a (av), u (ut), y (yr) och ö (ös) finns inte i italienskan. Italienskt a är alltid ljust, som i katt. Slutet e (e, che) ligger mellan svenskans le och lä. Öppet è ligger nära lä: è, caffè. Italienskt u låter som svenskt o i bo: cubo. O kan vara slutet, som å i så (sono), eller öppet, som å i åtta (cuore). I låter som svenskt i: aprire."
+    en: ""
+    examples:
+      - {it: "cubo", sv: "kuben (u som o i bo)"}
+      - {it: "cuore", sv: "hjärtat (öppet o, som å i åtta)"}
+      - {it: "caffè", sv: "kaffet (öppet è, nära lä)"}
+      - {it: "aprire", sv: "att öppna"}
+    check: "Native/teacher: (1) is 'mellan le och lä' right for close e, and 'nära lä' for open è (without r after ä)? (2) Example words from Claude's knowledge, not dictionary-checked: cuore with open o (Treccani cuòre?), sono with close o. (3) y and ö exist in some northern dialects (Lombard, Piedmontese), not in standard Italian."
+
   - id: p-ci-chi
     source: "Claude, 2026-12-06 (L001), after the L001 review (teacher, Linnea, Bengt, devil's advocate); needs native check"
     misleads: [sv]

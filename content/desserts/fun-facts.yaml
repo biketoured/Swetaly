@@ -13,9 +13,10 @@ facts:
   - id: d-ciao-schiavo
     lesson: L001
     status: draft
-    source: "Treccani, Vocabolario, \"ciao\" (read 2026-12-06): \"voce di origine veneta, da s-ciao, s-ciavo, propr. «(sono vostro) schiavo»\"; greeting on meeting or parting to people addressed with tu; \"un tempo frequente soprattutto nell’Italia settentr., ora di uso internazionale\". Also Wiktionary and Il Post (Itabolario, 2011-06-03). Native check of the Swedish wording open."
+    source: "Treccani, Vocabolario, \"ciao\" (read 2026-12-06): \"voce di origine veneta, da s-ciao, s-ciavo, propr. «(sono vostro) schiavo»\"; greeting on meeting or parting to people addressed with tu; \"un tempo frequente soprattutto nell’Italia settentr., ora di uso internazionale\". Also Wiktionary and Il Post (Itabolario, 2011-06-03). Tja/tjena (added 2026-12-07, Edvard's text): tjena < tjenare/tjänare, an ellipsis of (ödmjuka) tjänare from 'jag är eder ödmjuka tjänare', traced to about 1775 (Wiktionary 'tjena' and 'tjänare', The Local 2018-10-16, Babbel); Wiktionary itself compares it with ciao. Secondary sources only: SAOB not read. Native check of the Swedish wording open."
     licenseStatus: own-text
-    sv: "Ciao kommer från venetianskan, som talas i Veneto, där Vicenza ligger. Förr sa man s-ciavo, ordagrant \"(jag är er) slav\", ungefär \"till er tjänst\". Frasen nöttes ner till s-ciao och till sist ciao. Först var det en hälsning i norra Italien, i dag förstås den i hela världen. Det ödmjukaste ordet blev det mest vardagliga."
+    title: {sv: "Kommer svenskans Tja från Italienskans Ciao?", en: ""}
+    sv: "Ciao kommer från venetianskan, som talas i Veneto, där Vicenza ligger. Förr sa man s-ciavo, ordagrant \"(jag är eder) slav\", ungefär \"till er tjänst\". Frasen nöttes ner till s-ciao och till sist ciao. Först var det en hälsning i norra Italien, i dag förstås den i hela världen. Det ödmjukaste ordet blev det mest vardagliga. Tja är också en nedsliten variant av en artighetshälsning, som från början var \"jag är eder tjänare\" -> \"tjänare\" -> som lett till dagens varianter av tja, tjena, tjabba."
     en: ""
 
   - id: d-lei-signoria

@@ -13,7 +13,7 @@ _Last updated: 2026-12-06 (evening)_
 - **L005 "Basta, grazie!" is done** (2026-12-06). With it, L001–L005 are done (Edvard: "I am done with the 5 first lessons"). Checker: 0 block, 9 warn, all kept (L002 1, L003 3, L004 1, L005 4).
 - **L006 "Un latte, per favore!" is at step 6** (2026-12-07): Edvard's §5 answers and §3 edits applied (father's side: farfar + farbror; all 5 side words kept; uno to "Läs mer", e03 has 2 options; "Visito mio zio" kept; his c2-04 and last line verbatim). Checker 0 block, 5 warn, 88 words; tests 12/12. **Waiting for his OK to mark it done**, then step 1 of L007 (Verona: Jacob meets Axel).
 - **Procedure decisions D1–D9 wait until after L005** (Edvard: "Let's do L004 and L005 before evaluating. Keep these decision questions for that point").
-- **Untracked, not mine:** `proposals/phone-test-readiness-2026-12-06.md` (another session; its to-do item is line 49). Left uncommitted for Edvard.
+- **Learner test view built (2026-12-07, second session):** `tools/learner-test/` + `scripts/build-learner.mjs` + `scripts/serve-learner.mjs`, `npm run learner` / `npm run serve:learner`. L001–L006 step by step, as on the phone, with tap glosses, TTS, answer checking, re-queue and a local log with "Kopiera". Tests 18/18. Smoke-tested in an isolated headless Chrome at 412 px: all 6 lessons finish, 0 JS errors. **Not yet run on Edvard's phone.** Waiting for Edvard: USB or Wi-Fi on the work laptop (VPN adapter present; Wi-Fi filed as Public in Windows). Background: `proposals/phone-test-readiness-2026-12-06.md`.
 - **Unpushed:** 33 commits ahead of origin after the L006 step-6 commit. Edvard pushes himself.
 
 ## Recent sessions

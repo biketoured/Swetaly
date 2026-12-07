@@ -46,7 +46,12 @@ Format: `- [ ] (date added) task — context`. When finished: `- [x] (date added
 ## Content test, before code (panel F1)
 - [ ] (2026-12-05) Write 5 lessons as plain text (story chapter, words, a verb trio, a peculiarity, a Swedish-Italian contrast), and time how long each takes to draft and edit (panel N4).
 - [ ] (2026-12-05) Edvard uses them daily for 2 weeks and notes which days he opened them unprompted and which parts he skipped.
-- [ ] (2026-12-06) **Readiness for the 5-lesson phone test:** `proposals/phone-test-readiness-2026-12-06.md`. The review pages show every answer and have no audio, so a learner view is needed. Open questions: form (A/B/C), testers, phone route, go/stop numbers, native check first. Evaluate together with D1 after L005.
+- [x] (2026-12-06, done 2026-12-07) **Readiness for the 5-lesson phone test:** `proposals/phone-test-readiness-2026-12-06.md`. Decided: learner view (B), Edvard alone, home Wi-Fi, no mic, in-page log, one sitting for L001–L006. Built: `tools/learner-test/` (README there).
+- [ ] (2026-12-07) **Edvard: run the learner test** (L001–L006 in one sitting): `npm run learner`, then `npm run serve:learner`, and paste the "Kopiera" results to Claude. Before that: the route on a work laptop (USB vs Wi-Fi, see below), and switch Windows' network type for "Error 404: WiFi not found…" from Public to Private if Wi-Fi.
+- [ ] (2026-12-07) **Edvard: is a local web server on this work laptop OK** under company policy? The PC has the company VPN adapter "SKAB VPN - Win11". The USB route (`--host 127.0.0.1`) listens on no network at all.
+- [ ] (2026-12-07) **Analyse the learner-test results** when Edvard pastes them: minutes per lesson, where he stopped, lookups per lesson, wrong/override items (content fixes), comments.
+- [ ] (2026-12-07) **Switch `scripts/build-pages.mjs` to `scripts/lib/roles.mjs`** (two copies of the role labels today; can drift). Wait until no session edits build-pages.
+- [ ] (2026-12-07) **Update long memory and `docs/v1-scope.md` "Go / stop"**: the 2-week test was replaced by a one-sitting usability test (Edvard, 2026-12-07). Done in long memory; v1-scope still says "two weeks of daily use".
 
 ## Build tasks (after the decisions above)
 - [x] (2026-12-05, done 2026-12-05) Install Node.js LTS (v26.14.0).
@@ -79,6 +84,13 @@ Format: `- [ ] (date added) task — context`. When finished: `- [x] (date added
 - [ ] (2026-12-05) Placement test (C8), hands-free/audio-only mode (C9), human voice recordings (B15), scripted spoken dialogues (N5).
 - [ ] (2026-12-05) One opt-in reminder (D5). Check first whether Chrome on Android can schedule local notifications without a push server.
 - [ ] (2026-12-05) Honest motivating elements beyond the progress screen.
+- [ ] (2026-12-07) **The learner's main menu (Edvard; outline only, not to be developed yet).** Five entries:
+  - **Dagens lektion:** today's session (= the v1 "Today" screen).
+  - **Arkiv:** finished lessons to re-read and replay; stories are never locked.
+  - **Ordlista:** the learner's words. Probably the same screen as the decided "Dina ord" (architecture §6); to confirm.
+  - **Uttal:** pronunciation pages. The first is the vowel text in `content/grammar/pronunciation.yaml` (`p-vowels-sv`, unplaced). The lesson pronunciation boxes (`p-`) can be collected here too.
+  - **Grammatik:** the grammar book: all grammar points so far, in course order (like the review pages' grammar.html, learner-facing).
+  - **Scope note:** `docs/v1-scope.md` lists Today, the lesson screen, Your words and Settings. Arkiv, Uttal and Grammatik are not in v1. Under the scope rule (Q16), putting them into v1 means pushing something else out. Edvard: long-term plan for now.
 - [ ] (2026-12-05) **From repo round 2, §3 "Later" (Edvard, 2026-12-05):**
   - Scripted dialogues where you play a story character (Q14; same as N5).
   - Film or song clips as the lesson "dessert", if rights can be cleared (Q13).
