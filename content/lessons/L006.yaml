@@ -61,9 +61,9 @@ chapters:
     lines:
       - {id: L006-c2-01, action: {sv: "Rosa torkar av disken och tittar nyfiket på Jacob.", en: ""}}
       - {id: L006-c2-02, who: rosa,    it: "Lei è americano… e un po' italiano?", sv: "Du är amerikan… och lite italienare?"}
-      - {id: L006-c2-03, who: jacob,   it: "Un po'! Mio nonno è di Modena.",   sv: "Lite! Min morfar är från Modena."}
-      - {id: L006-c2-04, action: {sv: "Han har hälsat på kusiner i hela trakten. Men en släkting har han aldrig träffat: mammas bror.", en: ""}}
-      - {id: L006-c2-05, who: jacob,   it: "Visito mio zio. Lui è di Verona.", sv: "Jag ska hälsa på min morbror. Han är från Verona."}
+      - {id: L006-c2-03, who: jacob,   it: "Un po'! Mio nonno è di Modena.",   sv: "Lite! Min farfar är från Modena."}
+      - {id: L006-c2-04, action: {sv: "Han har hälsat på kusiner i hela trakten. Näst på tur är...", en: ""}}
+      - {id: L006-c2-05, who: jacob,   it: "Visito mio zio. Lui è di Verona.", sv: "Jag ska hälsa på min farbror. Han är från Verona."}
       - {id: L006-c2-06, action: {sv: "Gubbens ansikte lyser upp.", en: ""}}
       - {id: L006-c2-07, who: vecchio, it: "Verona? Lo stadio!",               sv: "Verona? Stadion!"}
       - {id: L006-c2-08, action: {sv: "Han säger något långt och snabbt om fotboll. Jacob förstår inte ett ord.", en: ""}}
@@ -75,7 +75,7 @@ chapters:
       - {id: L006-c2-11, who: jacob,   it: "Un po' di latte… va bene. Grazie.", sv: "Lite mjölk… okej. Tack."}
       - {id: L006-c2-12, action: {sv: "Han dricker upp hela glaset. Gubben höjer sin kopp.", en: ""}}
       - {id: L006-c2-13, who: vecchio, it: "Ciao, americano!",                 sv: "Hej då, amerikan!"}
-      - {id: L006-c2-14, action: {sv: "Norrut, mot Verona och en zio han aldrig har träffat. Samtidigt, öster om Verona, vandrar en tysk i ullstrumpor och en svensk i vita tennissockor.", en: ""}}
+      - {id: L006-c2-14, action: {sv: "Jacob tar sig via autostradan (motorvägen) norrut genom det flacka landskapet mot kullarna som kallas Prealpi (för-Alperna). Samtidigt, öster om Verona, vandrar en tysk i ullstrumpor och en svensk i vita tennissockor.", en: ""}}
     shows_notes: [n-mio-family, n-basta]
 
 exercises:
@@ -109,7 +109,6 @@ exercises:
     options:
       - {it: "Un", correct: true}
       - {it: "Una", approved: false, feedback: {sv: "Il caffè är maskulint, så det blir un caffè. Una hör till ord med la.", en: ""}}
-      - {it: "Uno", approved: false, feedback: {sv: "Uno bara före s + konsonant och z: uno zio. Caffè börjar på c: un caffè.", en: ""}, notes: [n-lo-uno]}
 
   - id: L006-e04
     after: L006-c1
@@ -154,7 +153,7 @@ exercises:
     after: L006-c2
     type: translate
     et: 25
-    sv: "Min morfar är italienare."
+    sv: "Min farfar är italienare."
     it: "Mio nonno è italiano."
     accept: ["Il mio nonno è italiano."]   # teacher: correct with nonno, nonna, mamma, papà (Accademia della Crusca)
     common_errors:

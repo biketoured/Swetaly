@@ -7,7 +7,7 @@ decided:
   - "Story #6 (Edvard, 2026-12-07). L006: Jacob at the bar in a small village in Emilia-Romagna; he orders 'un latte, per favore' and gets milk. L007: he crosses paths with Axel in Verona, where his zio lives."
 open:
   - "Where in the US is he from? Which relatives, and where (the village in L006 is not named)?"
-  - "His zio in Verona: name, age. Draft (L006 step 4): mother's side (morfar from Modena, morbror in Verona, Edvard wrote morbror); Jacob has never met him. To confirm (L006 §5 q1)."
+  - "His zio in Verona: name, age. Father's side (Edvard, L006 §5 q1, 2026-12-07): his farfar is from Modena, the zio in Verona is his farbror, so Jacob's surname is presumably Italian."
   - "How his story shares the slots with the other five (no slots after L007 yet)."
 characters:
   - {id: jacob, name: "Jacob", first: L006, about: {sv: "34 år, italiensk-amerikan. Två månader i Italien, kan bara några ord italienska. Reser på motorcykel och hälsar på släktingar; hans zio bor i Verona (Edvard, 2026-12-07)."}}

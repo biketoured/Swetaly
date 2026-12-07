@@ -16,9 +16,10 @@ blocks:
   - id: g-indef-article-table
     type: table
     headers: ["bestämd", "obestämd", "exempel"]
-    persons: ["il", "la", "lo"]
-    forms: ["un", "una", "uno"]
-    sv_persons: ["un caffè, un cappuccino", "una grappa, una forchetta", "uno zio, uno stadio"]
+    persons: ["il", "la"]
+    forms: ["un", "una"]
+    sv_persons: ["un caffè, un cappuccino", "una grappa, una forchetta"]
+    # the lo/uno row moved to "Läs mer" in n-lo-uno (Edvard, L006 §5 q3: A)
     # the un' row (l' feminine) moved to "Läs mer" in n-lo-uno: it contradicted "alltid una" (Linnea, L006 review)
 
   - id: n-read-gender
@@ -32,8 +33,8 @@ blocks:
     type: trap
     misleads: [sv]
     # Edvard's note, with the rule narrowed to s + consonant (il sole, il sale take il)
-    sv: "Italienarna tycker att ord som börjar på s + konsonant eller på z ska ha en egen artikel. Det är lättare att säga lo stadio än il stadio. Därför heter sockret lo zucchero, farbrodern eller morbrodern lo zio och fotbollsstadion lo stadio. Obestämt blir det uno: uno zio. Men s + vokal tar vanlig il: il sole (solen)."
+    sv: "Italienarna tycker att ord som börjar på s + konsonant eller på z ska ha en egen artikel. Det är lättare att säga lo stadio än il stadio. Därför heter sockret lo zucchero, farbrodern eller morbrodern lo zio och fotbollsstadion lo stadio. Men s + vokal tar vanlig il: il sole (solen)."
     en: ""
     more:
-      sv: "Före ett maskulint ord på vokal blir det un utan apostrof (un amico, en vän), men före ett feminint blir det un' med apostrof (un'amica, en väninna). Det felet gör även italienare."
+      sv: "Obestämt blir lo till uno: uno zio, uno stadio. Före ett maskulint ord på vokal blir det un utan apostrof (un amico, en vän), men före ett feminint blir det un' med apostrof (un'amica, en väninna). Det felet gör även italienare."
       examples: []
