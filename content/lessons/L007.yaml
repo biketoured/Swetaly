@@ -43,8 +43,9 @@ chapters:
       - {id: L007-c1-07, action: {sv: "Axel öppnar nonnans påse: bröd, en flaska vatten och en flaska vin.", en: ""}}
       - {id: L007-c1-15, action: {sv: "Innan Axel hinner dricka tar vandraren vattenflaskan. Han dricker. Och dricker. Flaskan är tom.", en: ""}}
       - {id: L007-c1-16, who: axel,          it: "La bottiglia… è tua.",          sv: "Flaskan… är din."}
-      - {id: L007-c1-09, who: escursionista, it: "Grazie mille! E il vino? È per me?", sv: "Tack så mycket! Och vinet? Är det till mig?"}
-      - {id: L007-c1-10, who: axel,          it: "No, no! È la mia bottiglia di vino!", sv: "Nej, nej! Det är min vinflaska!"}
+      - {id: L007-c1-09, who: escursionista, it: "Grazie mille! E il vino? È tuo?", sv: "Tack så mycket! Och vinet? Är det ditt?"}
+      - {id: L007-c1-10, who: axel,          it: "Sì, è la mia bottiglia di vino!", sv: "Ja, det är min vinflaska!"}
+      - {id: L007-c1-18, who: escursionista, it: "Un po' per me?",               sv: "Lite till mig?"}
       - {id: L007-c1-11, action: {sv: "En present från nonnan. Axel kramar flaskan. Vandraren skrattar, bryter brödet och ger Axel den största biten.", en: ""}}
       - {id: L007-c1-08, who: escursionista, it: "Il pane è tuo.",               sv: "Brödet är ditt."}
       - {id: L007-c1-12, who: axel,          it: "Dov'è Verona?",                sv: "Var ligger Verona?"}
