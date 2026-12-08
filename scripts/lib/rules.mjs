@@ -14,7 +14,8 @@ function exerciseItalian(e, L) {
   const push = v => { if (typeof v === 'string') out.push(v); };
   push(e.it);
   // a dictation points at a story line: the learner hears and writes that line (L008-e09, 2026-12-08)
-  if (e.line) push((L?.chapters ?? []).flatMap(ch => ch.lines ?? []).find(l => l.id === e.line)?.it); (e.answers ?? []).forEach(push); push(e.then?.it);
+  if (e.line) push((L?.chapters ?? []).flatMap(ch => ch.lines ?? []).find(l => l.id === e.line)?.it);
+  (e.answers ?? []).forEach(push); push(e.then?.it);
   (e.options ?? []).forEach(o => push(o.it)); (e.pair ?? []).forEach(push);
   return out;
 }
