@@ -25,7 +25,7 @@ pronunciation: []
 new_words:     # 8 items (slot max 10): Edvard's numbers (one item: due–dodici; uno = un), cento, cinquanta, mi scusi;
                # the slot's mi piace, ti piace?; + più as "plus" is the L007 word (Edvard's note)
   [w-numeri, w-cento, w-cinquanta, w-mi-scusi, w-mi-piace, w-ti-piace, w-in-tutto, w-poi]   # in tutto, poi: Edvard's lines need them
-known_words: [w-euro, w-motore, w-riparazione, w-mozzarella, w-salame, w-un]   # cognates (Edvard: "riparazione"; mozzarella)
+known_words: [w-euro, w-motore, w-riparazione, w-mozzarella, w-salame, w-un, w-mamma, w-mio]   # mamma mia: mamma (L002) + mia (L006)   # cognates (Edvard: "riparazione"; mozzarella)
 side_words: [w-costare, w-ce, w-bottiglia]    # costano (Edvard's "In tutto costano"), c'è (his "non c'è più", kept), bottiglia (L007)
 names: [Italia, Lucia]
 
@@ -37,7 +37,7 @@ chapters:
       - {id: L008-c1-01, action: {sv: "Jacob tittar upp från motorcykeln. Framför honom står en ung man i sandaler och vita tennissockor, och en äldre man med stor ryggsäck.", en: ""}}
       - {id: L008-c1-02, who: jacob,         it: "No! Il motore…",                sv: "Nej! Motorn…"}
       - {id: L008-c1-03, action: {sv: "Vandraren lutar sig över motorn. Han lyssnar. Han skakar på huvudet.", en: ""}}
-      - {id: L008-c1-04, who: escursionista, it: "Il motore… basta.",             sv: "Motorn… den är slut."}
+      - {id: L008-c1-04, who: escursionista, it: "Il motore… mamma mia!",         sv: "Motorn… herregud!"}
       - {id: L008-c1-05, who: axel,          it: "Come ti chiami?",               sv: "Vad heter du?"}
       - {id: L008-c1-06, who: jacob,         it: "Jacob. Sono americano…",        sv: "Jacob. Jag är amerikan…"}
       - {id: L008-c1-07, who: jacob,         it: "…e un po' italiano!",           sv: "…och lite italienare!"}
@@ -63,7 +63,7 @@ chapters:
       - {id: L008-c2-05, who: lucia,  it: "…più tre per la bottiglia d'acqua.", sv: "…plus tre för vattenflaskan."}
       - {id: L008-c2-06, who: jacob,  it: "Ecco cento euro.",                sv: "Här är hundra euro."}
       - {id: L008-c2-07, action: {sv: "Sedan mynten. Jacob räknar högt, ett i taget.", en: ""}}
-      - {id: L008-c2-08, who: jacob,  it: "E poi… uno, due, tre, quattro…",  sv: "Och sedan… ett, två, tre, fyra…"}
+      - {id: L008-c2-08, who: jacob,  it: "E poi, c'è uno, due, tre, quattro…", sv: "Och sedan, här är ett, två, tre, fyra…"}
       - {id: L008-c2-09, who: jacob,  it: "…cinque, sei… sei e cinquanta…",  sv: "…fem, sex… sex och femtio…"}
       - {id: L008-c2-10, who: jacob,  it: "…sette.",                         sv: "…sju."}
       - {id: L008-c2-11, action: {sv: "Fickorna är tomma. Axel och vandraren vänder ut och in på sina. Ingenting.", en: ""}}
@@ -106,7 +106,7 @@ exercises:
     et: 25
     sv: "Vad heter du? Jag heter Axel."
     it: "Come ti chiami? Mi chiamo Axel."
-    accept: ["Come ti chiami? Io mi chiamo Axel."]
+    accept: ["Come ti chiami? Io mi chiamo Axel.", "Come ti chiami? Sono Axel.", "Come ti chiami? Io sono Axel."]   # c1-08 models "Io sono Axel" (teacher)
 
   - id: L008-e04
     after: L008-c2
@@ -122,8 +122,8 @@ exercises:
     after: L008-c2
     type: gap
     et: 15
-    it: "Prima dieci euro, e ___ due."
-    context: {sv: "Först tio euro, och sedan två till.", en: ""}
+    it: "Dieci euro, e ___ due."
+    context: {sv: "Tio euro, och sedan två till.", en: ""}
     options:
       - {it: "poi", correct: true}
       - {it: "più", approved: false, feedback: {sv: "Più = plus, mer. Sedan = poi.", en: ""}, notes: [n-piu-meno]}
@@ -145,7 +145,7 @@ exercises:
     et: 25
     sv: "Totalt tio euro och femtio."
     it: "In tutto dieci euro e cinquanta."
-    accept: ["In tutto dieci e cinquanta.", "In tutto, dieci euro e cinquanta."]
+    accept: ["In tutto dieci e cinquanta.", "In tutto, dieci euro e cinquanta.", "In tutto sono dieci euro e cinquanta.", "In tutto fanno dieci euro e cinquanta."]   # teacher
     common_errors:
       - {it: "In tutto dieci euri e cinquanta.", feedback: {sv: "Euro böjs inte: un euro, dieci euro.", en: ""}}
       - {it: "In tutto dieci euro e cinque.", feedback: {sv: "Cinque = fem. Femtio = cinquanta.", en: ""}}
@@ -164,7 +164,7 @@ exercises:
     after: L008-c2
     type: dictation
     et: 20
-    line: L008-c2-12          # "Mi scusi, non c'è più."
+    line: L008-c2-02          # "In tutto costano centootto euro." (not c2-12: the teacher doubts "non c'è più", see q1)
 
   - id: L008-e10
     after: L008-c2

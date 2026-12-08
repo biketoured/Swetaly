@@ -699,7 +699,7 @@ words:
       - id: n-numeri
         type: contrast
         misleads: []
-        sv: "1 uno, 2 due, 3 tre, 4 quattro, 5 cinque, 6 sei, 7 sette, 8 otto, 9 nove, 10 dieci, 11 undici, 12 dodici. Uno är samma ord som un och una. Sei betyder också du är: sei americano? = är du amerikan?"
+        sv: "1 uno, 2 due, 3 tre, 4 quattro, 5 cinque, 6 sei, 7 sette, 8 otto, 9 nove, 10 dieci, 11 undici, 12 dodici. Uno är samma ord som un och una. Sei betyder också du är: sei americano? = är du amerikan? Uttal: c före e och i låter tj som i engelskans church: tjinkwe, djetji, tjento (inte sento). Betoningen: ÚN-di-tji, DÓ-di-tji. Sette och otto har långa konsonanter, som i svenskan."
         en: ""
   - {id: w-cento,      it: "cento",      pos: num, forms: ["cento", "centootto"], sv: "hundra (centootto = cento + otto = 108)", en: ""}
   - {id: w-in-tutto,    it: "in tutto",       pos: phrase, forms: ["in tutto"],      sv: "totalt, sammanlagt", en: ""}
@@ -727,7 +727,7 @@ words:
       - id: n-mi-piace
         type: contrast
         misleads: [sv]
-        sv: "Mi piace = jag gillar det. Ti piace? = gillar du det? Lär dig dem som fraser; hur de är byggda kommer i en senare lektion."
+        sv: "Mi piace = jag gillar det (ordagrant: det behagar mig). Ti piace? = gillar du det? Lär dig dem som fraser; hur de är byggda kommer i en senare lektion."
         en: ""
   - {id: w-ti-piace,     it: "ti piace?",      pos: phrase, forms: ["ti piace"],      sv: "gillar du (det)?", en: ""}
   - {id: w-euro,         it: "l'euro",         pos: noun, gender: m, forms: ["euro"], sv: "euron (böjs inte: un euro, dieci euro)", en: ""}
@@ -736,4 +736,4 @@ words:
   - {id: w-mozzarella,   it: "la mozzarella",  pos: noun, gender: f, forms: ["mozzarella"], sv: "mozzarellan", en: ""}
   - {id: w-salame,       it: "il salame",      pos: noun, gender: m, forms: ["salame"], sv: "salamin (salami är plural på italienska: un salame, due salami)", en: ""}
   - {id: w-costare,      it: "costare",        pos: verb, conj: are,                  sv: "att kosta (costa = kostar; costano = de kostar)", en: ""}
-  - {id: w-ce,           it: "c'è",            pos: phrase, forms: ["c'è"],           sv: "det finns, det är (c'è = ci + è); non c'è più = det finns inte mer", en: ""}
+  - {id: w-ce,           it: "c'è",            pos: phrase, forms: ["c'è"],           sv: "det finns, det är (c'è = ci + è)", en: ""}
