@@ -220,7 +220,7 @@ words:
   - {id: w-e,         it: "e",         pos: conj,    forms: ["e"],         sv: "och",                     en: ""}   # not è (= är): accent pair
   - {id: w-questo,    it: "questo",    pos: pronoun, forms: ["questo"],    sv: "den här, det här",        en: ""}
   - {id: w-essere,    it: "essere",    pos: verb,    forms: ["sono", "sei", "è", "siamo", "siete"], sv: "att vara", en: ""}
-  - {id: w-di,        it: "di",        pos: prep,    forms: ["di"],        sv: "från (è di Modena = är från Modena); av; ofta oöversatt: un po' di latte = lite mjölk", en: ""}
+  - {id: w-di,        it: "di",        pos: prep,    forms: ["di", "d'"],        sv: "från (è di Modena = är från Modena); av; ofta oöversatt: un po' di latte = lite mjölk", en: ""}
   - {id: w-con,       it: "con",       pos: prep,    forms: ["con"],       sv: "med",                     en: ""}
   - {id: w-lei,       it: "Lei",       pos: pronoun, forms: ["Lei"],       sv: "du, ni (artigt); lei = hon", en: ""}   # one form, two uses: Lei (polite you, L002) and lei (she, L004)
   - {id: w-non,       it: "non",       pos: adverb,  forms: ["non"],       sv: "inte",                    en: ""}
@@ -641,7 +641,19 @@ words:
     sv: "jag skulle vilja (ha); artigt sätt att be om något (vorrei un panino)"
     en: ""
     # a form of volere (conditional), taught as a chunk; the verb comes later
-  - {id: w-piu,          it: "più",          pos: adverb, forms: ["più"],          sv: "mer (più latte = mer mjölk)", en: ""}
+  - id: w-piu
+    it: "più"
+    pos: adverb
+    forms: ["più"]
+    sv: "mer (più latte = mer mjölk); plus (tre più cinque = tre plus fem); non… più = inte… längre"
+    en: ""
+    notes:
+      - id: n-piu-meno
+        type: contrast
+        misleads: []
+        # Edvard's note (L008 §2, 2026-12-08); his blank filled with "latinska" (his answer), "piu" → "più"
+        sv: "Più betyder både plus och mer/fler. Meno betyder både minus och mindre/färre. De är besläktade med plus och minus, som kommer från latinska språket. Non … più = inte … längre."
+        en: ""
   - {id: w-cosi,         it: "così",         pos: adverb, forms: ["così"],         sv: "så, så här (sì, così! = ja, så!)", en: ""}
   - {id: w-grazie-mille, it: "grazie mille", pos: phrase, forms: ["grazie mille"], sv: "tack så mycket (ordagrant: tusen tack)", en: ""}
   - {id: w-dove,         it: "dove?",        pos: adverb, forms: ["dove", "dov'"], sv: "var? (dov'è? = dove + è = var är?)", en: ""}
@@ -674,3 +686,54 @@ words:
         misleads: []
         sv: "På många italienska barer, och oftast på Autogrill, betalar man först i kassan (la cassa) och lämnar sedan kvittot i baren. Baristan tar inte emot pengar. Lo scontrino, för s + konsonant (L006)."
         en: ""
+
+  # L008 (2026-12-08, Claude's draft from Edvard's sketch; needs native check)
+  - id: w-numeri
+    it: "due … dodici (2–12)"
+    pos: num
+    forms: ["due", "tre", "quattro", "cinque", "sei", "sette", "otto", "nove", "dieci", "undici", "dodici"]
+    sv: "två … tolv (uno = ett, samma ord som un/una)"
+    en: ""
+    # one item for the numbers 2–12 (Edvard, L008: "1-12 is enough"; "uno, un, una, un' can all be as the same word")
+    notes:
+      - id: n-numeri
+        type: contrast
+        misleads: []
+        sv: "1 uno, 2 due, 3 tre, 4 quattro, 5 cinque, 6 sei, 7 sette, 8 otto, 9 nove, 10 dieci, 11 undici, 12 dodici. Uno är samma ord som un och una. Sei betyder också du är: sei americano? = är du amerikan?"
+        en: ""
+  - {id: w-cento,      it: "cento",      pos: num, forms: ["cento", "centootto"], sv: "hundra (centootto = cento + otto = 108)", en: ""}
+  - {id: w-in-tutto,    it: "in tutto",       pos: phrase, forms: ["in tutto"],      sv: "totalt, sammanlagt", en: ""}
+  - {id: w-poi,          it: "poi",            pos: adverb, forms: ["poi"],           sv: "sedan, sen (e poi = och sedan)", en: ""}
+  - {id: w-cinquanta,  it: "cinquanta",  pos: num, forms: ["cinquanta"],          sv: "femtio (sei e cinquanta = sex och femtio, 6,50)", en: ""}
+  - id: w-mi-scusi
+    it: "mi scusi"
+    pos: phrase
+    forms: ["mi scusi"]
+    sv: "förlåt, ursäkta (till någon du säger Lei till)"
+    en: ""
+    notes:
+      - id: n-scusi
+        type: contrast
+        misleads: [sv]
+        sv: "Mi scusi (eller bara scusi) säger du till någon du säger Lei till: en kassörska, en äldre dam. Till en vän säger du scusa!"
+        en: ""
+  - id: w-mi-piace
+    it: "mi piace"
+    pos: phrase
+    forms: ["mi piace"]
+    sv: "jag gillar (det), det tycker jag om"
+    en: ""
+    notes:
+      - id: n-mi-piace
+        type: contrast
+        misleads: [sv]
+        sv: "Mi piace = jag gillar det. Ti piace? = gillar du det? Lär dig dem som fraser; hur de är byggda kommer i en senare lektion."
+        en: ""
+  - {id: w-ti-piace,     it: "ti piace?",      pos: phrase, forms: ["ti piace"],      sv: "gillar du (det)?", en: ""}
+  - {id: w-euro,         it: "l'euro",         pos: noun, gender: m, forms: ["euro"], sv: "euron (böjs inte: un euro, dieci euro)", en: ""}
+  - {id: w-motore,       it: "il motore",      pos: noun, gender: m, forms: ["motore"], sv: "motorn", en: ""}
+  - {id: w-riparazione,  it: "la riparazione", pos: noun, gender: f, forms: ["riparazione"], sv: "reparationen", en: ""}
+  - {id: w-mozzarella,   it: "la mozzarella",  pos: noun, gender: f, forms: ["mozzarella"], sv: "mozzarellan", en: ""}
+  - {id: w-salame,       it: "il salame",      pos: noun, gender: m, forms: ["salame"], sv: "salamin (salami är plural på italienska: un salame, due salami)", en: ""}
+  - {id: w-costare,      it: "costare",        pos: verb, conj: are,                  sv: "att kosta (costa = kostar; costano = de kostar)", en: ""}
+  - {id: w-ce,           it: "c'è",            pos: phrase, forms: ["c'è"],           sv: "det finns, det är (c'è = ci + è); non c'è più = det finns inte mer", en: ""}

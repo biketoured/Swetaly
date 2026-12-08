@@ -15,6 +15,7 @@ characters:
   - {id: vecchio, first: L006, about: {sv: "En gammal man vid disken med en tidning. Fotbollsälskare. Säger tu till Jacob (ciao, americano). Sidorna visar \"Gubben\" (story editor, L006-review)."}}
   - {id: barista, first: L007, about: {sv: "Baristan på ett Autogrill norr om Modena. Vill se kvittot först. Sidorna visar \"Baristan\"."}}
   - {id: cassiera, first: L007, about: {sv: "Kassörskan på samma Autogrill. Säger Lei till Jacob och hör att han är amerikan. Sidorna visar \"Kassörskan\"."}}
+  - {id: lucia, name: "Lucia", first: L008, about: {sv: "Mekanikerns fru; sitter i kassan i verkstadens lilla butik i en by sydost om Verona. Säger Lei till Jacob. (Claude, L008-utkast; i Edvards skiss \"Kassörskan\"; namnet kan ändras.)"}}
 places: []
 address:
   - {from: rosa, to: jacob, form: "Lei (a barista to an adult stranger)", lesson: L006}

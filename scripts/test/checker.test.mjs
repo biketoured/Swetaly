@@ -100,6 +100,12 @@ test('linkLine on the real dictionary: an elided word splits before multiword ma
   assert.deepEqual(linkLine("L'acqua!", c.index).map(i => i.text), ["l'", 'acqua']);
 });
 
+test('linkLine: a name the lesson lists wins over a dictionary word with the same spelling', () => {
+  const c = loadContent(join(here, '..', '..'));
+  assert.ok(linkLine('Ho nove anni.', c.index).find(i => i.text === 'nove').ids.includes('w-numeri'));
+  assert.equal(linkLine('Ho nove anni.', c.index, ['nove']).find(i => i.text === 'nove').name, 'nove');
+});
+
 test('the real curriculum: 100 slots, 71 core + 29 filler (L008 became core, Edvard 2026-12-07), logical order intact', () => {
   const c = loadContent(join(here, '..', '..'));
   const out = checkCurriculum(c);

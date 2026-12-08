@@ -177,8 +177,11 @@ export function linkLine(text, index, extraNames = []) {
     }
     if (done) continue;
     const t = toks[i];
-    if (index.single.has(t)) out.push({ text: t, ids: [...index.single.get(t)] });
-    else if (index.names.has(t) || extra.has(t)) out.push({ text: t, name: index.names.get(t) ?? t });
+    // a word the lesson itself lists under names counts as a name there, even if it is also in the dictionary
+    // (L004 lists "nove" before the numbers were taught in L008; a character Rosa vs the word rosa). 2026-12-08
+    if (extra.has(t)) out.push({ text: t, name: t });
+    else if (index.single.has(t)) out.push({ text: t, ids: [...index.single.get(t)] });
+    else if (index.names.has(t)) out.push({ text: t, name: index.names.get(t) });
     else if (/^\d+([.,]\d+)?$/.test(t)) out.push({ text: t, number: true });
     else {
       // elision: dov'è → dov' + è ; l'acqua → l' + acqua

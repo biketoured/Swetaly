@@ -71,3 +71,12 @@ facts:
     licenseStatus: own-text
     sv: "Stenmuren där Axel vilade står vid en väg som är över 2 000 år gammal. Den heter Via Postumia. Romarna byggde den år 148 före Kristus, under konsuln Spurius Postumius Albinus, tvärs över norra Italien: från Genua vid Medelhavet till Aquileia vid Adriatiska havet, förbi Cremona, Verona och Vicenza. I Verona står fortfarande en romersk port vid vägen, Arco dei Gavi. I dag går det att vandra hela sträckan, över 900 kilometer. Den kallas ibland Italiens Santiagoled."
     en: ""
+
+  - id: d-euro-monete
+    lesson: L008
+    status: draft
+    title: {sv: "Titta på mynten", en: ""}
+    source: "ECB, 'Italy' (euro coins, national sides): https://www.ecb.europa.eu/euro/coins/html/it.en.html; Deutsche Bundesbank, 'Italy – euro and cent coins'; Wikipedia 'Italian euro coins' (Ciampi chose the Vitruvian Man without a public vote). Read via search summaries by Claude, 2026-12-08. Needs a source check."
+    licenseStatus: own-text
+    sv: "Mynten Jacob räknar har en italiensk baksida, och varje valör har sitt eget konstverk. På 1-euron står Leonardo da Vincis Vitruvianske mannen, människan i cirkeln och kvadraten. På 2-euron syns Dante, diktaren, i ett porträtt av Rafael. På 50-centen rider kejsaren Marcus Aurelius, efter statyn på Capitolium i Rom. Och på 1-centen står Castel del Monte, ett åttkantigt slott från 1200-talet i Apulien. Nästa gång du betalar i Italien: titta på baksidan."
+    en: ""
