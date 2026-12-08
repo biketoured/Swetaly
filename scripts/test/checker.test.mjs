@@ -58,6 +58,16 @@ test('words taught in an earlier lesson count as known', () => {
   assert.ok(!findings.some(f => f.where === 'L002' && f.msg.includes('"ciao"')), 'ciao was taught in L001');
 });
 
+test('new-encounters counts the line a dictation points at', () => {
+  const c = basic();
+  const L = c.lessons[0];
+  L.exercises = [];
+  const warned = () => analyse(c).findings.some(f => f.where === 'L001' && f.rule === 'new-encounters' && f.msg.includes('"w-mi-chiamo"'));
+  assert.ok(warned(), 'mi chiamo: 2 story uses, no exercise');
+  L.exercises = [{ id: 'L001-e99', after: 'L001-c1', type: 'dictation', line: 'L001-c1-01' }];
+  assert.ok(!warned(), 'the dictation of c1-01 is the third encounter');
+});
+
 test('new-word limits and own-story uses', () => {
   const c = basic();
   c.lessons[0].new_words = [...c.lessons[0].new_words, 'w-acqua', 'w-dove', 'w-pizza'];

@@ -9,10 +9,12 @@ export const lessonNumber = id => Number(String(id).replace(/\D/g, '')) || 0;
 const pct = x => `${(x * 100).toFixed(1)}%`;
 
 // Strings in exercises that may contain Italian, to count encounters of new words.
-function exerciseItalian(e) {
+function exerciseItalian(e, L) {
   const out = [];
   const push = v => { if (typeof v === 'string') out.push(v); };
-  push(e.it); (e.answers ?? []).forEach(push); push(e.then?.it);
+  push(e.it);
+  // a dictation points at a story line: the learner hears and writes that line (L008-e09, 2026-12-08)
+  if (e.line) push((L?.chapters ?? []).flatMap(ch => ch.lines ?? []).find(l => l.id === e.line)?.it); (e.answers ?? []).forEach(push); push(e.then?.it);
   (e.options ?? []).forEach(o => push(o.it)); (e.pair ?? []).forEach(push);
   return out;
 }
@@ -106,7 +108,7 @@ export function analyse(content) {
 
     // exercise encounters of new words
     const exUses = new Map([...T].map(id => [id, 0]));
-    for (const e of L.exercises ?? []) for (const s of exerciseItalian(e)) for (const it of linkLine(s, content.index, L.names ?? [])) {
+    for (const e of L.exercises ?? []) for (const s of exerciseItalian(e, L)) for (const it of linkLine(s, content.index, L.names ?? [])) {
       for (const id of it.ids ?? []) if (exUses.has(id)) exUses.set(id, exUses.get(id) + 1);
     }
 

@@ -700,7 +700,7 @@ words:
       - id: n-numeri
         type: contrast
         misleads: []
-        sv: "1 uno, 2 due, 3 tre, 4 quattro, 5 cinque, 6 sei, 7 sette, 8 otto. Uno är samma ord som un och una. Sei betyder också du är: sei americano? = är du amerikan? Uttal: c före e och i låter tj som i engelskans church: tjinkwe, tjento (inte sento), tjinkwanta. Sette och otto har långa konsonanter, som i svenskan."
+        sv: "1 uno, 2 due, 3 tre, 4 quattro, 5 cinque, 6 sei, 7 sette, 8 otto. Uno är samma ord som un och una. Sei betyder också du är: sei americano? = är du amerikan? Uttal: c före e och i låter som ch i engelskans church: cinque, cento (inte sento), cinquanta. Sette och otto har långa konsonanter, som i svenskan."
         en: ""
   - {id: w-cento,      it: "cento",      pos: num, forms: ["cento", "centootto"], sv: "hundra (centootto = cento + otto = 108)", en: ""}
   - {id: w-in-tutto,    it: "in tutto",       pos: phrase, forms: ["in tutto"],      sv: "totalt, sammanlagt", en: ""}

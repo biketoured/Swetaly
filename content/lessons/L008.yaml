@@ -43,7 +43,7 @@ chapters:
       - {id: L008-c1-07, who: jacob,         it: "…e un po' italiano!",           sv: "…och lite italienare!"}
       - {id: L008-c1-08, who: axel,          it: "Piacere! Io sono Axel. Sono svedese.", sv: "Trevligt att träffas! Jag heter Axel. Jag är svensk."}
       - {id: L008-c1-09, who: escursionista, it: "E io sono Julian, sono tedesco!", sv: "Och jag är Julian, jag är tysk!"}
-      - {id: L008-c1-10, action: {sv: "En amerikan, en svensk och en tysk på en grusväg. Det låter som början på ett skämt. Vandraren pekar på ett kyrktorn längre bort: där finns en by, och i byn en verkstad.", en: ""}}
+      - {id: L008-c1-10, action: {sv: "En amerikan, en svensk och en tysk på en grusväg. Det låter som början på ett skämt. Julian pekar på ett kyrktorn längre bort: där finns en by, och i byn en verkstad.", en: ""}}
       - {id: L008-c1-11, who: escursionista, it: "Vieni! Andiamo!",               sv: "Kom! Nu går vi!"}
       - {id: L008-c1-12, action: {sv: "De skjuter motorcykeln i en timme, i hettan.", en: ""}}
     shows_notes: []
@@ -81,10 +81,10 @@ exercises:
     after: L008-c1
     type: choice
     et: 15
-    prompt: {sv: "Någon frågar om allt är bra. Det är det inte: bilen har gått sönder. Vad svarar du?", en: ""}
+    prompt: {sv: "Någon frågar om allt är bra. Det är det inte: motorcykeln har gått sönder. Vad svarar du?", en: ""}
     options:
       - {it: "No, non è tutto bene.", correct: true}
-      - {it: "Sì, tutto bene.", approved: false, feedback: {sv: "Sì, tutto bene = ja, allt är bra. Men bilen har gått sönder!", en: ""}}
+      - {it: "Sì, tutto bene.", approved: false, feedback: {sv: "Sì, tutto bene = ja, allt är bra. Men motorcykeln har gått sönder!", en: ""}}
       - {it: "Mi scusi, tutto bene.", approved: false, feedback: {sv: "Mi scusi = förlåt. Allt är inte bra = non è tutto bene.", en: ""}}
 
   - id: L008-e02
@@ -110,7 +110,7 @@ exercises:
     after: L008-c2
     type: choice
     et: 15
-    prompt: {sv: "Vattnet kostar tre euro, paninon fem. Vad säger kassörskan?", en: ""}
+    prompt: {sv: "Vattnet kostar tre euro, frallorna fem. Vad säger kassörskan?", en: ""}
     options:
       - {it: "In tutto otto euro.", correct: true}
       - {it: "In tutto sette euro.", approved: false, feedback: {sv: "Sette = sju. Tre più cinque = otto (åtta).", en: ""}, notes: [n-numeri]}
@@ -121,7 +121,7 @@ exercises:
     type: gap
     et: 15
     it: "Cinque euro, e ___ due."
-    context: {sv: "Fem euro, och sedan två till.", en: ""}
+    context: {sv: "Fem euro, och sedan två.", en: ""}
     options:
       - {it: "poi", correct: true}
       - {it: "più", approved: false, feedback: {sv: "Più = plus, mer. Sedan = poi.", en: ""}, notes: [n-piu-meno]}
@@ -131,7 +131,7 @@ exercises:
     after: L008-c2
     type: choice          # was listen-pair; the learner view cannot show that type yet
     et: 15
-    prompt: {sv: "Paninon kostar sex euro och femtio. Vad säger kassörskan?", en: ""}
+    prompt: {sv: "Frallan kostar sex euro och femtio. Vad säger kassörskan?", en: ""}
     options:
       - {it: "Sei euro e cinquanta.", correct: true}
       - {it: "Sei euro e cinque.", approved: false, feedback: {sv: "Cinque = fem. Femtio = cinquanta.", en: ""}}
@@ -162,7 +162,7 @@ exercises:
     after: L008-c2
     type: dictation
     et: 20
-    line: L008-c2-02          # "In tutto costano centootto euro."
+    line: L008-c2-12          # "Mi scusi, non ho più soldi." (SLA researcher: soldi needs an exercise; Linnea: centootto and costano are not practised)
 
   - id: L008-e10
     after: L008-c2
