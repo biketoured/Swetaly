@@ -280,8 +280,10 @@ lessons:
     new_max: 10
     grammar: []
     theme: "Verona: Jacob meets Axel"
-    functions: say what you like; suggest going somewhere
+    functions: say what you like; suggest going somewhere; count to 12 and pay (Edvard, 2026-12-08)
     chunks: mi piace, ti piace?
+    # Edvard, 2026-12-08 (L007 q3): the numbers 1–12 ("1-12 is enough"), cento and mi scusi come here, with Jacob paying
+    # for the tyre, water and a panino. The budget (10) must hold mi piace, ti piace? and the numbers: settle at step 3.
     # Edvard, 2026-12-07: Jacob and Axel meet here, not in L007. This replaced the filler "review of L001–L005";
     # the two fillers below now cover L001–L008, so no later lesson number changed. Core numbers after this: +1.
   - id: L009
