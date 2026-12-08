@@ -10,7 +10,7 @@ open:
   - "His zio in Verona: name, age. Father's side (Edvard, L006 §5 q1, 2026-12-07): his farfar is from Modena, the zio in Verona is his farbror, so Jacob's surname is presumably Italian."
   - "How his story shares the slots with the other five (no slots after L007 yet)."
 characters:
-  - {id: jacob, name: "Jacob", first: L006, about: {sv: "34 år, italiensk-amerikan. Två månader i Italien, kan bara några ord italienska. Reser på motorcykel och hälsar på släktingar; hans zio bor i Verona (Edvard, 2026-12-07)."}}
+  - {id: jacob, name: "Jacob", first: L006, about: {sv: "På italienska Giacomo (Lucia, L008). 34 år, italiensk-amerikan. Två månader i Italien, kan bara några ord italienska. Reser på motorcykel och hälsar på släktingar; hans zio bor i Verona (Edvard, 2026-12-07)."}}
   - {id: rosa, name: "Rosa", first: L006, about: {sv: "Driver baren på torget i byn i bergen ovanför Modena. Säger Lei till Jacob. (Claude, L006-utkast; namnet kan ändras.)"}}
   - {id: vecchio, first: L006, about: {sv: "En gammal man vid disken med en tidning. Fotbollsälskare. Säger tu till Jacob (ciao, americano). Sidorna visar \"Gubben\" (story editor, L006-review)."}}
   - {id: barista, first: L007, about: {sv: "Baristan på ett Autogrill norr om Modena. Vill se kvittot först. Sidorna visar \"Baristan\"."}}

@@ -102,8 +102,8 @@ test('linkLine on the real dictionary: an elided word splits before multiword ma
 
 test('linkLine: a name the lesson lists wins over a dictionary word with the same spelling', () => {
   const c = loadContent(join(here, '..', '..'));
-  assert.ok(linkLine('Ho nove anni.', c.index).find(i => i.text === 'nove').ids.includes('w-numeri'));
-  assert.equal(linkLine('Ho nove anni.', c.index, ['nove']).find(i => i.text === 'nove').name, 'nove');
+  assert.ok(linkLine('Ho otto anni.', c.index).find(i => i.text === 'otto').ids.includes('w-numeri'));
+  assert.equal(linkLine('Ho otto anni.', c.index, ['otto']).find(i => i.text === 'otto').name, 'otto');
 });
 
 test('the real curriculum: 100 slots, 71 core + 29 filler (L008 became core, Edvard 2026-12-07), logical order intact', () => {

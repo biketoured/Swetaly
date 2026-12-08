@@ -212,7 +212,7 @@ words:
 
   # ---- small words (pos tells the validator they are grammar words) ----
   - {id: w-un,        it: "un, una, uno, un'", pos: article, forms: ["un", "una", "uno", "un'"], sv: "obestämd artikel: un caffè = en kaffe, una grappa = en grappa", en: ""}   # one item, four forms (L006); known on Edvard's word (checker-config knownGrammarWords)
-  - {id: w-il,        it: "il, la, l'",  pos: article, forms: ["il", "la", "l'", "lo"], sv: "bestämd artikel: il vino = vinet, la pasta = pastan, l'acqua = vattnet, lo zio = farbrodern", en: ""}   # one item (L005: il, la, l'; lo added in L006 with Edvard's note n-lo-uno), as ho/hai/ha
+  - {id: w-il,        it: "il, la, l'",  pos: article, forms: ["il", "la", "l'", "lo", "i"], sv: "bestämd artikel: il vino = vinet, la pasta = pastan, l'acqua = vattnet, lo zio = farbrodern, i panini = frallorna", en: ""}   # one item (L005: il, la, l'; lo added in L006 with Edvard's note n-lo-uno), as ho/hai/ha; plural i added in L008 without a grammar point (Edvard, 2026-12-08: "Plural is not a hard grammar, let it slide"); g-def-article-pl teaches it later
   - {id: w-cosa,      it: "cosa",      pos: pronoun, forms: ["cosa"],      sv: "vad",                     en: ""}
   - {id: w-prendere,  it: "prendere",  pos: verb,    forms: ["prende"],    sv: "att ta; beställa (på bar)", en: ""}
   - {id: w-ecco,      it: "ecco!",     pos: phrase,  forms: ["ecco"],      sv: "här är, varsågod (ecco il coltello! = här är kniven!)", en: ""}
@@ -668,7 +668,7 @@ words:
   - {id: w-me,           it: "me",           pos: pronoun, forms: ["me"],          sv: "mig (efter preposition: per me = till mig)", en: ""}
   - {id: w-tuo,          it: "tuo",          pos: adj,    forms: ["tuo", "tua"],   sv: "din, ditt (tuo med il-ord, tua med la-ord)", en: ""}
   - {id: w-tutto-bene,   it: "tutto bene?",  pos: phrase, forms: ["tutto bene"],   sv: "är allt bra?; tutto bene = allt är bra", en: ""}
-  - {id: w-panino,       it: "il panino",    pos: noun, gender: m, forms: ["panino"], sv: "smörgåsen (fralla med fyllning). En panino, två panini: svenskans en panini är italienskans plural.", en: ""}
+  - {id: w-panino,       it: "il panino",    pos: noun, gender: m, forms: ["panino", "panini"], sv: "smörgåsen (fralla med fyllning). En panino, två panini: svenskans en panini är italienskans plural.", en: ""}
   - {id: w-caffellatte,  it: "il caffellatte", pos: noun, gender: m, forms: ["caffellatte"], sv: "kaffe med mycket varm mjölk (det svenskar kallar latte)", en: ""}
   - {id: w-bravo,        it: "bravo!",       pos: interj, forms: ["bravo"],        sv: "bra!, duktigt! (brava till en kvinna)", en: ""}
   - {id: w-riposare,     it: "riposare",     pos: verb, conj: are,                 sv: "att vila (vorrei riposare = jag skulle vilja vila)", en: ""}
@@ -689,17 +689,18 @@ words:
 
   # L008 (2026-12-08, Claude's draft from Edvard's sketch; needs native check)
   - id: w-numeri
-    it: "due … dodici (2–12)"
+    it: "due … otto (2–8)"
     pos: num
-    forms: ["due", "tre", "quattro", "cinque", "sei", "sette", "otto", "nove", "dieci", "undici", "dodici"]
-    sv: "två … tolv (uno = ett, samma ord som un/una)"
+    forms: ["due", "tre", "quattro", "cinque", "sei", "sette", "otto"]
+    sv: "två … åtta (uno = ett, samma ord som un/una)"
     en: ""
-    # one item for the numbers 2–12 (Edvard, L008: "1-12 is enough"; "uno, un, una, un' can all be as the same word")
+    # one item for the numbers 2–8 (Edvard, L008: first "1-12 is enough", then "due … otto" in his step-6 edit;
+    # "uno, un, una, un' can all be as the same word"). 9–12 come later.
     notes:
       - id: n-numeri
         type: contrast
         misleads: []
-        sv: "1 uno, 2 due, 3 tre, 4 quattro, 5 cinque, 6 sei, 7 sette, 8 otto, 9 nove, 10 dieci, 11 undici, 12 dodici. Uno är samma ord som un och una. Sei betyder också du är: sei americano? = är du amerikan? Uttal: c före e och i låter tj som i engelskans church: tjinkwe, djetji, tjento (inte sento). Betoningen: ÚN-di-tji, DÓ-di-tji. Sette och otto har långa konsonanter, som i svenskan."
+        sv: "1 uno, 2 due, 3 tre, 4 quattro, 5 cinque, 6 sei, 7 sette, 8 otto. Uno är samma ord som un och una. Sei betyder också du är: sei americano? = är du amerikan? Uttal: c före e och i låter tj som i engelskans church: tjinkwe, tjento (inte sento), tjinkwanta. Sette och otto har långa konsonanter, som i svenskan."
         en: ""
   - {id: w-cento,      it: "cento",      pos: num, forms: ["cento", "centootto"], sv: "hundra (centootto = cento + otto = 108)", en: ""}
   - {id: w-in-tutto,    it: "in tutto",       pos: phrase, forms: ["in tutto"],      sv: "totalt, sammanlagt", en: ""}
@@ -737,3 +738,6 @@ words:
   - {id: w-salame,       it: "il salame",      pos: noun, gender: m, forms: ["salame"], sv: "salamin (salami är plural på italienska: un salame, due salami)", en: ""}
   - {id: w-costare,      it: "costare",        pos: verb, conj: are,                  sv: "att kosta (costa = kostar; costano = de kostar)", en: ""}
   - {id: w-ce,           it: "c'è",            pos: phrase, forms: ["c'è"],           sv: "det finns, det är (c'è = ci + è)", en: ""}
+  - {id: w-soldi,        it: "i soldi",        pos: noun, gender: m, forms: ["soldi"], sv: "pengarna (alltid plural: i soldi; non ho più soldi = jag har inga pengar kvar)", en: ""}
+  - {id: w-qualche,      it: "qualche",        pos: adj,    forms: ["qualche"],       sv: "några, lite (alltid med singular: qualche euro = några euro)", en: ""}
+  - {id: w-tempo,        it: "il tempo",       pos: noun, gender: m, forms: ["tempo"], sv: "tiden; vädret (non c'è tempo = det finns ingen tid)", en: ""}

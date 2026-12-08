@@ -21,7 +21,7 @@ essere first; -are → -ere → -ire; modals, *c'è*, *mi piace*, reflexives, ti
 |---|---|---|
 | *c'è / ci sono* | 7 early vs 5 mid/late | **Early (L26)**: corrects the first pass; needed to describe rooms and villages |
 | Possessives | 8 before vs 5 after the passato prossimo | **Before (L39–41, with family)**: Swedes drop the article (*mitt hus* → *la mia casa*) and need the longest exposure |
-| *mi piace* | grammar point mid-course in all books | **Chunk from L8** (moved 2026-12-07; it was L9), system in L32: the stories need it early (Edvard named it) |
+| *mi piace* | grammar point mid-course in all books | **Chunk: place open** (removed from L8 by Edvard on 2026-12-08: "krystat"; it was L9, then L8), system in L32: the stories need it early (Edvard named it) |
 | essere vs avere in the passato prossimo | 13/13 teach both in one unit; learners overuse *avere* | **Separate lessons, 4 lessons apart (L64, L68)**: one point per lesson, but close enough that *avere* doesn't become a habit |
 | lo/la/li/le | 6 after vs 5 before | **After (L79), mostly for understanding**: CILS and CERT.IT treat them as receptive at A1 |
 | Imperative | inside A1 in 6/9 books, CILS, CELI; A2 in CERT.IT | **Inside A1 (L86–90)**, near the end, as most books do |
