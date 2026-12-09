@@ -4,20 +4,20 @@ title: {sv: "Jacob och rötterna"}
 premise:
   sv: "Jacob, 34, är italiensk-amerikan och tillbringar semestern med att utforska sina rötter. Han har varit i Italien i två månader men har inte riktigt lärt sig språket än. Han reser på motorcykel och hälsar på släktingar."
 decided:
-  - "Story #6 (Edvard, 2026-12-07). L006: Jacob at the bar in a small village in Emilia-Romagna; he orders 'un latte, per favore' and gets milk. L007: he crosses paths with Axel in Verona, where his zio lives."
+  - "Story #6 (Edvard, 2026-12-07). L008: Jacob at the bar in a small village in Emilia-Romagna; he orders 'un latte, per favore' and gets milk. L009: he crosses paths with Axel in Verona, where his zio lives."
 open:
-  - "Where in the US is he from? Which relatives, and where (the village in L006 is not named)?"
-  - "His zio in Verona: name, age. Father's side (Edvard, L006 §5 q1, 2026-12-07): his farfar is from Modena, the zio in Verona is his farbror, so Jacob's surname is presumably Italian."
-  - "How his story shares the slots with the other five (no slots after L007 yet)."
+  - "Where in the US is he from? Which relatives, and where (the village in L008 is not named)?"
+  - "His zio in Verona: name, age. Father's side (Edvard, L008 §5 q1, 2026-12-07): his farfar is from Modena, the zio in Verona is his farbror, so Jacob's surname is presumably Italian."
+  - "How his story shares the slots with the other five (no slots after L009 yet)."
 characters:
-  - {id: jacob, name: "Jacob", first: L006, about: {sv: "På italienska Giacomo (Lucia, L008). 34 år, italiensk-amerikan. Två månader i Italien, kan bara några ord italienska. Reser på motorcykel och hälsar på släktingar; hans zio bor i Verona (Edvard, 2026-12-07)."}}
-  - {id: rosa, name: "Rosa", first: L006, about: {sv: "Driver baren på torget i byn i bergen ovanför Modena. Säger Lei till Jacob. (Claude, L006-utkast; namnet kan ändras.)"}}
-  - {id: vecchio, first: L006, about: {sv: "En gammal man vid disken med en tidning. Fotbollsälskare. Säger tu till Jacob (ciao, americano). Sidorna visar \"Gubben\" (story editor, L006-review)."}}
-  - {id: barista, first: L007, about: {sv: "Baristan på ett Autogrill norr om Modena. Vill se kvittot först. Sidorna visar \"Baristan\"."}}
-  - {id: cassiera, first: L007, about: {sv: "Kassörskan på samma Autogrill. Säger Lei till Jacob och hör att han är amerikan. Sidorna visar \"Kassörskan\"."}}
-  - {id: lucia, name: "Lucia", first: L008, about: {sv: "Mekanikerns fru; sitter i kassan i verkstadens lilla butik i en by sydost om Verona. Säger Lei till Jacob. (Claude, L008-utkast; i Edvards skiss \"Kassörskan\"; namnet kan ändras.)"}}
+  - {id: jacob, name: "Jacob", first: L008, about: {sv: "På italienska Giacomo (Lucia, L011). 34 år, italiensk-amerikan. Två månader i Italien, kan bara några ord italienska. Reser på motorcykel och hälsar på släktingar; hans zio bor i Verona (Edvard, 2026-12-07)."}}
+  - {id: rosa, name: "Rosa", first: L008, about: {sv: "Driver baren på torget i byn i bergen ovanför Modena. Säger Lei till Jacob. (Claude, L008-utkast; namnet kan ändras.)"}}
+  - {id: vecchio, first: L008, about: {sv: "En gammal man vid disken med en tidning. Fotbollsälskare. Säger tu till Jacob (ciao, americano). Sidorna visar \"Gubben\" (story editor, L008-review)."}}
+  - {id: barista, first: L009, about: {sv: "Baristan på ett Autogrill norr om Modena. Vill se kvittot först. Sidorna visar \"Baristan\"."}}
+  - {id: cassiera, first: L009, about: {sv: "Kassörskan på samma Autogrill. Säger Lei till Jacob och hör att han är amerikan. Sidorna visar \"Kassörskan\"."}}
+  - {id: lucia, name: "Lucia", first: L011, about: {sv: "Mekanikerns fru; sitter i kassan i verkstadens lilla butik i en by sydost om Verona. Säger Lei till Jacob. (Claude, L011-utkast; i Edvards skiss \"Kassörskan\"; namnet kan ändras.)"}}
 places: []
 address:
-  - {from: rosa, to: jacob, form: "Lei (a barista to an adult stranger)", lesson: L006}
-  - {from: vecchio, to: jacob, form: "tu (an old man to a younger one: ciao, americano)", lesson: L006}
+  - {from: rosa, to: jacob, form: "Lei (a barista to an adult stranger)", lesson: L008}
+  - {from: vecchio, to: jacob, form: "tu (an old man to a younger one: ciao, americano)", lesson: L008}
 running_gags: []

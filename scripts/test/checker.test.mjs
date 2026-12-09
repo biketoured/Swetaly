@@ -116,7 +116,7 @@ test('linkLine: a name the lesson lists wins over a dictionary word with the sam
   assert.equal(linkLine('Ho otto anni.', c.index, ['otto']).find(i => i.text === 'otto').name, 'otto');
 });
 
-test('the real curriculum: 100 slots, 71 core + 29 filler (L008 became core, Edvard 2026-12-07), logical order intact', () => {
+test('the real curriculum: 100 slots, 71 core + 29 filler (L011 became core, Edvard 2026-12-07), logical order intact', () => {
   const c = loadContent(join(here, '..', '..'));
   const out = checkCurriculum(c);
   assert.deepEqual(out.filter(f => f.level === 'block'), []);
@@ -124,4 +124,15 @@ test('the real curriculum: 100 slots, 71 core + 29 filler (L008 became core, Edv
   assert.equal(c.curriculum.lessons.filter(l => l.kind === 'core').length, 71);
   assert.equal(c.curriculum.lessons.filter(l => l.kind === 'filler').length, 29);
   assert.ok(c.curriculum.lessons.every(l => (l.grammar ?? []).length <= 1), 'at most one new grammar point per slot');
+  // 2026-12-08 renumbering: original pattern, slot 100 core; fillers are E
+  const E = c.curriculum.lessons.filter(l => l.id.startsWith('E')).map(l => Number(l.id.slice(1)));
+  assert.deepEqual(E, [4, 7, 10, 13, 16, 19, 22, 25, 28, 31, 34, 37, 40, 43, 46, 49, 52, 55, 58, 61, 65, 69, 73, 77, 81, 85, 89, 93, 97]);
+  assert.equal(c.curriculum.lessons.at(-1).kind, 'core', 'slot 100 is core');
+});
+
+test('curriculum: a filler without the E prefix, or a gap in the numbers, is a block', () => {
+  const mk = lessons => checkCurriculum({ curriculum: { grammar_points: [], lessons } }).filter(f => f.rule === 'slot-id');
+  assert.equal(mk([{ id: 'L001', kind: 'core' }, { id: 'E002', kind: 'filler' }]).length, 0);
+  assert.equal(mk([{ id: 'L001', kind: 'core' }, { id: 'L002', kind: 'filler' }]).length, 1);
+  assert.equal(mk([{ id: 'L001', kind: 'core' }, { id: 'L003', kind: 'core' }]).length, 1);
 });

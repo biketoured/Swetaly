@@ -1,30 +1,32 @@
 # Short memory — current state
 
-_Last updated: 2026-12-06 (evening)_
+_Last updated: 2026-12-08_
 
 ## Where things stand
+- **Renumbered 2026-12-08** (Edvard): a lesson's number is its place in the course; core L, fillers E. Written lessons: L001, L002, L003, L005 (was L004), L006 (was L005), L008 (was L006), L009 (was L007), L011 (was L008, at step 6). Ids in this file use the new numbers. Mapping: docs/renumbering-2026-12-08.md. Checker output identical before/after (ids mapped); tests 21/21.
 - **Content phase.** The design is decided (`project-overview.md`, `docs/architecture.md`, `docs/v1-scope.md`); no app code yet.
 - **Built 2026-12-06 (lasting facts in long memory):** the lesson loop and `/lesson-loop` skill, the checker, the review pages, 11 tests, the 100-lesson curriculum, world files for the 5 arcs plus side stories.
 - **L001 "Ciao eller buongiorno?" is done** (2026-12-06, Edvard happy). The lesson YAML stays `status: draft` until the native check.
 - **L002 "Lei è tedesco?" is done** (2026-12-06). Giorgio and the mother say *tu*, Axel keeps *Lei*. The -o/-a special is trimmed, with the plural behind "Läs mer". 1 warn is kept (*Lei* 2× standalone; the teacher advised it).
 - **L003 "Non capisco!" is done** (2026-12-06). 0 block, 3 warn kept (all from "Ho tempo!"); 79 words; coverage 94.9%. YAML stays status: draft until the native check.
-- **Procedure review done (2026-12-06):** 6 panel members; merged into `proposals/procedure-review-2026-12-06.md` with decisions D1–D9 waiting for Edvard (D1 = pause after L005 for the 2-week test). Fixed now: accent grading back to the decided rule (L002-e06, L003-e06), the n-no-non wording, and side.yaml's answered questions.
-- **L004 "Ho fame!" is done** (2026-12-06, "Yes, L004 done"). His step-6 edit "E Giulia? Lei ha fame!" made bare *e* a side word: 0 block, 1 warn kept (4 side words); 80 words; coverage 95.0%. Numbers 0–20 moved to L008 (bar, prices).
-- **L005 "Basta, grazie!" is done** (2026-12-06). With it, L001–L005 are done (Edvard: "I am done with the 5 first lessons"). Checker: 0 block, 9 warn, all kept (L002 1, L003 3, L004 1, L005 4).
-- **L006 "Un latte, per favore!" is done** (2026-12-07; Edvard moved on to L007). Checker 0 block, 5 warn, 88 words.
-- **L007 "Vorrei riposare un po'" is done** (2026-12-08): the road to Verona; g-poss-intro; checker 0 block, 4 warn, 91 words.
-- **L008 "Cento euro" is at step 6** (2026-12-08, commit 06af5f3): Edvard's q1 A, q2 (Julian, hai qualche euro?) and step-6 feedback applied: mi piace / ti piace? removed (place open), numbers 2–8, soldi new, qualche + tempo side words, plural *i* let slide as a form of w-il. Checker 0 block, 11 warn, **91 words** (86 before; his additions outweigh his cuts). Only the teacher had reviewed L008 (I worked from the misread D3); the other 6 reviewers run on the step-6 draft now. **Waiting for Edvard:** the length, the dessert (Soldi by Mahmood vs the euro coins), the prices (3 panini €5).
-- **Curriculum (2026-12-07):** L008 became a core lesson (the meeting), so 71 core + 29 filler; L007 is the road to Verona.
-- **Procedure decisions D1–D9 wait until after L005** (Edvard: "Let's do L004 and L005 before evaluating. Keep these decision questions for that point").
-- **Learner test view built (2026-12-07, second session):** `tools/learner-test/` + `scripts/build-learner.mjs` + `scripts/serve-learner.mjs`, `npm run learner` / `npm run serve:learner`. L001–L006 step by step, as on the phone, with tap glosses, TTS, answer checking, re-queue and a local log with "Kopiera". Tests 18/18. Smoke-tested in an isolated headless Chrome at 412 px: all 6 lessons finish, 0 JS errors. **Not yet run on Edvard's phone.** Waiting for Edvard: USB or Wi-Fi on the work laptop (VPN adapter present; Wi-Fi filed as Public in Windows). Background: `proposals/phone-test-readiness-2026-12-06.md`.
-- **Unpushed:** 33 commits ahead of origin after the L006 step-6 commit. Edvard pushes himself.
+- **Procedure review done (2026-12-06):** 6 panel members; merged into `proposals/procedure-review-2026-12-06.md` with decisions D1–D9 waiting for Edvard (D1 = pause after L006 for the 2-week test). Fixed now: accent grading back to the decided rule (L002-e06, L003-e06), the n-no-non wording, and side.yaml's answered questions.
+- **L005 "Ho fame!" is done** (2026-12-06, "Yes, L005 done"). His step-6 edit "E Giulia? Lei ha fame!" made bare *e* a side word: 0 block, 1 warn kept (4 side words); 80 words; coverage 95.0%. Numbers 0–20 moved to L011 (bar, prices).
+- **L006 "Basta, grazie!" is done** (2026-12-06). With it, L001–L006 are done (Edvard: "I am done with the 5 first lessons"). Checker: 0 block, 9 warn, all kept (L002 1, L003 3, L005 1, L006 4).
+- **L008 "Un latte, per favore!" is done** (2026-12-07; Edvard moved on to L009). Checker 0 block, 5 warn, 88 words.
+- **L009 "Vorrei riposare un po'" is done** (2026-12-08): the road to Verona; g-poss-intro; checker 0 block, 4 warn, 91 words.
+- **L011 "Cento euro" is at step 6** (2026-12-08, commit 06af5f3): Edvard's q1 A, q2 (Julian, hai qualche euro?) and step-6 feedback applied: mi piace / ti piace? removed (place open), numbers 2–8, soldi new, qualche + tempo side words, plural *i* let slide as a form of w-il. Checker 0 block, 11 warn, **91 words** (86 before; his additions outweigh his cuts). Only the teacher had reviewed L011 (I worked from the misread D3); the other 6 reviewers run on the step-6 draft now. **Waiting for Edvard:** the length, the dessert (Soldi by Mahmood vs the euro coins), the prices (3 panini €5).
+- **Curriculum (2026-12-07):** L011 became a core lesson (the meeting), so 71 core + 29 filler; L009 is the road to Verona.
+- **Procedure decisions updated 2026-12-08:** `proposals/procedure-decisions-2026-12-08.md` (D1 closed by the one-sitting test; D1′ = write L011 before or after testing L003–L009; D2–D9 with fresh facts). Waiting for Edvard's `Svar:` lines.
+- **Clean-ups done 2026-12-08:** `scripts/lib/roles.mjs` is the one role-label list (build-pages.mjs uses it; review pages identical apart from timestamps; tests 18/18); v1-scope Go/stop rewritten for the one-sitting test.
+- **Learner test view built (2026-12-07, second session):** `tools/learner-test/` + `scripts/build-learner.mjs` + `scripts/serve-learner.mjs`, `npm run learner` / `npm run serve:learner`. L001–L008 step by step, as on the phone, with tap glosses, TTS, answer checking, re-queue and a local log with "Kopiera". Tests 18/18. Smoke-tested in an isolated headless Chrome at 412 px: all 6 lessons finish, 0 JS errors. Run over USB (chrome://inspect port forwarding, 127.0.0.1:8767). Edvard tested L001–L002 on 2026-12-07/08; **L003–L009 he tests later** (restart the server then, to copy his results). Server stopped. Background: `proposals/phone-test-readiness-2026-12-06.md`.
+- **Git:** Edvard pushed 749e8bd. Uncommitted since: L001 notes, a1.yaml, L001.md, roles.mjs, build-pages.mjs, v1-scope.md, memory, both procedure files.
 
 ## Recent sessions
 - 2026-12-05: vision, scoping, the panel (21 agents), repo reviews (approvals G1–G21, Q6–Q16 recorded), v1 scope, archived example L001.
 - 2026-12-06: the phone test (speech recognition is matched strictly; .txt backups), Pizzeria Sorpresa archived, the lesson workflow, the curriculum, L001 and L002 done, L003 drafted, reviewed and at step 4.
 
 ## Open, waiting for Edvard (details in todo.md)
-- Edvard OKs L006 as done, then L007; D1–D9 in proposals/procedure-review-2026-12-06.md (postponed by Edvard to after L005: now due). D1–D9 after L005.
+- D1′–D9 in proposals/procedure-decisions-2026-12-08.md. Edvard tests L003–L009 in the learner view.
 - The reference exam for the A1 claim (CILS recommended).
-- The world-file `open:` questions (needed by about L011).
+- The world-file `open:` questions (needed by about L012).
 - Older items: repo-review approvals R1–R11/Q1–Q5, the remaining panel sections 3–5, Swetaly vs Hippolangus, palette roles, go/stop criteria.

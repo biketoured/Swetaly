@@ -1,6 +1,6 @@
 # Learner test view
 
-**What it is:** lessons L001–L006 as a learner sees them, step by step on the phone: scene → story → grammar → exercises → word round → dessert → comment. It records what you do, so we can see minutes per lesson, where you stop and which words you look up.
+**What it is:** lessons L001–L008 as a learner sees them, step by step on the phone: scene → story → grammar → exercises → word round → dessert → comment. It records what you do, so we can see minutes per lesson, where you stop and which words you look up.
 
 **What it is not:** the v1 app. There is no FSRS, no memory between lessons, no offline mode and no microphone. It is a throwaway prototype for one usability test (decided by Edvard on 2026-12-07: all lessons in one sitting, on the home Wi-Fi, no microphone). Background: `proposals/phone-test-readiness-2026-12-06.md`.
 

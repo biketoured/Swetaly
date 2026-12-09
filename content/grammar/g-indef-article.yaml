@@ -1,4 +1,4 @@
-# DRAFT 2026-12-07, written by Claude for L006 from Edvard's notes (L006 §2). Needs native review.
+# DRAFT 2026-12-07, written by Claude for L008 from Edvard's notes (L008 §2). Needs native review.
 # Edvard: "Una and uno is easy for swedes so I do not think it needs to be taught": so a short point, and the forms count as known words.
 id: g-indef-article
 level: A1
@@ -19,8 +19,8 @@ blocks:
     persons: ["il", "la"]
     forms: ["un", "una"]
     sv_persons: ["un caffè, un cappuccino", "una grappa, una forchetta"]
-    # the lo/uno row moved to "Läs mer" in n-lo-uno (Edvard, L006 §5 q3: A)
-    # the un' row (l' feminine) moved to "Läs mer" in n-lo-uno: it contradicted "alltid una" (Linnea, L006 review)
+    # the lo/uno row moved to "Läs mer" in n-lo-uno (Edvard, L008 §5 q3: A)
+    # the un' row (l' feminine) moved to "Läs mer" in n-lo-uno: it contradicted "alltid una" (Linnea, L008 review)
 
   - id: n-read-gender
     type: contrast

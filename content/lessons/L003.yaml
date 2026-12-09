@@ -46,7 +46,7 @@ chapters:
       - {id: L003-c1-12, who: bambina, it: "No! Non è papà! È Bruno!",      sv: "Nej! Det är inte pappa! Det är Bruno! (hunden)"}
       - {id: L003-c1-13, who: chiara,  it: "Papà produce vino.",            sv: "Pappa producerar vin."}
       - {id: L003-c1-14, who: axel,    it: "Vino? Vino italiano?",          sv: "Vin? Italienskt vin?"}
-    shows_notes: [n-non-before-verb, n-ch-k, n-cosa-come]
+    shows_notes: [n-ch-k]                     # 2026-12-08: non notes are in grammar part 1, shown right after
 
   - id: L003-c2
     title: {sv: "Perché? Perché sì!", en: ""}
@@ -78,7 +78,7 @@ chapters:
       - {id: L003-c2-23, who: papa,    it: "Che cosa?",                     sv: "Vad?"}
       - {id: L003-c2-14, action: {sv: "Hunden Bruno nosar på tennissockorna.", en: ""}}
       - {id: L003-c2-25, action: {sv: "Någon visslar och ropar på hunden, som snabbt springer upp till huset på kullens krön. I dörren står en liten, gammal dam och tittar på Axel. Nonna.", en: ""}}
-    shows_notes: [n-perche, n-no-non, n-question-tone, n-tempo]
+    shows_notes: [n-perche, n-tempo]          # 2026-12-08: no/non in grammar part 1; question tone and cosa/come in part 2
 
 exercises:
   - id: L003-e01

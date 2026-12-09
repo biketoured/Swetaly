@@ -1,4 +1,4 @@
-// Hippolangus learner test view (Edvard's one-sitting usability test of L001–L006, decided 2026-12-07).
+// Hippolangus learner test view (Edvard's one-sitting usability test of L001–L008, decided 2026-12-07).
 // A throwaway prototype of the lesson screen, NOT the v1 app: no FSRS, no IndexedDB, no offline cache.
 // It reads content.json (built by scripts/build-learner.mjs) and logs what happens to localStorage,
 // so the results can be copied out with "Visa resultat". Nothing is sent anywhere.
@@ -60,9 +60,13 @@ function noteHtml(n, open = true) {
   const more = n.more ? `<details><summary>Läs mer</summary>${esc(n.more.text)}${(n.more.examples ?? []).map(e => `<br><i>${esc(e.it)}</i> – ${esc(e.sv)}`).join('')}</details>` : '';
   return `<div class="note" data-note="${esc(n.id)}">${n.title ? `<b>${esc(n.title)}</b><br>` : ''}${esc(n.text)}${ex}${more}</div>`;
 }
-function grammarHtml(g) {
-  let h = `<h3>${esc(g.title)}</h3>`;
-  for (const b of g.blocks) {
+// part: which part to show (null = all). skip: note ids already shown in the chapter just before.
+function grammarHtml(g, part = null, skip = new Set()) {
+  const blocks = g.blocks.filter(b => (part === null || (b.part ?? 1) === part) && !(b.type === 'note' && skip.has(b.id)));
+  if (!blocks.length) return '';
+  const sub = part !== null && g.parts?.length > 1 ? g.parts[part - 1] : '';
+  let h = `<h3>${esc(sub || g.title)}</h3>`;
+  for (const b of blocks) {
     if (b.type === 'table') h += `<table><tr>${b.headers.map(x => `<th>${esc(x)}</th>`).join('')}</tr>${b.rows.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</table>`;
     else if (b.type === 'rule') h += `<p>${esc(b.text)}</p>`;
     else h += noteHtml(b);
@@ -137,7 +141,10 @@ function startLesson(L) {
   const chIds = new Set(L.chapters.map(c => c.id));
   L.chapters.forEach((ch, i) => {
     steps.push({ k: 'chapter', ch, seg });
-    if (i === 0 && (L.grammar.length || L.specials.length)) steps.push({ k: 'grammar', seg });
+    // grammar part i+1 after chapter i (a point without parts is all part 1); specials go with part 1
+    const skip = new Set(ch.notes.map(n => n.id));
+    const hasPart = L.grammar.some(g => g.blocks.some(b => (b.part ?? 1) === i + 1 && !(b.type === 'note' && skip.has(b.id))));
+    if (hasPart || (i === 0 && L.specials.length)) steps.push({ k: 'grammar', seg, part: i + 1, skip });
     const ex = L.exercises.filter(e => SUPPORTED.has(e.type) && (e.after === ch.id || (i === L.chapters.length - 1 && !chIds.has(e.after))));
     ex.forEach(e => steps.push({ k: 'ex', e, seg, attempt: 1 }));
     seg++;
@@ -227,9 +234,10 @@ function showChapter({ ch }) {
   app.querySelector('#next').onclick = next;
 }
 
-function showGrammar() {
+function showGrammar(s) {
   const L = run.L;
-  app.innerHTML = `${topBar()}<h2>Grammatik</h2>${L.grammar.map(grammarHtml).join('')}${L.specials.map(n => noteHtml(n)).join('')}<button class="primary" id="next">Fortsätt</button>`;
+  const specials = s.part === 1 ? L.specials.map(n => noteHtml(n)).join('') : '';
+  app.innerHTML = `${topBar()}<h2>Grammatik</h2>${L.grammar.map(g => grammarHtml(g, s.part, s.skip)).join('')}${specials}<button class="primary" id="next">Fortsätt</button>`;
   app.querySelector('#next').onclick = next;
 }
 

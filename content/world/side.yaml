@@ -6,19 +6,19 @@ premise:
 decided:
   - "Side stories come more often at the start, when a topic suits, and when the learner has a lot to repeat (Edvard, 2026-12-06)"
   - "The first 5–10 lessons are mostly stand-alone (Edvard, 2026-12-06)"
-characters:   # one-off side-story people; "lesson" says where they appear. Axel's story (L001–L005) is now its own arc (axel.yaml), but its characters stay here.
+characters:   # one-off side-story people; "lesson" says where they appear. Axel's story (L001–L006) is now its own arc (axel.yaml), but its characters stay here.
   - {id: axel, name: "Axel", first: L001, about: {sv: "19 år, från Sverige, tågluffar genom Europa. Första dagen i Italien; planen var en enda dag. Kan bara ordet ciao (från en film). Reser i mitten av augusti. Har gott om tid: Formel 1-loppet i Monza (4–6 september 2026) är två veckor bort i L003 (Edvard, L003 §5 q1)."}}
   - {id: teresa, name: "Teresa", lesson: L001, about: {sv: "Äldre dam från Vicenza. Vill bli hälsad med buongiorno av främlingar."}}
   - {id: giorgio, name: "Giorgio", first: L002, about: {sv: "Elegant klädd äldre herre, med hatt och tidning. Säger tu till Axel men uppskattar att Axel säger Lei. Tar strejker med ro: han är italienare."}}
-  - {id: chiara, name: "Chiara", first: L002, about: {sv: "Flickans mamma, runt 35. Familjen har en vinodling i Colli Berici, mellan Vicenza och Verona (Edvard, L005 §5 q4). Säger tu till Axel."}}
-  - {id: giulia, name: "Giulia", first: L004, about: {sv: "Chiaras dotter, nio år. Kallas \"bambina\" (flickan) i L002–L003 innan hon säger sitt namn i L004 (Edvard, L003 §5 q4). Säger tu till Axel. Tar hans ryggsäck utan att fråga."}}
+  - {id: chiara, name: "Chiara", first: L002, about: {sv: "Flickans mamma, runt 35. Familjen har en vinodling i Colli Berici, mellan Vicenza och Verona (Edvard, L006 §5 q4). Säger tu till Axel."}}
+  - {id: giulia, name: "Giulia", first: L005, about: {sv: "Chiaras dotter, nio år. Kallas \"bambina\" (flickan) i L002–L003 innan hon säger sitt namn i L005 (Edvard, L003 §5 q4). Säger tu till Axel. Tar hans ryggsäck utan att fråga."}}
   - {id: bruno, name: "Bruno", first: L003, about: {sv: "Familjens stora hund. Gillar Axels tennissockor."}}
-  - {id: nonna, first: L003, about: {sv: "Giulias mormor, Chiaras mamma. Står i dörren i slutet av L003; lär Axel klippa druvor i L004. Säger tu till Axel. Vill bli kallad nonna, inte signora (L005). Har inget namn; sidorna visar \"Nonnan\"."}}
-  - {id: nonno, first: L005, about: {sv: "Giulias morfar, nonnans man. Äter tiramisù med fingrarna. Har en specialgjord glaspipa i skåpet, där grappan rinner genom slingor och droppar ner i glaset (Edvard, L005 §5 q5). Säger tu till Axel. Sidorna och berättelsen kallar honom \"Nonno\" (Edvard, L005 §5 q5)."}}
-  - {id: paola, name: "Paola", first: L004, about: {sv: "En släkting som kommer med den första bilen i L004 (Giulia ropar hennes namn). Tror att Axel är tysk (L005). Hur hon är släkt är inte bestämt (Claude, L005-utkast)."}}
-  - {id: escursionista, first: L005, about: {sv: "Vandraren: en tysk man i femtioårsåldern som bor i Livigno, i de italienska Alperna vid schweiziska gränsen (Edvard, L005; Livigno ligger i Italien, Edvard valde det 2026-12-06). Har gått i tio dagar västerut från Adriatiska havet, längs en gammal romersk väg (Via Postumia, som går genom Colli Berici: L005 §5 q4), genom vingården mot Verona, och ska sedan hem till Livigno. Livigno ligger nordväst om Verona, så han kan inte komma därifrån till fots förbi vingården (L005-review). Säger tu till Axel. Heter Julian (Edvard, L008, 2026-12-08); sidorna visar fortfarande \"Vandraren\" som talare."}}
-  - {id: anna, name: "Anna", first: L004, about: {sv: "En släkting som kommer med bilarna i L004 (Giulia ropar hennes namn). Säger La forchetta e il coltello! vid middagen i L005 (Edvard). Hur hon är släkt är inte bestämt."}}
-  - {id: luigi, name: "Luigi", first: L004, about: {sv: "En pojke på nio år, som Giulia; kliver ur den sista bilen i L004. Säger åt nonno att använda gaffeln i L005 (Edvard). Troligen Giulias kusin (inte bestämt)."}}
+  - {id: nonna, first: L003, about: {sv: "Giulias mormor, Chiaras mamma. Står i dörren i slutet av L003; lär Axel klippa druvor i L005. Säger tu till Axel. Vill bli kallad nonna, inte signora (L006). Har inget namn; sidorna visar \"Nonnan\"."}}
+  - {id: nonno, first: L006, about: {sv: "Giulias morfar, nonnans man. Äter tiramisù med fingrarna. Har en specialgjord glaspipa i skåpet, där grappan rinner genom slingor och droppar ner i glaset (Edvard, L006 §5 q5). Säger tu till Axel. Sidorna och berättelsen kallar honom \"Nonno\" (Edvard, L006 §5 q5)."}}
+  - {id: paola, name: "Paola", first: L005, about: {sv: "En släkting som kommer med den första bilen i L005 (Giulia ropar hennes namn). Tror att Axel är tysk (L006). Hur hon är släkt är inte bestämt (Claude, L006-utkast)."}}
+  - {id: escursionista, first: L006, about: {sv: "Vandraren: en tysk man i femtioårsåldern som bor i Livigno, i de italienska Alperna vid schweiziska gränsen (Edvard, L006; Livigno ligger i Italien, Edvard valde det 2026-12-06). Har gått i tio dagar västerut från Adriatiska havet, längs en gammal romersk väg (Via Postumia, som går genom Colli Berici: L006 §5 q4), genom vingården mot Verona, och ska sedan hem till Livigno. Livigno ligger nordväst om Verona, så han kan inte komma därifrån till fots förbi vingården (L006-review). Säger tu till Axel. Heter Julian (Edvard, L011, 2026-12-08); sidorna visar fortfarande \"Vandraren\" som talare."}}
+  - {id: anna, name: "Anna", first: L005, about: {sv: "En släkting som kommer med bilarna i L005 (Giulia ropar hennes namn). Säger La forchetta e il coltello! vid middagen i L006 (Edvard). Hur hon är släkt är inte bestämt."}}
+  - {id: luigi, name: "Luigi", first: L005, about: {sv: "En pojke på nio år, som Giulia; kliver ur den sista bilen i L005. Säger åt nonno att använda gaffeln i L006 (Edvard). Troligen Giulias kusin (inte bestämt)."}}
   - {id: luca, name: "Luca", lesson: L001, about: {sv: "Teresas barnbarn, i tjugoårsåldern. Reser med henne till Venedig; pratar gärna i telefon."}}
 places:
   - {id: umea, name: "Umeå", first: L003, about: {sv: "Axels hemstad. Ingen italienare kan uttala den."}}
@@ -34,15 +34,15 @@ address:
   - {from: bambina, to: axel, form: tu, lesson: L002}
   - {from: papa, to: axel, form: tu, lesson: L003}
   - {from: chiara, to: axel, form: tu, lesson: L003}
-  - {from: nonna, to: axel, form: "tu (vieni, hai fame?)", lesson: L004}
-  - {from: axel, to: nonna, form: "Lei (buongiorno, signora; e Lei?); only Giulia says nonna (L001 rule: nonna is for your own grandmother)", lesson: L004}
-  - {from: axel, to: nonna, form: "signora → nonna: she says 'Signora? Io sono la nonna!' at dinner, and he says 'Ciao, nonna!' when he leaves (L005 draft; Edvard's ending: speaking Italian made him one of the family)", lesson: L005}
-  - {from: nonno, to: axel, form: tu, lesson: L005}
-  - {from: escursionista, to: axel, form: "tu (sei italiano?, vieni?: hikers say tu)", lesson: L005}
-  - {from: axel, to: escursionista, form: "Lei (e Lei?: an older stranger)", lesson: L005}
-  - {from: giulia, to: axel, form: tu, lesson: L004}
+  - {from: nonna, to: axel, form: "tu (vieni, hai fame?)", lesson: L005}
+  - {from: axel, to: nonna, form: "Lei (buongiorno, signora; e Lei?); only Giulia says nonna (L001 rule: nonna is for your own grandmother)", lesson: L005}
+  - {from: axel, to: nonna, form: "signora → nonna: she says 'Signora? Io sono la nonna!' at dinner, and he says 'Ciao, nonna!' when he leaves (L006 draft; Edvard's ending: speaking Italian made him one of the family)", lesson: L006}
+  - {from: nonno, to: axel, form: tu, lesson: L006}
+  - {from: escursionista, to: axel, form: "tu (sei italiano?, vieni?: hikers say tu)", lesson: L006}
+  - {from: axel, to: escursionista, form: "Lei (e Lei?: an older stranger)", lesson: L006}
+  - {from: giulia, to: axel, form: tu, lesson: L005}
   - {from: axel, to: papa, form: "Lei (come sta?)", lesson: L003}
 running_gags:
-  - {id: tedesco, kept: "Edvard 2026-12-06 (L003 §5 q5): keep; L004 §5 q3: not every lesson, next at the L005 dinner", sv: "Alla tror att Axel är tysk (sandaler och vita tennissockor). Inte varje lektion (Edvard, L004: \"it would be too much to have it each lesson\"), men där det passar; nästa gång på middagen i L005. I hans sista lektion gissar någon äntligen \"svedese?\" direkt.", first: L002, by: "story editor, L002 review"}
+  - {id: tedesco, kept: "Edvard 2026-12-06 (L003 §5 q5): keep; L005 §5 q3: not every lesson, next at the L006 dinner", sv: "Alla tror att Axel är tysk (sandaler och vita tennissockor). Inte varje lektion (Edvard, L005: \"it would be too much to have it each lesson\"), men där det passar; nästa gång på middagen i L006. I hans sista lektion gissar någon äntligen \"svedese?\" direkt.", first: L002, by: "story editor, L002 review"}
 # threads: the Axel thread moved to content/world/axel.yaml (Edvard, 2026-12-07: Axel replaces the road trip as story #4).
-# The L001–L005 characters (Axel, the vineyard family, Teresa, Giorgio…) stay listed above.
+# The L001–L006 characters (Axel, the vineyard family, Teresa, Giorgio…) stay listed above.

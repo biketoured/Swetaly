@@ -115,7 +115,7 @@ export function loadContent(root) {
   const curFile = join(c, 'content', 'curriculum.yaml');
   if (existsSync(curFile)) { files.push(relative(root, curFile)); curriculum = readYaml(root, curFile); }
 
-  // lessons, in path order (by ID: L001, L002 …)
+  // lessons, in course order by number (L001, L002, L003, E004, L005 …; E = filler/extra, 2026-12-08)
   const lessons = [];
   for (const f of yamlFiles(join(c, 'content', 'lessons'))) {
     const rel = relative(root, f); files.push(rel);
@@ -126,7 +126,7 @@ export function loadContent(root) {
     for (const e of doc.exercises ?? []) claim(e.id, rel);
     lessons.push({ ...doc, file: rel });
   }
-  lessons.sort((a, b) => a.id.localeCompare(b.id, 'en', { numeric: true }));
+  lessons.sort((a, b) => Number(String(a.id).slice(1)) - Number(String(b.id).slice(1)));
 
   const index = buildIndex(words, characters, places);
   return { root, files, ids, problems, words, notes, grammar, specials, pronunciation, desserts, characters, places, arcs, curriculum, lessons, index };
@@ -158,7 +158,7 @@ function buildIndex(words, characters, places) {
 export function linkLine(text, index, extraNames = []) {
   // Split elided words up front (cos'è → cos' + è), so a multiword entry can match across the split
   // ("che cos'è" → "che cos'" + "è"). A token that is itself a word or part of a multiword entry
-  // (c'è in "c'è un coniglio") stays whole. (L005 review, 2026-12-06)
+  // (c'è in "c'è un coniglio") stays whole. (L006 review, 2026-12-06)
   const multiToks = index.multiToks ?? (index.multiToks = new Set([...index.multi.keys()].flatMap(k => k.split(' '))));
   const toks = tokenize(text).flatMap(t => {
     if (index.single.has(t) || multiToks.has(t) || index.names.has(t)) return [t];
@@ -178,7 +178,7 @@ export function linkLine(text, index, extraNames = []) {
     if (done) continue;
     const t = toks[i];
     // a word the lesson itself lists under names counts as a name there, even if it is also in the dictionary
-    // (L004 lists "nove" before the numbers were taught in L008; a character Rosa vs the word rosa). 2026-12-08
+    // (L005 lists "nove" before the numbers were taught in L011; a character Rosa vs the word rosa). 2026-12-08
     if (extra.has(t)) out.push({ text: t, name: t });
     else if (index.single.has(t)) out.push({ text: t, ids: [...index.single.get(t)] });
     else if (index.names.has(t)) out.push({ text: t, name: index.names.get(t) });

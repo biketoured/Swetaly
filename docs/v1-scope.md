@@ -78,5 +78,8 @@
 - **Never:** streaks, points, hearts, mascots, leaderboards, guilt messages, backlog walls.
 
 ## Go / stop
-- **Checkpoint:** after the 5-lesson slice, plus two weeks of daily use.
-- **Criteria (N3):** still to be set by Edvard. Example: opened unprompted 5+ days a week; lesson 15 reached within 6 weeks.
+- **Checkpoint (changed 2026-12-07):** a one-sitting usability test of the finished lessons (L001–L009) in the learner test view (`tools/learner-test/`), by Edvard on his phone. It replaces the earlier "two weeks of daily use" (Edvard: "No need to have an actual multiday phase for testing").
+  - It measures the layout, the flow, minutes per lesson, where he stops and which words he looks up.
+  - It does not measure return days or retention.
+  - Next step: the same view sent to friends who are beginners. Then the results analyser is worth building (todo).
+- **Criteria (N3):** still to be set by Edvard. Example: opened unprompted 5+ days a week; lesson 15 reached within 6 weeks. These need real multi-day use, so they apply to the app or to the friends' test, not to the one-sitting test.

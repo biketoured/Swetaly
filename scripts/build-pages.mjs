@@ -11,6 +11,7 @@ import { dirname, resolve, join } from 'node:path';
 import { mkdirSync, writeFileSync, rmSync, existsSync, renameSync } from 'node:fs';
 import { loadContent, ContentError, normalise, tokenize } from './lib/content.mjs';
 import { analyse, lessonNumber } from './lib/rules.mjs';
+import { ROLE_LABELS } from './lib/roles.mjs';
 
 const args = process.argv.slice(2);
 const rootArg = args.indexOf('--root');
@@ -88,7 +89,10 @@ function noteHtml(n) {
 
 function grammarHtml(g) {
   let h = `<h3 id="${esc(g.id)}">${esc(sv(g.title))} <span class="tag">${esc(g.id)}</span></h3>`;
+  let part = 0;
   for (const b of g.blocks ?? []) {
+    // a point split into parts (shown after chapter 1, 2… in the learner view): a sub-heading per part
+    if ((g.parts ?? []).length > 1 && (b.part ?? 1) !== part) { part = b.part ?? 1; h += `<h4>Part ${part}: ${esc(sv(g.parts[part - 1]))}</h4>`; }
     if (b.type === 'table') {
       // optional `headers` for tables that are not verb tables (e.g. a question-word list)
       h += `<table><tr>${(b.headers ?? ['person', b.verb ?? '', 'svenska']).map(x => `<th>${esc(x)}</th>`).join('')}</tr>` +
@@ -146,10 +150,9 @@ function lessonPage(r, content, findings) {
   const nBlock = fs.filter(f => f.level === 'block').length, nWarn = fs.filter(f => f.level === 'warn').length;
   const newForms = new Set((L.new_words ?? []).flatMap(id => content.words.get(id)?.forms ?? []));
   const sideForms = new Map((L.side_words ?? []).flatMap(id => (content.words.get(id)?.forms ?? []).map(f => [f, content.words.get(id).sv])));
-  // unnamed roles get a Swedish label (Linnea, L003 review); they are not added to the world file,
-  // because a character name like "bambina" would then count as a name token in every story
-  const roles = { bambina: 'Flickan', papa: 'Pappan', mamma: 'Mamman', nonna: 'Nonnan', nonno: 'Nonno', escursionista: 'Vandraren', tutti: 'Alla', vecchio: 'Gubben', barista: 'Baristan', cassiera: 'Kassörskan' };
-  const who = id => content.characters.get(id)?.name ?? roles[id] ?? id;
+  // unnamed roles get a Swedish label (Linnea, L003 review) from the one shared list in scripts/lib/roles.mjs
+  // (also used by the learner view); new roles go there, not here
+  const who = id => content.characters.get(id)?.name ?? ROLE_LABELS[id] ?? id;
   const wordRow = id => { const w = content.words.get(id); return `<tr><td><b>${esc(w?.it ?? id)}</b></td><td>${esc(w?.sv ?? '?')}</td><td class="meta small">${esc(w?.pos ?? '')}${w?.gender ? ' ' + esc(w.gender) : ''}</td></tr>`; };
   let h = `<h1>${esc(L.id)} · ${esc(sv(L.theme) || L.title || '')}</h1>
 <p class="meta">${esc(L.kind ?? 'core')}${L.arc ? ' · ' + esc(L.arc) : ''} · ${esc(L.level ?? '')} · status: ${esc(L.status ?? 'draft')} · ${r.counts.total} Italian words · new ${r.newWords.length} · coverage after the lesson ${(r.reread * 100).toFixed(0)}%</p>

@@ -1,4 +1,4 @@
-# DRAFT 2026-12-06, written by Claude for L004 (Edvard's wishes: avere, the subject pronouns, "ho fame"). Needs native review.
+# DRAFT 2026-12-06, written by Claude for L005 (Edvard's wishes: avere, the subject pronouns, "ho fame"). Needs native review.
 id: g-avere-sg
 level: A1
 title:
@@ -21,7 +21,7 @@ blocks:
   - id: n-avere-states
     type: contrast
     misleads: [sv]
-    # Edvard's note (L004 §2), in his words where possible
+    # Edvard's note (L005 §2), in his words where possible
     sv: "Vissa känslor och tillstånd beskrivs som att man har dem, istället för att vara. Ho fame är bokstavligen \"jag har hunger\" (jag är hungrig). Ho sete = jag är törstig. Ho nove anni = jag är nio år, bokstavligen \"jag har nio år\". Säg aldrig \"sono fame\"."
     en: ""
     more:

@@ -37,7 +37,7 @@ facts:
     en: ""
 
   - id: d-coniglio-cunicolo
-    lesson: L004
+    lesson: L005
     status: draft
     title: {sv: "Kaninen och tunneln", en: ""}
     source: "Wiktionary (it/en), 'coniglio' and 'cuniculus': coniglio < Latin cuniculus, a doublet of cunicolo (tunnel); cuniculus also meant a burrow or underground passage (mine, catacomb). Revista de Estudios de Lingüística (recyt.fecyt.es, art. 87850) citing Pisani 1932: cuniculus is probably an Iberian word (cf. Basque unchi); ancient writers gave the animal a Spanish origin. Checked by Claude 2026-12-06 via search summaries, not the full texts. Treccani not consulted yet."
@@ -46,25 +46,25 @@ facts:
     en: ""
 
   - id: d-grappa-vinacce
-    lesson: L005
+    lesson: L006
     status: draft
     title: {sv: "Grappa: det som blev kvar", en: ""}
-    source: "Edvard's wish (L005 §2): grappa and its history, plus the promise that tiramisù gets a later dessert (Edvard, L005 §5 q3: no lesson number). Checked by Claude 2026-12-06 via search summaries, not the full texts: grappa is distilled from vinacce (pomace: skins, seeds, stalks left after pressing; Wikipedia 'Grappa', grappa.com FAQ); the name probably from northern Italian graspa/graspo (the bunch or its stalk; my-personaltrainer.it) or medieval Latin grappolus (grappa.com), so 'troligen'; an EU-protected name, 'reserved exclusively to grape marc ... from grapes grown and vinified in Italy' (EUR-Lex, Commission Implementing Regulation (EU) 2023/452, Grappa della Valle d'Aosta; the general rule is in Regulation (EU) 2019/787, not read); Nardini opened a grapperia at the Ponte Vecchio in Bassano del Grappa in 1779 (Wikipedia 'Nardini (grappa)', Difford's Guide); 'Italy's oldest distillery' is the company's own claim. Not claimed: any link between Monte Grappa and the drink. Native/source check open."
+    source: "Edvard's wish (L006 §2): grappa and its history, plus the promise that tiramisù gets a later dessert (Edvard, L006 §5 q3: no lesson number). Checked by Claude 2026-12-06 via search summaries, not the full texts: grappa is distilled from vinacce (pomace: skins, seeds, stalks left after pressing; Wikipedia 'Grappa', grappa.com FAQ); the name probably from northern Italian graspa/graspo (the bunch or its stalk; my-personaltrainer.it) or medieval Latin grappolus (grappa.com), so 'troligen'; an EU-protected name, 'reserved exclusively to grape marc ... from grapes grown and vinified in Italy' (EUR-Lex, Commission Implementing Regulation (EU) 2023/452, Grappa della Valle d'Aosta; the general rule is in Regulation (EU) 2019/787, not read); Nardini opened a grapperia at the Ponte Vecchio in Bassano del Grappa in 1779 (Wikipedia 'Nardini (grappa)', Difford's Guide); 'Italy's oldest distillery' is the company's own claim. Not claimed: any link between Monte Grappa and the drink. Native/source check open."
     licenseStatus: own-text
     sv: "När vinet är pressat blir skal, kärnor och stjälkar kvar. På italienska heter de vinacce. Bönderna i norra Italien slängde dem inte, utan brände dem till en stark sprit: grappa. Namnet kommer troligen från graspa, ett gammalt norditalienskt ord för druvklasen. I Bassano del Grappa, i Veneto, öppnade Bortolo Nardini 1779 en grappabar vid den gamla träbron. Den finns kvar än i dag. I dag är namnet skyddat i EU: grappa ska vara gjord på druvor från Italien. Kanske kommer nonnons grappa från förra årets druvor, från samma rader som Axel klippte i går. Mer än så minns Axel inte av kvällen. Och tiramisùn? Den får en egen efterrätt i en senare lektion."
     en: ""
 
   - id: d-caffe-nomi
-    lesson: L006
+    lesson: L008
     status: draft
     title: {sv: "Vad heter kaffet egentligen?", en: ""}
-    source: "Edvard's wish (L006 §2): 'translations of a bunch of coffee names'. The translations are plain dictionary meanings (Treccani / any Italian dictionary; to verify in the native check). Cappuccino: d-cappuccino-name (Merriam-Webster, Geopop, Wikipedia; story editor 2026-12-05). The americano story (US soldiers in Italy in the Second World War thinning espresso with water) is widely told but not documented; written as 'sägs'. Corretto = espresso 'corrected' with a spirit, often grappa (Wikipedia 'Caffè corretto'). Checked by Claude from memory and common references only, 2026-12-07; needs a source check."
+    source: "Edvard's wish (L008 §2): 'translations of a bunch of coffee names'. The translations are plain dictionary meanings (Treccani / any Italian dictionary; to verify in the native check). Cappuccino: d-cappuccino-name (Merriam-Webster, Geopop, Wikipedia; story editor 2026-12-05). The americano story (US soldiers in Italy in the Second World War thinning espresso with water) is widely told but not documented; written as 'sägs'. Corretto = espresso 'corrected' with a spirit, often grappa (Wikipedia 'Caffè corretto'). Checked by Claude from memory and common references only, 2026-12-07; needs a source check."
     licenseStatus: own-text
     sv: "Kaffenamnen på en italiensk bar är vanliga ord. Latte = mjölk (som Jacob fick lära sig). Vill du ha det svenskar kallar latte, säg caffellatte eller latte macchiato: mjölk \"fläckad\" med kaffe. Macchiato = fläckad: en espresso med en fläck mjölk. Ristretto = koncentrerad: mindre vatten. Lungo = lång: mer vatten. Doppio = dubbel. Corretto = korrigerad: en espresso som har \"rättats till\" med en skvätt sprit, ofta grappa. Cappuccino kommer från kapucinermunkarna och den bruna färgen på deras kåpor. Och americano? Det sägs att amerikanska soldater under andra världskriget tyckte att espresson var för stark och spädde ut den med varmt vatten."
     en: ""
 
   - id: d-via-postumia
-    lesson: L007
+    lesson: L009
     status: draft
     title: {sv: "Den gamla romerska vägen", en: ""}
     source: "Wikipedia (it/en 'Via Postumia'); siviaggia.it 'Via Postumia: 940 km lungo l'antica strada romana'; greenme.it; waymarking.com (Arco dei Gavi). Read via search summaries by Claude, 2026-12-07. Sources differ on the route's length (about 930–940 km) and on which stretches date from 148 BC; the text avoids both details. Needs a source check."
@@ -73,7 +73,7 @@ facts:
     en: ""
 
   - id: d-euro-monete
-    lesson: L008
+    lesson: L011
     status: draft
     title: {sv: "Titta på mynten", en: ""}
     source: "ECB, 'Italy' (euro coins, national sides): https://www.ecb.europa.eu/euro/coins/html/it.en.html; Deutsche Bundesbank, 'Italy – euro and cent coins'; Wikipedia 'Italian euro coins' (Ciampi chose the Vitruvian Man without a public vote). 1- and 2-cent coins not minted since 1 Jan 2018, cash totals rounded to 5 cents: DL 50/2017 art. 13-quater (Il Sole 24 Ore; miolegale.it), via the teacher's review 2026-12-08. Read via search summaries by Claude, 2026-12-08. Needs a source check."

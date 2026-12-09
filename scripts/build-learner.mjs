@@ -29,7 +29,7 @@ const warnings = [];
 // Multiword entries (per favore) are matched first, longest first, as in the checker.
 // Elided words are split into two tokens first (cos'è → cos' + è), so "Che cos'è?" matches the multiword
 // entry "che cos'"; a part that gets two glosses shows both (che cos' = vad + è = är).
-// One-off lesson names (`names:` in the lesson, incl. L004's number words) get no gloss: plain text.
+// One-off lesson names (`names:` in the lesson, incl. L005's number words) get no gloss: plain text.
 function glossLine(text, content, glossary) {
   const { index, words } = content;
   const multiToks = new Set([...index.multi.keys()].flatMap(k => k.split(' ')));
@@ -91,12 +91,19 @@ const noteOut = n => n && ({
   more: sv(n.more) ? { text: sv(n.more), examples: (n.more.examples ?? []).map(e => ({ it: e.it, sv: e.sv })) } : null,
 });
 
+// A grammar point may be split into `parts` (titles); each block says its `part` (1 when missing).
+// The learner view shows part n after chapter n (Edvard, L003, 2026-12-08).
 function grammarOut(g) {
+  const parts = (g.parts ?? []).map(sv);
+  for (const b of g.blocks ?? []) {
+    const p = b.part ?? 1;
+    if (!Number.isInteger(p) || p < 1 || p > Math.max(1, parts.length)) warnings.push(`${g.id}: block ${b.id} has part ${p}, but the point has ${parts.length || 1} part(s)`);
+  }
   return {
-    id: g.id, title: sv(g.title),
-    blocks: (g.blocks ?? []).map(b => b.type === 'table'
+    id: g.id, title: sv(g.title), parts,
+    blocks: (g.blocks ?? []).map(b => ({ part: b.part ?? 1, ...(b.type === 'table'
       ? { type: 'table', headers: b.headers ?? ['person', b.verb ?? '', 'svenska'], rows: (b.persons ?? []).map((p, i) => [p, b.forms?.[i] ?? b.endings?.[i] ?? '', b.sv_persons?.[i] ?? '']) }
-      : b.type === 'rule' ? { type: 'rule', text: sv(b) } : { type: 'note', ...noteOut(b) }),
+      : b.type === 'rule' ? { type: 'rule', text: sv(b) } : { type: 'note', ...noteOut(b) }) })),
   };
 }
 

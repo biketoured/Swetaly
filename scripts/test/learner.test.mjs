@@ -63,6 +63,12 @@ test('build: the real content compiles, every gloss key exists, every dictation 
       }
     }
     assert.doesNotMatch(r.stdout + r.stderr, /can't show yet/);   // no exercise type the view can't show
+    assert.doesNotMatch(r.stdout + r.stderr, /has part/);          // every grammar block's part exists
+    // a grammar point in parts: every part has blocks, so each chapter's grammar step has something to show
+    for (const L of d.lessons) for (const g of L.grammar) if (g.parts.length > 1)
+      for (let p = 1; p <= g.parts.length; p++) assert.ok(g.blocks.some(b => b.part === p), `${g.id}: part ${p} is empty`);
+    const L3 = d.lessons.find(L => L.id === 'L003');
+    if (L3) assert.equal(L3.grammar[0].parts.length, 2, 'L003 grammar is split in two parts (Edvard, 2026-12-08)');
   } finally { rmSync(out, { recursive: true, force: true }); }
 });
 

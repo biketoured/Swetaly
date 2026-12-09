@@ -35,7 +35,7 @@ One lesson is finished before the next starts, because each lesson's words decid
 - **Users:** Linnea (complete beginner) every lesson, plus two rotating personas.
 - **Rotation**, fixed so nobody is forgotten: lesson *n* uses persona number (2n−1) and (2n) in this list, counted round (every persona every 5 lessons):
   1 Amira · 2 Bengt · 3 Elias · 4 Johan · 5 Jonas · 6 Karin · 7 Marco · 8 Oskar · 9 Peter · 10 Saga.
-  Example: L001 → Amira + Bengt; L002 → Elias + Johan; L006 → Amira + Bengt again.
+  Example: L001 → Amira + Bengt; L002 → Elias + Johan; L008 → Amira + Bengt again.
 - Each reviewer gets the work file and answers in at most ~10 lines: **must fix / should fix / idea**. Claude merges the seven answers into §4 and acts on them; only real disagreements become questions for Edvard.
 - **Cost:** 7 agent runs per lesson, ~700 for the course. If that proves too slow, the first thing to cut is the devil's advocate on easy lessons (Edvard decides).
 

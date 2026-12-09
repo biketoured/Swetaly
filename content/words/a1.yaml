@@ -90,6 +90,11 @@ words:
         title: {sv: "Ni", en: ""}
         sv: "Men till en äldre person du inte känner, ett butiksbiträde eller hos din partners föräldrar första gången anses det artigt att säga buongiorno eller buonasera istället för ciao. De artiga formerna, \"come sta?\" och \"e Lei?\", kommer i nästa lektion. Om en främling erbjuder dig ciao kan du svara ciao. Ciao betyder både hej och hej då."
         en: ""
+      - id: n-ciao-use
+        type: culture
+        misleads: [sv]
+        sv: "Ciao används främst för dem som du är bekant med eller i liknande ålder, om inte använder man buongiorno, buonasera eller salve (ett lite mer formellt hej). Som svensk är det lätt att underskatta hur högt italienarna värderar artighet och ett gott första intryck."   # Edvard's text, 2026-12-07; dem/italienarna/lower case fixed with his OK
+        en: ""
 
   - id: w-come-stai
     it: "come stai?"
@@ -211,8 +216,8 @@ words:
     en: ""
 
   # ---- small words (pos tells the validator they are grammar words) ----
-  - {id: w-un,        it: "un, una, uno, un'", pos: article, forms: ["un", "una", "uno", "un'"], sv: "obestämd artikel: un caffè = en kaffe, una grappa = en grappa", en: ""}   # one item, four forms (L006); known on Edvard's word (checker-config knownGrammarWords)
-  - {id: w-il,        it: "il, la, l'",  pos: article, forms: ["il", "la", "l'", "lo", "i"], sv: "bestämd artikel: il vino = vinet, la pasta = pastan, l'acqua = vattnet, lo zio = farbrodern, i panini = frallorna", en: ""}   # one item (L005: il, la, l'; lo added in L006 with Edvard's note n-lo-uno), as ho/hai/ha; plural i added in L008 without a grammar point (Edvard, 2026-12-08: "Plural is not a hard grammar, let it slide"); g-def-article-pl teaches it later
+  - {id: w-un,        it: "un, una, uno, un'", pos: article, forms: ["un", "una", "uno", "un'"], sv: "obestämd artikel: un caffè = en kaffe, una grappa = en grappa", en: ""}   # one item, four forms (L008); known on Edvard's word (checker-config knownGrammarWords)
+  - {id: w-il,        it: "il, la, l'",  pos: article, forms: ["il", "la", "l'", "lo", "i"], sv: "bestämd artikel: il vino = vinet, la pasta = pastan, l'acqua = vattnet, lo zio = farbrodern, i panini = frallorna", en: ""}   # one item (L006: il, la, l'; lo added in L008 with Edvard's note n-lo-uno), as ho/hai/ha; plural i added in L011 without a grammar point (Edvard, 2026-12-08: "Plural is not a hard grammar, let it slide"); g-def-article-pl teaches it later
   - {id: w-cosa,      it: "cosa",      pos: pronoun, forms: ["cosa"],      sv: "vad",                     en: ""}
   - {id: w-prendere,  it: "prendere",  pos: verb,    forms: ["prende"],    sv: "att ta; beställa (på bar)", en: ""}
   - {id: w-ecco,      it: "ecco!",     pos: phrase,  forms: ["ecco"],      sv: "här är, varsågod (ecco il coltello! = här är kniven!)", en: ""}
@@ -222,7 +227,7 @@ words:
   - {id: w-essere,    it: "essere",    pos: verb,    forms: ["sono", "sei", "è", "siamo", "siete"], sv: "att vara", en: ""}
   - {id: w-di,        it: "di",        pos: prep,    forms: ["di", "d'"],        sv: "från (è di Modena = är från Modena); av; ofta oöversatt: un po' di latte = lite mjölk", en: ""}
   - {id: w-con,       it: "con",       pos: prep,    forms: ["con"],       sv: "med",                     en: ""}
-  - {id: w-lei,       it: "Lei",       pos: pronoun, forms: ["Lei"],       sv: "du, ni (artigt); lei = hon", en: ""}   # one form, two uses: Lei (polite you, L002) and lei (she, L004)
+  - {id: w-lei,       it: "Lei",       pos: pronoun, forms: ["Lei"],       sv: "du, ni (artigt); lei = hon", en: ""}   # one form, two uses: Lei (polite you, L002) and lei (she, L005)
   - {id: w-non,       it: "non",       pos: adverb,  forms: ["non"],       sv: "inte",                    en: ""}
   - {id: w-italiano,  it: "italiano",  pos: adj,     forms: ["italiano", "italiana"], sv: "italiensk; italienare; italienska (språket)", en: ""}
   - {id: w-vero,      it: "vero",      pos: adj,     forms: ["vero"],      sv: "sann; …, eller hur?",     en: ""}
@@ -316,7 +321,8 @@ words:
       - id: n-perche
         type: contrast
         misleads: [sv]
-        sv: "Perché betyder både varför och för att: Perché? – Perché non capisco! (Varför? – För att jag inte förstår!) Barnens svar: Perché sì! (Därför!, ordagrant: för att ja). Samma ord i frågan och i svaret; bara tonen skiljer. Accenten är é som i idé, inte è (är), och betoningen ligger sist: per-KÉ."
+        title: {sv: "Perché: varför och för att", en: ""}
+        sv: "Perché är ett ovanligt praktiskt ord, för det betyder både varför och för att. Perché? – Perché non capisco! (Varför? – För att jag inte förstår!) Samma ord i frågan och i svaret; det är bara tonen som skiljer. Flickans Perché sì! betyder ordagrant \"för att ja\", alltså vårt eget envisa \"Därför!\". Accenten är é som i idé, inte è (är), och betoningen ligger sist: per-KÉ."
         en: ""
 
   - id: w-vino
@@ -367,7 +373,8 @@ words:
       - id: n-tempo
         type: contrast
         misleads: [sv]
-        sv: "Il tempo betyder både tid och väder: Ho tempo (Jag har tid), Che tempo fa? (Vad är det för väder?)."
+        title: {sv: "Tid eller väder?", en: ""}
+        sv: "Il tempo betyder både tid och väder. Ho tempo = jag har tid, men Che tempo fa? = vad är det för väder? Det är inte så konstigt som det låter: franskans le temps betyder också båda. Det är sammanhanget som avgör, och därför blir Axel osäker när Chiara säger passare del tempo."
         en: ""
 
   - id: w-ho-tempo
@@ -377,14 +384,14 @@ words:
     sv: "jag har tid"
     en: ""
 
-  # L004 (2026-12-06): avere, io (already listed above), lui, la fame, la sete, l'anno, vieni!, la nonna (promoted from side word); side word il coniglio
+  # L005 (2026-12-06): avere, io (already listed above), lui, la fame, la sete, l'anno, vieni!, la nonna (promoted from side word); side word il coniglio
   - id: w-avere
     it: "avere"
     pos: verb
     forms: ["ho", "hai", "ha", "abbiamo", "avete", "hanno"]
     sv: "att ha"
     en: ""
-    # L004 teaches the singular (ho, hai, ha); the plural comes with g-essere-avere-pl.
+    # L005 teaches the singular (ho, hai, ha); the plural comes with g-essere-avere-pl.
 
   - {id: w-lui,       it: "lui",       pos: pronoun, forms: ["lui"],       sv: "han",                     en: ""}
 
@@ -428,7 +435,7 @@ words:
     sv: "kaninen"
     en: ""
 
-  # L004 step 5 (2026-12-06, Edvard's edits): come ti chiami?, sto bene; side words ehi!, c'è un coniglio
+  # L005 step 5 (2026-12-06, Edvard's edits): come ti chiami?, sto bene; side words ehi!, c'è un coniglio
   - id: w-come-ti-chiami
     it: "come ti chiami?"
     pos: phrase
@@ -452,9 +459,9 @@ words:
     forms: ["c'è un coniglio"]
     sv: "det är en kanin! (c'è = det finns, där är; un = en)"
     en: ""
-    # side chunk in L004 (Edvard's line); c'è and un are taught later.
+    # side chunk in L005 (Edvard's line); c'è and un are taught later.
 
-  # L005 (2026-12-06): the definite article il/la/l' (one item, as ho/hai/ha), il cane, la signora (entry above, from L001),
+  # L006 (2026-12-06): the definite article il/la/l' (one item, as ho/hai/ha), il cane, la signora (entry above, from L001),
   # il pane, l'acqua, la forchetta, il coltello, basta!, il nonno, tagliare; known la pasta; side words il ragù, la grappa, il tiramisù
   - id: w-cane
     it: "il cane"
@@ -523,7 +530,7 @@ words:
     conj: are
     sv: "att skära, att klippa (taglia! = skär!, till en du)"
     en: ""
-    # taglia is both "he/she cuts" and the tu imperative "cut!"; gli as in p-gn-gli (L004).
+    # taglia is both "he/she cuts" and the tu imperative "cut!"; gli as in p-gn-gli (L005).
 
   - id: w-pasta
     it: "la pasta"
@@ -557,10 +564,10 @@ words:
     sv: "tiramisun (efterrätt med kaffe och mascarpone)"
     en: ""
 
-  # L005 step 5 (2026-12-06, Edvard's edits): ancora (side word); ecco (entry above) becomes a new word
+  # L006 step 5 (2026-12-06, Edvard's edits): ancora (side word); ecco (entry above) becomes a new word
   - {id: w-ancora,    it: "ancora",    pos: adverb,  forms: ["ancora"],    sv: "fortfarande; igen, mer (hai ancora sete? = är du fortfarande törstig?)", en: ""}
 
-  # L006 (2026-12-07, Edvard's list): new latte, cappuccino (entries above), subito, con (above), senza, per, va bene, un po' (above), di (above),
+  # L008 (2026-12-07, Edvard's list): new latte, cappuccino (entries above), subito, con (above), senza, per, va bene, un po' (above), di (above),
   # per favore (above; needed for his "un latte, per favore"); known americano, caffè (above), mio; side la motocicletta, lo zio, visitare, lo stadio
   - {id: w-subito,    it: "subito",    pos: adverb,  forms: ["subito"],    sv: "genast, på en gång",      en: ""}
   - {id: w-senza,     it: "senza",     pos: prep,    forms: ["senza"],     sv: "utan",                    en: ""}
@@ -633,7 +640,7 @@ words:
     sv: "sockret"
     en: ""
 
-  # L007 (2026-12-07, Claude's draft from Edvard's brief; needs native check)
+  # L009 (2026-12-07, Claude's draft from Edvard's brief; needs native check)
   - id: w-vorrei
     it: "vorrei"
     pos: phrase
@@ -651,7 +658,7 @@ words:
       - id: n-piu-meno
         type: contrast
         misleads: []
-        # Edvard's note (L008 §2, 2026-12-08); his blank filled with "latinska" (his answer), "piu" → "più"
+        # Edvard's note (L011 §2, 2026-12-08); his blank filled with "latinska" (his answer), "piu" → "più"
         sv: "Più betyder både plus och mer/fler. Meno betyder både minus och mindre/färre. De är besläktade med plus och minus, som kommer från latinska språket. Non … più = inte … längre."
         en: ""
   - {id: w-cosi,         it: "così",         pos: adverb, forms: ["così"],         sv: "så, så här (sì, così! = ja, så!)", en: ""}
@@ -663,7 +670,7 @@ words:
     forms: ["come"]
     sv: "hur?; come? = va?, förlåt? (som i come stai?)"
     en: ""
-    # shown in L003's note n-cosa-come ("Come? (Va? Hur sa?)"), first drilled in L007 (devil's advocate, L007 review)
+    # shown in L003's note n-cosa-come ("Come? (Va? Hur sa?)"), first drilled in L009 (devil's advocate, L009 review)
   - {id: w-andiamo,      it: "andiamo!",     pos: phrase, forms: ["andiamo"],      sv: "nu går vi!, kom nu! (av andare, att gå)", en: ""}
   - {id: w-me,           it: "me",           pos: pronoun, forms: ["me"],          sv: "mig (efter preposition: per me = till mig)", en: ""}
   - {id: w-tuo,          it: "tuo",          pos: adj,    forms: ["tuo", "tua"],   sv: "din, ditt (tuo med il-ord, tua med la-ord)", en: ""}
@@ -684,17 +691,17 @@ words:
       - id: n-scontrino
         type: culture
         misleads: []
-        sv: "På många italienska barer, och oftast på Autogrill, betalar man först i kassan (la cassa) och lämnar sedan kvittot i baren. Baristan tar inte emot pengar. Lo scontrino, för s + konsonant (L006)."
+        sv: "På många italienska barer, och oftast på Autogrill, betalar man först i kassan (la cassa) och lämnar sedan kvittot i baren. Baristan tar inte emot pengar. Lo scontrino, för s + konsonant (L008)."
         en: ""
 
-  # L008 (2026-12-08, Claude's draft from Edvard's sketch; needs native check)
+  # L011 (2026-12-08, Claude's draft from Edvard's sketch; needs native check)
   - id: w-numeri
     it: "due … otto (2–8)"
     pos: num
     forms: ["due", "tre", "quattro", "cinque", "sei", "sette", "otto"]
     sv: "två … åtta (uno = ett, samma ord som un/una)"
     en: ""
-    # one item for the numbers 2–8 (Edvard, L008: first "1-12 is enough", then "due … otto" in his step-6 edit;
+    # one item for the numbers 2–8 (Edvard, L011: first "1-12 is enough", then "due … otto" in his step-6 edit;
     # "uno, un, una, un' can all be as the same word"). 9–12 come later.
     notes:
       - id: n-numeri

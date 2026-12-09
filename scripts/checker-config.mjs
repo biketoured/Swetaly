@@ -5,7 +5,9 @@
 // Per lesson block, by path position (1-based). The first block whose `upTo` >= position applies.
 export const BLOCKS = [
   { upTo: 3,   newMax: 8,  rereadMin: 0.95, firstReadMin: null, tokens: [40, 80],   wordsPerLine: 8,  sideShare: 0.05, ownUsesMin: 3, swedishNarration: true },
-  { upTo: 10,  newMax: 10, rereadMin: 0.95, firstReadMin: null, tokens: [40, 80],   wordsPerLine: 8,  sideShare: 0.05, ownUsesMin: 2, swedishNarration: true },
+  // upTo 11 (was 10): the 2026-12-08 renumbering put the meeting lesson (core #8) at L011; this keeps every written
+  // lesson in the block it was checked against before. Italian narration starts with Roger, L012.
+  { upTo: 11,  newMax: 10, rereadMin: 0.95, firstReadMin: null, tokens: [40, 80],   wordsPerLine: 8,  sideShare: 0.05, ownUsesMin: 2, swedishNarration: true },
   { upTo: 30,  newMax: 10, rereadMin: 0.98, firstReadMin: null, tokens: [80, 150],  wordsPerLine: 10, sideShare: 0.02, ownUsesMin: 2, swedishNarration: false },
   { upTo: 50,  newMax: 10, rereadMin: 0.98, firstReadMin: 0.85, tokens: [150, 220], wordsPerLine: 14, sideShare: 0.02, ownUsesMin: 2, swedishNarration: false },
   { upTo: 999, newMax: 10, rereadMin: 0.98, firstReadMin: 0.88, tokens: [200, 300], wordsPerLine: 18, sideShare: 0.02, ownUsesMin: 2, swedishNarration: false },
@@ -26,7 +28,7 @@ export const CONFIG = {
   recycleWindow: 5,             // each new word should reappear in the story of …
   recycleMinLessons: 2,         // … at least 2 of the next 5 lessons
   neverReusedWindow: 20,        // a new word unseen in the next 20 lessons → warn
-  lightSpeakingUpTo: 5,         // lessons 1–5: speak items are listen-and-repeat (mode: repeat), not FSRS reviews (fsrs: false) (Edvard, 2026-12-06)
+  lightSpeakingUpTo: 6,         // lessons 1–6 (was 1–5 before the 2026-12-08 renumbering: the same five core lessons L001–L003, L005, L006): speak items are listen-and-repeat (mode: repeat), not FSRS reviews (fsrs: false) (Edvard, 2026-12-06)
   grammarWordPos: ['article', 'prep', 'pronoun', 'conj'],  // never allowed as known_words (content rule 5) …
   knownGrammarWords: ['w-e', 'w-un'],   // … except these. Edvard, 2026-12-06: "e" is "an easy word that most swedes kind of know about";
                                         // 2026-12-06: "Una and uno is easy for swedes so I do not think it needs to be taught" (w-un = un/una/uno/un')

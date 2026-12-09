@@ -1,6 +1,6 @@
-# DRAFT 2026-12-07, written by Claude for L007 from Edvard's brief ("some brief intro to mio, mia tuo tua"; §5-style
+# DRAFT 2026-12-07, written by Claude for L009 from Edvard's brief ("some brief intro to mio, mia tuo tua"; §5-style
 # answer "A, but it could be useful to introduce la + mia in a subtle way, like Sì, è la mia bottiglia di vino").
-# A short first look; the full point is g-possessives (L039) and g-possessives-family (L041). Needs native review.
+# A short first look; the full point is g-possessives (L041) and g-possessives-family (L042). Needs native review.
 id: g-poss-intro
 level: A1
 title:
@@ -22,10 +22,10 @@ blocks:
 
   - id: n-poss-thing
     type: contrast
-    misleads: [sv]        # min/mitt also follows the thing, but Swedish en/ett does not map onto il/la (SLA, L007 review)
+    misleads: [sv]        # min/mitt also follows the thing, but Swedish en/ett does not map onto il/la (SLA, L009 review)
     sv: "Som svenskans min och mitt: det är saken som bestämmer formen, inte den som äger den. Vandraren säger il pane è tuo till Axel, och Axel säger la bottiglia è tua till vandraren. Men genus följer inte svenskan: vattnet är ett ett-ord, men l'acqua är ett la-ord, så det blir l'acqua è mia."
     en: ""
     more:
-      sv: "Står mia framför ordet, är la kvar: la mia bottiglia = min flaska. Släktord är undantaget: mio zio (L006). Mer om det i en senare lektion."
+      sv: "Står mia framför ordet, är la kvar: la mia bottiglia = min flaska. Släktord är undantaget: mio zio (L008). Mer om det i en senare lektion."
       examples: []
 

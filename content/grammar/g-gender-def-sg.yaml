@@ -1,4 +1,4 @@
-# DRAFT 2026-12-06, written by Claude for L005 (the dinner: naming things on the table). Needs native review.
+# DRAFT 2026-12-06, written by Claude for L006 (the dinner: naming things on the table). Needs native review.
 id: g-gender-def-sg
 level: A1
 title:
@@ -27,7 +27,7 @@ blocks:
   - id: n-e-ending
     type: trap
     misleads: [sv]
-    sv: "Ord på -e kan vara båda: il cane och il pane är maskulina, men la fame och la sete (från L004) är feminina. Det syns inte på ordet. Lär dig därför artikeln tillsammans med ordet; i ordlistan står den alltid med."
+    sv: "Ord på -e kan vara båda: il cane och il pane är maskulina, men la fame och la sete (från L005) är feminina. Det syns inte på ordet. Lär dig därför artikeln tillsammans med ordet; i ordlistan står den alltid med."
     en: ""
 
   - id: n-en-ett

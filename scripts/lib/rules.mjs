@@ -13,7 +13,7 @@ function exerciseItalian(e, L) {
   const out = [];
   const push = v => { if (typeof v === 'string') out.push(v); };
   push(e.it);
-  // a dictation points at a story line: the learner hears and writes that line (L008-e09, 2026-12-08)
+  // a dictation points at a story line: the learner hears and writes that line (L011-e09, 2026-12-08)
   if (e.line) push((L?.chapters ?? []).flatMap(ch => ch.lines ?? []).find(l => l.id === e.line)?.it);
   (e.answers ?? []).forEach(push); push(e.then?.it);
   (e.options ?? []).forEach(o => push(o.it)); (e.pair ?? []).forEach(push);
@@ -200,6 +200,10 @@ export function checkCurriculum(content) {
   const seen = new Set();
   for (const s of slots) {
     if (seen.has(s.id)) add('block', 'duplicate-slot', `lesson ${s.id} appears twice`);
+    // 2026-12-08 (Edvard): the number is the place in the course; core lessons are L, fillers/extras are E
+    if (!/^[LE]\d{3}$/.test(s.id)) add('block', 'slot-id', `${s.id}: a lesson id is L or E plus three digits`);
+    else if ((s.id[0] === 'E') !== (s.kind === 'filler')) add('block', 'slot-id', `${s.id}: kind "${s.kind}" needs the prefix ${s.kind === 'filler' ? 'E' : 'L'}`);
+    else if (slots.indexOf(s) + 1 !== lessonNumber(s.id)) add('block', 'slot-id', `${s.id}: the slot numbers must run 1, 2, 3 … without gaps (found it at place ${slots.indexOf(s) + 1})`);
     seen.add(s.id);
     for (const g of s.grammar ?? []) {
       if (!points.has(g)) { add('block', 'unknown-point', `${s.id}: grammar point "${g}" is not defined in grammar_points`); continue; }

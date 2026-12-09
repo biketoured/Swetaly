@@ -1,174 +1,181 @@
-# L008: Cento euro. DRAFT by Claude (2026-12-08), lesson loop step 6 (Edvard's feedback applied).
-# Work file: content/drafts/L008.md. Edvard's sketch and decisions (§2): Jacob pays for the engine repair, water and
-# panini (salame e mozzarella); "In tutto costano centootto euro"; counting coins; numbers 2–8 (uno = un), cento,
-# cinquanta, mi scusi; his note on più/meno. q1 A: model Italian at the till ("non ho più soldi", "Va bene così!").
-# q2: "Julian, hai qualche euro?". Step 6: mi piace / ti piace? removed, story cut, "Non c'è tempo, andiamo!".
+# L008: Un latte, per favore! DRAFT by Claude (2026-12-07), step 3 of the lesson loop.
+# Work file: content/drafts/L008.md. Edvard's brief (§2): Jacob, 34, Italian-American, two months in Italy, on a
+# motorbike visiting relatives, at the bar in a small village in Emilia-Romagna; orders "latte, per favore" and gets milk;
+# inspired by the archived al-bar example. New, known and side words are his list (plus per favore, zucchero).
 # All Italian needs a native check.
 
 id: L008
 schema: 1
 kind: core
-arc: jacob                        # story #6, 3 of ?; Axel and the hiker join (arc axel)
+arc: jacob                        # story #6 (world/jacob.yaml)
 status: draft
 checked_by: null
 level: A1
 theme:
-  sv: "Cento euro"
+  sv: "Un latte, per favore!"
   en: ""
 scene:
-  sv: "Samma eftermiddag. En grusväg mellan vinodlingarna sydost om Verona. En motorcykel som inte startar, en amerikan, en svensk och en tysk."
+  sv: "En liten by i bergen ovanför Modena, i Emilia-Romagna. En het förmiddag i slutet av augusti, samma förmiddag som Axel lämnar vingården. Jacob, 34, ställer motorcykeln utanför baren på torget."
   en: ""
-grammar: []
+grammar: [g-indef-article]
 specials: []
 pronunciation: []
 
-new_words:     # 7 items (slot max 10): Edvard's numbers (one item: due–otto, his step-6 edit; uno = un), cento, cinquanta,
-               # mi scusi; in tutto, poi (his lines); soldi (q1 A: "non ho più soldi"). mi piace / ti piace? removed (Edvard, step 6)
-  [w-numeri, w-cento, w-cinquanta, w-mi-scusi, w-in-tutto, w-poi, w-soldi]
-known_words: [w-euro, w-motore, w-riparazione, w-mozzarella, w-salame, w-un, w-mamma, w-mio]   # mamma mia: mamma (L002) + mia (L006)   # cognates (Edvard: "riparazione"; mozzarella)
-side_words: [w-costare, w-ce, w-bottiglia, w-qualche, w-tempo]   # costano; c'è + tempo (his "Non c'è tempo"); bottiglia (L007); qualche (q2)
-names: [Lucia, Julian, Giacomo]   # Julian: the hiker (Edvard, step 6); Giacomo = Jacob in Italian
+new_words:     # 10 items (slot max 10): Edvard's nine + per favore (his story line needs it)
+  [w-latte, w-cappuccino, w-subito, w-con, w-senza, w-per, w-va-bene, w-un-po, w-di, w-per-favore]
+known_words: [w-americano, w-caffe, w-mio, w-un, w-ah]   # Edvard's three; ah = ah (as eh in L003); un/una/uno/un' known on his word (checker-config knownGrammarWords)
+side_words: [w-motocicletta, w-zio, w-visitare, w-stadio, w-zucchero]   # Edvard's four + zucchero (con/senza zucchero); 5 = the block limit
+names: [Modena, Verona]
 
 chapters:
   - id: L008-c1
-    title: {sv: "Tutto bene?", en: ""}
-    et: 100
-    lines:
-      - {id: L008-c1-01, action: {sv: "Jacob tittar upp från motorcykeln. Framför honom står en ung man i sandaler och vita tennissockor, och en äldre man med stor ryggsäck.", en: ""}}
-      - {id: L008-c1-02, who: jacob,         it: "No. Non è tutto bene! Il motore…", sv: "Nej. Allt är inte riktigt bra! Motorn…"}
-      - {id: L008-c1-03, action: {sv: "Vandraren lutar sig över motorn som ger ifrån sig knackande orytmiska ljud på tomgång. Han lyssnar kort och skakar på huvudet.", en: ""}}
-      - {id: L008-c1-04, who: escursionista, it: "Il motore… mamma mia!",         sv: "Motorn… herregud!"}
-      - {id: L008-c1-05, who: axel,          it: "Come ti chiami?",               sv: "Vad heter du?"}
-      - {id: L008-c1-06, who: jacob,         it: "Jacob. Sono americano…",        sv: "Jacob. Jag är amerikan…"}
-      - {id: L008-c1-07, who: jacob,         it: "…e un po' italiano!",           sv: "…och lite italienare!"}
-      - {id: L008-c1-08, who: axel,          it: "Piacere! Io sono Axel. Sono svedese.", sv: "Trevligt att träffas! Jag heter Axel. Jag är svensk."}
-      - {id: L008-c1-09, who: escursionista, it: "E io sono Julian, sono tedesco!", sv: "Och jag är Julian, jag är tysk!"}
-      - {id: L008-c1-10, action: {sv: "En amerikan, en svensk och en tysk på en grusväg. Det låter som början på ett skämt. Julian pekar på ett kyrktorn längre bort: där finns en by, och i byn en verkstad.", en: ""}}
-      - {id: L008-c1-11, who: escursionista, it: "Vieni! Andiamo!",               sv: "Kom! Nu går vi!"}
-      - {id: L008-c1-12, action: {sv: "De skjuter motorcykeln i en timme, i hettan.", en: ""}}
-    shows_notes: []
-
-  - id: L008-c2
-    title: {sv: "Cento euro", en: ""}
+    title: {sv: "Un latte, per favore!", en: ""}
     et: 120
     lines:
-      - {id: L008-c2-01, action: {sv: "Verkstaden har också en liten butik. Två timmar senare går motorn igen. Lucia, mekanikerns fru, sitter i kassan. Jacob ställer en flaska vatten på disken.", en: ""}}
-      - {id: L008-c2-21, who: jacob,  it: "Vorrei tre panini con salame e mozzarella.", sv: "Jag skulle vilja ha tre frallor med salami och mozzarella."}
-      - {id: L008-c2-02, who: lucia,  it: "In tutto costano centootto euro.", sv: "Totalt kostar det hundraåtta euro."}
-      - {id: L008-c2-03, who: lucia,  it: "Cento per la riparazione…",       sv: "Hundra för reparationen…"}
-      - {id: L008-c2-04, who: lucia,  it: "…più cinque per i panini…",       sv: "…plus fem för frallorna…"}
-      - {id: L008-c2-05, who: lucia,  it: "…più tre per la bottiglia d'acqua.", sv: "…plus tre för vattenflaskan."}
-      - {id: L008-c2-06, who: jacob,  it: "Ecco cento euro.",                sv: "Här är hundra euro."}
-      - {id: L008-c2-07, action: {sv: "Sedan mynten. Jacob räknar högt, ett i taget.", en: ""}}
-      - {id: L008-c2-08, who: jacob,  it: "E poi… uno, due, tre, quattro…",  sv: "Och sedan… ett, två, tre, fyra…"}
-      - {id: L008-c2-09, who: jacob,  it: "…cinque, sei… sei e cinquanta…",  sv: "…fem, sex… sex och femtio…"}
-      - {id: L008-c2-10, who: jacob,  it: "…sette.",                         sv: "…sju."}
-      - {id: L008-c2-11, action: {sv: "Fickorna är tomma.", en: ""}}
-      - {id: L008-c2-12, who: jacob,  it: "Mi scusi, non ho più soldi.",     sv: "Förlåt, jag har inga pengar kvar."}
-      - {id: L008-c2-22, who: axel,   it: "Julian, hai qualche euro?",       sv: "Julian, har du några euro?"}
-      - {id: L008-c2-23, action: {sv: "Julian vänder ut och in på fickorna. Ingenting.", en: ""}}
-      - {id: L008-c2-13, action: {sv: "Lucia tittar på de tre männen. Hon skrattar vänligt.", en: ""}}
-      - {id: L008-c2-14, who: lucia,  it: "Va bene così, Giacomo!",          sv: "Det är bra så, Giacomo!"}
-      - {id: L008-c2-24, action: {sv: "Jacob blir Giacomo på italienska.", en: ""}}
-      - {id: L008-c2-15, who: jacob,  it: "Grazie mille! Mi scusi!",         sv: "Tack så mycket! Förlåt!"}
-      - {id: L008-c2-16, action: {sv: "Ute på trappan delar Jacob ut en fralla till Axel och en till tysken. Axel tar en tugga.", en: ""}}
-      - {id: L008-c2-19, action: {sv: "Jacobs telefon ringer. Det är farbrodern i Verona. Han pratar högt och fort, och Jacob förstår bara ett ord: Vieni! Kom!", en: ""}}
-      - {id: L008-c2-20, who: jacob,  it: "Non c'è tempo, andiamo!",        sv: "Vi har ingen tid, nu går vi!"}
-    shows_notes: [n-numeri, n-piu-meno, n-scusi]
+      - {id: L008-c1-01, action: {sv: "Jacob är italiensk-amerikan och har rest runt i Italien i två månader för att hitta sina rötter. Italienskan har inte riktigt fastnat än. Vid disken står en gammal man med en tidning. Bakom disken står Rosa. Hittills har kusinerna alltid beställt åt honom. I dag är han ensam.", en: ""}}
+      - {id: L008-c1-02, who: rosa,    it: "Buongiorno! Un caffè?",            sv: "God morgon! En kaffe?"}
+      - {id: L008-c1-03, who: jacob,   it: "Buongiorno! Un latte, per favore.", sv: "God morgon! En latte, tack."}
+      - {id: L008-c1-04, who: rosa,    it: "Subito!",                          sv: "Genast!"}
+      - {id: L008-c1-05, action: {sv: "Rosa ställer fram ett stort glas kall mjölk.", en: ""}}
+      - {id: L008-c1-06, who: rosa,    it: "Ecco il latte!",                   sv: "Här är mjölken!"}
+      - {id: L008-c1-07, who: jacob,   it: "No, no! Un caffè con latte!",      sv: "Nej, nej! En kaffe med mjölk!"}
+      - {id: L008-c1-08, who: rosa,    it: "Ah! Un cappuccino?",               sv: "Jaha! En cappuccino?"}
+      - {id: L008-c1-09, who: jacob,   it: "Sì! Un cappuccino, per favore.",   sv: "Ja! En cappuccino, tack."}
+      - {id: L008-c1-10, who: rosa,    it: "Con zucchero?",                    sv: "Med socker?"}
+      - {id: L008-c1-11, who: jacob,   it: "Senza, grazie.",                   sv: "Utan, tack."}
+      - {id: L008-c1-12, who: rosa,    it: "Senza zucchero. Va bene!",         sv: "Utan socker. Okej!"}
+      - {id: L008-c1-13, action: {sv: "Gubben tittar på Jacob, sedan ut genom fönstret på motorcykeln, och sedan på Jacob igen.", en: ""}}
+      - {id: L008-c1-14, who: vecchio, it: "Una motocicletta… Americano?",     sv: "En motorcykel… Amerikan?"}
+      - {id: L008-c1-15, who: jacob,   it: "Sì! Americano!",                   sv: "Ja! Amerikan!"}
+      - {id: L008-c1-21, action: {sv: "Rosa tittar på Jacob.", en: ""}}
+      - {id: L008-c1-16, who: rosa,    it: "Un americano per Lei? Va bene. Subito!", sv: "En americano till dig? Okej. Genast! (artigt)"}
+      - {id: L008-c1-17, action: {sv: "Jacob nickar, lite förvirrad. Strax står det två koppar på disken: en cappuccino och en americano.", en: ""}}
+      - {id: L008-c1-18, who: jacob,   it: "No, no! Il cappuccino è mio!",     sv: "Nej, nej! Cappuccinon är min!"}
+      - {id: L008-c1-19, action: {sv: "Gubben drar till sig americanon och lyfter koppen mot Jacob.", en: ""}}
+      - {id: L008-c1-20, who: vecchio, it: "Grazie, americano!",               sv: "Tack, amerikan!"}
+    shows_notes: [n-latte, n-tack, n-lo-uno]
+
+  - id: L008-c2
+    title: {sv: "Mio zio", en: ""}
+    et: 80
+    lines:
+      - {id: L008-c2-01, action: {sv: "Rosa torkar av disken och tittar nyfiket på Jacob.", en: ""}}
+      - {id: L008-c2-02, who: rosa,    it: "Lei è americano… e un po' italiano?", sv: "Du är amerikan… och lite italienare?"}
+      - {id: L008-c2-03, who: jacob,   it: "Un po'! Mio nonno è di Modena.",   sv: "Lite! Min farfar är från Modena."}
+      - {id: L008-c2-04, action: {sv: "Han har hälsat på kusiner i hela trakten. Näst på tur är...", en: ""}}
+      - {id: L008-c2-05, who: jacob,   it: "Visito mio zio. Lui è di Verona.", sv: "Jag ska hälsa på min farbror. Han är från Verona."}
+      - {id: L008-c2-06, action: {sv: "Gubbens ansikte lyser upp.", en: ""}}
+      - {id: L008-c2-07, who: vecchio, it: "Verona? Lo stadio!",               sv: "Verona? Stadion!"}
+      - {id: L008-c2-08, action: {sv: "Han säger något långt och snabbt om fotboll. Jacob förstår inte ett ord.", en: ""}}
+      - {id: L008-c2-15, who: jacob,   it: "Non capisco…",                    sv: "Jag förstår inte…"}
+      - {id: L008-c2-16, who: rosa,    it: "Basta! Basta!",                   sv: "Nog nu! Nog nu!"}
+      - {id: L008-c2-17, action: {sv: "Rosa säger det till gubben, inte till Jacob. Gubben skrattar.", en: ""}}
+      - {id: L008-c2-09, action: {sv: "Jacob betalar: mjölken, cappuccinon och gubbens americano. Han tar på sig hjälmen. Rosa pekar på det stora glaset mjölk, som fortfarande står kvar på disken.", en: ""}}
+      - {id: L008-c2-10, who: rosa,    it: "E il latte? Per Lei!",             sv: "Och mjölken? Till dig!"}
+      - {id: L008-c2-11, who: jacob,   it: "Un po' di latte… va bene. Grazie.", sv: "Lite mjölk… okej. Tack."}
+      - {id: L008-c2-12, action: {sv: "Han dricker upp hela glaset. Gubben höjer sin kopp.", en: ""}}
+      - {id: L008-c2-13, who: vecchio, it: "Ciao, americano!",                 sv: "Hej då, amerikan!"}
+      - {id: L008-c2-14, action: {sv: "Jacob tar sig via autostradan (motorvägen) norrut genom det flacka landskapet mot kullarna som kallas Prealpi (för-Alperna). Samtidigt, öster om Verona, vandrar en tysk i ullstrumpor och en svensk i vita tennissockor.", en: ""}}
+    shows_notes: [n-mio-family, n-basta]
 
 exercises:
   - id: L008-e01
     after: L008-c1
     type: choice
     et: 15
-    prompt: {sv: "Någon frågar om allt är bra. Det är det inte: motorcykeln har gått sönder. Vad svarar du?", en: ""}
+    prompt: {sv: "Du vill ha en espresso med varmt mjölkskum. Vad beställer du?", en: ""}
     options:
-      - {it: "No, non è tutto bene.", correct: true}
-      - {it: "Sì, tutto bene.", approved: false, feedback: {sv: "Sì, tutto bene = ja, allt är bra. Men motorcykeln har gått sönder!", en: ""}}
-      - {it: "Mi scusi, tutto bene.", approved: false, feedback: {sv: "Mi scusi = förlåt. Allt är inte bra = non è tutto bene.", en: ""}}
+      - {it: "Un cappuccino, per favore.", correct: true}
+      - {it: "Un latte, per favore.", approved: false, feedback: {sv: "Latte = mjölk. Då får du ett glas mjölk, som Jacob.", en: ""}, notes: [n-latte]}
+      - {it: "Un americano, per favore.", approved: false, feedback: {sv: "En americano är espresso med varmt vatten, utan mjölk.", en: ""}}
 
   - id: L008-e02
     after: L008-c1
     type: gap
     et: 15
-    it: "E io ___ Julian."
-    context: {sv: "Vandraren säger vad han heter.", en: ""}
+    it: "Un caffè ___ zucchero, per favore."
+    context: {sv: "Du vill inte ha socker.", en: ""}
     options:
-      - {it: "sono", correct: true}
-      - {it: "sei", approved: false, feedback: {sv: "Sei = du är (och sex!). Jag är = io sono.", en: ""}, notes: [n-numeri]}
-      - {it: "è", approved: false, feedback: {sv: "È = han/hon är. Jag är = io sono.", en: ""}}
+      - {it: "senza", correct: true}
+      - {it: "con", approved: false, feedback: {sv: "Con = med. Utan = senza.", en: ""}}
+      - {it: "per", approved: false, feedback: {sv: "Per = för, till. Utan = senza.", en: ""}}
 
   - id: L008-e03
     after: L008-c1
-    type: translate
-    et: 25
-    sv: "Vad heter du? Jag heter Axel."
-    it: "Come ti chiami? Mi chiamo Axel."
-    accept: ["Come ti chiami? Io mi chiamo Axel.", "Come ti chiami? Sono Axel.", "Come ti chiami? Io sono Axel."]   # c1-08 models "Io sono Axel" (teacher)
-
-  - id: L008-e04
-    after: L008-c2
-    type: choice
-    et: 15
-    prompt: {sv: "Vattnet kostar tre euro, frallorna fem. Vad säger kassörskan?", en: ""}
-    options:
-      - {it: "In tutto otto euro.", correct: true}
-      - {it: "In tutto sette euro.", approved: false, feedback: {sv: "Sette = sju. Tre più cinque = otto (åtta).", en: ""}, notes: [n-numeri]}
-      - {it: "In tutto sei euro.", approved: false, feedback: {sv: "Sei = sex. Tre più cinque = otto (åtta).", en: ""}, notes: [n-numeri]}
-
-  - id: L008-e05
-    after: L008-c2
     type: gap
     et: 15
-    it: "Cinque euro, e ___ due."
-    context: {sv: "Fem euro, och sedan två.", en: ""}
+    it: "___ caffè, per favore."
+    context: {sv: "Du beställer en kaffe.", en: ""}
     options:
-      - {it: "poi", correct: true}
-      - {it: "più", approved: false, feedback: {sv: "Più = plus, mer. Sedan = poi.", en: ""}, notes: [n-piu-meno]}
-      - {it: "così", approved: false, feedback: {sv: "Così = så, så här. Sedan = poi.", en: ""}}
+      - {it: "Un", correct: true}
+      - {it: "Una", approved: false, feedback: {sv: "Il caffè är maskulint, så det blir un caffè. Una hör till ord med la.", en: ""}}
+
+  - id: L008-e04
+    after: L008-c1
+    type: choice
+    et: 10
+    prompt: {sv: "Du är barista och vill säga \"Genast!\". Vad säger du?", en: ""}
+    options:
+      - {it: "Subito!", correct: true}
+      - {it: "Senza!", approved: false, feedback: {sv: "Senza = utan. Genast = subito.", en: ""}}
+      - {it: "Va bene!", approved: false, feedback: {sv: "Va bene = okej. Genast = subito.", en: ""}}
+
+  - id: L008-e05
+    after: L008-c1
+    type: translate
+    et: 25
+    sv: "Lite mjölk, tack. (till kaffet)"
+    it: "Un po' di latte, per favore."
+    accept: ["Un po' di latte, grazie.", "Un po' di latte."]
+    common_errors:
+      - {it: "Un pò di latte, per favore.", result: accent-mild, feedback: {sv: "Po' skrivs med apostrof, inte accent.", en: ""}, notes: [n-po-apostrophe]}
+      - {it: "Un po' latte, per favore.", feedback: {sv: "Lite av något = un po' di: un po' di latte.", en: ""}}
+      - {it: "Un latte, per favore.", feedback: {sv: "Då får du ett helt glas mjölk, som Jacob. Lite mjölk = un po' di latte.", en: ""}, notes: [n-latte]}
 
   - id: L008-e06
-    after: L008-c2
-    type: choice          # was listen-pair; the learner view cannot show that type yet
-    et: 15
-    prompt: {sv: "Frallan kostar sex euro och femtio. Vad säger kassörskan?", en: ""}
-    options:
-      - {it: "Sei euro e cinquanta.", correct: true}
-      - {it: "Sei euro e cinque.", approved: false, feedback: {sv: "Cinque = fem. Femtio = cinquanta.", en: ""}}
-      - {it: "Sette euro e cinquanta.", approved: false, feedback: {sv: "Sette = sju. Sex = sei.", en: ""}, notes: [n-numeri]}
+    after: L008-c1
+    type: dictation
+    et: 20
+    line: L008-c1-16          # "Un americano per Lei? Va bene. Subito!" (the app must accept lei/Lei: todo)
 
   - id: L008-e07
     after: L008-c2
-    type: translate
-    et: 25
-    sv: "Totalt åtta euro och femtio."
-    it: "In tutto otto euro e cinquanta."
-    accept: ["In tutto otto e cinquanta.", "In tutto, otto euro e cinquanta.", "In tutto sono otto euro e cinquanta.", "In tutto fanno otto euro e cinquanta."]   # teacher
-    common_errors:
-      - {it: "In tutto otto euri e cinquanta.", feedback: {sv: "Euro böjs inte: un euro, otto euro.", en: ""}}
-      - {it: "In tutto otto euro e cinque.", feedback: {sv: "Cinque = fem. Femtio = cinquanta.", en: ""}}
+    type: gap
+    et: 15
+    it: "___ forchetta, per favore."
+    context: {sv: "Du behöver en gaffel till pastan.", en: ""}
+    options:
+      - {it: "Una", correct: true}
+      - {it: "Un", approved: false, feedback: {sv: "La forchetta är feminint, så det blir una forchetta.", en: ""}}
+      - {it: "Un'", approved: false, feedback: {sv: "Un' bara före ett feminint ord på vokal (un'amica). Forchetta börjar på f: una forchetta.", en: ""}}
 
   - id: L008-e08
     after: L008-c2
-    type: choice
-    et: 15
-    prompt: {sv: "Du råkar knuffa till en äldre dam i kön. Vad säger du?", en: ""}
-    options:
-      - {it: "Mi scusi!", correct: true}
-      - {it: "Va bene così!", approved: false, feedback: {sv: "Va bene così = det är bra så. Förlåt = mi scusi.", en: ""}}
-      - {it: "Basta così!", approved: false, feedback: {sv: "Basta così = det räcker så. Förlåt = mi scusi.", en: ""}}
+    type: translate
+    et: 25
+    sv: "Min farfar är italienare."
+    it: "Mio nonno è italiano."
+    accept: ["Il mio nonno è italiano."]   # teacher: correct with nonno, nonna, mamma, papà (Accademia della Crusca)
+    common_errors:
+      - {it: "Mio nonno è italiana.", feedback: {sv: "Nonno är en man: italiano. Italiana är för en kvinna.", en: ""}}
 
   - id: L008-e09
     after: L008-c2
-    type: dictation
-    et: 20
-    line: L008-c2-12          # "Mi scusi, non ho più soldi." (SLA researcher: soldi needs an exercise; Linnea: centootto and costano are not practised)
+    type: gap
+    et: 15
+    it: "Un caffè ___ la signora, per favore."
+    context: {sv: "Du bjuder damen bredvid på en kaffe.", en: ""}
+    options:
+      - {it: "per", correct: true}
+      - {it: "con", approved: false, feedback: {sv: "Con = med: då dricker du kaffet tillsammans med henne. Till damen = per la signora.", en: ""}}
+      - {it: "senza", approved: false, feedback: {sv: "Senza = utan. Till damen = per la signora.", en: ""}}
 
   - id: L008-e10
     after: L008-c2
     type: speak
     et: 20
-    sv: "Räkna från ett till åtta."
-    it: "Uno, due, tre, quattro, cinque, sei, sette, otto."
+    sv: "Beställ en cappuccino utan socker (zucchero)."
+    it: "Un cappuccino senza zucchero, per favore."
+    accept: ["Un cappuccino senza zucchero, grazie."]
 
-dessert: d-euro-monete
+dessert: d-caffe-nomi

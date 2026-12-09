@@ -3,8 +3,11 @@
 # 71 core lessons (≤ 10 new words, ≤ 1 new grammar point) reach A1; 29 filler lessons (≤ 3 new words, no new grammar)
 # recycle earlier words and come more often early on. The checker (npm run check:content) verifies that every grammar
 # point comes after the points it requires, and that each written lesson matches its slot.
-# kind: core | filler · arc: side | axel | jacob | roger | students | hotel-roma | sicily · core: number among the 70 core lessons
-# (Edvard, 2026-12-07: Axel replaces the road trip as story #4; Jacob is story #6. Fillers are written after the core lessons. 2026-12-07: L008 became a core lesson, so 71 + 29.)
+# kind: core | filler · arc: side | axel | jacob | roger | students | hotel-roma | sicily · core: number among the 71 core lessons
+# [old numbering] (Edvard, 2026-12-07: Axel replaces the road trip as story #4; Jacob is story #6. Fillers are written after the core lessons. 2026-12-07: L008 became a core lesson, so 71 + 29.)
+# 2026-12-08 renumbering (Edvard): lessons are named by their place in the course (L = core, E = filler/extra), original
+# pattern: 3 core, then a filler every 3rd slot to 61 and every 4th to 97; slot 100 is core. Mapping: docs/renumbering-2026-12-08.md.
+# Comments tagged [old numbering] were written before it and use the old ids.
 # chunks: phrases taught as words before their grammar (they count against new_max).
 level_target: A1 (aligned with CILS A1, the strictest A1 exam; see docs/curriculum.md)
 grammar_points:
@@ -31,7 +34,7 @@ grammar_points:
   - id: g-poss-intro
     title: {sv: "mio, tuo: en första titt (è mio, è tua)"}
     requires: [g-gender-def-sg]
-    note: "Edvard, 2026-12-07 (L007): a brief intro after è; the full point is g-possessives (L039)"
+    note: "Edvard, 2026-12-07 (L009): a brief intro after è; the full point is g-possessives (L041)"
   - id: g-prep-di-a-in
     title: {sv: "di, a, in: sono di…, abito a…, vado in…"}
     requires: [g-essere-sg]
@@ -230,19 +233,27 @@ lessons:
     grammar: [g-non-questions]
     theme: Questions
     functions: ask simple questions; say no
-  # L004 and L006 swapped (Edvard, 2026-12-06): his L004 wishes (avere, pronouns, ho fame/sete/anni) need new
-  # elements, and he is "fine with creating a filler here later". L006 and L007 are now both fillers: settle at the
-  # procedure evaluation after L005 (proposals/procedure-review-2026-12-06.md, D5).
-  - id: L004
+  # [old numbering] L004 and L006 swapped (Edvard, 2026-12-06): his L004 wishes (avere, pronouns, ho fame/sete/anni) need new
+  # [old numbering] elements, and he is "fine with creating a filler here later". L006 and L007 are now both fillers: settle at the
+  # [old numbering] procedure evaluation after L005 (proposals/procedure-review-2026-12-06.md, D5).
+  - id: E004
+    kind: filler
+    arc: side
+    new_max: 3
+    grammar: []
+    theme: "Side story: review of L001–L003"
+    functions: recycle owed words; no new grammar
+    # [old numbering] was L007
+  - id: L005
     kind: core
     arc: axel
     core: 4
     new_max: 10
     grammar: [g-avere-sg]
     theme: Hungry and twenty
-    functions: age, hunger and thirst (numbers 0–20 moved to L008; Edvard, 2026-12-06)
+    functions: age, hunger and thirst (numbers 0–20 moved to L011; Edvard, 2026-12-06)
     chunks: ho fame, ho sete
-  - id: L005
+  - id: L006
     kind: core
     arc: axel
     core: 5
@@ -250,7 +261,14 @@ lessons:
     grammar: [g-gender-def-sg]
     theme: Things around us
     functions: name things
-  - id: L006
+  - id: E007
+    kind: filler
+    arc: side
+    new_max: 3
+    grammar: []
+    theme: "Side story: review of L005–L006"
+    functions: recycle owed words; no new grammar
+  - id: L008
     kind: core
     arc: jacob
     core: 6
@@ -259,9 +277,9 @@ lessons:
     theme: At the bar
     functions: "order at a bar (Edvard, 2026-12-07: Jacob orders 'un latte, per favore' and gets milk)"
     chunks: per favore, va bene, un po'
-    # was the L008 slot; swapped 2026-12-07 so the core lessons come first. Numbers 0–20, quanto costa? and vorrei
-    # are not in Edvard's L006 brief: still to place (memory/todo.md).
-  - id: L007
+    # [old numbering] was the L008 slot; swapped 2026-12-07 so the core lessons come first. Numbers 0–20, quanto costa? and vorrei
+    # [old numbering] are not in Edvard's L006 brief: still to place (memory/todo.md).
+  - id: L009
     kind: core
     arc: jacob
     core: 7
@@ -270,10 +288,17 @@ lessons:
     theme: "On the road to Verona (Jacob at an Autogrill; Axel and the hiker on foot)"
     functions: ask for things (vorrei); ask where; say whose something is (è mio, è tua)
     chunks: andiamo!, vorrei, grazie mille
-    # was the L009 slot (theme "I like it"). Edvard, 2026-12-07: the meeting moves to L008; L007 is the road to Verona,
-    # with vorrei ("Vorrei un panino", "Vorrei riposare un po'") and a brief intro to mio/mia/tuo/tua (full point: L039).
-    # mi piace / ti piace? moved to L008. Option A in content/drafts/L007.md: the old L008 filler is dropped.
-  - id: L008
+    # [old numbering] was the L009 slot (theme "I like it"). Edvard, 2026-12-07: the meeting moves to L008; L007 is the road to Verona,
+    # [old numbering] with vorrei ("Vorrei un panino", "Vorrei riposare un po'") and a brief intro to mio/mia/tuo/tua (full point: L039).
+    # [old numbering] mi piace / ti piace? moved to L008. Option A in content/drafts/L007.md: the old L008 filler is dropped.
+  - id: E010
+    kind: filler
+    arc: side
+    new_max: 3
+    grammar: []
+    theme: "Side story: review of L008–L009"
+    functions: recycle owed words; no new grammar
+  - id: L011
     kind: core
     arc: jacob
     core: 8
@@ -283,26 +308,11 @@ lessons:
     functions: meet and introduce yourself; count to 8 and pay (Edvard, 2026-12-08)
     chunks: in tutto, mi scusi
     # Edvard, step 6: mi piace / ti piace? removed ("krystat", fewer new concepts); their place is open (todo). Numbers 1–8.
-    # Edvard, 2026-12-08 (L007 q3): the numbers 1–12 ("1-12 is enough"), cento and mi scusi come here, with Jacob paying
+    # [old numbering] Edvard, 2026-12-08 (L007 q3): the numbers 1–12 ("1-12 is enough"), cento and mi scusi come here, with Jacob paying
     # for the tyre, water and a panino. The budget (10) must hold mi piace, ti piace? and the numbers: settle at step 3.
-    # Edvard, 2026-12-07: Jacob and Axel meet here, not in L007. This replaced the filler "review of L001–L005";
-    # the two fillers below now cover L001–L008, so no later lesson number changed. Core numbers after this: +1.
-  - id: L009
-    kind: filler
-    arc: side
-    new_max: 3
-    grammar: []
-    theme: "Side story: review of L001–L005"
-    functions: recycle owed words; no new grammar
-    # was L007
-  - id: L010
-    kind: filler
-    arc: side
-    new_max: 3
-    grammar: []
-    theme: "Side story: review of L006–L008"
-    functions: recycle owed words; no new grammar
-  - id: L011
+    # [old numbering] Edvard, 2026-12-07: Jacob and Axel meet here, not in L007. This replaced the filler "review of L001–L005";
+    # [old numbering] the two fillers below now cover L001–L008, so no later lesson number changed. Core numbers after this: +1.
+  - id: L012
     kind: core
     arc: roger
     core: 9
@@ -311,15 +321,7 @@ lessons:
     theme: Roger dreams of Italy
     functions: say where you are from, live and go
     chunks: vado in Italia
-  - id: L012
-    kind: core
-    arc: roger
-    core: 10
-    new_max: 10
-    grammar: [g-are-sg]
-    theme: Roger's Italian
-    functions: talk about job and languages
-  - id: L013
+  - id: E013
     kind: filler
     arc: side
     new_max: 3
@@ -329,20 +331,20 @@ lessons:
   - id: L014
     kind: core
     arc: roger
+    core: 10
+    new_max: 10
+    grammar: [g-are-sg]
+    theme: Roger's Italian
+    functions: talk about job and languages
+  - id: L015
+    kind: core
+    arc: roger
     core: 11
     new_max: 10
     grammar: [g-are-pl]
     theme: Arrival in Abruzzo
     functions: talk about other people
-  - id: L015
-    kind: core
-    arc: students
-    core: 12
-    new_max: 10
-    grammar: [g-essere-avere-pl]
-    theme: We are students
-    functions: introduce others; describe a group
-  - id: L016
+  - id: E016
     kind: filler
     arc: side
     new_max: 3
@@ -352,20 +354,20 @@ lessons:
   - id: L017
     kind: core
     arc: students
+    core: 12
+    new_max: 10
+    grammar: [g-essere-avere-pl]
+    theme: We are students
+    functions: introduce others; describe a group
+  - id: L018
+    kind: core
+    arc: students
     core: 13
     new_max: 10
     grammar: [g-fare-stare]
     theme: What are you doing?
     functions: activities; how people are
-  - id: L018
-    kind: core
-    arc: students
-    core: 14
-    new_max: 10
-    grammar: [g-adj-agreement-sg]
-    theme: The new flatmate
-    functions: describe people and things
-  - id: L019
+  - id: E019
     kind: filler
     arc: side
     new_max: 3
@@ -374,6 +376,14 @@ lessons:
     functions: recycle owed words; no new grammar
   - id: L020
     kind: core
+    arc: students
+    core: 14
+    new_max: 10
+    grammar: [g-adj-agreement-sg]
+    theme: The new flatmate
+    functions: describe people and things
+  - id: L021
+    kind: core
     arc: roger
     core: 15
     new_max: 10
@@ -381,15 +391,7 @@ lessons:
     theme: Market in the village
     functions: buy food; simple quantities
     chunks: un chilo di, mezzo chilo
-  - id: L021
-    kind: core
-    arc: roger
-    core: 16
-    new_max: 10
-    grammar: [g-def-article-pl]
-    theme: The neighbours
-    functions: talk about people in the village
-  - id: L022
+  - id: E022
     kind: filler
     arc: side
     new_max: 3
@@ -398,21 +400,21 @@ lessons:
     functions: recycle owed words; no new grammar
   - id: L023
     kind: core
+    arc: roger
+    core: 16
+    new_max: 10
+    grammar: [g-def-article-pl]
+    theme: The neighbours
+    functions: talk about people in the village
+  - id: L024
+    kind: core
     arc: students
     core: 17
     new_max: 10
     grammar: [g-ere]
     theme: At the pizzeria
     functions: order food and drink
-  - id: L024
-    kind: core
-    arc: students
-    core: 18
-    new_max: 10
-    grammar: [g-volere-potere]
-    theme: Can I…?
-    functions: ask permission; say what you want
-  - id: L025
+  - id: E025
     kind: filler
     arc: side
     new_max: 3
@@ -421,21 +423,21 @@ lessons:
     functions: recycle owed words; no new grammar
   - id: L026
     kind: core
+    arc: students
+    core: 18
+    new_max: 10
+    grammar: [g-volere-potere]
+    theme: Can I…?
+    functions: ask permission; say what you want
+  - id: L027
+    kind: core
     arc: hotel-roma
     core: 19
     new_max: 10
     grammar: [g-ce-ci-sono]
     theme: The room
     functions: describe a room or a hotel
-  - id: L027
-    kind: core
-    arc: hotel-roma
-    core: 20
-    new_max: 10
-    grammar: [g-ire-isc]
-    theme: The guests
-    functions: sleep, leave, understand, prefer
-  - id: L028
+  - id: E028
     kind: filler
     arc: side
     new_max: 3
@@ -445,21 +447,20 @@ lessons:
   - id: L029
     kind: core
     arc: hotel-roma
+    core: 20
+    new_max: 10
+    grammar: [g-ire-isc]
+    theme: The guests
+    functions: sleep, leave, understand, prefer
+  - id: L030
+    kind: core
+    arc: hotel-roma
     core: 21
     new_max: 10
     grammar: [g-andare-venire-uscire]
     theme: Going out in Rome
     functions: say where you go and when you come back
-  - id: L030
-    kind: core
-    arc: hotel-roma
-    core: 22
-    new_max: 10
-    grammar: []
-    theme: The bill
-    functions: numbers to 100; prices; paying
-    chunks: il conto, quanto costa?
-  - id: L031
+  - id: E031
     kind: filler
     arc: side
     new_max: 3
@@ -468,21 +469,22 @@ lessons:
     functions: recycle owed words; no new grammar
   - id: L032
     kind: core
+    arc: hotel-roma
+    core: 22
+    new_max: 10
+    grammar: []
+    theme: The bill
+    functions: numbers to 100; prices; paying
+    chunks: il conto, quanto costa?
+  - id: L033
+    kind: core
     arc: students
     core: 23
     new_max: 10
     grammar: [g-mi-piace-piacciono]
     theme: Free time
     functions: likes and free time
-  - id: L033
-    kind: core
-    arc: students
-    core: 24
-    new_max: 10
-    grammar: [g-time-days]
-    theme: What time is it?
-    functions: time, days, opening hours, appointments
-  - id: L034
+  - id: E034
     kind: filler
     arc: side
     new_max: 3
@@ -491,21 +493,21 @@ lessons:
     functions: recycle owed words; no new grammar
   - id: L035
     kind: core
+    arc: students
+    core: 24
+    new_max: 10
+    grammar: [g-time-days]
+    theme: What time is it?
+    functions: time, days, opening hours, appointments
+  - id: L036
+    kind: core
     arc: sicily
     core: 25
     new_max: 10
     grammar: [g-reflexive-present]
     theme: A day in Sicily
     functions: daily routine
-  - id: L036
-    kind: core
-    arc: sicily
-    core: 26
-    new_max: 10
-    grammar: [g-frequency-adverbs]
-    theme: Always, never
-    functions: how often
-  - id: L037
+  - id: E037
     kind: filler
     arc: side
     new_max: 3
@@ -515,20 +517,20 @@ lessons:
   - id: L038
     kind: core
     arc: sicily
+    core: 26
+    new_max: 10
+    grammar: [g-frequency-adverbs]
+    theme: Always, never
+    functions: how often
+  - id: L039
+    kind: core
+    arc: sicily
     core: 27
     new_max: 10
     grammar: [g-dovere]
     theme: What we must do
     functions: obligations; tasks at home
-  - id: L039
-    kind: core
-    arc: roger
-    core: 28
-    new_max: 10
-    grammar: [g-possessives]
-    theme: Roger's things
-    functions: possessions
-  - id: L040
+  - id: E040
     kind: filler
     arc: side
     new_max: 3
@@ -538,20 +540,20 @@ lessons:
   - id: L041
     kind: core
     arc: roger
+    core: 28
+    new_max: 10
+    grammar: [g-possessives]
+    theme: Roger's things
+    functions: possessions
+  - id: L042
+    kind: core
+    arc: roger
     core: 29
     new_max: 10
     grammar: [g-possessives-family]
     theme: Roger's family
     functions: family
-  - id: L042
-    kind: core
-    arc: hotel-roma
-    core: 30
-    new_max: 10
-    grammar: [g-prep-art-a-in]
-    theme: Where is…?
-    functions: places in town; where things are
-  - id: L043
+  - id: E043
     kind: filler
     arc: side
     new_max: 3
@@ -561,21 +563,20 @@ lessons:
   - id: L044
     kind: core
     arc: hotel-roma
+    core: 30
+    new_max: 10
+    grammar: [g-prep-art-a-in]
+    theme: Where is…?
+    functions: places in town; where things are
+  - id: L045
+    kind: core
+    arc: hotel-roma
     core: 31
     new_max: 10
     grammar: [g-prep-art-di-da-su]
     theme: From the hotel
     functions: directions; from, to, on
-  - id: L045
-    kind: core
-    arc: hotel-roma
-    core: 32
-    new_max: 10
-    grammar: []
-    theme: Lost in Rome
-    functions: ask and give directions
-    chunks: giri a destra, sempre dritto, scusi
-  - id: L046
+  - id: E046
     kind: filler
     arc: side
     new_max: 3
@@ -584,21 +585,22 @@ lessons:
     functions: recycle owed words; no new grammar
   - id: L047
     kind: core
+    arc: hotel-roma
+    core: 32
+    new_max: 10
+    grammar: []
+    theme: Lost in Rome
+    functions: ask and give directions
+    chunks: giri a destra, sempre dritto, scusi
+  - id: L048
+    kind: core
     arc: students
     core: 33
     new_max: 10
     grammar: [g-questo-quello]
     theme: The clothes shop
     functions: shopping for clothes; sizes
-  - id: L048
-    kind: core
-    arc: students
-    core: 34
-    new_max: 10
-    grammar: [g-adj-agreement-pl]
-    theme: Colours
-    functions: describe things in the plural
-  - id: L049
+  - id: E049
     kind: filler
     arc: side
     new_max: 3
@@ -607,21 +609,21 @@ lessons:
     functions: recycle owed words; no new grammar
   - id: L050
     kind: core
+    arc: students
+    core: 34
+    new_max: 10
+    grammar: [g-adj-agreement-pl]
+    theme: Colours
+    functions: describe things in the plural
+  - id: L051
+    kind: core
     arc: sicily
     core: 35
     new_max: 10
     grammar: [g-months-dates]
     theme: The festa
     functions: months, dates, birthdays
-  - id: L051
-    kind: core
-    arc: sicily
-    core: 36
-    new_max: 10
-    grammar: [g-partitive]
-    theme: At the market
-    functions: quantities; buying food
-  - id: L052
+  - id: E052
     kind: filler
     arc: side
     new_max: 3
@@ -631,20 +633,20 @@ lessons:
   - id: L053
     kind: core
     arc: sicily
+    core: 36
+    new_max: 10
+    grammar: [g-partitive]
+    theme: At the market
+    functions: quantities; buying food
+  - id: L054
+    kind: core
+    arc: sicily
     core: 37
     new_max: 10
     grammar: []
     theme: In the kitchen
     functions: food and cooking
-  - id: L054
-    kind: core
-    arc: axel
-    core: 38
-    new_max: 10
-    grammar: [g-weather]
-    theme: Departure
-    functions: weather
-  - id: L055
+  - id: E055
     kind: filler
     arc: side
     new_max: 3
@@ -654,21 +656,21 @@ lessons:
   - id: L056
     kind: core
     arc: axel
+    core: 38
+    new_max: 10
+    grammar: [g-weather]
+    theme: Departure
+    functions: weather
+  - id: L057
+    kind: core
+    arc: axel
     core: 39
     new_max: 10
     grammar: []
     theme: At the station
     functions: tickets and transport
     chunks: un biglietto per…, a che ora parte?
-  - id: L057
-    kind: core
-    arc: axel
-    core: 40
-    new_max: 10
-    grammar: [g-conjunctions]
-    theme: Why?
-    functions: give reasons; say when
-  - id: L058
+  - id: E058
     kind: filler
     arc: side
     new_max: 3
@@ -677,21 +679,21 @@ lessons:
     functions: recycle owed words; no new grammar
   - id: L059
     kind: core
+    arc: axel
+    core: 40
+    new_max: 10
+    grammar: [g-conjunctions]
+    theme: Why?
+    functions: give reasons; say when
+  - id: L060
+    kind: core
     arc: roger
     core: 41
     new_max: 10
     grammar: []
     theme: Roger's house
     functions: house and home
-  - id: L060
-    kind: core
-    arc: roger
-    core: 42
-    new_max: 10
-    grammar: [g-stare-gerund]
-    theme: What is happening?
-    functions: describe what is going on
-  - id: L061
+  - id: E061
     kind: filler
     arc: side
     new_max: 3
@@ -700,13 +702,21 @@ lessons:
     functions: recycle owed words; no new grammar
   - id: L062
     kind: core
+    arc: roger
+    core: 42
+    new_max: 10
+    grammar: [g-stare-gerund]
+    theme: What is happening?
+    functions: describe what is going on
+  - id: L063
+    kind: core
     arc: hotel-roma
     core: 43
     new_max: 10
     grammar: []
     theme: A complaint
     functions: services; problems in a room
-  - id: L063
+  - id: L064
     kind: core
     arc: hotel-roma
     core: 44
@@ -714,15 +724,7 @@ lessons:
     grammar: []
     theme: At reception
     functions: phone; booking
-  - id: L064
-    kind: core
-    arc: axel
-    core: 45
-    new_max: 10
-    grammar: [g-pp-avere]
-    theme: Yesterday
-    functions: tell what you did
-  - id: L065
+  - id: E065
     kind: filler
     arc: side
     new_max: 3
@@ -732,12 +734,20 @@ lessons:
   - id: L066
     kind: core
     arc: axel
+    core: 45
+    new_max: 10
+    grammar: [g-pp-avere]
+    theme: Yesterday
+    functions: tell what you did
+  - id: L067
+    kind: core
+    arc: axel
     core: 46
     new_max: 10
     grammar: []
     theme: A postcard
     functions: write a short postcard
-  - id: L067
+  - id: L068
     kind: core
     arc: axel
     core: 47
@@ -745,15 +755,7 @@ lessons:
     grammar: [g-pp-irregular]
     theme: What did you see?
     functions: tell what you saw and did
-  - id: L068
-    kind: core
-    arc: roger
-    core: 48
-    new_max: 10
-    grammar: [g-pp-essere]
-    theme: Where did Roger go?
-    functions: say where you went
-  - id: L069
+  - id: E069
     kind: filler
     arc: side
     new_max: 3
@@ -763,12 +765,20 @@ lessons:
   - id: L070
     kind: core
     arc: roger
+    core: 48
+    new_max: 10
+    grammar: [g-pp-essere]
+    theme: Where did Roger go?
+    functions: say where you went
+  - id: L071
+    kind: core
+    arc: roger
     core: 49
     new_max: 10
     grammar: [g-pp-time-expressions]
     theme: Last week
     functions: when things happened
-  - id: L071
+  - id: L072
     kind: core
     arc: students
     core: 50
@@ -776,15 +786,7 @@ lessons:
     grammar: [g-pp-gia-mai]
     theme: Have you ever…?
     functions: experiences
-  - id: L072
-    kind: core
-    arc: students
-    core: 51
-    new_max: 10
-    grammar: []
-    theme: The exam
-    functions: study and education
-  - id: L073
+  - id: E073
     kind: filler
     arc: side
     new_max: 3
@@ -793,13 +795,21 @@ lessons:
     functions: recycle owed words; no new grammar
   - id: L074
     kind: core
+    arc: students
+    core: 51
+    new_max: 10
+    grammar: []
+    theme: The exam
+    functions: study and education
+  - id: L075
+    kind: core
     arc: sicily
     core: 52
     new_max: 10
     grammar: [g-pp-reflexive]
     theme: This morning
     functions: what you did this morning
-  - id: L075
+  - id: L076
     kind: core
     arc: sicily
     core: 53
@@ -807,15 +817,7 @@ lessons:
     grammar: []
     theme: Visitors
     functions: invite; relations with others
-  - id: L076
-    kind: core
-    arc: axel
-    core: 54
-    new_max: 10
-    grammar: [g-ci-place]
-    theme: We are going there
-    functions: travel plans
-  - id: L077
+  - id: E077
     kind: filler
     arc: side
     new_max: 3
@@ -825,12 +827,20 @@ lessons:
   - id: L078
     kind: core
     arc: axel
+    core: 54
+    new_max: 10
+    grammar: [g-ci-place]
+    theme: We are going there
+    functions: travel plans
+  - id: L079
+    kind: core
+    arc: axel
     core: 55
     new_max: 10
     grammar: []
     theme: Car trouble
     functions: "services: the garage; asking for help"
-  - id: L079
+  - id: L080
     kind: core
     arc: hotel-roma
     core: 56
@@ -838,15 +848,7 @@ lessons:
     grammar: [g-direct-pronouns]
     theme: Lost and found
     functions: objects; finding things
-  - id: L080
-    kind: core
-    arc: hotel-roma
-    core: 57
-    new_max: 10
-    grammar: [g-ne-quantities]
-    theme: Breakfast
-    functions: quantities at breakfast
-  - id: L081
+  - id: E081
     kind: filler
     arc: side
     new_max: 3
@@ -855,13 +857,21 @@ lessons:
     functions: recycle owed words; no new grammar
   - id: L082
     kind: core
+    arc: hotel-roma
+    core: 57
+    new_max: 10
+    grammar: [g-ne-quantities]
+    theme: Breakfast
+    functions: quantities at breakfast
+  - id: L083
+    kind: core
     arc: students
     core: 58
     new_max: 10
     grammar: []
     theme: At the pharmacy
     functions: health and the body
-  - id: L083
+  - id: L084
     kind: core
     arc: students
     core: 59
@@ -869,15 +879,7 @@ lessons:
     grammar: [g-indirect-pronouns]
     theme: Presents
     functions: presents; what someone likes
-  - id: L084
-    kind: core
-    arc: roger
-    core: 60
-    new_max: 10
-    grammar: []
-    theme: At the post office
-    functions: "services: post office and bank"
-  - id: L085
+  - id: E085
     kind: filler
     arc: side
     new_max: 3
@@ -887,12 +889,20 @@ lessons:
   - id: L086
     kind: core
     arc: roger
+    core: 60
+    new_max: 10
+    grammar: []
+    theme: At the post office
+    functions: "services: post office and bank"
+  - id: L087
+    kind: core
+    arc: roger
     core: 61
     new_max: 10
     grammar: [g-imperative-tu]
     theme: Instructions
     functions: give instructions
-  - id: L087
+  - id: L088
     kind: core
     arc: sicily
     core: 62
@@ -900,15 +910,7 @@ lessons:
     grammar: [g-imperative-negative]
     theme: Don't touch!
     functions: warnings
-  - id: L088
-    kind: core
-    arc: sicily
-    core: 63
-    new_max: 10
-    grammar: [g-imperative-voi]
-    theme: The recipe
-    functions: recipes
-  - id: L089
+  - id: E089
     kind: filler
     arc: side
     new_max: 3
@@ -917,6 +919,14 @@ lessons:
     functions: recycle owed words; no new grammar
   - id: L090
     kind: core
+    arc: sicily
+    core: 63
+    new_max: 10
+    grammar: [g-imperative-voi]
+    theme: The recipe
+    functions: recipes
+  - id: L091
+    kind: core
     arc: hotel-roma
     core: 64
     new_max: 10
@@ -924,7 +934,7 @@ lessons:
     theme: Excuse me, sir
     functions: polite requests
     chunks: scusi, senta, mi dica
-  - id: L091
+  - id: L092
     kind: core
     arc: hotel-roma
     core: 65
@@ -932,16 +942,7 @@ lessons:
     grammar: []
     theme: Goodbye, hotel
     functions: leave-taking; thanks
-  - id: L092
-    kind: core
-    arc: axel
-    core: 66
-    new_max: 10
-    grammar: [g-imperfetto-receptive]
-    theme: Once upon a time
-    functions: understand a short story in the past
-    chunks: c'era una volta, era
-  - id: L093
+  - id: E093
     kind: filler
     arc: side
     new_max: 3
@@ -951,12 +952,21 @@ lessons:
   - id: L094
     kind: core
     arc: axel
+    core: 66
+    new_max: 10
+    grammar: [g-imperfetto-receptive]
+    theme: Once upon a time
+    functions: understand a short story in the past
+    chunks: c'era una volta, era
+  - id: L095
+    kind: core
+    arc: axel
     core: 67
     new_max: 10
     grammar: []
     theme: Home again
     functions: tell the trip
-  - id: L095
+  - id: L096
     kind: core
     arc: students
     core: 68
@@ -964,15 +974,7 @@ lessons:
     grammar: []
     theme: The end of term
     functions: students finale
-  - id: L096
-    kind: core
-    arc: sicily
-    core: 69
-    new_max: 10
-    grammar: []
-    theme: The last festa
-    functions: Sicily finale
-  - id: L097
+  - id: E097
     kind: filler
     arc: side
     new_max: 3
@@ -981,13 +983,21 @@ lessons:
     functions: recycle owed words; no new grammar
   - id: L098
     kind: core
+    arc: sicily
+    core: 69
+    new_max: 10
+    grammar: []
+    theme: The last festa
+    functions: Sicily finale
+  - id: L099
+    kind: core
     arc: hotel-roma
     core: 70
     new_max: 10
     grammar: []
     theme: A new season
     functions: hotel finale
-  - id: L099
+  - id: L100
     kind: core
     arc: roger
     core: 71
@@ -995,10 +1005,3 @@ lessons:
     grammar: []
     theme: Roger's year
     functions: "Roger finale: his first paragraph, now readable in full"
-  - id: L100
-    kind: filler
-    arc: side
-    new_max: 3
-    grammar: []
-    theme: "Side story: review of L098–L099"
-    functions: recycle owed words; no new grammar

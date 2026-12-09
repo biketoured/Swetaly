@@ -1,5 +1,7 @@
 # Procedure review after L001–L003 (2026-12-06)
 
+> **Updated 2026-12-08:** the decisions are rewritten for the state after L007 in `proposals/procedure-decisions-2026-12-08.md`. Answer there. This file keeps the panel's reasons.
+
 Edvard asked the panel to "zoom out and evaluate if the current procedure needs refinement or tuning". Six panel members reviewed the lesson loop read-only: the product manager, SLA researcher, story editor, Italian teacher, developer and devil's advocate. Claude merged their reports and checked the key claims against the files. Each decision below has options, a recommendation and an empty `Svar:` line.
 
 ## What everyone agrees works (keep)
