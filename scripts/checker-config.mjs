@@ -14,7 +14,9 @@ export const BLOCKS = [
 ];
 
 export const CONFIG = {
-  newWordsHardMax: 10,          // block above this, whatever the block says (Edvard, 2026-12-06)
+  newWordsHardMax: 15,          // block above this, whatever the block says (Edvard, 2026-12-06: 10; raised to 15 on 2026-12-09, L014:
+                                // "New words are allowed to be 15 maximum, and they are all repeated in the anki interface of the lesson").
+                                // The blocks' newMax (10) stays as a warn: more new words leave less room for repetition.
   fillerNewMax: 3,              // filler (review) lessons: few new words (Edvard, 2026-12-06) — warn above
   lengthBlockFactor: 1.5,       // block when a story is longer than 1.5 × the block's upper limit
   cognateShareWarn: 0.20,       // warn when cognates are more than 20% of tokens
