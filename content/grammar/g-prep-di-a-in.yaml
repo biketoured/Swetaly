@@ -26,3 +26,25 @@ blocks:
     more:
       sv: "Regioner och stora öar tar också in: in Toscana, in Sicilia. Små öar tar a: a Capri."
       examples: []
+
+  # Verb grid and note for L012 (Edvard, 2026-12-09: "Andare and Essere in present tense for I, you, he/she and we only")
+  - id: g-l012-andare-table
+    type: table
+    verb: andare
+    persons: ["io", "tu", "lui / lei", "noi"]
+    forms: ["vado", "vai", "va", "andiamo"]
+    sv_persons: ["jag", "du", "han / hon", "vi"]
+
+  - id: g-l012-essere-table
+    type: table
+    verb: essere
+    persons: ["io", "tu", "lui / lei", "noi"]
+    forms: ["sono", "sei", "è", "siamo"]
+    sv_persons: ["jag", "du", "han / hon", "vi"]
+
+  - id: n-io-o-tu-i
+    type: contrast
+    misleads: []
+    # Edvard's note (L012 q-answers, 2026-12-09), verbatim. Teacher check: true for the present indicative (sono, ho, vado; sei, hai, vai).
+    sv: "Verb i nutid som \"jag\" genomför slutar alltid på -o på italienska! Verb i nutid slutar på i om du genomför dem."
+    en: ""

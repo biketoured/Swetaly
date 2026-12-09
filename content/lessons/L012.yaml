@@ -1,4 +1,5 @@
 # L012: Vado in Italia! DRAFT by Claude (2026-12-09), lesson loop step 3.
+# Step 5 (2026-12-09): Edvard's answers q1–q4 applied (Luca = L001's Luca, nonna = Teresa, 86; Felix; Marta sees it).
 # Work file: content/drafts/L012.md. Edvard's brief (§2): a new character, Alice, 24, a Swedish student in Linköping who
 # has taught herself some Italian and leaves for an exchange semester in Trento in four months. c1: an Erasmus hike
 # around Tinnerö in late April, people from all over Europe, she meets Italians and one is from Trento (Luca). c2: Alice
@@ -28,21 +29,24 @@ new_words:     # 10 items (slot max 10): the slot's a / in (di is known) and vad
                # 3 side words broke the 2% side-word limit of the L012–L030 block)
   [w-a, w-in, w-andare, w-abitare, w-qui, w-quando, w-tra, w-mese, w-anche, w-montagna]
 known_words: []
-side_words: [w-studiare, w-all-estero]   # Edvard's side words
-names: [Alice, Luca, Marta, Linköping, Napoli, Trento, Italia, Roma, Milano, Svezia]   # Roma, Milano, Svezia: exercises only (SLA researcher: test the rule on unseen places)
+side_words: [w-studiare, w-all-estero, w-ottantasei]   # Edvard's side words; ottantasei: the nonna's age (Edvard, q3)
+names: [Alice, Luca, Marta, Felix, Linköping, Napoli, Trento, Italia, Roma, Milano, Svezia]   # Roma, Milano, Svezia: exercises only (SLA researcher: test the rule on unseen places)
 
 chapters:
   - id: L012-c1
     title: {sv: "Tinnerö", en: ""}
     et: 110
     lines:
-      - {id: L012-c1-01, action: {sv: "Alice, 24, pluggar italienska på egen hand. Hon har följt med på vandringen för att hitta någon att öva med. Bakom sig hör hon två röster. Italienska! Hon tvekar en stund. Sedan vänder hon sig till killen.", en: ""}}
+      - {id: L012-c1-01, action: {sv: "Alice, 24, pluggar italienska på egen hand. Hon har följt med på vandringen för att hitta någon att öva med. Framför henne går en liten grupp och pratar. Hon hör ett ord hon känner igen: andiamo! Hon tvekar en stund. Sedan går hon fram till den närmaste killen.", en: ""}}
       - {id: L012-c1-02, who: alice, it: "Ciao! Sei italiano?",                   sv: "Hej! Är du italienare?"}
-      - {id: L012-c1-03, who: luca-tn, it: "Sì! Sono Luca. E tu, come ti chiami?",  sv: "Ja! Jag heter Luca. Och du, vad heter du?"}
+      - {id: L012-c1-17, who: felix, it: "No! Sono tedesco!",                     sv: "Nej! Jag är tysk!"}   # Edvard q3: she asks a German in the same little group
+      - {id: L012-c1-18, who: felix, it: "Lui è italiano!",                       sv: "Han är italienare!"}
+      - {id: L012-c1-19, action: {sv: "Felix pekar på killen bredvid sig.", en: ""}}
+      - {id: L012-c1-03, who: luca,    it: "Sì! Sono Luca. E tu, come ti chiami?",  sv: "Ja! Jag heter Luca. Och du, vad heter du?"}
       - {id: L012-c1-04, who: alice, it: "Alice. Sono svedese. Abito qui, a Linköping.", sv: "Alice. Jag är svensk. Jag bor här, i Linköping."}
       - {id: L012-c1-16, who: alice, it: "E tu? Di dove sei?",                   sv: "Och du? Var kommer du ifrån?"}   # the teacher: what Italians ask
       - {id: L012-c1-05, who: marta, it: "Io sono Marta. Sono di Napoli.",        sv: "Jag heter Marta. Jag är från Neapel."}
-      - {id: L012-c1-06, who: luca-tn, it: "Io sono qui per un anno.",              sv: "Jag är här i ett år."}
+      - {id: L012-c1-06, who: luca,    it: "Io sono qui per un anno.",              sv: "Jag är här i ett år."}
       - {id: L012-c1-07, who: marta, it: "Anche io!",                             sv: "Jag också!"}
       - {id: L012-c1-08, action: {sv: "De går en bit under de stora ekarna. Runt omkring dem pratar studenterna engelska, spanska och tyska.", en: ""}}
       - {id: L012-c1-09, who: alice, it: "Vado a studiare all'estero.",           sv: "Jag ska plugga utomlands."}
@@ -50,8 +54,8 @@ chapters:
       - {id: L012-c1-11, who: marta, it: "Ah! Dove?",                             sv: "Åh! Var?"}
       - {id: L012-c1-12, who: alice, it: "A Trento.",                             sv: "I Trento."}
       - {id: L012-c1-13, action: {sv: "Luca stannar mitt på stigen.", en: ""}}
-      - {id: L012-c1-14, who: luca-tn, it: "A Trento? Io sono di Trento!",          sv: "I Trento? Jag är från Trento!"}
-      - {id: L012-c1-15, action: {sv: "Marta skrattar. Innan bussen går tillbaka till stan byter Alice och Luca nummer.", en: ""}}
+      - {id: L012-c1-14, who: luca,    it: "A Trento? Io sono di Trento!",          sv: "I Trento? Jag är från Trento!"}
+      - {id: L012-c1-15, action: {sv: "Marta tittar på Alice och sedan på Luca, och ler. Innan bussen går tillbaka till stan byter Alice och Luca nummer. Marta blinkar åt Alice.", en: ""}}
     shows_notes: [n-di-a-in]
 
   - id: L012-c2
@@ -59,24 +63,23 @@ chapters:
     et: 110
     lines:
       - {id: L012-c2-01, action: {sv: "En vecka senare, i Trädgårdsföreningen mitt i Linköping. Körsbärsträden blommar. Luca sitter redan på en bänk.", en: ""}}
-      - {id: L012-c2-02, who: luca-tn, it: "Ciao, Alice! Come stai?",                sv: "Hej Alice! Hur mår du?"}
+      - {id: L012-c2-02, who: luca,    it: "Ciao, Alice! Come stai?",                sv: "Hej Alice! Hur mår du?"}
       - {id: L012-c2-03, who: alice, it: "Sto bene! E tu?",                       sv: "Jag mår bra! Och du?"}
-      - {id: L012-c2-04, who: luca-tn, it: "Sto bene, grazie.",                     sv: "Jag mår bra, tack."}
-      - {id: L012-c2-05, who: luca-tn, it: "Alice, quando vai a Trento?",           sv: "Alice, när åker du till Trento?"}
+      - {id: L012-c2-04, who: luca,    it: "Sto bene, grazie.",                     sv: "Jag mår bra, tack."}
+      - {id: L012-c2-05, who: luca,    it: "Alice, quando vai a Trento?",           sv: "Alice, när åker du till Trento?"}
       - {id: L012-c2-06, who: alice, it: "Tra quattro mesi.",                     sv: "Om fyra månader."}
-      - {id: L012-c2-07, who: luca-tn, it: "Tra quattro mesi? Anche io sono a Trento!", sv: "Om fyra månader? Då är jag också i Trento!"}
+      - {id: L012-c2-07, who: luca,    it: "Tra quattro mesi? Anche io sono a Trento!", sv: "Om fyra månader? Då är jag också i Trento!"}
       - {id: L012-c2-17, who: alice, it: "E dove abiti a Trento?",                sv: "Och var bor du i Trento?"}   # abiti (SLA researcher, Elias, Linnea)
-      - {id: L012-c2-08, who: luca-tn, it: "Abito con mia nonna.",                 sv: "Jag bor med min farmor."}
-      - {id: L012-c2-09, who: alice, it: "Con tua nonna?",                        sv: "Med din farmor?"}
-      - {id: L012-c2-10, who: luca-tn, it: "Sì. Ha cento anni!",                    sv: "Ja. Hon är hundra år!"}
-      - {id: L012-c2-11, who: alice, it: "Cento anni?!",                          sv: "Hundra år?!"}
+      - {id: L012-c2-08, who: luca,    it: "Abito con mia nonna.",                 sv: "Jag bor med min mormor."}
+      - {id: L012-c2-09, who: alice, it: "Con tua nonna?",                        sv: "Med din mormor?"}
+      - {id: L012-c2-10, who: luca,    it: "Sì. Ha ottantasei anni!",               sv: "Ja. Hon är åttiosex år!"}
       - {id: L012-c2-12, action: {sv: "Luca nickar stolt.", en: ""}}
-      - {id: L012-c2-13, who: luca-tn, it: "Quando sei a Trento…",                  sv: "När du är i Trento…"}
-      - {id: L012-c2-14, who: luca-tn, it: "…andiamo in montagna. Con la nonna!",   sv: "…åker vi upp i bergen. Med farmor!"}
-      - {id: L012-c2-18, who: alice, it: "In montagna? Con la nonna?!",           sv: "Upp i bergen? Med farmor?!"}
-      - {id: L012-c2-15, who: luca-tn, it: "Sì!",                                 sv: "Ja!"}
-      - {id: L012-c2-16, action: {sv: "På väg hem övar Alice tyst för sig själv: vado in Italia, vado a Trento, tra quattro mesi.", en: ""}}
-    shows_notes: [n-verb-groups]
+      - {id: L012-c2-13, who: luca,    it: "Quando sei a Trento…",                  sv: "När du är i Trento…"}
+      - {id: L012-c2-14, who: luca,    it: "…andiamo in montagna. Con la nonna!",   sv: "…åker vi upp i bergen. Med mormor!"}
+      - {id: L012-c2-18, who: alice, it: "In montagna? Con la nonna?!",           sv: "Upp i bergen? Med mormor?!"}
+      - {id: L012-c2-15, who: luca,    it: "Sì!",                                 sv: "Ja!"}
+      - {id: L012-c2-16, action: {sv: "Luca visar en bild på telefonen: en liten dam i vandringskängor på en bergstopp. Bredvid henne står en stor resväska.", en: ""}}
+    shows_notes: [n-verb-groups, n-io-o-tu-i]
 
 exercises:
   - id: L012-e01
@@ -152,7 +155,7 @@ exercises:
     after: L012-c2
     type: choice
     et: 15
-    prompt: {sv: "Luca bor med sin farmor i Trento. Vad säger han?", en: ""}
+    prompt: {sv: "Luca bor med sin mormor i Trento. Vad säger han?", en: ""}
     options:
       - {it: "Abito con mia nonna.", correct: true}
       - {it: "Abito con tua nonna.", approved: false, feedback: {sv: "Tua = din. Min = mia.", en: ""}, notes: [n-poss-thing]}

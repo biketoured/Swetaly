@@ -6,7 +6,8 @@ premise:
 decided:
   - "Two students in a student city (Edvard, 2026-12-06)"
   - "Alice (Edvard, L012 brief, 2026-12-09): 24, Swedish, studies in Linköping, has taught herself some Italian, leaves for an exchange semester in Trento in four months. L012 c1: an Erasmus hike around Tinnerö, Linköping, in late April; she meets Italians, one of them (Luca) from Trento. L012 c2: she and Luca walk in a park and talk about the autumn. Later lessons: their acquaintance in Trento; much later feelings, love and moving in together."
-  - "Claude's assumption (L012 draft, to confirm): Alice is this arc's exchange student (open question 3 below), and the student city is Trento."
+  - "Alice is this arc's exchange student, and the student city is Trento (Edvard, L012 q1, 2026-12-09: 'Yes, sure')."
+  - "Luca is L001's Luca, Teresa's grandson; Teresa (86) is his nonna in Trento (Edvard, L012 q2). The next Alice story will probably have the four again: Alice, Luca, Marta, Felix (Edvard, 2026-12-09)."
   - "Edvard's archived draft (archive/L00X-pizzeria-sorpresa) has Matteo, Silvia and Carlo, the joking owner of Pizzeria Sorpresa"
 open:
   - "Are Matteo and Silvia this arc's students? Is Carlo and Pizzeria Sorpresa part of it?"
@@ -14,8 +15,9 @@ open:
   - "Are they Italian, or is one of them an exchange student (e.g. from Sweden, like the learner)?"
 characters:
   - {id: alice, name: "Alice", first: L012, about: {sv: "24 år, svensk, studerar i Linköping. Har pluggat italienska på egen hand. Ska läsa en utbytestermin i Trento (Edvard, 2026-12-09)."}}
-  - {id: luca-tn, name: "Luca", first: L012, about: {sv: "Från Trento, Erasmusstudent i Linköping i ett år. Bor med sin nonna i Trento; hon är hundra år (Claude, L012-utkast)."}}
-  - {id: marta, name: "Marta", first: L012, about: {sv: "Från Neapel, Erasmusstudent i Linköping. (Claude, L012-utkast; namnet kan ändras.)"}}
+  # Luca is L001's Luca (Edvard, L012 q2, 2026-12-09): his entry is in side.yaml (id luca); his nonna is Teresa.
+  - {id: felix, name: "Felix", first: L012, about: {sv: "Tysk Erasmusstudent i Linköping, i samma lilla grupp som Luca och Marta. Alice frågar honom först om han är italienare (Edvard, L012 q3)."}}
+  - {id: marta, name: "Marta", first: L012, about: {sv: "Från Neapel, Erasmusstudent i Linköping. Är den som först ser gnistan mellan Alice och Luca (Edvard, L012 q3). (Namnet: Claude, L012-utkast.)"}}
   - {id: matteo, name: "Matteo", about: {sv: "Student (från Edvards utkast)."}}
   - {id: silvia, name: "Silvia", about: {sv: "Student (från Edvards utkast)."}}
   - {id: carlo, name: "Carlo", about: {sv: "Driver Pizzeria Sorpresa och skämtar med gästerna (från Edvards utkast)."}}
@@ -26,7 +28,7 @@ places:
   - {id: italia, name: "Italia", about: {sv: "Italien."}}
   - {id: pizzeria-sorpresa, name: "Pizzeria Sorpresa", about: {sv: "Carlos pizzeria, där man aldrig vet vad man får."}}
 address:
-  - {from: alice, to: luca-tn, form: "tu (students of the same age)", lesson: L012}
+  - {from: alice, to: luca, form: "tu (students of the same age)", lesson: L012}
   - {from: carlo, to: matteo, form: tu}
   - {from: carlo, to: silvia, form: tu}
 running_gags:
