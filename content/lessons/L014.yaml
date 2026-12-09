@@ -26,7 +26,7 @@ new_words:     # 10 items (slot max 10): Edvard's studiare (a side word in L012)
                # cosa (his "la cosa"; until now only in L003's note); bandiera, isola, settimana (the trip); ma (frequency list)
   [w-studiare, w-parlare, w-guardare, w-viaggiare, w-pecora, w-cosa, w-bandiera, w-isola, w-settimana, w-ma]
 known_words: [w-comunicare]   # Edvard's "comunicare?": a cognate (kommunicera)
-side_words: []
+side_words: [w-vedere, w-bello]   # PROVISIONAL (2026-12-09): Edvard's new lines c1-16, c2-06 add two words to a 10/10 lesson; see work file §5
 names: [Alice, Luca, Marta, Felix, Gotland, Svezia, Stoccolma, Napoli, Berlino]
 
 chapters:
@@ -34,7 +34,7 @@ chapters:
     title: {sv: "Studenthuset", en: ""}
     et: 110
     lines:
-      - {id: L014-c1-01, action: {sv: "Alice, Luca, Marta och Felix har hittat ett bord vid fönstret. Alice och Felix pluggar. Marta läser en bok på svenska. Luca har hörlurar på sig och ler åt telefonen.", en: ""}}
+      - {id: L014-c1-01, action: {sv: "Alice, Luca, Marta och Felix sitter vid ett bord och pluggar. Marta läser en svensk bok. Luca har hörlurar och ler åt telefonen.", en: ""}}
       - {id: L014-c1-02, who: alice, it: "Marta, cosa studi?",                  sv: "Marta, vad pluggar du?"}
       - {id: L014-c1-03, who: marta, it: "Studio svedese!",                     sv: "Jag pluggar svenska!"}
       - {id: L014-c1-04, who: alice, it: "Parli svedese?",                      sv: "Pratar du svenska?"}
@@ -46,11 +46,11 @@ chapters:
       - {id: L014-c1-10, who: luca,  it: "In montagna, a Trento.",              sv: "I bergen, i Trento."}
       - {id: L014-c1-11, who: marta, it: "Luca parla con le pecore!",           sv: "Luca pratar med fåren!"}
       - {id: L014-c1-12, who: luca,  it: "Sì! Io comunico con le pecore.",      sv: "Ja! Jag kommunicerar med fåren."}
-      - {id: L014-c1-13, action: {sv: "Alice tar fram sin telefon och visar en bild: en blå flagga med en vit bagge som håller en stav med ett rött standar.", en: ""}}
+      - {id: L014-c1-13, action: {sv: "Alice tar fram sin telefon och visar en bild: en blå flagga med en vit bagge som håller en stav med en röd flagga.", en: ""}}   # Edvard's edit in the work file, 2026-12-09
       - {id: L014-c1-14, who: alice, it: "Luca, guarda! La bandiera di Gotland.", sv: "Luca, titta! Gotlands flagga."}
-      - {id: L014-c1-15, who: luca,  it: "Una pecora… con la bandiera!",        sv: "Ett får… med en fana!"}
-      - {id: L014-c1-16, who: alice, it: "Gotland è un'isola. Un'isola di pecore!", sv: "Gotland är en ö. En ö full av får!"}
-      - {id: L014-c1-17, action: {sv: "Luca tar av sig hörlurarna.", en: ""}}
+      - {id: L014-c1-15, who: luca,  it: "Una pecora… con la bandiera!",        sv: "Ett får… med en flagga!"}
+      - {id: L014-c1-16, who: alice, it: "Gotland è un'isola. Una bella isola di pecore!", sv: "Gotland är en ö. En vacker ö full av får!"}   # Edvard: "Un'isola bella di pecore"; teacher: not natural, bella goes first (and una, not un')
+      - {id: L014-c1-17, action: {sv: "Luca tar av sig hörlurarna och ögonen lyser av entusiasm.", en: ""}}   # Edvard's edit in the work file, 2026-12-09
     shows_notes: [n-are-sg-who]
 
   - id: L014-c2
@@ -59,18 +59,18 @@ chapters:
     lines:
       - {id: L014-c2-01, action: {sv: "Lunch i Studenthusets café. Felix äter en räksmörgås med kniv och gaffel, som svenskarna gör.", en: ""}}
       - {id: L014-c2-12, who: marta, it: "Il pane con forchetta e coltello?!",  sv: "Bröd med gaffel och kniv?!"}   # owed: pane, forchetta, coltello (L006)
-      - {id: L014-c2-13, action: {sv: "Marta skakar på huvudet. Sedan räknar hon på fingrarna.", en: ""}}
+      - {id: L014-c2-13, action: {sv: "Marta skakar på huvudet. Svenskarna är konstiga, och hon har knappt sett något av Sverige. Snart är terminen slut.", en: ""}}   # the bridge to "Ma… e la Svezia?" (story editor, devil's advocate)
       - {id: L014-c2-02, who: marta, it: "Tra un mese vado a Napoli.",          sv: "Om en månad åker jag till Neapel."}
       - {id: L014-c2-03, who: felix, it: "E io vado a Berlino.",                sv: "Och jag åker till Berlin."}
-      - {id: L014-c2-04, who: luca,  it: "Ma la Svezia? Io vorrei viaggiare!",  sv: "Men Sverige då? Jag skulle vilja resa!"}
+      - {id: L014-c2-04, who: luca,  it: "Ma… e la Svezia? Io vorrei viaggiare!", sv: "Men… och Sverige då? Jag skulle vilja resa!"}   # teacher: "Ma la Svezia?" sounds like an objection
       - {id: L014-c2-05, who: alice, it: "Viaggiare? Dove? A Stoccolma?",      sv: "Resa? Vart? Till Stockholm?"}
-      - {id: L014-c2-06, who: luca,  it: "No! A Gotland! Con le pecore!",       sv: "Nej! Till Gotland! Med fåren!"}
+      - {id: L014-c2-06, who: luca,  it: "No! A Gotland! Per vedere le pecore!", sv: "Nej! Till Gotland! För att se fåren!"}   # Edvard's edit; teacher: natural (per + infinitive = för att)
       - {id: L014-c2-07, who: marta, it: "Luca e le pecore… mamma mia!",        sv: "Luca och fåren… herregud!"}
       - {id: L014-c2-08, who: felix, it: "Va bene. Andiamo a Gotland!",         sv: "Okej. Vi åker till Gotland!"}
       - {id: L014-c2-09, who: alice, it: "Quando? Tra due settimane?",          sv: "När? Om två veckor?"}
       - {id: L014-c2-10, who: luca,  it: "Sì! Tra due settimane!",              sv: "Ja! Om två veckor!"}
-      - {id: L014-c2-11, action: {sv: "Samma kväll bokar Alice färjan till Visby: fyra biljetter. Luca skickar bilden på flaggan till sin nonna. Svaret kommer direkt: ett foto av Teresas stora resväska.", en: ""}}
-    shows_notes: []
+      - {id: L014-c2-11, action: {sv: "Samma kväll bokar Alice färjan till Visby: fyra biljetter. Luca skickar bilden på flaggan till sin nonna. Svaret kommer direkt: ett foto av mormor Teresas stora resväska.", en: ""}}
+    shows_notes: [n-a-isola]
 
 exercises:
   - id: L014-e01
@@ -105,13 +105,26 @@ exercises:
       - {it: "Marta studio svedese.", approved: false, feedback: {sv: "Studio = jag pluggar. Hon = -a: studia.", en: ""}, notes: [n-are-sg-who]}
       - {it: "Marta studi svedese.", approved: false, feedback: {sv: "Studi = du pluggar. Hon = -a: studia.", en: ""}, notes: [n-are-sg-who]}
 
+  - id: L014-e11              # reading WHO from the ending alone, no name or pronoun to lean on (SLA researcher)
+    after: L014-c1
+    type: choice
+    et: 15
+    prompt: {sv: "Någon säger: «Studia svedese.» Vem pluggar svenska?", en: ""}
+    options:
+      - {it: "lei", correct: true}
+      - {it: "io", approved: false, feedback: {sv: "Jag = -o: studio. Studia slutar på -a = han eller hon.", en: ""}, notes: [n-are-sg-who]}
+      - {it: "tu", approved: false, feedback: {sv: "Du = -i: studi. Studia slutar på -a = han eller hon.", en: ""}, notes: [n-are-sg-who]}
+
   - id: L014-e04
     after: L014-c1
     type: translate
     et: 25
     sv: "Pratar du svenska? Ja, lite grann."
     it: "Parli svedese? Sì, un po'."
-    accept: ["Tu parli svedese? Sì, un po'.", "Parli svedese? Sì, un po'"]
+    accept: ["Tu parli svedese? Sì, un po'.", "Parli lo svedese? Sì, un po'."]   # teacher: "parli lo svedese" is correct too
+    common_errors:              # "po" is too short for the typo rule, so these would otherwise be plain wrong (Oskar, Marco)
+      - {it: "Parli svedese? Sì, un po.", result: hard, feedback: {sv: "Po' skrivs med apostrof: un po'. Det är förkortat från un poco.", en: ""}}
+      - {it: "Parli svedese? Sì, un pò.", result: hard, feedback: {sv: "Po' har apostrof, inte accent: un po'. Det är förkortat från un poco.", en: ""}}
 
   - id: L014-e05
     after: L014-c1
@@ -127,20 +140,20 @@ exercises:
     after: L014-c2
     type: translate
     et: 25
-    sv: "Jag skulle vilja resa."
-    it: "Vorrei viaggiare."
-    accept: ["Io vorrei viaggiare."]
+    sv: "Jag skulle vilja resa om två veckor."
+    it: "Vorrei viaggiare tra due settimane."   # settimana's third encounter after the dictation moved to c1-11
+    accept: ["Io vorrei viaggiare tra due settimane.", "Vorrei viaggiare fra due settimane.", "Io vorrei viaggiare fra due settimane."]
 
-  - id: L014-e07
+  - id: L014-e07              # transfer: the rule on a verb the story doesn't use (abitare, L012), typed (SLA researcher, Marco)
     after: L014-c2
-    type: gap
-    et: 15
-    it: "Luca ___ con le pecore."
-    context: {sv: "Luca pratar med fåren.", en: ""}
-    options:
-      - {it: "parla", correct: true}
-      - {it: "parlo", approved: false, feedback: {sv: "Parlo = jag pratar. Luca = han: parla.", en: ""}, notes: [n-are-sg-who]}
-      - {it: "parli", approved: false, feedback: {sv: "Parli = du pratar. Luca = han: parla.", en: ""}, notes: [n-are-sg-who]}
+    type: translate
+    et: 25
+    sv: "Alice bor i Linköping."
+    it: "Alice abita a Linköping."
+    common_errors:
+      - {it: "Alice abito a Linköping.", feedback: {sv: "Abito = jag bor. Alice = hon: abita.", en: ""}, notes: [n-are-sg-who]}
+      - {it: "Alice abiti a Linköping.", feedback: {sv: "Abiti = du bor. Alice = hon: abita.", en: ""}, notes: [n-are-sg-who]}
+      - {it: "Alice abita in Linköping.", feedback: {sv: "Stad = a: a Linköping, a Trento.", en: ""}, notes: [n-di-a-in]}
 
   - id: L014-e08
     after: L014-c2
@@ -156,13 +169,13 @@ exercises:
     after: L014-c2
     type: dictation
     et: 20
-    line: L014-c2-10          # "Sì! Tra due settimane!" (settimana: a third encounter)
+    line: L014-c1-11          # "Luca parla con le pecore!": spelling and the -a ending together (Marco, SLA researcher)
 
   - id: L014-e10
     after: L014-c2
     type: speak
     et: 20
-    sv: "Säg att du pratar lite italienska, men att du pluggar."
-    it: "Parlo un po' italiano, ma studio."
+    sv: "Säg att du inte pratar bra italienska, men att du pluggar."
+    it: "Non parlo bene italiano, ma studio!"   # the old "Parlo un po' italiano, ma studio" had no real contrast (4 reviewers)
 
 dessert: d-gotland-bagge

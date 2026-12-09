@@ -48,3 +48,12 @@ blocks:
     # Edvard's note (L012 q-answers, 2026-12-09), verbatim. Teacher check: true for the present indicative (sono, ho, vado; sei, hai, vai).
     sv: "Verb i nutid som \"jag\" genomför slutar alltid på -o på italienska! Verb i nutid slutar på i om du genomför dem."
     en: ""
+
+  - id: n-a-isola
+    type: contrast
+    misleads: [sv]
+    # L014 (reviews 2026-12-09: Linnea, teacher). Teacher: "a Gotland" is attested (Internazionale); the rule small
+    # island = a, large Italian island = in is the textbook rule (Mondadori). Foreign islands taking "a" is the
+    # teacher's intuition: needs native check.
+    sv: "Andiamo a Gotland: en ö tar ofta a, precis som en stad. A Gotland, a Capri. Men de stora italienska öarna tar in, som regioner: in Sicilia, in Sardegna."
+    en: ""

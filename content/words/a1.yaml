@@ -776,10 +776,12 @@ words:
   - {id: w-ottantasei,   it: "ottantasei",     pos: num,    forms: ["ottantasei"],       sv: "åttiosex", en: ""}   # side word (Edvard, L012 q3: the nonna's age)
 
   # L014 (2026-12-09, Claude, from Edvard's brief: Studenthuset; stare, studiare, parlare, guardare, viaggiare; le pecore, la cosa, comunicare?)
-  - {id: w-guardare,     it: "guardare",       pos: verb,   conj: are, sv: "att titta, att se på (guarda! = titta!)", en: ""}
+  - {id: w-guardare,     it: "guardare",       pos: verb,   conj: are, sv: "att titta, att se på (guarda! = titta!; guardare le pecore = titta på fåren, utan på)", en: ""}
   - {id: w-viaggiare,    it: "viaggiare",      pos: verb,   conj: are, sv: "att resa", en: ""}
   - {id: w-comunicare,   it: "comunicare",     pos: verb,   conj: are, sv: "att kommunicera (comunico = jag kommunicerar)", en: ""}   # cognate (known word)
-  - {id: w-pecora,       it: "la pecora",      pos: noun, gender: f, forms: ["pecora", "pecore"], sv: "fåret; le pecore = fåren", en: ""}
-  - {id: w-bandiera,     it: "la bandiera",    pos: noun, gender: f, forms: ["bandiera"], sv: "flaggan; fanan", en: ""}
+  - {id: w-pecora,       it: "la pecora",      pos: noun, gender: f, forms: ["pecora", "pecore"], sv: "fåret; le pecore = fåren (le är la i plural)", en: ""}
+  - {id: w-bandiera,     it: "la bandiera",    pos: noun, gender: f, forms: ["bandiera"], sv: "flaggan", en: ""}
   - {id: w-isola,        it: "l'isola",        pos: noun, gender: f, forms: ["isola"],    sv: "ön (un'isola = en ö)", en: ""}
   - {id: w-settimana,    it: "la settimana",   pos: noun, gender: f, forms: ["settimana", "settimane"], sv: "veckan; due settimane = två veckor", en: ""}
+  - {id: w-vedere,       it: "vedere",         pos: verb,   conj: ere, sv: "att se (per vedere = för att se)", en: ""}   # L014 side word (Edvard's line c2-06), provisional until his answer
+  - {id: w-bello,        it: "bello",          pos: adj,  forms: ["bello", "bella"], sv: "vacker, fin (una bella isola = en vacker ö)", en: ""}   # L014 side word (Edvard's line c1-16), provisional
