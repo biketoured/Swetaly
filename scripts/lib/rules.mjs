@@ -85,7 +85,7 @@ export function analyse(content) {
     if (lines.length === 0) add('block', where, 'story', 'the story has no Italian lines');
     for (const line of lines) {
       const items = linkLine(line.it, content.index, L.names ?? []);
-      if (line.narration && blk.swedishNarration) add('warn', where, 'narration', `${line.id}: Italian narration; lessons 1–10 narrate in Swedish (Edvard, 2026-12-06)`);
+      if (line.narration && blk.swedishNarration) add('warn', where, 'narration', `${line.id}: Italian narration; lessons 1–30 narrate in Swedish (Edvard, 2026-12-06; to L030 since 2026-12-09)`);
       if (items.length > blk.wordsPerLine) add('warn', where, 'line-length', `${line.id}: ${items.length} words in one line (max ${blk.wordsPerLine} in this block)`);
       for (const it of items) {
         counts.total++;

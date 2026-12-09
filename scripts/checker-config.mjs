@@ -6,9 +6,10 @@
 export const BLOCKS = [
   { upTo: 3,   newMax: 8,  rereadMin: 0.95, firstReadMin: null, tokens: [40, 80],   wordsPerLine: 8,  sideShare: 0.05, ownUsesMin: 3, swedishNarration: true },
   // upTo 11 (was 10): the 2026-12-08 renumbering put the meeting lesson (core #8) at L011; this keeps every written
-  // lesson in the block it was checked against before. Italian narration starts with Roger, L012.
+  // lesson in the block it was checked against before.
   { upTo: 11,  newMax: 10, rereadMin: 0.95, firstReadMin: null, tokens: [40, 80],   wordsPerLine: 8,  sideShare: 0.05, ownUsesMin: 2, swedishNarration: true },
-  { upTo: 30,  newMax: 10, rereadMin: 0.98, firstReadMin: null, tokens: [80, 150],  wordsPerLine: 10, sideShare: 0.02, ownUsesMin: 2, swedishNarration: false },
+  // swedishNarration true up to L030 (Edvard, 2026-12-09: "we need a wider vocab before narrating everything in italian")
+  { upTo: 30,  newMax: 10, rereadMin: 0.98, firstReadMin: null, tokens: [80, 150],  wordsPerLine: 10, sideShare: 0.02, ownUsesMin: 2, swedishNarration: true },
   { upTo: 50,  newMax: 10, rereadMin: 0.98, firstReadMin: 0.85, tokens: [150, 220], wordsPerLine: 14, sideShare: 0.02, ownUsesMin: 2, swedishNarration: false },
   { upTo: 999, newMax: 10, rereadMin: 0.98, firstReadMin: 0.88, tokens: [200, 300], wordsPerLine: 18, sideShare: 0.02, ownUsesMin: 2, swedishNarration: false },
 ];

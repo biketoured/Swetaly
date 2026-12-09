@@ -186,7 +186,7 @@ No synonyms are accepted until a reviewed "also accepted" list exists. The "I wa
   - ids: `eventId`, `installId`, `schemaVersion`, `contentVersion`
   - `timestamp` and `type`, where type is one of `app-opened`, `session-started`, `session-finished`, `session-abandoned`, `answer`, `dont-know`, `lookup`, `exposure`, `undo`, `reset`, `add-word`, `flag`, `override` or `export`
   - for answers: `itemId`, `exerciseId`, `skill`, `answer`, `result`, `rating`, `responseTimeMs` and `mode` (focus/chill)
-- **ItemState:** the FSRS card state **per item × direction**: `recognise` (it → sv) and `produce` (sv → it), decided 2026-12-05. The produce card is created once the recognise card is stable; "known" counts the produce state.
+- **ItemState:** the FSRS card state **per item × direction**: `recognise` (it → sv) and `produce` (sv → it), decided 2026-12-05. The produce card is created once the recognise card is stable; "known" counts the produce state. **[Superseded 2026-12-09: "känt" = recognition mastered, "bemästrat" = production mastered; see the revised "Your words" block below.]**
 - **"Your words" list (v1):**
   - **[SUPERSEDED 2026-12-05, see below]** Each word shows a colour from `--red` (weak) through `--yellow` to `--green-mid` (strong); unseen and new words are `--sky-deep`. Each word also has a text label or symbol, so colour is never the only signal.
   - **Revised 2026-12-05 (panel Q10 and W1–W5; full design in `proposals/your-words-design.md`, approved):**
@@ -202,6 +202,11 @@ No synonyms are accepted until a reviewed "also accepted" list exists. The "I wa
     | ◔ | Förstår / Understood | recognise stability ≥ 7 days; production not started or still being learned |
     | ◯ | Nya / New | met, recognise stability < 7 days |
 
+  - **Revised 2026-12-09 (Edvard), replaces the single grouped list and the "known" definition above:**
+    - **Two sections in Ordlista:** **Kända ord** sorts every met word by its **recognition** level (it → sv); **Bemästrade ord** sorts words by their **production** level (sv → it).
+    - **Words:** a word is **känt (known)** when its recognition is mastered, and **bemästrat (mastered)** when production is mastered too. The ● rule in the table above (production stability ≥ 21 days and a checked correct production answer) becomes the rule for **bemästrat**. The recognition threshold for **känt** is to be set (proposal: recognition stability ≥ 21 days, mirroring production; Edvard to confirm).
+    - **Production is capped at the recognition level** (Edvard, 2026-12-09): a word's production level can never be shown higher than its recognition level.
+    - **Word dojo** (v1): the Anki-style review of due **recognition** cards. Its fifth button **"I already know this"** removes the word from the dojo and tags it **känt** (logged as its own event, so it can be undone or replayed). The tag counts as stable recognition, so the produce card can start (rule in ItemState above). A production dojo comes in v2.
   - **"Met" (W3):** the first graded answer or "I don't know" for the word. Words that only appear as support in a story are not added. The learner can add one by hand from the word pop-up ("Lägg till i mina ord"), which is logged as an `add-word` event. G16's "looked up 3 times: add it?" prompt uses the same action.
   - **Detail screen (W4):** the minimal version from the design file. No numbers, search or "practise this word" in v1.
   - No "trouble" group, no red, SVG icons instead of Unicode characters, and A–Z inside each group.

@@ -261,8 +261,10 @@ function showExercise(step) {
     app.innerHTML = h;
     app.querySelectorAll('.opt').forEach(b => b.onclick = () => {
       const o = e.options[Number(b.dataset.i)];
-      app.querySelectorAll('.opt').forEach(x => { x.disabled = true; if (e.options[Number(x.dataset.i)].correct) x.classList.add('right'); });
-      if (!o.correct) b.classList.add('chosen-wrong');
+      // Colour plus a text mark, never colour alone (Edvard, 2026-12-09)
+      const mark = (x, t) => x.insertAdjacentHTML('afterbegin', `<span class="mark" aria-hidden="true">${t} </span>`);
+      app.querySelectorAll('.opt').forEach(x => { x.disabled = true; if (e.options[Number(x.dataset.i)].correct) { x.classList.add('right'); mark(x, '✓'); x.setAttribute('aria-label', `${x.textContent.slice(2)} – rätt svar`); } });
+      if (!o.correct) { b.classList.add('chosen-wrong'); mark(b, '✗'); b.setAttribute('aria-label', `${b.textContent.slice(2)} – ditt svar, fel`); }
       const right = e.options.find(x => x.correct);
       const full = e.type === 'gap' && e.it && right ? e.it.replace('___', right.it) : right?.it;
       finish(step, { grade: o.correct ? 'ok' : 'wrong', result: o.correct ? 'exact' : 'wrong', given: o.it, ms: ms(), answer: full, feedback: o.feedback, notes: [...o.notes, ...e.notes] });

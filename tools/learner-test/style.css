@@ -62,6 +62,8 @@ table { border-collapse: collapse; width: 100%; font-size: 17px; } td, th { bord
 .opt:disabled { opacity: 1; }          /* answered options stay readable; colour shows right/wrong */
 .opt.right { border-color: var(--green-mid); background: #e8f0e9; }
 .opt.chosen-wrong { border-color: var(--red); background: #f6e7e2; }
+.opt .mark { font-weight: 700; }
+.opt.right .mark { color: var(--green-mid); } .opt.chosen-wrong .mark { color: var(--red); }
 input[type=text], textarea { font: inherit; font-size: 20px; width: 100%; padding: 10px; border: 2px solid var(--stone); border-radius: 10px; background: var(--paper); }
 textarea { font-size: 17px; min-height: 90px; }
 .accents { display: flex; gap: 4px; margin-top: 6px; flex-wrap: wrap; }

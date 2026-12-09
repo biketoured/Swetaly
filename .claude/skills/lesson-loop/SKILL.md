@@ -15,11 +15,11 @@ The process is defined in `docs/lesson-workflow.md`; the curriculum in `docs/cur
 ## Step 1: idea
 1. Copy `content/templates/lesson-workfile.md` to `content/drafts/L0NN.md`.
 2. Fill §1 from the curriculum slot (kind, arc, grammar, functions, word budget) and run `npm run check:content -- --no-report` to get the **owed words** (words from the last 5 lessons that must reappear).
-3. Propose ONE simple idea (3 lines): situation, the joke or small twist, which owed words it naturally reuses. In L1–11: stand-alone and light, narration in Swedish.
+3. Propose ONE simple idea (3 lines): situation, the joke or small twist, which owed words it naturally reuses. In L1–11: stand-alone and light. Narration in Swedish up to L030 (Edvard, 2026-12-09).
 4. Status → `step 2 (waiting for Edvard's wishes)`. Commit. Tell Edvard in 3–5 lines.
 
 ## Step 3: draft
-1. Write the story to Edvard's wishes, inside the slot: ≤ the slot's new words, ≤ 1 new grammar point, Italian narration only from L012 (the checker block table), lines short (see the block table in `scripts/checker-config.mjs`).
+1. Write the story to Edvard's wishes, inside the slot: ≤ the slot's new words, ≤ 1 new grammar point, Italian narration only from L031 (the checker block table), lines short (see the block table in `scripts/checker-config.mjs`).
 2. Write the lesson as YAML in `content/lessons/L0NN.yaml` (format: `content/README.md`, example: `content/archive/L001-example/L001-al-bar.yaml`; add `kind`, `arc`, `side_words`, `scene`). Add new dictionary entries to `content/words/`, the grammar point to `content/grammar/`, the dessert to `content/desserts/`, characters/places to `content/world/<arc>.yaml`.
 3. Run `npm run check:content -- --lesson L0NN` until there is **no block**. Every remaining warn gets a line in the work file log ("kept because …") or is fixed.
 4. Run `npm run pages` and paste the checker summary into §3.

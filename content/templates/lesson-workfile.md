@@ -14,7 +14,7 @@
 
 ## 3. Draft (Claude; updated in place, see the log)
 ### Story
-<!-- Chapter A, chapter B. "Name: Italian | Swedish". Narration in Swedish (L1–11). -->
+<!-- Chapter A, chapter B. "Name: Italian | Swedish". Narration in Swedish (L1–30). -->
 
 ### New words (drilled)
 ### Known words (cognates)

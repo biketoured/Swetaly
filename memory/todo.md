@@ -7,6 +7,7 @@ Format: `- [ ] (date added) task — context`. When finished: `- [x] (date added
 ---
 
 # IMMINENT (short term)
+- [ ] (2026-12-09) **Tap-word bar: five parts** (Edvard). When a learner taps an underlined word or phrase, the bottom bar shows: (1) the meaning of exactly the tapped word(s) (vorrei → "jag skulle vilja (ha)"); (2) audio of exactly those word(s); (3) a short grammar line (vorrei = villkorsformen, konditionalis, av volere/voglio); (4) for a verb, a **"Visa verbträdet"** button: the six persons of that verb in the tense of the tapped form (io vorrei, tu vorresti, lui/lei/Lei vorrebbe, noi vorremmo, voi vorreste, loro vorrebbero); (5) an optional custom note Edvard writes. Needs: per-form data in the dictionary (lemma, tense/mood, person) and stored verb tables per verb and tense, written by hand/AI and native-checked, never generated (irregular verbs). Open: only the tapped tense, or present + tapped tense? Today the learner view shows (1) and (2) only.
 
 ## Decisions needed (Edvard)
 - [ ] (2026-12-08; LATER, not now) **Per-note buttons** (Edvard): under each grammar/info note: "Jag förstår redan" (never shown again), "Det här är nyttigt" (shown again at the next occurrence), "Jag kommer att glömma det" (no cooldown). Edvard: implement later, it risks path dependency and complexity now. Needs: note ids stable across lessons (they are), a per-note state in the event log.
@@ -72,12 +73,18 @@ Format: `- [ ] (date added) task — context`. When finished: `- [x] (date added
 - [x] (2026-12-05, done 2026-12-06) Find an A1 Italian word list: `proposals/word-lists.md` (Kelly weak, De Mauro best, both internal only; legal check open below).
 - [x] (2026-12-05, done 2026-12-06) Draft the list of A1 grammar concepts: 49 points in `content/curriculum.yaml`.
 - [ ] (2026-12-05) Prototype: a 5-lesson vertical slice end to end (F2), with a checkpoint at lesson 15.
+- [ ] (2026-12-09) **Lesson mix and "igen" weighting (Edvard's requirement; engine not built yet).** Each lesson = all new words + 3–5 old words that FSRS says are due + a repeat of every word answered "igen" in the lesson (new and old). And: "igen, igen, lätt" must count as clearly worse than one "svårt". Simulation with ts-fsrs 6.0.1 defaults (.scratch/fsrs-sim/sim.mjs) showed that if every same-day answer is fed to FSRS, the last "lätt" sets the next due date: igen-igen-lätt → due in 4 days, one svårt → 2 days, although the memory estimate is far weaker (stability 0.07 vs 1.29 days; difficulty 8.39 vs 5.11). Options put to Edvard: (A) only the day's first answer counts (Anki's way): igen-igen-lätt = igen, due tomorrow; (B) feed every answer, but any "igen" in the session caps the next due date at tomorrow (Claude's recommendation). **DECIDED 2026-12-09 (Edvard): neither; keep the library default** ("reasonable that igen, igen, lätt has a hard difficulty but is repeated later. All is in order"). Every same-day answer is fed to FSRS. The lesson-mix part of this item is still to build.
+- [ ] (2026-12-09) **Word dojo, IN v1** (Edvard), inside Ordlista. An Anki-style review of words due by FSRS, **recognition level only** (it → sv): pure Anki layout, no distractions, a **switchable backlog counter** (panel R4: off by default). **Five buttons:** the four FSRS grades plus **"I already know this"**, which removes the word from the dojo and tags it **känt** (recognition only; logged as its own event so it can be undone). A production dojo comes in **v2**. Design recorded in docs/architecture.md §6 and docs/v1-scope.md. Still open: (a) the scope rule says something goes out of v1 when something comes in: does anything go out, or is this a deliberate addition? (b) the recognition threshold for "känt" (proposal: recognition stability ≥ 21 days, mirroring production); (c) an "undo known" action in Kända ord for words tagged by mistake (proposal: yes, in the word's detail screen); (d) a Swedish name for the dojo in the UI.
+- [x] (2026-12-09, closed 2026-12-09) ~~Verb tables from impara-italiano~~ Edvard: "Don't use impara". Our own verb tables are written for the tap bar's "Visa verbträdet" (by hand/AI, native-checked, stored per verb and tense; see the tap-bar item).
+- [x] (2026-12-09, done 2026-12-09) **Colour plus text** (Edvard): multiple-choice options in the learner view now get a ✓ / ✗ mark next to the green/red colour (tools/learner-test/app.js, style.css). The typed-answer feedback already had a text label ("Rätt!", "Inte riktigt."). Verified headless: 80 answered options all marked, no JS errors.
 
 ---
 
 # LONG TERM
+- [ ] (2026-12-09) **Gamification and account** (Edvard): streak flame, hearts, coins called **lire**, and an account system. Updated 2026-12-09: moved from "Never" to **"Later, gated"** in docs/v1-scope.md. **Gate:** Edvard must first make an explicit choice about noise and gamification (how loud and pushy the app may be); do not design or build before that. When that choice comes up, bring the panel arguments: the 05-12 panel rejected Zmaj-style hearts/coins/streaks by consensus (proposals/repo-review-final.md §3); hearts that stop a lesson after mistakes are the most criticised mechanic in this market. Account system: will be built (Edvard); the panel advice is to offer it after the first lesson with "keep going without" (repo review 2), not a sign-up wall.
 
 - [ ] (2026-12-05) **A2 idea (Edvard):** at A2, reduce or remove words the learner should already know or can infer from context. Reference list: `proposals/frequent-words.md`. Panel cautions: never grammar words; understanding ≠ producing.
+
 
 ## Learning-engine layers (tune on logged data first)
 - [ ] (2026-12-05) **4-week log check (Q8, Q9):** how often "I don't know" hits already-learned cards, and how self-ratings compare with checked answers for the same words. Also (from the "Your words" panel): how many ●-words have failing grammar items for their forms (e.g. parlare ● while parlo fails); how often the "Your words" list is opened (needs a screen-view event; PM: under once a week → no more investment).
@@ -99,6 +106,13 @@ Format: `- [ ] (date added) task — context`. When finished: `- [x] (date added
   - **Uttal:** pronunciation pages. The first is the vowel text in `content/grammar/pronunciation.yaml` (`p-vowels-sv`, unplaced). The lesson pronunciation boxes (`p-`) can be collected here too.
   - **Grammatik:** the grammar book: all grammar points so far, in course order (like the review pages' grammar.html, learner-facing).
   - **Scope note:** `docs/v1-scope.md` lists Today, the lesson screen, Your words and Settings. Arkiv, Uttal and Grammatik are not in v1. Under the scope rule (Q16), putting them into v1 means pushing something else out. Edvard: long-term plan for now.
+  - **MERGED 2026-12-09 (Edvard: "Merge them"), replaces the five entries above:**
+    - **Lektioner** (v1): today's lesson at the top (= "Dagens lektion"/Today); below it, finished lessons to re-read (= Arkiv, later).
+    - **Ordlista** (v1): Kända ord, Bemästrade ord, and the Word dojo.
+    - **Ordspel** (long term): arcade word games.
+    - **Grammatik** (later): the grammar book, and later the grammar dojo (articles, verb tense).
+    - **Uttal** (later): pronunciation pages.
+    - **Inställningar** (v1): a gear icon, not a menu item.
 - [ ] (2026-12-07; decided 2026-12-08) **Target-language words in notes and snippets: always bold, plus a style the learner picks in Settings: mid green, blue or italics (Edvard).** Covers info boxes, grammar, specials, pronunciation and desserts. Swedish and English text stays plain.
   - **Keying:** Edvard marks the Italian words by hand once the lessons are finished.
   - **Persona test** (Edvard: yes) with Oskar (dyslexia), Bengt (weak eyesight) and Linnea (beginner): which of the three should be the default?
@@ -108,11 +122,18 @@ Format: `- [ ] (date added) task — context`. When finished: `- [x] (date added
 - [ ] (2026-12-05) **From repo round 2, §3 "Later" (Edvard, 2026-12-05):**
   - Scripted dialogues where you play a story character (Q14; same as N5).
   - Film or song clips as the lesson "dessert", if rights can be cleared (Q13).
-  - Word-by-word read-along highlighting (needs pre-recorded audio with timings).
-  - Pre-recorded audio named by a fingerprint of the Italian sentence. Free browser voices for testing; a paid voice (e.g. Azure) before going public, never the free Edge voices (unclear rights).
-  - Optional AI re-check of rejected answers with the learner's own key, which can only accept. Off by default; privacy notice; never in the main flow.
-  - Placement and skip-ahead tests (also C8). "I already know this" marking (recognition only). Next interval on grade buttons (advanced view). Import your own texts or a class word list. Anki export with typed-answer cards. Coverage vs an Italian frequency list (builds on R11).
-  - Content rule: dialect forms get "that's Calabrian; standard is …", not "wrong".
+  - ~~Word-by-word read-along highlighting~~ DROPPED 2026-12-09 (Edvard: "unnecessary").
+  - ~~Paid pre-recorded audio (e.g. Azure)~~ DROPPED 2026-12-09 (Edvard). Free browser voices remain; never redistribute the free Edge voices.
+  - ~~Optional AI re-check of rejected answers~~ DROPPED 2026-12-09 (Edvard: "no need").
+  - **Placement and skip-ahead tests** (also C8): LONG-TERM PLAN (Edvard, 2026-12-09).
+  - "I already know this": DECIDED 2026-12-09, see the Word dojo item in Build tasks (fifth button, dojo only).
+  - Next interval on grade buttons (advanced view). Anki export with typed-answer cards.
+  - ~~Import your own texts or a class word list~~ DROPPED 2026-12-09 (Edvard).
+  - **Frequency coverage** vs an Italian frequency list (builds on R11): WANTED, LATER (Edvard, 2026-12-09).
+  - ~~Content rule: dialect forms get "that's Calabrian…"~~ DROPPED 2026-12-09 (Edvard: "too little payoff for the effort").
+- [ ] (2026-12-09) **Arcade word games** (Edvard: "a good idea", long-term plan). A "Word games" item in the main menu. Panel 05-12 (Q5): PM, market and RET called it a side quest; Amira, Bengt and Elias liked it. Principle kept from Q5: games never change the FSRS schedule (they count only as exposure), unless Edvard decides otherwise.
+- [ ] (2026-12-09) **Grammar dojo** (Edvard, LONG TERM), under Grammatik: (1) articles, choose *il/lo/la/l'/i/gli/le* for a noun (a known weak spot for Swedes); (2) put a given verb in the right tense for a given sentence.
+- [ ] (2026-12-09) **Exercise types from impara's list (Edvard):** multi-gap texts LATER (when lessons are more advanced); matching LATER; translation stays one-way; true/false DROPPED.
 - [ ] (2026-12-05) **Maybe: a Frantastique-like feed** with three sections (lesson / speaking with an AI bot / feedback on the lesson). Edvard is undecided. An AI bot means per-user API costs and needs spending caps (N7).
 
 ## Business (before any public launch)
