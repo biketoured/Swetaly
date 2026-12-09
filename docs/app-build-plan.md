@@ -49,3 +49,22 @@
   - an answer that points to a removed word is kept in the log and ignored by the engine;
   - a test loads an old log with new content.
 - **Scheduler bug:** the log is the master record, so a fixed rule can be replayed over the full history.
+
+## Progress log (read this first when resuming)
+- **Memory note:** this session is isolated in the worktree and can't write `C:\Ego\Hippolangus\memory\`. App progress is logged here; copy it to the memory files when the work is merged or the session leaves the worktree.
+- **2026-12-10 00:30, commit 4894ef1:** steps 1–5 done.
+  - `app/`: Vite 8 + React 19 + TypeScript 7 + Vitest 5, exact versions.
+  - Content build: 94 of 97 exercises linked automatically. The 3 unlinked ones test *un/una*, which is a grammar word with no card.
+  - `scripts/lib/compile.mjs` is shared with the learner view; its output is byte-identical.
+  - Engine: `app/src/engine/`.
+  - Storage: `app/src/storage/`.
+  - Tests: 27 content-tool + 21 app, all pass; `tsc` clean.
+  - Run: add `C:\Program Files\nodejs` to PATH, then `cd app`, `npm install`, `npm run dev`.
+- **NEXT:**
+  - step 6 screens:
+    - Lektioner, with the lesson runner and the tap bar;
+    - Ordlista: Kända, Bemästrade, word detail, dojo;
+    - Inställningar;
+  - the i18n strings (sv + en);
+  - a content-model document: Edvard (2026-12-10) asked for a clean setup of the connections between grammar, tags, word definitions and verb trees before the content grows;
+  - phone access over USB.
