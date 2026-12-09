@@ -34,3 +34,7 @@ export function productionLevel(w: WordState): Level {
 export const isMastered = (w: WordState): boolean => productionLevel(w) === 3;
 
 export const LEVEL_ICON = ['◯', '◔', '◑', '●'] as const;
+
+/** Times the word was forgotten after it had been learned (both memories together). */
+export const lapses = (w: WordState): number => (w.recognise?.lapses ?? 0) + (w.produce?.lapses ?? 0);
+export const isLeech = (w: WordState): boolean => lapses(w) >= CONFIG.leechLapses;

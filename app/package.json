@@ -12,7 +12,8 @@
     "phone": "npm run build && vite preview --host 127.0.0.1 --port 4173 --strictPort",
     "typecheck": "tsc --noEmit -p .",
     "test": "vitest run",
-    "check": "npm run content && npm run typecheck && npm run test"
+    "licences": "node scripts/check-licences.mjs",
+    "check": "npm run content && npm run typecheck && npm run test && npm run licences"
   },
   "dependencies": {
     "i18next": "27.2.11",

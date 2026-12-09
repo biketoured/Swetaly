@@ -60,11 +60,18 @@
   - Storage: `app/src/storage/`.
   - Tests: 27 content-tool + 21 app, all pass; `tsc` clean.
   - Run: add `C:\Program Files\nodejs` to PATH, then `cd app`, `npm install`, `npm run dev`.
-- **NEXT:**
-  - step 6 screens:
-    - Lektioner, with the lesson runner and the tap bar;
-    - Ordlista: Kända, Bemästrade, word detail, dojo;
-    - Inställningar;
-  - the i18n strings (sv + en);
-  - a content-model document: Edvard (2026-12-10) asked for a clean setup of the connections between grammar, tags, word definitions and verb trees before the content grows;
-  - phone access over USB.
+- **2026-12-10 00:40, commits 7a34ae7, 4a86f81 and the next one:**
+  - Step 6, the screens: Lektioner, the lesson runner, the tap bar, Ordlista, the word screen, the dojo and Settings, all with sv + en texts.
+  - The PWA: offline use, with updates offered only on the Lektioner screen.
+  - `npm run phone` for USB.
+  - The licence check is in `npm run check`.
+  - The leech list is in Settings.
+  - `docs/content-model.md`.
+  - Tests: 27 app (including a whole lesson driven by clicks) + 27 content-tool, all pass; `tsc` clean.
+  - Headless Edge smoke test (`.scratch/drive-app.mjs`, not committed): L001 played, the 60% rule held, progress survived a reload, the service worker was active, no overflow at 320 px with 200% text, no JS errors.
+- **NEXT (not started; each needs Edvard or real content):**
+  - test on the phone over USB (Edvard);
+  - P1 `tables` for irregular verbs (Lesson Builder, native-checked);
+  - P2 and P3 (proposals in docs/content-model.md);
+  - speech recognition and design extras (postponed by Edvard);
+  - merging app-v1 into main (Edvard's call).

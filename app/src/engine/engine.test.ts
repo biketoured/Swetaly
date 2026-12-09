@@ -2,7 +2,7 @@
 import type { Content, Lesson, Exercise, Word } from '../content/types';
 import type { AppEvent, NewEvent } from './events';
 import { replay, nextDayStart } from './state';
-import { recognitionLevel, productionLevel, isKnown } from './levels';
+import { recognitionLevel, productionLevel, isKnown, isLeech, lapses } from './levels';
 import { dojoQueue, lessonReviews, openLessons, nextLesson, passes } from './queues';
 import { exerciseEvents, firstTryScore } from './grade';
 
@@ -91,6 +91,21 @@ test('production is capped at the recognition level, and bemästrat needs a chec
   expect(productionLevel(w)).toBe(recognitionLevel(w));
   const tagged = replay([...evs, log(t, { type: 'known', wordId: 'w-a' })], content).words.get('w-a')!;
   expect(productionLevel(tagged)).toBe(2);   // ● needs a checked correct production answer, self-ratings stop at ◑
+});
+
+test('a word forgotten 5 times after learning it is a leech', () => {
+  const evs: AppEvent[] = [];
+  let t = T0;
+  evs.push(ans(t, 'w-a', 3));
+  for (let i = 0; i < 5; i++) {
+    t = replay(evs, content).words.get('w-a')!.recognise!.due.getTime() + DAY;   // answered in review…
+    evs.push(ans(t, 'w-a', 3));
+    t += DAY * 3; evs.push(ans(t, 'w-a', 1));                                     // …then forgotten
+  }
+  const w = replay(evs, content).words.get('w-a')!;
+  expect(lapses(w)).toBeGreaterThanOrEqual(5);
+  expect(isLeech(w)).toBe(true);
+  expect(isLeech(replay([ans(T0, 'w-b', 1)], content).words.get('w-b')!)).toBe(false);
 });
 
 test('"Vet inte" changes no memory estimate but brings the word back the next day', () => {

@@ -167,6 +167,10 @@
     "storage": "{{n}} händelser sparade på den här telefonen. De skickas ingenstans.",
     "persistent": "Telefonen har lovat att inte rensa dem.",
     "notPersistent": "Telefonen kan rensa dem om lagringen blir full: gör backup ibland.",
+    "leechTitle": "Ord som ofta glöms",
+    "leechHelp": "Ord du har glömt flera gånger efter att ha lärt dig dem. De kommer tillbaka oftare av sig själva; listan är till för att se vilka ord som behöver en bättre förklaring eller minnesregel.",
+    "noLeeches": "Inga än.",
+    "lapses": "glömt {{n}} gånger",
     "about": "Om appen",
     "contentVersion": "Innehållsversion {{v}}",
     "licences": "Licenser"

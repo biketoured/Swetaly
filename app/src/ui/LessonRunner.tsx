@@ -3,7 +3,7 @@
 // → dessert → end (score, pass at 60%, "Gör om lektionen").
 // Every answer is logged at once, so leaving in the middle keeps what was answered.
 // A replay of a passed lesson is practice: logged with practice=true, never fed to FSRS (Edvard, 2026-12-10).
-import { useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { Chapter, Exercise, Lesson } from '../content/types';
 import type { AppEvent, Rating } from '../engine/events';
@@ -424,8 +424,8 @@ function ProduceReview({ wordId, knownForms, lessonId, practice, onNext }: {
 
 function EndView({ practice, scored, onFinish, onLeave, onRetry }: { practice: boolean; scored: Scored[]; onFinish: () => Promise<void>; onLeave: () => void; onRetry: () => void }) {
   const { t } = useTranslation();
-  const done = useRef(false);
-  if (!done.current) { done.current = true; void onFinish(); }
+  // Log the result once when the end screen appears (onFinish itself also guards against a second call).
+  useEffect(() => { void onFinish(); }, [onFinish]);
   const first = scored.filter(s => s.attempt === 1);
   const right = first.filter(s => s.grade === 'ok').length;
   const pass = passes(right, first.length);

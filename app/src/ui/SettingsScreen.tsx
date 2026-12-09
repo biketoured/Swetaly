@@ -6,6 +6,7 @@ import { useApp } from './AppContext';
 import { makeBackup, shareBackup, importBackup, BackupError } from '../storage/backup';
 import { italianVoiceName, setSpeechRate, speechAvailable } from './speech';
 import { TopBar } from './parts';
+import { isLeech, lapses } from '../engine/levels';
 
 const LICENCES = [
   ['React, React DOM', 'MIT'], ['ts-fsrs', 'MIT'], ['idb', 'ISC'], ['i18next, react-i18next', 'MIT'],
@@ -14,7 +15,8 @@ const LICENCES = [
 
 export function SettingsScreen({ onBack }: { onBack: () => void }) {
   const { t } = useTranslation();
-  const { settings, setSettings, store, memoryOnly, content, events, reload } = useApp();
+  const { settings, setSettings, store, memoryOnly, content, events, reload, state } = useApp();
+  const leeches = [...state.words.values()].filter(w => content.words[w.wordId] && isLeech(w)).sort((a, b) => lapses(b) - lapses(a));
   const [msg, setMsg] = useState('');
   const [lastBackup, setLastBackup] = useState<string | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);
@@ -76,6 +78,12 @@ export function SettingsScreen({ onBack }: { onBack: () => void }) {
         onChange={e => { const f = e.target.files?.[0]; if (f) void doImport(f); e.target.value = ''; }} />
       {msg && <p role="status">{msg}</p>}
       <p className="muted">{t('settings.storage', { n: events.length })} {store.persistent ? t('settings.persistent') : t('settings.notPersistent')}</p>
+
+      <h2>{t('settings.leechTitle')}</h2>
+      <p className="muted">{t('settings.leechHelp')}</p>
+      {leeches.length === 0 ? <p className="muted">{t('settings.noLeeches')}</p> : (
+        <ul>{leeches.map(w => <li key={w.wordId}><span lang="it">{content.words[w.wordId].it}</span> – {content.words[w.wordId].sv} ({t('settings.lapses', { n: lapses(w) })})</li>)}</ul>
+      )}
 
       <h2>{t('settings.about')}</h2>
       <p className="muted">{t('settings.contentVersion', { v: content.version })}</p>

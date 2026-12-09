@@ -20,6 +20,9 @@ export const CONFIG = {
   maxAttempts: 2,
   /** "Vet inte": no FSRS change, but the word is due again within this many days (decided 2026-12-05: 1–3). */
   dontKnowDueDays: 1,
+  /** A word forgotten this many times (FSRS lapses, either memory) is a leech: listed for Edvard in Settings
+   *  (v1-scope). Claude's proposal 2026-12-10; Anki's default is 8, lower here because A1 words are few. */
+  leechLapses: 5,
   /** The dojo shows learning cards that fall due within this many minutes (as Anki's learn-ahead limit). */
   learnAheadMinutes: 20,
 } as const;
