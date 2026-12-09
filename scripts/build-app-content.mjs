@@ -1,0 +1,129 @@
+// Builds app/public/content.json for the v1 app (docs/app-build-plan.md, step 2).
+// It reuses the learner compile code (scripts/lib/compile.mjs) and adds what the engine needs:
+//   - per exercise: `links` (taught words found in the correct answer), `card` (which memory it trains), `checked`
+//   - per lesson: `kind` (core / filler), `number` (place in the course), `newWords` (word ids)
+//   - per word: dictionary data, verb tables (generated for regular verbs, or from an optional `tables` field)
+//     and a form index (form → tense + person) for the tap bar's grammar line and verb tree.
+// Usage: node scripts/build-app-content.mjs [--root <dir>] [--out <file>]
+// How it fails: a broken content file stops the build with the file named (exit 2) and the old
+// content.json stays; the new file is written to a temporary name and swapped in at the end.
+import { fileURLToPath } from 'node:url';
+import { dirname, resolve, join } from 'node:path';
+import { mkdirSync, writeFileSync, renameSync } from 'node:fs';
+import { loadContent, ContentError, tokenize, linkLine, conjugate, normalise } from './lib/content.mjs';
+import { makeCompiler, sv } from './lib/compile.mjs';
+
+const here = dirname(fileURLToPath(import.meta.url));
+const args = process.argv.slice(2);
+const opt = name => { const i = args.indexOf(name); return i >= 0 ? args[i + 1] : null; };
+const root = resolve(opt('--root') ?? join(here, '..'));
+const outFile = resolve(opt('--out') ?? join(root, 'app', 'public', 'content.json'));
+
+// Persons in table order, and how the tap bar names them (Swedish UI; English comes with i18n).
+export const PERSONS = ['io', 'tu', 'lui/lei/Lei', 'noi', 'voi', 'loro'];
+export const PERSONS_SV = ['jag', 'du', 'han/hon/ni (artigt)', 'vi', 'ni', 'de'];
+// Tense keys allowed in a word's `tables` field, with their Swedish names.
+export const TENSES = {
+  presente: 'presens',
+  passato_prossimo: 'perfekt',
+  imperfetto: 'imperfekt',
+  futuro: 'futurum',
+  condizionale: 'konditionalis',
+  congiuntivo: 'konjunktiv',
+  imperativo: 'imperativ',
+};
+
+// Which memory an exercise trains (Claude's interpretation, docs/app-build-plan.md; Edvard can veto):
+// typed translation sv → it trains production; choosing among Italian options and dictation train recognition;
+// speaking is postponed and trains nothing.
+const CARD = { translate: 'produce', choice: 'recognise', gap: 'recognise', dictation: 'recognise', speak: null };
+const CHECKED = new Set(['translate', 'choice', 'gap', 'dictation']);
+
+function build() {
+  const warnings = [];
+  const content = loadContent(root);
+  const { lessonOut } = makeCompiler(warnings);
+  const glossary = { name: { ids: [], it: '', sv: 'ett namn' } };
+
+  // ---------- words ----------
+  const words = {};
+  for (const w of content.words.values()) {
+    const tables = {};
+    if (w.pos === 'verb' && w.conj) tables.presente = conjugate(w.it, w.conj);
+    for (const [tense, forms] of Object.entries(w.tables ?? {})) {
+      if (!TENSES[tense]) { warnings.push(`${w.id}: tables has an unknown tense "${tense}" (allowed: ${Object.keys(TENSES).join(', ')})`); continue; }
+      if (!Array.isArray(forms) || forms.length !== 6) { warnings.push(`${w.id}: tables.${tense} needs six forms (io, tu, lui/lei/Lei, noi, voi, loro)`); continue; }
+      tables[tense] = forms.map(String);
+    }
+    // form → [{tense, person}] so a tapped form can say "jag-formen av volere i konditionalis"
+    const formInfo = {};
+    for (const [tense, forms] of Object.entries(tables)) forms.forEach((f, p) => {
+      for (const t of tokenize(f)) (formInfo[t] ??= []).push({ tense, person: p });
+    });
+    words[w.id] = {
+      id: w.id, it: w.it, sv: sv(w), pos: w.pos ?? null, gender: w.gender ?? null,
+      forms: w.forms,
+      notes: (w.notes ?? []).map(n => ({ id: n.id, title: sv(n.title), text: sv(n) })),
+      tables: Object.keys(tables).length ? tables : null,
+      formInfo: Object.keys(formInfo).length ? formInfo : null,
+      taughtIn: null,
+    };
+  }
+
+  // ---------- lessons, in course order ----------
+  const taught = new Set();               // words taught (new_words) in this lesson or an earlier one
+  const lessons = content.lessons.map(L => {
+    const out = lessonOut(L, content, glossary);
+    for (const id of L.new_words ?? []) {
+      if (!words[id]) { warnings.push(`${L.id}: new word "${id}" is not in the dictionary`); continue; }
+      taught.add(id);
+      words[id].taughtIn ??= L.id;
+    }
+    const names = L.names ?? [];
+    const linksOf = text => [...new Set(linkLine(text ?? '', content.index, names).flatMap(t => t.ids ?? []))].filter(id => taught.has(id));
+    for (const e of out.exercises) {
+      const right = e.options.find(o => o.correct)?.it ?? null;
+      // For a gap, only the chosen word is tested; for the rest, the whole correct answer.
+      const answer = e.type === 'gap' ? right : e.type === 'choice' ? right : e.it;
+      e.correct = e.type === 'gap' && e.it && right ? e.it.replace('___', right) : (e.type === 'choice' ? right : e.it);
+      e.links = linksOf(answer);
+      e.card = CARD[e.type] ?? null;
+      e.checked = CHECKED.has(e.type);
+      if (e.checked && e.links.length === 0) warnings.push(`${L.id}: ${e.id} links to no taught word (it still counts for the pass mark, but updates no word)`);
+    }
+    const number = Number(String(L.id).slice(1));
+    return { ...out, kind: L.kind ?? (String(L.id).startsWith('E') ? 'filler' : 'core'), number, newWords: (L.new_words ?? []).filter(id => words[id]) };
+  });
+
+  const forms = [...new Set(Object.values(words).flatMap(w => w.forms.flatMap(f => tokenize(f))))].sort();
+  const b = new Date(), p2 = x => String(x).padStart(2, '0');
+  const data = {
+    schema: 1,
+    version: `${b.getFullYear()}-${p2(b.getMonth() + 1)}-${p2(b.getDate())} ${p2(b.getHours())}:${p2(b.getMinutes())}`,
+    persons: PERSONS, personsSv: PERSONS_SV, tenses: TENSES,
+    lessons, words, glossary, forms,
+  };
+  return { data, warnings: [...new Set(warnings)] };
+}
+
+// ---------- main ----------
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  let result;
+  try { result = build(); }
+  catch (e) {
+    if (e instanceof ContentError) { console.error(`✗ Could not read content: ${e.message}`); process.exit(2); }
+    throw e;
+  }
+  mkdirSync(dirname(outFile), { recursive: true });
+  const tmp = outFile + '.tmp';
+  writeFileSync(tmp, JSON.stringify(result.data));
+  renameSync(tmp, outFile);
+  for (const w of result.warnings) console.warn(`  ! ${w}`);
+  const { lessons, words } = result.data;
+  const nEx = lessons.reduce((s, l) => s + l.exercises.length, 0);
+  const nLinked = lessons.reduce((s, l) => s + l.exercises.filter(e => e.links.length).length, 0);
+  console.log(`✓ App content built: ${lessons.length} lessons, ${nEx} exercises (${nLinked} linked to words), ${Object.keys(words).length} words, version ${result.data.version}.`);
+  console.log(`  Output: ${outFile}`);
+}
+
+export { build, normalise };

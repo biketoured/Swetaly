@@ -24,3 +24,7 @@ Thumbs.db
 .scratch/
 # Generated review pages
 build/
+
+# Generated app content (scripts/build-app-content.mjs)
+app/public/content.json
+app/public/content.json.tmp
