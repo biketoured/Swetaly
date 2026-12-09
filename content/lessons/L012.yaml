@@ -23,28 +23,30 @@ grammar: [g-prep-di-a-in]
 specials: []
 pronunciation: []
 
-new_words:     # 9 items (slot max 10): the slot's a / in (di is known) and vado; abito; Edvard's quando; tra + mesi
-               # (his "in four months"); anche, qui (frequency list)
-  [w-a, w-in, w-andare, w-abitare, w-qui, w-quando, w-tra, w-mese, w-anche]
+new_words:     # 10 items (slot max 10): the slot's a / in (di is known) and vado; abito; Edvard's quando; tra + mesi
+               # (his "in four months"); anche, qui (frequency list); montagna (promoted from side word after the review:
+               # 3 side words broke the 2% side-word limit of the L012–L030 block)
+  [w-a, w-in, w-andare, w-abitare, w-qui, w-quando, w-tra, w-mese, w-anche, w-montagna]
 known_words: []
-side_words: [w-studiare, w-all-estero, w-montagna]   # studiare, all'estero: Edvard's side words; montagna: Trento's mountains
-names: [Alice, Luca, Marta, Linköping, Napoli, Trento, Italia]
+side_words: [w-studiare, w-all-estero]   # Edvard's side words
+names: [Alice, Luca, Marta, Linköping, Napoli, Trento, Italia, Roma, Milano, Svezia]   # Roma, Milano, Svezia: exercises only (SLA researcher: test the rule on unseen places)
 
 chapters:
   - id: L012-c1
     title: {sv: "Tinnerö", en: ""}
     et: 110
     lines:
-      - {id: L012-c1-01, action: {sv: "Alice, 24, pluggar italienska på egen hand. Hon har följt med på vandringen för att hitta någon att öva med. Bakom sig hör hon två röster. Italienska!", en: ""}}
+      - {id: L012-c1-01, action: {sv: "Alice, 24, pluggar italienska på egen hand. Hon har följt med på vandringen för att hitta någon att öva med. Bakom sig hör hon två röster. Italienska! Hon tvekar en stund. Sedan vänder hon sig till killen.", en: ""}}
       - {id: L012-c1-02, who: alice, it: "Ciao! Sei italiano?",                   sv: "Hej! Är du italienare?"}
       - {id: L012-c1-03, who: luca-tn, it: "Sì! Sono Luca. E tu, come ti chiami?",  sv: "Ja! Jag heter Luca. Och du, vad heter du?"}
       - {id: L012-c1-04, who: alice, it: "Alice. Sono svedese. Abito qui, a Linköping.", sv: "Alice. Jag är svensk. Jag bor här, i Linköping."}
+      - {id: L012-c1-16, who: alice, it: "E tu? Di dove sei?",                   sv: "Och du? Var kommer du ifrån?"}   # the teacher: what Italians ask
       - {id: L012-c1-05, who: marta, it: "Io sono Marta. Sono di Napoli.",        sv: "Jag heter Marta. Jag är från Neapel."}
       - {id: L012-c1-06, who: luca-tn, it: "Io sono qui per un anno.",              sv: "Jag är här i ett år."}
       - {id: L012-c1-07, who: marta, it: "Anche io!",                             sv: "Jag också!"}
-      - {id: L012-c1-08, action: {sv: "De går en bit under de stora ekarna. En spanjor, två tyskar och en fransyska går förbi och pratar engelska. Alice samlar mod.", en: ""}}
-      - {id: L012-c1-09, who: alice, it: "Io vado a studiare all'estero…",        sv: "Jag ska plugga utomlands…"}
-      - {id: L012-c1-10, who: alice, it: "…in Italia!",                           sv: "…i Italien!"}
+      - {id: L012-c1-08, action: {sv: "De går en bit under de stora ekarna. Runt omkring dem pratar studenterna engelska, spanska och tyska.", en: ""}}
+      - {id: L012-c1-09, who: alice, it: "Vado a studiare all'estero.",           sv: "Jag ska plugga utomlands."}
+      - {id: L012-c1-10, who: alice, it: "Vado in Italia!",                       sv: "Jag ska åka till Italien!"}   # the slot's chunk as one line (SLA researcher)
       - {id: L012-c1-11, who: marta, it: "Ah! Dove?",                             sv: "Åh! Var?"}
       - {id: L012-c1-12, who: alice, it: "A Trento.",                             sv: "I Trento."}
       - {id: L012-c1-13, action: {sv: "Luca stannar mitt på stigen.", en: ""}}
@@ -57,20 +59,22 @@ chapters:
     et: 110
     lines:
       - {id: L012-c2-01, action: {sv: "En vecka senare, i Trädgårdsföreningen mitt i Linköping. Körsbärsträden blommar. Luca sitter redan på en bänk.", en: ""}}
-      - {id: L012-c2-02, who: luca-tn, it: "Ciao Alice! Come stai?",                sv: "Hej Alice! Hur mår du?"}
+      - {id: L012-c2-02, who: luca-tn, it: "Ciao, Alice! Come stai?",                sv: "Hej Alice! Hur mår du?"}
       - {id: L012-c2-03, who: alice, it: "Sto bene! E tu?",                       sv: "Jag mår bra! Och du?"}
       - {id: L012-c2-04, who: luca-tn, it: "Sto bene, grazie.",                     sv: "Jag mår bra, tack."}
       - {id: L012-c2-05, who: luca-tn, it: "Alice, quando vai a Trento?",           sv: "Alice, när åker du till Trento?"}
       - {id: L012-c2-06, who: alice, it: "Tra quattro mesi.",                     sv: "Om fyra månader."}
       - {id: L012-c2-07, who: luca-tn, it: "Tra quattro mesi? Anche io sono a Trento!", sv: "Om fyra månader? Då är jag också i Trento!"}
-      - {id: L012-c2-08, who: luca-tn, it: "A Trento abito con mia nonna.",         sv: "I Trento bor jag med min farmor."}
+      - {id: L012-c2-17, who: alice, it: "E dove abiti a Trento?",                sv: "Och var bor du i Trento?"}   # abiti (SLA researcher, Elias, Linnea)
+      - {id: L012-c2-08, who: luca-tn, it: "Abito con mia nonna.",                 sv: "Jag bor med min farmor."}
       - {id: L012-c2-09, who: alice, it: "Con tua nonna?",                        sv: "Med din farmor?"}
       - {id: L012-c2-10, who: luca-tn, it: "Sì. Ha cento anni!",                    sv: "Ja. Hon är hundra år!"}
       - {id: L012-c2-11, who: alice, it: "Cento anni?!",                          sv: "Hundra år?!"}
       - {id: L012-c2-12, action: {sv: "Luca nickar stolt.", en: ""}}
       - {id: L012-c2-13, who: luca-tn, it: "Quando sei a Trento…",                  sv: "När du är i Trento…"}
       - {id: L012-c2-14, who: luca-tn, it: "…andiamo in montagna. Con la nonna!",   sv: "…åker vi upp i bergen. Med farmor!"}
-      - {id: L012-c2-15, who: alice, it: "Va bene!",                              sv: "Okej!"}
+      - {id: L012-c2-18, who: alice, it: "In montagna? Con la nonna?!",           sv: "Upp i bergen? Med farmor?!"}
+      - {id: L012-c2-15, who: luca-tn, it: "Sì!",                                 sv: "Ja!"}
       - {id: L012-c2-16, action: {sv: "På väg hem övar Alice tyst för sig själv: vado in Italia, vado a Trento, tra quattro mesi.", en: ""}}
     shows_notes: [n-verb-groups]
 
@@ -79,18 +83,18 @@ exercises:
     after: L012-c1
     type: choice
     et: 15
-    prompt: {sv: "Du bor i Linköping. Hur säger du det?", en: ""}
+    prompt: {sv: "Du bor i Milano. Hur säger du det?", en: ""}
     options:
-      - {it: "Abito a Linköping.", correct: true}
-      - {it: "Abito in Linköping.", approved: false, feedback: {sv: "In står före ett land (in Italia). Före en stad: a.", en: ""}, notes: [n-di-a-in]}
-      - {it: "Abito di Linköping.", approved: false, feedback: {sv: "Di = från: sono di Linköping = jag är från Linköping. Bor i en stad: abito a.", en: ""}, notes: [n-di-a-in]}
+      - {it: "Abito a Milano.", correct: true}
+      - {it: "Abito in Milano.", approved: false, feedback: {sv: "In står före ett land (in Italia). Före en stad: a.", en: ""}, notes: [n-di-a-in]}
+      - {it: "Abito di Milano.", approved: false, feedback: {sv: "Di = från: sono di Milano = jag är från Milano. Bor i en stad: abito a.", en: ""}, notes: [n-di-a-in]}
 
   - id: L012-e02
     after: L012-c1
     type: gap
     et: 15
-    it: "Vado ___ Italia."
-    context: {sv: "Jag åker till Italien.", en: ""}
+    it: "Vado ___ Svezia."
+    context: {sv: "Jag åker till Sverige.", en: ""}
     options:
       - {it: "in", correct: true}
       - {it: "a", approved: false, feedback: {sv: "A står före en stad (a Trento). Före ett land: in.", en: ""}, notes: [n-di-a-in]}
@@ -100,20 +104,20 @@ exercises:
     after: L012-c1
     type: gap
     et: 15
-    it: "Sono ___ Napoli."
-    context: {sv: "Marta är från Neapel.", en: ""}
+    it: "Sono ___ Roma."
+    context: {sv: "Jag är från Rom.", en: ""}
     options:
       - {it: "di", correct: true}
-      - {it: "a", approved: false, feedback: {sv: "Sono a Napoli = jag är i Neapel. Från = di.", en: ""}, notes: [n-di-a-in]}
+      - {it: "a", approved: false, feedback: {sv: "Sono a Roma = jag är i Rom. Från = di.", en: ""}, notes: [n-di-a-in]}
       - {it: "in", approved: false, feedback: {sv: "In står före ett land. Från = di.", en: ""}, notes: [n-di-a-in]}
 
   - id: L012-e04
     after: L012-c1
     type: translate
     et: 25
-    sv: "Jag är från Trento. Jag bor här."
-    it: "Sono di Trento. Abito qui."
-    accept: ["Io sono di Trento. Abito qui.", "Sono di Trento. Io abito qui.", "Io sono di Trento. Io abito qui."]
+    sv: "Jag är från Rom. Jag bor här."
+    it: "Sono di Roma. Abito qui."
+    accept: ["Io sono di Roma. Abito qui.", "Sono di Roma. Io abito qui.", "Io sono di Roma. Io abito qui."]
 
   - id: L012-e05
     after: L012-c2
@@ -150,8 +154,8 @@ exercises:
     et: 15
     prompt: {sv: "Luca bor med sin farmor i Trento. Vad säger han?", en: ""}
     options:
-      - {it: "A Trento abito con mia nonna.", correct: true}
-      - {it: "A Trento abito con tua nonna.", approved: false, feedback: {sv: "Tua = din. Min = mia.", en: ""}, notes: [n-poss-thing]}
+      - {it: "Abito con mia nonna.", correct: true}
+      - {it: "Abito con tua nonna.", approved: false, feedback: {sv: "Tua = din. Min = mia.", en: ""}, notes: [n-poss-thing]}
       - {it: "In Trento abito con mia nonna.", approved: false, feedback: {sv: "Trento är en stad: a Trento.", en: ""}, notes: [n-di-a-in]}
 
   - id: L012-e09
@@ -166,5 +170,15 @@ exercises:
     et: 20
     sv: "Säg att du är svensk, att du bor i Linköping och att du ska åka till Italien."
     it: "Sono svedese. Abito a Linköping. Vado in Italia."
+
+  - id: L012-e11
+    after: L012-c2
+    type: choice
+    et: 15
+    prompt: {sv: "Luca vill att ni går upp i bergen. Vad säger han?", en: ""}
+    options:
+      - {it: "Andiamo in montagna!", correct: true}
+      - {it: "Andiamo a montagna!", approved: false, feedback: {sv: "In montagna är ett fast uttryck: i bergen, till bergen.", en: ""}, notes: [n-di-a-in]}
+      - {it: "Andiamo di montagna!", approved: false, feedback: {sv: "Di = från. Till bergen = in montagna.", en: ""}, notes: [n-di-a-in]}
 
 dessert: d-erasmus
