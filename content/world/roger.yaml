@@ -11,7 +11,7 @@ open:
   - "Roger's age, job, and why he can move (remote work, retired, sabbatical?)"
   - "The village: a real one or invented? (an invented name avoids errors about a real place)"
   - "Who does he meet there? (the teacher's proposal: an elderly neighbour who says Lei, and her grandson who says tu)"
-  - "When does the arc start: right after the first stand-alone lessons, or later?"
+  - "When does the arc start? Not decided (Edvard, 2026-12-09: L014, L015 and L017 went to the students; 'thereafter not decided yet'). It was planned for L012, then L014–L015."
 characters:
   - {id: roger, name: "Roger", about: {sv: "Svensk, drömmer om Italien."}}
 places:

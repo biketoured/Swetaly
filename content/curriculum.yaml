@@ -9,6 +9,9 @@
 # pattern: 3 core, then a filler every 3rd slot to 61 and every 4th to 97; slot 100 is core. Mapping: docs/renumbering-2026-12-08.md.
 # Comments tagged [old numbering] were written before it and use the old ids.
 # chunks: phrases taught as words before their grammar (they count against new_max).
+# 2026-12-09 (Edvard): "I want L014 and L015 and L017 to be about the Students. My plan overwrites the previous plan for
+# the story arc, but the grammar may stay in place. So next three lessons are about students, thereafter not decided yet."
+# So: the arc and theme of every slot after L017 are the OLD plan, kept only for reference; the grammar stays planned.
 level_target: A1 (aligned with CILS A1, the strictest A1 exam; see docs/curriculum.md)
 grammar_points:
   - id: g-essere-sg
@@ -330,20 +333,22 @@ lessons:
     functions: recycle owed words; no new grammar
   - id: L014
     kind: core
-    arc: roger
+    arc: students             # Edvard, 2026-12-09 (was roger, "Roger's Italian")
     core: 10
     new_max: 10
     grammar: [g-are-sg]
-    theme: Roger's Italian
-    functions: talk about job and languages
+    theme: "Alice's group: Luca and the sheep (build-up to Gotland)"
+    functions: talk about what you like and do
+    note: "Edvard, 2026-12-09: builds up to the Gotland trip in L017. The Italians want to see Sweden before they leave (Gotland, Norrköping or Stockholm were his options; he suggests Gotland). Luca likes sheep and is captivated by Gotland's flag, which has a sheep (a ram) on it, so the group decides to go to Gotland as a last trip before the university's summer break. The four again: Alice, Luca, Marta, Felix (L012)."
   - id: L015
     kind: core
-    arc: roger
+    arc: students             # Edvard, 2026-12-09 (was roger, "Arrival in Abruzzo")
     core: 11
     new_max: 10
     grammar: [g-are-pl]
-    theme: Arrival in Abruzzo
+    theme: "Alice's group (between the build-up and the Gotland trip; content open)"
     functions: talk about other people
+    note: "Edvard, 2026-12-09: about the students; what happens is not decided. It sits between L014 (the build-up) and L017 (Gotland)."
   - id: E016
     kind: filler
     arc: side
@@ -357,7 +362,8 @@ lessons:
     core: 12
     new_max: 10
     grammar: [g-essere-avere-pl]
-    theme: We are students
+    theme: "Alice's group on Gotland (the last trip before the summer break)"
+    note: "Edvard, 2026-12-09: the group visits Gotland because the Italians want to see Sweden before leaving; set up in L014 (Luca, the sheep and Gotland's flag). Was 'We are students'."
     functions: introduce others; describe a group
   - id: L018
     kind: core
