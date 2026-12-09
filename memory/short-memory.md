@@ -14,7 +14,8 @@ _Last updated: 2026-12-08_
 - **L006 "Basta, grazie!" is done** (2026-12-06). With it, L001–L006 are done (Edvard: "I am done with the 5 first lessons"). Checker: 0 block, 9 warn, all kept (L002 1, L003 3, L005 1, L006 4).
 - **L008 "Un latte, per favore!" is done** (2026-12-07; Edvard moved on to L009). Checker 0 block, 5 warn, 88 words.
 - **L009 "Vorrei riposare un po'" is done** (2026-12-08): the road to Verona; g-poss-intro; checker 0 block, 4 warn, 91 words.
-- **L011 "Cento euro" (was L008) is at step 6, all answers applied** (2026-12-09, commit f9606e4): q3 B (€5 for three panini stays, "village price"), q4 A (engine starts once, then dies), q5 C (no cuts; 92 words), q6 dessert = d-soldi-mahmood (lyric checked against sorrisi.com; coins parked), q7 Julian hikes on and Axel rides pillion. Checker 0 block, 11 warn. Second review round (6 agents) done. **Waiting for Edvard's OK to mark it done**; then step 1 of the next lesson.
+- **L011 "Cento euro" (was L008) is done** (2026-12-09): q3–q7 applied (commit f9606e4); dessert d-soldi-mahmood; 92 words, 0 block, 11 warn.
+- **L012 "Roger drömmer om Italien" is at step 2** (2026-12-09): the first Roger lesson (g-prep-di-a-in: sono di, abito a, vado in). Idea: a video language exchange with Pina, a nonna in Abruzzo, on a wet November evening in Borlänge. **Waiting for Edvard's wishes** (§2 of content/drafts/L012.md).
 - **Curriculum (2026-12-07):** L011 became a core lesson (the meeting), so 71 core + 29 filler; L009 is the road to Verona.
 - **Procedure decisions updated 2026-12-08:** `proposals/procedure-decisions-2026-12-08.md` (D1 closed by the one-sitting test; D1′ = write L011 before or after testing L003–L009; D2–D9 with fresh facts). Waiting for Edvard's `Svar:` lines.
 - **Clean-ups done 2026-12-08:** `scripts/lib/roles.mjs` is the one role-label list (build-pages.mjs uses it; review pages identical apart from timestamps; tests 18/18); v1-scope Go/stop rewritten for the one-sitting test.
