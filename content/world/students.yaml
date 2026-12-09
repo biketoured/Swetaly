@@ -17,13 +17,16 @@ open:
 characters:
   - {id: alice, name: "Alice", first: L012, about: {sv: "24 år, svensk, studerar i Linköping. Har pluggat italienska på egen hand. Ska läsa en utbytestermin i Trento (Edvard, 2026-12-09)."}}
   # Luca is L001's Luca (Edvard, L012 q2, 2026-12-09): his entry is in side.yaml (id luca); his nonna is Teresa.
-  - {id: felix, name: "Felix", first: L012, about: {sv: "Tysk Erasmusstudent i Linköping, i samma lilla grupp som Luca och Marta. Alice frågar honom först om han är italienare (Edvard, L012 q3)."}}
+  - {id: felix, name: "Felix", first: L012, about: {sv: "Tysk Erasmusstudent i Linköping, från Berlin (Claude, L014-utkast), i samma lilla grupp som Luca och Marta. Alice frågar honom först om han är italienare (Edvard, L012 q3)."}}
   - {id: marta, name: "Marta", first: L012, about: {sv: "Från Neapel, Erasmusstudent i Linköping. Är den som först ser gnistan mellan Alice och Luca (Edvard, L012 q3). (Namnet: Claude, L012-utkast.)"}}
   - {id: matteo, name: "Matteo", about: {sv: "Student (från Edvards utkast)."}}
   - {id: silvia, name: "Silvia", about: {sv: "Student (från Edvards utkast)."}}
   - {id: carlo, name: "Carlo", about: {sv: "Driver Pizzeria Sorpresa och skämtar med gästerna (från Edvards utkast)."}}
 places:
-  - {id: linkoping, name: "Linköping", about: {sv: "Alices studentstad. Tinnerö eklandskap (vandringen, L012) och Trädgårdsföreningen (parken, L012)."}}
+  - {id: linkoping, name: "Linköping", about: {sv: "Alices studentstad. Tinnerö eklandskap (vandringen, L012), Trädgårdsföreningen (parken, L012) och Studenthuset på Campus Valla (L014, Edvard)."}}
+  - {id: gotland, name: "Gotland", about: {sv: "Ön dit gruppen åker på en sista resa före sommarlovet (L017, Edvard). Luca älskar får, och Gotlands flagga har en bagge."}}
+  - {id: berlino, name: "Berlino", about: {sv: "Berlin; Felix hemstad (Claude, L014-utkast)."}}
+  - {id: stoccolma, name: "Stoccolma", about: {sv: "Stockholm."}}
   - {id: trento, name: "Trento", about: {sv: "Studentstaden i norra Italien där Alice ska läsa en termin; Lucas hemstad. Omgiven av berg."}}
   - {id: napoli, name: "Napoli", about: {sv: "Neapel; Martas hemstad."}}
   - {id: italia, name: "Italia", about: {sv: "Italien."}}

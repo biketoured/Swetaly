@@ -1,0 +1,30 @@
+# DRAFT 2026-12-09, written by Claude for L014 (slot grammar), from the singular part of g-are-present (2026-12-05).
+# Builds on Edvard's L012 note n-io-o-tu-i (io → -o, tu → -i). Needs native review.
+id: g-are-sg
+level: A1
+title:
+  sv: "Verb på -are: jag, du, han, hon"
+  en: ""
+
+blocks:
+  - id: g-are-sg-rule
+    type: rule
+    sv: "De flesta italienska verb slutar på -are: parlare, studiare, guardare, viaggiare. Ta bort -are och sätt på en ändelse som visar vem som gör något: -o för jag, -i för du, -a för han eller hon. Parlo, parli, parla."
+    en: ""
+
+  - id: g-are-sg-table
+    type: table
+    verb: parlare
+    persons: ["io", "tu", "lui / lei"]
+    endings: ["-o", "-i", "-a"]
+    forms: ["parlo", "parli", "parla"]
+    sv_persons: ["jag", "du", "han / hon"]
+
+  - id: n-are-sg-who
+    type: contrast
+    misleads: [sv]
+    sv: "På svenska heter det pratar oavsett vem som pratar: jag pratar, du pratar, Luca pratar. Engelskan har kvar en enda ändelse (he speaks), men italienskan har en för varje person. Därför behövs io och tu oftast inte: ändelsen säger redan vem det är. Parlo svedese = jag pratar svenska. Tips: läs sista bokstaven först, så vet du vem som gör något."
+    en: ""
+    more:
+      sv: "Verb på -care och -gare får ett h för att behålla ljudet: comunicare → comunichi, pagare → paghi. Och studiare har redan ett i: studio, studi (inte studii)."
+      examples: []

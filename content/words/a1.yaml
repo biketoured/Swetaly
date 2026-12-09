@@ -217,8 +217,8 @@ words:
 
   # ---- small words (pos tells the validator they are grammar words) ----
   - {id: w-un,        it: "un, una, uno, un'", pos: article, forms: ["un", "una", "uno", "un'"], sv: "obestämd artikel: un caffè = en kaffe, una grappa = en grappa", en: ""}   # one item, four forms (L008); known on Edvard's word (checker-config knownGrammarWords)
-  - {id: w-il,        it: "il, la, l'",  pos: article, forms: ["il", "la", "l'", "lo", "i"], sv: "bestämd artikel: il vino = vinet, la pasta = pastan, l'acqua = vattnet, lo zio = farbrodern, i panini = frallorna", en: ""}   # one item (L006: il, la, l'; lo added in L008 with Edvard's note n-lo-uno), as ho/hai/ha; plural i added in L011 without a grammar point (Edvard, 2026-12-08: "Plural is not a hard grammar, let it slide"); g-def-article-pl teaches it later
-  - {id: w-cosa,      it: "cosa",      pos: pronoun, forms: ["cosa"],      sv: "vad",                     en: ""}
+  - {id: w-il,        it: "il, la, l'",  pos: article, forms: ["il", "la", "l'", "lo", "i", "le"], sv: "bestämd artikel: il vino = vinet, la pasta = pastan, l'acqua = vattnet, lo zio = farbrodern, i panini = frallorna, le pecore = fåren", en: ""}   # one item (L006: il, la, l'; lo added in L008 with Edvard's note n-lo-uno), as ho/hai/ha; plural i added in L011 without a grammar point (Edvard, 2026-12-08: "Plural is not a hard grammar, let it slide"); g-def-article-pl teaches it later
+  - {id: w-cosa,      it: "cosa",      pos: pronoun, forms: ["cosa"],      sv: "vad (cosa studi? = vad pluggar du?); la cosa = saken", en: ""}
   - {id: w-prendere,  it: "prendere",  pos: verb,    forms: ["prende"],    sv: "att ta; beställa (på bar)", en: ""}
   - {id: w-ecco,      it: "ecco!",     pos: phrase,  forms: ["ecco"],      sv: "här är, varsågod (ecco il coltello! = här är kniven!)", en: ""}
   - {id: w-ma,        it: "ma",        pos: conj,    forms: ["ma"],        sv: "men",                     en: ""}
@@ -774,3 +774,12 @@ words:
   - {id: w-all-estero,   it: "all'estero",     pos: phrase, forms: ["all'estero"],       sv: "utomlands (studiare all'estero = plugga utomlands)", en: ""}   # side phrase (Edvard)
   - {id: w-montagna,     it: "la montagna",    pos: noun, gender: f, forms: ["montagna", "montagne"], sv: "berget; in montagna = till bergen, i bergen", en: ""}
   - {id: w-ottantasei,   it: "ottantasei",     pos: num,    forms: ["ottantasei"],       sv: "åttiosex", en: ""}   # side word (Edvard, L012 q3: the nonna's age)
+
+  # L014 (2026-12-09, Claude, from Edvard's brief: Studenthuset; stare, studiare, parlare, guardare, viaggiare; le pecore, la cosa, comunicare?)
+  - {id: w-guardare,     it: "guardare",       pos: verb,   conj: are, sv: "att titta, att se på (guarda! = titta!)", en: ""}
+  - {id: w-viaggiare,    it: "viaggiare",      pos: verb,   conj: are, sv: "att resa", en: ""}
+  - {id: w-comunicare,   it: "comunicare",     pos: verb,   conj: are, sv: "att kommunicera (comunico = jag kommunicerar)", en: ""}   # cognate (known word)
+  - {id: w-pecora,       it: "la pecora",      pos: noun, gender: f, forms: ["pecora", "pecore"], sv: "fåret; le pecore = fåren", en: ""}
+  - {id: w-bandiera,     it: "la bandiera",    pos: noun, gender: f, forms: ["bandiera"], sv: "flaggan; fanan", en: ""}
+  - {id: w-isola,        it: "l'isola",        pos: noun, gender: f, forms: ["isola"],    sv: "ön (un'isola = en ö)", en: ""}
+  - {id: w-settimana,    it: "la settimana",   pos: noun, gender: f, forms: ["settimana", "settimane"], sv: "veckan; due settimane = två veckor", en: ""}

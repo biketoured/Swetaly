@@ -102,3 +102,12 @@ facts:
     licenseStatus: own-text
     sv: "Erasmus är uppkallat efter Erasmus av Rotterdam, en lärd man på 1500-talet som studerade och arbetade i flera europeiska länder. Men idén kom från en italienska, Sofia Corradi, som i Italien kallas Mamma Erasmus. Programmet startade 1987 med 3 244 studenter, och Sverige är med sedan 1992. Utbytena får följder: i en EU-studie från 2014 hade 27 procent av de tidigare Erasmusstudenterna träffat sin livspartner under utbytet, och EU-kommissionen uppskattade att omkring en miljon barn har fötts av Erasmuspar. Vem vet vad som väntar Alice i Trento?"
     en: ""
+
+  - id: d-gotland-bagge
+    lesson: L014
+    status: draft
+    title: {sv: "Baggen på flaggan", en: ""}
+    source: "Search summaries read by Claude, 2026-12-09 (needs a source check): Länsstyrelsen Gotland, 'Gotlands länsvapen' (https://www.lansstyrelsen.se/gotland/om-oss/om-lansstyrelsen-i-gotlands-lan/gotlands-lansvapen.html); Flags of the World, Gotland (https://crwflags.com/fotw/flags/se-09.html): the flag is a banner of the arms, granted 15 May 1936; blue field, silver ram with gold horns and hooves holding a cross-staff with a red banner; the ram comes from a seal known from 1280 with the text GUTENSES SIGNO XPISTVS SIGNATVR IN AGNO; it alludes to the Agnus Dei, but is a ram, not a lamb."
+    licenseStatus: own-text
+    sv: "Gotlands flagga är ett av Sveriges äldsta motiv. Baggen finns redan på ett sigill från 1280, med en latinsk text om att gutarna tecknar sig med Kristus i lammets tecken. Tanken är Guds lamm, men djuret på bilden är tydligt en bagge, med horn. Sedan 1936 är baggen Gotlands officiella vapen: en silvervit bagge på blå botten, som håller en stav med ett rött standar. Luca har alltså rätt: det är en pecora con la bandiera."
+    en: ""

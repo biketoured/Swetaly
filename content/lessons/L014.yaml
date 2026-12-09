@@ -1,0 +1,168 @@
+# L014: Una pecora con la bandiera! DRAFT by Claude (2026-12-09), lesson loop step 3.
+# Work file: content/drafts/L014.md. Edvard's plan (2026-12-09): L014 builds up to the Gotland trip in L017. The
+# Italians want to see Sweden before they leave; Luca likes sheep and is captivated by Gotland's flag (a ram), so the
+# group decides on Gotland as a last trip before the summer break. His brief: they meet in Studenthuset in Linköping;
+# new-word examples stare, studiare, parlare, guardare, viaggiare; le pecore, la cosa, comunicare?
+# All Italian needs a native check.
+
+id: L014
+schema: 1
+kind: core
+arc: students
+status: draft
+checked_by: null
+level: A1
+theme:
+  sv: "Una pecora con la bandiera!"
+  en: ""
+scene:
+  sv: "Mitten av maj. Studenthuset på Campus Valla i Linköping är fullt av studenter som pluggar inför tentorna."
+  en: ""
+grammar: [g-are-sg]
+specials: []
+pronunciation: []
+
+new_words:     # 10 items (slot max 10): Edvard's studiare (a side word in L012), parlare, guardare, viaggiare, pecora and
+               # cosa (his "la cosa"; until now only in L003's note); bandiera, isola, settimana (the trip); ma (frequency list)
+  [w-studiare, w-parlare, w-guardare, w-viaggiare, w-pecora, w-cosa, w-bandiera, w-isola, w-settimana, w-ma]
+known_words: [w-comunicare]   # Edvard's "comunicare?": a cognate (kommunicera)
+side_words: []
+names: [Alice, Luca, Marta, Felix, Gotland, Svezia, Stoccolma, Napoli, Berlino]
+
+chapters:
+  - id: L014-c1
+    title: {sv: "Studenthuset", en: ""}
+    et: 110
+    lines:
+      - {id: L014-c1-01, action: {sv: "Alice, Luca, Marta och Felix har hittat ett bord vid fönstret. Alice och Felix pluggar. Marta läser en bok på svenska. Luca har hörlurar på sig och ler åt telefonen.", en: ""}}
+      - {id: L014-c1-02, who: alice, it: "Marta, cosa studi?",                  sv: "Marta, vad pluggar du?"}
+      - {id: L014-c1-03, who: marta, it: "Studio svedese!",                     sv: "Jag pluggar svenska!"}
+      - {id: L014-c1-04, who: alice, it: "Parli svedese?",                      sv: "Pratar du svenska?"}
+      - {id: L014-c1-05, who: marta, it: "Sì, un po'. Ma Luca…",                sv: "Ja, lite grann. Men Luca…"}
+      - {id: L014-c1-06, who: felix, it: "Luca non studia. Luca guarda le pecore!", sv: "Luca pluggar inte. Luca tittar på får!"}
+      - {id: L014-c1-07, action: {sv: "På Lucas skärm: en film med får som betar på en äng.", en: ""}}
+      - {id: L014-c1-08, who: alice, it: "Luca! Cosa guardi?",                  sv: "Luca! Vad tittar du på?"}
+      - {id: L014-c1-09, who: luca,  it: "Le pecore! Mio nonno ha le pecore e un cane.", sv: "Fåren! Min morfar har får och en hund."}   # owed: nonno, cane
+      - {id: L014-c1-10, who: luca,  it: "In montagna, a Trento.",              sv: "I bergen, i Trento."}
+      - {id: L014-c1-11, who: marta, it: "Luca parla con le pecore!",           sv: "Luca pratar med fåren!"}
+      - {id: L014-c1-12, who: luca,  it: "Sì! Io comunico con le pecore.",      sv: "Ja! Jag kommunicerar med fåren."}
+      - {id: L014-c1-13, action: {sv: "Alice tar fram sin telefon och visar en bild: en blå flagga med en vit bagge som håller en stav med ett rött standar.", en: ""}}
+      - {id: L014-c1-14, who: alice, it: "Luca, guarda! La bandiera di Gotland.", sv: "Luca, titta! Gotlands flagga."}
+      - {id: L014-c1-15, who: luca,  it: "Una pecora… con la bandiera!",        sv: "Ett får… med en fana!"}
+      - {id: L014-c1-16, who: alice, it: "Gotland è un'isola. Un'isola di pecore!", sv: "Gotland är en ö. En ö full av får!"}
+      - {id: L014-c1-17, action: {sv: "Luca tar av sig hörlurarna.", en: ""}}
+    shows_notes: [n-are-sg-who]
+
+  - id: L014-c2
+    title: {sv: "Un'isola di pecore", en: ""}
+    et: 110
+    lines:
+      - {id: L014-c2-01, action: {sv: "Lunch i Studenthusets café. Felix äter en räksmörgås med kniv och gaffel, som svenskarna gör.", en: ""}}
+      - {id: L014-c2-12, who: marta, it: "Il pane con forchetta e coltello?!",  sv: "Bröd med gaffel och kniv?!"}   # owed: pane, forchetta, coltello (L006)
+      - {id: L014-c2-13, action: {sv: "Marta skakar på huvudet. Sedan räknar hon på fingrarna.", en: ""}}
+      - {id: L014-c2-02, who: marta, it: "Tra un mese vado a Napoli.",          sv: "Om en månad åker jag till Neapel."}
+      - {id: L014-c2-03, who: felix, it: "E io vado a Berlino.",                sv: "Och jag åker till Berlin."}
+      - {id: L014-c2-04, who: luca,  it: "Ma la Svezia? Io vorrei viaggiare!",  sv: "Men Sverige då? Jag skulle vilja resa!"}
+      - {id: L014-c2-05, who: alice, it: "Viaggiare? Dove? A Stoccolma?",      sv: "Resa? Vart? Till Stockholm?"}
+      - {id: L014-c2-06, who: luca,  it: "No! A Gotland! Con le pecore!",       sv: "Nej! Till Gotland! Med fåren!"}
+      - {id: L014-c2-07, who: marta, it: "Luca e le pecore… mamma mia!",        sv: "Luca och fåren… herregud!"}
+      - {id: L014-c2-08, who: felix, it: "Va bene. Andiamo a Gotland!",         sv: "Okej. Vi åker till Gotland!"}
+      - {id: L014-c2-09, who: alice, it: "Quando? Tra due settimane?",          sv: "När? Om två veckor?"}
+      - {id: L014-c2-10, who: luca,  it: "Sì! Tra due settimane!",              sv: "Ja! Om två veckor!"}
+      - {id: L014-c2-11, action: {sv: "Samma kväll bokar Alice färjan till Visby: fyra biljetter. Luca skickar bilden på flaggan till sin nonna. Svaret kommer direkt: ett foto av Teresas stora resväska.", en: ""}}
+    shows_notes: []
+
+exercises:
+  - id: L014-e01
+    after: L014-c1
+    type: gap
+    et: 15
+    it: "Io ___ svedese."
+    context: {sv: "Jag pratar svenska.", en: ""}
+    options:
+      - {it: "parlo", correct: true}
+      - {it: "parli", approved: false, feedback: {sv: "Parli = du pratar. Jag = -o: parlo.", en: ""}, notes: [n-are-sg-who]}
+      - {it: "parla", approved: false, feedback: {sv: "Parla = han/hon pratar. Jag = -o: parlo.", en: ""}, notes: [n-are-sg-who]}
+
+  - id: L014-e02
+    after: L014-c1
+    type: gap
+    et: 15
+    it: "Luca, cosa ___?"
+    context: {sv: "Luca, vad tittar du på?", en: ""}
+    options:
+      - {it: "guardi", correct: true}
+      - {it: "guardo", approved: false, feedback: {sv: "Guardo = jag tittar. Du = -i: guardi.", en: ""}, notes: [n-are-sg-who]}
+      - {it: "guarda", approved: false, feedback: {sv: "Guarda = han/hon tittar (eller: titta!). Du = -i: guardi.", en: ""}, notes: [n-are-sg-who]}
+
+  - id: L014-e03
+    after: L014-c1
+    type: choice
+    et: 15
+    prompt: {sv: "Felix berättar att Marta pluggar svenska. Vad säger han?", en: ""}
+    options:
+      - {it: "Marta studia svedese.", correct: true}
+      - {it: "Marta studio svedese.", approved: false, feedback: {sv: "Studio = jag pluggar. Hon = -a: studia.", en: ""}, notes: [n-are-sg-who]}
+      - {it: "Marta studi svedese.", approved: false, feedback: {sv: "Studi = du pluggar. Hon = -a: studia.", en: ""}, notes: [n-are-sg-who]}
+
+  - id: L014-e04
+    after: L014-c1
+    type: translate
+    et: 25
+    sv: "Pratar du svenska? Ja, lite grann."
+    it: "Parli svedese? Sì, un po'."
+    accept: ["Tu parli svedese? Sì, un po'.", "Parli svedese? Sì, un po'"]
+
+  - id: L014-e05
+    after: L014-c1
+    type: choice
+    et: 15
+    prompt: {sv: "Vad är Gotland?", en: ""}
+    options:
+      - {it: "Un'isola.", correct: true}
+      - {it: "Una bandiera.", approved: false, feedback: {sv: "Una bandiera = en flagga. En ö = un'isola.", en: ""}}
+      - {it: "Una pecora.", approved: false, feedback: {sv: "Una pecora = ett får. En ö = un'isola.", en: ""}}
+
+  - id: L014-e06
+    after: L014-c2
+    type: translate
+    et: 25
+    sv: "Jag skulle vilja resa."
+    it: "Vorrei viaggiare."
+    accept: ["Io vorrei viaggiare."]
+
+  - id: L014-e07
+    after: L014-c2
+    type: gap
+    et: 15
+    it: "Luca ___ con le pecore."
+    context: {sv: "Luca pratar med fåren.", en: ""}
+    options:
+      - {it: "parla", correct: true}
+      - {it: "parlo", approved: false, feedback: {sv: "Parlo = jag pratar. Luca = han: parla.", en: ""}, notes: [n-are-sg-who]}
+      - {it: "parli", approved: false, feedback: {sv: "Parli = du pratar. Luca = han: parla.", en: ""}, notes: [n-are-sg-who]}
+
+  - id: L014-e08
+    after: L014-c2
+    type: choice
+    et: 15
+    prompt: {sv: "Du vill fråga Luca vad han pluggar. Vad säger du?", en: ""}
+    options:
+      - {it: "Cosa studi?", correct: true}
+      - {it: "Cosa studio?", approved: false, feedback: {sv: "Studio = jag pluggar. Du = -i: studi.", en: ""}, notes: [n-are-sg-who]}
+      - {it: "Dove studi?", approved: false, feedback: {sv: "Dove = var. Vad = cosa.", en: ""}}
+
+  - id: L014-e09
+    after: L014-c2
+    type: dictation
+    et: 20
+    line: L014-c2-10          # "Sì! Tra due settimane!" (settimana: a third encounter)
+
+  - id: L014-e10
+    after: L014-c2
+    type: speak
+    et: 20
+    sv: "Säg att du pratar lite italienska, men att du pluggar."
+    it: "Parlo un po' italiano, ma studio."
+
+dessert: d-gotland-bagge
