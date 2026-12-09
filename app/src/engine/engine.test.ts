@@ -14,7 +14,7 @@ const word = (id: string, it: string, forms = [it]): Word =>
 const ex = (id: string, type: Exercise['type'], links: string[], extra: Partial<Exercise> = {}): Exercise => ({
   id, type, after: 'c1', mode: null, prompt: '', context: '', hint: '', sv: null, it: null, accept: [], common_errors: [],
   options: [], notes: [], correct: '', links, card: type === 'translate' ? 'produce' : type === 'speak' ? null : 'recognise',
-  checked: type !== 'speak', ...extra,
+  checked: type !== 'speak', et: null, ...extra,
 });
 const lesson = (id: string, newWords: string[], kind: 'core' | 'filler' = 'core'): Lesson => ({
   id, kind, number: Number(id.slice(1)), theme: id, status: 'draft', scene: '', chapters: [], exercises: [], grammar: [],

@@ -1,1 +1,174 @@
-{}
+{
+  "app": {
+    "loading": "Laddar …",
+    "loadError": "Appen kunde inte starta: {{error}}. Ladda om sidan. Din historik finns kvar på telefonen."
+  },
+  "common": {
+    "listen": "Lyssna",
+    "slow": "Långsamt",
+    "readMore": "Läs mer",
+    "back": "Tillbaka",
+    "close": "Stäng",
+    "continue": "Fortsätt",
+    "start": "Börja",
+    "save": "Spara",
+    "saved": "Sparat."
+  },
+  "nav": {
+    "main": "Huvudmeny",
+    "lessons": "Lektioner",
+    "words": "Ordlista",
+    "settings": "Inställningar"
+  },
+  "today": {
+    "next": "Nästa lektion",
+    "start": "Starta",
+    "retry": "Gör om",
+    "minutes": "{{n}} min",
+    "allDone": "Du har klarat alla lektioner som finns just nu. Nya kommer.",
+    "dojo": "Öppna dojon: ord väntar på repetition",
+    "dojoCount": "Öppna dojon: {{n}} ord att repetera"
+  },
+  "lessons": {
+    "all": "Alla lektioner",
+    "locked": "Låst",
+    "passed": "Klar, {{pct}} %",
+    "notPassed": "Inte godkänd än, {{pct}} %",
+    "new": "Ny",
+    "extra": "extra",
+    "notOpen": "Den här lektionen är inte öppen än. Klara lektionen före först."
+  },
+  "lesson": {
+    "start": "Börja",
+    "draft": "Utkast: italienskan är inte granskad av en infödd talare än.",
+    "practice": "Du har redan klarat den här lektionen. Det här är övning: svaren påverkar inte dina repetitioner.",
+    "grammar": "Grammatik",
+    "readAll": "Läs upp hela",
+    "stop": "Stoppa",
+    "tapHint": "Tryck på ett ord för att se vad det betyder. \"sv\" visar repliken på svenska.",
+    "showSv": "Visa svenska",
+    "goodToKnow": "Bra att veta",
+    "reviewTitle": "Gamla ord",
+    "reviewIntro": "Några ord från tidigare lektioner som är dags att repetera.",
+    "vocabTitle": "Ordrunda",
+    "vocabIntro": "Lektionens nya ord. Tänk efter vad ordet betyder, tryck på Visa och bedöm dig själv ärligt.",
+    "word": "Ord",
+    "dessert": "Efterrätt",
+    "done": "Klart!",
+    "score": "{{right}} av {{total}} rätt på första försöket ({{pct}} %).",
+    "passed": "Godkänd! Nästa lektion är öppen.",
+    "notPassed": "Inte godkänd än: det behövs {{pct}} % rätt på första försöket. Gör om lektionen när du vill.",
+    "practiceDone": "Bra övning! Den räknades inte in i dina repetitioner.",
+    "retry": "Gör om lektionen",
+    "toLessons": "Till lektionerna"
+  },
+  "ex": {
+    "kind": {
+      "choice": "Välj rätt",
+      "gap": "Fyll i luckan",
+      "translate": "Skriv på italienska",
+      "dictation": "Lyssna och skriv",
+      "speak": "Säg det högt",
+      "produce": "Skriv ordet på italienska"
+    },
+    "again": "en gång till",
+    "yourAnswer": "Ditt svar",
+    "dontKnow": "Vet inte",
+    "check": "Kontrollera",
+    "gap": "lucka",
+    "rightAnswer": "rätt svar",
+    "yourWrong": "ditt svar, fel",
+    "noRightOption": "Den här uppgiften saknar ett rätt alternativ (ett fel i innehållet).",
+    "hereIsAnswer": "Här är svaret.",
+    "override": "Jag hade rätt",
+    "overridden": "Noterat: räknas som rätt.",
+    "undo": "Ångra svaret",
+    "speakHint": "Lyssna och säg efter. Mikrofonen används inte än.",
+    "speakRecall": "Säg det högt på italienska. Tryck sedan på Visa svaret.",
+    "showAnswer": "Visa svaret",
+    "skip": "Hoppa över",
+    "skipCantSpeak": "Hoppa över (kan inte prata nu)",
+    "said": "Jag sa det"
+  },
+  "rate": {
+    "show": "Visa",
+    "how": "Hur väl kunde du det?",
+    "r1": "Igen",
+    "r2": "Svårt",
+    "r3": "Bra",
+    "r4": "Lätt",
+    "known": "Kan redan"
+  },
+  "tap": {
+    "label": "Ordförklaring",
+    "name": "ett namn",
+    "yourNote": "Din anteckning",
+    "showNote": "Visa anteckningen om ordet",
+    "grammarLine": "{{form}} = {{person}}-formen ({{personIt}}) av {{infinitive}}, {{tense}}",
+    "showTree": "Visa verbträdet",
+    "hideTree": "Dölj verbträdet"
+  },
+  "dojo": {
+    "name": "Dojo",
+    "dueCount": "{{n}} att repetera",
+    "nothingDue": "Inget att repetera just nu.",
+    "left": "Kvar: {{n}}",
+    "doneToday": "repeterade: {{n}}",
+    "finished": "Klart för nu! Du repeterade {{n}} ord.",
+    "undo": "Ångra senaste"
+  },
+  "words": {
+    "known": "Kända ord",
+    "mastered": "Bemästrade ord",
+    "knownHelp": "Hur väl du känner igen orden när du ser eller hör dem.",
+    "masteredHelp": "Hur väl du kan säga och skriva orden själv. Aldrig högre än hur väl du känner igen dem.",
+    "empty": "Inga ord än. De dyker upp här när du har gjort din första lektion.",
+    "level": {
+      "known": { "0": "Nya", "1": "Växer", "2": "Nästan kända", "3": "Kända" },
+      "mastered": { "0": "Inte börjat", "1": "Växer", "2": "Nästan bemästrade", "3": "Bemästrade" }
+    },
+    "toCome": "{{n}} ord till kommer i senare lektioner.",
+    "notFound": "Ordet finns inte längre i kursen.",
+    "taggedKnown": "Du har markerat ordet som \"Kan redan\", så det visas inte i dojon.",
+    "undoKnown": "Ångra \"Kan redan\"",
+    "note": "Anteckning",
+    "noteHelp": "Visas när du trycker på ordet i en text. Du kan ändra den; \"Återställ\" tar tillbaka originalet.",
+    "noteReset": "Återställ"
+  },
+  "update": {
+    "ready": "En ny version av appen finns.",
+    "apply": "Uppdatera nu"
+  },
+  "settings": {
+    "memoryOnly": "Telefonen tillåter inte att appen sparar data. Det du gör nu försvinner när du stänger sidan. Gör en backup innan du stänger.",
+    "language": "Språk i appen",
+    "textSize": "Textstorlek",
+    "sizeNormal": "Normal",
+    "sizeLarge": "Stor",
+    "sizeLarger": "Större",
+    "speechRate": "Uppläsningshastighet",
+    "rateSlow": "Långsam",
+    "rateBitSlow": "Lite långsam",
+    "rateNormal": "Normal",
+    "noSpeech": "Den här webbläsaren kan inte läsa upp text.",
+    "voice": "Italiensk röst: {{name}}",
+    "noItalianVoice": "Ingen italiensk röst hittades. Uppläsningen kan låta fel.",
+    "backlogCounter": "Visa antal ord att repetera i dojon",
+    "backupTitle": "Backup",
+    "lastBackup": "Senaste backup: {{date}}",
+    "noBackup": "Ingen backup gjord än.",
+    "backupNow": "Gör backup nu",
+    "backupShared": "Backupen är skickad. Spara filen på ett säkert ställe.",
+    "backupDownloaded": "Backupen är nedladdad.",
+    "backupFailed": "Backupen misslyckades: {{error}}",
+    "import": "Läs in en backup",
+    "imported": "Inläst: {{added}} nya av {{total}} händelser. Inget togs bort.",
+    "importFailed": "Kunde inte läsa in backupen: {{error}}",
+    "storage": "{{n}} händelser sparade på den här telefonen. De skickas ingenstans.",
+    "persistent": "Telefonen har lovat att inte rensa dem.",
+    "notPersistent": "Telefonen kan rensa dem om lagringen blir full: gör backup ibland.",
+    "about": "Om appen",
+    "contentVersion": "Innehållsversion {{v}}",
+    "licences": "Licenser"
+  }
+}

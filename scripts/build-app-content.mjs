@@ -89,6 +89,7 @@ function build() {
       e.links = linksOf(answer);
       e.card = CARD[e.type] ?? null;
       e.checked = CHECKED.has(e.type);
+      e.et = (L.exercises ?? []).find(x => x.id === e.id)?.et ?? null;
       if (e.checked && e.links.length === 0) warnings.push(`${L.id}: ${e.id} links to no taught word (it still counts for the pass mark, but updates no word)`);
     }
     const number = Number(String(L.id).slice(1));

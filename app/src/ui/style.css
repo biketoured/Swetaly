@@ -1,1 +1,128 @@
-/* filled in step 6 */
+/* Hippolangus v1. Colours: docs/architecture.md §9a (Edvard's palette). Ported from tools/learner-test/style.css.
+   Font sizes are in rem, so the text-size setting (root font size) scales everything.
+   Phone width only: on a computer it is a centred phone-width column (Edvard, 2026-12-07). */
+:root {
+  --green: #1E3D2F; --green-mid: #3A6B4A; --stone: #d4c5ac; --soil: #7A5C3E;
+  --red: #a0503b; --yellow-soft: #E8CC7A; --sky-deep: #4A7A96; --sky-pale: #B8D4E0;
+  --text: #1A1A18; --muted: #7A7260; --white: #FDFAF4; --paper: #fff;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--white); color: var(--text); font: 1.125rem/1.55 system-ui, sans-serif; }
+main { max-width: 30rem; margin: 0 auto; padding: 0.5rem 1rem 9rem; }
+h1 { font-size: 1.5rem; margin: 0.75rem 0 0.25rem; } h2 { font-size: 1.3rem; margin: 1rem 0 0.5rem; } h3 { font-size: 1.125rem; margin: 0.9rem 0 0.4rem; }
+.muted { color: var(--muted); font-size: 1rem; }
+a { color: var(--green-mid); }
+
+/* header and main menu */
+.apphead { max-width: 30rem; margin: 0 auto; display: flex; align-items: center; padding: 0.4rem 1rem 0; }
+.apphead .brand { flex: 1; font-weight: 700; color: var(--green); }
+.mainnav { position: fixed; left: 0; right: 0; bottom: 0; display: flex; justify-content: center; gap: 0.5rem; background: var(--white); border-top: 1px solid var(--stone); padding: 0.4rem 0.5rem calc(0.4rem + env(safe-area-inset-bottom)); z-index: 8; }
+.mainnav button { flex: 1; max-width: 14rem; border: none; border-radius: 10px; background: none; color: var(--muted); }
+.mainnav button.on { background: var(--sky-pale); color: var(--green); font-weight: 700; }
+
+/* top bar with progress */
+.top { position: sticky; top: 0; background: var(--white); padding: 0.5rem 0 0.4rem; z-index: 5; display: flex; align-items: center; gap: 0.5rem; }
+.top .title { flex: 1; font-size: 0.95rem; color: var(--muted); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.bar { height: 6px; background: var(--stone); border-radius: 3px; overflow: hidden; margin-bottom: 0.5rem; }
+.bar > div { height: 100%; background: var(--green-mid); }
+
+/* buttons: touch targets ≥ 44 px (§9) */
+button { font: inherit; min-height: 48px; padding: 0.5rem 1rem; border-radius: 10px; border: 2px solid var(--green); background: var(--paper); color: var(--green); cursor: pointer; }
+button.primary { background: var(--green); color: var(--white); width: 100%; margin-top: 1rem; }
+button.solid { background: var(--green); color: var(--white); }
+button.small { min-height: 44px; min-width: 44px; padding: 0.25rem 0.6rem; font-size: 1rem; }
+button.link { border: none; background: none; color: var(--green-mid); text-decoration: underline; min-height: 44px; padding: 0.25rem 0.5rem; }
+button:disabled { opacity: .55; cursor: default; }
+.row { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.75rem; }
+.row > button { flex: 1; }
+.icon { width: 22px; height: 22px; vertical-align: middle; }
+
+/* Today and the lesson list */
+.card, .scene { background: var(--paper); border: 1px solid var(--stone); border-radius: 10px; padding: 0.75rem 0.9rem; margin: 0.6rem 0; }
+.today-title { font-size: 1.2rem; font-weight: 700; }
+.dojo-link { width: 100%; margin-top: 0.6rem; }
+.lesson { display: flex; width: 100%; text-align: left; align-items: center; gap: 0.75rem; padding: 0.75rem; margin: 0.5rem 0; border: 1px solid var(--stone); border-radius: 10px; background: var(--paper); color: var(--text); min-height: 64px; }
+.lesson .id { font-weight: 700; min-width: 3rem; }
+.lesson .th { flex: 1; }
+.lesson.locked { opacity: 1; color: var(--muted); background: var(--white); }
+.tag { font-size: 0.875rem; border: 1px solid var(--stone); border-radius: 10px; padding: 0 0.5rem; color: var(--muted); white-space: nowrap; }
+.tag.done { border-color: var(--green-mid); color: var(--green-mid); }
+
+/* story */
+.line { margin: 0.9rem 0; padding: 0.25rem 0; border-radius: 6px; }
+.line.playing { background: var(--sky-pale); }
+.who { font-weight: 700; font-size: 1rem; }
+.it { font-size: 1.25rem; }
+.w { border-bottom: 2px dashed var(--sky-deep); cursor: pointer; }
+.w:focus-visible { outline: 2px solid var(--sky-deep); }
+.line .head { display: flex; align-items: center; gap: 0.4rem; }
+.line .head .who { flex: 1; }
+.sv { margin-top: 0.25rem; font-size: 1.125rem; }
+.action { margin: 0.9rem 0; padding: 0.1rem 0 0.1rem 0.6rem; border-left: 4px solid var(--stone); }
+.note { background: var(--paper); border-left: 4px solid var(--stone); padding: 0.5rem 0.75rem; margin: 0.6rem 0; font-size: 1.06rem; white-space: pre-line; }
+.note i { font-style: normal; font-weight: 600; }
+details summary { cursor: pointer; color: var(--green-mid); min-height: 32px; }
+table { border-collapse: collapse; width: 100%; font-size: 1.06rem; } td, th { border-bottom: 1px solid var(--stone); padding: 0.35rem; text-align: left; }
+
+/* exercises */
+.kind { font-size: 0.875rem; letter-spacing: .02em; color: var(--muted); margin-top: 0.75rem; }
+.prompt { font-size: 1.25rem; margin: 0.5rem 0; }
+.gapline { font-size: 1.375rem; margin: 0.75rem 0; }
+.blank { display: inline-block; min-width: 3em; border-bottom: 3px solid var(--text); }
+.opt { display: block; width: 100%; text-align: left; margin: 0.5rem 0; font-size: 1.25rem; }
+.opt:disabled { opacity: 1; }
+.opt.right { border-color: var(--green-mid); background: #e8f0e9; }
+.opt.chosen-wrong { border-color: var(--red); background: #f6e7e2; }
+.opt .mark { font-weight: 700; }
+.opt.right .mark { color: var(--green-mid); } .opt.chosen-wrong .mark { color: var(--red); }
+input[type=text], textarea, select { font: inherit; font-size: 1.25rem; width: 100%; padding: 0.6rem; border: 2px solid var(--stone); border-radius: 10px; background: var(--paper); color: var(--text); }
+select { font-size: 1.06rem; min-height: 48px; margin-top: 0.25rem; }
+textarea { font-size: 1.06rem; min-height: 7rem; }
+.accents { display: flex; gap: 0.25rem; margin-top: 0.4rem; flex-wrap: wrap; }
+.accents button { min-width: 44px; padding: 0.25rem; }
+.big { font-size: 1.6rem; font-weight: 600; margin: 1rem 0 0.5rem; }
+
+/* feedback */
+.fb { border-radius: 10px; padding: 0.75rem 0.9rem; margin-top: 0.9rem; border: 2px solid var(--stone); background: var(--paper); }
+.fb.ok { border-color: var(--green-mid); }
+.fb.almost { border-color: var(--soil); background: #fbf3dc; }
+.fb.wrong { border-color: var(--red); }
+.fb .label { font-weight: 700; }
+.fb.ok .label { color: var(--green-mid); } .fb.wrong .label { color: var(--red); } .fb.almost .label { color: var(--soil); }
+.answer { font-size: 1.25rem; font-weight: 600; margin: 0.4rem 0; }
+
+/* reveal card (word round, reviews, dojo) */
+.reveal { text-align: center; }
+.reveal .row { justify-content: center; }
+.reveal .rate button { min-width: 4.5rem; }
+.reveal .known { width: 100%; margin-top: 0.75rem; border-style: dashed; }
+.dojo .reveal .big { font-size: 2rem; margin-top: 2rem; }
+
+.dessert { background: var(--yellow-soft); border-radius: 10px; padding: 0.9rem; margin: 0.75rem 0; }
+.warnbox { background: var(--yellow-soft); border-radius: 10px; padding: 0.6rem 0.75rem; margin: 0.6rem 0; font-size: 1rem; }
+.infobox { background: var(--sky-pale); border-radius: 10px; padding: 0.6rem 0.75rem; margin: 0.6rem 0; font-size: 1rem; }
+.infobox.ok { background: #e8f0e9; } .infobox.warn { background: var(--yellow-soft); }
+
+/* Ordlista */
+.tabs { display: flex; gap: 0.5rem; margin: 1rem 0 0.25rem; }
+.tabs button { flex: 1; }
+.tabs button.on { background: var(--green); color: var(--white); }
+.wordlist { list-style: none; padding: 0; margin: 0; }
+.wordrow { display: flex; width: 100%; gap: 0.75rem; text-align: left; border: none; border-bottom: 1px solid var(--stone); border-radius: 0; background: none; color: var(--text); padding: 0.5rem 0.25rem; }
+.wordrow .wit { font-weight: 600; min-width: 40%; }
+.wordrow .wsv { color: var(--muted); }
+.field { display: block; margin: 0.75rem 0; }
+.field.check { display: flex; gap: 0.6rem; align-items: center; min-height: 48px; }
+.field.check input { width: 24px; height: 24px; }
+
+/* the tap-word bar at the bottom */
+.gloss { position: fixed; left: 0; right: 0; bottom: 0; background: var(--sky-pale); border-top: 2px solid var(--sky-deep); padding: 0.75rem 1rem calc(1.1rem + env(safe-area-inset-bottom)); z-index: 10; max-height: 70vh; overflow-y: auto; }
+.gloss .inner, .gloss .gloss-more { max-width: 30rem; margin: 0 auto; }
+.gloss .inner { display: flex; align-items: center; gap: 0.6rem; }
+.gloss .txt { flex: 1; font-size: 1.2rem; }
+.gloss .txt b { display: block; }
+.gloss .gloss-more { margin-top: 0.5rem; font-size: 1.06rem; }
+.gloss .gloss-more p { margin: 0.3rem 0; }
+.verbtree { background: var(--paper); border-radius: 10px; padding: 0.5rem 0.75rem; margin: 0.5rem 0; }
+.verbtree tr.hl td { background: var(--sky-pale); }

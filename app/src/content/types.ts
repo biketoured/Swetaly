@@ -52,6 +52,8 @@ export interface Exercise {
   card: CardKind | null;
   /** Counts for the pass mark. */
   checked: boolean;
+  /** Expected time in seconds (from the lesson file), for the Today estimate. */
+  et: number | null;
 }
 
 export interface GrammarBlock {
