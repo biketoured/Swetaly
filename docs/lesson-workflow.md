@@ -41,7 +41,7 @@ One lesson is finished before the next starts, because each lesson's words decid
 
 ## The checker (rules: `proposals/checker-rules.md`, pending approval)
 Runs on every draft and prints **block / warn / report**:
-- at most 10 new drilled words (6–8 in L1–3); new words used ≥ 2 times in their own story;
+- at most 15 new drilled words, aim 10 (6–8 in L1–3) (Edvard, 2026-12-09: every new word is repeated in the lesson's review); new words used ≥ 2 times in their own story;
 - no word used before the lesson that teaches it (except cognates, names, ≤ 3 glossed side words);
 - coverage, story length and line length for the lesson's block;
 - at most 1 new grammar point;

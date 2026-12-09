@@ -783,5 +783,9 @@ words:
   - {id: w-bandiera,     it: "la bandiera",    pos: noun, gender: f, forms: ["bandiera"], sv: "flaggan", en: ""}
   - {id: w-isola,        it: "l'isola",        pos: noun, gender: f, forms: ["isola"],    sv: "ön (un'isola = en ö)", en: ""}
   - {id: w-settimana,    it: "la settimana",   pos: noun, gender: f, forms: ["settimana", "settimane"], sv: "veckan; due settimane = två veckor", en: ""}
-  - {id: w-vedere,       it: "vedere",         pos: verb,   conj: ere, sv: "att se (per vedere = för att se)", en: ""}   # L014 side word (Edvard's line c2-06), provisional until his answer
-  - {id: w-bello,        it: "bello",          pos: adj,  forms: ["bello", "bella"], sv: "vacker, fin (una bella isola = en vacker ö)", en: ""}   # L014 side word (Edvard's line c1-16), provisional
+  - {id: w-vedere,       it: "vedere",         pos: verb,   conj: ere, sv: "att se (per vedere = för att se)", en: ""}   # L014 new word (Edvard 2026-12-09: cap 15, all drilled)
+  - {id: w-bello,        it: "bello",          pos: adj,  forms: ["bello", "bella"], sv: "vacker, fin (una bella isola = en vacker ö)", en: ""}   # L014 new word (Edvard 2026-12-09)
+  - {id: w-mangiare,     it: "mangiare",       pos: verb,   conj: are, sv: "att äta (mangi = du äter)", en: ""}   # L014 new word (Edvard's line c2-12)
+  - {id: w-amico,        it: "l'amico",        pos: noun, gender: m, forms: ["amico", "amica"], sv: "vännen, kompisen (un amico = en vän)", en: ""}   # L014 new word (Edvard's line c2-03)
+  - {id: w-che,          it: "che",            pos: conj,   forms: ["che"], sv: "att (la cosa è che… = grejen är att…); vad (che strano! = vad konstigt!)", en: ""}   # L014 new word (Edvard's lines c1-12, c2-12)
+  - {id: w-strano,       it: "strano",         pos: adj,  forms: ["strano", "strana"], sv: "konstig, märklig (che strano! = vad konstigt!)", en: ""}   # L014 side word (Edvard)

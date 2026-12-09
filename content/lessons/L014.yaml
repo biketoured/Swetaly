@@ -22,11 +22,12 @@ grammar: [g-are-sg]
 specials: []
 pronunciation: []
 
-new_words:     # 10 items (slot max 10): Edvard's studiare (a side word in L012), parlare, guardare, viaggiare, pecora and
-               # cosa (his "la cosa"; until now only in L003's note); bandiera, isola, settimana (the trip); ma (frequency list)
-  [w-studiare, w-parlare, w-guardare, w-viaggiare, w-pecora, w-cosa, w-bandiera, w-isola, w-settimana, w-ma]
+new_words:     # 14 items (cap 15 since 2026-12-09, Edvard: "they are all repeated in the anki interface of the lesson").
+               # His list in the work file: studiare, parlare, vedere, guardare, viaggiare, mangiare, pecora, cosa, bella, isola,
+               # settimana, ma, amico; che added by Claude (la cosa è che, che strano). Bandiera is a side word (Edvard).
+  [w-studiare, w-parlare, w-vedere, w-guardare, w-viaggiare, w-mangiare, w-pecora, w-cosa, w-bello, w-isola, w-settimana, w-ma, w-amico, w-che]
 known_words: [w-comunicare]   # Edvard's "comunicare?": a cognate (kommunicera)
-side_words: [w-vedere, w-bello]   # PROVISIONAL (2026-12-09): Edvard's new lines c1-16, c2-06 add two words to a 10/10 lesson; see work file §5
+side_words: [w-bandiera, w-strano, w-visitare]   # Edvard 2026-12-09: bandiera and strano side words; visitare as in L008 (Claude)
 names: [Alice, Luca, Marta, Felix, Gotland, Svezia, Stoccolma, Napoli, Berlino]
 
 chapters:
@@ -42,14 +43,14 @@ chapters:
       - {id: L014-c1-06, who: felix, it: "Luca non studia. Luca guarda le pecore!", sv: "Luca pluggar inte. Luca tittar på får!"}
       - {id: L014-c1-07, action: {sv: "På Lucas skärm: en film med får som betar på en äng.", en: ""}}
       - {id: L014-c1-08, who: alice, it: "Luca! Cosa guardi?",                  sv: "Luca! Vad tittar du på?"}
-      - {id: L014-c1-09, who: luca,  it: "Le pecore! Mio nonno ha le pecore e un cane.", sv: "Fåren! Min morfar har får och en hund."}   # owed: nonno, cane
+      - {id: L014-c1-09, who: luca,  it: "Le pecore! Mio nonno ha cinquanta pecore e un cane.", sv: "Fåren! Min farfar har femtio får och en hund."}   # owed: nonno, cane, cinquanta. Edvard 2026-12-09: farfar (q2), cinquanta (work-file edit)
       - {id: L014-c1-10, who: luca,  it: "In montagna, a Trento.",              sv: "I bergen, i Trento."}
       - {id: L014-c1-11, who: marta, it: "Luca parla con le pecore!",           sv: "Luca pratar med fåren!"}
-      - {id: L014-c1-12, who: luca,  it: "Sì! Io comunico con le pecore.",      sv: "Ja! Jag kommunicerar med fåren."}
+      - {id: L014-c1-12, who: luca,  it: "Sì! La cosa è che io comunico con le pecore.", sv: "Ja! Grejen är att jag kommunicerar med fåren."}   # Edvard's edit; Swedish follows the new Italian (Claude)
       - {id: L014-c1-13, action: {sv: "Alice tar fram sin telefon och visar en bild: en blå flagga med en vit bagge som håller en stav med en röd flagga.", en: ""}}   # Edvard's edit in the work file, 2026-12-09
       - {id: L014-c1-14, who: alice, it: "Luca, guarda! La bandiera di Gotland.", sv: "Luca, titta! Gotlands flagga."}
       - {id: L014-c1-15, who: luca,  it: "Una pecora… con la bandiera!",        sv: "Ett får… med en flagga!"}
-      - {id: L014-c1-16, who: alice, it: "Gotland è un'isola. Una bella isola di pecore!", sv: "Gotland är en ö. En vacker ö full av får!"}   # Edvard: "Un'isola bella di pecore"; teacher: not natural, bella goes first (and una, not un')
+      - {id: L014-c1-16, who: alice, it: "Gotland è una bella isola. Un'isola di pecore!", sv: "Gotland är en vacker ö. En ö full av får!"}   # Edvard's own revision (work file, 23:37)
       - {id: L014-c1-17, action: {sv: "Luca tar av sig hörlurarna och ögonen lyser av entusiasm.", en: ""}}   # Edvard's edit in the work file, 2026-12-09
     shows_notes: [n-are-sg-who]
 
@@ -57,11 +58,11 @@ chapters:
     title: {sv: "Un'isola di pecore", en: ""}
     et: 110
     lines:
-      - {id: L014-c2-01, action: {sv: "Lunch i Studenthusets café. Felix äter en räksmörgås med kniv och gaffel, som svenskarna gör.", en: ""}}
-      - {id: L014-c2-12, who: marta, it: "Il pane con forchetta e coltello?!",  sv: "Bröd med gaffel och kniv?!"}   # owed: pane, forchetta, coltello (L006)
-      - {id: L014-c2-13, action: {sv: "Marta skakar på huvudet. Svenskarna är konstiga, och hon har knappt sett något av Sverige. Snart är terminen slut.", en: ""}}   # the bridge to "Ma… e la Svezia?" (story editor, devil's advocate)
-      - {id: L014-c2-02, who: marta, it: "Tra un mese vado a Napoli.",          sv: "Om en månad åker jag till Neapel."}
-      - {id: L014-c2-03, who: felix, it: "E io vado a Berlino.",                sv: "Och jag åker till Berlin."}
+      - {id: L014-c2-01, action: {sv: "Lunch i Studenthuset. Felix lyxar till det med en räksmörgås, som han äter med kniv och gaffel.", en: ""}}   # Edvard's edit
+      - {id: L014-c2-12, who: marta, it: "Mangi il pane con forchetta e coltello?! Che strano.", sv: "Äter du bröd med gaffel och kniv?! Vad konstigt."}   # Edvard's edit; owed: pane, forchetta, coltello
+      - {id: L014-c2-13, action: {sv: "Marta skakar på huvudet. Marta visar sin mobilskärm för de andra.", en: ""}}   # Edvard's edit (replaces Claude's bridge)
+      - {id: L014-c2-02, who: marta, it: "Guarda! Tra un mese vado a Napoli.", sv: "Titta! Om en månad åker jag till Neapel."}   # Edvard's edit
+      - {id: L014-c2-03, who: felix, it: "E io vado a Berlino per visitare un amico.", sv: "Och jag åker till Berlin för att hälsa på en vän."}   # Edvard's edit
       - {id: L014-c2-04, who: luca,  it: "Ma… e la Svezia? Io vorrei viaggiare!", sv: "Men… och Sverige då? Jag skulle vilja resa!"}   # teacher: "Ma la Svezia?" sounds like an objection
       - {id: L014-c2-05, who: alice, it: "Viaggiare? Dove? A Stoccolma?",      sv: "Resa? Vart? Till Stockholm?"}
       - {id: L014-c2-06, who: luca,  it: "No! A Gotland! Per vedere le pecore!", sv: "Nej! Till Gotland! För att se fåren!"}   # Edvard's edit; teacher: natural (per + infinitive = för att)
@@ -69,7 +70,7 @@ chapters:
       - {id: L014-c2-08, who: felix, it: "Va bene. Andiamo a Gotland!",         sv: "Okej. Vi åker till Gotland!"}
       - {id: L014-c2-09, who: alice, it: "Quando? Tra due settimane?",          sv: "När? Om två veckor?"}
       - {id: L014-c2-10, who: luca,  it: "Sì! Tra due settimane!",              sv: "Ja! Om två veckor!"}
-      - {id: L014-c2-11, action: {sv: "Samma kväll bokar Alice färjan till Visby: fyra biljetter. Luca skickar bilden på flaggan till sin nonna. Svaret kommer direkt: ett foto av mormor Teresas stora resväska.", en: ""}}
+      - {id: L014-c2-11, action: {sv: "Samma kväll bokar Alice färjan till Visby: fyra biljetter. Luca skickar bilden på flaggan till sin nonna. Svaret kommer direkt: ett foto av en förlovningsring. Lucas storasyster har förlovat sig!", en: ""}}
     shows_notes: [n-a-isola]
 
 exercises:
@@ -132,7 +133,7 @@ exercises:
     et: 15
     prompt: {sv: "Vad är Gotland?", en: ""}
     options:
-      - {it: "Un'isola.", correct: true}
+      - {it: "Una bella isola.", correct: true}
       - {it: "Una bandiera.", approved: false, feedback: {sv: "Una bandiera = en flagga. En ö = un'isola.", en: ""}}
       - {it: "Una pecora.", approved: false, feedback: {sv: "Una pecora = ett får. En ö = un'isola.", en: ""}}
 
@@ -177,5 +178,26 @@ exercises:
     et: 20
     sv: "Säg att du inte pratar bra italienska, men att du pluggar."
     it: "Non parlo bene italiano, ma studio!"   # the old "Parlo un po' italiano, ma studio" had no real contrast (4 reviewers)
+
+  - id: L014-e12              # mangiare, -i = du (Edvard's line c2-12)
+    after: L014-c2
+    type: gap
+    et: 15
+    it: "Felix, ___ il pane con il coltello?"
+    context: {sv: "Felix, äter du brödet med kniven?", en: ""}
+    options:
+      - {it: "mangi", correct: true}
+      - {it: "mangio", approved: false, feedback: {sv: "Mangio = jag äter. Du = -i: mangi.", en: ""}, notes: [n-are-sg-who]}
+      - {it: "mangia", approved: false, feedback: {sv: "Mangia = han/hon äter. Du = -i: mangi.", en: ""}, notes: [n-are-sg-who]}
+
+  - id: L014-e13              # per + infinitive; vedere, visitare, amico, mangiare (Edvard's lines c2-03, c2-06)
+    after: L014-c2
+    type: choice
+    et: 15
+    prompt: {sv: "Varför vill Luca åka till Gotland?", en: ""}
+    options:
+      - {it: "Per vedere le pecore.", correct: true}
+      - {it: "Per visitare un amico.", approved: false, feedback: {sv: "Det är Felix: han åker till Berlin för att hälsa på en vän. Luca vill se fåren: per vedere le pecore.", en: ""}}
+      - {it: "Per mangiare il pane.", approved: false, feedback: {sv: "Nej, det är Felix som äter bröd med kniv och gaffel. Luca vill se fåren: per vedere le pecore.", en: ""}}
 
 dessert: d-gotland-bagge

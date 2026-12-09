@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { loadContent, conjugate, tokenize, linkLine } from '../lib/content.mjs';
 import { analyse, checkCurriculum } from '../lib/rules.mjs';
+import { CONFIG } from '../checker-config.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const basic = () => loadContent(join(here, 'fixtures', 'basic'));
@@ -72,7 +73,12 @@ test('new-word limits and own-story uses', () => {
   const c = basic();
   c.lessons[0].new_words = [...c.lessons[0].new_words, 'w-acqua', 'w-dove', 'w-pizza'];
   const { findings } = analyse(c);
-  assert.ok(has(findings, 'L001', 'new-words', 'block'), '11 new words');
+  // 11 new words: over the block's aim (warn), under the hard cap of 15 (Edvard, 2026-12-09)
+  assert.ok(has(findings, 'L001', 'new-words', 'warn'), '11 new words: warn');
+  assert.ok(!has(findings, 'L001', 'new-words', 'block'), '11 new words: no block');
+  const cap = CONFIG.newWordsHardMax;
+  try { CONFIG.newWordsHardMax = 10; assert.ok(has(analyse(c).findings, 'L001', 'new-words', 'block'), 'over the hard cap: block'); }
+  finally { CONFIG.newWordsHardMax = cap; }
   assert.ok(has(findings, 'L001', 'new-unused', 'block'), 'w-acqua is never in the L001 story');
 });
 
