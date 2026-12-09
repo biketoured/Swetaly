@@ -70,6 +70,19 @@ function build() {
     };
   }
 
+  // ---------- one fact, one place: grammar tables vs the dictionary ----------
+  // A grammar table that shows a verb's forms (g-are-present: parlare) repeats what the dictionary already
+  // knows. Until tables reference the dictionary (docs/content-model.md, P1), the build warns when the two disagree.
+  const byInfinitive = new Map(Object.values(words).filter(w => w.tables).map(w => [normalise(w.it), w]));
+  for (const g of content.grammar.values()) for (const b of g.blocks ?? []) {
+    if (b.type !== 'table' || !b.verb || !Array.isArray(b.forms)) continue;
+    const w = byInfinitive.get(normalise(b.verb));
+    const lexForms = w?.tables?.[b.tense ?? 'presente'];
+    if (lexForms && b.forms.some((f, i) => normalise(f) !== normalise(lexForms[i] ?? ''))) {
+      warnings.push(`${g.id}: table ${b.id} shows ${b.verb} as [${b.forms.join(', ')}], but the dictionary (${w.id}) has [${lexForms.join(', ')}]`);
+    }
+  }
+
   // ---------- lessons, in course order ----------
   const taught = new Set();               // words taught (new_words) in this lesson or an earlier one
   const lessons = content.lessons.map(L => {
