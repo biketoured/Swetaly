@@ -73,10 +73,22 @@ facts:
     en: ""
 
   - id: d-euro-monete
-    lesson: L011
+    lesson: null          # was L011; parked for a later money lesson (Edvard, q6 2026-12-09: "swap monete to soldi")
     status: draft
     title: {sv: "Titta på mynten", en: ""}
     source: "ECB, 'Italy' (euro coins, national sides): https://www.ecb.europa.eu/euro/coins/html/it.en.html; Deutsche Bundesbank, 'Italy – euro and cent coins'; Wikipedia 'Italian euro coins' (Ciampi chose the Vitruvian Man without a public vote). 1- and 2-cent coins not minted since 1 Jan 2018, cash totals rounded to 5 cents: DL 50/2017 art. 13-quater (Il Sole 24 Ore; miolegale.it), via the teacher's review 2026-12-08. Read via search summaries by Claude, 2026-12-08. Needs a source check."
     licenseStatus: own-text
     sv: "Euromynt har en gemensam framsida och en nationell baksida, och mynten i Jacobs ficka kan komma från vilket euroland som helst. Men de italienska har ett konstverk på varje valör. På 1-euron står Leonardo da Vincis Vitruvianske mannen, människan i cirkeln och kvadraten. På 2-euron syns Dante, diktaren, i ett porträtt av Rafael. På 50-centen rider kejsaren Marcus Aurelius, efter statyn på Capitolium i Rom. Och på 1-centen står Castel del Monte, ett åttkantigt slott från 1200-talet i Apulien. Men den ser du sällan: Italien slutade prägla 1- och 2-centsmynt 2018, och kontanta summor avrundas till närmaste fem cent. Nästa gång du får växel i Italien: vänd på mynten."
+    en: ""
+
+  - id: d-soldi-mahmood
+    lesson: L011
+    status: draft
+    title: {sv: "Soldi", en: ""}
+    # Edvard's text (L011 §3 Dessert), kept to confirmed facts (his q6 answer: "let's keep ourselves to the confirmed").
+    # Lyric lines checked word for word against sorrisi.com, 2026-12-09: "Volevi solo soldi" occurs twice, and
+    # "Come se avessi avuto soldi" is a whole line (Edvard's draft had a second "soldi"; removed).
+    source: "Lyric: Sorrisi e Canzoni TV, 'Il testo di Soldi di Mahmood', https://www.sorrisi.com/musica/sanremo/il-testo-di-soldi-di-mahmood/ (read 2026-12-09). Credits, Sanremo and Eurovision: Wikipedia 'Soldi', https://en.wikipedia.org/wiki/Soldi (read 2026-12-09): written by Alessandro Mahmoud, Dario Faini (Dardust) and Paolo Alberto Monachetti (Charlie Charles); Island Records, 2019; winner of Sanremo 2019; 2nd at Eurovision 2019. The song is about his father and family: Wikipedia; wiwibloggs (via the story editor, 2026-12-08)."
+    licenseStatus: quote-needs-legal-check   # two lyric lines quoted; check before publishing (todo)
+    sv: "«Volevi solo soldi, soldi / Come se avessi avuto soldi» (Du ville bara ha pengar, pengar / Som om jag hade haft pengar). Soldi av Mahmood vann Sanremofestivalen 2019 och kom tvåa i Eurovision samma år. Mahmood har berättat att låten handlar om hans pappa och om hur pengar kan förändra en familj. Volevi kommer från volere, samma verb som vorrei. Lyssna på refrängen: nu förstår du soldi. Text och musik: Mahmood, Dardust och Charlie Charles (Island Records, 2019)."
     en: ""
