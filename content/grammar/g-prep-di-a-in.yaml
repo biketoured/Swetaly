@@ -1,0 +1,28 @@
+# DRAFT 2026-12-09, written by Claude for L012 (slot grammar). Needs native review.
+id: g-prep-di-a-in
+level: A1
+title:
+  sv: "Di, a, in: varifrån, var och vart"
+  en: ""
+
+blocks:
+  - id: g-prep-di-a-in-rule
+    type: rule
+    sv: "Tre små ord säger var du hör hemma. Di betyder från: sono di Napoli, jag är från Neapel. A står före en stad: abito a Linköping, vado a Trento. In står före ett land: vado in Italia. Och a och in betyder både i och till: italienskan bryr sig inte om du står still eller är på väg."
+    en: ""
+
+  - id: g-prep-di-a-in-table
+    type: table
+    headers: ["ord", "exempel", "när"]
+    persons: ["di", "a", "in"]
+    forms: ["sono di Napoli", "abito a Linköping, vado a Trento", "vado in Italia"]
+    sv_persons: ["från en stad", "i eller till en stad", "i eller till ett land"]
+
+  - id: n-di-a-in
+    type: contrast
+    misleads: [sv]
+    sv: "Svenskan skiljer på i och till: jag bor i Linköping, jag åker till Italien. Engelskan gör likadant (in, to), och tyskan har till och med tre ord (in, nach, zu). Italienskan bryr sig mindre om rörelsen och mer om platsen: en stad får a, ett land får in. Minnesregel: a är kortare än in, och en stad är mindre än ett land. Och varifrån du är säger du med di bara om staden; om landet säger du sono svedese, inte sono di Svezia."
+    en: ""
+    more:
+      sv: "Regioner och stora öar tar också in: in Toscana, in Sicilia. Små öar tar a: a Capri."
+      examples: []

@@ -92,3 +92,13 @@ facts:
     licenseStatus: quote-needs-legal-check   # two lyric lines quoted; check before publishing (todo)
     sv: "«Volevi solo soldi, soldi / Come se avessi avuto soldi» (Du ville bara ha pengar, pengar / Som om jag hade haft pengar). Soldi av Mahmood vann Sanremofestivalen 2019 och kom tvåa i Eurovision samma år. Mahmood har berättat att låten handlar om hans pappa och om hur pengar kan förändra en familj. Volevi kommer från volere, samma verb som vorrei. Lyssna på refrängen: nu förstår du soldi. Text och musik: Mahmood, Dardust och Charlie Charles (Island Records, 2019)."
     en: ""
+
+  - id: d-erasmus
+    lesson: L012
+    status: draft
+    title: {sv: "Mamma Erasmus", en: ""}
+    # Edvard's wish (L012 brief): the origin or impact of the Erasmus programme. Kept to facts found in two or more sources.
+    source: "Search summaries read by Claude, 2026-12-09 (needs a source check): start 1987 with 3,244 students (Erasmus Magazine; erasmusgeneration.org); Sofia Corradi, 'Mamma Erasmus', died in Rome 2025 aged 91 (Il Post, Euronews, ORF); Sweden in Erasmus since 1992 (UHR report 2018:13; Government agreement of 9 Oct 1991); Erasmus Impact Study 2014: 27% met their current life partner abroad, the Commission's estimate of about one million babies since 1987 (Eurydice, EUobserver, University Post)."
+    licenseStatus: own-text
+    sv: "Erasmus är uppkallat efter Erasmus av Rotterdam, en lärd man på 1500-talet som studerade och arbetade i flera europeiska länder. Men idén kom från en italienska, Sofia Corradi, som i Italien kallas Mamma Erasmus. Programmet startade 1987 med 3 244 studenter, och Sverige är med sedan 1992. Utbytena får följder: i en EU-studie från 2014 hade 27 procent av de tidigare Erasmusstudenterna träffat sin livspartner under utbytet, och EU-kommissionen uppskattade att omkring en miljon barn har fötts av Erasmuspar. Vem vet vad som väntar Alice i Trento?"
+    en: ""

@@ -748,3 +748,27 @@ words:
   - {id: w-soldi,        it: "i soldi",        pos: noun, gender: m, forms: ["soldi"], sv: "pengarna (alltid plural: i soldi; non ho più soldi = jag har inga pengar kvar)", en: ""}
   - {id: w-qualche,      it: "qualche",        pos: adj,    forms: ["qualche"],       sv: "några, lite (alltid med singular: qualche euro = några euro)", en: ""}
   - {id: w-tempo,        it: "il tempo",       pos: noun, gender: m, forms: ["tempo"], sv: "tiden; vädret (non c'è tempo = det finns ingen tid)", en: ""}
+
+  # L012 (2026-12-09, Claude, from Edvard's brief: Alice, Erasmus in Linköping; quando; studiare / studiare all'estero as side words)
+  - {id: w-in,           it: "in",             pos: prep,   forms: ["in"],               sv: "i, till (in + land: in Italia = i/till Italien)", en: ""}
+  - id: w-andare
+    it: "andare"
+    pos: verb
+    forms: ["vado", "vai"]
+    sv: "att gå, att åka (vado = jag går/åker, vai = du går/åker)"
+    en: ""
+    # irregular; only vado / vai so far (the slot's chunk: vado in Italia). andiamo is its own chunk (w-andiamo, L009).
+    notes:
+      - id: n-verb-groups
+        type: contrast
+        misleads: []
+        # Edvard's note (L012 brief, 2026-12-09); the first sentence is Claude's Swedish for his English lead-in
+        sv: "Nästan alla italienska verb slutar på -are, -ere eller -ire, och alla verb inom de respektive verbgrupperingarna böjs likadant till stor del. I slutet av kursen kommer du lätt kunna veta alla former av ett verb enbart av att kunna en form av verbet. De fyra viktigaste verben att kunna är tyvärr oregelbundna: avere → ho, essere → sono, fare → faccio, och andare → vado. Jag har, är, gör, går."
+        en: ""
+  - {id: w-quando,       it: "quando",         pos: adverb, forms: ["quando"],           sv: "när (quando vai? = när åker du?; quando sei a Trento = när du är i Trento)", en: ""}
+  - {id: w-tra,          it: "tra",            pos: prep,   forms: ["tra"],              sv: "om (om en tid: tra quattro mesi = om fyra månader); mellan", en: ""}
+  - {id: w-mese,         it: "il mese",        pos: noun, gender: m, forms: ["mese", "mesi"], sv: "månaden; mesi = månader", en: ""}
+  - {id: w-anche,        it: "anche",          pos: adverb, forms: ["anche"],            sv: "också (anche io! = jag också!)", en: ""}
+  - {id: w-studiare,     it: "studiare",       pos: verb,   conj: are, sv: "att studera, att plugga", en: ""}   # side word (Edvard: "easy")
+  - {id: w-all-estero,   it: "all'estero",     pos: phrase, forms: ["all'estero"],       sv: "utomlands (studiare all'estero = plugga utomlands)", en: ""}   # side phrase (Edvard)
+  - {id: w-montagna,     it: "la montagna",    pos: noun, gender: f, forms: ["montagna", "montagne"], sv: "berget; in montagna = till bergen, i bergen", en: ""}

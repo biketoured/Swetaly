@@ -314,11 +314,11 @@ lessons:
     # [old numbering] the two fillers below now cover L001–L008, so no later lesson number changed. Core numbers after this: +1.
   - id: L012
     kind: core
-    arc: roger
+    arc: students             # was roger: Edvard, 2026-12-09, "L012 will follow Alice" (an exchange student, the students arc); Roger later
     core: 9
     new_max: 10
     grammar: [g-prep-di-a-in]
-    theme: Roger dreams of Italy
+    theme: "Alice: an Erasmus hike in Linköping"
     functions: say where you are from, live and go
     chunks: vado in Italia
   - id: E013
