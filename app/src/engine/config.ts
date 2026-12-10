@@ -25,4 +25,7 @@ export const CONFIG = {
   leechLapses: 8,
   /** The dojo shows learning cards that fall due within this many minutes (as Anki's learn-ahead limit). */
   learnAheadMinutes: 20,
+  /** "Lägg till fler ord" (Edvard, 2026-12-10): allowed while the words due within `windowDays` are fewer than
+   *  `maxDueShare` of the words with a card. */
+  moreWords: { windowDays: 3, maxDueShare: 0.15 },
 } as const;

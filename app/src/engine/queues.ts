@@ -22,7 +22,12 @@ function dueForDojo(due: number, state: number, now: number): boolean {
 export function dojoQueue(content: Content, state: LearnerState, now: number): string[] {
   const items: { id: string; group: number; due: number; r: number }[] = [];
   for (const w of state.words.values()) {
-    if (!content.words[w.wordId] || w.knownTag || !w.recognise || w.recognise.reps === 0) continue;
+    if (!content.words[w.wordId] || w.knownTag || !w.recognise) continue;
+    if (w.recognise.reps === 0) {
+      // a word just added with "Lägg till fler ord": shown at once, before the other reviews
+      if (w.addedAt !== null) items.push({ id: w.wordId, group: 1, due: w.addedAt, r: -1 });
+      continue;
+    }
     const due = w.recognise.due.getTime();
     if (!dueForDojo(due, w.recognise.state, now)) continue;
     const learning = w.recognise.state === State.Learning || w.recognise.state === State.Relearning;
@@ -31,6 +36,43 @@ export function dojoQueue(content: Content, state: LearnerState, now: number): s
   }
   items.sort((a, b) => a.group - b.group || (a.group === 1 ? a.r - b.r : a.due - b.due));
   return items.map(i => i.id);
+}
+
+/**
+ * Hidden words that "Lägg till fler ord" can add (Edvard, 2026-12-10): the known words (cognates) and side words
+ * of lessons the learner has started, minus words already met or tagged. In course order, without repeats.
+ */
+export function hiddenPool(content: Content, state: LearnerState): string[] {
+  const out = new Set<string>();
+  for (const L of content.lessons) {
+    if (!state.lessons.get(L.id)?.started) continue;
+    for (const id of L.hiddenWords ?? []) {
+      const w = state.words.get(id);
+      if (content.words[id] && !(w && (w.metAt !== null || w.knownTag || w.recognise))) out.add(id);
+    }
+  }
+  return [...out];
+}
+
+export interface MoreWords { pool: number; due: number; cards: number; allowed: boolean }
+
+/**
+ * Whether "Lägg till fler ord" may add a word now (Edvard, 2026-12-10): the words due within 3 days must be
+ * fewer than 15% of the words with a card. A word added but not yet answered counts as due, so pressing the
+ * button again and again can't pile up unanswered words. When nothing at all is due, adding is always allowed
+ * (Claude, 2026-12-10: otherwise a learner with no cards yet could never start).
+ */
+export function moreWords(content: Content, state: LearnerState, now: number): MoreWords {
+  const horizon = now + CONFIG.moreWords.windowDays * 864e5;
+  let cards = 0, due = 0;
+  for (const w of state.words.values()) {
+    if (!content.words[w.wordId] || !w.recognise) continue;
+    cards++;
+    if (!w.knownTag && (w.recognise.reps === 0 || w.recognise.due.getTime() <= horizon)) due++;
+  }
+  const pool = hiddenPool(content, state).length;
+  const allowed = pool > 0 && (due === 0 || due < CONFIG.moreWords.maxDueShare * cards);
+  return { pool, due, cards, allowed };
 }
 
 /** How many recognition cards are due today in total (the dojo's backlog counter). */

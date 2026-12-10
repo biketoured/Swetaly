@@ -16,9 +16,9 @@ const ex = (id: string, type: Exercise['type'], links: string[], extra: Partial<
   options: [], notes: [], correct: '', links, card: type === 'translate' ? 'produce' : type === 'speak' ? null : 'recognise',
   checked: type !== 'speak', et: null, ...extra,
 });
-const lesson = (id: string, newWords: string[], kind: 'core' | 'filler' = 'core'): Lesson => ({
+const lesson = (id: string, newWords: string[], kind: 'core' | 'filler' = 'core', hiddenWords: string[] = []): Lesson => ({
   id, kind, number: Number(id.slice(1)), theme: id, status: 'draft', scene: '', chapters: [], exercises: [], grammar: [],
-  specials: [], vocab: [], newWords, dessert: null,
+  specials: [], vocab: [], newWords, hiddenWords, dessert: null,
 });
 const content: Content = {
   schema: 1, version: 'test', persons: [], personsSv: [], tenses: {},

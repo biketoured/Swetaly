@@ -106,7 +106,15 @@ function build() {
       if (e.checked && e.links.length === 0) warnings.push(`${L.id}: ${e.id} links to no taught word (it still counts for the pass mark, but updates no word)`);
     }
     const number = Number(String(L.id).slice(1));
-    return { ...out, kind: L.kind ?? (String(L.id).startsWith('E') ? 'filler' : 'core'), number, newWords: (L.new_words ?? []).filter(id => words[id]) };
+    // Hidden words (Edvard, 2026-12-10): the lesson's known words (cognates) and side words. They get no card in
+    // the lesson; the learner can add them one at a time with "Lägg till fler ord" in the dojo.
+    const hidden = [...new Set([...(L.known_words ?? []), ...(L.side_words ?? [])])];
+    for (const id of hidden) if (!words[id]) warnings.push(`${L.id}: known/side word "${id}" is not in the dictionary`);
+    return {
+      ...out, kind: L.kind ?? (String(L.id).startsWith('E') ? 'filler' : 'core'), number,
+      newWords: (L.new_words ?? []).filter(id => words[id]),
+      hiddenWords: hidden.filter(id => words[id]),
+    };
   });
 
   const forms = [...new Set(Object.values(words).flatMap(w => w.forms.flatMap(f => tokenize(f))))].sort();

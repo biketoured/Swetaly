@@ -36,6 +36,10 @@ export interface KnownEvent extends Base { type: 'known'; wordId: string }
 /** Undo of "I already know this", from the word's detail screen. */
 export interface UnknownEvent extends Base { type: 'unknown'; wordId: string }
 
+/** "Lägg till fler ord" in the dojo (Edvard, 2026-12-10): a hidden word (known or side word) is added to the
+ *  learner's words, as a new recognition card. The random pick is recorded here, so replay stays deterministic. */
+export interface AddEvent extends Base { type: 'add'; wordId: string }
+
 /** Undo of an earlier event (the last answer). The target is ignored in replay. */
 export interface UndoEvent extends Base { type: 'undo'; target: string }
 /** "Jag hade rätt": the target answer counts as Bra. */
@@ -62,7 +66,7 @@ export interface NoteEvent extends Base { type: 'note'; wordId: string; text: st
 export interface LookupEvent extends Base { type: 'lookup'; key: string; lessonId?: string }
 
 export type AppEvent =
-  | AnswerEvent | DontKnowEvent | KnownEvent | UnknownEvent | UndoEvent | OverrideEvent
+  | AnswerEvent | DontKnowEvent | KnownEvent | UnknownEvent | AddEvent | UndoEvent | OverrideEvent
   | ExerciseEvent | LessonStartEvent | LessonFinishEvent | NoteEvent | LookupEvent;
 
 /** Distributes Omit over the union, so each event type keeps its own fields. */

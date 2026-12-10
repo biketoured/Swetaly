@@ -85,6 +85,9 @@ textarea { font-size: 1.06rem; min-height: 7rem; }
 
 /* feedback */
 .fb { border-radius: 10px; padding: 0.75rem 0.9rem; margin-top: 0.9rem; border: 2px solid var(--stone); background: var(--paper); }
+/* dojo: "Lägg till fler ord" */
+.more { margin-top: 2rem; border-top: 1px solid var(--stone); padding-top: 1rem; }
+.more button { width: 100%; }
 /* four tiers (Edvard, 2026-12-10): dark green exact, light green forgiven slip, yellow almost, red wrong */
 .fb.ok { border-color: var(--green); background: #d6e6da; }
 .fb.ok.slip { border-color: #7fb88c; background: #eef7f0; }

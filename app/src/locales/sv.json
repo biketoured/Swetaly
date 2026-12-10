@@ -115,7 +115,12 @@
     "left": "Kvar: {{n}}",
     "doneToday": "repeterade: {{n}}",
     "finished": "Klart för nu! Du repeterade {{n}} ord.",
-    "undo": "Ångra senaste"
+    "undo": "Ångra senaste",
+    "moreTitle": "Fler ord",
+    "more": "Lägg till fler ord",
+    "moreHelp": "Lägger till ett slumpat ord från lektionerna du har gjort: ord som liknar svenskan och ord som bara förekom i berättelsen. {{n}} kvar.",
+    "moreBlocked": "Repetera först: {{due}} ord ska repeteras inom {{days}} dagar. Du kan lägga till fler när högst {{limit}} är kvar.",
+    "moreEmpty": "Inga fler ord att lägga till just nu. Nästa lektion ger fler."
   },
   "words": {
     "known": "Kända ord",

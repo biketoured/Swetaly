@@ -82,6 +82,8 @@ export interface Lesson {
   specials: Note[];
   vocab: { id: string; it: string; sv: string; notes: Note[] }[];
   newWords: string[];
+  /** known words (cognates) and side words: no card in the lesson; "Lägg till fler ord" in the dojo adds them */
+  hiddenWords: string[];
   dessert: { title: string; text: string; kind: string } | null;
 }
 

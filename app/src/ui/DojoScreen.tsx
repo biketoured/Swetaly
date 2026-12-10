@@ -4,7 +4,8 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useApp } from './AppContext';
-import { dojoQueue } from '../engine/queues';
+import { dojoQueue, hiddenPool, moreWords } from '../engine/queues';
+import { CONFIG } from '../engine/config';
 import { RevealCard } from './answering';
 import { TopBar } from './parts';
 import type { AppEvent } from '../engine/events';
@@ -19,6 +20,16 @@ export function DojoScreen({ onBack }: { onBack: () => void }) {
   const wordId = queue[0];
   const w = wordId ? content.words[wordId] : null;
   const answered = (evs: AppEvent[]) => { setLast(evs); setDoneCount(n => n + 1); setTurn(x => x + 1); };
+  const more = moreWords(content, state, now());
+  // The highest number of due words that still allows adding: due < 15% of the words with a card.
+  const limit = Math.max(0, Math.ceil(CONFIG.moreWords.maxDueShare * more.cards) - 1);
+  const addWord = async () => {
+    const pool = hiddenPool(content, state);
+    if (!pool.length || !more.allowed) return;
+    const pick = pool[Math.floor(Math.random() * pool.length)];   // fully random (Edvard, 2026-12-10)
+    setLast(await log([{ type: 'add', wordId: pick }]));
+    setTurn(x => x + 1);
+  };
   return (
     <main className="dojo">
       <TopBar title={t('dojo.name')} onLeave={onBack} />
@@ -35,6 +46,14 @@ export function DojoScreen({ onBack }: { onBack: () => void }) {
           {t('dojo.undo')}
         </button>
       )}
+      <section className="more" aria-label={t('dojo.moreTitle')}>
+        <button type="button" disabled={!more.allowed} onClick={() => void addWord()}>{t('dojo.more')}</button>
+        <p className="muted">
+          {more.pool === 0 ? t('dojo.moreEmpty')
+            : more.allowed ? t('dojo.moreHelp', { n: more.pool })
+            : t('dojo.moreBlocked', { due: more.due, days: CONFIG.moreWords.windowDays, limit })}
+        </p>
+      </section>
     </main>
   );
 }

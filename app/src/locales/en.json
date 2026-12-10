@@ -115,7 +115,12 @@
     "left": "Left: {{n}}",
     "doneToday": "reviewed: {{n}}",
     "finished": "Done for now! You reviewed {{n}} words.",
-    "undo": "Undo the last one"
+    "undo": "Undo the last one",
+    "moreTitle": "More words",
+    "more": "Add more words",
+    "moreHelp": "Adds one random word from the lessons you have done: words that look like Swedish and words that only appeared in the story. {{n}} left.",
+    "moreBlocked": "Review first: {{due}} words are due within {{days}} days. You can add more when {{limit}} or fewer are left.",
+    "moreEmpty": "No more words to add right now. The next lesson brings more."
   },
   "words": {
     "known": "Known words",

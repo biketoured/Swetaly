@@ -17,6 +17,8 @@ export interface WordState {
   note: string | null;
   /** first time the word got a graded answer or "Vet inte" (W3) */
   metAt: number | null;
+  /** added from the hidden words with "Lägg till fler ord" (null = met in a lesson, or not met) */
+  addedAt: number | null;
 }
 
 export interface LessonState {
@@ -37,7 +39,7 @@ export interface LearnerState {
 }
 
 const emptyWord = (wordId: string): WordState => ({
-  wordId, recognise: null, produce: null, knownTag: false, produceCheckedOk: false, note: null, metAt: null,
+  wordId, recognise: null, produce: null, knownTag: false, produceCheckedOk: false, note: null, metAt: null, addedAt: null,
 });
 
 /** Start of the next learning day (04:00 local) after `ts`. */
@@ -92,6 +94,16 @@ export function replay(events: AppEvent[], content: Content | null = null): Lear
         break;
       }
       case 'known': if (exists(e.wordId)) { const w = word(e.wordId); w.knownTag = true; w.metAt ??= e.ts; } break;
+      case 'add': {
+        // A new recognition card, due now; ignored if the word already has one (met in a lesson meanwhile).
+        if (!exists(e.wordId)) break;
+        const w = word(e.wordId);
+        if (w.recognise) break;
+        w.recognise = newCard(e.ts);
+        w.addedAt = e.ts;
+        w.metAt ??= e.ts;
+        break;
+      }
       case 'unknown': if (exists(e.wordId)) word(e.wordId).knownTag = false; break;
       case 'note': if (exists(e.wordId)) word(e.wordId).note = e.text && e.text.trim() ? e.text : null; break;
       case 'lesson-start': if (!e.practice) lesson(e.lessonId).started = true; break;

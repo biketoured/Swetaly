@@ -247,6 +247,29 @@ test('a backup can be imported through Settings; importing it again adds nothing
   expect(await screen.findByText('Filen är inte en Hippolangus-backup.')).toBeTruthy();
 });
 
+test('"Lägg till fler ord" in the dojo adds one hidden word of a started lesson, and is blocked with a reason', async () => {
+  const L = content.lessons[0];
+  const store = memoryStore();
+  const yesterday = Date.now() - 864e5;
+  await store.append({ type: 'lesson-start', lessonId: L.id, practice: false }, yesterday);
+  for (const id of L.newWords) await store.append({ type: 'answer', wordId: id, card: 'recognise', rating: 4, source: 'self', where: 'lesson', lessonId: L.id }, yesterday);
+  await start(store, '#/dojo');
+  expect(screen.getByText('Inget att repetera just nu.')).toBeTruthy();
+  await click(byName(/^Lägg till fler ord$/)!);
+  const add = (await store.all()).find(e => e.type === 'add');
+  expect(add && add.type === 'add' && L.hiddenWords.includes(add.wordId)).toBe(true);
+  const w = content.words[(add as { wordId: string }).wordId];
+  expect(screen.getByText(w.it)).toBeTruthy();                       // the added word is shown at once
+  // L001 has 2 hidden words and 8 new words: after the second add the list is empty and the button greyed out
+  expect(L.hiddenWords.length).toBe(2);
+  await click(byName(/^Lägg till fler ord$/)!);
+  const adds = (await store.all()).filter(e => e.type === 'add').map(e => (e as { wordId: string }).wordId);
+  expect(adds.sort()).toEqual([...L.hiddenWords].sort());
+  const btn = screen.getAllByRole('button').find(b => b.textContent === 'Lägg till fler ord') as HTMLButtonElement;
+  expect(btn.disabled).toBe(true);
+  expect(screen.getByText('Inga fler ord att lägga till just nu. Nästa lektion ger fler.')).toBeTruthy();
+});
+
 test('feedback has four colour tiers: exact, forgiven slip, almost, wrong', async () => {
   const { Feedback } = await import('./answering');
   const cls = (grade: 'ok' | 'almost' | 'wrong', result: string) => {
