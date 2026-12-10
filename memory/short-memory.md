@@ -1,10 +1,10 @@
 # Short memory — current state
 
-_Last updated: 2026-12-08_
+_Last updated: 2026-12-10_
 
 ## Where things stand
 - **Renumbered 2026-12-08** (Edvard): a lesson's number is its place in the course; core L, fillers E. Written lessons: L001, L002, L003, L005 (was L004), L006 (was L005), L008 (was L006), L009 (was L007), L011 (was L008, at step 6). Ids in this file use the new numbers. Mapping: docs/renumbering-2026-12-08.md. Checker output identical before/after (ids mapped); tests 21/21.
-- **Content phase.** The design is decided (`project-overview.md`, `docs/architecture.md`, `docs/v1-scope.md`); no app code yet.
+- **Content phase, app v1 built** (see the App v1 line below). The design is decided (`project-overview.md`, `docs/architecture.md`, `docs/v1-scope.md`).
 - **Built 2026-12-06 (lasting facts in long memory):** the lesson loop and `/lesson-loop` skill, the checker, the review pages, 11 tests, the 100-lesson curriculum, world files for the 5 arcs plus side stories.
 - **L001 "Ciao eller buongiorno?" is done** (2026-12-06, Edvard happy). The lesson YAML stays `status: draft` until the native check.
 - **L002 "Lei è tedesco?" is done** (2026-12-06). Giorgio and the mother say *tu*, Axel keeps *Lei*. The -o/-a special is trimmed, with the plural behind "Läs mer". 1 warn is kept (*Lei* 2× standalone; the teacher advised it).
@@ -23,7 +23,7 @@ _Last updated: 2026-12-08_
 - **Learner test view built (2026-12-07, second session):** `tools/learner-test/` + `scripts/build-learner.mjs` + `scripts/serve-learner.mjs`, `npm run learner` / `npm run serve:learner`. L001–L008 step by step, as on the phone, with tap glosses, TTS, answer checking, re-queue and a local log with "Kopiera". Tests 18/18. Smoke-tested in an isolated headless Chrome at 412 px: all 6 lessons finish, 0 JS errors. Run over USB (chrome://inspect port forwarding, 127.0.0.1:8767). Edvard tested L001–L002 on 2026-12-07/08; **L003–L009 he tests later** (restart the server then, to copy his results). Server stopped. Background: `proposals/phone-test-readiness-2026-12-06.md`.
 - **Git:** Edvard pushed 749e8bd. Uncommitted since: L001 notes, a1.yaml, L001.md, roles.mjs, build-pages.mjs, v1-scope.md, memory, both procedure files.
 
-- **App v1 (2026-12-10):** branch app-v1 in `.claude/worktrees/app-v1`, last commit d7ec066; 44 app + 29 content-tool tests pass; build and Edge smoke test clean. Not merged, not pushed (Claude's push was blocked; Edvard pushes). Done today after his checklist answers: colour tiers, note style, leech 8, Oxlint, FSRS weeks tests, hidden words + "Lägg till fler ord", verb grid. Languages postponed. Open: content marking (`*…*`, verb grids), the phone test, two small confirmations (todo.md "APP v1").
+- **App v1 (2026-12-10):** merged into main (7cec2b1); not pushed (Edvard pushes main himself). 45 app + 30 content-tool tests pass. Done today: colour tiers, note style, leech 8, Oxlint, FSRS weeks tests, hidden words + "Lägg till fler ord", verb grid, and the `*…*` marking of all content (559d5e6, 9a6b1c0) with story Swedish in dark grey. Languages postponed. Open: verb-grid content, the phone test (weekend 12–13 Dec), Edvard's glance at the marking (todo.md "APP v1").
 
 ## Recent sessions
 - 2026-12-05: vision, scoping, the panel (21 agents), repo reviews (approvals G1–G21, Q6–Q16 recorded), v1 scope, archived example L001.

@@ -245,11 +245,14 @@ Format: `- [ ] (date added) task — context`. When finished: `- [x] (date added
 - [x] (2026-12-10, moved 2026-12-10 to LONG TERM) ~~Languages~~: postponed by Edvard: "this app will be niched towards swedes".
 - [x] (2026-12-10, done 2026-12-10, 3db8dbd) **Leech line 5 → 8.**
 - [x] (2026-12-10, done 2026-12-10, 0055432) **Hidden words + "Lägg till fler ord"** in the dojo. Edge rule (when nothing at all is due, adding is always allowed): OK'd by Edvard 2026-12-10.
-- [ ] (2026-12-10) **Content: mark Italian words in notes with `*…*`** (Edvard chose author marking; docs/content-model.md P7). For Edvard and the Lesson Builder; until then notes show plain text.
+- [x] (2026-12-10, done 2026-12-10, 559d5e6 + 9a6b1c0) **Content: mark Italian words with `*…*`**: 311 texts in 23 files, by hand; the app renders marks in meanings, feedback, hints, titles and desserts; the checker blocks an unpaired `*`; the lesson-loop skill tells new lessons to mark. Story Swedish (translations, narration) is dark grey #55534c.
+- [ ] (2026-12-10) **Edvard: glance at the marking** in the review pages (`npm run pages`, marks show bold italic) or in the app. Judgement calls to check: loanwords in a Swedish sense left plain (espresso, grappa, grappan, cappuccinon, tiramisùn, "latte" as Swedes say it); proper names plain (Via Postumia, Bassano del Grappa, Arco dei Gavi, Mamma Erasmus); Latin plain (cuniculus, Suavium); lesson themes and story chapter titles plain. The *-i* in g-prep-di-a-in's note says "på *i*" (no hyphen, as written).
+- [ ] (2026-12-10) **Learner-test view** (`tools/learner-test/`, the older prototype) still shows `*…*` as raw asterisks. Fix only if it is still used; the app replaces it.
 - [ ] (2026-12-10) **Verb grid content:** the Lesson Builder adds `type: verb-grid` exercises (`verb`, optional `tense`, optional `models`; docs/content-model.md P8); irregular verbs need `tables` from Edvard's grammar book. The app side is done (d7ec066).
 - [x] (2026-12-10, done 2026-12-10) **Grid pass-mark rule** (one exercise, right only if every blank is right): OK'd by Edvard.
 - [ ] (2026-12-10) **Verb grid `then:` follow-up sentence** (the archived L001 example has one): not shown by the app yet; the build warns.
-- [ ] (2026-12-10) **Edvard: push app-v1 yourself.** Claude's push was blocked by the safety check (2026-12-10): `git -C C:\Ego\Hippolangus\.claude\worktrees\app-v1 push -u origin app-v1`.
+- [x] (2026-12-10, superseded 2026-12-10) ~~Edvard: push app-v1 yourself~~: app-v1 is merged into main; push main instead (next line).
+- [ ] (2026-12-10) **Edvard: push main yourself.** Claude's push failed (no GitHub credentials in Claude's shell; earlier also the safety check). Run `git -C C:\Ego\Hippolangus push origin main`. The branch app-v1 needs no push (merged); its worktree `.claude/worktrees/app-v1` can be removed with `git worktree remove .claude/worktrees/app-v1` once you are happy.
 - [ ] (2026-12-10) **App name:** not decided (Hippolangus is the placeholder).
 - [x] (2026-12-10, done 2026-12-10, ae13167) **FSRS over weeks + a break:** tests pass (8 weeks daily; a 2-month break piles up all due words, least remembered first).
 - [x] (2026-12-10, done 2026-12-10, d7ec066) **Verb grid exercise (app side).**
