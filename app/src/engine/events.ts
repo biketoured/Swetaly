@@ -72,5 +72,7 @@ let counter = 0;
 /** A unique, sortable id: time + counter + random (no server needed). */
 export function newId(ts: number): string {
   counter = (counter + 1) % 1_000_000;
-  return `${ts.toString(36)}-${counter.toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
+  // The counter is zero-padded so ids made in the same millisecond sort in creation order
+  // ("0000a" < "00010"; unpadded "a" > "10" broke that, found in review 2026-12-10).
+  return `${ts.toString(36)}-${counter.toString(36).padStart(4, '0')}-${Math.random().toString(36).slice(2, 8)}`;
 }

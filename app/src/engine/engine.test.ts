@@ -1,6 +1,6 @@
 // Engine tests with a fake clock: replay, levels, the dojo, lesson reviews, unlocking and grading.
 import type { Content, Lesson, Exercise, Word } from '../content/types';
-import type { AppEvent, NewEvent } from './events';
+import { newId, type AppEvent, type NewEvent } from './events';
 import { replay, nextDayStart } from './state';
 import { recognitionLevel, productionLevel, isKnown, isLeech, lapses } from './levels';
 import { dojoQueue, lessonReviews, openLessons, nextLesson, passes } from './queues';
@@ -122,6 +122,19 @@ test('the dojo shows due recognition cards, never "already known" words, and Ige
   expect(q).not.toContain('w-c');      // tagged known: removed from the dojo
   const later = dojoQueue(content, replay(evs, content), T0 + 5 * DAY);
   expect(later).toContain('w-b');
+});
+
+test('in the dojo, a word just answered Igen comes back after the other due words, not straight away', () => {
+  const evs = [ans(T0 - 9 * DAY, 'w-b', 4), ans(T0 - 9 * DAY, 'w-c', 4), ans(T0, 'w-a', 1)];   // Lätt ≈ 8 days
+  const q = dojoQueue(content, replay(evs, content), T0 + 1000);   // w-a due in about a minute; w-b, w-c are due reviews
+  expect(q.slice(0, 2).sort()).toEqual(['w-b', 'w-c']);
+  expect(q[2]).toBe('w-a');
+  expect(dojoQueue(content, replay(evs, content), T0 + 15 * 60_000)[0]).toBe('w-a');   // once due, it comes first
+});
+
+test('event ids made in the same millisecond sort in creation order', () => {
+  const ids = Array.from({ length: 80 }, () => newId(T0));
+  expect([...ids].sort()).toEqual(ids);
 });
 
 test('lesson reviews: 3–5 due old words, by stage, never the lesson\'s own new words', () => {

@@ -15,18 +15,21 @@ function dueForDojo(due: number, state: number, now: number): boolean {
 
 /**
  * The dojo: recognition cards of met words that are due. Words tagged "I already know this" are left out.
- * Order: learning cards that are due first (soonest first), then reviews, the least remembered first.
+ * Order (as in Anki): learning cards already due (soonest first), then reviews (the least remembered first),
+ * then learning cards that fall due within the learn-ahead window. So a word just answered "Igen" (due in
+ * about a minute) comes back after the other due words, not straight away (bug found in review 2026-12-10).
  */
 export function dojoQueue(content: Content, state: LearnerState, now: number): string[] {
-  const items: { id: string; learning: boolean; due: number; r: number }[] = [];
+  const items: { id: string; group: number; due: number; r: number }[] = [];
   for (const w of state.words.values()) {
     if (!content.words[w.wordId] || w.knownTag || !w.recognise || w.recognise.reps === 0) continue;
     const due = w.recognise.due.getTime();
     if (!dueForDojo(due, w.recognise.state, now)) continue;
     const learning = w.recognise.state === State.Learning || w.recognise.state === State.Relearning;
-    items.push({ id: w.wordId, learning, due, r: recall(w.recognise, now) });
+    const group = learning ? (due <= now ? 0 : 2) : 1;
+    items.push({ id: w.wordId, group, due, r: recall(w.recognise, now) });
   }
-  items.sort((a, b) => (a.learning === b.learning ? (a.learning ? a.due - b.due : a.r - b.r) : a.learning ? -1 : 1));
+  items.sort((a, b) => a.group - b.group || (a.group === 1 ? a.r - b.r : a.due - b.due));
   return items.map(i => i.id);
 }
 
