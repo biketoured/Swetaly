@@ -345,7 +345,7 @@ lessons:
     arc: students             # Edvard, 2026-12-09 (was roger, "Arrival in Abruzzo")
     core: 11
     new_max: 10
-    grammar: [g-are-pl]
+    grammar: []
     theme: "Alice's group (between the build-up and the Gotland trip; content open)"
     functions: talk about other people
     note: "Edvard, 2026-12-09: about the students; what happens is not decided. It sits between L014 (the build-up) and L017 (Gotland)."
@@ -361,7 +361,7 @@ lessons:
     arc: students
     core: 12
     new_max: 10
-    grammar: [g-essere-avere-pl]
+    grammar: [g-are-pl]
     theme: "Alice's group on Gotland (the last trip before the summer break)"
     note: "Edvard, 2026-12-09: the group visits Gotland because the Italians want to see Sweden before leaving; set up in L014 (Luca, the sheep and Gotland's flag). Was 'We are students'."
     functions: introduce others; describe a group
@@ -370,7 +370,7 @@ lessons:
     arc: students
     core: 13
     new_max: 10
-    grammar: [g-fare-stare]
+    grammar: [g-essere-avere-pl]
     theme: What are you doing?
     functions: activities; how people are
   - id: E019
@@ -385,7 +385,7 @@ lessons:
     arc: students
     core: 14
     new_max: 10
-    grammar: [g-adj-agreement-sg]
+    grammar: [g-fare-stare]
     theme: The new flatmate
     functions: describe people and things
   - id: L021
@@ -393,7 +393,7 @@ lessons:
     arc: roger
     core: 15
     new_max: 10
-    grammar: [g-plural-nouns]
+    grammar: [g-adj-agreement-sg]
     theme: Market in the village
     functions: buy food; simple quantities
     chunks: un chilo di, mezzo chilo
@@ -409,7 +409,7 @@ lessons:
     arc: roger
     core: 16
     new_max: 10
-    grammar: [g-def-article-pl]
+    grammar: [g-plural-nouns]
     theme: The neighbours
     functions: talk about people in the village
   - id: L024
@@ -417,7 +417,7 @@ lessons:
     arc: students
     core: 17
     new_max: 10
-    grammar: [g-ere]
+    grammar: [g-def-article-pl]
     theme: At the pizzeria
     functions: order food and drink
   - id: E025
@@ -432,7 +432,7 @@ lessons:
     arc: students
     core: 18
     new_max: 10
-    grammar: [g-volere-potere]
+    grammar: [g-ere]
     theme: Can I…?
     functions: ask permission; say what you want
   - id: L027
@@ -440,7 +440,7 @@ lessons:
     arc: hotel-roma
     core: 19
     new_max: 10
-    grammar: [g-ce-ci-sono]
+    grammar: [g-volere-potere]
     theme: The room
     functions: describe a room or a hotel
   - id: E028
@@ -455,7 +455,7 @@ lessons:
     arc: hotel-roma
     core: 20
     new_max: 10
-    grammar: [g-ire-isc]
+    grammar: [g-ce-ci-sono]
     theme: The guests
     functions: sleep, leave, understand, prefer
   - id: L030
@@ -463,7 +463,7 @@ lessons:
     arc: hotel-roma
     core: 21
     new_max: 10
-    grammar: [g-andare-venire-uscire]
+    grammar: [g-ire-isc]
     theme: Going out in Rome
     functions: say where you go and when you come back
   - id: E031
@@ -478,7 +478,7 @@ lessons:
     arc: hotel-roma
     core: 22
     new_max: 10
-    grammar: []
+    grammar: [g-andare-venire-uscire]
     theme: The bill
     functions: numbers to 100; prices; paying
     chunks: il conto, quanto costa?
@@ -487,7 +487,7 @@ lessons:
     arc: students
     core: 23
     new_max: 10
-    grammar: [g-mi-piace-piacciono]
+    grammar: []
     theme: Free time
     functions: likes and free time
   - id: E034
@@ -502,7 +502,7 @@ lessons:
     arc: students
     core: 24
     new_max: 10
-    grammar: [g-time-days]
+    grammar: [g-mi-piace-piacciono]
     theme: What time is it?
     functions: time, days, opening hours, appointments
   - id: L036
@@ -510,7 +510,7 @@ lessons:
     arc: sicily
     core: 25
     new_max: 10
-    grammar: [g-reflexive-present]
+    grammar: [g-time-days]
     theme: A day in Sicily
     functions: daily routine
   - id: E037
@@ -525,7 +525,7 @@ lessons:
     arc: sicily
     core: 26
     new_max: 10
-    grammar: [g-frequency-adverbs]
+    grammar: [g-reflexive-present]
     theme: Always, never
     functions: how often
   - id: L039
@@ -533,7 +533,7 @@ lessons:
     arc: sicily
     core: 27
     new_max: 10
-    grammar: [g-dovere]
+    grammar: [g-frequency-adverbs]
     theme: What we must do
     functions: obligations; tasks at home
   - id: E040
@@ -548,7 +548,7 @@ lessons:
     arc: roger
     core: 28
     new_max: 10
-    grammar: [g-possessives]
+    grammar: [g-dovere]
     theme: Roger's things
     functions: possessions
   - id: L042
@@ -556,7 +556,7 @@ lessons:
     arc: roger
     core: 29
     new_max: 10
-    grammar: [g-possessives-family]
+    grammar: [g-possessives]
     theme: Roger's family
     functions: family
   - id: E043
@@ -571,7 +571,7 @@ lessons:
     arc: hotel-roma
     core: 30
     new_max: 10
-    grammar: [g-prep-art-a-in]
+    grammar: [g-possessives-family]
     theme: Where is…?
     functions: places in town; where things are
   - id: L045
@@ -579,7 +579,7 @@ lessons:
     arc: hotel-roma
     core: 31
     new_max: 10
-    grammar: [g-prep-art-di-da-su]
+    grammar: [g-prep-art-a-in]
     theme: From the hotel
     functions: directions; from, to, on
   - id: E046
@@ -594,7 +594,7 @@ lessons:
     arc: hotel-roma
     core: 32
     new_max: 10
-    grammar: []
+    grammar: [g-prep-art-di-da-su]
     theme: Lost in Rome
     functions: ask and give directions
     chunks: giri a destra, sempre dritto, scusi
@@ -603,7 +603,7 @@ lessons:
     arc: students
     core: 33
     new_max: 10
-    grammar: [g-questo-quello]
+    grammar: []
     theme: The clothes shop
     functions: shopping for clothes; sizes
   - id: E049
@@ -618,7 +618,7 @@ lessons:
     arc: students
     core: 34
     new_max: 10
-    grammar: [g-adj-agreement-pl]
+    grammar: [g-questo-quello]
     theme: Colours
     functions: describe things in the plural
   - id: L051
@@ -626,7 +626,7 @@ lessons:
     arc: sicily
     core: 35
     new_max: 10
-    grammar: [g-months-dates]
+    grammar: [g-adj-agreement-pl]
     theme: The festa
     functions: months, dates, birthdays
   - id: E052
@@ -641,7 +641,7 @@ lessons:
     arc: sicily
     core: 36
     new_max: 10
-    grammar: [g-partitive]
+    grammar: [g-months-dates]
     theme: At the market
     functions: quantities; buying food
   - id: L054
@@ -649,7 +649,7 @@ lessons:
     arc: sicily
     core: 37
     new_max: 10
-    grammar: []
+    grammar: [g-partitive]
     theme: In the kitchen
     functions: food and cooking
   - id: E055
@@ -664,7 +664,7 @@ lessons:
     arc: axel
     core: 38
     new_max: 10
-    grammar: [g-weather]
+    grammar: []
     theme: Departure
     functions: weather
   - id: L057
@@ -672,7 +672,7 @@ lessons:
     arc: axel
     core: 39
     new_max: 10
-    grammar: []
+    grammar: [g-weather]
     theme: At the station
     functions: tickets and transport
     chunks: un biglietto per…, a che ora parte?
@@ -688,7 +688,7 @@ lessons:
     arc: axel
     core: 40
     new_max: 10
-    grammar: [g-conjunctions]
+    grammar: []
     theme: Why?
     functions: give reasons; say when
   - id: L060
@@ -696,7 +696,7 @@ lessons:
     arc: roger
     core: 41
     new_max: 10
-    grammar: []
+    grammar: [g-conjunctions]
     theme: Roger's house
     functions: house and home
   - id: E061
@@ -711,7 +711,7 @@ lessons:
     arc: roger
     core: 42
     new_max: 10
-    grammar: [g-stare-gerund]
+    grammar: []
     theme: What is happening?
     functions: describe what is going on
   - id: L063
@@ -719,7 +719,7 @@ lessons:
     arc: hotel-roma
     core: 43
     new_max: 10
-    grammar: []
+    grammar: [g-stare-gerund]
     theme: A complaint
     functions: services; problems in a room
   - id: L064
@@ -742,7 +742,7 @@ lessons:
     arc: axel
     core: 45
     new_max: 10
-    grammar: [g-pp-avere]
+    grammar: []
     theme: Yesterday
     functions: tell what you did
   - id: L067
@@ -750,7 +750,7 @@ lessons:
     arc: axel
     core: 46
     new_max: 10
-    grammar: []
+    grammar: [g-pp-avere]
     theme: A postcard
     functions: write a short postcard
   - id: L068
@@ -758,7 +758,7 @@ lessons:
     arc: axel
     core: 47
     new_max: 10
-    grammar: [g-pp-irregular]
+    grammar: []
     theme: What did you see?
     functions: tell what you saw and did
   - id: E069
@@ -773,7 +773,7 @@ lessons:
     arc: roger
     core: 48
     new_max: 10
-    grammar: [g-pp-essere]
+    grammar: [g-pp-irregular]
     theme: Where did Roger go?
     functions: say where you went
   - id: L071
@@ -781,7 +781,7 @@ lessons:
     arc: roger
     core: 49
     new_max: 10
-    grammar: [g-pp-time-expressions]
+    grammar: [g-pp-essere]
     theme: Last week
     functions: when things happened
   - id: L072
@@ -789,7 +789,7 @@ lessons:
     arc: students
     core: 50
     new_max: 10
-    grammar: [g-pp-gia-mai]
+    grammar: [g-pp-time-expressions]
     theme: Have you ever…?
     functions: experiences
   - id: E073
@@ -804,7 +804,7 @@ lessons:
     arc: students
     core: 51
     new_max: 10
-    grammar: []
+    grammar: [g-pp-gia-mai]
     theme: The exam
     functions: study and education
   - id: L075
@@ -812,7 +812,7 @@ lessons:
     arc: sicily
     core: 52
     new_max: 10
-    grammar: [g-pp-reflexive]
+    grammar: []
     theme: This morning
     functions: what you did this morning
   - id: L076
@@ -820,7 +820,7 @@ lessons:
     arc: sicily
     core: 53
     new_max: 10
-    grammar: []
+    grammar: [g-pp-reflexive]
     theme: Visitors
     functions: invite; relations with others
   - id: E077
@@ -835,7 +835,7 @@ lessons:
     arc: axel
     core: 54
     new_max: 10
-    grammar: [g-ci-place]
+    grammar: []
     theme: We are going there
     functions: travel plans
   - id: L079
@@ -843,7 +843,7 @@ lessons:
     arc: axel
     core: 55
     new_max: 10
-    grammar: []
+    grammar: [g-ci-place]
     theme: Car trouble
     functions: "services: the garage; asking for help"
   - id: L080
@@ -851,7 +851,7 @@ lessons:
     arc: hotel-roma
     core: 56
     new_max: 10
-    grammar: [g-direct-pronouns]
+    grammar: []
     theme: Lost and found
     functions: objects; finding things
   - id: E081
@@ -866,7 +866,7 @@ lessons:
     arc: hotel-roma
     core: 57
     new_max: 10
-    grammar: [g-ne-quantities]
+    grammar: [g-direct-pronouns]
     theme: Breakfast
     functions: quantities at breakfast
   - id: L083
@@ -874,7 +874,7 @@ lessons:
     arc: students
     core: 58
     new_max: 10
-    grammar: []
+    grammar: [g-ne-quantities]
     theme: At the pharmacy
     functions: health and the body
   - id: L084
@@ -882,7 +882,7 @@ lessons:
     arc: students
     core: 59
     new_max: 10
-    grammar: [g-indirect-pronouns]
+    grammar: []
     theme: Presents
     functions: presents; what someone likes
   - id: E085
@@ -897,7 +897,7 @@ lessons:
     arc: roger
     core: 60
     new_max: 10
-    grammar: []
+    grammar: [g-indirect-pronouns]
     theme: At the post office
     functions: "services: post office and bank"
   - id: L087
@@ -905,7 +905,7 @@ lessons:
     arc: roger
     core: 61
     new_max: 10
-    grammar: [g-imperative-tu]
+    grammar: []
     theme: Instructions
     functions: give instructions
   - id: L088
@@ -913,7 +913,7 @@ lessons:
     arc: sicily
     core: 62
     new_max: 10
-    grammar: [g-imperative-negative]
+    grammar: [g-imperative-tu]
     theme: Don't touch!
     functions: warnings
   - id: E089
@@ -928,7 +928,7 @@ lessons:
     arc: sicily
     core: 63
     new_max: 10
-    grammar: [g-imperative-voi]
+    grammar: [g-imperative-negative]
     theme: The recipe
     functions: recipes
   - id: L091
@@ -936,7 +936,7 @@ lessons:
     arc: hotel-roma
     core: 64
     new_max: 10
-    grammar: [g-imperative-lei-chunks]
+    grammar: [g-imperative-voi]
     theme: Excuse me, sir
     functions: polite requests
     chunks: scusi, senta, mi dica
@@ -945,7 +945,7 @@ lessons:
     arc: hotel-roma
     core: 65
     new_max: 10
-    grammar: []
+    grammar: [g-imperative-lei-chunks]
     theme: Goodbye, hotel
     functions: leave-taking; thanks
   - id: E093
@@ -960,7 +960,7 @@ lessons:
     arc: axel
     core: 66
     new_max: 10
-    grammar: [g-imperfetto-receptive]
+    grammar: []
     theme: Once upon a time
     functions: understand a short story in the past
     chunks: c'era una volta, era
@@ -969,7 +969,7 @@ lessons:
     arc: axel
     core: 67
     new_max: 10
-    grammar: []
+    grammar: [g-imperfetto-receptive]
     theme: Home again
     functions: tell the trip
   - id: L096

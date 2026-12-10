@@ -1,0 +1,191 @@
+# L015: Cara Alice! DRAFT by Claude (2026-12-10), lesson loop step 3.
+# Work file: content/drafts/L015.md. Edvard's brief (2026-12-10): c1 is the handwritten letter (Marta and Luca invite Alice
+# to celebrate la Festa della Repubblica), c2 is the dinner: the referendum and the king joke, the little brother's
+# Studenten, a Trentino dish with a German-sounding name, Neapolitan pastry and coffee, and Gotland.
+# No grammar point: the -are plurals moved to L017 (Edvard). His -amo note is n-noi-amo.
+# All Italian needs a native check.
+
+id: L015
+schema: 1
+kind: core
+arc: students
+status: draft
+checked_by: null
+level: A1
+theme:
+  sv: "Cara Alice!"
+  en: ""
+scene:
+  sv: "Slutet av maj i Linköping. Alice har fått ett brev, och ingen brukar skriva brev till henne."
+  en: ""
+grammar: []
+specials: []
+pronunciation: []
+
+new_words:     # 15 items (cap 15). Edvard's: festeggiare, incontrare, amare, ci vediamo, ogni (anno), vecchio, città, davvero, vuole, (con) te;
+               # letter words: caro, lettera; needed by his scenes: noi, giugno, fratello
+  [w-festeggiare, w-amare, w-incontrare, w-ci-vediamo, w-ogni, w-caro, w-lettera, w-noi, w-giugno, w-fratello, w-citta, w-vecchio, w-volere, w-te, w-davvero]
+known_words: [w-festa, w-natura, w-repubblica, w-studente, w-film]   # fest, natur, republik, student, film
+side_words: [w-re, w-abbraccio, w-canederli, w-sfogliatella]          # re: Edvard (option A); the dishes: Edvard
+names: [Alice, Luca, Marta, Felix, Linköping, Gotland, Visby, Svezia, Napoli, Trento, Knödel]
+
+chapters:
+  - id: L015-c1
+    title: {sv: "Brevet", en: ""}
+    et: 110
+    lines:
+      - {id: L015-c1-01, action: {sv: "Alice sätter sig på sängen och öppnar kuvertet. Papperet är fullskrivet för hand, med blått bläck.", en: ""}}
+      - {id: L015-c1-02, who: alice, it: "Una lettera? Per me?",                      sv: "Ett brev? Till mig?"}
+      - {id: L015-c1-03, action: {sv: "Hon börjar läsa, och hör Martas röst i huvudet.", en: ""}}
+      - {id: L015-c1-04, who: marta, it: "Ciao, cara Alice! Come stai?",              sv: "Hej, kära Alice! Hur mår du?"}   # Edvard's opening
+      - {id: L015-c1-05, who: marta, it: "Io sto bene, e anche Luca.",                sv: "Jag mår bra, och Luca också."}
+      - {id: L015-c1-06, who: marta, it: "Perché una lettera? Perché studi italiano!",    sv: "Varför ett brev? För att du pluggar italienska!"}
+      - {id: L015-c1-07, who: marta, it: "Luca ama le pecore, io amo Napoli…",        sv: "Luca älskar får, jag älskar Neapel…"}
+      - {id: L015-c1-08, who: marta, it: "…e noi amiamo la Svezia!",                  sv: "…och vi älskar Sverige!"}
+      - {id: L015-c1-09, who: marta, it: "È bello avere un'amica come te.",           sv: "Det är fint att ha en vän som du."}   # for Edvard's "Ti apprezziamo come una amica" (§5)
+      - {id: L015-c1-10, who: marta, it: "Il due giugno festeggiamo la Repubblica.",  sv: "Den andra juni firar vi republiken."}
+      - {id: L015-c1-11, who: marta, it: "1946: ciao, re! E ciao, Repubblica!",       sv: "1946: hej då, kungen! Och hej, republiken!"}   # ciao = bye and hi
+      - {id: L015-c1-12, who: marta, it: "Mangiamo, parliamo e guardiamo un film.",   sv: "Vi äter, pratar och tittar på en film."}
+      - {id: L015-c1-13, who: marta, it: "Vuoi festeggiare con me e Luca?",           sv: "Vill du fira med mig och Luca?"}
+      - {id: L015-c1-14, who: marta, it: "Ci vediamo il due giugno!",                 sv: "Vi ses den andra juni!"}
+      - {id: L015-c1-15, who: marta, it: "Un abbraccio, Marta e Luca",                sv: "Kram, Marta och Luca"}
+      - {id: L015-c1-16, action: {sv: "Alice läser brevet två gånger. Sedan svarar hon, på telefonen.", en: ""}}
+      - {id: L015-c1-17, who: alice, it: "Cara Marta, grazie mille! Ci vediamo!",      sv: "Kära Marta, tack så mycket! Vi ses!"}
+    shows_notes: [n-noi-amo]
+
+  - id: L015-c2
+    title: {sv: "Ciao, re!", en: ""}
+    et: 130
+    lines:
+      - {id: L015-c2-01, action: {sv: "Den 2 juni, i Martas korridorskök. Över spisen hänger en girlang i grönt, vitt och rött. Felix, som också har fått ett brev, sitter redan vid bordet. Luca lyfter på locket till en stor gryta.", en: ""}}
+      - {id: L015-c2-02, who: luca,  it: "Ecco! Canederli di Trento!",                sv: "Varsågoda! Canederli från Trento!"}
+      - {id: L015-c2-03, who: felix, it: "Ah! Knödel!",                               sv: "Åh! Knödel!"}
+      - {id: L015-c2-04, who: alice, it: "È tedesco?",                                sv: "Är det tyskt?"}   # Edvard
+      - {id: L015-c2-05, who: felix, it: "Sì, io sono tedesco!",                      sv: "Ja, jag är tysk!"}   # callback to L012-c1-17
+      - {id: L015-c2-06, action: {sv: "Alla skrattar. Luca förklarar: canederli är knödel på italienska, stora klimpar av bröd. Hörnet av Alperna där han kommer ifrån hörde till Österrike-Ungern ända till första världskriget. Sedan blev det italienskt.", en: ""}}
+      - {id: L015-c2-07, who: marta, it: "Ogni anno festeggiamo: ciao, re!",          sv: "Varje år firar vi: hej då, kungen!"}
+      - {id: L015-c2-08, who: alice, it: "E noi, il sei giugno, festeggiamo… un vecchio re!", sv: "Och vi, den sjätte juni, firar… en gammal kung!"}
+      - {id: L015-c2-09, who: luca,  it: "Un re? Davvero?",                           sv: "En kung? På riktigt?"}
+      - {id: L015-c2-10, action: {sv: "Alice berättar om nationaldagen, och om Gustav Vasa som valdes till kung den 6 juni 1523. Italienarna firar att de blev av med sin kung. Svenskarna firar att de fick en.", en: ""}}
+      - {id: L015-c2-11, who: luca,  it: "E il re… ama le pecore?",                   sv: "Och kungen… älskar han får?"}
+      - {id: L015-c2-12, action: {sv: "Ingen vet. Marta dukar fram kaffe och spröda bakverk, formade som snäckor.", en: ""}}
+      - {id: L015-c2-13, who: marta, it: "Un caffè e una sfogliatella di Napoli!",    sv: "En kaffe och en sfogliatella från Neapel!"}
+      - {id: L015-c2-14, who: alice, it: "Poi festeggiamo mio fratello: è studente!", sv: "Sedan firar vi min bror: han tar studenten!"}
+      - {id: L015-c2-15, who: luca,  it: "Anche io sono studente! Dov'è la mia festa?", sv: "Jag är också student! Var är min fest?"}
+      - {id: L015-c2-16, action: {sv: "Alice skrattar och visar en bild på vita mössor och ett lastbilsflak fullt av björkris.", en: ""}}
+      - {id: L015-c2-17, who: marta, it: "Ah! Vorrei incontrare tuo fratello!",       sv: "Åh! Jag skulle vilja träffa din bror!"}
+      - {id: L015-c2-18, who: luca,  it: "E io vorrei incontrare le pecore!",         sv: "Och jag skulle vilja träffa fåren!"}
+      - {id: L015-c2-19, action: {sv: "Marta blir orolig. Nationaldagen, studenten… hinner Alice verkligen med Gotland?", en: ""}}
+      - {id: L015-c2-20, who: marta, it: "Alice, tra una settimana andiamo a Gotland!", sv: "Alice, om en vecka åker vi till Gotland!"}   # Edvard
+      - {id: L015-c2-21, who: marta, it: "Luca vuole parlare un po' con le pecore svedesi.", sv: "Luca vill prata lite med de svenska fåren."}   # Edvard
+      - {id: L015-c2-22, who: marta, it: "E io vorrei vedere la vecchia città di Visby…", sv: "Och jag skulle vilja se den gamla staden Visby…"}   # Edvard
+      - {id: L015-c2-23, who: marta, it: "…e la natura di Gotland. Vieni con noi?",   sv: "…och Gotlands natur. Följer du med oss?"}   # Edvard (Vorresti andare anche tu?)
+      - {id: L015-c2-25, who: alice, it: "Con piacere! Vorrei davvero viaggiare con te e Luca!", sv: "Gärna! Jag vill verkligen resa med dig och Luca!"}   # Edvard (Sarebbe un piacere! … andare con te e Luca)
+      - {id: L015-c2-26, action: {sv: "Luca höjer kaffekoppen.", en: ""}}
+      - {id: L015-c2-27, who: luca,  it: "Ciao, re! E ciao, pecore!",                 sv: "Hej då, kungen! Och hej, fåren!"}
+
+exercises:
+  - id: L015-e01
+    after: L015-c1
+    type: choice
+    et: 15
+    prompt: {sv: "Varför skriver Marta ett brev till Alice?", en: ""}
+    options:
+      - {it: "Perché Alice studia italiano.", correct: true}
+      - {it: "Perché Alice ama Napoli.", approved: false, feedback: {sv: "Det är Marta som älskar Neapel: *io amo Napoli*.", en: ""}}
+      - {it: "Perché Luca ama le pecore.", approved: false, feedback: {sv: "Det gör han, men det är inte skälet. *Perché studi italiano* = för att du pluggar italienska.", en: ""}}
+
+  - id: L015-e02
+    after: L015-c1
+    type: gap
+    et: 15
+    it: "Noi ___ la Svezia!"
+    context: {sv: "Vi älskar Sverige!", en: ""}
+    options:
+      - {it: "amiamo", correct: true}
+      - {it: "amo", approved: false, feedback: {sv: "*Amo* = jag älskar. Vi = *-iamo*: *amiamo*.", en: ""}, notes: [n-noi-amo]}
+      - {it: "ama", approved: false, feedback: {sv: "*Ama* = han/hon älskar. Vi = *-iamo*: *amiamo*.", en: ""}, notes: [n-noi-amo]}
+
+  - id: L015-e03
+    after: L015-c1
+    type: gap
+    et: 15
+    it: "Ci ___ il due giugno!"
+    context: {sv: "Vi ses den andra juni!", en: ""}
+    options:
+      - {it: "vediamo", correct: true}
+      - {it: "vedo", approved: false, feedback: {sv: "*Vedo* = jag ser. Vi ses = *ci vediamo*.", en: ""}, notes: [n-noi-amo]}
+      - {it: "vedi", approved: false, feedback: {sv: "*Vedi* = du ser. Vi ses = *ci vediamo*.", en: ""}, notes: [n-noi-amo]}
+
+  - id: L015-e04
+    after: L015-c1
+    type: translate
+    et: 20
+    sv: "Kära Marta, tack så mycket!"
+    it: "Cara Marta, grazie mille!"
+    common_errors:
+      - {it: "Caro Marta, grazie mille!", feedback: {sv: "*Caro* till en man, *cara* till en kvinna: *cara Marta*.", en: ""}}
+
+  - id: L015-e05
+    after: L015-c1
+    type: translate
+    et: 20
+    sv: "Vill du fira med mig?"
+    it: "Vuoi festeggiare con me?"
+    accept: ["Tu vuoi festeggiare con me?"]
+
+  - id: L015-e06
+    after: L015-c2
+    type: gap
+    et: 15
+    it: "___ anno festeggiamo la Repubblica."
+    context: {sv: "Varje år firar vi republiken.", en: ""}
+    options:
+      - {it: "Ogni", correct: true}
+      - {it: "Anche", approved: false, feedback: {sv: "*Anche* = också. Varje = *ogni*.", en: ""}}
+      - {it: "Quando", approved: false, feedback: {sv: "*Quando* = när. Varje = *ogni*.", en: ""}}
+
+  - id: L015-e07
+    after: L015-c2
+    type: choice
+    et: 15
+    prompt: {sv: "Vad firar Alice den 6 juni?", en: ""}
+    options:
+      - {it: "Un vecchio re.", correct: true}
+      - {it: "La Repubblica.", approved: false, feedback: {sv: "Republiken firar Marta och Luca, den 2 juni. Sverige firar en gammal kung: *un vecchio re*.", en: ""}}
+      - {it: "Una vecchia città.", approved: false, feedback: {sv: "*Una vecchia città* = en gammal stad. En gammal kung = *un vecchio re*.", en: ""}}
+
+  - id: L015-e08
+    after: L015-c2
+    type: choice
+    et: 15
+    prompt: {sv: "Alice säger att hennes bror är student. Det är du också. Vad säger du?", en: ""}
+    options:
+      - {it: "Anche io sono studente!", correct: true}
+      - {it: "Anche io sei studente!", approved: false, feedback: {sv: "*Sei* = du är. Jag är = *sono*.", en: ""}}
+      - {it: "Anche tu sei studente!", approved: false, feedback: {sv: "*Anche tu* = du också. Jag också = *anche io*.", en: ""}}
+
+  - id: L015-e09
+    after: L015-c2
+    type: translate
+    et: 25
+    sv: "Jag skulle vilja träffa din bror."
+    it: "Vorrei incontrare tuo fratello."
+    accept: ["Io vorrei incontrare tuo fratello."]
+    common_errors:
+      - {it: "Vorrei incontrare il tuo fratello.", result: hard, feedback: {sv: "Ingen artikel här: *mio fratello*, *tuo fratello*. Så är det med familjen, precis som *mio nonno*.", en: ""}}
+
+  - id: L015-e10
+    after: L015-c2
+    type: dictation
+    et: 20
+    line: L015-c2-18          # "E io vorrei incontrare le pecore!"
+
+  - id: L015-e11
+    after: L015-c2
+    type: speak
+    et: 20
+    sv: "Säg till en vän att du verkligen vill resa med henne."
+    it: "Vorrei davvero viaggiare con te!"
+
+dessert: d-studente

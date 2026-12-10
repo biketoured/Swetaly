@@ -111,3 +111,12 @@ facts:
     licenseStatus: own-text
     sv: "Gotlands bagge är ett av Sveriges äldsta motiv. Den finns på ett sigill som är känt från 1280, och kanske är ännu äldre, med en latinsk text om att gutarna tecknar sig med Kristus i lammets tecken. Tanken är Guds lamm, men djuret har horn: det är en bagge. På en version från 1884 var det faktiskt ett lamm i stället. Den 15 maj 1936 fick Gotland sitt vapen: en silvervit bagge på blå botten, som håller ett rött standar på en stav med ett kors. Flaggan är vapnet i form av en flagga. Luca säger *una pecora*, men en bagge heter *un montone* på italienska. Det får han nog höra av sin *nonno*."
     en: ""
+
+  - id: d-studente
+    lesson: L015
+    status: draft
+    title: {sv: "Vad är en student?", en: ""}
+    source: "Edvard's idea (L015, 2026-12-10), corrected. Wiktionary, 'studente' (search snippet, 2026-12-10): from Latin studentem; studens = present participle of studeo. Suffix rule -are → -ante, -ere → -ente (cantare → cantante, credere → credente): search snippets, 2026-12-10. Not yet checked against a source: Swedish student from Latin (SAOB), potente from potere/potens, amante."
+    licenseStatus: own-text
+    sv: "Svenskans student och italienskans *studente* är släkt. Båda kommer från latinets studens: någon som studerar. På italienska kan många verb bli en person eller en egenskap på samma sätt. Av *potere*, att kunna, blir det *potente*: mäktig, någon som kan och har makt. Verben på *-are* får i stället *-ante*: *cantare*, att sjunga, blir *cantante*, sångare, och *amare* blir *amante*, älskare. Men då borde det väl heta *studiante*? Nej, för *studente* är äldre än så: på latin hette verbet studere. Så för Luca är en *studente* någon som pluggar. Att fira studenten när man har slutat plugga tycker han är mycket märkligt."
+    en: ""

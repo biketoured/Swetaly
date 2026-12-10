@@ -231,7 +231,7 @@ words:
   - {id: w-non,       it: "non",       pos: adverb,  forms: ["non"],       sv: "inte",                    en: ""}
   - {id: w-italiano,  it: "italiano",  pos: adj,     forms: ["italiano", "italiana"], sv: "italiensk; italienare; italienska (språket)", en: ""}
   - {id: w-vero,      it: "vero",      pos: adj,     forms: ["vero"],      sv: "sann; …, eller hur?",     en: ""}
-  - {id: w-svedese,   it: "svedese",   pos: adj,     forms: ["svedese"],   sv: "svensk",                  en: ""}
+  - {id: w-svedese,   it: "svedese",   pos: adj,     forms: ["svedese", "svedesi"],   sv: "svensk",                  en: ""}
   - {id: w-piacere,   it: "piacere",   pos: phrase,  forms: ["piacere"],   sv: "trevligt (att träffas)",  en: ""}
   - {id: w-io,        it: "io",        pos: pronoun, forms: ["io"],        sv: "jag",                     en: ""}
   - {id: w-qui,       it: "qui",       pos: adverb,  forms: ["qui"],       sv: "här",                     en: ""}
@@ -388,7 +388,7 @@ words:
   - id: w-avere
     it: "avere"
     pos: verb
-    forms: ["ho", "hai", "ha", "abbiamo", "avete", "hanno"]
+    forms: ["avere", "ho", "hai", "ha", "abbiamo", "avete", "hanno"]
     sv: "att ha"
     en: ""
     # L005 teaches the singular (ho, hai, ha); the plural comes with g-essere-avere-pl.
@@ -789,3 +789,41 @@ words:
   - {id: w-amico,        it: "l'amico",        pos: noun, gender: m, forms: ["amico", "amica"], sv: "vännen, kompisen (*un amico* = en vän)", en: ""}   # L014 new word (Edvard's line c2-03)
   - {id: w-che,          it: "che",            pos: conj,   forms: ["che"], sv: "att (*la cosa è che…* = grejen är att…); vad (*che strano*! = vad konstigt!)", en: ""}   # L014 new word (Edvard's lines c1-12, c2-12)
   - {id: w-strano,       it: "strano",         pos: adj,  forms: ["strano", "strana"], sv: "konstig, märklig (*che strano*! = vad konstigt!)", en: ""}   # L014 side word (Edvard)
+
+  # L015 (2026-12-10, Claude, from Edvard's brief: the letter and the dinner for la Festa della Repubblica)
+  - {id: w-festeggiare,  it: "festeggiare",    pos: verb,   conj: are, sv: "att fira (*festeggiamo* = vi firar)", en: ""}
+  - {id: w-amare,        it: "amare",          pos: verb,   conj: are, sv: "att älska (*amo* = jag älskar, *ama* = han/hon älskar)", en: ""}
+  - {id: w-incontrare,   it: "incontrare",     pos: verb,   conj: are, sv: "att träffa, att möta", en: ""}
+  - {id: w-ci-vediamo,   it: "ci vediamo!",    pos: phrase, forms: ["ci vediamo"], sv: "vi ses! (ordagrant: vi ser oss)", en: ""}
+  - {id: w-ogni,         it: "ogni",           pos: adj,    forms: ["ogni"], sv: "varje (*ogni anno* = varje år)", en: ""}
+  - {id: w-caro,         it: "caro",           pos: adj,    forms: ["caro", "cara"], sv: "kär, i brev (*caro Luca*, *cara Alice* = kära Alice)", en: ""}
+  - {id: w-lettera,      it: "la lettera",     pos: noun, gender: f, forms: ["lettera"], sv: "brevet", en: ""}
+  - id: w-noi
+    it: "noi"
+    pos: pronoun
+    forms: ["noi"]
+    sv: "vi"
+    en: ""
+    notes:
+      - id: n-noi-amo
+        type: contrast
+        misleads: []
+        # Edvard's note (L015, 2026-12-10), verbatim; only the *...* marks added (content model P7).
+        sv: "Alla verb som utförs av \"vi\" i nutid slutar på *-amo*. Samtidigt betyder *amo* jag älskar. Italienare älskar att vara och göra saker tillsammans. För att minnas verbens vi-form är *-amo* en bergsäker minnesregel, precis som *-o* för jag-form och *-i* för du-form. Det ska vi minnas! *Lo ricordiamo*!"
+        en: ""
+  - {id: w-giugno,       it: "giugno",         pos: noun, gender: m, forms: ["giugno"], sv: "juni (*il due giugno* = den andra juni)", en: ""}
+  - {id: w-fratello,     it: "il fratello",    pos: noun, gender: m, forms: ["fratello"], sv: "brodern (*mio fratello* = min bror)", en: ""}
+  - {id: w-citta,        it: "la città",       pos: noun, gender: f, forms: ["città"], sv: "staden", en: ""}
+  - {id: w-vecchio,      it: "vecchio",        pos: adj,    forms: ["vecchio", "vecchia"], sv: "gammal (*un vecchio re* = en gammal kung)", en: ""}
+  - {id: w-volere,       it: "volere",         pos: verb,   forms: ["vuoi", "vuole"], sv: "att vilja (*vuoi* = du vill, *vuole* = han/hon vill)", en: ""}   # irregular; the grammar point is g-volere-potere
+  - {id: w-te,           it: "te",             pos: pronoun, forms: ["te"], sv: "dig (efter preposition: *con te* = med dig)", en: ""}
+  - {id: w-davvero,      it: "davvero",        pos: adverb, forms: ["davvero"], sv: "verkligen; på riktigt? (*davvero*?)", en: ""}
+  - {id: w-festa,        it: "la festa",       pos: noun, gender: f, forms: ["festa"], sv: "festen", en: ""}   # cognate
+  - {id: w-natura,       it: "la natura",      pos: noun, gender: f, forms: ["natura"], sv: "naturen", en: ""}   # cognate
+  - {id: w-repubblica,   it: "la repubblica",  pos: noun, gender: f, forms: ["repubblica"], sv: "republiken", en: ""}   # cognate
+  - {id: w-studente,     it: "lo studente",    pos: noun, gender: m, forms: ["studente", "studentessa"], sv: "studenten, den som pluggar (*una studentessa* om det är en kvinna)", en: ""}   # cognate
+  - {id: w-film,         it: "il film",        pos: noun, gender: m, forms: ["film"], sv: "filmen", en: ""}   # cognate
+  - {id: w-re,           it: "il re",          pos: noun, gender: m, forms: ["re"], sv: "kungen", en: ""}   # side word (Edvard)
+  - {id: w-abbraccio,    it: "l'abbraccio",    pos: noun, gender: m, forms: ["abbraccio"], sv: "kramen (*un abbraccio* = kram, sist i ett brev)", en: ""}   # side word
+  - {id: w-canederli,    it: "i canederli",    pos: noun, gender: m, forms: ["canederli"], sv: "bröd-knödel från Trentino", en: ""}   # side word (Edvard: dishes)
+  - {id: w-sfogliatella, it: "la sfogliatella", pos: noun, gender: f, forms: ["sfogliatella"], sv: "ett krispigt bakverk från Neapel, fyllt med ricotta", en: ""}   # side word (Edvard: dishes)
