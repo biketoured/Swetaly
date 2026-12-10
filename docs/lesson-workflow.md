@@ -45,7 +45,7 @@ Runs on every draft and prints **block / warn / report**:
 - no word used before the lesson that teaches it (except cognates, names, ≤ 3 glossed side words);
 - coverage, story length and line length for the lesson's block;
 - at most 1 new grammar point;
-- an **"owed words" list**: earlier words that still need reuse in a story soon.
+- an **"owed words" list**: earlier words that should reappear in 2 of the next 7 lessons (was 5), each with the lesson it is due by, and an **"owed-soon" list**: the ones due within the next 4 lessons. Claude shows Edvard the owed-soon list before each lesson. **Owed words are never forced into a story** (Edvard, 2026-12-10: "Let's not force words to be in the story. IT REMOVES the AUTHENTICITY of the stories nad a smart user can see the algorithm instead of an actual story."): a word comes back only where the story calls for it; otherwise the recycling warn is kept and the dojo carries the word.
 
 **How it fails:** a broken file or unknown ID stops it with the file and line named. A **block** means the lesson can't be marked done; a **warn** must be answered in the log ("kept because …"). It catches unknown words and misspellings, **not** gender or agreement errors: the native check still has to.
 

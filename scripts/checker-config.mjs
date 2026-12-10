@@ -28,8 +28,11 @@ export const CONFIG = {
   grammarNewBlock: 3,           //                                 block at 3
   specialsWarn: 2,              // more than 1 new special → warn
   pronunciationWarn: 2,         // more than 1 new pronunciation point → warn
-  recycleWindow: 5,             // each new word should reappear in the story of …
-  recycleMinLessons: 2,         // … at least 2 of the next 5 lessons
+  recycleWindow: 7,             // each new word should reappear in the story of …
+  recycleMinLessons: 2,         // … at least 2 of the next 7 lessons (was 5; Edvard, 2026-12-10: "Let's not force words to be in the story.
+                                // IT REMOVES the AUTHENTICITY of the stories ... Raise the use-within x lessons by two").
+                                // Counts written lessons; no filler (E) lesson is written yet, so today that means core lessons.
+  owedSoonLessons: 4,           // before each lesson, list the owed words due within the next 4 lessons (Edvard, 2026-12-10)
   neverReusedWindow: 20,        // a new word unseen in the next 20 lessons → warn
   lightSpeakingUpTo: 6,         // lessons 1–6 (was 1–5 before the 2026-12-08 renumbering: the same five core lessons L001–L003, L005, L006): speak items are listen-and-repeat (mode: repeat), not FSRS reviews (fsrs: false) (Edvard, 2026-12-06)
   grammarWordPos: ['article', 'prep', 'pronoun', 'conj'],  // never allowed as known_words (content rule 5) …

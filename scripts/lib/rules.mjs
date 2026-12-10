@@ -181,7 +181,19 @@ export function analyse(content) {
   });
   if (owed.length && results.length) {
     const last = results[results.length - 1].id;
-    add('report', last, 'owed-words', `words to reuse in the next lessons: ${owed.map(o => `${o.id} (from ${o.from}, ${o.need} more within ${o.left})`).join('; ')}`);
+    // The lesson a word is due by: the `left`-th unwritten core slot after the last written lesson (fillers are written later).
+    const written = new Set(results.map(r => r.id));
+    const upcoming = (content.curriculum?.lessons ?? [])
+      .filter(s => (s.kind ?? 'core') !== 'filler' && s.id > last && !written.has(s.id)).map(s => s.id);
+    for (const o of owed) o.due = upcoming[o.left - 1] ?? `+${o.left}`;
+    add('report', last, 'owed-words', `words to reuse in the next lessons: ${owed.map(o => `${o.id} (from ${o.from}, ${o.need} more within ${o.left}, by ${o.due})`).join('; ')}`);
+    // Edvard, 2026-12-10: tell him before each lesson which words are due within the next 4 lessons. Never force them into a story.
+    const soon = owed.filter(o => o.left <= CONFIG.owedSoonLessons);
+    if (soon.length) {
+      const byDue = new Map();
+      for (const o of soon) byDue.set(o.due, [...(byDue.get(o.due) ?? []), `${o.id} (from ${o.from}, ${o.need} more)`]);
+      add('report', last, 'owed-soon', `due within the next ${CONFIG.owedSoonLessons} lessons: ${[...byDue].map(([d, ws]) => `by ${d}: ${ws.join(', ')}`).join(' · ')}`);
+    }
   }
 
   // --- *…* marks (content model P7): an odd number of * would show a raw asterisk in the app

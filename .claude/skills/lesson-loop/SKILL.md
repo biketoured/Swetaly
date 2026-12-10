@@ -14,8 +14,8 @@ The process is defined in `docs/lesson-workflow.md`; the curriculum in `docs/cur
 
 ## Step 1: idea
 1. Copy `content/templates/lesson-workfile.md` to `content/drafts/L0NN.md`.
-2. Fill §1 from the curriculum slot (kind, arc, grammar, functions, word budget) and run `npm run check:content -- --no-report` to get the **owed words** (words from the last 5 lessons that must reappear).
-3. Propose ONE simple idea (3 lines): situation, the joke or small twist, which owed words it naturally reuses. In L1–11: stand-alone and light. Narration in Swedish up to L030 (Edvard, 2026-12-09).
+2. Fill §1 from the curriculum slot (kind, arc, grammar, functions, word budget) and run `npm run check:content -- --no-report` to get the **owed words** (words that should reappear in 2 of the 7 lessons after the one that taught them). Copy the **owed-soon** line (words due within the next 4 lessons, by lesson) into §1 and show it to Edvard before the lesson starts (Edvard, 2026-12-10).
+3. Propose ONE simple idea (3 lines): situation, the joke or small twist, which owed words it naturally reuses. **Never force an owed word into a story** (Edvard, 2026-12-10: it "REMOVES the AUTHENTICITY of the stories"); if the story does not call for it, leave it out and keep the warn. In L1–11: stand-alone and light. Narration in Swedish up to L030 (Edvard, 2026-12-09).
 4. Status → `step 2 (waiting for Edvard's wishes)`. Commit. Tell Edvard in 3–5 lines.
 
 ## Step 3: draft
