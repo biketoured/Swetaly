@@ -86,11 +86,10 @@ facts:
     status: draft
     title: {sv: "*Soldi*", en: ""}
     # Edvard's text (L011 §3 Dessert), kept to confirmed facts (his q6 answer: "let's keep ourselves to the confirmed").
-    # Lyric lines checked word for word against sorrisi.com, 2026-12-09: "Volevi solo soldi" occurs twice, and
-    # "Come se avessi avuto soldi" is a whole line (Edvard's draft had a second "soldi"; removed).
-    source: "Lyric: Sorrisi e Canzoni TV, 'Il testo di Soldi di Mahmood', https://www.sorrisi.com/musica/sanremo/il-testo-di-soldi-di-mahmood/ (read 2026-12-09). Credits, Sanremo and Eurovision: Wikipedia 'Soldi', https://en.wikipedia.org/wiki/Soldi (read 2026-12-09): written by Alessandro Mahmoud, Dario Faini (Dardust) and Paolo Alberto Monachetti (Charlie Charles); Island Records, 2019; winner of Sanremo 2019; 2nd at Eurovision 2019. The song is about his father and family: Wikipedia; wiwibloggs (via the story editor, 2026-12-08)."
-    licenseStatus: quote-needs-legal-check   # two lyric lines quoted; check before publishing (todo)
-    sv: "«*Volevi solo soldi, soldi / Come se avessi avuto soldi*» (Du ville bara ha pengar, pengar / Som om jag hade haft pengar). *Soldi* av Mahmood vann Sanremofestivalen 2019 och kom tvåa i Eurovision samma år. Mahmood har berättat att låten handlar om hans pappa och om hur pengar kan förändra en familj. *Volevi* kommer från *volere*, samma verb som *vorrei*. Lyssna på refrängen: nu förstår du *soldi*. Text och musik: Mahmood, Dardust och Charlie Charles (Island Records, 2019)."
+    # The two quoted lyric lines (and the sentence about one of their verbs) were removed 2026-12-11 (Edvard): copyright unchecked.
+    source: "Credits, Sanremo and Eurovision: Wikipedia 'Soldi', https://en.wikipedia.org/wiki/Soldi (read 2026-12-09): written by Alessandro Mahmoud, Dario Faini (Dardust) and Paolo Alberto Monachetti (Charlie Charles); Island Records, 2019; winner of Sanremo 2019; 2nd at Eurovision 2019. The song is about his father and family: Wikipedia; wiwibloggs (via the story editor, 2026-12-08)."
+    licenseStatus: own-text
+    sv: "*Soldi* av Mahmood vann Sanremofestivalen 2019 och kom tvåa i Eurovision samma år. Mahmood har berättat att låten handlar om hans pappa och om hur pengar kan förändra en familj. Lyssna på refrängen: nu förstår du *soldi*. Text och musik: Mahmood, Dardust och Charlie Charles (Island Records, 2019)."
     en: ""
 
   - id: d-erasmus
