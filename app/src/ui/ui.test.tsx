@@ -116,3 +116,133 @@ test('the learner can change a word\'s note, and reset it to the author\'s', asy
   await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Återställ' })); });
   expect((await store.all()).filter(e => e.type === 'note').at(-1)).toMatchObject({ wordId: w.id, text: null });
 });
+
+// ---------- helpers for the tests below (added 2026-12-10, night run) ----------
+const byName = (n: RegExp) => screen.queryAllByRole('button').find(b => n.test(b.textContent ?? '') && !(b as HTMLButtonElement).disabled);
+const click = async (el: Element) => { await act(async () => { fireEvent.click(el); }); };
+type L = Content['lessons'][number];
+
+/** Clicks through a lesson, answering right, until stop() is true. */
+async function drive(lesson: L, stop: () => boolean) {
+  const right = new Set(lesson.exercises.flatMap(e => e.options.filter(o => o.correct).map(o => o.it)));
+  for (let guard = 0; guard < 400 && !stop(); guard++) {
+    const opt = screen.queryAllByRole('button').find(b => b.classList.contains('opt') && !(b as HTMLButtonElement).disabled && right.has(b.textContent ?? ''));
+    if (opt) { await click(opt); continue; }
+    const input = screen.queryByLabelText('Ditt svar') as HTMLInputElement | null;
+    if (input && !input.disabled) {
+      const prompt = document.querySelector('.prompt')?.textContent ?? '';
+      const ex = lesson.exercises.find(e => e.sv === prompt) ?? lesson.exercises.find(e => e.type === 'dictation');
+      fireEvent.change(input, { target: { value: ex?.it ?? 'x' } });
+      await click(byName(/^Kontrollera$/)!);
+      continue;
+    }
+    const b = byName(/^(Börja|Fortsätt|Visa|Bra|Jag sa det)$/);
+    if (!b) throw new Error('stuck at: ' + document.body.textContent?.slice(0, 300));
+    await click(b);
+  }
+}
+const openOptions = () => screen.queryAllByRole('button').filter(b => b.classList.contains('opt') && !(b as HTMLButtonElement).disabled);
+const pass = (store: Store, lessonId: string, ts = Date.now() - 3600_000) =>
+  store.append({ type: 'lesson-finish', lessonId, practice: false, firstTryRight: 10, firstTryChecked: 10, minutes: 8 }, ts);
+
+/** Drives L001 to the first choice/gap exercise that tests a word, and picks a wrong option. */
+async function answerWrong(store: Store) {
+  const lesson = content.lessons[0];
+  await start(store, `#/lesson/${lesson.id}`);
+  const right = new Set(lesson.exercises.flatMap(e => e.options.filter(o => o.correct).map(o => o.it)));
+  const isTarget = () => {
+    const texts = openOptions().map(b => b.textContent ?? '');
+    return lesson.exercises.find(e => (e.type === 'choice' || e.type === 'gap') && e.links.length > 0
+      && e.options.some(o => !o.correct) && e.options.every(o => texts.includes(o.it)));
+  };
+  await drive(lesson, () => !!isTarget());
+  const ex = isTarget()!;
+  const wrong = openOptions().find(b => !right.has(b.textContent ?? '') || b.textContent === ex.options.find(o => !o.correct)!.it)!;
+  await click(wrong);
+  return ex;
+}
+
+test('undo of an answer removes it from the history and shows the exercise again', async () => {
+  const store = memoryStore();
+  const ex = await answerWrong(store);
+  expect(screen.getByText(/Inte riktigt/)).toBeTruthy();
+  await click(byName(/^Ångra svaret$/)!);
+  const evs = await store.all();
+  const answers = evs.filter(e => e.type === 'answer' && e.exerciseId === ex.id);
+  expect(answers.length).toBeGreaterThan(0);
+  for (const a of answers) expect(evs.some(e => e.type === 'undo' && e.target === a.id)).toBe(true);
+  expect(openOptions().length).toBe(ex.options.length);            // the same exercise, ready to answer again
+  const { replay } = await import('../engine/state');
+  for (const id of ex.links) expect(replay(evs, content).words.get(id)?.recognise ?? null).toBeNull();
+});
+
+test('"Jag hade rätt" turns the wrong answer into a right one for FSRS and does not requeue it', async () => {
+  const store = memoryStore();
+  const ex = await answerWrong(store);
+  await click(byName(/^Jag hade rätt$/)!);
+  expect(screen.getByText('Noterat: räknas som rätt.')).toBeTruthy();
+  const evs = await store.all();
+  const a = evs.find(e => e.type === 'answer' && e.exerciseId === ex.id)!;
+  expect(a).toMatchObject({ rating: 1 });
+  expect(evs.some(e => e.type === 'override' && e.target === a.id)).toBe(true);
+  const { replay } = await import('../engine/state');
+  expect(replay(evs, content).words.get(ex.links[0])!.recognise!.lapses).toBe(0);
+  // finish the lesson: the overridden exercise must not come back as "en gång till"
+  let again = false;
+  await drive(content.lessons[0], () => { if (screen.queryByText(/en gång till/)) again = true; return !!screen.queryByText('Klart!'); });
+  expect(again).toBe(false);
+});
+
+test('a replay of a passed lesson is practice: answers are logged but FSRS does not change', async () => {
+  const store = memoryStore();
+  await pass(store, 'L001');
+  await start(store, '#/lesson/L001');
+  expect(screen.getByText(/Det här är övning/)).toBeTruthy();
+  await drive(content.lessons[0], () => !!screen.queryByText('Klart!'));
+  await waitFor(async () => expect((await store.all()).filter(e => e.type === 'lesson-finish').length).toBe(2));
+  const evs = await store.all();
+  const answers = evs.filter(e => e.type === 'answer');
+  expect(answers.length).toBeGreaterThan(0);
+  expect(answers.every(e => e.type === 'answer' && e.practice === true)).toBe(true);
+  const { replay } = await import('../engine/state');
+  expect(replay(evs, content).words.size).toBe(0);
+  expect(screen.getByText(/räknades inte in/)).toBeTruthy();
+  expect(evs.filter(e => e.type === 'lesson-finish').at(-1)).toMatchObject({ practice: true });
+});
+
+test('a known word comes back in the next lesson as a checked production review', async () => {
+  const store = memoryStore();
+  const wid = content.lessons[0].newWords[0];
+  const w = content.words[wid];
+  await store.append({ type: 'answer', wordId: wid, card: 'recognise', rating: 3, source: 'self', where: 'lesson' }, Date.now() - 7200_000);
+  await store.append({ type: 'known', wordId: wid }, Date.now() - 7200_000);
+  await pass(store, 'L001');
+  const L2 = content.lessons[1];
+  await start(store, `#/lesson/${L2.id}`);
+  await drive(L2, () => !!screen.queryByText('Skriv ordet på italienska'));
+  expect(screen.getByText(w.sv)).toBeTruthy();
+  fireEvent.change(screen.getByLabelText('Ditt svar'), { target: { value: w.it } });
+  await click(byName(/^Kontrollera$/)!);
+  expect(screen.getByText(/^✓ Rätt/)).toBeTruthy();
+  const a = (await store.all()).find(e => e.type === 'answer' && e.wordId === wid && e.card === 'produce')!;
+  expect(a).toMatchObject({ source: 'auto', where: 'review', rating: 3, practice: false });
+});
+
+test('a backup can be imported through Settings; importing it again adds nothing; a foreign file is refused', async () => {
+  const { makeBackup } = await import('../storage/backup');
+  const other = memoryStore();
+  await other.append({ type: 'known', wordId: content.lessons[0].newWords[0] }, 1000);
+  await other.append({ type: 'note', wordId: content.lessons[0].newWords[0], text: 'från backupen' }, 2000);
+  const text = JSON.stringify(await makeBackup(other, content.version));
+  const store = memoryStore();
+  await start(store, '#/settings');
+  const input = document.querySelector('input[type=file]') as HTMLInputElement;
+  const file = new File([text], 'hippolangus-backup.txt', { type: 'text/plain' });
+  await act(async () => { fireEvent.change(input, { target: { files: [file] } }); });
+  expect(await screen.findByText('Inläst: 2 nya av 2 händelser. Inget togs bort.')).toBeTruthy();
+  expect((await store.all()).map(e => e.type)).toEqual(['known', 'note']);
+  await act(async () => { fireEvent.change(input, { target: { files: [file] } }); });
+  expect(await screen.findByText('Inläst: 0 nya av 2 händelser. Inget togs bort.')).toBeTruthy();
+  await act(async () => { fireEvent.change(input, { target: { files: [new File(['{"format":"x"}'], 'x.txt')] } }); });
+  expect(await screen.findByText('Filen är inte en Hippolangus-backup.')).toBeTruthy();
+});

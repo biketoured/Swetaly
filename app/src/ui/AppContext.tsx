@@ -64,6 +64,8 @@ export function AppProvider({ children, content: givenContent, store: givenStore
   const [events, setEvents] = useState<AppEvent[]>([]);
   const [settings, setSettingsState] = useState<Settings>(DEFAULT_SETTINGS);
   const [error, setError] = useState<string | null>(null);
+  // Screens must not render before the log is read: some (LessonRunner's practice flag) decide once, on mount.
+  const [ready, setReady] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
@@ -79,7 +81,7 @@ export function AppProvider({ children, content: givenContent, store: givenStore
         if (cancelled) return;
         const merged = { ...DEFAULT_SETTINGS, ...(st ?? {}) };
         applySettings(merged);
-        setContent(c); setStore(s); setEvents(evs); setSettingsState(merged);
+        setContent(c); setStore(s); setEvents(evs); setSettingsState(merged); setReady(true);
       } catch (e) {
         if (!cancelled) setError(e instanceof Error ? e.message : String(e));
       }
@@ -112,7 +114,7 @@ export function AppProvider({ children, content: givenContent, store: givenStore
   }, [store]);
 
   if (error) return <main><h1>Hippolangus</h1><div className="warnbox" role="alert">{i18n.t('app.loadError', { error })}</div></main>;
-  if (!content || !store) return <main><p className="muted">{i18n.t('app.loading')}</p></main>;
+  if (!content || !store || !ready) return <main><p className="muted">{i18n.t('app.loading')}</p></main>;
 
   return (
     <AppCtx.Provider value={{ content, store, memoryOnly, events, state, settings, log, setSettings, reload, now }}>

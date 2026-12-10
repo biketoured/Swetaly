@@ -69,6 +69,13 @@
   - `docs/content-model.md`.
   - Tests: 27 app (including a whole lesson driven by clicks) + 27 content-tool, all pass; `tsc` clean.
   - Headless Edge smoke test (`.scratch/drive-app.mjs`, not committed): L001 played, the 60% rule held, progress survived a reload, the service worker was active, no overflow at 320 px with 200% text, no JS errors.
+- **2026-12-10 night run, commits e839baa and the next one (bug review + screen tests):**
+  - Fixed: the dojo showed a just-failed word again before other due words (now: learning cards due now → reviews, lowest recall first → learning cards inside the 20-minute learn-ahead window).
+  - Fixed: event ids sorted wrongly after 36 events in the same millisecond (counter now zero-padded).
+  - Fixed: the app could draw a screen before the saved history was read. Only the test setup hit this, but the lesson screen decides "practice or not" once, on opening, so the app now waits for the history before drawing anything.
+  - New screen tests: undo of an answer, "Jag hade rätt", a practice replay of a passed lesson (no FSRS change), a production review of a känt word, and importing a backup through Settings (again: nothing added; a foreign file: refused).
+  - Tests: 34 app + 27 content-tool, all pass; `tsc` clean; licences OK; `vite build` OK; Edge smoke test as before, no JS errors.
+  - Checked and found fine: override and undo flows, practice flags, the finish guard, the requeue order, the word screen, Settings import.
 - **NEXT (not started; each needs Edvard or real content):**
   - test on the phone over USB (Edvard);
   - P1 `tables` for irregular verbs (Lesson Builder, native-checked);
