@@ -17,7 +17,7 @@ _Last updated: 2026-12-10_
 - **L011 "Cento euro" (was L008) is done** (2026-12-09): q3–q7 applied (commit f9606e4); dessert d-soldi-mahmood; 92 words, 0 block, 11 warn.
 - **L012 "Vado in Italia!" is done** (2026-12-09, commit 15a78ca). Alice = students arc; Luca = L001's Luca; Teresa = his nonna (mormor), 86, Trento, big suitcase.
 - **L014 "Una pecora con la bandiera!" is done** (2026-12-10, Edvard). YAML status: draft until his native check. Checker 0 block, 11 warn (kept: the 15-word cap). Ends on his cliffhanger: Alice finds a letter.
-- **L015 at step 1** (2026-12-10): work file content/drafts/L015.md; grammar g-are-pl; q0 open: who sent the letter (A Teresa, recommended; B the university in Trento; C his idea). Rotation: peter, saga.
+- **L015 "Cara Alice!" at step 4** (2026-12-10): c1 the letter from Marta and Luca, c2 the Festa della Repubblica dinner. 7 reviews merged; **six questions open in content/drafts/L015.md §5** (q1 the *-amo* note; q2 L014 "Slutet av maj"; q3 incontrare/conoscere; q4 the Naples king joke; q5 length; q6 curriculum functions). Checker 0 block, 13 warn, 177 words. Grammar slots moved one core slot later from L015 on (Edvard).
 - **Curriculum (2026-12-07):** L011 became a core lesson (the meeting), so 71 core + 29 filler; L009 is the road to Verona.
 - **Procedure decisions updated 2026-12-08:** `proposals/procedure-decisions-2026-12-08.md` (D1 closed by the one-sitting test; D1′ = write L011 before or after testing L003–L009; D2–D9 with fresh facts). Waiting for Edvard's `Svar:` lines.
 - **Clean-ups done 2026-12-08:** `scripts/lib/roles.mjs` is the one role-label list (build-pages.mjs uses it; review pages identical apart from timestamps; tests 18/18); v1-scope Go/stop rewritten for the one-sitting test.
