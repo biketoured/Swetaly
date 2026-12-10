@@ -2,13 +2,13 @@
 id: g-prep-di-a-in
 level: A1
 title:
-  sv: "Di, a, in: varifrån, var och vart"
+  sv: "*Di*, *a*, *in*: varifrån, var och vart"
   en: ""
 
 blocks:
   - id: g-prep-di-a-in-rule
     type: rule
-    sv: "Tre små ord säger var du hör hemma. Di betyder från: sono di Napoli, jag är från Neapel. A står före en stad: abito a Linköping, vado a Trento. In står före ett land: vado in Italia. Och a och in betyder både i och till: italienskan bryr sig inte om du står still eller är på väg."
+    sv: "Tre små ord säger var du hör hemma. *Di* betyder från: *sono di Napoli*, jag är från Neapel. *A* står före en stad: *abito a Linköping*, *vado a Trento*. *In* står före ett land: *vado in Italia*. Och *a* och *in* betyder både i och till: italienskan bryr sig inte om du står still eller är på väg."
     en: ""
 
   - id: g-prep-di-a-in-table
@@ -21,10 +21,10 @@ blocks:
   - id: n-di-a-in
     type: contrast
     misleads: [sv]
-    sv: "Svenskan skiljer på i och till: jag bor i Linköping, jag åker till Italien. Engelskan gör likadant (in, to). Italienskan bryr sig mindre om rörelsen och mer om platsen: en stad får a, ett land får in. Minnesregel: a är kortare än in, och en stad är mindre än ett land. Och varifrån du är säger du med di bara om staden; om landet säger du sono svedese, inte sono di Svezia. Två saker i lektionen följer inte regeln, och det är meningen: vado a studiare (a före ett verb: jag ska plugga) och in montagna (ett fast uttryck: i bergen, till bergen). Mer om dem senare."
+    sv: "Svenskan skiljer på i och till: jag bor i Linköping, jag åker till Italien. Engelskan gör likadant (in, to). Italienskan bryr sig mindre om rörelsen och mer om platsen: en stad får *a*, ett land får *in*. Minnesregel: *a* är kortare än *in*, och en stad är mindre än ett land. Och varifrån du är säger du med *di* bara om staden; om landet säger du *sono svedese*, inte *sono di Svezia*. Två saker i lektionen följer inte regeln, och det är meningen: *vado a studiare* (*a* före ett verb: jag ska plugga) och *in montagna* (ett fast uttryck: i bergen, till bergen). Mer om dem senare."
     en: ""
     more:
-      sv: "Regioner och stora öar tar också in: in Toscana, in Sicilia. Små öar tar a: a Capri."
+      sv: "Regioner och stora öar tar också *in*: *in Toscana*, *in Sicilia*. Små öar tar *a*: *a Capri*."
       examples: []
 
   # Verb grid and note for L012 (Edvard, 2026-12-09: "Andare and Essere in present tense for I, you, he/she and we only")
@@ -46,7 +46,7 @@ blocks:
     type: contrast
     misleads: []
     # Edvard's note (L012 q-answers, 2026-12-09), verbatim. Teacher check: true for the present indicative (sono, ho, vado; sei, hai, vai).
-    sv: "Verb i nutid som \"jag\" genomför slutar alltid på -o på italienska! Verb i nutid slutar på i om du genomför dem."
+    sv: "Verb i nutid som \"jag\" genomför slutar alltid på *-o* på italienska! Verb i nutid slutar på *i* om du genomför dem."
     en: ""
 
   - id: n-a-isola
@@ -55,5 +55,5 @@ blocks:
     # L014 (reviews 2026-12-09: Linnea, teacher). Teacher: "a Gotland" is attested (Internazionale); the rule small
     # island = a, large Italian island = in is the textbook rule (Mondadori). Foreign islands taking "a" is the
     # teacher's intuition: needs native check.
-    sv: "Andiamo a Gotland: en ö tar ofta a, precis som en stad. A Gotland, a Capri. Men de stora italienska öarna tar in, som regioner: in Sicilia, in Sardegna."
+    sv: "*Andiamo a Gotland*: en ö tar ofta *a*, precis som en stad. *A Gotland*, *a Capri*. Men de stora italienska öarna tar *in*, som regioner: *in Sicilia*, *in Sardegna*."
     en: ""

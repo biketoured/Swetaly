@@ -85,8 +85,8 @@ exercises:
     prompt: {sv: "Någon frågar om allt är bra. Det är det inte: motorcykeln har gått sönder. Vad svarar du?", en: ""}
     options:
       - {it: "No, non è tutto bene.", correct: true}
-      - {it: "Sì, tutto bene.", approved: false, feedback: {sv: "Sì, tutto bene = ja, allt är bra. Men motorcykeln har gått sönder!", en: ""}}
-      - {it: "Mi scusi, tutto bene.", approved: false, feedback: {sv: "Mi scusi = förlåt. Allt är inte bra = non è tutto bene.", en: ""}}
+      - {it: "Sì, tutto bene.", approved: false, feedback: {sv: "*Sì, tutto bene* = ja, allt är bra. Men motorcykeln har gått sönder!", en: ""}}
+      - {it: "Mi scusi, tutto bene.", approved: false, feedback: {sv: "*Mi scusi* = förlåt. Allt är inte bra = *non è tutto bene*.", en: ""}}
 
   - id: L011-e02
     after: L011-c1
@@ -96,8 +96,8 @@ exercises:
     context: {sv: "Vandraren säger vad han heter.", en: ""}
     options:
       - {it: "sono", correct: true}
-      - {it: "sei", approved: false, feedback: {sv: "Sei = du är (och sex!). Jag är = io sono.", en: ""}, notes: [n-numeri]}
-      - {it: "è", approved: false, feedback: {sv: "È = han/hon är. Jag är = io sono.", en: ""}}
+      - {it: "sei", approved: false, feedback: {sv: "*Sei* = du är (och sex!). Jag är = *io sono*.", en: ""}, notes: [n-numeri]}
+      - {it: "è", approved: false, feedback: {sv: "*È* = han/hon är. Jag är = *io sono*.", en: ""}}
 
   - id: L011-e03
     after: L011-c1
@@ -114,8 +114,8 @@ exercises:
     prompt: {sv: "Vattnet kostar tre euro, frallorna fem. Vad säger kassörskan?", en: ""}
     options:
       - {it: "In tutto otto euro.", correct: true}
-      - {it: "In tutto sette euro.", approved: false, feedback: {sv: "Sette = sju. Tre più cinque = otto (åtta).", en: ""}, notes: [n-numeri]}
-      - {it: "In tutto sei euro.", approved: false, feedback: {sv: "Sei = sex. Tre più cinque = otto (åtta).", en: ""}, notes: [n-numeri]}
+      - {it: "In tutto sette euro.", approved: false, feedback: {sv: "*Sette* = sju. *Tre più cinque* = *otto* (åtta).", en: ""}, notes: [n-numeri]}
+      - {it: "In tutto sei euro.", approved: false, feedback: {sv: "*Sei* = sex. *Tre più cinque* = *otto* (åtta).", en: ""}, notes: [n-numeri]}
 
   - id: L011-e05
     after: L011-c2
@@ -125,8 +125,8 @@ exercises:
     context: {sv: "Fem euro, och sedan två.", en: ""}
     options:
       - {it: "poi", correct: true}
-      - {it: "più", approved: false, feedback: {sv: "Più = plus, mer. Sedan = poi.", en: ""}, notes: [n-piu-meno]}
-      - {it: "così", approved: false, feedback: {sv: "Così = så, så här. Sedan = poi.", en: ""}}
+      - {it: "più", approved: false, feedback: {sv: "*Più* = plus, mer. Sedan = *poi*.", en: ""}, notes: [n-piu-meno]}
+      - {it: "così", approved: false, feedback: {sv: "*Così* = så, så här. Sedan = *poi*.", en: ""}}
 
   - id: L011-e06
     after: L011-c2
@@ -135,8 +135,8 @@ exercises:
     prompt: {sv: "Frallan kostar sex euro och femtio. Vad säger kassörskan?", en: ""}
     options:
       - {it: "Sei euro e cinquanta.", correct: true}
-      - {it: "Sei euro e cinque.", approved: false, feedback: {sv: "Cinque = fem. Femtio = cinquanta.", en: ""}}
-      - {it: "Sette euro e cinquanta.", approved: false, feedback: {sv: "Sette = sju. Sex = sei.", en: ""}, notes: [n-numeri]}
+      - {it: "Sei euro e cinque.", approved: false, feedback: {sv: "*Cinque* = fem. Femtio = *cinquanta*.", en: ""}}
+      - {it: "Sette euro e cinquanta.", approved: false, feedback: {sv: "*Sette* = sju. Sex = *sei*.", en: ""}, notes: [n-numeri]}
 
   - id: L011-e07
     after: L011-c2
@@ -146,8 +146,8 @@ exercises:
     it: "In tutto otto euro e cinquanta."
     accept: ["In tutto otto e cinquanta.", "In tutto, otto euro e cinquanta.", "In tutto sono otto euro e cinquanta.", "In tutto fanno otto euro e cinquanta."]   # teacher
     common_errors:
-      - {it: "In tutto otto euri e cinquanta.", feedback: {sv: "Euro böjs inte: un euro, otto euro.", en: ""}}
-      - {it: "In tutto otto euro e cinque.", feedback: {sv: "Cinque = fem. Femtio = cinquanta.", en: ""}}
+      - {it: "In tutto otto euri e cinquanta.", feedback: {sv: "*Euro* böjs inte: *un euro*, *otto euro*.", en: ""}}
+      - {it: "In tutto otto euro e cinque.", feedback: {sv: "*Cinque* = fem. Femtio = *cinquanta*.", en: ""}}
 
   - id: L011-e08
     after: L011-c2
@@ -156,8 +156,8 @@ exercises:
     prompt: {sv: "Du råkar knuffa till en äldre dam i kön. Vad säger du?", en: ""}
     options:
       - {it: "Mi scusi!", correct: true}
-      - {it: "Va bene così!", approved: false, feedback: {sv: "Va bene così = det är bra så. Förlåt = mi scusi.", en: ""}}
-      - {it: "Basta così!", approved: false, feedback: {sv: "Basta così = det räcker så. Förlåt = mi scusi.", en: ""}}
+      - {it: "Va bene così!", approved: false, feedback: {sv: "*Va bene così* = det är bra så. Förlåt = *mi scusi*.", en: ""}}
+      - {it: "Basta così!", approved: false, feedback: {sv: "*Basta così* = det räcker så. Förlåt = *mi scusi*.", en: ""}}
 
   - id: L011-e09
     after: L011-c2

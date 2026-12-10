@@ -92,8 +92,8 @@ exercises:
     prompt: {sv: "Din vän frågar vems gaffeln är. Det är hans. Vad svarar du?", en: ""}
     options:
       - {it: "La forchetta è tua!", correct: true}
-      - {it: "La forchetta è mia!", approved: false, feedback: {sv: "Mia = min. Din = tua.", en: ""}}
-      - {it: "La forchetta è tuo!", approved: false, feedback: {sv: "La forchetta är feminint, så det blir tua. Tuo hör till il-ord: il pane è tuo.", en: ""}, notes: [n-poss-thing]}
+      - {it: "La forchetta è mia!", approved: false, feedback: {sv: "*Mia* = min. Din = *tua*.", en: ""}}
+      - {it: "La forchetta è tuo!", approved: false, feedback: {sv: "*La forchetta* är feminint, så det blir *tua*. *Tuo* hör till *il*-ord: *il pane è tuo*.", en: ""}, notes: [n-poss-thing]}
 
   - id: L009-e02
     after: L009-c1
@@ -103,8 +103,8 @@ exercises:
     context: {sv: "Kniven är din.", en: ""}
     options:
       - {it: "tuo", correct: true}
-      - {it: "tua", approved: false, feedback: {sv: "Il coltello är maskulint, så det blir tuo. Tua hör till la-ord: la bottiglia è tua.", en: ""}, notes: [n-poss-thing]}
-      - {it: "mio", approved: false, feedback: {sv: "Mio = min. Din = tuo.", en: ""}}
+      - {it: "tua", approved: false, feedback: {sv: "*Il coltello* är maskulint, så det blir *tuo*. *Tua* hör till *la*-ord: *la bottiglia è tua*.", en: ""}, notes: [n-poss-thing]}
+      - {it: "mio", approved: false, feedback: {sv: "*Mio* = min. Din = *tuo*.", en: ""}}
 
   - id: L009-e03
     after: L009-c1
@@ -113,8 +113,8 @@ exercises:
     prompt: {sv: "Din vän sätter sig plötsligt ner vid vägen. Vad frågar du?", en: ""}
     options:
       - {it: "Tutto bene?", correct: true}
-      - {it: "Grazie mille!", approved: false, feedback: {sv: "Grazie mille = tack så mycket. Är allt bra? = tutto bene?", en: ""}}
-      - {it: "Andiamo!", approved: false, feedback: {sv: "Andiamo = nu går vi! Inte så snällt när någon behöver vila. Är allt bra? = tutto bene?", en: ""}}
+      - {it: "Grazie mille!", approved: false, feedback: {sv: "*Grazie mille* = tack så mycket. Är allt bra? = *tutto bene*?", en: ""}}
+      - {it: "Andiamo!", approved: false, feedback: {sv: "*Andiamo* = nu går vi! Inte så snällt när någon behöver vila. Är allt bra? = *tutto bene*?", en: ""}}
 
   - id: L009-e04
     after: L009-c2       # after vorrei + noun is shown (SLA)
@@ -124,7 +124,7 @@ exercises:
     it: "Vorrei un caffè, per favore."
     accept: ["Vorrei un caffè, grazie.", "Vorrei un caffè."]
     common_errors:
-      - {it: "Vorrei un caffe, per favore.", result: accent-mild, feedback: {sv: "Caffè skrivs med accent.", en: ""}}
+      - {it: "Vorrei un caffe, per favore.", result: accent-mild, feedback: {sv: "*Caffè* skrivs med accent.", en: ""}}
 
   - id: L009-e05
     after: L009-c1
@@ -133,8 +133,8 @@ exercises:
     prompt: {sv: "Du är törstig och hittar inte vattnet. Vad frågar du?", en: ""}
     options:
       - {it: "Dov'è l'acqua?", correct: true}
-      - {it: "Chi è l'acqua?", approved: false, feedback: {sv: "Chi = vem. Var = dove: dov'è l'acqua?", en: ""}}
-      - {it: "Perché l'acqua?", approved: false, feedback: {sv: "Perché = varför. Var = dove: dov'è l'acqua?", en: ""}}
+      - {it: "Chi è l'acqua?", approved: false, feedback: {sv: "*Chi* = vem. Var = *dove*: *dov'è l'acqua*?", en: ""}}
+      - {it: "Perché l'acqua?", approved: false, feedback: {sv: "*Perché* = varför. Var = *dove*: *dov'è l'acqua*?", en: ""}}
 
   - id: L009-e06
     after: L009-c2
@@ -143,8 +143,8 @@ exercises:
     prompt: {sv: "Kassörskan säger något du inte uppfattar. Vad säger du?", en: ""}
     options:
       - {it: "Come?", correct: true}
-      - {it: "Dove?", approved: false, feedback: {sv: "Dove = var. Va? (förlåt, vad sa du?) = come?", en: ""}, notes: [n-cosa-come]}
-      - {it: "Tutto bene?", approved: false, feedback: {sv: "Tutto bene? = är allt bra? Va? = come?", en: ""}}
+      - {it: "Dove?", approved: false, feedback: {sv: "*Dove* = var. Va? (förlåt, vad sa du?) = *come*?", en: ""}, notes: [n-cosa-come]}
+      - {it: "Tutto bene?", approved: false, feedback: {sv: "*Tutto bene*? = är allt bra? Va? = *come*?", en: ""}}
 
   - id: L009-e07
     after: L009-c2
@@ -154,8 +154,8 @@ exercises:
     context: {sv: "Du är fortfarande hungrig. Du vill ha mer bröd.", en: ""}
     options:
       - {it: "più", correct: true}
-      - {it: "così", approved: false, feedback: {sv: "Così = så, så här. Mer = più.", en: ""}}
-      - {it: "come", approved: false, feedback: {sv: "Come = hur; come? = va? Mer = più.", en: ""}}
+      - {it: "così", approved: false, feedback: {sv: "*Così* = så, så här. Mer = *più*.", en: ""}}
+      - {it: "come", approved: false, feedback: {sv: "*Come* = hur; *come*? = va? Mer = *più*.", en: ""}}
 
   - id: L009-e08
     after: L009-c2
@@ -164,8 +164,8 @@ exercises:
     prompt: {sv: "Baristan häller mjölk i ditt kaffe. Nu räcker det. Vad säger du?", en: ""}
     options:
       - {it: "Basta così, grazie!", correct: true}
-      - {it: "Più, grazie!", approved: false, feedback: {sv: "Più = mer. Då fortsätter hon hälla. Så, det räcker = basta così.", en: ""}}
-      - {it: "Come, grazie!", approved: false, feedback: {sv: "Come = hur. Så, det räcker = basta così.", en: ""}}
+      - {it: "Più, grazie!", approved: false, feedback: {sv: "*Più* = mer. Då fortsätter hon hälla. Så, det räcker = *basta così*.", en: ""}}
+      - {it: "Come, grazie!", approved: false, feedback: {sv: "*Come* = hur. Så, det räcker = *basta così*.", en: ""}}
 
   - id: L009-e09
     after: L009-c2
@@ -175,7 +175,7 @@ exercises:
     it: "Il panino è per me."
     accept: ["Il panino è per me!", "Il panino è mio.", "Un panino per me."]   # è mio = it is mine; un panino per me = a panino for me (Elias, Johan, teacher)
     common_errors:
-      - {it: "Il panino è per mio.", feedback: {sv: "Efter per står me: per me (till mig).", en: ""}}
+      - {it: "Il panino è per mio.", feedback: {sv: "Efter *per* står *me*: *per me* (till mig).", en: ""}}
 
   - id: L009-e10
     after: L009-c2

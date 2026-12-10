@@ -2,13 +2,13 @@
 id: g-essere-sg
 level: A1
 title:
-  sv: "Essere (att vara) i singular: sono, sei, è"
+  sv: "*Essere* (att vara) i singular: *sono*, *sei*, *è*"
   en: ""
 
 blocks:
   - id: g-essere-sg-rule
     type: rule
-    sv: "Essere = att vara. Lär dig de tre formerna som de är: sono = jag är, sei = du är, è = han/hon är. Lei (artigt du) tar samma form som han/hon: Lei è."
+    sv: "*Essere* = att vara. Lär dig de tre formerna som de är: *sono* = jag är, *sei* = du är, *è* = han/hon är. *Lei* (artigt du) tar samma form som han/hon: *Lei è*."
     en: ""
 
   - id: g-essere-sg-table
@@ -23,19 +23,19 @@ blocks:
     type: contrast
     misleads: [sv]
     title: {sv: "Jag behövs inte", en: ""}
-    sv: "Precis som spanskan (men inte franskan) böjer man verben beroende på vem/vilka som utför verben. På så vis har italienska språket bestämt sig för att pronomen är överflödigt. Svenskan behöver \"jag\": jag är svensk. Italienskan klarar sig utan io (jag), eftersom sono redan betyder \"jag är\": Sono svedese. Io sono svedese går också, men är inte lika elegant."
+    sv: "Precis som spanskan (men inte franskan) böjer man verben beroende på vem/vilka som utför verben. På så vis har italienska språket bestämt sig för att pronomen är överflödigt. Svenskan behöver \"jag\": jag är svensk. Italienskan klarar sig utan *io* (jag), eftersom *sono* redan betyder \"jag är\": *Sono svedese*. *Io sono svedese* går också, men är inte lika elegant."
     en: ""
 
   - id: n-e-accent
     type: trap
     misleads: [sv, en]
-    title: {sv: "E eller è", en: ""}
-    sv: "Accenten ändrar ordet: è = är, e = och. Lei è svedese = du är svensk. E Lei? = och du? Accenten på è lutar som \\ (inte é som i idé). På mobilen: håll ner e-tangenten och välj è. Stor bokstav: È."   # teacher's rewrite, Edvard OK 2026-12-07
+    title: {sv: "*E* eller *è*", en: ""}
+    sv: "Accenten ändrar ordet: *è* = är, *e* = och. *Lei è svedese* = du är svensk. *E Lei*? = och du? Accenten på *è* lutar som \\ (inte *é* som i idé). På mobilen: håll ner e-tangenten och välj *è*. Stor bokstav: *È*."   # teacher's rewrite, Edvard OK 2026-12-07
     en: ""
 
   - id: n-lei-polite
     type: contrast
     misleads: [sv]
-    title: {sv: "Tu/Lei (Du/Ni)", en: ""}
-    sv: "Lei = artigt du, till både män och kvinnor: Lei è italiano? (till en man), Lei è italiana? (till en kvinna). Det skrivs ofta med stort L, men det hörs inte. Regeln är enkel: Lei tar han/hon-formen. Därför heter det Lei è och come sta? (artigt), men tu sei och come stai? (du-form). Som i L001: Lei till främlingar och äldre, tu till barn, vänner och jämnåriga. Det får gå åt ena hållet: en äldre person säger ofta tu till en ung (Giorgio till Axel), men den unga svarar med Lei tills man lärt känna varandra till en viss nivå."
+    title: {sv: "*Tu*/*Lei* (Du/Ni)", en: ""}
+    sv: "*Lei* = artigt du, till både män och kvinnor: *Lei è italiano*? (till en man), *Lei è italiana*? (till en kvinna). Det skrivs ofta med stort L, men det hörs inte. Regeln är enkel: *Lei* tar han/hon-formen. Därför heter det *Lei è* och *come sta*? (artigt), men *tu sei* och *come stai*? (du-form). Som i L001: *Lei* till främlingar och äldre, *tu* till barn, vänner och jämnåriga. Det får gå åt ena hållet: en äldre person säger ofta *tu* till en ung (Giorgio till Axel), men den unga svarar med *Lei* tills man lärt känna varandra till en viss nivå."
     en: ""

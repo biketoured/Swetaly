@@ -73,7 +73,7 @@ exercises:
     prompt: {sv: "I kapitel 1: vem säger Teresa ciao till?", en: ""}
     options:
       - {it: "Luca", correct: true}
-      - {it: "Axel", approved: false, feedback: {sv: "Till Axel, en främling, säger hon buongiorno.", en: ""}}
+      - {it: "Axel", approved: false, feedback: {sv: "Till Axel, en främling, säger hon *buongiorno*.", en: ""}}
 
   - id: L001-e02
     after: L001-c1
@@ -83,8 +83,8 @@ exercises:
     context: {sv: "Luca frågar hur mormor mår. Vad svarar hon?", en: ""}
     options:
       - {it: "grazie", correct: true}
-      - {it: "buongiorno", approved: false, feedback: {sv: "Buongiorno är en hälsning. Tack heter grazie.", en: ""}}
-      - {it: "ciao", approved: false, feedback: {sv: "Ciao är en hälsning (hej, hej då). Tack heter grazie.", en: ""}}
+      - {it: "buongiorno", approved: false, feedback: {sv: "*Buongiorno* är en hälsning. Tack heter *grazie*.", en: ""}}
+      - {it: "ciao", approved: false, feedback: {sv: "*Ciao* är en hälsning (hej, hej då). Tack heter *grazie*.", en: ""}}
 
   - id: L001-e03
     after: L001-c2
@@ -93,8 +93,8 @@ exercises:
     prompt: {sv: "Du kliver in i en liten butik. En äldre dam står bakom disken. Vad säger du?", en: ""}
     options:
       - {it: "Buongiorno, signora!", correct: true}
-      - {it: "Ciao, nonna!", approved: false, feedback: {sv: "Ciao till en äldre främling låter fräckt, och nonna säger man till sin egen mormor eller farmor.", en: ""}}
-      - {it: "Ciao! Come stai?", approved: false, feedback: {sv: "Både ciao och come stai? är du-former, för vänner och familj. Till en främling: buongiorno.", en: ""}}
+      - {it: "Ciao, nonna!", approved: false, feedback: {sv: "*Ciao* till en äldre främling låter fräckt, och *nonna* säger man till sin egen mormor eller farmor.", en: ""}}
+      - {it: "Ciao! Come stai?", approved: false, feedback: {sv: "Både *ciao* och *come stai*? är du-former, för vänner och familj. Till en främling: *buongiorno*.", en: ""}}
     notes: [n-ciao-register, n-ciao-ni]
 
   - id: L001-e04

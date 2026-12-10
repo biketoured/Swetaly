@@ -82,8 +82,8 @@ exercises:
     context: {sv: "Jag pratar svenska.", en: ""}
     options:
       - {it: "parlo", correct: true}
-      - {it: "parli", approved: false, feedback: {sv: "Parli = du pratar. Jag = -o: parlo.", en: ""}, notes: [n-are-sg-who]}
-      - {it: "parla", approved: false, feedback: {sv: "Parla = han/hon pratar. Jag = -o: parlo.", en: ""}, notes: [n-are-sg-who]}
+      - {it: "parli", approved: false, feedback: {sv: "*Parli* = du pratar. Jag = *-o*: *parlo*.", en: ""}, notes: [n-are-sg-who]}
+      - {it: "parla", approved: false, feedback: {sv: "*Parla* = han/hon pratar. Jag = *-o*: *parlo*.", en: ""}, notes: [n-are-sg-who]}
 
   - id: L014-e02
     after: L014-c1
@@ -93,8 +93,8 @@ exercises:
     context: {sv: "Luca, vad tittar du på?", en: ""}
     options:
       - {it: "guardi", correct: true}
-      - {it: "guardo", approved: false, feedback: {sv: "Guardo = jag tittar. Du = -i: guardi.", en: ""}, notes: [n-are-sg-who]}
-      - {it: "guarda", approved: false, feedback: {sv: "Guarda = han/hon tittar (eller: titta!). Du = -i: guardi.", en: ""}, notes: [n-are-sg-who]}
+      - {it: "guardo", approved: false, feedback: {sv: "*Guardo* = jag tittar. Du = *-i*: *guardi*.", en: ""}, notes: [n-are-sg-who]}
+      - {it: "guarda", approved: false, feedback: {sv: "*Guarda* = han/hon tittar (eller: titta!). Du = *-i*: *guardi*.", en: ""}, notes: [n-are-sg-who]}
 
   - id: L014-e03
     after: L014-c1
@@ -103,8 +103,8 @@ exercises:
     prompt: {sv: "Felix berättar att Marta pluggar svenska. Vad säger han?", en: ""}
     options:
       - {it: "Marta studia svedese.", correct: true}
-      - {it: "Marta studio svedese.", approved: false, feedback: {sv: "Studio = jag pluggar. Hon = -a: studia.", en: ""}, notes: [n-are-sg-who]}
-      - {it: "Marta studi svedese.", approved: false, feedback: {sv: "Studi = du pluggar. Hon = -a: studia.", en: ""}, notes: [n-are-sg-who]}
+      - {it: "Marta studio svedese.", approved: false, feedback: {sv: "*Studio* = jag pluggar. Hon = *-a*: *studia*.", en: ""}, notes: [n-are-sg-who]}
+      - {it: "Marta studi svedese.", approved: false, feedback: {sv: "*Studi* = du pluggar. Hon = *-a*: *studia*.", en: ""}, notes: [n-are-sg-who]}
 
   - id: L014-e11              # reading WHO from the ending alone, no name or pronoun to lean on (SLA researcher)
     after: L014-c1
@@ -113,8 +113,8 @@ exercises:
     prompt: {sv: "Någon säger: «Studia svedese.» Vem pluggar svenska?", en: ""}
     options:
       - {it: "lei", correct: true}
-      - {it: "io", approved: false, feedback: {sv: "Jag = -o: studio. Studia slutar på -a = han eller hon.", en: ""}, notes: [n-are-sg-who]}
-      - {it: "tu", approved: false, feedback: {sv: "Du = -i: studi. Studia slutar på -a = han eller hon.", en: ""}, notes: [n-are-sg-who]}
+      - {it: "io", approved: false, feedback: {sv: "Jag = *-o*: *studio*. *Studia* slutar på *-a* = han eller hon.", en: ""}, notes: [n-are-sg-who]}
+      - {it: "tu", approved: false, feedback: {sv: "Du = *-i*: *studi*. *Studia* slutar på *-a* = han eller hon.", en: ""}, notes: [n-are-sg-who]}
 
   - id: L014-e04
     after: L014-c1
@@ -124,8 +124,8 @@ exercises:
     it: "Parli svedese? Sì, un po'."
     accept: ["Tu parli svedese? Sì, un po'.", "Parli lo svedese? Sì, un po'."]   # teacher: "parli lo svedese" is correct too
     common_errors:              # "po" is too short for the typo rule, so these would otherwise be plain wrong (Oskar, Marco)
-      - {it: "Parli svedese? Sì, un po.", result: hard, feedback: {sv: "Po' skrivs med apostrof: un po'. Det är förkortat från un poco.", en: ""}}
-      - {it: "Parli svedese? Sì, un pò.", result: hard, feedback: {sv: "Po' har apostrof, inte accent: un po'. Det är förkortat från un poco.", en: ""}}
+      - {it: "Parli svedese? Sì, un po.", result: hard, feedback: {sv: "*Po'* skrivs med apostrof: *un po'*. Det är förkortat från *un poco*.", en: ""}}
+      - {it: "Parli svedese? Sì, un pò.", result: hard, feedback: {sv: "*Po'* har apostrof, inte accent: *un po'*. Det är förkortat från *un poco*.", en: ""}}
 
   - id: L014-e05
     after: L014-c1
@@ -134,8 +134,8 @@ exercises:
     prompt: {sv: "Vad är Gotland?", en: ""}
     options:
       - {it: "Una bella isola.", correct: true}
-      - {it: "Una bandiera.", approved: false, feedback: {sv: "Una bandiera = en flagga. En ö = un'isola.", en: ""}}
-      - {it: "Una pecora.", approved: false, feedback: {sv: "Una pecora = ett får. En ö = un'isola.", en: ""}}
+      - {it: "Una bandiera.", approved: false, feedback: {sv: "*Una bandiera* = en flagga. En ö = *un'isola*.", en: ""}}
+      - {it: "Una pecora.", approved: false, feedback: {sv: "*Una pecora* = ett får. En ö = *un'isola*.", en: ""}}
 
   - id: L014-e06
     after: L014-c2
@@ -152,9 +152,9 @@ exercises:
     sv: "Alice bor i Linköping."
     it: "Alice abita a Linköping."
     common_errors:
-      - {it: "Alice abito a Linköping.", feedback: {sv: "Abito = jag bor. Alice = hon: abita.", en: ""}, notes: [n-are-sg-who]}
-      - {it: "Alice abiti a Linköping.", feedback: {sv: "Abiti = du bor. Alice = hon: abita.", en: ""}, notes: [n-are-sg-who]}
-      - {it: "Alice abita in Linköping.", feedback: {sv: "Stad = a: a Linköping, a Trento.", en: ""}, notes: [n-di-a-in]}
+      - {it: "Alice abito a Linköping.", feedback: {sv: "*Abito* = jag bor. Alice = hon: *abita*.", en: ""}, notes: [n-are-sg-who]}
+      - {it: "Alice abiti a Linköping.", feedback: {sv: "*Abiti* = du bor. Alice = hon: *abita*.", en: ""}, notes: [n-are-sg-who]}
+      - {it: "Alice abita in Linköping.", feedback: {sv: "Stad = *a*: *a Linköping*, *a Trento*.", en: ""}, notes: [n-di-a-in]}
 
   - id: L014-e08
     after: L014-c2
@@ -163,8 +163,8 @@ exercises:
     prompt: {sv: "Du vill fråga Luca vad han pluggar. Vad säger du?", en: ""}
     options:
       - {it: "Cosa studi?", correct: true}
-      - {it: "Cosa studio?", approved: false, feedback: {sv: "Studio = jag pluggar. Du = -i: studi.", en: ""}, notes: [n-are-sg-who]}
-      - {it: "Dove studi?", approved: false, feedback: {sv: "Dove = var. Vad = cosa.", en: ""}}
+      - {it: "Cosa studio?", approved: false, feedback: {sv: "*Studio* = jag pluggar. Du = *-i*: *studi*.", en: ""}, notes: [n-are-sg-who]}
+      - {it: "Dove studi?", approved: false, feedback: {sv: "*Dove* = var. Vad = *cosa*.", en: ""}}
 
   - id: L014-e09
     after: L014-c2
@@ -187,8 +187,8 @@ exercises:
     context: {sv: "Felix, äter du brödet med kniven?", en: ""}
     options:
       - {it: "mangi", correct: true}
-      - {it: "mangio", approved: false, feedback: {sv: "Mangio = jag äter. Du = -i: mangi.", en: ""}, notes: [n-are-sg-who]}
-      - {it: "mangia", approved: false, feedback: {sv: "Mangia = han/hon äter. Du = -i: mangi.", en: ""}, notes: [n-are-sg-who]}
+      - {it: "mangio", approved: false, feedback: {sv: "*Mangio* = jag äter. Du = *-i*: *mangi*.", en: ""}, notes: [n-are-sg-who]}
+      - {it: "mangia", approved: false, feedback: {sv: "*Mangia* = han/hon äter. Du = *-i*: *mangi*.", en: ""}, notes: [n-are-sg-who]}
 
   - id: L014-e13              # per + infinitive; vedere, visitare, amico, mangiare (Edvard's lines c2-03, c2-06)
     after: L014-c2
@@ -197,7 +197,7 @@ exercises:
     prompt: {sv: "Varför vill Luca åka till Gotland?", en: ""}
     options:
       - {it: "Per vedere le pecore.", correct: true}
-      - {it: "Per visitare un amico.", approved: false, feedback: {sv: "Det är Felix: han åker till Berlin för att hälsa på en vän. Luca vill se fåren: per vedere le pecore.", en: ""}}
-      - {it: "Per mangiare il pane.", approved: false, feedback: {sv: "Nej, det är Felix som äter bröd med kniv och gaffel. Luca vill se fåren: per vedere le pecore.", en: ""}}
+      - {it: "Per visitare un amico.", approved: false, feedback: {sv: "Det är Felix: han åker till Berlin för att hälsa på en vän. Luca vill se fåren: *per vedere le pecore*.", en: ""}}
+      - {it: "Per mangiare il pane.", approved: false, feedback: {sv: "Nej, det är Felix som äter bröd med kniv och gaffel. Luca vill se fåren: *per vedere le pecore*.", en: ""}}
 
 dessert: d-gotland-bagge

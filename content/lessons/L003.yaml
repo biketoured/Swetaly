@@ -88,8 +88,8 @@ exercises:
     prompt: {sv: "Flickan säger att hunden inte är pappa. Vad säger hon?", en: ""}
     options:
       - {it: "Non è papà!", correct: true}
-      - {it: "È non papà!", approved: false, feedback: {sv: "Non står före verbet: non è.", en: ""}}
-      - {it: "No è papà!", approved: false, feedback: {sv: "No = nej. Inte = non: non è papà.", en: ""}}
+      - {it: "È non papà!", approved: false, feedback: {sv: "*Non* står före verbet: *non è*.", en: ""}}
+      - {it: "No è papà!", approved: false, feedback: {sv: "*No* = nej. Inte = *non*: *non è papà*.", en: ""}}
     notes: [n-non-before-verb]
 
   - id: L003-e02
@@ -100,8 +100,8 @@ exercises:
     context: {sv: "Axel ser en man på bilden.", en: ""}
     options:
       - {it: "Chi", correct: true}
-      - {it: "Che cosa", approved: false, feedback: {sv: "Che cosa = vad. Om en person frågar man chi (vem).", en: ""}}
-      - {it: "Perché", approved: false, feedback: {sv: "Perché = varför.", en: ""}}
+      - {it: "Che cosa", approved: false, feedback: {sv: "*Che cosa* = vad. Om en person frågar man *chi* (vem).", en: ""}}
+      - {it: "Perché", approved: false, feedback: {sv: "*Perché* = varför.", en: ""}}
 
   - id: L003-e03
     after: L003-c2
@@ -111,7 +111,7 @@ exercises:
     context: {sv: "Någon frågar om du är italienare. Det är du inte.", en: ""}
     options:
       - {it: "non", correct: true}
-      - {it: "no", approved: false, feedback: {sv: "No = nej och står för sig själv. Före ett verb säger man non: non sono.", en: ""}}
+      - {it: "no", approved: false, feedback: {sv: "*No* = nej och står för sig själv. Före ett verb säger man *non*: *non sono*.", en: ""}}
     notes: [n-no-non]
 
   - id: L003-e04
@@ -121,8 +121,8 @@ exercises:
     sv: "Varför inte?"
     it: "Perché no?"
     common_errors:
-      - {it: "Perché non?", feedback: {sv: "Inget verb följer, så det blir no: perché no?", en: ""}, notes: [n-no-non]}
-      - {it: "Perche no?", result: accent-mild, feedback: {sv: "Med accent: perché (é som i idé).", en: ""}, notes: [n-perche]}
+      - {it: "Perché non?", feedback: {sv: "Inget verb följer, så det blir *no*: *perché no*?", en: ""}, notes: [n-no-non]}
+      - {it: "Perche no?", result: accent-mild, feedback: {sv: "Med accent: *perché* (*é* som i idé).", en: ""}, notes: [n-perche]}
 
   - id: L003-e05
     after: L003-c2
@@ -132,8 +132,8 @@ exercises:
     it: "Non sono tedesco."
     accept: ["Io non sono tedesco.", "Non sono tedesca."]
     common_errors:
-      - {it: "Sono non tedesco.", feedback: {sv: "Non står före verbet: non sono.", en: ""}, notes: [n-non-before-verb]}
-      - {it: "No sono tedesco.", feedback: {sv: "No = nej. Inte = non: non sono.", en: ""}, notes: [n-no-non]}
+      - {it: "Sono non tedesco.", feedback: {sv: "*Non* står före verbet: *non sono*.", en: ""}, notes: [n-non-before-verb]}
+      - {it: "No sono tedesco.", feedback: {sv: "*No* = nej. Inte = *non*: *non sono*.", en: ""}, notes: [n-no-non]}
 
   - id: L003-e06
     after: L003-c2
@@ -142,8 +142,8 @@ exercises:
     sv: "Vem är det?"
     it: "Chi è?"
     common_errors:
-      - {it: "Chi e?", result: accent-meaning, feedback: {sv: "Utan accent betyder e och. Är = è.", en: ""}, notes: [n-e-accent]}
-      - {it: "Chi é?", result: accent-mild, feedback: {sv: "Accenten lutar åt andra hållet: è, inte é som i idé.", en: ""}, notes: [n-e-accent]}
+      - {it: "Chi e?", result: accent-meaning, feedback: {sv: "Utan accent betyder *e* och. Är = *è*.", en: ""}, notes: [n-e-accent]}
+      - {it: "Chi é?", result: accent-mild, feedback: {sv: "Accenten lutar åt andra hållet: *è*, inte *é* som i idé.", en: ""}, notes: [n-e-accent]}
 
   - id: L003-e07
     after: L003-c2

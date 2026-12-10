@@ -2,13 +2,13 @@
 id: g-avere-sg
 level: A1
 title:
-  sv: "Avere (att ha) i singular: ho, hai, ha"
+  sv: "*Avere* (att ha) i singular: *ho*, *hai*, *ha*"
   en: ""
 
 blocks:
   - id: g-avere-sg-rule
     type: rule
-    sv: "Avere = att ha. Tre former att lära sig: ho = jag har, hai = du har, ha = han/hon har. Som med essere tar lui, lei och Lei (artigt du) samma form: è / ha."
+    sv: "*Avere* = att ha. Tre former att lära sig: *ho* = jag har, *hai* = du har, *ha* = han/hon har. Som med *essere* tar *lui*, *lei* och *Lei* (artigt du) samma form: *è* / *ha*."
     en: ""
 
   - id: g-avere-sg-table
@@ -22,26 +22,26 @@ blocks:
     type: contrast
     misleads: [sv]
     # Edvard's note (L005 §2), in his words where possible
-    sv: "Vissa känslor och tillstånd beskrivs som att man har dem, istället för att vara. Ho fame är bokstavligen \"jag har hunger\" (jag är hungrig). Ho sete = jag är törstig. Ho nove anni = jag är nio år, bokstavligen \"jag har nio år\". Säg aldrig \"sono fame\"."
+    sv: "Vissa känslor och tillstånd beskrivs som att man har dem, istället för att vara. *Ho fame* är bokstavligen \"jag har hunger\" (jag är hungrig). *Ho sete* = jag är törstig. *Ho nove anni* = jag är nio år, bokstavligen \"jag har nio år\". Säg aldrig *sono fame*."
     en: ""
     more:
-      sv: "Samma mönster finns i fler uttryck som kommer senare: ho caldo (jag är varm), ho freddo (jag fryser), ho sonno (jag är sömnig). I delar av Syditalien hör du tengo fame (från tenere, hålla); standarditalienska är ho fame."
+      sv: "Samma mönster finns i fler uttryck som kommer senare: *ho caldo* (jag är varm), *ho freddo* (jag fryser), *ho sonno* (jag är sömnig). I delar av Syditalien hör du *tengo fame* (från *tenere*, hålla); standarditalienska är *ho fame*."
       examples: []
 
   - id: n-h-silent
     type: trap
     misleads: [sv]
-    sv: "H uttalas aldrig på italienska: ho låter som o, hai som aj, ha som a. H:et finns bara i skrift, för att skilja orden åt: ho (jag har) och o (eller), hai (du har) och ai (till de), ha (har) och a (till), hanno (de har) och anno (år)."
+    sv: "H uttalas aldrig på italienska: *ho* låter som *o*, *hai* som aj, *ha* som a. H:et finns bara i skrift, för att skilja orden åt: *ho* (jag har) och *o* (eller), *hai* (du har) och *ai* (till de), *ha* (har) och *a* (till), *hanno* (de har) och *anno* (år)."
     en: ""
 
   - id: n-lei-she
     type: contrast
     misleads: [sv]
-    sv: "Lei betyder både hon och du (artigt, som i L002). Det är samma ord och samma verbform: Giulia? Lei ha fame! (hon är hungrig), Signora, Lei ha fame? (är du hungrig?, artigt). Många skriver artiga Lei med stort L, men det är en valfri skrivvana, och först i en mening är det alltid stort L. Skillnaden hörs inte; sammanhanget avgör."
+    sv: "*Lei* betyder både hon och du (artigt, som i L002). Det är samma ord och samma verbform: *Giulia? Lei ha fame*! (hon är hungrig), *Signora, Lei ha fame*? (är du hungrig?, artigt). Många skriver artiga *Lei* med stort L, men det är en valfri skrivvana, och först i en mening är det alltid stort L. Skillnaden hörs inte; sammanhanget avgör."
     en: ""
 
   - id: n-io-emphasis
     type: contrast
     misleads: [sv]
-    sv: "Io, tu, lui och lei behövs oftast inte, eftersom verbet redan säger vem: ho fame = jag är hungrig. Man säger io när man vill betona eller jämföra: Io? Io sono Giulia! Noi (vi) och voi (ni) kommer med pluralformerna."
+    sv: "*Io*, *tu*, *lui* och *lei* behövs oftast inte, eftersom verbet redan säger vem: *ho fame* = jag är hungrig. Man säger *io* när man vill betona eller jämföra: *Io? Io sono Giulia*! *Noi* (vi) och *voi* (ni) kommer med pluralformerna."
     en: ""

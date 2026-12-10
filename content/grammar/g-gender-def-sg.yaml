@@ -2,13 +2,13 @@
 id: g-gender-def-sg
 level: A1
 title:
-  sv: "Il, la, l': bestämd artikel och genus"
+  sv: "*Il*, *la*, *l'*: bestämd artikel och genus"
   en: ""
 
 blocks:
   - id: g-gender-def-sg-rule
     type: rule
-    sv: "Alla substantiv (saker, djur, personer) på italienska är maskulina eller feminina, ungefär han-ord och hon-ord. Den bestämda artikeln står före ordet: il för maskulina (oftast på -o), la för feminina (oftast på -a). Före en vokal blir artikeln l': l'acqua, l'anno."
+    sv: "Alla substantiv (saker, djur, personer) på italienska är maskulina eller feminina, ungefär han-ord och hon-ord. Den bestämda artikeln står före ordet: *il* för maskulina (oftast på *-o*), *la* för feminina (oftast på *-a*). Före en vokal blir artikeln *l'*: *l'acqua*, *l'anno*."
     en: ""
 
   - id: g-gender-def-sg-table
@@ -21,26 +21,26 @@ blocks:
   - id: n-article-front
     type: contrast
     misleads: [sv]
-    sv: "På svenska sitter den bestämda formen i slutet av ordet: vinet, hunden. På italienska står den före, som engelskans the: il vino, il cane. Glöm den inte. Cane ha fame låter som ett telegram; Il cane ha fame är en mening."
+    sv: "På svenska sitter den bestämda formen i slutet av ordet: vinet, hunden. På italienska står den före, som engelskans the: *il vino*, *il cane*. Glöm den inte. *Cane ha fame* låter som ett telegram; *Il cane ha fame* är en mening."
     en: ""
 
   - id: n-e-ending
     type: trap
     misleads: [sv]
-    sv: "Ord på -e kan vara båda: il cane och il pane är maskulina, men la fame och la sete (från L005) är feminina. Det syns inte på ordet. Lär dig därför artikeln tillsammans med ordet; i ordlistan står den alltid med."
+    sv: "Ord på *-e* kan vara båda: *il cane* och *il pane* är maskulina, men *la fame* och *la sete* (från L005) är feminina. Det syns inte på ordet. Lär dig därför artikeln tillsammans med ordet; i ordlistan står den alltid med."
     en: ""
 
   - id: n-en-ett
     type: contrast
     misleads: [sv]
-    sv: "Svenskans en-ord och ett-ord säger ingenting om il och la: hunden (en-ord) = il cane, gaffeln (en-ord) = la forchetta, vinet (ett-ord) = il vino, vattnet (ett-ord) = l'acqua (feminint). Två system som inte matchar; lita på ordlistan, inte på svenskan."
+    sv: "Svenskans en-ord och ett-ord säger ingenting om *il* och *la*: hunden (en-ord) = *il cane*, gaffeln (en-ord) = *la forchetta*, vinet (ett-ord) = *il vino*, vattnet (ett-ord) = *l'acqua* (feminint). Två system som inte matchar; lita på ordlistan, inte på svenskan."
     en: ""
     more:
-      sv: "Det finns en fjärde form, lo, före s + konsonant och före z: lo zaino (ryggsäcken). Den kommer senare. Egentligen är det lo och la som blir l' före vokal: l'anno är ett förkortat lo anno. Il förkortas aldrig."
+      sv: "Det finns en fjärde form, *lo*, före s + konsonant och före z: *lo zaino* (ryggsäcken). Den kommer senare. Egentligen är det *lo* och *la* som blir *l'* före vokal: *l'anno* är ett förkortat *lo anno*. *Il* förkortas aldrig."
       examples: []
 
   - id: n-article-address
     type: contrast
     misleads: [sv]
-    sv: "När du talar till någon faller artikeln bort: Nonno!, Ciao, nonna!, Grazie, signora! När du talar om personen är den med: Il nonno ha sete. Io sono la nonna! Säg alltså aldrig Ciao, la nonna!"
+    sv: "När du talar till någon faller artikeln bort: *Nonno*!, *Ciao, nonna*!, *Grazie, signora*! När du talar om personen är den med: *Il nonno ha sete*. *Io sono la nonna*! Säg alltså aldrig *Ciao, la nonna*!"
     en: ""

@@ -86,7 +86,7 @@ exercises:
     prompt: {sv: "Du vill ha en espresso med varmt mjölkskum. Vad beställer du?", en: ""}
     options:
       - {it: "Un cappuccino, per favore.", correct: true}
-      - {it: "Un latte, per favore.", approved: false, feedback: {sv: "Latte = mjölk. Då får du ett glas mjölk, som Jacob.", en: ""}, notes: [n-latte]}
+      - {it: "Un latte, per favore.", approved: false, feedback: {sv: "*Latte* = mjölk. Då får du ett glas mjölk, som Jacob.", en: ""}, notes: [n-latte]}
       - {it: "Un americano, per favore.", approved: false, feedback: {sv: "En americano är espresso med varmt vatten, utan mjölk.", en: ""}}
 
   - id: L008-e02
@@ -97,8 +97,8 @@ exercises:
     context: {sv: "Du vill inte ha socker.", en: ""}
     options:
       - {it: "senza", correct: true}
-      - {it: "con", approved: false, feedback: {sv: "Con = med. Utan = senza.", en: ""}}
-      - {it: "per", approved: false, feedback: {sv: "Per = för, till. Utan = senza.", en: ""}}
+      - {it: "con", approved: false, feedback: {sv: "*Con* = med. Utan = *senza*.", en: ""}}
+      - {it: "per", approved: false, feedback: {sv: "*Per* = för, till. Utan = *senza*.", en: ""}}
 
   - id: L008-e03
     after: L008-c1
@@ -108,7 +108,7 @@ exercises:
     context: {sv: "Du beställer en kaffe.", en: ""}
     options:
       - {it: "Un", correct: true}
-      - {it: "Una", approved: false, feedback: {sv: "Il caffè är maskulint, så det blir un caffè. Una hör till ord med la.", en: ""}}
+      - {it: "Una", approved: false, feedback: {sv: "*Il caffè* är maskulint, så det blir *un caffè*. *Una* hör till ord med *la*.", en: ""}}
 
   - id: L008-e04
     after: L008-c1
@@ -117,8 +117,8 @@ exercises:
     prompt: {sv: "Du är barista och vill säga \"Genast!\". Vad säger du?", en: ""}
     options:
       - {it: "Subito!", correct: true}
-      - {it: "Senza!", approved: false, feedback: {sv: "Senza = utan. Genast = subito.", en: ""}}
-      - {it: "Va bene!", approved: false, feedback: {sv: "Va bene = okej. Genast = subito.", en: ""}}
+      - {it: "Senza!", approved: false, feedback: {sv: "*Senza* = utan. Genast = *subito*.", en: ""}}
+      - {it: "Va bene!", approved: false, feedback: {sv: "*Va bene* = okej. Genast = *subito*.", en: ""}}
 
   - id: L008-e05
     after: L008-c1
@@ -128,9 +128,9 @@ exercises:
     it: "Un po' di latte, per favore."
     accept: ["Un po' di latte, grazie.", "Un po' di latte."]
     common_errors:
-      - {it: "Un pò di latte, per favore.", result: accent-mild, feedback: {sv: "Po' skrivs med apostrof, inte accent.", en: ""}, notes: [n-po-apostrophe]}
-      - {it: "Un po' latte, per favore.", feedback: {sv: "Lite av något = un po' di: un po' di latte.", en: ""}}
-      - {it: "Un latte, per favore.", feedback: {sv: "Då får du ett helt glas mjölk, som Jacob. Lite mjölk = un po' di latte.", en: ""}, notes: [n-latte]}
+      - {it: "Un pò di latte, per favore.", result: accent-mild, feedback: {sv: "*Po'* skrivs med apostrof, inte accent.", en: ""}, notes: [n-po-apostrophe]}
+      - {it: "Un po' latte, per favore.", feedback: {sv: "Lite av något = *un po' di*: *un po' di latte*.", en: ""}}
+      - {it: "Un latte, per favore.", feedback: {sv: "Då får du ett helt glas mjölk, som Jacob. Lite mjölk = *un po' di latte*.", en: ""}, notes: [n-latte]}
 
   - id: L008-e06
     after: L008-c1
@@ -146,8 +146,8 @@ exercises:
     context: {sv: "Du behöver en gaffel till pastan.", en: ""}
     options:
       - {it: "Una", correct: true}
-      - {it: "Un", approved: false, feedback: {sv: "La forchetta är feminint, så det blir una forchetta.", en: ""}}
-      - {it: "Un'", approved: false, feedback: {sv: "Un' bara före ett feminint ord på vokal (un'amica). Forchetta börjar på f: una forchetta.", en: ""}}
+      - {it: "Un", approved: false, feedback: {sv: "*La forchetta* är feminint, så det blir *una forchetta*.", en: ""}}
+      - {it: "Un'", approved: false, feedback: {sv: "*Un'* bara före ett feminint ord på vokal (*un'amica*). *Forchetta* börjar på f: *una forchetta*.", en: ""}}
 
   - id: L008-e08
     after: L008-c2
@@ -157,7 +157,7 @@ exercises:
     it: "Mio nonno è italiano."
     accept: ["Il mio nonno è italiano."]   # teacher: correct with nonno, nonna, mamma, papà (Accademia della Crusca)
     common_errors:
-      - {it: "Mio nonno è italiana.", feedback: {sv: "Nonno är en man: italiano. Italiana är för en kvinna.", en: ""}}
+      - {it: "Mio nonno è italiana.", feedback: {sv: "*Nonno* är en man: *italiano*. *Italiana* är för en kvinna.", en: ""}}
 
   - id: L008-e09
     after: L008-c2
@@ -167,8 +167,8 @@ exercises:
     context: {sv: "Du bjuder damen bredvid på en kaffe.", en: ""}
     options:
       - {it: "per", correct: true}
-      - {it: "con", approved: false, feedback: {sv: "Con = med: då dricker du kaffet tillsammans med henne. Till damen = per la signora.", en: ""}}
-      - {it: "senza", approved: false, feedback: {sv: "Senza = utan. Till damen = per la signora.", en: ""}}
+      - {it: "con", approved: false, feedback: {sv: "*Con* = med: då dricker du kaffet tillsammans med henne. Till damen = *per la signora*.", en: ""}}
+      - {it: "senza", approved: false, feedback: {sv: "*Senza* = utan. Till damen = *per la signora*.", en: ""}}
 
   - id: L008-e10
     after: L008-c2

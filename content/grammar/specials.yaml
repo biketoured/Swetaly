@@ -4,8 +4,8 @@
 specials:
   - id: s-lei-formal
     misleads: [sv]
-    title: {sv: "Lei – artigt du", en: ""}
-    sv: "Lei (ofta med stort L i skrift) är ett artigt \"du\". Verbet står i samma form som för han/hon: Lei parla = du pratar (artigt). Säg Lei till främlingar, i butiker och på baren; tu till vänner och familj. Till en man: Lei è italiano; till en kvinna: Lei è italiana."
+    title: {sv: "*Lei* – artigt du", en: ""}
+    sv: "*Lei* (ofta med stort L i skrift) är ett artigt \"du\". Verbet står i samma form som för han/hon: *Lei parla* = du pratar (artigt). Säg *Lei* till främlingar, i butiker och på baren; *tu* till vänner och familj. Till en man: *Lei è italiano*; till en kvinna: *Lei è italiana*."
     en: ""
     examples:
       - {it: "Lei parla molto bene!", sv: "Du pratar jättebra! (artigt)"}
@@ -13,8 +13,8 @@ specials:
 
   - id: s-a-in-places
     misleads: [sv, en]
-    title: {sv: "a eller in med platser", en: ""}
-    sv: "Städer tar a, länder och regioner tar in: abito a Camogli, abito in Svezia, in Liguria."
+    title: {sv: "*a* eller *in* med platser", en: ""}
+    sv: "Städer tar *a*, länder och regioner tar *in*: *abito a Camogli*, *abito in Svezia*, *in Liguria*."
     en: ""
     examples:
       - {it: "Abito a Stoccolma.", sv: "Jag bor i Stockholm."}
@@ -23,15 +23,15 @@ specials:
   - id: s-gender-o-a
     source: "Edvard, 2026-12-06 (L002 wish; trimmed to ragazzo/ragazza by Edvard, L002 §5 Q1 = B); needs native check"
     misleads: [sv]
-    title: {sv: "Tumregel: -o är oftast maskulint, -a oftast feminint", en: ""}
-    sv: "Ord som slutar på -o är oftast maskulina och ord på -a oftast feminina: italiano – italiana, ragazzo (kille) – ragazza (tjej). Ord på -e kan vara båda: svedese är samma för en man och en kvinna. Det är en bra utgångspunkt som ofta gäller, men det finns undantag som dyker upp i senare lektioner."
+    title: {sv: "Tumregel: *-o* är oftast maskulint, *-a* oftast feminint", en: ""}
+    sv: "Ord som slutar på *-o* är oftast maskulina och ord på *-a* oftast feminina: *italiano* – *italiana*, *ragazzo* (kille) – *ragazza* (tjej). Ord på *-e* kan vara båda: *svedese* är samma för en man och en kvinna. Det är en bra utgångspunkt som ofta gäller, men det finns undantag som dyker upp i senare lektioner."
     en: ""
     examples:
       - {it: "Giorgio è italiano. La bambina è italiana.", sv: "Giorgio är italienare. Flickan är italienska."}
       - {it: "ragazzo – ragazza", sv: "kille – tjej"}
       - {it: "Axel è svedese. Anna è svedese.", sv: "Axel är svensk. Anna är svensk. (samma form)"}
     more:
-      sv: "Bra att veta: i plural blir -o till -i och -a till -e. Plural kommer ordentligt i en senare lektion."
+      sv: "Bra att veta: i plural blir *-o* till *-i* och *-a* till *-e*. Plural kommer ordentligt i en senare lektion."
       examples:
         - {it: "ragazzo → ragazzi", sv: "kille → killar"}
         - {it: "ragazza → ragazze", sv: "tjej → tjejer"}

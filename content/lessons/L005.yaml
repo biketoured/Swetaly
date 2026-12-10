@@ -92,8 +92,8 @@ exercises:
     context: {sv: "Axel låtsas att han inte är hungrig.", en: ""}
     options:
       - {it: "ho", correct: true}
-      - {it: "sono", approved: false, feedback: {sv: "På italienska har man hunger: non ho fame. Sono fame går inte.", en: ""}}
-      - {it: "hai", approved: false, feedback: {sv: "Hai = du har. Jag har = ho.", en: ""}}
+      - {it: "sono", approved: false, feedback: {sv: "På italienska har man hunger: *non ho fame*. *Sono fame* går inte.", en: ""}}
+      - {it: "hai", approved: false, feedback: {sv: "*Hai* = du har. Jag har = *ho*.", en: ""}}
     notes: [n-avere-states]
 
   - id: L005-e10
@@ -103,8 +103,8 @@ exercises:
     prompt: {sv: "Du vill veta vad Giulia heter. Vad frågar du?", en: ""}
     options:
       - {it: "Come ti chiami?", correct: true}
-      - {it: "Come stai?", approved: false, feedback: {sv: "Come stai? = hur mår du? Vad heter du? = come ti chiami?", en: ""}}
-      - {it: "Mi chiamo?", approved: false, feedback: {sv: "Mi chiamo = jag heter. Till någon annan: come ti chiami?", en: ""}}
+      - {it: "Come stai?", approved: false, feedback: {sv: "*Come stai*? = hur mår du? Vad heter du? = *come ti chiami*?", en: ""}}
+      - {it: "Mi chiamo?", approved: false, feedback: {sv: "*Mi chiamo* = jag heter. Till någon annan: *come ti chiami*?", en: ""}}
 
   - id: L005-e02
     after: L005-c1
@@ -113,8 +113,8 @@ exercises:
     prompt: {sv: "Axel säger att han är svensk och hungrig. Vad är rätt?", en: ""}
     options:
       - {it: "Sono svedese. Ho fame.", correct: true}
-      - {it: "Ho svedese. Sono fame.", approved: false, feedback: {sv: "Tvärtom: svensk är man (sono svedese), hunger har man (ho fame).", en: ""}}
-      - {it: "Sono svedese. Sono fame.", approved: false, feedback: {sv: "Svensk är man, men hunger har man: ho fame.", en: ""}}
+      - {it: "Ho svedese. Sono fame.", approved: false, feedback: {sv: "Tvärtom: svensk är man (*sono svedese*), hunger har man (*ho fame*).", en: ""}}
+      - {it: "Sono svedese. Sono fame.", approved: false, feedback: {sv: "Svensk är man, men hunger har man: *ho fame*.", en: ""}}
     notes: [n-avere-states]
 
   - id: L005-e09
@@ -124,8 +124,8 @@ exercises:
     prompt: {sv: "Bruno springer efter en kanin. Vad ropar du?", en: ""}
     options:
       - {it: "Bruno, vieni!", correct: true}
-      - {it: "Bruno, come ti chiami?", approved: false, feedback: {sv: "Come ti chiami? = vad heter du? Kom! = vieni!", en: ""}}
-      - {it: "Bruno, hai fame?", approved: false, feedback: {sv: "Hai fame? = är du hungrig? Kom! = vieni!", en: ""}}
+      - {it: "Bruno, come ti chiami?", approved: false, feedback: {sv: "*Come ti chiami*? = vad heter du? Kom! = *vieni*!", en: ""}}
+      - {it: "Bruno, hai fame?", approved: false, feedback: {sv: "*Hai fame*? = är du hungrig? Kom! = *vieni*!", en: ""}}
 
   - id: L005-e03
     after: L005-c2
@@ -135,8 +135,8 @@ exercises:
     context: {sv: "Giulia berättar för nonnan om Axel.", en: ""}
     options:
       - {it: "Lui", correct: true}
-      - {it: "Lei", approved: false, feedback: {sv: "Lei = hon (eller artigt du). Han = lui.", en: ""}}
-      - {it: "Io", approved: false, feedback: {sv: "Io = jag.", en: ""}}
+      - {it: "Lei", approved: false, feedback: {sv: "*Lei* = hon (eller artigt du). Han = *lui*.", en: ""}}
+      - {it: "Io", approved: false, feedback: {sv: "*Io* = jag.", en: ""}}
     notes: [n-lei-she]
 
   - id: L005-e04
@@ -147,8 +147,8 @@ exercises:
     context: {sv: "Giulia berättar att mormor är törstig.", en: ""}
     options:
       - {it: "ha", correct: true}
-      - {it: "è", approved: false, feedback: {sv: "Törst har man på italienska: lei ha sete.", en: ""}}
-      - {it: "hai", approved: false, feedback: {sv: "Hai hör till tu. Lei (hon) tar ha.", en: ""}}
+      - {it: "è", approved: false, feedback: {sv: "Törst har man på italienska: *lei ha sete*.", en: ""}}
+      - {it: "hai", approved: false, feedback: {sv: "*Hai* hör till *tu*. *Lei* (hon) tar *ha*.", en: ""}}
     notes: [n-avere-states, n-lei-she]
 
   - id: L005-e05
@@ -159,11 +159,11 @@ exercises:
     it: "Ho nove anni."
     accept: ["Io ho nove anni.", "Ho 9 anni.", "Io ho 9 anni."]   # nove is not drilled yet (numbers: work file §5 q1)
     common_errors:
-      - {it: "Sono nove anni.", feedback: {sv: "Ålder har man: ho nove anni (ordagrant: jag har nio år).", en: ""}, notes: [n-avere-states]}
-      - {it: "O nove anni.", result: typo, feedback: {sv: "Med h: ho (jag har). O utan h betyder eller. H:et hörs inte, men det skrivs.", en: ""}, notes: [n-h-silent]}
-      - {it: "Ho nove anno.", feedback: {sv: "Ett år = un anno, flera år = anni. På svenska heter det år i båda fallen.", en: ""}}
-      - {it: "Ho nove ani.", result: typo, feedback: {sv: "Dubbelt n: anni.", en: ""}}
-      - {it: "Tengo nove anni.", result: hard, feedback: {sv: "Så säger man i delar av Syditalien. Standarditalienska: ho nove anni.", en: ""}}
+      - {it: "Sono nove anni.", feedback: {sv: "Ålder har man: *ho nove anni* (ordagrant: jag har nio år).", en: ""}, notes: [n-avere-states]}
+      - {it: "O nove anni.", result: typo, feedback: {sv: "Med h: *ho* (jag har). *O* utan h betyder eller. H:et hörs inte, men det skrivs.", en: ""}, notes: [n-h-silent]}
+      - {it: "Ho nove anno.", feedback: {sv: "Ett år = *un anno*, flera år = *anni*. På svenska heter det år i båda fallen.", en: ""}}
+      - {it: "Ho nove ani.", result: typo, feedback: {sv: "Dubbelt n: *anni*.", en: ""}}
+      - {it: "Tengo nove anni.", result: hard, feedback: {sv: "Så säger man i delar av Syditalien. Standarditalienska: *ho nove anni*.", en: ""}}
 
   - id: L005-e06
     after: L005-c2
@@ -173,8 +173,8 @@ exercises:
     it: "Sto bene."
     accept: ["Bene.", "Io sto bene."]
     common_errors:
-      - {it: "Sono bene.", feedback: {sv: "Hur man mår säger man med sto: sto bene. Sono bene går inte.", en: ""}}
-      - {it: "Ho bene.", feedback: {sv: "Hunger och törst har man, men hur man mår säger man med sto: sto bene.", en: ""}}
+      - {it: "Sono bene.", feedback: {sv: "Hur man mår säger man med *sto*: *sto bene*. *Sono bene* går inte.", en: ""}}
+      - {it: "Ho bene.", feedback: {sv: "Hunger och törst har man, men hur man mår säger man med *sto*: *sto bene*.", en: ""}}
 
   - id: L005-e07
     after: L005-c2
@@ -182,7 +182,7 @@ exercises:
     et: 20
     line: L005-c1-09          # "Mamma! Lui ha fame!"
     common_errors:            # the app must accept these as near-misses (h is silent)
-      - {it: "Mamma! Lui a fame!", result: typo, feedback: {sv: "Med h: ha (han har). Utan h betyder a till. H:et hörs inte.", en: ""}, notes: [n-h-silent]}
+      - {it: "Mamma! Lui a fame!", result: typo, feedback: {sv: "Med h: *ha* (han har). Utan h betyder *a* till. H:et hörs inte.", en: ""}, notes: [n-h-silent]}
 
   - id: L005-e08
     after: L005-c2

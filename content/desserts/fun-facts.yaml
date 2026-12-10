@@ -7,7 +7,7 @@ facts:
     status: draft
     source: "Merriam-Webster (where do we get cappuccino from), Geopop, Wikipedia: checked by the story editor 2026-12-05; a native/dictionary check still open"
     licenseStatus: own-text
-    sv: "Kapucinermunkarna fick sitt namn av luvan på kåpan, cappuccio. Drycken är troligen uppkallad efter kåpans bruna färg, men ingen vet säkert."
+    sv: "Kapucinermunkarna fick sitt namn av luvan på kåpan, *cappuccio*. Drycken är troligen uppkallad efter kåpans bruna färg, men ingen vet säkert."
     en: ""
 
   - id: d-ciao-schiavo
@@ -15,8 +15,8 @@ facts:
     status: draft
     source: "Treccani, Vocabolario, \"ciao\" (read 2026-12-06): \"voce di origine veneta, da s-ciao, s-ciavo, propr. «(sono vostro) schiavo»\"; greeting on meeting or parting to people addressed with tu; \"un tempo frequente soprattutto nell’Italia settentr., ora di uso internazionale\". Also Wiktionary and Il Post (Itabolario, 2011-06-03). Tja/tjena (added 2026-12-07, Edvard's text): tjena < tjenare/tjänare, an ellipsis of (ödmjuka) tjänare from 'jag är eder ödmjuka tjänare', traced to about 1775 (Wiktionary 'tjena' and 'tjänare', The Local 2018-10-16, Babbel); Wiktionary itself compares it with ciao. Secondary sources only: SAOB not read. Native check of the Swedish wording open."
     licenseStatus: own-text
-    title: {sv: "Kommer svenskans Tja från Italienskans Ciao?", en: ""}
-    sv: "Ciao kommer från venetianskan, som talas i Veneto, där Vicenza ligger. Förr sa man s-ciavo, ordagrant \"(jag är eder) slav\", ungefär \"till er tjänst\". Frasen nöttes ner till s-ciao och till sist ciao. Först var det en hälsning i norra Italien, i dag förstås den i hela världen. Det ödmjukaste ordet blev det mest vardagliga. Tja är också en nedsliten variant av en artighetshälsning, som från början var \"jag är eder tjänare\" -> \"tjänare\" -> som lett till dagens varianter av tja, tjena, tjabba."
+    title: {sv: "Kommer svenskans Tja från Italienskans *Ciao*?", en: ""}
+    sv: "*Ciao* kommer från venetianskan, som talas i Veneto, där Vicenza ligger. Förr sa man *s-ciavo*, ordagrant \"(jag är eder) slav\", ungefär \"till er tjänst\". Frasen nöttes ner till *s-ciao* och till sist *ciao*. Först var det en hälsning i norra Italien, i dag förstås den i hela världen. Det ödmjukaste ordet blev det mest vardagliga. Tja är också en nedsliten variant av en artighetshälsning, som från början var \"jag är eder tjänare\" -> \"tjänare\" -> som lett till dagens varianter av tja, tjena, tjabba."
     en: ""
 
   - id: d-lei-signoria
@@ -24,16 +24,16 @@ facts:
     status: draft
     source: "Accademia della Crusca consulenza, reprinted by Linkiesta (2025-10, 'Tu, lei, voi: quale pronome scegliere? Risponde la Crusca'): to tu and voi 'si aggiunse l'espressione la Vostra Signoria', alternating with voi and lei. University of Cagliari handout: allocutive Lei from the second half of the 1400s via la Vostra Signoria + an anaphoric 3rd-person pronoun; under Fascism Lei was banned, 'considered erroneously of Spanish origin', in favour of Voi. P. Molinelli (Sheffield page), citing S. Raffaelli: ban by the regime in 1938 (January–April), tu among comrades, Voi to superiors; B. Cicognani, 'Abolizione del lei' (1938). Spanish influence as the origin is disputed, so it is not claimed. Checked 2026-12-06 from secondary sources; the Crusca original is not read in full."
     licenseStatus: own-text
-    sv: "Varför säger man \"hon\" (Lei) till en man? Från slutet av 1400-talet talade man artigt inte till personen utan till en titel: la Vostra Signoria, ungefär \"Ers nåd\". Signoria är femininum, så man fortsatte med \"hon\": lei. 1938 förbjöd fascisterna Lei, som de felaktigt trodde var spanskt. Partikamrater skulle säga tu till varandra och voi till överordnade. Förbudet försvann med regimen, men Lei finns kvar."
+    sv: "Varför säger man \"hon\" (*Lei*) till en man? Från slutet av 1400-talet talade man artigt inte till personen utan till en titel: *la Vostra Signoria*, ungefär \"Ers nåd\". *Signoria* är femininum, så man fortsatte med \"hon\": *lei*. 1938 förbjöd fascisterna *Lei*, som de felaktigt trodde var spanskt. Partikamrater skulle säga *tu* till varandra och *voi* till överordnade. Förbudet försvann med regimen, men *Lei* finns kvar."
     en: ""
 
   - id: d-soave-svevi
     lesson: L003
     status: draft
-    title: {sv: "Un nome tedesco per un vino italiano? (Ett tyskt namn för ett italienskt vin?)", en: ""}
+    title: {sv: "*Un nome tedesco per un vino italiano*? (Ett tyskt namn för ett italienskt vin?)", en: ""}
     source: "Wikivoyage (it), 'Soave' (https://it.wikivoyage.org/wiki/Soave): the name may come from the Suavi (Svevi) named by Paul the Deacon (Historia Langobardorum), and a bull of Pope Eugene III (1145) calls the town Suavium. Regione Veneto town guide (SOAVE Guida CAA, cited by the teacher review; not yet read by Claude). The dmnes.org entry was dropped: it is about a given name, not the town (teacher review). Not settled by any source. 'Soave sia il vento' is the trio in Mozart's Così fan tutte, act 1. Title by Edvard (L003 §2). Native/source check open."
     licenseStatus: own-text
-    sv: "Det vita vinet Soave kommer från småstaden Soave, mellan Vicenza och Verona, nära familjens vinodling i berättelsen. Soave betyder \"ljuv, mild\", som i Mozarts Soave sia il vento (Må vinden vara mild) i operan Così fan tutte. Men stadens namn kan vara äldre än så: i en påvlig bulla från 1145 heter den Suavium, och många tror att det betyder svebernas land. Sveberna (italienska Svevi) var ett germanskt folk som kom till Italien med langobarderna på 500-talet. Svevi betyder också schwabare, som i kejsaren Federico II di Svevia. Ingen vet säkert. Men om det stämmer har vinet ett germanskt namn. Tedesco?"
+    sv: "Det vita vinet Soave kommer från småstaden Soave, mellan Vicenza och Verona, nära familjens vinodling i berättelsen. *Soave* betyder \"ljuv, mild\", som i Mozarts *Soave sia il vento* (Må vinden vara mild) i operan *Così fan tutte*. Men stadens namn kan vara äldre än så: i en påvlig bulla från 1145 heter den Suavium, och många tror att det betyder svebernas land. Sveberna (italienska *Svevi*) var ett germanskt folk som kom till Italien med langobarderna på 500-talet. *Svevi* betyder också schwabare, som i kejsaren *Federico II di Svevia*. Ingen vet säkert. Men om det stämmer har vinet ett germanskt namn. *Tedesco*?"
     en: ""
 
   - id: d-coniglio-cunicolo
@@ -42,7 +42,7 @@ facts:
     title: {sv: "Kaninen och tunneln", en: ""}
     source: "Wiktionary (it/en), 'coniglio' and 'cuniculus': coniglio < Latin cuniculus, a doublet of cunicolo (tunnel); cuniculus also meant a burrow or underground passage (mine, catacomb). Revista de Estudios de Lingüística (recyt.fecyt.es, art. 87850) citing Pisani 1932: cuniculus is probably an Iberian word (cf. Basque unchi); ancient writers gave the animal a Spanish origin. Checked by Claude 2026-12-06 via search summaries, not the full texts. Treccani not consulted yet."
     licenseStatus: own-text
-    sv: "Coniglio, kanin, kommer från latinets cuniculus. Men cuniculus betydde också en gång under jorden: ett kaninbo, en gruva eller en hemlig tunnel. Därför har italienskan i dag två ord från samma rot: coniglio (kaninen) och cunicolo (tunneln). Ordet kom kanske från Spanien, precis som kaninerna. Romarna trodde i alla fall det. Bruno vet bara att kaninen försvann ner i ett hål."
+    sv: "*Coniglio*, kanin, kommer från latinets cuniculus. Men cuniculus betydde också en gång under jorden: ett kaninbo, en gruva eller en hemlig tunnel. Därför har italienskan i dag två ord från samma rot: *coniglio* (kaninen) och *cunicolo* (tunneln). Ordet kom kanske från Spanien, precis som kaninerna. Romarna trodde i alla fall det. Bruno vet bara att kaninen försvann ner i ett hål."
     en: ""
 
   - id: d-grappa-vinacce
@@ -51,7 +51,7 @@ facts:
     title: {sv: "Grappa: det som blev kvar", en: ""}
     source: "Edvard's wish (L006 §2): grappa and its history, plus the promise that tiramisù gets a later dessert (Edvard, L006 §5 q3: no lesson number). Checked by Claude 2026-12-06 via search summaries, not the full texts: grappa is distilled from vinacce (pomace: skins, seeds, stalks left after pressing; Wikipedia 'Grappa', grappa.com FAQ); the name probably from northern Italian graspa/graspo (the bunch or its stalk; my-personaltrainer.it) or medieval Latin grappolus (grappa.com), so 'troligen'; an EU-protected name, 'reserved exclusively to grape marc ... from grapes grown and vinified in Italy' (EUR-Lex, Commission Implementing Regulation (EU) 2023/452, Grappa della Valle d'Aosta; the general rule is in Regulation (EU) 2019/787, not read); Nardini opened a grapperia at the Ponte Vecchio in Bassano del Grappa in 1779 (Wikipedia 'Nardini (grappa)', Difford's Guide); 'Italy's oldest distillery' is the company's own claim. Not claimed: any link between Monte Grappa and the drink. Native/source check open."
     licenseStatus: own-text
-    sv: "När vinet är pressat blir skal, kärnor och stjälkar kvar. På italienska heter de vinacce. Bönderna i norra Italien slängde dem inte, utan brände dem till en stark sprit: grappa. Namnet kommer troligen från graspa, ett gammalt norditalienskt ord för druvklasen. I Bassano del Grappa, i Veneto, öppnade Bortolo Nardini 1779 en grappabar vid den gamla träbron. Den finns kvar än i dag. I dag är namnet skyddat i EU: grappa ska vara gjord på druvor från Italien. Kanske kommer nonnons grappa från förra årets druvor, från samma rader som Axel klippte i går. Mer än så minns Axel inte av kvällen. Och tiramisùn? Den får en egen efterrätt i en senare lektion."
+    sv: "När vinet är pressat blir skal, kärnor och stjälkar kvar. På italienska heter de *vinacce*. Bönderna i norra Italien slängde dem inte, utan brände dem till en stark sprit: grappa. Namnet kommer troligen från *graspa*, ett gammalt norditalienskt ord för druvklasen. I Bassano del Grappa, i Veneto, öppnade Bortolo Nardini 1779 en grappabar vid den gamla träbron. Den finns kvar än i dag. I dag är namnet skyddat i EU: grappa ska vara gjord på druvor från Italien. Kanske kommer nonnons grappa från förra årets druvor, från samma rader som Axel klippte i går. Mer än så minns Axel inte av kvällen. Och tiramisùn? Den får en egen efterrätt i en senare lektion."
     en: ""
 
   - id: d-caffe-nomi
@@ -60,7 +60,7 @@ facts:
     title: {sv: "Vad heter kaffet egentligen?", en: ""}
     source: "Edvard's wish (L008 §2): 'translations of a bunch of coffee names'. The translations are plain dictionary meanings (Treccani / any Italian dictionary; to verify in the native check). Cappuccino: d-cappuccino-name (Merriam-Webster, Geopop, Wikipedia; story editor 2026-12-05). The americano story (US soldiers in Italy in the Second World War thinning espresso with water) is widely told but not documented; written as 'sägs'. Corretto = espresso 'corrected' with a spirit, often grappa (Wikipedia 'Caffè corretto'). Checked by Claude from memory and common references only, 2026-12-07; needs a source check."
     licenseStatus: own-text
-    sv: "Kaffenamnen på en italiensk bar är vanliga ord. Latte = mjölk (som Jacob fick lära sig). Vill du ha det svenskar kallar latte, säg caffellatte eller latte macchiato: mjölk \"fläckad\" med kaffe. Macchiato = fläckad: en espresso med en fläck mjölk. Ristretto = koncentrerad: mindre vatten. Lungo = lång: mer vatten. Doppio = dubbel. Corretto = korrigerad: en espresso som har \"rättats till\" med en skvätt sprit, ofta grappa. Cappuccino kommer från kapucinermunkarna och den bruna färgen på deras kåpor. Och americano? Det sägs att amerikanska soldater under andra världskriget tyckte att espresson var för stark och spädde ut den med varmt vatten."
+    sv: "Kaffenamnen på en italiensk bar är vanliga ord. *Latte* = mjölk (som Jacob fick lära sig). Vill du ha det svenskar kallar latte, säg *caffellatte* eller *latte macchiato*: mjölk \"fläckad\" med kaffe. *Macchiato* = fläckad: en espresso med en fläck mjölk. *Ristretto* = koncentrerad: mindre vatten. *Lungo* = lång: mer vatten. *Doppio* = dubbel. *Corretto* = korrigerad: en espresso som har \"rättats till\" med en skvätt sprit, ofta grappa. *Cappuccino* kommer från kapucinermunkarna och den bruna färgen på deras kåpor. Och *americano*? Det sägs att amerikanska soldater under andra världskriget tyckte att espresson var för stark och spädde ut den med varmt vatten."
     en: ""
 
   - id: d-via-postumia
@@ -84,13 +84,13 @@ facts:
   - id: d-soldi-mahmood
     lesson: L011
     status: draft
-    title: {sv: "Soldi", en: ""}
+    title: {sv: "*Soldi*", en: ""}
     # Edvard's text (L011 §3 Dessert), kept to confirmed facts (his q6 answer: "let's keep ourselves to the confirmed").
     # Lyric lines checked word for word against sorrisi.com, 2026-12-09: "Volevi solo soldi" occurs twice, and
     # "Come se avessi avuto soldi" is a whole line (Edvard's draft had a second "soldi"; removed).
     source: "Lyric: Sorrisi e Canzoni TV, 'Il testo di Soldi di Mahmood', https://www.sorrisi.com/musica/sanremo/il-testo-di-soldi-di-mahmood/ (read 2026-12-09). Credits, Sanremo and Eurovision: Wikipedia 'Soldi', https://en.wikipedia.org/wiki/Soldi (read 2026-12-09): written by Alessandro Mahmoud, Dario Faini (Dardust) and Paolo Alberto Monachetti (Charlie Charles); Island Records, 2019; winner of Sanremo 2019; 2nd at Eurovision 2019. The song is about his father and family: Wikipedia; wiwibloggs (via the story editor, 2026-12-08)."
     licenseStatus: quote-needs-legal-check   # two lyric lines quoted; check before publishing (todo)
-    sv: "«Volevi solo soldi, soldi / Come se avessi avuto soldi» (Du ville bara ha pengar, pengar / Som om jag hade haft pengar). Soldi av Mahmood vann Sanremofestivalen 2019 och kom tvåa i Eurovision samma år. Mahmood har berättat att låten handlar om hans pappa och om hur pengar kan förändra en familj. Volevi kommer från volere, samma verb som vorrei. Lyssna på refrängen: nu förstår du soldi. Text och musik: Mahmood, Dardust och Charlie Charles (Island Records, 2019)."
+    sv: "«*Volevi solo soldi, soldi / Come se avessi avuto soldi*» (Du ville bara ha pengar, pengar / Som om jag hade haft pengar). *Soldi* av Mahmood vann Sanremofestivalen 2019 och kom tvåa i Eurovision samma år. Mahmood har berättat att låten handlar om hans pappa och om hur pengar kan förändra en familj. *Volevi* kommer från *volere*, samma verb som *vorrei*. Lyssna på refrängen: nu förstår du *soldi*. Text och musik: Mahmood, Dardust och Charlie Charles (Island Records, 2019)."
     en: ""
 
   - id: d-erasmus
@@ -109,5 +109,5 @@ facts:
     title: {sv: "Baggen på flaggan", en: ""}
     source: "Search summaries read by Claude, 2026-12-09 (needs a source check): Länsstyrelsen Gotland, 'Gotlands länsvapen' (https://www.lansstyrelsen.se/gotland/om-oss/om-lansstyrelsen-i-gotlands-lan/gotlands-lansvapen.html); Flags of the World, Gotland (https://crwflags.com/fotw/flags/se-09.html): the flag is a banner of the arms, granted 15 May 1936; blue field, silver ram with gold horns and hooves holding a cross-staff with a red banner; the ram comes from a seal known from 1280 with the text GUTENSES SIGNO XPISTVS SIGNATVR IN AGNO; it alludes to the Agnus Dei, but is a ram, not a lamb. Checked by Claude on the FOTW page 2026-12-09: 'It is known from 1280, but may be older'; 'A version from 1884 had an Agnus Dei instead of the ram'; 'arms granted on 15 May 1936'; current flag introduced by the National Archives in 1990, identical in content to the arms. Montone = ram (Italian): common knowledge, needs native check."
     licenseStatus: own-text
-    sv: "Gotlands bagge är ett av Sveriges äldsta motiv. Den finns på ett sigill som är känt från 1280, och kanske är ännu äldre, med en latinsk text om att gutarna tecknar sig med Kristus i lammets tecken. Tanken är Guds lamm, men djuret har horn: det är en bagge. På en version från 1884 var det faktiskt ett lamm i stället. Den 15 maj 1936 fick Gotland sitt vapen: en silvervit bagge på blå botten, som håller ett rött standar på en stav med ett kors. Flaggan är vapnet i form av en flagga. Luca säger una pecora, men en bagge heter un montone på italienska. Det får han nog höra av sin nonno."
+    sv: "Gotlands bagge är ett av Sveriges äldsta motiv. Den finns på ett sigill som är känt från 1280, och kanske är ännu äldre, med en latinsk text om att gutarna tecknar sig med Kristus i lammets tecken. Tanken är Guds lamm, men djuret har horn: det är en bagge. På en version från 1884 var det faktiskt ett lamm i stället. Den 15 maj 1936 fick Gotland sitt vapen: en silvervit bagge på blå botten, som håller ett rött standar på en stav med ett kors. Flaggan är vapnet i form av en flagga. Luca säger *una pecora*, men en bagge heter *un montone* på italienska. Det får han nog höra av sin *nonno*."
     en: ""

@@ -23,7 +23,7 @@ words:
       - id: n-latte
         type: trap
         misleads: [sv, en]
-        sv: "Latte betyder mjölk. Beställer du \"un latte\" i Italien kan du få ett glas mjölk. Kaffe med mycket mjölk heter caffellatte eller cappuccino, och \"un caffè\" är en espresso."
+        sv: "*Latte* betyder mjölk. Beställer du *un latte* i Italien kan du få ett glas mjölk. Kaffe med mycket mjölk heter *caffellatte* eller *cappuccino*, och *un caffè* är en espresso."
         en: ""
 
   - id: w-bar
@@ -37,7 +37,7 @@ words:
       - id: n-bar
         type: contrast
         misleads: [sv]
-        sv: "En italiensk bar är mest ett kafé: man dricker kaffe, ofta stående vid disken, och äter en brioche eller en bit focaccia. Alkohol finns, men det är inte en krog."
+        sv: "En italiensk *bar* är mest ett kafé: man dricker kaffe, ofta stående vid disken, och äter en brioche eller en bit focaccia. Alkohol finns, men det är inte en krog."
         en: ""
 
   - id: w-bicchiere
@@ -66,7 +66,7 @@ words:
       - id: n-buongiorno-when
         type: contrast
         misleads: [sv]
-        sv: "Buongiorno säger man hela förmiddagen och ofta långt in på eftermiddagen, både när man kommer och när man går. Senare på dagen: buonasera."
+        sv: "*Buongiorno* säger man hela förmiddagen och ofta långt in på eftermiddagen, både när man kommer och när man går. Senare på dagen: *buonasera*."
         en: ""
 
   # L001 (2026-12-06): ciao, come stai?, e tu?, la nonna, la signora
@@ -82,18 +82,18 @@ words:
         type: trap
         misleads: [sv]
         title: {sv: "Du", en: ""}
-        sv: "Sedan du-reformen i Sverige säger vi \"hej\" och \"du\" till alla. Men italienskan har kvar särbehandlingen: \"ciao, come stai?\" och \"e tu?\" är i du-form och används för vänner, familj, barn och jämnåriga."
+        sv: "Sedan du-reformen i Sverige säger vi \"hej\" och \"du\" till alla. Men italienskan har kvar särbehandlingen: *ciao, come stai*? och *e tu*? är i du-form och används för vänner, familj, barn och jämnåriga."
         en: ""
       - id: n-ciao-ni
         type: trap
         misleads: [sv]
         title: {sv: "Ni", en: ""}
-        sv: "Men till en äldre person du inte känner, ett butiksbiträde eller hos din partners föräldrar första gången anses det artigt att säga buongiorno eller buonasera istället för ciao. De artiga formerna, \"come sta?\" och \"e Lei?\", kommer i nästa lektion. Om en främling erbjuder dig ciao kan du svara ciao. Ciao betyder både hej och hej då."
+        sv: "Men till en äldre person du inte känner, ett butiksbiträde eller hos din partners föräldrar första gången anses det artigt att säga *buongiorno* eller *buonasera* istället för *ciao*. De artiga formerna, *come sta*? och *e Lei*?, kommer i nästa lektion. Om en främling erbjuder dig *ciao* kan du svara *ciao*. *Ciao* betyder både hej och hej då."
         en: ""
       - id: n-ciao-use
         type: culture
         misleads: [sv]
-        sv: "Ciao används främst för dem som du är bekant med eller i liknande ålder, om inte använder man buongiorno, buonasera eller salve (ett lite mer formellt hej). Som svensk är det lätt att underskatta hur högt italienarna värderar artighet och ett gott första intryck."   # Edvard's text, 2026-12-07; dem/italienarna/lower case fixed with his OK
+        sv: "*Ciao* används främst för dem som du är bekant med eller i liknande ålder, om inte använder man *buongiorno*, *buonasera* eller *salve* (ett lite mer formellt hej). Som svensk är det lätt att underskatta hur högt italienarna värderar artighet och ett gott första intryck."   # Edvard's text, 2026-12-07; dem/italienarna/lower case fixed with his OK
         en: ""
 
   - id: w-come-stai
@@ -137,7 +137,7 @@ words:
       - id: n-tack
         type: contrast
         misleads: [sv]
-        sv: "Svenskans \"tack\" blir ofta två ord på italienska: per favore när du ber om något, grazie när du har fått det. På baren säger många också \"Un caffè, grazie\" redan när de beställer."
+        sv: "Svenskans \"tack\" blir ofta två ord på italienska: *per favore* när du ber om något, *grazie* när du har fått det. På baren säger många också *Un caffè, grazie* redan när de beställer."
         en: ""
 
   - id: w-grazie
@@ -164,7 +164,7 @@ words:
       - id: n-si-accent
         type: trap
         misleads: [sv, en]
-        sv: "Sì (ja) har accent. Utan accent är si ett annat ord (sig, man: si chiama = hen heter). Appen godtar si men flaggar det."
+        sv: "*Sì* (ja) har accent. Utan accent är *si* ett annat ord (sig, man: *si chiama* = hen heter). Appen godtar *si* men flaggar det."
         en: ""
 
   - id: w-no
@@ -191,7 +191,7 @@ words:
       - id: n-po-apostrophe
         type: trap
         misleads: [sv, en]
-        sv: "Po' skrivs med apostrof, inte accent: det är en förkortning av poco. \"Pò\" är ett vanligt fel, även bland italienare."
+        sv: "*Po'* skrivs med apostrof, inte accent: det är en förkortning av *poco*. *Pò* är ett vanligt fel, även bland italienare."
         en: ""
 
   - id: w-parlare
@@ -216,18 +216,18 @@ words:
     en: ""
 
   # ---- small words (pos tells the validator they are grammar words) ----
-  - {id: w-un,        it: "un, una, uno, un'", pos: article, forms: ["un", "una", "uno", "un'"], sv: "obestämd artikel: un caffè = en kaffe, una grappa = en grappa", en: ""}   # one item, four forms (L008); known on Edvard's word (checker-config knownGrammarWords)
-  - {id: w-il,        it: "il, la, l'",  pos: article, forms: ["il", "la", "l'", "lo", "i", "le"], sv: "bestämd artikel: il vino = vinet, la pasta = pastan, l'acqua = vattnet, lo zio = farbrodern, i panini = frallorna, le pecore = fåren", en: ""}   # one item (L006: il, la, l'; lo added in L008 with Edvard's note n-lo-uno), as ho/hai/ha; plural i added in L011 without a grammar point (Edvard, 2026-12-08: "Plural is not a hard grammar, let it slide"); g-def-article-pl teaches it later
-  - {id: w-cosa,      it: "cosa",      pos: pronoun, forms: ["cosa"],      sv: "vad (cosa studi? = vad pluggar du?); la cosa = saken", en: ""}
+  - {id: w-un,        it: "un, una, uno, un'", pos: article, forms: ["un", "una", "uno", "un'"], sv: "obestämd artikel: *un caffè* = en kaffe, *una grappa* = en grappa", en: ""}   # one item, four forms (L008); known on Edvard's word (checker-config knownGrammarWords)
+  - {id: w-il,        it: "il, la, l'",  pos: article, forms: ["il", "la", "l'", "lo", "i", "le"], sv: "bestämd artikel: *il vino* = vinet, *la pasta* = pastan, *l'acqua* = vattnet, *lo zio* = farbrodern, *i panini* = frallorna, *le pecore* = fåren", en: ""}   # one item (L006: il, la, l'; lo added in L008 with Edvard's note n-lo-uno), as ho/hai/ha; plural i added in L011 without a grammar point (Edvard, 2026-12-08: "Plural is not a hard grammar, let it slide"); g-def-article-pl teaches it later
+  - {id: w-cosa,      it: "cosa",      pos: pronoun, forms: ["cosa"],      sv: "vad (*cosa studi*? = vad pluggar du?); *la cosa* = saken", en: ""}
   - {id: w-prendere,  it: "prendere",  pos: verb,    forms: ["prende"],    sv: "att ta; beställa (på bar)", en: ""}
-  - {id: w-ecco,      it: "ecco!",     pos: phrase,  forms: ["ecco"],      sv: "här är, varsågod (ecco il coltello! = här är kniven!)", en: ""}
+  - {id: w-ecco,      it: "ecco!",     pos: phrase,  forms: ["ecco"],      sv: "här är, varsågod (*ecco il coltello*! = här är kniven!)", en: ""}
   - {id: w-ma,        it: "ma",        pos: conj,    forms: ["ma"],        sv: "men",                     en: ""}
   - {id: w-e,         it: "e",         pos: conj,    forms: ["e"],         sv: "och",                     en: ""}   # not è (= är): accent pair
   - {id: w-questo,    it: "questo",    pos: pronoun, forms: ["questo"],    sv: "den här, det här",        en: ""}
   - {id: w-essere,    it: "essere",    pos: verb,    forms: ["sono", "sei", "è", "siamo", "siete"], sv: "att vara", en: ""}
-  - {id: w-di,        it: "di",        pos: prep,    forms: ["di", "d'"],        sv: "från (è di Modena = är från Modena); av; ofta oöversatt: un po' di latte = lite mjölk", en: ""}
+  - {id: w-di,        it: "di",        pos: prep,    forms: ["di", "d'"],        sv: "från (*è di Modena* = är från Modena); av; ofta oöversatt: *un po' di latte* = lite mjölk", en: ""}
   - {id: w-con,       it: "con",       pos: prep,    forms: ["con"],       sv: "med",                     en: ""}
-  - {id: w-lei,       it: "Lei",       pos: pronoun, forms: ["Lei"],       sv: "du, ni (artigt); lei = hon", en: ""}   # one form, two uses: Lei (polite you, L002) and lei (she, L005)
+  - {id: w-lei,       it: "Lei",       pos: pronoun, forms: ["Lei"],       sv: "du, ni (artigt); *lei* = hon", en: ""}   # one form, two uses: Lei (polite you, L002) and lei (she, L005)
   - {id: w-non,       it: "non",       pos: adverb,  forms: ["non"],       sv: "inte",                    en: ""}
   - {id: w-italiano,  it: "italiano",  pos: adj,     forms: ["italiano", "italiana"], sv: "italiensk; italienare; italienska (språket)", en: ""}
   - {id: w-vero,      it: "vero",      pos: adj,     forms: ["vero"],      sv: "sann; …, eller hur?",     en: ""}
@@ -235,7 +235,7 @@ words:
   - {id: w-piacere,   it: "piacere",   pos: phrase,  forms: ["piacere"],   sv: "trevligt (att träffas)",  en: ""}
   - {id: w-io,        it: "io",        pos: pronoun, forms: ["io"],        sv: "jag",                     en: ""}
   - {id: w-qui,       it: "qui",       pos: adverb,  forms: ["qui"],       sv: "här",                     en: ""}
-  - {id: w-a,         it: "a",         pos: prep,    forms: ["a"],         sv: "i, till (a + stad: a Roma)", en: ""}
+  - {id: w-a,         it: "a",         pos: prep,    forms: ["a"],         sv: "i, till (*a* + stad: *a Roma*)", en: ""}
   - {id: w-molto,     it: "molto",     pos: adverb,  forms: ["molto"],     sv: "mycket",                  en: ""}
   - {id: w-bene,      it: "bene",      pos: adverb,  forms: ["bene"],      sv: "bra",                     en: ""}
   - {id: w-male,      it: "male",      pos: adverb,  forms: ["male"],      sv: "dåligt",                  en: ""}
@@ -255,7 +255,7 @@ words:
     it: "come sta?"
     pos: phrase
     forms: ["come sta"]
-    sv: "hur mår du? (artigt, till någon du säger Lei till)"
+    sv: "hur mår du? (artigt, till någon du säger *Lei* till)"
     en: ""
 
   - id: w-e-lei
@@ -277,7 +277,7 @@ words:
       - id: n-sciopero
         type: culture
         misleads: []
-        sv: "Strejker i kollektivtrafiken är vanliga i Italien och annonseras i förväg. Sök alltid på \"sciopero treni\" innan en resa."   # shortened by Edvard 2026-12-07
+        sv: "Strejker i kollektivtrafiken är vanliga i Italien och annonseras i förväg. Sök alltid på *sciopero treni* innan en resa."   # shortened by Edvard 2026-12-07
         en: ""
 
   - id: w-mamma
@@ -293,7 +293,7 @@ words:
     it: "capire"
     pos: verb
     conj: isc
-    sv: "att förstå (capisco = jag förstår)"
+    sv: "att förstå (*capisco* = jag förstår)"
     en: ""
     # L003 teaches the form capisco (non capisco); the -isc pattern comes later.
 
@@ -321,8 +321,8 @@ words:
       - id: n-perche
         type: contrast
         misleads: [sv]
-        title: {sv: "Perché: varför och för att", en: ""}
-        sv: "Perché är ett ovanligt praktiskt ord, för det betyder både varför och för att. Perché? – Perché non capisco! (Varför? – För att jag inte förstår!) Samma ord i frågan och i svaret; det är bara tonen som skiljer. Flickans Perché sì! betyder ordagrant \"för att ja\", alltså vårt eget envisa \"Därför!\". Accenten är é som i idé, inte è (är), och betoningen ligger sist: per-KÉ."
+        title: {sv: "*Perché*: varför och för att", en: ""}
+        sv: "*Perché* är ett ovanligt praktiskt ord, för det betyder både varför och för att. *Perché*? – *Perché non capisco*! (Varför? – För att jag inte förstår!) Samma ord i frågan och i svaret; det är bara tonen som skiljer. Flickans *Perché sì*! betyder ordagrant \"för att ja\", alltså vårt eget envisa \"Därför!\". Accenten är *é* som i idé, inte *è* (är), och betoningen ligger sist: per-KÉ."
         en: ""
 
   - id: w-vino
@@ -337,7 +337,7 @@ words:
     it: "produrre"
     pos: verb
     forms: ["produce"]
-    sv: "att producera, att tillverka (produce = producerar)"
+    sv: "att producera, att tillverka (*produce* = producerar)"
     en: ""
 
   - id: w-papa
@@ -374,7 +374,7 @@ words:
         type: contrast
         misleads: [sv]
         title: {sv: "Tid eller väder?", en: ""}
-        sv: "Il tempo betyder både tid och väder. Ho tempo = jag har tid, men Che tempo fa? = vad är det för väder? Det är inte så konstigt som det låter: franskans le temps betyder också båda. Det är sammanhanget som avgör, och därför blir Axel osäker när Chiara säger passare del tempo."
+        sv: "*Il tempo* betyder både tid och väder. *Ho tempo* = jag har tid, men *Che tempo fa*? = vad är det för väder? Det är inte så konstigt som det låter: franskans le temps betyder också båda. Det är sammanhanget som avgör, och därför blir Axel osäker när Chiara säger *passare del tempo*."
         en: ""
 
   - id: w-ho-tempo
@@ -400,7 +400,7 @@ words:
     pos: noun
     gender: f
     forms: ["fame"]
-    sv: "hungern (ho fame = jag är hungrig)"
+    sv: "hungern (*ho fame* = jag är hungrig)"
     en: ""
 
   - id: w-sete
@@ -408,7 +408,7 @@ words:
     pos: noun
     gender: f
     forms: ["sete"]
-    sv: "törsten (ho sete = jag är törstig)"
+    sv: "törsten (*ho sete* = jag är törstig)"
     en: ""
 
   - id: w-anno
@@ -416,7 +416,7 @@ words:
     pos: noun
     gender: m
     forms: ["anno", "anni"]
-    sv: "året; anni = år (plural): ho nove anni = jag är nio år"
+    sv: "året; *anni* = år (plural): *ho nove anni* = jag är nio år"
     en: ""
 
   - id: w-vieni
@@ -440,14 +440,14 @@ words:
     it: "come ti chiami?"
     pos: phrase
     forms: ["come ti chiami"]
-    sv: "vad heter du? (till en du; svaret: mi chiamo …)"
+    sv: "vad heter du? (till en du; svaret: *mi chiamo* …)"
     en: ""
 
   - id: w-sto-bene
     it: "sto bene"
     pos: phrase
     forms: ["sto bene"]
-    sv: "jag mår bra (svar på come stai? / come sta?)"
+    sv: "jag mår bra (svar på *come stai*? / *come sta*?)"
     en: ""
     # a chunk from stare; the verb comes with g-fare-stare.
 
@@ -457,7 +457,7 @@ words:
     it: "c'è un coniglio!"
     pos: phrase
     forms: ["c'è un coniglio"]
-    sv: "det är en kanin! (c'è = det finns, där är; un = en)"
+    sv: "det är en kanin! (*c'è* = det finns, där är; *un* = en)"
     en: ""
     # side chunk in L005 (Edvard's line); c'è and un are taught later.
 
@@ -507,13 +507,13 @@ words:
     it: "basta!"
     pos: interj
     forms: ["basta"]
-    sv: "nog!, det räcker! (basta, grazie = nej tack, det räcker)"
+    sv: "nog!, det räcker! (*basta, grazie* = nej tack, det räcker)"
     en: ""
     notes:
       - id: n-basta
         type: contrast
         misleads: [sv]
-        sv: "Svenskan har lånat ordet: \"och därmed basta!\" Bara basta! låter lika bryskt på italienska: sluta nu! Det är grazie som gör det artigt. Basta, grazie! (eller basta così, grazie) är det vanliga sättet att säga nej tack, det räcker, när någon fyller på ditt glas eller din tallrik."
+        sv: "Svenskan har lånat ordet: \"och därmed basta!\" Bara *basta*! låter lika bryskt på italienska: sluta nu! Det är *grazie* som gör det artigt. *Basta, grazie*! (eller *basta così, grazie*) är det vanliga sättet att säga nej tack, det räcker, när någon fyller på ditt glas eller din tallrik."
         en: ""
 
   - id: w-nonno
@@ -528,7 +528,7 @@ words:
     it: "tagliare"
     pos: verb
     conj: are
-    sv: "att skära, att klippa (taglia! = skär!, till en du)"
+    sv: "att skära, att klippa (*taglia*! = skär!, till en du)"
     en: ""
     # taglia is both "he/she cuts" and the tu imperative "cut!"; gli as in p-gn-gli (L005).
 
@@ -565,13 +565,13 @@ words:
     en: ""
 
   # L006 step 5 (2026-12-06, Edvard's edits): ancora (side word); ecco (entry above) becomes a new word
-  - {id: w-ancora,    it: "ancora",    pos: adverb,  forms: ["ancora"],    sv: "fortfarande; igen, mer (hai ancora sete? = är du fortfarande törstig?)", en: ""}
+  - {id: w-ancora,    it: "ancora",    pos: adverb,  forms: ["ancora"],    sv: "fortfarande; igen, mer (*hai ancora sete*? = är du fortfarande törstig?)", en: ""}
 
   # L008 (2026-12-07, Edvard's list): new latte, cappuccino (entries above), subito, con (above), senza, per, va bene, un po' (above), di (above),
   # per favore (above; needed for his "un latte, per favore"); known americano, caffè (above), mio; side la motocicletta, lo zio, visitare, lo stadio
   - {id: w-subito,    it: "subito",    pos: adverb,  forms: ["subito"],    sv: "genast, på en gång",      en: ""}
   - {id: w-senza,     it: "senza",     pos: prep,    forms: ["senza"],     sv: "utan",                    en: ""}
-  - {id: w-per,       it: "per",       pos: prep,    forms: ["per"],       sv: "för, till (per me = till mig)", en: ""}
+  - {id: w-per,       it: "per",       pos: prep,    forms: ["per"],       sv: "för, till (*per me* = till mig)", en: ""}
 
   - id: w-va-bene
     it: "va bene"
@@ -584,20 +584,20 @@ words:
     it: "americano"
     pos: adj
     forms: ["americano", "americana"]
-    sv: "amerikansk; amerikan; (på bar) un americano = espresso med varmt vatten"
+    sv: "amerikansk; amerikan; (på bar) *un americano* = espresso med varmt vatten"
     en: ""
 
   - id: w-mio
     it: "mio"
     pos: adj
     forms: ["mio", "mia"]
-    sv: "min, mitt (mio zio = min farbror/morbror)"
+    sv: "min, mitt (*mio zio* = min farbror/morbror)"
     en: ""
     notes:
       - id: n-mio-family
         type: contrast
         misleads: [sv]
-        sv: "Mio liknar svenskans min. Med släktord i singular står det oftast utan artikel: mio zio, mio padre. Med nonno, nonna, mamma och papà går båda: mio nonno eller il mio nonno. Annars brukar artikeln vara med: il mio caffè (mitt kaffe)."
+        sv: "*Mio* liknar svenskans min. Med släktord i singular står det oftast utan artikel: *mio zio*, *mio padre*. Med *nonno*, *nonna*, *mamma* och *papà* går båda: *mio nonno* eller *il mio nonno*. Annars brukar artikeln vara med: *il mio caffè* (mitt kaffe)."
         en: ""
     # pos adj: a possessive adjective (aggettivo possessivo), so it may be a known word (content rule 5 covers article, prep, pronoun, conj)
 
@@ -614,14 +614,14 @@ words:
     pos: noun
     gender: f
     forms: ["motocicletta"]
-    sv: "motorcykeln (i vardagligt tal oftast la moto)"
+    sv: "motorcykeln (i vardagligt tal oftast *la moto*)"
     en: ""
 
   - id: w-visitare
     it: "visitare"
     pos: verb
     conj: are
-    sv: "att besöka, att hälsa på (visito = jag hälsar på)"
+    sv: "att besöka, att hälsa på (*visito* = jag hälsar på)"
     en: ""
 
   - id: w-stadio
@@ -645,41 +645,41 @@ words:
     it: "vorrei"
     pos: phrase
     forms: ["vorrei"]
-    sv: "jag skulle vilja (ha); artigt sätt att be om något (vorrei un panino)"
+    sv: "jag skulle vilja (ha); artigt sätt att be om något (*vorrei un panino*)"
     en: ""
     # a form of volere (conditional), taught as a chunk; the verb comes later
   - id: w-piu
     it: "più"
     pos: adverb
     forms: ["più"]
-    sv: "mer (più latte = mer mjölk); plus (tre più cinque = tre plus fem); non… più = inte… längre"
+    sv: "mer (*più latte* = mer mjölk); plus (*tre più cinque* = tre plus fem); *non… più* = inte… längre"
     en: ""
     notes:
       - id: n-piu-meno
         type: contrast
         misleads: []
         # Edvard's note (L011 §2, 2026-12-08); his blank filled with "latinska" (his answer), "piu" → "più"
-        sv: "Più betyder både plus och mer/fler. Meno betyder både minus och mindre/färre. De är besläktade med plus och minus, som kommer från latinska språket. Non … più = inte … längre."
+        sv: "*Più* betyder både plus och mer/fler. *Meno* betyder både minus och mindre/färre. De är besläktade med plus och minus, som kommer från latinska språket. *Non … più* = inte … längre."
         en: ""
-  - {id: w-cosi,         it: "così",         pos: adverb, forms: ["così"],         sv: "så, så här (sì, così! = ja, så!)", en: ""}
+  - {id: w-cosi,         it: "così",         pos: adverb, forms: ["così"],         sv: "så, så här (*sì, così*! = ja, så!)", en: ""}
   - {id: w-grazie-mille, it: "grazie mille", pos: phrase, forms: ["grazie mille"], sv: "tack så mycket (ordagrant: tusen tack)", en: ""}
-  - {id: w-dove,         it: "dove?",        pos: adverb, forms: ["dove", "dov'"], sv: "var? (dov'è? = dove + è = var är?)", en: ""}
+  - {id: w-dove,         it: "dove?",        pos: adverb, forms: ["dove", "dov'"], sv: "var? (*dov'è*? = *dove* + *è* = var är?)", en: ""}
   - id: w-come
     it: "come?"
     pos: adverb
     forms: ["come"]
-    sv: "hur?; come? = va?, förlåt? (som i come stai?)"
+    sv: "hur?; *come*? = va?, förlåt? (som i *come stai*?)"
     en: ""
     # shown in L003's note n-cosa-come ("Come? (Va? Hur sa?)"), first drilled in L009 (devil's advocate, L009 review)
-  - {id: w-andiamo,      it: "andiamo!",     pos: phrase, forms: ["andiamo"],      sv: "nu går vi!, kom nu! (av andare, att gå)", en: ""}
-  - {id: w-me,           it: "me",           pos: pronoun, forms: ["me"],          sv: "mig (efter preposition: per me = till mig)", en: ""}
-  - {id: w-tuo,          it: "tuo",          pos: adj,    forms: ["tuo", "tua"],   sv: "din, ditt (tuo med il-ord, tua med la-ord)", en: ""}
-  - {id: w-tutto-bene,   it: "tutto bene?",  pos: phrase, forms: ["tutto bene"],   sv: "är allt bra?; tutto bene = allt är bra", en: ""}
-  - {id: w-panino,       it: "il panino",    pos: noun, gender: m, forms: ["panino", "panini"], sv: "smörgåsen (fralla med fyllning). En panino, två panini: svenskans en panini är italienskans plural.", en: ""}
+  - {id: w-andiamo,      it: "andiamo!",     pos: phrase, forms: ["andiamo"],      sv: "nu går vi!, kom nu! (av *andare*, att gå)", en: ""}
+  - {id: w-me,           it: "me",           pos: pronoun, forms: ["me"],          sv: "mig (efter preposition: *per me* = till mig)", en: ""}
+  - {id: w-tuo,          it: "tuo",          pos: adj,    forms: ["tuo", "tua"],   sv: "din, ditt (*tuo* med *il*-ord, *tua* med *la*-ord)", en: ""}
+  - {id: w-tutto-bene,   it: "tutto bene?",  pos: phrase, forms: ["tutto bene"],   sv: "är allt bra?; *tutto bene* = allt är bra", en: ""}
+  - {id: w-panino,       it: "il panino",    pos: noun, gender: m, forms: ["panino", "panini"], sv: "smörgåsen (fralla med fyllning). En *panino*, två *panini*: svenskans en panini är italienskans plural.", en: ""}
   - {id: w-caffellatte,  it: "il caffellatte", pos: noun, gender: m, forms: ["caffellatte"], sv: "kaffe med mycket varm mjölk (det svenskar kallar latte)", en: ""}
-  - {id: w-bravo,        it: "bravo!",       pos: interj, forms: ["bravo"],        sv: "bra!, duktigt! (brava till en kvinna)", en: ""}
-  - {id: w-riposare,     it: "riposare",     pos: verb, conj: are,                 sv: "att vila (vorrei riposare = jag skulle vilja vila)", en: ""}
-  - {id: w-bottiglia,    it: "la bottiglia", pos: noun, gender: f, forms: ["bottiglia"], sv: "flaskan (una bottiglia d'acqua = en flaska vatten)", en: ""}
+  - {id: w-bravo,        it: "bravo!",       pos: interj, forms: ["bravo"],        sv: "bra!, duktigt! (*brava* till en kvinna)", en: ""}
+  - {id: w-riposare,     it: "riposare",     pos: verb, conj: are,                 sv: "att vila (*vorrei riposare* = jag skulle vilja vila)", en: ""}
+  - {id: w-bottiglia,    it: "la bottiglia", pos: noun, gender: f, forms: ["bottiglia"], sv: "flaskan (*una bottiglia d'acqua* = en flaska vatten)", en: ""}
   - id: w-scontrino
     it: "lo scontrino"
     pos: noun
@@ -691,7 +691,7 @@ words:
       - id: n-scontrino
         type: culture
         misleads: []
-        sv: "På många italienska barer, och oftast på Autogrill, betalar man först i kassan (la cassa) och lämnar sedan kvittot i baren. Baristan tar inte emot pengar. Lo scontrino, för s + konsonant (L008)."
+        sv: "På många italienska barer, och oftast på Autogrill, betalar man först i kassan (*la cassa*) och lämnar sedan kvittot i baren. Baristan tar inte emot pengar. *Lo scontrino*, för s + konsonant (L008)."
         en: ""
 
   # L011 (2026-12-08, Claude's draft from Edvard's sketch; needs native check)
@@ -699,7 +699,7 @@ words:
     it: "due … otto (2–8)"
     pos: num
     forms: ["due", "tre", "quattro", "cinque", "sei", "sette", "otto"]
-    sv: "två … åtta (uno = ett, samma ord som un/una)"
+    sv: "två … åtta (*uno* = ett, samma ord som *un*/*una*)"
     en: ""
     # one item for the numbers 2–8 (Edvard, L011: first "1-12 is enough", then "due … otto" in his step-6 edit;
     # "uno, un, una, un' can all be as the same word"). 9–12 come later.
@@ -707,23 +707,23 @@ words:
       - id: n-numeri
         type: contrast
         misleads: []
-        sv: "1 uno, 2 due, 3 tre, 4 quattro, 5 cinque, 6 sei, 7 sette, 8 otto. Uno är samma ord som un och una. Sei betyder också du är: sei americano? = är du amerikan? Uttal: c före e och i låter som ch i engelskans church: cinque, cento (inte sento), cinquanta. Sette och otto har långa konsonanter, som i svenskan."
+        sv: "1 *uno*, 2 *due*, 3 *tre*, 4 *quattro*, 5 *cinque*, 6 *sei*, 7 *sette*, 8 *otto*. *Uno* är samma ord som *un* och *una*. *Sei* betyder också du är: *sei americano*? = är du amerikan? Uttal: c före e och i låter som ch i engelskans church: *cinque*, *cento* (inte sento), *cinquanta*. *Sette* och *otto* har långa konsonanter, som i svenskan."
         en: ""
-  - {id: w-cento,      it: "cento",      pos: num, forms: ["cento", "centootto"], sv: "hundra (centootto = cento + otto = 108)", en: ""}
+  - {id: w-cento,      it: "cento",      pos: num, forms: ["cento", "centootto"], sv: "hundra (*centootto* = *cento* + *otto* = 108)", en: ""}
   - {id: w-in-tutto,    it: "in tutto",       pos: phrase, forms: ["in tutto"],      sv: "totalt, sammanlagt", en: ""}
-  - {id: w-poi,          it: "poi",            pos: adverb, forms: ["poi"],           sv: "sedan, sen (e poi = och sedan)", en: ""}
-  - {id: w-cinquanta,  it: "cinquanta",  pos: num, forms: ["cinquanta"],          sv: "femtio (sei e cinquanta = sex och femtio, 6,50)", en: ""}
+  - {id: w-poi,          it: "poi",            pos: adverb, forms: ["poi"],           sv: "sedan, sen (*e poi* = och sedan)", en: ""}
+  - {id: w-cinquanta,  it: "cinquanta",  pos: num, forms: ["cinquanta"],          sv: "femtio (*sei e cinquanta* = sex och femtio, 6,50)", en: ""}
   - id: w-mi-scusi
     it: "mi scusi"
     pos: phrase
     forms: ["mi scusi"]
-    sv: "förlåt, ursäkta (till någon du säger Lei till)"
+    sv: "förlåt, ursäkta (till någon du säger *Lei* till)"
     en: ""
     notes:
       - id: n-scusi
         type: contrast
         misleads: [sv]
-        sv: "Mi scusi (eller bara scusi) säger du till någon du säger Lei till: en kassörska, en äldre dam. Till en vän säger du scusa!"
+        sv: "*Mi scusi* (eller bara *scusi*) säger du till någon du säger *Lei* till: en kassörska, en äldre dam. Till en vän säger du *scusa*!"
         en: ""
   - id: w-mi-piace
     it: "mi piace"
@@ -735,27 +735,27 @@ words:
       - id: n-mi-piace
         type: contrast
         misleads: [sv]
-        sv: "Mi piace = jag gillar det (ordagrant: det behagar mig). Ti piace? = gillar du det? Lär dig dem som fraser; hur de är byggda kommer i en senare lektion."
+        sv: "*Mi piace* = jag gillar det (ordagrant: det behagar mig). *Ti piace*? = gillar du det? Lär dig dem som fraser; hur de är byggda kommer i en senare lektion."
         en: ""
   - {id: w-ti-piace,     it: "ti piace?",      pos: phrase, forms: ["ti piace"],      sv: "gillar du (det)?", en: ""}
-  - {id: w-euro,         it: "l'euro",         pos: noun, gender: m, forms: ["euro"], sv: "euron (böjs inte: un euro, dieci euro)", en: ""}
+  - {id: w-euro,         it: "l'euro",         pos: noun, gender: m, forms: ["euro"], sv: "euron (böjs inte: *un euro*, *dieci euro*)", en: ""}
   - {id: w-motore,       it: "il motore",      pos: noun, gender: m, forms: ["motore"], sv: "motorn", en: ""}
   - {id: w-riparazione,  it: "la riparazione", pos: noun, gender: f, forms: ["riparazione"], sv: "reparationen", en: ""}
   - {id: w-mozzarella,   it: "la mozzarella",  pos: noun, gender: f, forms: ["mozzarella"], sv: "mozzarellan", en: ""}
-  - {id: w-salame,       it: "il salame",      pos: noun, gender: m, forms: ["salame"], sv: "salamin (salami är plural på italienska: un salame, due salami)", en: ""}
-  - {id: w-costare,      it: "costare",        pos: verb, conj: are,                  sv: "att kosta (costa = kostar; costano = de kostar)", en: ""}
-  - {id: w-ce,           it: "c'è",            pos: phrase, forms: ["c'è"],           sv: "det finns, det är (c'è = ci + è)", en: ""}
-  - {id: w-soldi,        it: "i soldi",        pos: noun, gender: m, forms: ["soldi"], sv: "pengarna (alltid plural: i soldi; non ho più soldi = jag har inga pengar kvar)", en: ""}
-  - {id: w-qualche,      it: "qualche",        pos: adj,    forms: ["qualche"],       sv: "några, lite (alltid med singular: qualche euro = några euro)", en: ""}
-  - {id: w-tempo,        it: "il tempo",       pos: noun, gender: m, forms: ["tempo"], sv: "tiden; vädret (non c'è tempo = det finns ingen tid)", en: ""}
+  - {id: w-salame,       it: "il salame",      pos: noun, gender: m, forms: ["salame"], sv: "salamin (*salami* är plural på italienska: *un salame*, *due salami*)", en: ""}
+  - {id: w-costare,      it: "costare",        pos: verb, conj: are,                  sv: "att kosta (*costa* = kostar; *costano* = de kostar)", en: ""}
+  - {id: w-ce,           it: "c'è",            pos: phrase, forms: ["c'è"],           sv: "det finns, det är (*c'è* = *ci* + *è*)", en: ""}
+  - {id: w-soldi,        it: "i soldi",        pos: noun, gender: m, forms: ["soldi"], sv: "pengarna (alltid plural: *i soldi*; *non ho più soldi* = jag har inga pengar kvar)", en: ""}
+  - {id: w-qualche,      it: "qualche",        pos: adj,    forms: ["qualche"],       sv: "några, lite (alltid med singular: *qualche euro* = några euro)", en: ""}
+  - {id: w-tempo,        it: "il tempo",       pos: noun, gender: m, forms: ["tempo"], sv: "tiden; vädret (*non c'è tempo* = det finns ingen tid)", en: ""}
 
   # L012 (2026-12-09, Claude, from Edvard's brief: Alice, Erasmus in Linköping; quando; studiare / studiare all'estero as side words)
-  - {id: w-in,           it: "in",             pos: prep,   forms: ["in"],               sv: "i, till (in + land: in Italia = i/till Italien)", en: ""}
+  - {id: w-in,           it: "in",             pos: prep,   forms: ["in"],               sv: "i, till (*in* + land: *in Italia* = i/till Italien)", en: ""}
   - id: w-andare
     it: "andare"
     pos: verb
     forms: ["vado", "vai"]
-    sv: "att gå, att åka (vado = jag går/åker, vai = du går/åker)"
+    sv: "att gå, att åka (*vado* = jag går/åker, *vai* = du går/åker)"
     en: ""
     # irregular; only vado / vai so far (the slot's chunk: vado in Italia). andiamo is its own chunk (w-andiamo, L009).
     notes:
@@ -764,28 +764,28 @@ words:
         misleads: []
         # Edvard's note (L012 brief, 2026-12-09), toned down after the review (his q4 answer: "tone it down, fix the words
         # and the note with vado, vai and andiamo"): "de flesta", "nästan alla", "verbgrupperna", "kommer du lätt att kunna"
-        sv: "Vado, vai och andiamo hör alla till samma verb: andare. Nästan alla italienska verb slutar på -are, -ere eller -ire, och de flesta verb inom verbgrupperna böjs likadant. I slutet av kursen kommer du lätt att kunna veta nästan alla former av ett verb enbart av att kunna en form av verbet. De fyra viktigaste verben att kunna är tyvärr oregelbundna: avere → ho, essere → sono, fare → faccio, och andare → vado. Jag har, är, gör, går."
+        sv: "*Vado*, *vai* och *andiamo* hör alla till samma verb: *andare*. Nästan alla italienska verb slutar på *-are*, *-ere* eller *-ire*, och de flesta verb inom verbgrupperna böjs likadant. I slutet av kursen kommer du lätt att kunna veta nästan alla former av ett verb enbart av att kunna en form av verbet. De fyra viktigaste verben att kunna är tyvärr oregelbundna: *avere* → *ho*, *essere* → *sono*, *fare* → *faccio*, och *andare* → *vado*. Jag har, är, gör, går."
         en: ""
-  - {id: w-quando,       it: "quando",         pos: adverb, forms: ["quando"],           sv: "när (quando vai? = när åker du?; quando sei a Trento = när du är i Trento)", en: ""}
-  - {id: w-tra,          it: "tra",            pos: prep,   forms: ["tra"],              sv: "om (om en tid: tra quattro mesi = om fyra månader); mellan. Fra betyder samma sak.", en: ""}
-  - {id: w-mese,         it: "il mese",        pos: noun, gender: m, forms: ["mese", "mesi"], sv: "månaden; mesi = månader", en: ""}
-  - {id: w-anche,        it: "anche",          pos: adverb, forms: ["anche"],            sv: "också (anche io! = jag också!)", en: ""}
+  - {id: w-quando,       it: "quando",         pos: adverb, forms: ["quando"],           sv: "när (*quando vai*? = när åker du?; *quando sei a Trento* = när du är i Trento)", en: ""}
+  - {id: w-tra,          it: "tra",            pos: prep,   forms: ["tra"],              sv: "om (om en tid: *tra quattro mesi* = om fyra månader); mellan. *Fra* betyder samma sak.", en: ""}
+  - {id: w-mese,         it: "il mese",        pos: noun, gender: m, forms: ["mese", "mesi"], sv: "månaden; *mesi* = månader", en: ""}
+  - {id: w-anche,        it: "anche",          pos: adverb, forms: ["anche"],            sv: "också (*anche io*! = jag också!)", en: ""}
   - {id: w-studiare,     it: "studiare",       pos: verb,   conj: are, sv: "att studera, att plugga", en: ""}   # side word (Edvard: "easy")
-  - {id: w-all-estero,   it: "all'estero",     pos: phrase, forms: ["all'estero"],       sv: "utomlands (studiare all'estero = plugga utomlands)", en: ""}   # side phrase (Edvard)
-  - {id: w-montagna,     it: "la montagna",    pos: noun, gender: f, forms: ["montagna", "montagne"], sv: "berget; in montagna = till bergen, i bergen", en: ""}
+  - {id: w-all-estero,   it: "all'estero",     pos: phrase, forms: ["all'estero"],       sv: "utomlands (*studiare all'estero* = plugga utomlands)", en: ""}   # side phrase (Edvard)
+  - {id: w-montagna,     it: "la montagna",    pos: noun, gender: f, forms: ["montagna", "montagne"], sv: "berget; *in montagna* = till bergen, i bergen", en: ""}
   - {id: w-ottantasei,   it: "ottantasei",     pos: num,    forms: ["ottantasei"],       sv: "åttiosex", en: ""}   # side word (Edvard, L012 q3: the nonna's age)
 
   # L014 (2026-12-09, Claude, from Edvard's brief: Studenthuset; stare, studiare, parlare, guardare, viaggiare; le pecore, la cosa, comunicare?)
-  - {id: w-guardare,     it: "guardare",       pos: verb,   conj: are, sv: "att titta, att se på (guarda! = titta!; guardare le pecore = titta på fåren, utan på)", en: ""}
+  - {id: w-guardare,     it: "guardare",       pos: verb,   conj: are, sv: "att titta, att se på (*guarda*! = titta!; *guardare le pecore* = titta på fåren, utan på)", en: ""}
   - {id: w-viaggiare,    it: "viaggiare",      pos: verb,   conj: are, sv: "att resa", en: ""}
-  - {id: w-comunicare,   it: "comunicare",     pos: verb,   conj: are, sv: "att kommunicera (comunico = jag kommunicerar)", en: ""}   # cognate (known word)
-  - {id: w-pecora,       it: "la pecora",      pos: noun, gender: f, forms: ["pecora", "pecore"], sv: "fåret; le pecore = fåren (le är la i plural)", en: ""}
+  - {id: w-comunicare,   it: "comunicare",     pos: verb,   conj: are, sv: "att kommunicera (*comunico* = jag kommunicerar)", en: ""}   # cognate (known word)
+  - {id: w-pecora,       it: "la pecora",      pos: noun, gender: f, forms: ["pecora", "pecore"], sv: "fåret; *le pecore* = fåren (*le* är *la* i plural)", en: ""}
   - {id: w-bandiera,     it: "la bandiera",    pos: noun, gender: f, forms: ["bandiera"], sv: "flaggan", en: ""}
-  - {id: w-isola,        it: "l'isola",        pos: noun, gender: f, forms: ["isola"],    sv: "ön (un'isola = en ö)", en: ""}
-  - {id: w-settimana,    it: "la settimana",   pos: noun, gender: f, forms: ["settimana", "settimane"], sv: "veckan; due settimane = två veckor", en: ""}
-  - {id: w-vedere,       it: "vedere",         pos: verb,   conj: ere, sv: "att se (per vedere = för att se)", en: ""}   # L014 new word (Edvard 2026-12-09: cap 15, all drilled)
-  - {id: w-bello,        it: "bello",          pos: adj,  forms: ["bello", "bella"], sv: "vacker, fin (una bella isola = en vacker ö)", en: ""}   # L014 new word (Edvard 2026-12-09)
-  - {id: w-mangiare,     it: "mangiare",       pos: verb,   conj: are, sv: "att äta (mangi = du äter)", en: ""}   # L014 new word (Edvard's line c2-12)
-  - {id: w-amico,        it: "l'amico",        pos: noun, gender: m, forms: ["amico", "amica"], sv: "vännen, kompisen (un amico = en vän)", en: ""}   # L014 new word (Edvard's line c2-03)
-  - {id: w-che,          it: "che",            pos: conj,   forms: ["che"], sv: "att (la cosa è che… = grejen är att…); vad (che strano! = vad konstigt!)", en: ""}   # L014 new word (Edvard's lines c1-12, c2-12)
-  - {id: w-strano,       it: "strano",         pos: adj,  forms: ["strano", "strana"], sv: "konstig, märklig (che strano! = vad konstigt!)", en: ""}   # L014 side word (Edvard)
+  - {id: w-isola,        it: "l'isola",        pos: noun, gender: f, forms: ["isola"],    sv: "ön (*un'isola* = en ö)", en: ""}
+  - {id: w-settimana,    it: "la settimana",   pos: noun, gender: f, forms: ["settimana", "settimane"], sv: "veckan; *due settimane* = två veckor", en: ""}
+  - {id: w-vedere,       it: "vedere",         pos: verb,   conj: ere, sv: "att se (*per vedere* = för att se)", en: ""}   # L014 new word (Edvard 2026-12-09: cap 15, all drilled)
+  - {id: w-bello,        it: "bello",          pos: adj,  forms: ["bello", "bella"], sv: "vacker, fin (*una bella isola* = en vacker ö)", en: ""}   # L014 new word (Edvard 2026-12-09)
+  - {id: w-mangiare,     it: "mangiare",       pos: verb,   conj: are, sv: "att äta (*mangi* = du äter)", en: ""}   # L014 new word (Edvard's line c2-12)
+  - {id: w-amico,        it: "l'amico",        pos: noun, gender: m, forms: ["amico", "amica"], sv: "vännen, kompisen (*un amico* = en vän)", en: ""}   # L014 new word (Edvard's line c2-03)
+  - {id: w-che,          it: "che",            pos: conj,   forms: ["che"], sv: "att (*la cosa è che…* = grejen är att…); vad (*che strano*! = vad konstigt!)", en: ""}   # L014 new word (Edvard's lines c1-12, c2-12)
+  - {id: w-strano,       it: "strano",         pos: adj,  forms: ["strano", "strana"], sv: "konstig, märklig (*che strano*! = vad konstigt!)", en: ""}   # L014 side word (Edvard)

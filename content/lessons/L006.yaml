@@ -95,8 +95,8 @@ exercises:
     context: {sv: "Bruno har sprungit efter en kanin hela dagen.", en: ""}
     options:
       - {it: "Il", correct: true}
-      - {it: "La", approved: false, feedback: {sv: "Cane är maskulint: il cane. Ord på -e kan vara båda, så lär dig artikeln med ordet.", en: ""}}
-      - {it: "L'", approved: false, feedback: {sv: "L' används bara före vokal: l'acqua. Cane börjar på c: il cane.", en: ""}}
+      - {it: "La", approved: false, feedback: {sv: "*Cane* är maskulint: *il cane*. Ord på *-e* kan vara båda, så lär dig artikeln med ordet.", en: ""}}
+      - {it: "L'", approved: false, feedback: {sv: "*L'* används bara före vokal: *l'acqua*. *Cane* börjar på c: *il cane*.", en: ""}}
     notes: [n-e-ending]
 
   - id: L006-e05
@@ -106,8 +106,8 @@ exercises:
     prompt: {sv: "Du äter på en trattoria i Verona. Servitrisen, en äldre dam du aldrig har träffat, fyller på ditt glas. Säg artigt att det räcker.", en: ""}
     options:
       - {it: "Basta, grazie, signora!", correct: true}
-      - {it: "Basta, grazie, nonna!", approved: false, feedback: {sv: "Nonna säger man till sin egen mormor eller farmor, eller när hon själv ber om det, som nonnan på vingården. Till en främling: signora.", en: ""}}
-      - {it: "Ciao, signora!", approved: false, feedback: {sv: "Ciao är hej eller hej då och passar inte med signora (L001). Det räcker = basta, grazie.", en: ""}}
+      - {it: "Basta, grazie, nonna!", approved: false, feedback: {sv: "*Nonna* säger man till sin egen mormor eller farmor, eller när hon själv ber om det, som nonnan på vingården. Till en främling: *signora*.", en: ""}}
+      - {it: "Ciao, signora!", approved: false, feedback: {sv: "*Ciao* är hej eller hej då och passar inte med *signora* (L001). Det räcker = *basta, grazie*.", en: ""}}
 
   - id: L006-e03
     after: L006-c1
@@ -116,8 +116,8 @@ exercises:
     prompt: {sv: "Chiara räcker dig kniven och gaffeln. Vilket är rätt?", en: ""}
     options:
       - {it: "il coltello, la forchetta", correct: true}
-      - {it: "la coltello, il forchetta", approved: false, feedback: {sv: "Tvärtom: coltello slutar på -o (il), forchetta på -a (la).", en: ""}}
-      - {it: "il coltello, il forchetta", approved: false, feedback: {sv: "Forchetta slutar på -a och är feminint: la forchetta.", en: ""}}
+      - {it: "la coltello, il forchetta", approved: false, feedback: {sv: "Tvärtom: *coltello* slutar på *-o* (*il*), *forchetta* på *-a* (*la*).", en: ""}}
+      - {it: "il coltello, il forchetta", approved: false, feedback: {sv: "*Forchetta* slutar på *-a* och är feminint: *la forchetta*.", en: ""}}
 
   - id: L006-e08
     after: L006-c1
@@ -125,7 +125,7 @@ exercises:
     et: 20
     line: L006-c1-14          # "Signora? Io sono la nonna!"
     common_errors:
-      - {it: "Signora? Io sono la nona!", result: typo, feedback: {sv: "Dubbelt n: nonna (mormor). Nona betyder den nionde. Hör hur n:et hålls kvar i nonna.", en: ""}}
+      - {it: "Signora? Io sono la nona!", result: typo, feedback: {sv: "Dubbelt n: *nonna* (mormor). *Nona* betyder den nionde. Hör hur n:et hålls kvar i *nonna*.", en: ""}}
 
   - id: L006-e06
     after: L006-c1
@@ -134,10 +134,10 @@ exercises:
     sv: "Morfar är törstig. (du berättar om honom)"
     it: "Il nonno ha sete."
     common_errors:
-      - {it: "Nonno ha sete.", feedback: {sv: "När du talar om honom behövs artikeln: il nonno. Bara när du talar till honom säger du Nonno!", en: ""}, notes: [n-article-address]}
-      - {it: "Il nonno è sete.", feedback: {sv: "Törst har man: il nonno ha sete (L005).", en: ""}, notes: [n-avere-states]}
-      - {it: "Il nonno a sete.", result: typo, feedback: {sv: "Med h: ha (har). H:et hörs inte, men det skrivs.", en: ""}, notes: [n-h-silent]}
-      - {it: "Il nono ha sete.", result: typo, feedback: {sv: "Dubbelt n: nonno. Nono betyder den nionde.", en: ""}}
+      - {it: "Nonno ha sete.", feedback: {sv: "När du talar om honom behövs artikeln: *il nonno*. Bara när du talar till honom säger du *Nonno*!", en: ""}, notes: [n-article-address]}
+      - {it: "Il nonno è sete.", feedback: {sv: "Törst har man: *il nonno ha sete* (L005).", en: ""}, notes: [n-avere-states]}
+      - {it: "Il nonno a sete.", result: typo, feedback: {sv: "Med h: *ha* (har). H:et hörs inte, men det skrivs.", en: ""}, notes: [n-h-silent]}
+      - {it: "Il nono ha sete.", result: typo, feedback: {sv: "Dubbelt n: *nonno*. *Nono* betyder den nionde.", en: ""}}
 
   - id: L006-e07
     after: L006-c1
@@ -147,7 +147,7 @@ exercises:
     it: "Basta, grazie!"
     accept: ["Basta, grazie, signora!", "No, grazie, basta!", "Grazie, basta!", "Basta così, grazie!"]
     common_errors:
-      - {it: "Basta!", feedback: {sv: "Bara basta låter lika bryskt som på svenska. Grazie gör det artigt: basta, grazie.", en: ""}, notes: [n-basta]}
+      - {it: "Basta!", feedback: {sv: "Bara *basta* låter lika bryskt som på svenska. *Grazie* gör det artigt: *basta, grazie*.", en: ""}, notes: [n-basta]}
 
   - id: L006-e02
     after: L006-c2
@@ -156,8 +156,8 @@ exercises:
     prompt: {sv: "Nonnan packar en påse åt Axel. Vad heter vattnet?", en: ""}
     options:
       - {it: "l'acqua", correct: true}
-      - {it: "la acqua", approved: false, feedback: {sv: "Före vokal blir la till l': l'acqua.", en: ""}}
-      - {it: "il acqua", approved: false, feedback: {sv: "Acqua är feminint, och före vokal blir artikeln l': l'acqua.", en: ""}}
+      - {it: "la acqua", approved: false, feedback: {sv: "Före vokal blir *la* till *l'*: *l'acqua*.", en: ""}}
+      - {it: "il acqua", approved: false, feedback: {sv: "*Acqua* är feminint, och före vokal blir artikeln *l'*: *l'acqua*.", en: ""}}
 
   - id: L006-e09
     after: L006-c2
@@ -166,8 +166,8 @@ exercises:
     prompt: {sv: "Vandraren frågar: Sei italiano? Vad svarar Axel?", en: ""}
     options:
       - {it: "Sono svedese. E Lei?", correct: true}
-      - {it: "Sono tedesco. E Lei?", approved: false, feedback: {sv: "Det är vandraren som är tysk. Axel är svensk: sono svedese.", en: ""}}
-      - {it: "Ho svedese. E Lei?", approved: false, feedback: {sv: "Svensk är man: sono svedese (L005: ho är jag har).", en: ""}}
+      - {it: "Sono tedesco. E Lei?", approved: false, feedback: {sv: "Det är vandraren som är tysk. Axel är svensk: *sono svedese*.", en: ""}}
+      - {it: "Ho svedese. E Lei?", approved: false, feedback: {sv: "Svensk är man: *sono svedese* (L005: *ho* är jag har).", en: ""}}
 
   - id: L006-e04
     after: L006-c2
@@ -177,8 +177,8 @@ exercises:
     context: {sv: "Nonnan räcker Axel brödet till vandringen.", en: ""}
     options:
       - {it: "il", correct: true}
-      - {it: "la", approved: false, feedback: {sv: "Pane är maskulint: il pane. Ett ord på -e, så artikeln måste man lära sig.", en: ""}}
-      - {it: "l'", approved: false, feedback: {sv: "L' bara före vokal. Pane börjar på p: il pane.", en: ""}}
+      - {it: "la", approved: false, feedback: {sv: "*Pane* är maskulint: *il pane*. Ett ord på *-e*, så artikeln måste man lära sig.", en: ""}}
+      - {it: "l'", approved: false, feedback: {sv: "*L'* bara före vokal. *Pane* börjar på p: *il pane*.", en: ""}}
     notes: [n-e-ending]
 
   - id: L006-e10

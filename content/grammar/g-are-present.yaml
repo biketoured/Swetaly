@@ -2,13 +2,13 @@
 id: g-are-present
 level: A1
 title:
-  sv: "Verb på -are i presens"
+  sv: "Verb på *-are* i presens"
   en: ""
 
 blocks:
   - id: g-are-present-rule
     type: rule
-    sv: "Ta bort -are och lägg till en ändelse som visar vem som gör något."
+    sv: "Ta bort *-are* och lägg till en ändelse som visar vem som gör något."
     en: ""
 
   - id: g-are-present-table
@@ -22,17 +22,17 @@ blocks:
   - id: n-are-one-form
     type: contrast
     misleads: [sv]
-    sv: "På svenska heter det \"pratar\" oavsett vem: jag pratar, vi pratar. På italienska visar ändelsen vem det gäller, så ordet \"io\" (jag) behövs oftast inte: Parlo = jag pratar."
+    sv: "På svenska heter det \"pratar\" oavsett vem: jag pratar, vi pratar. På italienska visar ändelsen vem det gäller, så ordet *io* (jag) behövs oftast inte: *Parlo* = jag pratar."
     en: ""
 
   - id: n-are-stress
     type: tip
     misleads: [sv]
-    sv: "Betoningen i loro-formen ligger långt fram: PAR-la-no, LA-vo-ra-no. Och i io-formen av abitare: À-bi-to, inte a-BI-to."
+    sv: "Betoningen i *loro*-formen ligger långt fram: PAR-la-no, LA-vo-ra-no. Och i *io*-formen av *abitare*: À-bi-to, inte a-BI-to."
     en: ""
 
   - id: n-are-spelling
     type: tip
     misleads: [sv, en]
-    sv: "Alla -are-verb följer inte mönstret helt i stavningen. Verb på -care och -gare får ett h för att behålla ljudet: comunicare → comunichi. Det kommer i en senare lektion."
+    sv: "Alla *-are*-verb följer inte mönstret helt i stavningen. Verb på *-care* och *-gare* får ett h för att behålla ljudet: *comunicare* → *comunichi*. Det kommer i en senare lektion."
     en: ""

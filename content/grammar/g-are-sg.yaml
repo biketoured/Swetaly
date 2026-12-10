@@ -3,13 +3,13 @@
 id: g-are-sg
 level: A1
 title:
-  sv: "Verb på -are: jag, du, han, hon"
+  sv: "Verb på *-are*: jag, du, han, hon"
   en: ""
 
 blocks:
   - id: g-are-sg-rule
     type: rule
-    sv: "De flesta italienska verb slutar på -are: parlare, studiare, guardare, viaggiare. Ta bort -are och sätt på en ändelse som visar vem som gör något: -o för jag, -i för du, -a för han eller hon. Parlo, parli, parla."
+    sv: "De flesta italienska verb slutar på *-are*: *parlare*, *studiare*, *guardare*, *viaggiare*. Ta bort *-are* och sätt på en ändelse som visar vem som gör något: *-o* för jag, *-i* för du, *-a* för han eller hon. *Parlo*, *parli*, *parla*."
     en: ""
 
   - id: g-are-sg-table
@@ -23,8 +23,8 @@ blocks:
   - id: n-are-sg-who
     type: contrast
     misleads: [sv]
-    sv: "På svenska heter det pratar oavsett vem som pratar: jag pratar, du pratar, Luca pratar. Engelskan har kvar en enda ändelse (he speaks), men italienskan har en för varje person. Därför behövs io och tu oftast inte: ändelsen säger redan vem det är. Parlo svedese = jag pratar svenska. Io läggs bara till när man betonar: E io vado a Berlino = och JAG åker till Berlin. Tips: läs sista bokstaven först, så vet du vem som gör något. Ett undantag: Guarda! = titta! är en uppmaning, inte du tittar. Mer om det senare."
+    sv: "På svenska heter det pratar oavsett vem som pratar: jag pratar, du pratar, Luca pratar. Engelskan har kvar en enda ändelse (he speaks), men italienskan har en för varje person. Därför behövs *io* och *tu* oftast inte: ändelsen säger redan vem det är. *Parlo svedese* = jag pratar svenska. *Io* läggs bara till när man betonar: *E io vado a Berlino* = och JAG åker till Berlin. Tips: läs sista bokstaven först, så vet du vem som gör något. Ett undantag: *Guarda*! = titta! är en uppmaning, inte du tittar. Mer om det senare."
     en: ""
     more:
-      sv: "Verb på -care och -gare får ett h för att behålla ljudet: comunicare → comunichi, pagare → paghi. Och studiare har redan ett i: studio, studi (inte studii)."
+      sv: "Verb på *-care* och *-gare* får ett h för att behålla ljudet: *comunicare* → *comunichi*, *pagare* → *paghi*. Och *studiare* har redan ett i: *studio*, *studi* (inte *studii*)."
       examples: []

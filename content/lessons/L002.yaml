@@ -84,8 +84,8 @@ exercises:
     context: {sv: "Axel frågar Giorgio artigt om han är italienare.", en: ""}
     options:
       - {it: "È", correct: true}
-      - {it: "Sei", approved: false, feedback: {sv: "Sei hör till tu. Till Giorgio säger Axel Lei, och Lei tar samma form som han/hon: è.", en: ""}}
-      - {it: "Sono", approved: false, feedback: {sv: "Sono = jag är.", en: ""}}
+      - {it: "Sei", approved: false, feedback: {sv: "*Sei* hör till *tu*. Till Giorgio säger Axel *Lei*, och *Lei* tar samma form som han/hon: *è*.", en: ""}}
+      - {it: "Sono", approved: false, feedback: {sv: "*Sono* = jag är.", en: ""}}
     notes: [n-lei-polite]
 
   - id: L002-e03
@@ -96,8 +96,8 @@ exercises:
     context: {sv: "Axel frågar den lilla flickan.", en: ""}
     options:
       - {it: "Sei", correct: true}
-      - {it: "È", approved: false, feedback: {sv: "Till ett barn säger man tu, och tu tar sei.", en: ""}}
-      - {it: "Sono", approved: false, feedback: {sv: "Sono = jag är.", en: ""}}
+      - {it: "È", approved: false, feedback: {sv: "Till ett barn säger man *tu*, och *tu* tar *sei*.", en: ""}}
+      - {it: "Sono", approved: false, feedback: {sv: "*Sono* = jag är.", en: ""}}
 
   - id: L002-e04
     after: L002-c2
@@ -106,8 +106,8 @@ exercises:
     prompt: {sv: "Du vill fråga en äldre herre du inte känner hur han mår. Vad säger du?", en: ""}
     options:
       - {it: "Come sta?", correct: true}
-      - {it: "Come stai?", approved: false, feedback: {sv: "Come stai? är du-formen, för barn, vänner och jämnåriga.", en: ""}}
-      - {it: "E tu?", approved: false, feedback: {sv: "E tu? är du-formen. Artigt: e Lei?", en: ""}}
+      - {it: "Come stai?", approved: false, feedback: {sv: "*Come stai*? är du-formen, för barn, vänner och jämnåriga.", en: ""}}
+      - {it: "E tu?", approved: false, feedback: {sv: "*E tu*? är du-formen. Artigt: *e Lei*?", en: ""}}
 
   - id: L002-e05
     after: L002-c2
@@ -124,11 +124,11 @@ exercises:
     sv: "Är du italienare? (artigt, till en man)"
     it: "Lei è italiano?"
     accept: ["È italiano?"]
-    hint: {sv: "è: håll ner e-tangenten på mobilen.", en: ""}
+    hint: {sv: "*è*: håll ner e-tangenten på mobilen.", en: ""}
     common_errors:
-      - {it: "Lei e italiano?", result: accent-meaning, feedback: {sv: "Med accent: è = är, e = och.", en: ""}, notes: [n-e-accent]}
-      - {it: "Lei é italiano?", result: accent-mild, feedback: {sv: "Accenten lutar åt andra hållet: è, inte é som i idé.", en: ""}, notes: [n-e-accent]}
-      - {it: "Sei italiano?", result: hard, feedback: {sv: "Grammatiskt rätt, men det är du-formen. Till en främling: Lei è italiano?", en: ""}}
+      - {it: "Lei e italiano?", result: accent-meaning, feedback: {sv: "Med accent: *è* = är, *e* = och.", en: ""}, notes: [n-e-accent]}
+      - {it: "Lei é italiano?", result: accent-mild, feedback: {sv: "Accenten lutar åt andra hållet: *è*, inte *é* som i idé.", en: ""}, notes: [n-e-accent]}
+      - {it: "Sei italiano?", result: hard, feedback: {sv: "Grammatiskt rätt, men det är du-formen. Till en främling: *Lei è italiano*?", en: ""}}
 
   - id: L002-e07
     after: L002-c2
@@ -137,7 +137,7 @@ exercises:
     sv: "Hur mår du? (till flickan)"
     it: "Come stai?"
     common_errors:
-      - {it: "Come sta?", result: hard, feedback: {sv: "Det är den artiga formen. Till ett barn: come stai?", en: ""}}
+      - {it: "Come sta?", result: hard, feedback: {sv: "Det är den artiga formen. Till ett barn: *come stai*?", en: ""}}
 
   - id: L002-e08
     after: L002-c2

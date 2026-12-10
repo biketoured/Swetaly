@@ -89,8 +89,8 @@ exercises:
     prompt: {sv: "Du bor i Milano. Hur säger du det?", en: ""}
     options:
       - {it: "Abito a Milano.", correct: true}
-      - {it: "Abito in Milano.", approved: false, feedback: {sv: "In står före ett land (in Italia). Före en stad: a.", en: ""}, notes: [n-di-a-in]}
-      - {it: "Abito di Milano.", approved: false, feedback: {sv: "Di = från: sono di Milano = jag är från Milano. Bor i en stad: abito a.", en: ""}, notes: [n-di-a-in]}
+      - {it: "Abito in Milano.", approved: false, feedback: {sv: "*In* står före ett land (*in Italia*). Före en stad: *a*.", en: ""}, notes: [n-di-a-in]}
+      - {it: "Abito di Milano.", approved: false, feedback: {sv: "*Di* = från: *sono di Milano* = jag är från Milano. Bor i en stad: *abito a*.", en: ""}, notes: [n-di-a-in]}
 
   - id: L012-e02
     after: L012-c1
@@ -100,8 +100,8 @@ exercises:
     context: {sv: "Jag åker till Sverige.", en: ""}
     options:
       - {it: "in", correct: true}
-      - {it: "a", approved: false, feedback: {sv: "A står före en stad (a Trento). Före ett land: in.", en: ""}, notes: [n-di-a-in]}
-      - {it: "di", approved: false, feedback: {sv: "Di = från. Till ett land: in.", en: ""}, notes: [n-di-a-in]}
+      - {it: "a", approved: false, feedback: {sv: "*A* står före en stad (*a Trento*). Före ett land: *in*.", en: ""}, notes: [n-di-a-in]}
+      - {it: "di", approved: false, feedback: {sv: "*Di* = från. Till ett land: *in*.", en: ""}, notes: [n-di-a-in]}
 
   - id: L012-e03
     after: L012-c1
@@ -111,8 +111,8 @@ exercises:
     context: {sv: "Jag är från Rom.", en: ""}
     options:
       - {it: "di", correct: true}
-      - {it: "a", approved: false, feedback: {sv: "Sono a Roma = jag är i Rom. Från = di.", en: ""}, notes: [n-di-a-in]}
-      - {it: "in", approved: false, feedback: {sv: "In står före ett land. Från = di.", en: ""}, notes: [n-di-a-in]}
+      - {it: "a", approved: false, feedback: {sv: "*Sono a Roma* = jag är i Rom. Från = *di*.", en: ""}, notes: [n-di-a-in]}
+      - {it: "in", approved: false, feedback: {sv: "*In* står före ett land. Från = *di*.", en: ""}, notes: [n-di-a-in]}
 
   - id: L012-e04
     after: L012-c1
@@ -129,8 +129,8 @@ exercises:
     prompt: {sv: "Du vill veta när Luca åker hem till Trento. Vad frågar du?", en: ""}
     options:
       - {it: "Quando vai a Trento?", correct: true}
-      - {it: "Dove vai a Trento?", approved: false, feedback: {sv: "Dove = var, vart. När = quando.", en: ""}}
-      - {it: "Come vai a Trento?", approved: false, feedback: {sv: "Come = hur. När = quando.", en: ""}}
+      - {it: "Dove vai a Trento?", approved: false, feedback: {sv: "*Dove* = var, vart. När = *quando*.", en: ""}}
+      - {it: "Come vai a Trento?", approved: false, feedback: {sv: "*Come* = hur. När = *quando*.", en: ""}}
 
   - id: L012-e06
     after: L012-c2
@@ -140,8 +140,8 @@ exercises:
     context: {sv: "Om fyra månader.", en: ""}
     options:
       - {it: "Tra", correct: true}
-      - {it: "In", approved: false, feedback: {sv: "In = i (in Italia). Om en tid = tra.", en: ""}}
-      - {it: "Per", approved: false, feedback: {sv: "Per quattro mesi = i fyra månader (så länge). Om fyra månader = tra.", en: ""}}
+      - {it: "In", approved: false, feedback: {sv: "*In* = i (*in Italia*). Om en tid = *tra*.", en: ""}}
+      - {it: "Per", approved: false, feedback: {sv: "*Per quattro mesi* = i fyra månader (så länge). Om fyra månader = *tra*.", en: ""}}
 
   - id: L012-e07
     after: L012-c2
@@ -158,8 +158,8 @@ exercises:
     prompt: {sv: "Luca bor med sin mormor i Trento. Vad säger han?", en: ""}
     options:
       - {it: "Abito con mia nonna.", correct: true}
-      - {it: "Abito con tua nonna.", approved: false, feedback: {sv: "Tua = din. Min = mia.", en: ""}, notes: [n-poss-thing]}
-      - {it: "In Trento abito con mia nonna.", approved: false, feedback: {sv: "Trento är en stad: a Trento.", en: ""}, notes: [n-di-a-in]}
+      - {it: "Abito con tua nonna.", approved: false, feedback: {sv: "*Tua* = din. Min = *mia*.", en: ""}, notes: [n-poss-thing]}
+      - {it: "In Trento abito con mia nonna.", approved: false, feedback: {sv: "Trento är en stad: *a Trento*.", en: ""}, notes: [n-di-a-in]}
 
   - id: L012-e09
     after: L012-c2
@@ -181,7 +181,7 @@ exercises:
     prompt: {sv: "Luca vill att ni går upp i bergen. Vad säger han?", en: ""}
     options:
       - {it: "Andiamo in montagna!", correct: true}
-      - {it: "Andiamo a montagna!", approved: false, feedback: {sv: "In montagna är ett fast uttryck: i bergen, till bergen.", en: ""}, notes: [n-di-a-in]}
-      - {it: "Andiamo di montagna!", approved: false, feedback: {sv: "Di = från. Till bergen = in montagna.", en: ""}, notes: [n-di-a-in]}
+      - {it: "Andiamo a montagna!", approved: false, feedback: {sv: "*In montagna* är ett fast uttryck: i bergen, till bergen.", en: ""}, notes: [n-di-a-in]}
+      - {it: "Andiamo di montagna!", approved: false, feedback: {sv: "*Di* = från. Till bergen = *in montagna*.", en: ""}, notes: [n-di-a-in]}
 
 dessert: d-erasmus
