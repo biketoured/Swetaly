@@ -24,3 +24,6 @@ Thumbs.db
 .scratch/
 # Generated review pages
 build/
+
+# Git worktrees for parallel sessions (app-v1, 2026-12-10)
+.claude/worktrees/
