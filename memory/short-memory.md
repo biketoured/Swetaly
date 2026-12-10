@@ -23,6 +23,8 @@ _Last updated: 2026-12-08_
 - **Learner test view built (2026-12-07, second session):** `tools/learner-test/` + `scripts/build-learner.mjs` + `scripts/serve-learner.mjs`, `npm run learner` / `npm run serve:learner`. L001–L008 step by step, as on the phone, with tap glosses, TTS, answer checking, re-queue and a local log with "Kopiera". Tests 18/18. Smoke-tested in an isolated headless Chrome at 412 px: all 6 lessons finish, 0 JS errors. Run over USB (chrome://inspect port forwarding, 127.0.0.1:8767). Edvard tested L001–L002 on 2026-12-07/08; **L003–L009 he tests later** (restart the server then, to copy his results). Server stopped. Background: `proposals/phone-test-readiness-2026-12-06.md`.
 - **Git:** Edvard pushed 749e8bd. Uncommitted since: L001 notes, a1.yaml, L001.md, roles.mjs, build-pages.mjs, v1-scope.md, memory, both procedure files.
 
+- **App v1 (2026-12-10):** branch app-v1 in `.claude/worktrees/app-v1`, last commit d7ec066; 44 app + 29 content-tool tests pass; build and Edge smoke test clean. Not merged, not pushed (Claude's push was blocked; Edvard pushes). Done today after his checklist answers: colour tiers, note style, leech 8, Oxlint, FSRS weeks tests, hidden words + "Lägg till fler ord", verb grid. Languages postponed. Open: content marking (`*…*`, verb grids), the phone test, two small confirmations (todo.md "APP v1").
+
 ## Recent sessions
 - 2026-12-05: vision, scoping, the panel (21 agents), repo reviews (approvals G1–G21, Q6–Q16 recorded), v1 scope, archived example L001.
 - 2026-12-06: the phone test (speech recognition is matched strictly; .txt backups), Pizzeria Sorpresa archived, the lesson workflow, the curriculum, L001 and L002 done, L003 drafted, reviewed and at step 4.

@@ -81,6 +81,7 @@ Format: `- [ ] (date added) task — context`. When finished: `- [x] (date added
 ---
 
 # LONG TERM
+- [ ] (2026-12-10) **Second content language (English).** Postponed by Edvard (2026-12-10): "this app will be niched towards swedes". Facts for when it comes back: the lesson YAML already has `en: ""` beside most Swedish texts; the content build (`scripts/lib/compile.mjs`, `sv()`) keeps only sv. Claude's recommended route: the build writes one file per language (content.sv.json, content.en.json), each text falling back to Swedish; the app loads the file matching the interface language, so no screen changes. The interface texts already exist in sv and en (`app/src/locales/`).
 - [ ] (2026-12-09) **Gamification and account** (Edvard): streak flame, hearts, coins called **lire**, and an account system. Updated 2026-12-09: moved from "Never" to **"Later, gated"** in docs/v1-scope.md. **Gate:** Edvard must first make an explicit choice about noise and gamification (how loud and pushy the app may be); do not design or build before that. When that choice comes up, bring the panel arguments: the 05-12 panel rejected Zmaj-style hearts/coins/streaks by consensus (proposals/repo-review-final.md §3); hearts that stop a lesson after mistakes are the most criticised mechanic in this market. Account system: will be built (Edvard); the panel advice is to offer it after the first lesson with "keep going without" (repo review 2), not a sign-up wall.
 
 - [ ] (2026-12-05) **A2 idea (Edvard):** at A2, reduce or remove words the learner should already know or can infer from context. Reference list: `proposals/frequent-words.md`. Panel cautions: never grammar words; understanding ≠ producing.
@@ -235,3 +236,24 @@ Format: `- [ ] (date added) task — context`. When finished: `- [x] (date added
 - [ ] (2026-12-09) **L015 (students): content open**, between the build-up and the trip. Grammar g-are-pl stays.
 - [ ] (2026-12-09) **L017 (students): the group on Gotland.** Grammar g-essere-avere-pl (siamo, siete, sono) suits a group trip.
 - [ ] (2026-12-09) **Roger: when does his arc start?** Not decided (Edvard: after L017 "not decided yet").
+
+# APP v1 (branch app-v1, worktree .claude/worktrees/app-v1; progress log in its docs/app-build-plan.md)
+- [x] (2026-12-10, done 2026-12-10) Steps 1–6 built: setup, content build, storage + backup, FSRS engine, answer checking, all screens; bug review and screen tests (commit 73bcb96).
+- [x] (2026-12-10, done 2026-12-10, abcd123) **Linter:** Oxlint (not ESLint: typescript-eslint doesn't support TypeScript 7), in `npm run check`.
+- [x] (2026-12-10, done 2026-12-10, 3db8dbd) **Note style setting:** bold + italics (default) / dark green / dark blue, for words marked `*…*`.
+- [x] (2026-12-10, done 2026-12-10, 3db8dbd) **Feedback colours, four tiers.**
+- [x] (2026-12-10, moved 2026-12-10 to LONG TERM) ~~Languages~~: postponed by Edvard: "this app will be niched towards swedes".
+- [x] (2026-12-10, done 2026-12-10, 3db8dbd) **Leech line 5 → 8.**
+- [x] (2026-12-10, done 2026-12-10, 0055432) **Hidden words + "Lägg till fler ord"** in the dojo. Edge rule (when nothing at all is due, adding is always allowed): OK'd by Edvard 2026-12-10.
+- [ ] (2026-12-10) **Content: mark Italian words in notes with `*…*`** (Edvard chose author marking; docs/content-model.md P7). For Edvard and the Lesson Builder; until then notes show plain text.
+- [ ] (2026-12-10) **Verb grid content:** the Lesson Builder adds `type: verb-grid` exercises (`verb`, optional `tense`, optional `models`; docs/content-model.md P8); irregular verbs need `tables` from Edvard's grammar book. The app side is done (d7ec066).
+- [x] (2026-12-10, done 2026-12-10) **Grid pass-mark rule** (one exercise, right only if every blank is right): OK'd by Edvard.
+- [ ] (2026-12-10) **Verb grid `then:` follow-up sentence** (the archived L001 example has one): not shown by the app yet; the build warns.
+- [ ] (2026-12-10) **Edvard: push app-v1 yourself.** Claude's push was blocked by the safety check (2026-12-10): `git -C C:\Ego\Hippolangus\.claude\worktrees\app-v1 push -u origin app-v1`.
+- [ ] (2026-12-10) **App name:** not decided (Hippolangus is the placeholder).
+- [x] (2026-12-10, done 2026-12-10, ae13167) **FSRS over weeks + a break:** tests pass (8 weeks daily; a 2-month break piles up all due words, least remembered first).
+- [x] (2026-12-10, done 2026-12-10, d7ec066) **Verb grid exercise (app side).**
+- [ ] (2026-12-10) **Phone test over USB** (Edvard, planned for the weekend of 12–13 Dec): `npm run phone` in app/, see app/README.md. Retest persistent storage after installing.
+- [x] (2026-12-10, done 2026-12-10) **Merge app-v1 into main** (Edvard asked).
+- [ ] (2026-12-10) **npm audit: 4 moderate, build tools only** (glob, minimatch under vite-plugin-pwa → workbox-build). Not in the shipped app. The only offered fix downgrades vite-plugin-pwa to 1.1.0 (breaking). Re-check when workbox-build moves past glob ^11.
+- [ ] (LATER) Simulated learner over months (Edvard: later).
