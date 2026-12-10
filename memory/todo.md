@@ -154,7 +154,7 @@ Format: `- [ ] (date added) task — context`. When finished: `- [x] (date added
 - [x] (2026-12-06, done 2026-12-06) **L001 step 3 → 4 (Claude):** merge the 7 reviews into `content/drafts/L001.md` §4, write the §5 questions, status → step 4, commit.
 - [x] (2026-12-06, replaced by the Q1–Q3 item below) **Edvard: answer the L001 §5 questions**.
 - [x] (2026-12-06, done 2026-12-06: confirmed, source updated) **Dessert d-ciao-schiavo: read the Treccani entry for "ciao" directly** before status `checked`. So far: Wiktionary, Il Post, a newspaper citing Treccani.
-- [ ] (2026-12-06) **Edvard: push the local commits** (9+ ahead of origin). Also turn off USB debugging on the phone after the tests.
+- [x] (2026-12-06, done 2026-12-10: main pushed to 9a6b1c0) **Edvard: push the local commits.** The USB-debugging reminder moved to the phone-test item.
 - [x] (2026-12-06, done 2026-12-06: Axel thread; new ending; light speaking L1–5) **Edvard: answer L001 §5 Q1–Q3** in `content/drafts/L001.md` (Q1 a light thread through L1–9, e.g. Axel travelling in Veneto; Q2 native check of the ending "Ciao, Teresa!"; Q3 speaking in L1–3: listen-and-repeat, no FSRS, self-rating after a mismatch). Then Claude runs step 5.
 - [x] (2026-12-06, done 2026-12-06 in the L002 draft) **L002 must teach *come sta?* and *e Lei?*** The L001 note `n-ciao-register` promises it. Also reuse L001's owed words (ciao, buongiorno, mi chiamo, piacere, come stai?, bene, grazie, e tu?) in ≥ 2 of L002–L008.
 - [ ] (2026-12-06) **App requirements from the L001 review** (for the app build):
@@ -246,7 +246,7 @@ Format: `- [ ] (date added) task — context`. When finished: `- [x] (date added
 - [x] (2026-12-10, done 2026-12-10, 3db8dbd) **Leech line 5 → 8.**
 - [x] (2026-12-10, done 2026-12-10, 0055432) **Hidden words + "Lägg till fler ord"** in the dojo. Edge rule (when nothing at all is due, adding is always allowed): OK'd by Edvard 2026-12-10.
 - [x] (2026-12-10, done 2026-12-10, 559d5e6 + 9a6b1c0) **Content: mark Italian words with `*…*`**: 311 texts in 23 files, by hand; the app renders marks in meanings, feedback, hints, titles and desserts; the checker blocks an unpaired `*`; the lesson-loop skill tells new lessons to mark. Story Swedish (translations, narration) is dark grey #55534c.
-- [ ] (2026-12-10) **Edvard: glance at the marking** in the review pages (`npm run pages`, marks show bold italic) or in the app. Judgement calls to check: loanwords in a Swedish sense left plain (espresso, grappa, grappan, cappuccinon, tiramisùn, "latte" as Swedes say it); proper names plain (Via Postumia, Bassano del Grappa, Arco dei Gavi, Mamma Erasmus); Latin plain (cuniculus, Suavium); lesson themes and story chapter titles plain. The *-i* in g-prep-di-a-in's note says "på *i*" (no hyphen, as written).
+- [x] (2026-12-10, done 2026-12-10: Edvard "Good, leave all those cases out") **Edvard: glance at the marking** in the review pages (`npm run pages`, marks show bold italic) or in the app. Judgement calls to check: loanwords in a Swedish sense left plain (espresso, grappa, grappan, cappuccinon, tiramisùn, "latte" as Swedes say it); proper names plain (Via Postumia, Bassano del Grappa, Arco dei Gavi, Mamma Erasmus); Latin plain (cuniculus, Suavium); lesson themes and story chapter titles plain. The *-i* in g-prep-di-a-in's note says "på *i*" (no hyphen, as written).
 - [ ] (2026-12-10) **Learner-test view** (`tools/learner-test/`, the older prototype) still shows `*…*` as raw asterisks. Fix only if it is still used; the app replaces it.
 - [ ] (2026-12-10) **Verb grid content:** the Lesson Builder adds `type: verb-grid` exercises (`verb`, optional `tense`, optional `models`; docs/content-model.md P8); irregular verbs need `tables` from Edvard's grammar book. The app side is done (d7ec066).
 - [x] (2026-12-10, done 2026-12-10) **Grid pass-mark rule** (one exercise, right only if every blank is right): OK'd by Edvard.
@@ -256,7 +256,7 @@ Format: `- [ ] (date added) task — context`. When finished: `- [x] (date added
 - [ ] (2026-12-10) **App name:** not decided (Hippolangus is the placeholder).
 - [x] (2026-12-10, done 2026-12-10, ae13167) **FSRS over weeks + a break:** tests pass (8 weeks daily; a 2-month break piles up all due words, least remembered first).
 - [x] (2026-12-10, done 2026-12-10, d7ec066) **Verb grid exercise (app side).**
-- [ ] (2026-12-10) **Phone test over USB** (Edvard, planned for the weekend of 12–13 Dec): `npm run phone` in app/, see app/README.md. Retest persistent storage after installing.
+- [ ] (2026-12-10) **Phone test over USB** (Edvard, planned for the weekend of 12–13 Dec): `npm run phone` in app/, see app/README.md. Retest persistent storage after installing. Turn off USB debugging on the phone afterwards.
 - [x] (2026-12-10, done 2026-12-10) **Merge app-v1 into main** (Edvard asked).
 - [ ] (2026-12-10) **npm audit: 4 moderate, build tools only** (glob, minimatch under vite-plugin-pwa → workbox-build). Not in the shipped app. The only offered fix downgrades vite-plugin-pwa to 1.1.0 (breaking). Re-check when workbox-build moves past glob ^11.
 - [ ] (LATER) Simulated learner over months (Edvard: later).
