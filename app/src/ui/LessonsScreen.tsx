@@ -3,6 +3,7 @@
 import { useTranslation } from 'react-i18next';
 import { useApp } from './AppContext';
 import { nextLesson, openLessons, dojoQueue } from '../engine/queues';
+import { duePoints } from '../engine/grammar';
 import { lessonMinutes } from './LessonRunner';
 import { UpdateBanner } from './UpdateBanner';
 
@@ -12,6 +13,7 @@ export function LessonsScreen({ go }: { go: (hash: string) => void }) {
   const open = openLessons(content, state);
   const nl = nextLesson(content, state);
   const due = dojoQueue(content, state, now()).length;
+  const grammarDue = duePoints(content, state, now()).length;
   return (
     <main>
       <UpdateBanner />
@@ -29,6 +31,11 @@ export function LessonsScreen({ go }: { go: (hash: string) => void }) {
         {due > 0 && (
           <button type="button" className="dojo-link" onClick={() => go('#/dojo')}>
             {settings.backlogCounter ? t('today.dojoCount', { n: due }) : t('today.dojo')}
+          </button>
+        )}
+        {grammarDue > 0 && (
+          <button type="button" className="dojo-link" onClick={() => go('#/grammar')}>
+            {settings.backlogCounter ? t('today.grammarCount', { n: grammarDue }) : t('today.grammar')}
           </button>
         )}
       </div>

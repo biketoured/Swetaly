@@ -1,7 +1,7 @@
 // Small building blocks shared by the screens.
 import { useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import type { GrammarPoint, Note } from '../content/types';
+import type { GrammarPoint, Note, VerbExample } from '../content/types';
 import { say } from './speech';
 
 export function SpeakerIcon() {
@@ -72,8 +72,10 @@ export function GrammarView({ g, part = null, skip = new Set<string>() }: { g: G
 }
 
 /** The six persons of one tense: the "verb tree" (Edvard, 2026-12-10: only the tapped tense, plus the infinitive). */
-export function VerbTree({ infinitive, tenseName, table, persons, highlight }: {
+export function VerbTree({ infinitive, tenseName, table, persons, highlight, examples }: {
   infinitive: string; tenseName: string; table: string[]; persons: string[]; highlight?: number;
+  /** Edvard's example sentences, shown in the tapped person (the first person when none was tapped) */
+  examples?: VerbExample[];
 }) {
   return (
     <div className="verbtree">
@@ -85,6 +87,11 @@ export function VerbTree({ infinitive, tenseName, table, persons, highlight }: {
           </tr>
         ))}
       </tbody></table>
+      {examples && examples.length > 0 && (
+        <ul className="verbex">
+          {examples.map((x, i) => <li key={i}><span lang="it">{x.it[highlight ?? 0]}</span> <PlayButton text={x.it[highlight ?? 0]} /><br /><span className="muted">{x.sv[highlight ?? 0]}</span></li>)}
+        </ul>
+      )}
     </div>
   );
 }

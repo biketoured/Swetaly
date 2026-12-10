@@ -53,6 +53,16 @@ export interface ExerciseEvent extends Base {
   result?: string; given?: string; practice?: boolean;
 }
 
+/** One answer to a grammar drill (the grammar dojo, or a grammar question in a lesson). */
+export interface GrammarEvent extends Base {
+  type: 'grammar';
+  pointId: string; drillId: string;
+  grade: 'ok' | 'almost' | 'wrong' | 'dont-know';
+  where: 'dojo' | 'review';
+  lessonId?: string; practice?: boolean;
+  result?: string; given?: string;
+}
+
 export interface LessonStartEvent extends Base { type: 'lesson-start'; lessonId: string; practice: boolean }
 export interface LessonFinishEvent extends Base {
   type: 'lesson-finish'; lessonId: string; practice: boolean;
@@ -67,7 +77,7 @@ export interface LookupEvent extends Base { type: 'lookup'; key: string; lessonI
 
 export type AppEvent =
   | AnswerEvent | DontKnowEvent | KnownEvent | UnknownEvent | AddEvent | UndoEvent | OverrideEvent
-  | ExerciseEvent | LessonStartEvent | LessonFinishEvent | NoteEvent | LookupEvent;
+  | ExerciseEvent | GrammarEvent | LessonStartEvent | LessonFinishEvent | NoteEvent | LookupEvent;
 
 /** Distributes Omit over the union, so each event type keeps its own fields. */
 export type NewEvent = AppEvent extends infer E ? E extends AppEvent ? Omit<E, 'id' | 'ts'> : never : never;

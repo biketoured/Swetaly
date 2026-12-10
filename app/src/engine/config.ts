@@ -14,6 +14,14 @@ export const CONFIG = {
   levelBands: [3, 10, 21] as const,
   /** Old due words reviewed inside a lesson (Edvard, 2026-12-09: "3–5"). */
   lessonReviews: { min: 3, max: 5 },
+  /**
+   * Grammar (docs/grammar-dojo.md; Edvard, 2026-12-10/11). The numbers are Claude's proposal:
+   *   pool        answers that close one review of a point
+   *   good, hard  share right for Bra / Svårt; below that, Igen (from Lexicommons)
+   *   minDrills   a point with fewer sentences stays out of the dojo, so it never repeats itself
+   *   perLesson   grammar questions in a regular lesson (taken from the lesson's max of 5 reviews) and in an E lesson
+   */
+  grammar: { pool: 4, good: 0.85, hard: 0.7, minDrills: 6, perLesson: { core: 2, filler: 6 } },
   /** Pass mark: share right at the first try on checked exercises (Edvard, 2026-12-10). */
   passMark: 0.6,
   /** A wrong exercise or an "Igen" word comes back at most once more in the same lesson. */

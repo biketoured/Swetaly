@@ -1,6 +1,10 @@
 # DRAFT 2026-12-06, written by Claude for L006 (the dinner: naming things on the table). Needs native review.
 id: g-gender-def-sg
 level: A1
+# What the grammar dojo drills for this point (docs/grammar-dojo.md). skip = story lines to leave out.
+covers:
+  articles: [il, la, "l'"]
+  skip: []
 title:
   sv: "*Il*, *la*, *l'*: bestämd artikel och genus"
   en: ""

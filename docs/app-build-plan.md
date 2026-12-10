@@ -84,6 +84,10 @@
   - Verb grid (`verb-grid`): 2–3 random blanks, one FSRS answer per blank; spec in docs/content-model.md P8.
   - Languages postponed (Edvard: the app is for Swedes).
   - Tests: 44 app + 29 content-tool; build OK; Edge smoke test clean.
+- **2026-12-11, branch `grammar-dojo` (Edvard: "build the grammar dojo and the grammar logic that we have decided"):**
+  - The grammar dojo, grammar questions in lessons, pooled grammar reviews, fair blame for picked options (C4), and example sentences in the verb tree. Everything is in `docs/grammar-dojo.md`.
+  - 154 questions from 5 grammar points, found by the build; nothing tagged by hand.
+  - Tests: 59 app + 35 content-tool, all pass; `tsc`, Oxlint and licences clean. Headless Edge at 390 px: a whole round of 16 questions, answers kept after a reload, no JS errors, no overflow at 320 px with 200% text.
 - **NEXT (not started; each needs Edvard or real content):**
   - test on the phone over USB (Edvard);
   - P1 `tables` for irregular verbs (Lesson Builder, native-checked);

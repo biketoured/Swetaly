@@ -1,0 +1,75 @@
+# The grammar dojo
+
+Decided by Edvard 2026-12-10 and 2026-12-11; built 2026-12-11 on the branch `grammar-dojo`.
+
+The grammar dojo asks about grammar the learner has met, when it is time to repeat it. A question is a sentence from a story with one word missing:
+- **Articles** (*il/la/l'*, *un/una*): pick from buttons.
+- **Verbs:** type the form. The Swedish sentence, the infinitive, the tense and the person are shown, so only one answer fits.
+
+It opens from Lektioner ("Öppna grammatikdojon"), and only when something is due.
+
+## What Edvard does
+
+**Write example sentences** in `content/words/verb-examples.yaml`. The instructions are at the top of that file. One sentence becomes six, one per person:
+```yaml
+verb_examples:
+  w-volere:
+    condizionale:
+      - it: "[verb] sempre cantare."
+        sv: "[jag] skulle alltid vilja sjunga."
+```
+Two rules: the Swedish names the person (`[jag]`), and no other word may change with the person. Adjectives (*stanco/stanchi*) and *mio, tuo, mi, ti* change. Adverbs (*sempre, bene*) never do.
+
+The sentences show under the verb tree at once. They become dojo questions when a grammar point in a lesson covers that verb and tense, and the lesson where the verb is taught is passed.
+
+**Add a grammar point to the dojo** with `covers:` in its file, `content/grammar/g-….yaml`:
+```yaml
+covers: {verbs: [w-essere], tense: presente, persons: [io, tu, lei]}   # or {conj: are, tense: presente, …}
+covers: {articles: [il, la, "l'"]}
+```
+The build finds the sentences by itself; nothing is tagged by hand. `skip: [L011-c2-09]` leaves out a line that would be wrong (there, *sei* means six).
+
+## How it decides what to ask
+
+1. **A point opens** when its lesson is passed and at least 6 different sentences come from passed lessons.
+2. **Answers are pooled per point**, from the dojo and from lesson exercises (first try only, never practice). When the point is due and the pool holds 4 answers, they count as **one** review: Bra from 85% right, Svårt from 70%, otherwise Igen. FSRS then picks the next day. Before its first review, a point is always due.
+3. **A miss** brings the point back the next day (04:00), normally with another sentence. It doesn't reset the memory.
+4. **"Vet inte"** is neutral: the point waits until the next day.
+5. **Lessons take some too.** A regular lesson has at most 5 reviews, of which at most 2 are grammar. An E lesson adds up to 6 grammar questions. They don't count towards the 60% pass mark.
+
+The numbers are in `app/src/engine/config.ts` (`grammar`).
+
+## Fair blame (C4)
+
+For exercises where you pick an option:
+- A right pick may be a guess, so it counts for the word only if the word has no card yet.
+- A wrong pick that contains the word in another form is not a forgotten word. It counts against the grammar point that the option's note is about.
+
+Old answers are not regraded for words. They do count as grammar evidence, so the dojo starts from real history.
+
+## How it fails
+
+| What goes wrong | What happens | Who finds out |
+|---|---|---|
+| A wrong verb, person, tense or line id in `covers:` or the example sentences | The build stops and the old content stays | Whoever runs the build; the message names the file |
+| An example sentence with a word that may change with the person | Warning; the sentence is still used | Same |
+| A point has under 6 sentences | It stays out of the dojo, silently | Look at the build's count: "Grammar dojo: 154 sentences (…)" |
+| A sentence is removed or changed later | Old answers stay in the log; the point's history is kept | Nobody needs to |
+| An older `content.json` without grammar | No dojo button; everything else works | – |
+
+## Known limits
+
+- **Present singular and articles only**, because that is what the lessons teach so far.
+- **The lessons' evidence is slightly kind.** A right answer always counts; a wrong one counts only if its option or common error has a note tied to a grammar point. Dojo answers have no such bias.
+- **E lessons** are tested with made-up content only: no E lesson is written yet.
+- "han/hon/ni (artigt)" is shown for the third person, also when the Swedish sentence says "du (artigt)".
+
+## Where the code is
+
+| Part | File |
+|---|---|
+| Finds the sentences at build time | `scripts/lib/drills.mjs` (tests: `scripts/test/drills.test.mjs`) |
+| Decides what is due | `app/src/engine/grammar.ts` (tests: `grammar.test.ts`) |
+| What a lesson takes | `lessonMix` in `app/src/engine/queues.ts` |
+| Fair blame | `app/src/engine/grade.ts` |
+| Screens | `app/src/ui/GrammarDojoScreen.tsx`, `DrillView.tsx` |

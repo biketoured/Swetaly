@@ -136,7 +136,7 @@ async function drive(lesson: L, stop: () => boolean) {
       await click(byName(/^Kontrollera$/)!);
       continue;
     }
-    const b = byName(/^(Börja|Fortsätt|Visa|Bra|Jag sa det)$/);
+    const b = byName(/^(Börja|Fortsätt|Visa|Visa svaret|Bra|Jag sa det)$/);
     if (!b) throw new Error('stuck at: ' + document.body.textContent?.slice(0, 300));
     await click(b);
   }
@@ -335,4 +335,77 @@ test('feedback with *…* marks shows styled Italian, never literal asterisks', 
   expect([...r.container.querySelectorAll('b.itw')].map(b => b.textContent)).toEqual(['Sono', 'sei']);
   expect(r.container.textContent).not.toContain('*');
   r.unmount();
+});
+
+// ---------- the grammar dojo (2026-12-11) ----------
+const upTo = async (store: Store, id: string) => {
+  for (const l of content.lessons) { await pass(store, l.id); if (l.id === id) return; }
+};
+/** Answers the question on the screen; the blank's line and the Swedish identify the drill. */
+async function answerDrill(right: boolean) {
+  const line = document.querySelector('.gapline')!.textContent ?? '';
+  const svLine = document.querySelector('.gapline')!.nextElementSibling!.textContent ?? '';
+  const d = content.drills!.find(x => x.it.replace('___', '') === line && x.sv === svLine)!;
+  expect(d).toBeTruthy();
+  const input = screen.queryByLabelText('Ditt svar') as HTMLInputElement | null;
+  if (input) {
+    fireEvent.change(input, { target: { value: right ? d.answer.toLowerCase() : 'xyzq' } });
+    await click(byName(/^Kontrollera$/)!);
+  } else await click(openOptions().find(b => (b.textContent === d.answer) === right)!);
+  return d;
+}
+
+test('the grammar dojo stays closed until lessons are passed, and Lektioner links to it once something is due', async () => {
+  await start(memoryStore(), '#/grammar');
+  expect(screen.getByText(/öppnar när du har klarat/)).toBeTruthy();
+});
+
+test('the grammar dojo: a whole round with one miss is logged, ends, and comes back tomorrow', async () => {
+  const store = memoryStore();
+  await upTo(store, 'L008');
+  await start(store);
+  await click(byName(/Öppna grammatikdojon/)!);
+  await screen.findByText(/Skriv rätt form av verbet|Välj rätt artikel/);
+  let asked = 0;
+  const first = await answerDrill(false);
+  expect(screen.getByText(/kommer tillbaka i morgon/)).toBeTruthy();
+  await click(byName(/^Fortsätt$/)!); asked++;
+  while (document.querySelector('.gapline') && asked < 60) { await answerDrill(true); await click(byName(/^Fortsätt$/)!); asked++; }
+  expect(screen.getByText(/Klart för nu/)).toBeTruthy();
+  const evs = (await store.all()).filter(e => e.type === 'grammar');
+  expect(evs.length).toBe(asked);
+  expect(evs[0]).toMatchObject({ pointId: first.point, grade: 'wrong', where: 'dojo' });
+  const { replay } = await import('../engine/state');
+  const { duePoints } = await import('../engine/grammar');
+  const s = replay(await store.all(), content);
+  expect(duePoints(content, s, Date.now())).toEqual([]);
+  expect(duePoints(content, s, Date.now() + 864e5)).toContain(first.point);
+});
+
+test('undo in the grammar dojo shows the same question again', async () => {
+  const store = memoryStore();
+  await upTo(store, 'L008');
+  await start(store, '#/grammar');
+  const before = document.querySelector('.gapline')!.textContent;
+  await answerDrill(false);
+  await click(byName(/^Ångra svaret$/)!);
+  expect(document.querySelector('.gapline')!.textContent).toBe(before);
+  expect(screen.queryByText(/kommer tillbaka i morgon/)).toBeNull();
+  const { replay } = await import('../engine/state');
+  expect([...replay(await store.all(), content).grammar.values()].reduce((n, x) => n + x.total, 0)).toBe(0);
+});
+
+test('a regular lesson asks two grammar questions from earlier lessons', async () => {
+  const store = memoryStore();
+  await upTo(store, 'L008');
+  await start(store, '#/lesson/L009');
+  const l9 = content.lessons.find(l => l.id === 'L009')!;
+  const isDrill = () => !!screen.queryByText(/Skriv rätt form av verbet|Välj rätt artikel/);
+  let n = 0;
+  for (let guard = 0; guard < 8 && !screen.queryByText('Klart!'); guard++) {
+    await drive(l9, () => isDrill() || !!screen.queryByText('Klart!'));
+    if (isDrill()) { n++; await answerDrill(true); await click(byName(/^Fortsätt$/)!); }
+  }
+  expect(n).toBe(2);
+  expect((await store.all()).filter(e => e.type === 'grammar')).toMatchObject([{ where: 'review', lessonId: 'L009' }, { where: 'review', lessonId: 'L009' }]);
 });

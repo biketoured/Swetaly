@@ -55,7 +55,7 @@ export function TapBar({ tapped, onClose }: { tapped: Tapped | null; onClose: ()
         <div className="gloss-more">
           <p>{t('tap.grammarLine', { form: info.text, person: content.personsSv[gr.person], personIt: content.persons[gr.person], infinitive: gr.infinitive, tense: gr.tenseName })}</p>
           <button type="button" className="link" aria-expanded={tree} onClick={() => setTree(!tree)}>{tree ? t('tap.hideTree') : t('tap.showTree')}</button>
-          {tree && <VerbTree infinitive={gr.infinitive} tenseName={gr.tenseName} table={gr.table} persons={content.persons} highlight={gr.person} />}
+          {tree && <VerbTree infinitive={gr.infinitive} tenseName={gr.tenseName} table={gr.table} persons={content.persons} highlight={gr.person} examples={content.words[gr.wordId]?.examples?.[gr.tense]} />}
         </div>
       )}
       {notes.length > 0 && (

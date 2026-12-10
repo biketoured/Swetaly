@@ -58,15 +58,14 @@ lesson ──exercises──▶ exercise ──(derived: links)──▶ word(s)
 - The build warns about an unknown tense or a table without six forms. Since 2026-12-10 it also warns when a grammar table shows a verb's forms differently from the dictionary. Today all tables agree; *avere* and *essere* can't be checked until they get `tables`.
 - **Next step (proposed):** a grammar table block could say `verb: w-parlare` and `tense: presente` and get its forms from the dictionary, so the forms are written only once. The existing `forms:` lists keep working.
 
-**P2. Grammar points say which forms they teach.** Proposed.
-- An optional `covers: {tense: condizionale}`, or `{conj: are, tense: presente}`, on a grammar point.
+**P2. Grammar points say which forms they teach.** Done 2026-12-11 for the grammar dojo (`docs/grammar-dojo.md`); the "Läs mer" link in the tap bar is still proposed.
+- An optional `covers:` on a grammar point, e.g. `{conj: are, tense: presente}` or `{articles: [un, una]}`.
 - The tap bar can then offer "Läs mer: Verb på -are i presens" under the grammar line, and the future grammar dojo ("put the verb in the right tense") knows which forms belong to which point.
 - Costs one line per grammar point.
 
-**P3. Exercises may name the grammar point they drill.** Proposed.
+**P3. Exercises may name the grammar point they drill.** Done 2026-12-11. The build also finds the points by itself, through the notes on the exercise, its options and its common errors.
 - An optional `grammar: g-indef-article` on an exercise, only where the exercise is a grammar drill (L008-e03 *un/una*).
 - It makes the panel's Q7 possible: a grammar mistake becomes its own review item. It also feeds the grammar dojo (articles).
-- Without it, the app reviews words only. That is today's state and is documented in `docs/app-build-plan.md`.
 
 **P4. One tag list, not free text.** Proposed; not needed for v1.
 - When tags come (word games by topic, filters in Ordlista), keep them in one file, `content/tags.yaml`, with ids like `topic-food` or `register-formal`.

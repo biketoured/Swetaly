@@ -27,7 +27,9 @@
     "minutes": "{{n}} min",
     "allDone": "You have passed every lesson there is right now. More are coming.",
     "dojo": "Open the dojo: words are waiting for review",
-    "dojoCount": "Open the dojo: {{n}} words to review"
+    "dojoCount": "Open the dojo: {{n}} words to review",
+    "grammar": "Open the grammar dojo",
+    "grammarCount": "Open the grammar dojo: {{n}} to review"
   },
   "lessons": {
     "all": "All lessons",
@@ -48,8 +50,8 @@
     "tapHint": "Tap a word to see what it means. \"sv\" shows the line in Swedish.",
     "showSv": "Show Swedish",
     "goodToKnow": "Good to know",
-    "reviewTitle": "Old words",
-    "reviewIntro": "A few words from earlier lessons that are due for review.",
+    "reviewTitle": "Review",
+    "reviewIntro": "A little from earlier lessons that is due for review.",
     "vocabTitle": "Word round",
     "vocabIntro": "The lesson's new words. Think of what the word means, tap Show and rate yourself honestly.",
     "word": "Word",
@@ -125,6 +127,18 @@
     "moreHelp": "Adds one random word from the lessons you have done: words that look like Swedish and words that only appeared in the story. {{n}} left.",
     "moreBlocked": "Review first: {{due}} words are due within {{days}} days. You can add more when {{limit}} or fewer are left.",
     "moreEmpty": "No more words to add right now. The next lesson brings more."
+  },
+  "grammarDojo": {
+    "name": "Grammar dojo",
+    "verb": "Type the right form of the verb",
+    "article": "Pick the right article",
+    "missed": "This rule comes back tomorrow, with another sentence.",
+    "rule": "Show the rule",
+    "nothingDue": "No grammar to review right now.",
+    "finished": "Done for now! You answered {{n}} questions.",
+    "notYet": "The grammar dojo opens when you have passed a few more lessons.",
+    "points": "This is what you practise here:",
+    "score": "{{right}} of {{total}} right"
   },
   "words": {
     "known": "Known words",

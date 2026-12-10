@@ -1,6 +1,12 @@
 # DRAFT 2026-12-06, written by Claude for L002. Needs native review.
 id: g-essere-sg
 level: A1
+# What the grammar dojo drills for this point (docs/grammar-dojo.md). skip = story lines to leave out.
+covers:
+  verbs: [w-essere]
+  tense: presente
+  persons: [io, tu, lei]
+  skip: [L011-c2-09, L015-c2-08]   # sei = six / the sixth
 title:
   sv: "*Essere* (att vara) i singular: *sono*, *sei*, *è*"
   en: ""

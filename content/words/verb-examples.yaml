@@ -1,0 +1,20 @@
+# Example sentences per verb and tense, for the grammar dojo and the verb tree (Edvard, 2026-12-11).
+#
+# How to write one: one sentence, used in all six persons. The build makes the other five.
+#   it: "[verb] sempre cantare."               [verb] = where the verb form goes (exactly once)
+#   sv: "[jag] skulle alltid vilja sjunga."    [jag]  = the person, becomes jag/du/hon/vi/ni/de (exactly once)
+# Six sentences per verb and tense is the goal. Add a block by copying one; leave out verbs you haven't got to.
+#
+# Two rules:
+#   1. The Swedish must name the person ([jag]), because Swedish verbs don't change.
+#   2. Nothing else may change with the person. Avoid adjectives (stanco/stanchi), mio/tuo/suo and mi/ti/si/ci/vi.
+#      Adverbs are fine: sempre, bene, molto never change. The build warns about words it suspects.
+#
+# A mistake here (a missing [verb], an unknown verb) stops the build and names this file.
+# Which verbs have a table: npm run content in app/, or "tables" / "conj" in a1.yaml.
+
+verb_examples:
+  w-volere:
+    condizionale:
+      - it: "[verb] sempre cantare."               # Edvard's own example; native check: "cantare sempre"?
+        sv: "[jag] skulle alltid vilja sjunga."

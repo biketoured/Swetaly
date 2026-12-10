@@ -1,9 +1,14 @@
 // Replays the event log into the learner's state: two FSRS cards per word, known tags, notes and lesson
-// progress. Pure: same log in → same state out. Nothing here reads the clock; `now` is passed in.
+// progress, plus how well each grammar point is known (engine/grammar.ts). Pure: same log in → same state out.
+// Nothing here reads the clock; `now` is passed in.
 import type { Content, CardKind } from '../content/types';
 import type { AppEvent, AnswerEvent, Rating } from './events';
 import { CONFIG } from './config';
 import { newCard, review, type Card } from './fsrs';
+import { nextDayStart } from './day';
+import { addEvidence, blamedPoints, emptyGrammar, postpone, type GrammarState } from './grammar';
+
+export { nextDayStart };
 
 export interface WordState {
   wordId: string;
@@ -34,6 +39,8 @@ export interface LessonState {
 export interface LearnerState {
   words: Map<string, WordState>;
   lessons: Map<string, LessonState>;
+  /** grammar points with at least one answer */
+  grammar: Map<string, GrammarState>;
   /** ids of events that were undone */
   undone: Set<string>;
 }
@@ -41,14 +48,6 @@ export interface LearnerState {
 const emptyWord = (wordId: string): WordState => ({
   wordId, recognise: null, produce: null, knownTag: false, produceCheckedOk: false, note: null, metAt: null, addedAt: null,
 });
-
-/** Start of the next learning day (04:00 local) after `ts`. */
-export function nextDayStart(ts: number): number {
-  const d = new Date(ts);
-  const start = new Date(d.getFullYear(), d.getMonth(), d.getDate(), CONFIG.dayStartHour, 0, 0, 0);
-  if (start.getTime() <= ts) start.setDate(start.getDate() + 1);
-  return start.getTime();
-}
 
 export function replay(events: AppEvent[], content: Content | null = null): LearnerState {
   const sorted = [...events].sort((a, b) => a.ts - b.ts || (a.id < b.id ? -1 : 1));
@@ -60,6 +59,9 @@ export function replay(events: AppEvent[], content: Content | null = null): Lear
   }
   const words = new Map<string, WordState>();
   const lessons = new Map<string, LessonState>();
+  const grammar = new Map<string, GrammarState>();
+  const point = (id: string) => { let g = grammar.get(id); if (!g) { g = emptyGrammar(id); grammar.set(id, g); } return g; };
+  const exercises = new Map((content?.lessons ?? []).flatMap(l => l.exercises).map(x => [x.id, x]));
   const word = (id: string) => { let w = words.get(id); if (!w) { w = emptyWord(id); words.set(id, w); } return w; };
   const lesson = (id: string) => {
     let l = lessons.get(id);
@@ -116,10 +118,29 @@ export function replay(events: AppEvent[], content: Content | null = null): Lear
         if (score >= CONFIG.passMark) l.passed = true;
         break;
       }
+      case 'grammar': {
+        if (e.practice || (content && !content.grammar?.[e.pointId])) break;
+        const g = point(e.pointId);
+        g.seen.set(e.drillId, e.ts);
+        if (overridden.has(e.id)) addEvidence(g, e.ts, true);
+        else if (e.grade === 'dont-know') postpone(g, e.ts);
+        else addEvidence(g, e.ts, e.grade !== 'wrong');
+        break;
+      }
+      case 'exercise': {
+        // A lesson exercise is evidence about the grammar it tests. Only the first try: the second one comes
+        // seconds after the answer was shown.
+        const ex = exercises.get(e.exerciseId);
+        if (e.practice || e.attempt > 1 || !ex?.grammar?.length) break;
+        if (e.grade === 'dont-know') ex.grammar.forEach(id => postpone(point(id), e.ts));
+        else if (e.grade !== 'wrong' || overridden.has(e.id)) ex.grammar.forEach(id => addEvidence(point(id), e.ts, true));
+        else blamedPoints(ex, e.given, content).forEach(id => addEvidence(point(id), e.ts, false));
+        break;
+      }
       default: break;
     }
   }
-  return { words, lessons, undone };
+  return { words, lessons, grammar, undone };
 }
 
 /** Answer events that can still be undone or overridden (not already undone). */

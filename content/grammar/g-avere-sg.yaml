@@ -1,6 +1,12 @@
 # DRAFT 2026-12-06, written by Claude for L005 (Edvard's wishes: avere, the subject pronouns, "ho fame"). Needs native review.
 id: g-avere-sg
 level: A1
+# What the grammar dojo drills for this point (docs/grammar-dojo.md). skip = story lines to leave out.
+covers:
+  verbs: [w-avere]
+  tense: presente
+  persons: [io, tu, lei]
+  skip: []
 title:
   sv: "*Avere* (att ha) i singular: *ho*, *hai*, *ha*"
   en: ""

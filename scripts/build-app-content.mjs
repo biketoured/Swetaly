@@ -2,6 +2,7 @@
 // It reuses the learner compile code (scripts/lib/compile.mjs) and adds what the engine needs:
 //   - per exercise: `links` (taught words found in the correct answer), `card` (which memory it trains), `checked`
 //   - per lesson: `kind` (core / filler), `number` (place in the course), `newWords` (word ids)
+//   - grammar: the points, and the dojo drills found in the story lines (scripts/lib/drills.mjs)
 //   - per word: dictionary data, verb tables (generated for regular verbs, or from an optional `tables` field)
 //     and a form index (form → tense + person) for the tap bar's grammar line and verb tree.
 // Usage: node scripts/build-app-content.mjs [--root <dir>] [--out <file>]
@@ -12,6 +13,7 @@ import { dirname, resolve, join } from 'node:path';
 import { mkdirSync, writeFileSync, renameSync } from 'node:fs';
 import { loadContent, ContentError, tokenize, linkLine, conjugate, normalise } from './lib/content.mjs';
 import { makeCompiler, sv } from './lib/compile.mjs';
+import { buildGrammar, exercisePoints } from './lib/drills.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const args = process.argv.slice(2);
@@ -155,13 +157,23 @@ function build() {
     };
   });
 
-  const forms = [...new Set(Object.values(words).flatMap(w => w.forms.flatMap(f => tokenize(f))))].sort();
+  // ---------- grammar: the dojo's drills, and which points each exercise tests ----------
+  const grammar = buildGrammar(content, words, TENSES, msg => warnings.push(msg));
+  for (const [id, byTense] of Object.entries(grammar.examples)) words[id].examples = byTense;
+  for (const out of lessons) {
+    const src = new Map((content.lessons.find(L => L.id === out.id).exercises ?? []).map(e => [e.id, e]));
+    for (const e of out.exercises) e.grammar = exercisePoints(e, src.get(e.id), content, grammar.noteGrammar);
+  }
+
+  // every Italian form the app knows, incl. the verb tables (so "parlate" for "parlato" is never taken for a typo)
+  const forms = [...new Set(Object.values(words).flatMap(w => [...w.forms, ...Object.values(w.tables ?? {}).flat()].flatMap(f => tokenize(f))))].sort();
   const b = new Date(), p2 = x => String(x).padStart(2, '0');
   const data = {
     schema: 1,
     version: `${b.getFullYear()}-${p2(b.getMonth() + 1)}-${p2(b.getDate())} ${p2(b.getHours())}:${p2(b.getMinutes())}`,
     persons: PERSONS, personsSv: PERSONS_SV, tenses: TENSES,
     lessons, words, glossary, forms,
+    grammar: grammar.points, drills: grammar.drills, noteGrammar: grammar.noteGrammar,
   };
   return { data, warnings: [...new Set(warnings)] };
 }
@@ -183,6 +195,8 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   const nEx = lessons.reduce((s, l) => s + l.exercises.length, 0);
   const nLinked = lessons.reduce((s, l) => s + l.exercises.filter(e => e.links.length).length, 0);
   console.log(`✓ App content built: ${lessons.length} lessons, ${nEx} exercises (${nLinked} linked to words), ${Object.keys(words).length} words, version ${result.data.version}.`);
+  const perPoint = Object.values(result.data.grammar).filter(g => g.drill).map(g => `${g.id} ${result.data.drills.filter(d => d.point === g.id).length}`);
+  console.log(`  Grammar dojo: ${result.data.drills.length} sentences (${perPoint.join(', ')}).`);
   console.log(`  Output: ${outFile}`);
 }
 

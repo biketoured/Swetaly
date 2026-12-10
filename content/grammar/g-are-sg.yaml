@@ -2,6 +2,12 @@
 # Builds on Edvard's L012 note n-io-o-tu-i (io → -o, tu → -i). Needs native review.
 id: g-are-sg
 level: A1
+# What the grammar dojo drills for this point (docs/grammar-dojo.md). skip = story lines to leave out.
+covers:
+  conj: are
+  tense: presente
+  persons: [io, tu, lei]
+  skip: [L006-c1-16, L014-c1-14, L014-c2-02]   # commands (Taglia! Guarda!), not "han/hon"
 title:
   sv: "Verb på *-are*: jag, du, han, hon"
   en: ""

@@ -63,6 +63,8 @@ export interface Exercise {
   checked: boolean;
   /** Expected time in seconds (from the lesson file), for the Today estimate. */
   et: number | null;
+  /** grammar points it tests (from its notes; scripts/lib/drills.mjs) */
+  grammar?: string[];
   /** only for type 'verb-grid' */
   grid?: Grid;
 }
@@ -111,6 +113,32 @@ export interface Word {
   /** form → where it sits in the tables */
   formInfo: Record<string, { tense: string; person: number }[]> | null;
   taughtIn: string | null;
+  /** Edvard's example sentences per tense, filled in for all six persons (content/words/verb-examples.yaml) */
+  examples?: Record<string, VerbExample[]>;
+}
+
+export interface VerbExample { it: string[]; sv: string[]; gap: string }
+
+/** A grammar point the lessons teach; drill = null when the dojo can't drill it yet. */
+export interface GrammarInfo { id: string; title: string; taughtIn: string; drill: 'verb' | 'article' | null }
+
+/** One question in the grammar dojo: a sentence with one word blanked (built by scripts/lib/drills.mjs). */
+export interface Drill {
+  id: string;
+  point: string;
+  kind: 'verb' | 'article';
+  /** the lesson that must be passed first */
+  lesson: string;
+  /** the sentence with ___ */
+  it: string;
+  answer: string;
+  /** the whole sentence, shown and read aloud after the answer */
+  full: string;
+  sv: string;
+  /** kind 'article': the buttons */
+  options?: string[];
+  /** kind 'verb' */
+  word?: string; tense?: string; person?: number;
 }
 
 export interface Gloss { ids: string[]; it: string; sv: string }
@@ -125,4 +153,8 @@ export interface Content {
   words: Record<string, Word>;
   glossary: Record<string, Gloss>;
   forms: string[];
+  /** grammar dojo (absent in content built before 2026-12-11) */
+  grammar?: Record<string, GrammarInfo>;
+  drills?: Drill[];
+  noteGrammar?: Record<string, string>;
 }

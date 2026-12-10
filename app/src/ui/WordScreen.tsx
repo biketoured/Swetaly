@@ -35,7 +35,7 @@ export function WordScreen({ wordId, onBack }: { wordId: string; onBack: () => v
         </div>
       )}
       {w.tables && Object.entries(w.tables).map(([tense, table]) => (
-        <VerbTree key={tense} infinitive={w.it} tenseName={content.tenses[tense] ?? tense} table={table} persons={content.persons} />
+        <VerbTree key={tense} infinitive={w.it} tenseName={content.tenses[tense] ?? tense} table={table} persons={content.persons} examples={w.examples?.[tense]} />
       ))}
       <h3>{t('words.note')}</h3>
       <p className="muted">{t('words.noteHelp')}</p>

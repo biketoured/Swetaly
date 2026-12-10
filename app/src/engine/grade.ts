@@ -1,6 +1,6 @@
 // Turns one answered exercise into events: one ExerciseEvent (for the pass mark) and one answer per linked
 // word (for FSRS). Rules in docs/app-build-plan.md ("Interpretations Claude made").
-import type { Content, Exercise } from '../content/types';
+import type { CardKind, Content, Exercise } from '../content/types';
 import type { NewEvent, Rating } from './events';
 import { containsForm } from './answer';
 
@@ -29,6 +29,8 @@ export function gridGrade(blanks: BlankOutcome[]): 'ok' | 'almost' | 'wrong' {
 
 export function exerciseEvents(
   lessonId: string, ex: Exercise, out: ExerciseOutcome, content: Content, practice: boolean,
+  /** whether the learner already has a card for the word (that memory) */
+  hasCard: (wordId: string, card: CardKind) => boolean = () => false,
 ): NewEvent[] {
   const evs: NewEvent[] = [];
   if (ex.checked) {
@@ -56,6 +58,13 @@ export function exerciseEvents(
       const w = content.words[wordId];
       const found = !!w && containsForm(out.given ?? '', w.forms);
       rating = found ? (out.grade === 'almost' ? 2 : 3) : 1;
+    }
+    // Picking among options (fair grading, C4 + E3, Edvard 2026-12-10/11): a right pick may be a guess, so it counts
+    // only for a word without a card; and a wrong pick that holds the word (another form of it, or the same word in
+    // another sentence) says nothing about the word: the mistake is the grammar's (engine/grammar.ts).
+    if (ex.type === 'choice' || ex.type === 'gap') {
+      if (out.grade === 'ok' && hasCard(wordId, card)) continue;
+      if (out.grade === 'wrong' && containsForm(out.given ?? '', content.words[wordId]?.forms ?? [])) continue;
     }
     evs.push({ type: 'answer', wordId, card, rating, source: 'auto', where: 'lesson', lessonId, exerciseId: ex.id, practice, result: out.result, given: out.given });
   }

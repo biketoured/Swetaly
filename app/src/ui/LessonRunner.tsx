@@ -1,19 +1,20 @@
 // One lesson, step by step (docs/architecture.md §4, the flow tested in tools/learner-test/):
-// scene → chapter → grammar part → exercises (per chapter) → old words due (3–5, by stage) → word round
+// scene → chapter → grammar part → exercises (per chapter) → old words and grammar due (5 in all) → word round
 // → dessert → end (score, pass at 60%, "Gör om lektionen").
 // Every answer is logged at once, so leaving in the middle keeps what was answered.
 // A replay of a passed lesson is practice: logged with practice=true, never fed to FSRS (Edvard, 2026-12-10).
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import type { Chapter, Exercise, Lesson } from '../content/types';
+import type { Chapter, Drill, Exercise, Lesson } from '../content/types';
 import type { AppEvent, Rating } from '../engine/events';
 import { checkTyped, LABELS, type Result } from '../engine/answer';
 import { exerciseEvents, gridGrade, type BlankOutcome, type ExerciseOutcome } from '../engine/grade';
-import { lessonReviews, passes, type ReviewItem } from '../engine/queues';
+import { lessonMix, passes, type ReviewItem } from '../engine/queues';
 import { CONFIG } from '../engine/config';
 import { useApp } from './AppContext';
 import { Feedback, GridAnswer, RevealCard, TypedAnswer, type FbGrade } from './answering';
 import { GrammarView, NoteBox, PlayButton, Rich, SpeakerIcon, TopBar } from './parts';
+import { DrillView } from './DrillView';
 import { TapBar, type Tapped } from './TapBar';
 import { say, stopSpeech } from './speech';
 
@@ -24,6 +25,7 @@ type Step =
   | { k: 'ex'; e: Exercise; attempt: number; seg: number }
   | { k: 'review-intro'; seg: number }
   | { k: 'review'; item: ReviewItem; attempt: number; seg: number }
+  | { k: 'drill'; drill: Drill; seg: number }
   | { k: 'vocab-intro'; seg: number }
   | { k: 'vocab'; wordId: string; attempt: number; seg: number }
   | { k: 'dessert'; seg: number }
@@ -31,7 +33,7 @@ type Step =
 
 const SUPPORTED = new Set(['choice', 'gap', 'translate', 'dictation', 'speak', 'verb-grid']);
 
-export function buildSteps(L: Lesson, reviews: ReviewItem[]): Step[] {
+export function buildSteps(L: Lesson, reviews: ReviewItem[], drills: Drill[] = []): Step[] {
   const steps: Step[] = [];
   let seg = 0;
   steps.push({ k: 'scene', seg: seg++ });
@@ -47,9 +49,10 @@ export function buildSteps(L: Lesson, reviews: ReviewItem[]): Step[] {
       .forEach(e => steps.push({ k: 'ex', e, attempt: 1, seg }));
     seg++;
   });
-  if (reviews.length) {
+  if (reviews.length || drills.length) {
     steps.push({ k: 'review-intro', seg });
     reviews.forEach(item => steps.push({ k: 'review', item, attempt: 1, seg }));
+    drills.forEach(drill => steps.push({ k: 'drill', drill, seg }));
     seg++;
   }
   if (L.newWords.length) {
@@ -75,7 +78,11 @@ export function LessonRunner({ lesson: L, onLeave, onRetry }: { lesson: Lesson; 
   const { t } = useTranslation();
   const { content, state, log, now } = useApp();
   const practice = useMemo(() => state.lessons.get(L.id)?.passed ?? false, [L.id]); // eslint-disable-line react-hooks/exhaustive-deps
-  const [steps, setSteps] = useState<Step[]>(() => buildSteps(L, practice ? [] : lessonReviews(L, content, state, now())));
+  const [steps, setSteps] = useState<Step[]>(() => {
+    if (practice) return buildSteps(L, []);
+    const mix = lessonMix(L, content, state, now());
+    return buildSteps(L, mix.words, mix.drills);
+  });
   const [pos, setPos] = useState(0);
   const [viewKey, setViewKey] = useState(0);
   const [tapped, setTapped] = useState<Tapped | null>(null);
@@ -145,7 +152,7 @@ export function LessonRunner({ lesson: L, onLeave, onRetry }: { lesson: Lesson; 
       body = (
         <ExerciseView key={viewKey} e={step.e} attempt={step.attempt} knownForms={knownForms}
           onAnswer={async out => {
-            const evs = await log(exerciseEvents(L.id, step.e, out, content, practice));
+            const evs = await log(exerciseEvents(L.id, step.e, out, content, practice, (id, card) => (state.words.get(id)?.[card]?.reps ?? 0) > 0));
             if (step.e.checked) scored.current.push({ exerciseId: step.e.id, attempt: step.attempt, grade: out.grade, ids: evs.map(e => e.id) });
             return evs;
           }}
@@ -179,6 +186,9 @@ export function LessonRunner({ lesson: L, onLeave, onRetry }: { lesson: Lesson; 
       if (step.attempt > 1) body = <><div className="kind">{t('ex.again')}</div>{body}</>;
       break;
     }
+    case 'drill':
+      body = <DrillView key={viewKey} drill={step.drill} where="review" lessonId={L.id} practice={practice} onNext={next} onUndone={() => setViewKey(k => k + 1)} />;
+      break;
     case 'vocab-intro':
       body = <><h2>{t('lesson.vocabTitle')}</h2><p>{t('lesson.vocabIntro')}</p><button type="button" className="primary" onClick={next}>{t('common.start')}</button></>;
       break;

@@ -2,6 +2,10 @@
 # Edvard: "Una and uno is easy for swedes so I do not think it needs to be taught": so a short point, and the forms count as known words.
 id: g-indef-article
 level: A1
+# What the grammar dojo drills for this point (docs/grammar-dojo.md). skip = story lines to leave out.
+covers:
+  articles: [un, una]
+  skip: []
 title:
   sv: "*Un*, *una*: obestämd artikel"
   en: ""

@@ -2,6 +2,7 @@
 //   #/            Lektioner          #/lesson/L001   a lesson
 //   #/ordlista    Ordlista           #/word/w-caffe  a word
 //   #/dojo        the dojo           #/settings      Inställningar
+//   #/grammar     the grammar dojo
 // Main menu (merged 2026-12-09): Lektioner, Ordlista; Inställningar behind a gear. Later: Ordspel, Grammatik, Uttal.
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -11,6 +12,7 @@ import { LessonRunner } from './LessonRunner';
 import { OrdlistaScreen } from './OrdlistaScreen';
 import { WordScreen } from './WordScreen';
 import { DojoScreen } from './DojoScreen';
+import { GrammarDojoScreen } from './GrammarDojoScreen';
 import { SettingsScreen } from './SettingsScreen';
 import { openLessons } from '../engine/queues';
 import { setSpeechRate, stopSpeech } from './speech';
@@ -47,6 +49,7 @@ function Screens() {
   } else if (route === 'ordlista') screen = <OrdlistaScreen go={go} />;
   else if (route === 'word' && arg) { nav = false; screen = <WordScreen key={arg} wordId={arg} onBack={() => go('#/ordlista')} />; }
   else if (route === 'dojo') { nav = false; screen = <DojoScreen onBack={() => history.length > 1 ? history.back() : go('#/ordlista')} />; }
+  else if (route === 'grammar') { nav = false; screen = <GrammarDojoScreen onBack={() => history.length > 1 ? history.back() : go('#/')} />; }
   else if (route === 'settings') { nav = false; screen = <SettingsScreen onBack={() => go('#/')} />; }
   else screen = <LessonsScreen go={go} />;
 

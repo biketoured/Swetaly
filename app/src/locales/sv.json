@@ -27,7 +27,9 @@
     "minutes": "{{n}} min",
     "allDone": "Du har klarat alla lektioner som finns just nu. Nya kommer.",
     "dojo": "Öppna dojon: ord väntar på repetition",
-    "dojoCount": "Öppna dojon: {{n}} ord att repetera"
+    "dojoCount": "Öppna dojon: {{n}} ord att repetera",
+    "grammar": "Öppna grammatikdojon",
+    "grammarCount": "Öppna grammatikdojon: {{n}} att repetera"
   },
   "lessons": {
     "all": "Alla lektioner",
@@ -48,8 +50,8 @@
     "tapHint": "Tryck på ett ord för att se vad det betyder. \"sv\" visar repliken på svenska.",
     "showSv": "Visa svenska",
     "goodToKnow": "Bra att veta",
-    "reviewTitle": "Gamla ord",
-    "reviewIntro": "Några ord från tidigare lektioner som är dags att repetera.",
+    "reviewTitle": "Repetition",
+    "reviewIntro": "Lite från tidigare lektioner som är dags att repetera.",
     "vocabTitle": "Ordrunda",
     "vocabIntro": "Lektionens nya ord. Tänk efter vad ordet betyder, tryck på Visa och bedöm dig själv ärligt.",
     "word": "Ord",
@@ -125,6 +127,18 @@
     "moreHelp": "Lägger till ett slumpat ord från lektionerna du har gjort: ord som liknar svenskan och ord som bara förekom i berättelsen. {{n}} kvar.",
     "moreBlocked": "Repetera först: {{due}} ord ska repeteras inom {{days}} dagar. Du kan lägga till fler när högst {{limit}} är kvar.",
     "moreEmpty": "Inga fler ord att lägga till just nu. Nästa lektion ger fler."
+  },
+  "grammarDojo": {
+    "name": "Grammatikdojo",
+    "verb": "Skriv rätt form av verbet",
+    "article": "Välj rätt artikel",
+    "missed": "Den här regeln kommer tillbaka i morgon, med en annan mening.",
+    "rule": "Visa regeln",
+    "nothingDue": "Ingen grammatik att repetera just nu.",
+    "finished": "Klart för nu! Du svarade på {{n}} frågor.",
+    "notYet": "Grammatikdojon öppnar när du har klarat några lektioner till.",
+    "points": "Det här tränar du här:",
+    "score": "{{right}} av {{total}} rätt"
   },
   "words": {
     "known": "Kända ord",

@@ -224,7 +224,13 @@ words:
   - {id: w-ma,        it: "ma",        pos: conj,    forms: ["ma"],        sv: "men",                     en: ""}
   - {id: w-e,         it: "e",         pos: conj,    forms: ["e"],         sv: "och",                     en: ""}   # not è (= är): accent pair
   - {id: w-questo,    it: "questo",    pos: pronoun, forms: ["questo"],    sv: "den här, det här",        en: ""}
-  - {id: w-essere,    it: "essere",    pos: verb,    forms: ["sono", "sei", "è", "siamo", "siete"], sv: "att vara", en: ""}
+  - id: w-essere
+    it: "essere"
+    pos: verb
+    forms: ["sono", "sei", "è", "siamo", "siete"]
+    tables: {presente: ["sono", "sei", "è", "siamo", "siete", "sono"]}
+    sv: "att vara"
+    en: ""
   - {id: w-di,        it: "di",        pos: prep,    forms: ["di", "d'"],        sv: "från (*è di Modena* = är från Modena); av; ofta oöversatt: *un po' di latte* = lite mjölk", en: ""}
   - {id: w-con,       it: "con",       pos: prep,    forms: ["con"],       sv: "med",                     en: ""}
   - {id: w-lei,       it: "Lei",       pos: pronoun, forms: ["Lei"],       sv: "du, ni (artigt); *lei* = hon", en: ""}   # one form, two uses: Lei (polite you, L002) and lei (she, L005)
@@ -389,6 +395,7 @@ words:
     it: "avere"
     pos: verb
     forms: ["avere", "ho", "hai", "ha", "abbiamo", "avete", "hanno"]
+    tables: {presente: ["ho", "hai", "ha", "abbiamo", "avete", "hanno"]}
     sv: "att ha"
     en: ""
     # L005 teaches the singular (ho, hai, ha); the plural comes with g-essere-avere-pl.
@@ -815,7 +822,7 @@ words:
   - {id: w-fratello,     it: "il fratello",    pos: noun, gender: m, forms: ["fratello"], sv: "brodern (*mio fratello* = min bror)", en: ""}
   - {id: w-citta,        it: "la città",       pos: noun, gender: f, forms: ["città"], sv: "staden", en: ""}
   - {id: w-vecchio,      it: "vecchio",        pos: adj,    forms: ["vecchio", "vecchia"], sv: "gammal (*la città vecchia* = gamla stan)", en: ""}
-  - {id: w-volere,       it: "volere",         pos: verb,   forms: ["vuoi", "vuole"], sv: "att vilja (*vuoi* = du vill, *vuole* = han/hon vill)", en: ""}   # irregular; the grammar point is g-volere-potere
+  - {id: w-volere,       it: "volere",         pos: verb,   forms: ["vuoi", "vuole"], tables: {condizionale: ["vorrei", "vorresti", "vorrebbe", "vorremmo", "vorreste", "vorrebbero"]}, sv: "att vilja (*vuoi* = du vill, *vuole* = han/hon vill)", en: ""}   # irregular; the grammar point is g-volere-potere
   - {id: w-te,           it: "te",             pos: pronoun, forms: ["te"], sv: "dig (efter preposition: *con te* = med dig)", en: ""}
   - {id: w-davvero,      it: "davvero",        pos: adverb, forms: ["davvero"], sv: "verkligen; på riktigt? (*davvero*?)", en: ""}
   - {id: w-festa,        it: "la festa",       pos: noun, gender: f, forms: ["festa"], sv: "festen", en: ""}   # cognate

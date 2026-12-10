@@ -1,10 +1,11 @@
 // What to practise next: the dojo queue, the old words reviewed inside a lesson, and which lessons are open.
 // Pure functions of (content, state, now).
-import type { Content, Lesson } from '../content/types';
+import type { Content, Drill, Lesson } from '../content/types';
 import { CONFIG } from './config';
 import { recall, State } from './fsrs';
 import { isKnown } from './levels';
 import { nextDayStart, type LearnerState } from './state';
+import { lessonDrills } from './grammar';
 
 /** A recognition card counts as due in the dojo when it is due before the next learning day starts
  *  (a review card) or within the learn-ahead window (a learning card, minutes). */
@@ -81,6 +82,17 @@ export function dojoBacklog(content: Content, state: LearnerState, now: number):
 }
 
 export interface ReviewItem { wordId: string; card: 'recognise' | 'produce' }
+
+/**
+ * Everything a lesson takes from the dojo (Edvard, 2026-12-11): "a few grammar and a few words from the dojo each
+ * day, if there are any". A regular lesson: at most 2 grammar questions, and words up to 5 reviews in all. An E
+ * lesson: up to 6 grammar questions on top of its words.
+ */
+export function lessonMix(lesson: Lesson, content: Content, state: LearnerState, now: number): { words: ReviewItem[]; drills: Drill[] } {
+  const drills = lessonDrills(content, state, now, CONFIG.grammar.perLesson[lesson.kind]);
+  const max = lesson.kind === 'core' ? CONFIG.lessonReviews.max - drills.length : CONFIG.lessonReviews.max;
+  return { words: lessonReviews(lesson, content, state, now).slice(0, max), drills };
+}
 
 /**
  * The old words a lesson reviews (Edvard, 2026-12-09: 3–5 due old words), by stage (2026-12-10):
