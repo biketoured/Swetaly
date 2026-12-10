@@ -116,7 +116,7 @@ facts:
     lesson: L015
     status: draft
     title: {sv: "Vad är en student?", en: ""}
-    source: "Edvard's idea (L015, 2026-12-10), corrected. Wiktionary, 'studente' (search snippet, 2026-12-10): from Latin studentem; studens = present participle of studeo. Suffix rule -are → -ante, -ere → -ente (cantare → cantante, credere → credente): search snippets, 2026-12-10. Not yet checked against a source: Swedish student from Latin (SAOB), potente from potere/potens, amante."
+    source: "Edvard's idea (L015, 2026-12-10), corrected. Treccani, Vocabolario: studente < Lat. studens (https://www.treccani.it/vocabolario/studente/); potente < Lat. potens (https://www.treccani.it/vocabolario/potente/): both read by the teacher reviewer, 2026-12-10. Swedish student from the same Latin word: not yet checked (SAOB)."
     licenseStatus: own-text
-    sv: "Svenskans student och italienskans *studente* är släkt. Båda kommer från latinets studens: någon som studerar. På italienska kan många verb bli en person eller en egenskap på samma sätt. Av *potere*, att kunna, blir det *potente*: mäktig, någon som kan och har makt. Verben på *-are* får i stället *-ante*: *cantare*, att sjunga, blir *cantante*, sångare, och *amare* blir *amante*, älskare. Men då borde det väl heta *studiante*? Nej, för *studente* är äldre än så: på latin hette verbet studere. Så för Luca är en *studente* någon som pluggar. Att fira studenten när man har slutat plugga tycker han är mycket märkligt."
+    sv: "Luca förstår inte: varför firar man studenten när man slutar plugga? På italienska är *uno studente* någon som pluggar just nu. Svenskans student och italienskans *studente* kommer båda från latinets studens, den som studerar. Samma *-ente* finns i *potente*, mäktig. Det hör ihop med *potere*, att kunna: den som kan, har makt."
     en: ""

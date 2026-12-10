@@ -232,7 +232,7 @@ words:
   - {id: w-italiano,  it: "italiano",  pos: adj,     forms: ["italiano", "italiana"], sv: "italiensk; italienare; italienska (språket)", en: ""}
   - {id: w-vero,      it: "vero",      pos: adj,     forms: ["vero"],      sv: "sann; …, eller hur?",     en: ""}
   - {id: w-svedese,   it: "svedese",   pos: adj,     forms: ["svedese", "svedesi"],   sv: "svensk",                  en: ""}
-  - {id: w-piacere,   it: "piacere",   pos: phrase,  forms: ["piacere"],   sv: "trevligt (att träffas)",  en: ""}
+  - {id: w-piacere,   it: "piacere",   pos: phrase,  forms: ["piacere"],   sv: "trevligt (att träffas); *con piacere* = gärna",  en: ""}
   - {id: w-io,        it: "io",        pos: pronoun, forms: ["io"],        sv: "jag",                     en: ""}
   - {id: w-qui,       it: "qui",       pos: adverb,  forms: ["qui"],       sv: "här",                     en: ""}
   - {id: w-a,         it: "a",         pos: prep,    forms: ["a"],         sv: "i, till (*a* + stad: *a Roma*)", en: ""}
@@ -668,7 +668,7 @@ words:
     it: "come?"
     pos: adverb
     forms: ["come"]
-    sv: "hur?; *come*? = va?, förlåt? (som i *come stai*?)"
+    sv: "hur?; *come*? = va?, förlåt? (som i *come stai*?); som (*come te* = som du)"
     en: ""
     # shown in L003's note n-cosa-come ("Come? (Va? Hur sa?)"), first drilled in L009 (devil's advocate, L009 review)
   - {id: w-andiamo,      it: "andiamo!",     pos: phrase, forms: ["andiamo"],      sv: "nu går vi!, kom nu! (av *andare*, att gå)", en: ""}
@@ -802,7 +802,7 @@ words:
     it: "noi"
     pos: pronoun
     forms: ["noi"]
-    sv: "vi"
+    sv: "vi; oss (*con noi* = med oss)"
     en: ""
     notes:
       - id: n-noi-amo
@@ -814,7 +814,7 @@ words:
   - {id: w-giugno,       it: "giugno",         pos: noun, gender: m, forms: ["giugno"], sv: "juni (*il due giugno* = den andra juni)", en: ""}
   - {id: w-fratello,     it: "il fratello",    pos: noun, gender: m, forms: ["fratello"], sv: "brodern (*mio fratello* = min bror)", en: ""}
   - {id: w-citta,        it: "la città",       pos: noun, gender: f, forms: ["città"], sv: "staden", en: ""}
-  - {id: w-vecchio,      it: "vecchio",        pos: adj,    forms: ["vecchio", "vecchia"], sv: "gammal (*un vecchio re* = en gammal kung)", en: ""}
+  - {id: w-vecchio,      it: "vecchio",        pos: adj,    forms: ["vecchio", "vecchia"], sv: "gammal (*la città vecchia* = gamla stan)", en: ""}
   - {id: w-volere,       it: "volere",         pos: verb,   forms: ["vuoi", "vuole"], sv: "att vilja (*vuoi* = du vill, *vuole* = han/hon vill)", en: ""}   # irregular; the grammar point is g-volere-potere
   - {id: w-te,           it: "te",             pos: pronoun, forms: ["te"], sv: "dig (efter preposition: *con te* = med dig)", en: ""}
   - {id: w-davvero,      it: "davvero",        pos: adverb, forms: ["davvero"], sv: "verkligen; på riktigt? (*davvero*?)", en: ""}

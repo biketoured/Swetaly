@@ -19,6 +19,8 @@ characters:
   # Luca is L001's Luca (Edvard, L012 q2, 2026-12-09): his entry is in side.yaml (id luca); his nonna is Teresa.
   - {id: felix, name: "Felix", first: L012, about: {sv: "Tysk Erasmusstudent i Linköping, från Berlin (Claude, L014-utkast), i samma lilla grupp som Luca och Marta. Alice frågar honom först om han är italienare (Edvard, L012 q3)."}}
   - {id: marta, name: "Marta", first: L012, about: {sv: "Från Neapel, Erasmusstudent i Linköping. Är den som först ser gnistan mellan Alice och Luca (Edvard, L012 q3). (Namnet: Claude, L012-utkast.)"}}
+  - {id: brevet, name: "Brevet", first: L015, about: {sv: "Avsändaren av ett brev innan man vet vem det är (L015: Marta och Luca)."}}   # speaker label, not a person
+  - {id: alice-lillebror, name: "Alices lillebror", first: L015, about: {sv: "Tar studenten i juni (Edvard, L015, 2026-12-10). Inget namn ännu."}}
   - {id: matteo, name: "Matteo", about: {sv: "Student (från Edvards utkast)."}}
   - {id: silvia, name: "Silvia", about: {sv: "Student (från Edvards utkast)."}}
   - {id: carlo, name: "Carlo", about: {sv: "Driver Pizzeria Sorpresa och skämtar med gästerna (från Edvards utkast)."}}
