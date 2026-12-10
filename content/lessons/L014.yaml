@@ -71,6 +71,9 @@ chapters:
       - {id: L014-c2-09, who: alice, it: "Quando? Tra due settimane?",          sv: "När? Om två veckor?"}
       - {id: L014-c2-10, who: luca,  it: "Sì! Tra due settimane!",              sv: "Ja! Om två veckor!"}
       - {id: L014-c2-11, action: {sv: "Samma kväll bokar Alice färjan till Visby: fyra biljetter. Luca skickar bilden på flaggan till sin nonna. Svaret kommer direkt: ett foto av en förlovningsring. Lucas storasyster har förlovat sig!", en: ""}}
+      - {id: L014-c2-14, action: {sv: "Samma vecka kommer Alice hem trött efter en tenta. Hon sneglar i brevfacket och ser för ovanlighetens skull ett brev. Hon hör sig själv tänka:", en: ""}}   # Edvard's cliffhanger (2026-12-10); split so Che strano is an Italian line
+      - {id: L014-c2-15, who: alice, it: "Che strano…", sv: "Vad konstigt…"}   # Edvard's cliffhanger
+      - {id: L014-c2-16, action: {sv: "Vem kan det vara?", en: ""}}   # Edvard's cliffhanger; who sent the letter: open (L015)
     shows_notes: [n-a-isola]
 
 exercises:
