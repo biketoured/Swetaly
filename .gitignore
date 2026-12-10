@@ -31,3 +31,6 @@ build/
 # Generated app content (scripts/build-app-content.mjs)
 app/public/content.json
 app/public/content.json.tmp
+
+# Built app for GitHub Pages: worktree of the orphan branch gh-pages (app/scripts/publish-web.mjs)
+.web/

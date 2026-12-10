@@ -10,6 +10,7 @@
     "build": "npm run content && vite build",
     "preview": "vite preview",
     "phone": "npm run build && vite preview --host 127.0.0.1 --port 4173 --strictPort",
+    "web": "node scripts/publish-web.mjs",
     "typecheck": "tsc --noEmit -p .",
     "test": "vitest run",
     "licences": "node scripts/check-licences.mjs",
