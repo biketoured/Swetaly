@@ -1,0 +1,128 @@
+// The shape of app/public/content.json, written by scripts/build-app-content.mjs.
+// Keep the two in step: a field added there is added here.
+
+export type CardKind = 'recognise' | 'produce';
+
+export interface Note {
+  id: string;
+  title: string;
+  text: string;
+  examples?: { it: string; sv: string }[];
+  more?: { text: string; examples: { it: string; sv: string }[] } | null;
+}
+
+export interface GlossPart { t: string; g?: string }
+
+export interface Line {
+  id: string;
+  action?: string;
+  who?: string;
+  it?: string;
+  sv?: string;
+  parts?: GlossPart[];
+}
+
+export interface Chapter { id: string; title: string; lines: Line[]; notes: Note[] }
+
+export interface Option { it: string; correct: boolean; feedback: string; notes: Note[] }
+
+export interface CommonError { it: string; result: string | null; feedback: string; notes: Note[] }
+
+export type ExerciseType = 'choice' | 'gap' | 'translate' | 'dictation' | 'speak' | 'verb-grid';
+
+/** A verb grid: one verb, one tense, six persons; the app blanks 2–3 at random (Edvard, 2026-12-10). */
+export interface Grid {
+  verb: string; infinitive: string; tense: string; tenseName: string;
+  /** io, tu, lui/lei/Lei, noi, voi, loro (from the dictionary's table) */
+  forms: string[];
+  /** model verbs shown as a pattern, with their forms in the same tense */
+  models: { it: string; forms: string[] }[];
+}
+
+export interface Exercise {
+  id: string;
+  type: ExerciseType;
+  after: string;
+  mode: string | null;
+  prompt: string;
+  context: string;
+  hint: string;
+  sv: string | null;
+  it: string | null;
+  accept: string[];
+  common_errors: CommonError[];
+  options: Option[];
+  notes: Note[];
+  /** The full correct answer (a gap filled in). */
+  correct: string | null;
+  /** Taught words found in the correct answer: the cards this exercise updates. */
+  links: string[];
+  /** Which memory it trains; null = none (speaking, postponed). */
+  card: CardKind | null;
+  /** Counts for the pass mark. */
+  checked: boolean;
+  /** Expected time in seconds (from the lesson file), for the Today estimate. */
+  et: number | null;
+  /** only for type 'verb-grid' */
+  grid?: Grid;
+}
+
+export interface GrammarBlock {
+  part: number;
+  type: 'table' | 'rule' | 'note';
+  text?: string;
+  headers?: string[];
+  rows?: string[][];
+  id?: string;
+  title?: string;
+  examples?: { it: string; sv: string }[];
+}
+
+export interface GrammarPoint { id: string; title: string; parts: string[]; blocks: GrammarBlock[] }
+
+export interface Lesson {
+  id: string;
+  kind: 'core' | 'filler';
+  number: number;
+  theme: string;
+  status: string;
+  scene: string;
+  chapters: Chapter[];
+  exercises: Exercise[];
+  grammar: GrammarPoint[];
+  specials: Note[];
+  vocab: { id: string; it: string; sv: string; notes: Note[] }[];
+  newWords: string[];
+  /** known words (cognates) and side words: no card in the lesson; "Lägg till fler ord" in the dojo adds them */
+  hiddenWords: string[];
+  dessert: { title: string; text: string; kind: string } | null;
+}
+
+export interface Word {
+  id: string;
+  it: string;
+  sv: string;
+  pos: string | null;
+  gender: string | null;
+  forms: string[];
+  notes: { id: string; title: string; text: string }[];
+  /** tense → six forms (io, tu, lui/lei/Lei, noi, voi, loro) */
+  tables: Record<string, string[]> | null;
+  /** form → where it sits in the tables */
+  formInfo: Record<string, { tense: string; person: number }[]> | null;
+  taughtIn: string | null;
+}
+
+export interface Gloss { ids: string[]; it: string; sv: string }
+
+export interface Content {
+  schema: number;
+  version: string;
+  persons: string[];
+  personsSv: string[];
+  tenses: Record<string, string>;
+  lessons: Lesson[];
+  words: Record<string, Word>;
+  glossary: Record<string, Gloss>;
+  forms: string[];
+}

@@ -1,0 +1,330 @@
+// Screen tests on the real content.json, an in-memory store and jsdom: the main menu, locks, a full lesson
+// driven by clicks, the dojo, the word screen, and that every UI text key exists in Swedish and English.
+import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { join } from 'node:path';
+import { render, screen, fireEvent, act, waitFor } from '@testing-library/react';
+import type { Content } from '../content/types';
+import { memoryStore, type Store } from '../storage/db';
+import { App } from './App';
+import sv from '../locales/sv.json';
+import en from '../locales/en.json';
+
+const content = JSON.parse(readFileSync(join(__dirname, '../../public/content.json'), 'utf8')) as Content;
+
+function keys(o: object, prefix = ''): string[] {
+  return Object.entries(o).flatMap(([k, v]) => (v && typeof v === 'object' ? keys(v, `${prefix}${k}.`) : [`${prefix}${k}`]));
+}
+
+test('every UI text key exists in both sv and en, and every key used in the code exists', () => {
+  const s = keys(sv), e = keys(en);
+  expect(e.sort()).toEqual(s.sort());
+  const files: string[] = [];
+  const walk = (d: string) => { for (const f of readdirSync(d)) { const p = join(d, f); if (statSync(p).isDirectory()) walk(p); else if (/\.tsx?$/.test(f) && !/\.test\./.test(f)) files.push(p); } };
+  walk(join(__dirname, '..'));
+  const used = new Set<string>();
+  for (const f of files) for (const m of readFileSync(f, 'utf8').matchAll(/\bt\(\s*['`]([a-zA-Z.]+)(\$\{[^}]+\}[a-zA-Z.]*)?['`]/g)) if (!m[2]) used.add(m[1]);
+  const missing = [...used].filter(k => !s.includes(k));
+  expect(missing).toEqual([]);
+});
+
+async function start(store: Store = memoryStore(), hash = '#/') {
+  location.hash = hash;
+  const r = render(<App content={content} store={store} />);
+  await waitFor(() => expect(document.querySelector('main') && !screen.queryByText('Laddar …')).toBeTruthy());
+  return r;
+}
+
+beforeEach(() => { location.hash = '#/'; });
+
+test('Lektioner shows the next lesson and locks the ones after it', async () => {
+  await start();
+  expect(screen.getByText(/Nästa lektion/)).toBeTruthy();
+  const buttons = screen.getAllByRole('button').filter(b => b.classList.contains('lesson'));
+  expect(buttons[0].textContent).toContain('L001');
+  expect((buttons[0] as HTMLButtonElement).disabled).toBe(false);
+  expect((buttons[1] as HTMLButtonElement).disabled).toBe(true);
+  expect(buttons[1].textContent).toContain('Låst');
+});
+
+test('a whole lesson can be done by clicking; a pass opens the next lesson and fills Ordlista', async () => {
+  const store = memoryStore();
+  await start(store, '#/lesson/L001');
+  const L = content.lessons.find(l => l.id === 'L001')!;
+  const rightOptions = new Set(L.exercises.flatMap(e => e.options.filter(o => o.correct).map(o => o.it)));
+  const typed = new Map(L.exercises.filter(e => e.type === 'translate' || e.type === 'dictation').map(e => [e.id, e.it ?? '']));
+  const typedAnswers = [...typed.values()];
+  let guard = 0;
+  while (!screen.queryByText('Klart!') && guard++ < 400) {
+    const opt = screen.queryAllByRole('button').find(b => b.classList.contains('opt') && !(b as HTMLButtonElement).disabled && rightOptions.has(b.textContent ?? ''));
+    const input = screen.queryByLabelText('Ditt svar') as HTMLInputElement | null;
+    const byName = (n: RegExp) => screen.queryAllByRole('button').find(b => n.test(b.textContent ?? '') && !(b as HTMLButtonElement).disabled);
+    if (opt) { await act(async () => { fireEvent.click(opt); }); continue; }
+    if (input && !input.disabled) {
+      // try each known typed answer until one is accepted as right (the test doesn't know which exercise this is)
+      const prompt = document.querySelector('.prompt')?.textContent ?? '';
+      const ex = L.exercises.find(e => e.sv === prompt) ?? L.exercises.find(e => e.type === 'dictation' && typedAnswers.includes(e.it ?? ''));
+      fireEvent.change(input, { target: { value: ex?.it ?? typedAnswers[0] } });
+      await act(async () => { fireEvent.click(byName(/^Kontrollera$/)!); });
+      continue;
+    }
+    const b = byName(/^(Börja|Fortsätt|Visa|Bra|Jag sa det)$/);
+    if (!b) throw new Error('stuck at: ' + document.body.textContent?.slice(0, 300));
+    await act(async () => { fireEvent.click(b); });
+  }
+  expect(screen.getByText('Klart!')).toBeTruthy();
+  await waitFor(async () => expect((await store.all()).some(e => e.type === 'lesson-finish')).toBe(true));
+  const evs = await store.all();
+  const fin = evs.find(e => e.type === 'lesson-finish')!;
+  expect(fin).toMatchObject({ lessonId: 'L001', practice: false });
+  expect(evs.filter(e => e.type === 'answer').length).toBeGreaterThan(5);
+  expect(screen.getByText(/Godkänd/)).toBeTruthy();
+  // back to Lektioner: L002 is open now
+  await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Till lektionerna' })); });
+  const lessonButtons = (await screen.findAllByRole('button')).filter(b => b.classList.contains('lesson'));
+  expect((lessonButtons[1] as HTMLButtonElement).disabled).toBe(false);
+  // Ordlista lists the lesson's words
+  await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Ordlista' })); });
+  expect(await screen.findByText('Kända ord')).toBeTruthy();
+  expect(screen.getAllByRole('button').filter(b => b.classList.contains('wordrow')).length).toBeGreaterThanOrEqual(L.newWords.length);
+});
+
+test('the dojo reviews a due word; "Kan redan" removes it and the word screen can undo that', async () => {
+  const store = memoryStore();
+  const w = content.lessons[0].newWords[0];
+  await store.append({ type: 'answer', wordId: w, card: 'recognise', rating: 1, source: 'self', where: 'lesson' }, Date.now() - 3600_000);
+  await start(store, '#/dojo');
+  fireEvent.click(await screen.findByRole('button', { name: 'Visa' }));
+  await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Kan redan' })); });
+  expect(await screen.findByText(/Inget att repetera|Klart för nu/)).toBeTruthy();
+  expect((await store.all()).some(e => e.type === 'known' && e.wordId === w)).toBe(true);
+  // the word screen offers the undo
+  await act(async () => { location.hash = `#/word/${w}`; window.dispatchEvent(new HashChangeEvent('hashchange')); });
+  await act(async () => { fireEvent.click(await screen.findByRole('button', { name: /Ångra "Kan redan"/ })); });
+  expect((await store.all()).some(e => e.type === 'unknown' && e.wordId === w)).toBe(true);
+});
+
+test('the learner can change a word\'s note, and reset it to the author\'s', async () => {
+  const store = memoryStore();
+  const w = Object.values(content.words).find(x => x.notes.length > 0)!;
+  await start(store, `#/word/${w.id}`);
+  const box = await screen.findByLabelText('Anteckning') as HTMLTextAreaElement;
+  expect(box.value).toContain(w.notes[0].text.slice(0, 20));
+  fireEvent.change(box, { target: { value: 'Min egen minnesregel' } });
+  await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Spara' })); });
+  const notes = (await store.all()).filter(e => e.type === 'note');
+  expect(notes.at(-1)).toMatchObject({ wordId: w.id, text: 'Min egen minnesregel' });
+  await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Återställ' })); });
+  expect((await store.all()).filter(e => e.type === 'note').at(-1)).toMatchObject({ wordId: w.id, text: null });
+});
+
+// ---------- helpers for the tests below (added 2026-12-10, night run) ----------
+const byName = (n: RegExp) => screen.queryAllByRole('button').find(b => n.test(b.textContent ?? '') && !(b as HTMLButtonElement).disabled);
+const click = async (el: Element) => { await act(async () => { fireEvent.click(el); }); };
+type L = Content['lessons'][number];
+
+/** Clicks through a lesson, answering right, until stop() is true. */
+async function drive(lesson: L, stop: () => boolean) {
+  const right = new Set(lesson.exercises.flatMap(e => e.options.filter(o => o.correct).map(o => o.it)));
+  for (let guard = 0; guard < 400 && !stop(); guard++) {
+    const opt = screen.queryAllByRole('button').find(b => b.classList.contains('opt') && !(b as HTMLButtonElement).disabled && right.has(b.textContent ?? ''));
+    if (opt) { await click(opt); continue; }
+    const input = screen.queryByLabelText('Ditt svar') as HTMLInputElement | null;
+    if (input && !input.disabled) {
+      const prompt = document.querySelector('.prompt')?.textContent ?? '';
+      const ex = lesson.exercises.find(e => e.sv === prompt) ?? lesson.exercises.find(e => e.type === 'dictation');
+      fireEvent.change(input, { target: { value: ex?.it ?? 'x' } });
+      await click(byName(/^Kontrollera$/)!);
+      continue;
+    }
+    const b = byName(/^(Börja|Fortsätt|Visa|Bra|Jag sa det)$/);
+    if (!b) throw new Error('stuck at: ' + document.body.textContent?.slice(0, 300));
+    await click(b);
+  }
+}
+const openOptions = () => screen.queryAllByRole('button').filter(b => b.classList.contains('opt') && !(b as HTMLButtonElement).disabled);
+const pass = (store: Store, lessonId: string, ts = Date.now() - 3600_000) =>
+  store.append({ type: 'lesson-finish', lessonId, practice: false, firstTryRight: 10, firstTryChecked: 10, minutes: 8 }, ts);
+
+/** Drives L001 to the first choice/gap exercise that tests a word, and picks a wrong option. */
+async function answerWrong(store: Store) {
+  const lesson = content.lessons[0];
+  await start(store, `#/lesson/${lesson.id}`);
+  const right = new Set(lesson.exercises.flatMap(e => e.options.filter(o => o.correct).map(o => o.it)));
+  const isTarget = () => {
+    const texts = openOptions().map(b => b.textContent ?? '');
+    return lesson.exercises.find(e => (e.type === 'choice' || e.type === 'gap') && e.links.length > 0
+      && e.options.some(o => !o.correct) && e.options.every(o => texts.includes(o.it)));
+  };
+  await drive(lesson, () => !!isTarget());
+  const ex = isTarget()!;
+  const wrong = openOptions().find(b => !right.has(b.textContent ?? '') || b.textContent === ex.options.find(o => !o.correct)!.it)!;
+  await click(wrong);
+  return ex;
+}
+
+test('undo of an answer removes it from the history and shows the exercise again', async () => {
+  const store = memoryStore();
+  const ex = await answerWrong(store);
+  expect(screen.getByText(/Inte riktigt/)).toBeTruthy();
+  await click(byName(/^Ångra svaret$/)!);
+  const evs = await store.all();
+  const answers = evs.filter(e => e.type === 'answer' && e.exerciseId === ex.id);
+  expect(answers.length).toBeGreaterThan(0);
+  for (const a of answers) expect(evs.some(e => e.type === 'undo' && e.target === a.id)).toBe(true);
+  expect(openOptions().length).toBe(ex.options.length);            // the same exercise, ready to answer again
+  const { replay } = await import('../engine/state');
+  for (const id of ex.links) expect(replay(evs, content).words.get(id)?.recognise ?? null).toBeNull();
+});
+
+test('"Jag hade rätt" turns the wrong answer into a right one for FSRS and does not requeue it', async () => {
+  const store = memoryStore();
+  const ex = await answerWrong(store);
+  await click(byName(/^Jag hade rätt$/)!);
+  expect(screen.getByText('Noterat: räknas som rätt.')).toBeTruthy();
+  const evs = await store.all();
+  const a = evs.find(e => e.type === 'answer' && e.exerciseId === ex.id)!;
+  expect(a).toMatchObject({ rating: 1 });
+  expect(evs.some(e => e.type === 'override' && e.target === a.id)).toBe(true);
+  const { replay } = await import('../engine/state');
+  expect(replay(evs, content).words.get(ex.links[0])!.recognise!.lapses).toBe(0);
+  // finish the lesson: the overridden exercise must not come back as "en gång till"
+  let again = false;
+  await drive(content.lessons[0], () => { if (screen.queryByText(/en gång till/)) again = true; return !!screen.queryByText('Klart!'); });
+  expect(again).toBe(false);
+});
+
+test('a replay of a passed lesson is practice: answers are logged but FSRS does not change', async () => {
+  const store = memoryStore();
+  await pass(store, 'L001');
+  await start(store, '#/lesson/L001');
+  expect(screen.getByText(/Det här är övning/)).toBeTruthy();
+  await drive(content.lessons[0], () => !!screen.queryByText('Klart!'));
+  await waitFor(async () => expect((await store.all()).filter(e => e.type === 'lesson-finish').length).toBe(2));
+  const evs = await store.all();
+  const answers = evs.filter(e => e.type === 'answer');
+  expect(answers.length).toBeGreaterThan(0);
+  expect(answers.every(e => e.type === 'answer' && e.practice === true)).toBe(true);
+  const { replay } = await import('../engine/state');
+  expect(replay(evs, content).words.size).toBe(0);
+  expect(screen.getByText(/räknades inte in/)).toBeTruthy();
+  expect(evs.filter(e => e.type === 'lesson-finish').at(-1)).toMatchObject({ practice: true });
+});
+
+test('a known word comes back in the next lesson as a checked production review', async () => {
+  const store = memoryStore();
+  const wid = content.lessons[0].newWords[0];
+  const w = content.words[wid];
+  await store.append({ type: 'answer', wordId: wid, card: 'recognise', rating: 3, source: 'self', where: 'lesson' }, Date.now() - 7200_000);
+  await store.append({ type: 'known', wordId: wid }, Date.now() - 7200_000);
+  await pass(store, 'L001');
+  const L2 = content.lessons[1];
+  await start(store, `#/lesson/${L2.id}`);
+  await drive(L2, () => !!screen.queryByText('Skriv ordet på italienska'));
+  expect(screen.getByText(w.sv)).toBeTruthy();
+  fireEvent.change(screen.getByLabelText('Ditt svar'), { target: { value: w.it } });
+  await click(byName(/^Kontrollera$/)!);
+  expect(screen.getByText(/^✓ Rätt/)).toBeTruthy();
+  const a = (await store.all()).find(e => e.type === 'answer' && e.wordId === wid && e.card === 'produce')!;
+  expect(a).toMatchObject({ source: 'auto', where: 'review', rating: 3, practice: false });
+});
+
+test('a backup can be imported through Settings; importing it again adds nothing; a foreign file is refused', async () => {
+  const { makeBackup } = await import('../storage/backup');
+  const other = memoryStore();
+  await other.append({ type: 'known', wordId: content.lessons[0].newWords[0] }, 1000);
+  await other.append({ type: 'note', wordId: content.lessons[0].newWords[0], text: 'från backupen' }, 2000);
+  const text = JSON.stringify(await makeBackup(other, content.version));
+  const store = memoryStore();
+  await start(store, '#/settings');
+  const input = document.querySelector('input[type=file]') as HTMLInputElement;
+  const file = new File([text], 'hippolangus-backup.txt', { type: 'text/plain' });
+  await act(async () => { fireEvent.change(input, { target: { files: [file] } }); });
+  expect(await screen.findByText('Inläst: 2 nya av 2 händelser. Inget togs bort.')).toBeTruthy();
+  expect((await store.all()).map(e => e.type)).toEqual(['known', 'note']);
+  await act(async () => { fireEvent.change(input, { target: { files: [file] } }); });
+  expect(await screen.findByText('Inläst: 0 nya av 2 händelser. Inget togs bort.')).toBeTruthy();
+  await act(async () => { fireEvent.change(input, { target: { files: [new File(['{"format":"x"}'], 'x.txt')] } }); });
+  expect(await screen.findByText('Filen är inte en Hippolangus-backup.')).toBeTruthy();
+});
+
+test('"Lägg till fler ord" in the dojo adds one hidden word of a started lesson, and is blocked with a reason', async () => {
+  const L = content.lessons[0];
+  const store = memoryStore();
+  const yesterday = Date.now() - 864e5;
+  await store.append({ type: 'lesson-start', lessonId: L.id, practice: false }, yesterday);
+  for (const id of L.newWords) await store.append({ type: 'answer', wordId: id, card: 'recognise', rating: 4, source: 'self', where: 'lesson', lessonId: L.id }, yesterday);
+  await start(store, '#/dojo');
+  expect(screen.getByText('Inget att repetera just nu.')).toBeTruthy();
+  await click(byName(/^Lägg till fler ord$/)!);
+  const add = (await store.all()).find(e => e.type === 'add');
+  expect(add && add.type === 'add' && L.hiddenWords.includes(add.wordId)).toBe(true);
+  const w = content.words[(add as { wordId: string }).wordId];
+  expect(screen.getByText(w.it)).toBeTruthy();                       // the added word is shown at once
+  // L001 has 2 hidden words and 8 new words: after the second add the list is empty and the button greyed out
+  expect(L.hiddenWords.length).toBe(2);
+  await click(byName(/^Lägg till fler ord$/)!);
+  const adds = (await store.all()).filter(e => e.type === 'add').map(e => (e as { wordId: string }).wordId);
+  expect(adds.sort()).toEqual([...L.hiddenWords].sort());
+  const btn = screen.getAllByRole('button').find(b => b.textContent === 'Lägg till fler ord') as HTMLButtonElement;
+  expect(btn.disabled).toBe(true);
+  expect(screen.getByText('Inga fler ord att lägga till just nu. Nästa lektion ger fler.')).toBeTruthy();
+});
+
+test('a verb grid blanks 2–3 persons; each typed blank is its own FSRS answer; the grid is right only if all are', async () => {
+  // A copy of the content with one grid in L003 (capire is taught there); the real content has no grid yet.
+  const c = JSON.parse(JSON.stringify(content)) as Content;
+  const L3 = c.lessons.find(l => l.id === 'L003')!;
+  const forms = c.words['w-capire'].tables!.presente;
+  L3.exercises.unshift({
+    id: 'L003-grid', type: 'verb-grid', after: L3.chapters[0].id, mode: null, prompt: '', context: '', hint: '', sv: null, it: null,
+    accept: [], common_errors: [], options: [], notes: [], correct: forms.join(', '), links: ['w-capire'], card: 'produce', checked: true, et: 60,
+    grid: { verb: 'w-capire', infinitive: 'capire', tense: 'presente', tenseName: 'presens', forms, models: [] },
+  });
+  const store = memoryStore();
+  await pass(store, 'L001'); await pass(store, 'L002');
+  location.hash = '#/lesson/L003';
+  render(<App content={c} store={store} />);
+  await waitFor(() => expect(document.querySelector('main') && !screen.queryByText('Laddar …')).toBeTruthy());
+  await drive(L3, () => !!screen.queryByText('Böj verbet'));
+  const inputs = screen.getAllByLabelText(/^Formen för /) as HTMLInputElement[];
+  expect(inputs.length === 2 || inputs.length === 3).toBe(true);
+  const person = (el: HTMLInputElement) => c.persons.indexOf(el.getAttribute('aria-label')!.replace('Formen för ', ''));
+  // all right except the last blank
+  inputs.forEach((el, i) => fireEvent.change(el, { target: { value: i < inputs.length - 1 ? forms[person(el)] : 'capiamo-x' } }));
+  await click(byName(/^Kontrollera$/)!);
+  const evs = await store.all();
+  const answers = evs.filter(e => e.type === 'answer' && e.exerciseId === 'L003-grid');
+  expect(answers.map(e => e.type === 'answer' && [e.wordId, e.card, e.rating])).toEqual(
+    inputs.map((_, i) => ['w-capire', 'produce', i < inputs.length - 1 ? 3 : 1]));
+  expect(evs.find(e => e.type === 'exercise' && e.exerciseId === 'L003-grid')).toMatchObject({ grade: 'wrong', attempt: 1 });
+  expect(screen.getAllByText('✓').length).toBe(inputs.length - 1);
+});
+
+test('feedback has four colour tiers: exact, forgiven slip, almost, wrong', async () => {
+  const { Feedback } = await import('./answering');
+  const cls = (grade: 'ok' | 'almost' | 'wrong', result: string) => {
+    const r = render(<Feedback grade={grade} result={result} label="x" onNext={() => {}} />);
+    const c = r.container.querySelector('.fb')!.className; r.unmount(); return c;
+  };
+  expect(cls('ok', 'exact')).toBe('fb ok');
+  expect(cls('ok', 'accepted-variant')).toBe('fb ok');
+  expect(cls('ok', 'typo')).toBe('fb ok slip');
+  expect(cls('ok', 'accent-mild')).toBe('fb ok slip');
+  expect(cls('almost', 'double')).toBe('fb almost');
+  expect(cls('wrong', 'wrong')).toBe('fb wrong');
+});
+
+test('Italian words marked *…* in notes render as styled Italian; the style follows Settings', async () => {
+  const { Rich } = await import('./parts');
+  const r = render(<p><Rich text="På svenska säger man *jag förstår*: *capisco*. Utan stjärnor: vanlig text." /></p>);
+  const marked = [...r.container.querySelectorAll('b.itw')];
+  expect(marked.map(b => [b.textContent, b.getAttribute('lang')])).toEqual([['jag förstår', 'it'], ['capisco', 'it']]);
+  expect(r.container.textContent).toBe('På svenska säger man jag förstår: capisco. Utan stjärnor: vanlig text.');
+  r.unmount();
+  const store = memoryStore();
+  await start(store, '#/settings');
+  expect(document.documentElement.dataset.itstyle).toBe('italic');
+  await act(async () => { fireEvent.change(screen.getByLabelText('Italienska ord i förklaringar'), { target: { value: 'blue' } }); });
+  expect(document.documentElement.dataset.itstyle).toBe('blue');
+  expect(await store.get('settings')).toMatchObject({ itStyle: 'blue' });
+});

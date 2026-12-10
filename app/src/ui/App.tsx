@@ -1,0 +1,75 @@
+// Routing by URL hash (works offline and from a file host, no server rules needed):
+//   #/            Lektioner          #/lesson/L001   a lesson
+//   #/ordlista    Ordlista           #/word/w-caffe  a word
+//   #/dojo        the dojo           #/settings      Inställningar
+// Main menu (merged 2026-12-09): Lektioner, Ordlista; Inställningar behind a gear. Later: Ordspel, Grammatik, Uttal.
+import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { AppProvider, useApp } from './AppContext';
+import { LessonsScreen } from './LessonsScreen';
+import { LessonRunner } from './LessonRunner';
+import { OrdlistaScreen } from './OrdlistaScreen';
+import { WordScreen } from './WordScreen';
+import { DojoScreen } from './DojoScreen';
+import { SettingsScreen } from './SettingsScreen';
+import { openLessons } from '../engine/queues';
+import { setSpeechRate, stopSpeech } from './speech';
+
+function useHash(): [string, (h: string) => void] {
+  const [hash, setHash] = useState(() => location.hash || '#/');
+  useEffect(() => {
+    const on = () => setHash(location.hash || '#/');
+    window.addEventListener('hashchange', on);
+    return () => window.removeEventListener('hashchange', on);
+  }, []);
+  return [hash, (h: string) => { location.hash = h; }];
+}
+
+function Screens() {
+  const { t } = useTranslation();
+  const { content, state, settings } = useApp();
+  const [hash, go] = useHash();
+  const [runKey, setRunKey] = useState(0);
+  useEffect(() => { setSpeechRate(settings.speechRate); }, [settings.speechRate]);
+  // Stop speech on every route change: hash is the trigger, not an input.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  useEffect(() => { stopSpeech(); }, [hash]);
+  const [, route, arg] = hash.split('/');
+
+  let screen;
+  let nav = true;
+  if (route === 'lesson' && arg) {
+    const L = content.lessons.find(l => l.id === arg);
+    if (L && openLessons(content, state).has(L.id)) {
+      nav = false;
+      screen = <LessonRunner key={`${L.id}-${runKey}`} lesson={L} onLeave={() => go('#/')} onRetry={() => setRunKey(k => k + 1)} />;
+    } else screen = <main><p>{t('lessons.notOpen')}</p><button type="button" onClick={() => go('#/')}>{t('lesson.toLessons')}</button></main>;
+  } else if (route === 'ordlista') screen = <OrdlistaScreen go={go} />;
+  else if (route === 'word' && arg) { nav = false; screen = <WordScreen key={arg} wordId={arg} onBack={() => go('#/ordlista')} />; }
+  else if (route === 'dojo') { nav = false; screen = <DojoScreen onBack={() => history.length > 1 ? history.back() : go('#/ordlista')} />; }
+  else if (route === 'settings') { nav = false; screen = <SettingsScreen onBack={() => go('#/')} />; }
+  else screen = <LessonsScreen go={go} />;
+
+  const tab = route === 'ordlista' ? 'words' : 'lessons';
+  return (
+    <>
+      {nav && (
+        <header className="apphead">
+          <span className="brand">Hippolangus</span>
+          <button type="button" className="small gear" aria-label={t('nav.settings')} onClick={() => go('#/settings')}>⚙</button>
+        </header>
+      )}
+      {screen}
+      {nav && (
+        <nav className="mainnav" aria-label={t('nav.main')}>
+          <button type="button" className={tab === 'lessons' ? 'on' : ''} aria-current={tab === 'lessons' ? 'page' : undefined} onClick={() => go('#/')}>{t('nav.lessons')}</button>
+          <button type="button" className={tab === 'words' ? 'on' : ''} aria-current={tab === 'words' ? 'page' : undefined} onClick={() => go('#/ordlista')}>{t('nav.words')}</button>
+        </nav>
+      )}
+    </>
+  );
+}
+
+export function App(props: Parameters<typeof AppProvider>[0] extends infer P ? Omit<P & object, 'children'> : never) {
+  return <AppProvider {...props}><Screens /></AppProvider>;
+}

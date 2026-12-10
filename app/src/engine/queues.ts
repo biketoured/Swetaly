@@ -1,0 +1,132 @@
+// What to practise next: the dojo queue, the old words reviewed inside a lesson, and which lessons are open.
+// Pure functions of (content, state, now).
+import type { Content, Lesson } from '../content/types';
+import { CONFIG } from './config';
+import { recall, State } from './fsrs';
+import { isKnown } from './levels';
+import { nextDayStart, type LearnerState } from './state';
+
+/** A recognition card counts as due in the dojo when it is due before the next learning day starts
+ *  (a review card) or within the learn-ahead window (a learning card, minutes). */
+function dueForDojo(due: number, state: number, now: number): boolean {
+  if (state === State.Learning || state === State.Relearning) return due <= now + CONFIG.learnAheadMinutes * 60_000;
+  return due < nextDayStart(now);
+}
+
+/**
+ * The dojo: recognition cards of met words that are due. Words tagged "I already know this" are left out.
+ * Order (as in Anki): learning cards already due (soonest first), then reviews (the least remembered first),
+ * then learning cards that fall due within the learn-ahead window. So a word just answered "Igen" (due in
+ * about a minute) comes back after the other due words, not straight away (bug found in review 2026-12-10).
+ */
+export function dojoQueue(content: Content, state: LearnerState, now: number): string[] {
+  const items: { id: string; group: number; due: number; r: number }[] = [];
+  for (const w of state.words.values()) {
+    if (!content.words[w.wordId] || w.knownTag || !w.recognise) continue;
+    if (w.recognise.reps === 0) {
+      // a word just added with "Lägg till fler ord": shown at once, before the other reviews
+      if (w.addedAt !== null) items.push({ id: w.wordId, group: 1, due: w.addedAt, r: -1 });
+      continue;
+    }
+    const due = w.recognise.due.getTime();
+    if (!dueForDojo(due, w.recognise.state, now)) continue;
+    const learning = w.recognise.state === State.Learning || w.recognise.state === State.Relearning;
+    const group = learning ? (due <= now ? 0 : 2) : 1;
+    items.push({ id: w.wordId, group, due, r: recall(w.recognise, now) });
+  }
+  items.sort((a, b) => a.group - b.group || (a.group === 1 ? a.r - b.r : a.due - b.due));
+  return items.map(i => i.id);
+}
+
+/**
+ * Hidden words that "Lägg till fler ord" can add (Edvard, 2026-12-10): the known words (cognates) and side words
+ * of lessons the learner has started, minus words already met or tagged. In course order, without repeats.
+ */
+export function hiddenPool(content: Content, state: LearnerState): string[] {
+  const out = new Set<string>();
+  for (const L of content.lessons) {
+    if (!state.lessons.get(L.id)?.started) continue;
+    for (const id of L.hiddenWords ?? []) {
+      const w = state.words.get(id);
+      if (content.words[id] && !(w && (w.metAt !== null || w.knownTag || w.recognise))) out.add(id);
+    }
+  }
+  return [...out];
+}
+
+export interface MoreWords { pool: number; due: number; cards: number; allowed: boolean }
+
+/**
+ * Whether "Lägg till fler ord" may add a word now (Edvard, 2026-12-10): the words due within 3 days must be
+ * fewer than 15% of the words with a card. A word added but not yet answered counts as due, so pressing the
+ * button again and again can't pile up unanswered words. When nothing at all is due, adding is always allowed
+ * (Claude, 2026-12-10: otherwise a learner with no cards yet could never start).
+ */
+export function moreWords(content: Content, state: LearnerState, now: number): MoreWords {
+  const horizon = now + CONFIG.moreWords.windowDays * 864e5;
+  let cards = 0, due = 0;
+  for (const w of state.words.values()) {
+    if (!content.words[w.wordId] || !w.recognise) continue;
+    cards++;
+    if (!w.knownTag && (w.recognise.reps === 0 || w.recognise.due.getTime() <= horizon)) due++;
+  }
+  const pool = hiddenPool(content, state).length;
+  const allowed = pool > 0 && (due === 0 || due < CONFIG.moreWords.maxDueShare * cards);
+  return { pool, due, cards, allowed };
+}
+
+/** How many recognition cards are due today in total (the dojo's backlog counter). */
+export function dojoBacklog(content: Content, state: LearnerState, now: number): number {
+  return dojoQueue(content, state, now).length;
+}
+
+export interface ReviewItem { wordId: string; card: 'recognise' | 'produce' }
+
+/**
+ * The old words a lesson reviews (Edvard, 2026-12-09: 3–5 due old words), by stage (2026-12-10):
+ * not yet känt → recognition card, self-rated; känt → checked production (typed sv → it).
+ * Only words that are due; fewer than 3 if fewer are due. The least remembered first.
+ */
+export function lessonReviews(lesson: Lesson, content: Content, state: LearnerState, now: number): ReviewItem[] {
+  const inLesson = new Set(lesson.newWords);
+  const cands: (ReviewItem & { r: number })[] = [];
+  for (const w of state.words.values()) {
+    if (inLesson.has(w.wordId) || !content.words[w.wordId] || w.metAt === null) continue;
+    if (isKnown(w)) {
+      const c = w.produce;
+      if (!c || c.reps === 0 || c.due.getTime() < nextDayStart(now)) cands.push({ wordId: w.wordId, card: 'produce', r: c && c.reps ? recall(c, now) : 0.5 });
+    } else if (w.recognise && w.recognise.reps > 0 && w.recognise.due.getTime() < nextDayStart(now)) {
+      cands.push({ wordId: w.wordId, card: 'recognise', r: recall(w.recognise, now) });
+    }
+  }
+  cands.sort((a, b) => a.r - b.r);
+  return cands.slice(0, CONFIG.lessonReviews.max).map(({ wordId, card }) => ({ wordId, card }));
+}
+
+/**
+ * Which lessons are open (Edvard, 2026-12-08/10). Lessons open in course order: the first is open, and a lesson
+ * opens when the core lesson before it is passed. An E lesson (filler, repetition only) opens when the lesson
+ * just before its number is passed; if that lesson isn't written yet, the nearest earlier core lesson counts.
+ */
+export function openLessons(content: Content, state: LearnerState): Set<string> {
+  const open = new Set<string>();
+  const passed = (id: string) => state.lessons.get(id)?.passed ?? false;
+  const cores = content.lessons.filter(l => l.kind === 'core');
+  cores.forEach((l, i) => { if (i === 0 || passed(cores[i - 1].id)) open.add(l.id); });
+  for (const l of content.lessons.filter(x => x.kind === 'filler')) {
+    const before = [...cores].reverse().find(c => c.number < l.number);
+    if (!before || passed(before.id)) open.add(l.id);
+  }
+  return open;
+}
+
+/** The lesson Today offers: the first open core lesson not yet passed (null when all are passed). */
+export function nextLesson(content: Content, state: LearnerState): Lesson | null {
+  const open = openLessons(content, state);
+  return content.lessons.find(l => l.kind === 'core' && open.has(l.id) && !state.lessons.get(l.id)?.passed) ?? null;
+}
+
+/** First-try score of a finished attempt: share of checked exercises right at the first try. */
+export function passes(firstTryRight: number, firstTryChecked: number): boolean {
+  return firstTryChecked === 0 || firstTryRight / firstTryChecked >= CONFIG.passMark;
+}

@@ -1,0 +1,112 @@
+// Small building blocks shared by the screens.
+import { useState, type ReactNode } from 'react';
+import { useTranslation } from 'react-i18next';
+import type { GrammarPoint, Note } from '../content/types';
+import { say } from './speech';
+
+export function SpeakerIcon() {
+  return (
+    <svg className="icon" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor" />
+      <path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+export function PlayButton({ text, slow = false, label }: { text: string; slow?: boolean; label?: string }) {
+  const { t } = useTranslation();
+  return (
+    <button type="button" className="small play" aria-label={label ?? t('common.listen')} onClick={e => { e.stopPropagation(); say(text, { slow }); }}>
+      {slow ? t('common.slow') : <SpeakerIcon />}
+    </button>
+  );
+}
+
+/**
+ * Note text with Italian words marked *…* by the author (Edvard, 2026-12-10). Marked words get lang="it" and the
+ * learner's chosen style (Settings: bold + italics, bold + dark green, bold + dark blue). Unmarked text is plain.
+ */
+export function Rich({ text }: { text: string | null | undefined }) {
+  if (!text) return null;
+  const parts = text.split(/\*([^*\n]+)\*/);
+  return <>{parts.map((p, i) => i % 2 ? <b key={i} className="itw" lang="it">{p}</b> : p)}</>;
+}
+
+function Examples({ ex }: { ex?: { it: string; sv: string }[] }) {
+  return <>{(ex ?? []).map((e, i) => <span key={i}><br /><i lang="it">{e.it}</i> – {e.sv}</span>)}</>;
+}
+
+export function NoteBox({ n }: { n: Note }) {
+  const { t } = useTranslation();
+  return (
+    <div className="note">
+      {n.title && <><b>{n.title}</b><br /></>}
+      <Rich text={n.text} />
+      <Examples ex={n.examples} />
+      {n.more && (
+        <details><summary>{t('common.readMore')}</summary><Rich text={n.more.text} /><Examples ex={n.more.examples} /></details>
+      )}
+    </div>
+  );
+}
+
+/** One grammar point, or one part of it; `skip` = note ids already shown with the chapter just before. */
+export function GrammarView({ g, part = null, skip = new Set<string>() }: { g: GrammarPoint; part?: number | null; skip?: Set<string> }) {
+  const blocks = g.blocks.filter(b => (part === null || (b.part ?? 1) === part) && !(b.type === 'note' && b.id && skip.has(b.id)));
+  if (!blocks.length) return null;
+  const sub = part !== null && g.parts.length > 1 ? g.parts[part - 1] : '';
+  return (
+    <section>
+      <h3>{sub || g.title}</h3>
+      {blocks.map((b, i) => {
+        if (b.type === 'table') return (
+          <table key={i}><thead><tr>{b.headers!.map((h, j) => <th key={j}>{h}</th>)}</tr></thead>
+            <tbody>{b.rows!.map((r, j) => <tr key={j}>{r.map((c, k) => <td key={k} lang={k === 1 ? 'it' : undefined}>{c}</td>)}</tr>)}</tbody></table>
+        );
+        if (b.type === 'rule') return <p key={i}><Rich text={b.text} /></p>;
+        return <NoteBox key={i} n={b as unknown as Note} />;
+      })}
+    </section>
+  );
+}
+
+/** The six persons of one tense: the "verb tree" (Edvard, 2026-12-10: only the tapped tense, plus the infinitive). */
+export function VerbTree({ infinitive, tenseName, table, persons, highlight }: {
+  infinitive: string; tenseName: string; table: string[]; persons: string[]; highlight?: number;
+}) {
+  return (
+    <div className="verbtree">
+      <div><b lang="it">{infinitive}</b> · {tenseName}</div>
+      <table><tbody>
+        {table.map((f, i) => (
+          <tr key={i} className={i === highlight ? 'hl' : undefined}>
+            <td lang="it">{persons[i]}</td><td lang="it"><b>{f}</b>{i === highlight ? ' ◀' : ''}</td><td><PlayButton text={`${persons[i].split('/')[0]} ${f}`} /></td>
+          </tr>
+        ))}
+      </tbody></table>
+    </div>
+  );
+}
+
+export function TopBar({ title, progress, onLeave }: { title: string; progress?: number; onLeave: () => void }) {
+  const { t } = useTranslation();
+  return (
+    <>
+      <div className="top">
+        <button type="button" className="link" onClick={onLeave}>← {t('common.back')}</button>
+        <span className="title">{title}</span>
+      </div>
+      {progress !== undefined && <div className="bar" role="progressbar" aria-valuenow={Math.round(progress * 100)} aria-valuemin={0} aria-valuemax={100}><div style={{ width: `${Math.round(progress * 100)}%` }} /></div>}
+    </>
+  );
+}
+
+export function Collapsible({ summary, children }: { summary: string; children: ReactNode }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <div>
+      <button type="button" className="link" aria-expanded={open} onClick={() => setOpen(!open)}>{summary}</button>
+      {open && children}
+    </div>
+  );
+}

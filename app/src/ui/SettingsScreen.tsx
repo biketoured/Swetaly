@@ -1,0 +1,101 @@
+// Inställningar: interface language, text size, speech speed, the dojo's backlog counter, backup and
+// import, and where the data lives. Never nags: the last backup date is just shown.
+import { useEffect, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { useApp } from './AppContext';
+import { makeBackup, shareBackup, importBackup, BackupError } from '../storage/backup';
+import { italianVoiceName, setSpeechRate, speechAvailable } from './speech';
+import { TopBar } from './parts';
+import { isLeech, lapses } from '../engine/levels';
+
+const LICENCES = [
+  ['React, React DOM', 'MIT'], ['ts-fsrs', 'MIT'], ['idb', 'ISC'], ['i18next, react-i18next', 'MIT'],
+  ['Vite, vite-plugin-pwa (build tools)', 'MIT'],
+];
+
+export function SettingsScreen({ onBack }: { onBack: () => void }) {
+  const { t } = useTranslation();
+  const { settings, setSettings, store, memoryOnly, content, events, reload, state } = useApp();
+  const leeches = [...state.words.values()].filter(w => content.words[w.wordId] && isLeech(w)).sort((a, b) => lapses(b) - lapses(a));
+  const [msg, setMsg] = useState('');
+  const [lastBackup, setLastBackup] = useState<string | null>(null);
+  const fileRef = useRef<HTMLInputElement>(null);
+  useEffect(() => { void store.get<string>('lastBackup').then(v => setLastBackup(v ?? null)); }, [store]);
+
+  const backup = async () => {
+    try {
+      const how = await shareBackup(await makeBackup(store, content.version));
+      const at = new Date().toISOString();
+      await store.set('lastBackup', at); setLastBackup(at);
+      setMsg(how === 'shared' ? t('settings.backupShared') : t('settings.backupDownloaded'));
+    } catch (e) {
+      if ((e as DOMException)?.name === 'AbortError') return;   // the learner closed the share menu
+      setMsg(t('settings.backupFailed', { error: (e as Error).message }));
+    }
+  };
+  const doImport = async (f: File) => {
+    try {
+      const r = await importBackup(store, await f.text());
+      await reload();
+      setMsg(t('settings.imported', { added: r.added, total: r.total }));
+    } catch (e) {
+      setMsg(e instanceof BackupError ? e.message : t('settings.importFailed', { error: (e as Error).message }));
+    }
+  };
+
+  return (
+    <main>
+      <TopBar title={t('nav.settings')} onLeave={onBack} />
+      <h1>{t('nav.settings')}</h1>
+      {memoryOnly && <div className="warnbox" role="alert">{t('settings.memoryOnly')}</div>}
+
+      <label className="field">{t('settings.language')}
+        <select value={settings.uiLang} onChange={e => void setSettings({ uiLang: e.target.value as 'sv' | 'en' })}>
+          <option value="sv">Svenska</option><option value="en">English</option>
+        </select>
+      </label>
+      <label className="field">{t('settings.textSize')}
+        <select value={String(settings.fontScale)} onChange={e => void setSettings({ fontScale: Number(e.target.value) })}>
+          <option value="1">{t('settings.sizeNormal')}</option><option value="1.15">{t('settings.sizeLarge')}</option><option value="1.3">{t('settings.sizeLarger')}</option>
+        </select>
+      </label>
+      <label className="field">{t('settings.speechRate')}
+        <select value={String(settings.speechRate)} onChange={e => { const r = Number(e.target.value); setSpeechRate(r); void setSettings({ speechRate: r }); }}>
+          <option value="0.7">{t('settings.rateSlow')}</option><option value="0.85">{t('settings.rateBitSlow')}</option><option value="1">{t('settings.rateNormal')}</option>
+        </select>
+      </label>
+      <label className="field">{t('settings.itStyle')}
+        <select value={settings.itStyle} onChange={e => void setSettings({ itStyle: e.target.value as 'italic' | 'green' | 'blue' })}>
+          <option value="italic">{t('settings.itItalic')}</option><option value="green">{t('settings.itGreen')}</option><option value="blue">{t('settings.itBlue')}</option>
+        </select>
+      </label>
+      <p className="muted">{t('settings.itExample')} <b className="itw" lang="it">capisco</b>.</p>
+      <p className="muted">{!speechAvailable() ? t('settings.noSpeech') : italianVoiceName() ? t('settings.voice', { name: italianVoiceName() }) : t('settings.noItalianVoice')}</p>
+      <label className="field check">
+        <input type="checkbox" checked={settings.backlogCounter} onChange={e => void setSettings({ backlogCounter: e.target.checked })} />
+        {t('settings.backlogCounter')}
+      </label>
+
+      <h2>{t('settings.backupTitle')}</h2>
+      <p className="muted">{lastBackup ? t('settings.lastBackup', { date: new Date(lastBackup).toLocaleDateString(settings.uiLang === 'sv' ? 'sv-SE' : 'en-GB') }) : t('settings.noBackup')}</p>
+      <button type="button" className="primary" onClick={() => void backup()}>{t('settings.backupNow')}</button>
+      <button type="button" onClick={() => fileRef.current?.click()}>{t('settings.import')}</button>
+      <input ref={fileRef} type="file" accept=".txt,.json,text/plain,application/json" hidden
+        onChange={e => { const f = e.target.files?.[0]; if (f) void doImport(f); e.target.value = ''; }} />
+      {msg && <p role="status">{msg}</p>}
+      <p className="muted">{t('settings.storage', { n: events.length })} {store.persistent ? t('settings.persistent') : t('settings.notPersistent')}</p>
+
+      <h2>{t('settings.leechTitle')}</h2>
+      <p className="muted">{t('settings.leechHelp')}</p>
+      {leeches.length === 0 ? <p className="muted">{t('settings.noLeeches')}</p> : (
+        <ul>{leeches.map(w => <li key={w.wordId}><span lang="it">{content.words[w.wordId].it}</span> – {content.words[w.wordId].sv} ({t('settings.lapses', { n: lapses(w) })})</li>)}</ul>
+      )}
+
+      <h2>{t('settings.about')}</h2>
+      <p className="muted">{t('settings.contentVersion', { v: content.version })}</p>
+      <details><summary>{t('settings.licences')}</summary>
+        <ul>{LICENCES.map(([n, l]) => <li key={n}>{n}: {l}</li>)}</ul>
+      </details>
+    </main>
+  );
+}
