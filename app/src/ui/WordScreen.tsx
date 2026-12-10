@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useApp } from './AppContext';
 import { recognitionLevel, productionLevel, LEVEL_ICON } from '../engine/levels';
-import { PlayButton, TopBar, VerbTree } from './parts';
+import { PlayButton, Rich, TopBar, VerbTree } from './parts';
 
 export function WordScreen({ wordId, onBack }: { wordId: string; onBack: () => void }) {
   const { t } = useTranslation();
@@ -25,7 +25,7 @@ export function WordScreen({ wordId, onBack }: { wordId: string; onBack: () => v
     <main>
       <TopBar title={t('nav.words')} onLeave={onBack} />
       <h1 lang="it">{w.it} <PlayButton text={w.it} /></h1>
-      <p className="prompt">{w.sv}</p>
+      <p className="prompt"><Rich text={w.sv} /></p>
       <p><span aria-hidden="true">{LEVEL_ICON[rl]}</span> {t('words.known')}: {t(`words.level.known.${rl}`)}<br />
         <span aria-hidden="true">{LEVEL_ICON[pl]}</span> {t('words.mastered')}: {t(`words.level.mastered.${pl}`)}</p>
       {ws?.knownTag && (

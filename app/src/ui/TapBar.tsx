@@ -46,7 +46,7 @@ export function TapBar({ tapped, onClose }: { tapped: Tapped | null; onClose: ()
       <div className="inner">
         <div className="txt">
           <b lang="it">{info.text}</b>
-          <span>{info.meaning}</span>
+          <span><Rich text={info.meaning} /></span>
         </div>
         <PlayButton text={info.text} />
         <button type="button" className="small" aria-label={t('common.close')} onClick={onClose}>✕</button>
@@ -62,7 +62,7 @@ export function TapBar({ tapped, onClose }: { tapped: Tapped | null; onClose: ()
         <div className="gloss-more">
           {/* Short notes show at once; long ones fold, so the bar never hides the story (smoke test 2026-12-10). */}
           {notes.reduce((n, x) => n + x.text.length, 0) <= 160 || showNotes
-            ? notes.map(n => <p key={n.key}>{n.title && <b>{n.title}: </b>}<Rich text={n.text} /></p>)
+            ? notes.map(n => <p key={n.key}>{n.title && <b><Rich text={n.title} />: </b>}<Rich text={n.text} /></p>)
             : <button type="button" className="link" onClick={() => setShowNotes(true)}>{t('tap.showNote')}</button>}
         </div>
       )}

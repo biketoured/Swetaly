@@ -142,3 +142,15 @@ test('curriculum: a filler without the E prefix, or a gap in the numbers, is a b
   assert.equal(mk([{ id: 'L001', kind: 'core' }, { id: 'L002', kind: 'filler' }]).length, 1);
   assert.equal(mk([{ id: 'L001', kind: 'core' }, { id: 'L003', kind: 'core' }]).length, 1);
 });
+
+test('an unpaired * (content model P7) blocks; paired marks pass', () => {
+  const c = basic();
+  assert.equal(analyse(c).findings.filter(f => f.rule === 'marks').length, 0);
+  const w = [...c.words.values()][0];
+  w.sv = '*capisco = jag förstår';
+  c.lessons[0].exercises[0].hint = 'Tänk på *non*.';
+  const marks = analyse(c).findings.filter(f => f.rule === 'marks');
+  assert.equal(marks.length, 1);
+  assert.equal(marks[0].level, 'block');
+  assert.equal(marks[0].where, w.id);
+});

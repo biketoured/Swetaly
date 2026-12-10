@@ -13,7 +13,7 @@ import { lessonReviews, passes, type ReviewItem } from '../engine/queues';
 import { CONFIG } from '../engine/config';
 import { useApp } from './AppContext';
 import { Feedback, GridAnswer, RevealCard, TypedAnswer, type FbGrade } from './answering';
-import { GrammarView, NoteBox, PlayButton, SpeakerIcon, TopBar } from './parts';
+import { GrammarView, NoteBox, PlayButton, Rich, SpeakerIcon, TopBar } from './parts';
 import { TapBar, type Tapped } from './TapBar';
 import { say, stopSpeech } from './speech';
 
@@ -200,7 +200,7 @@ export function LessonRunner({ lesson: L, onLeave, onRetry }: { lesson: Lesson; 
       body = (
         <>
           <h2>{t('lesson.dessert')}</h2>
-          <div className="dessert">{L.dessert!.title && <><b>{L.dessert!.title}</b><br /></>}{L.dessert!.text}</div>
+          <div className="dessert">{L.dessert!.title && <><b><Rich text={L.dessert!.title} /></b><br /></>}<Rich text={L.dessert!.text} /></div>
           <button type="button" className="primary" onClick={next}>{t('common.continue')}</button>
         </>
       );
@@ -341,7 +341,7 @@ function ExerciseView({ e, attempt, knownForms, onAnswer, onOverride, onUndo, on
       <>
         {kind}
         {e.type === 'translate'
-          ? <><p className="prompt">{e.sv}</p>{e.hint && <p className="muted">{e.hint}</p>}</>
+          ? <><p className="prompt">{e.sv}</p>{e.hint && <p className="muted"><Rich text={e.hint} /></p>}</>
           : <div className="row"><PlayButton text={e.it ?? ''} /><PlayButton text={e.it ?? ''} slow /></div>}
         <TypedAnswer disabled={!!answered} emptyMessage={LABELS.empty}
           onSubmit={text => {
@@ -430,7 +430,7 @@ function ProduceReview({ wordId, knownForms, lessonId, practice, onNext }: {
   return (
     <>
       <div className="kind">{t('ex.kind.produce')}</div>
-      <p className="prompt">{w.sv}</p>
+      <p className="prompt"><Rich text={w.sv} /></p>
       <TypedAnswer disabled={!!res} emptyMessage={LABELS.empty}
         onSubmit={text => { if (!text.trim()) return false; void submit(text, false); return true; }}
         onDontKnow={text => void submit(text, true)} />

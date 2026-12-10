@@ -20,6 +20,8 @@ const outDir = join(root, 'build', 'pages');
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const sv = x => (x && typeof x === 'object') ? (x.sv ?? '') : (x ?? '');
+// Swedish text with Italian words marked *…* (content model P7): shown bold italic, as in the app's default style.
+const rich = s => esc(s).replace(/\*([^*\n]+)\*/g, '<b><i lang="it">$1</i></b>');
 
 const CSS = `
 :root { --text:#1A1A18; --white:#FDFAF4; --green:#1E3D2F; --stone:#d4c5ac; --sky-pale:#B8D4E0; --red:#a0503b; --green-mid:#3A6B4A; --yellow-soft:#F3E3A6; --muted:#5f5a4c; }
@@ -83,21 +85,21 @@ function noteHtml(n) {
   if (!n) return '';
   const title = sv(n.title);
   const ex = (n.examples ?? []).map(e => `<br><i>${esc(e.it)}</i> – ${esc(e.sv)}`).join('');
-  const more = sv(n.more) ? `<details><summary>Läs mer</summary>${esc(sv(n.more))}${(n.more.examples ?? []).map(e => `<br><i>${esc(e.it)}</i> – ${esc(e.sv)}`).join('')}</details>` : '';
-  return `<div class="note">${title ? `<b>${esc(title)}</b><br>` : ''}${esc(sv(n))}${ex}${more}</div>`;
+  const more = sv(n.more) ? `<details><summary>Läs mer</summary>${rich(sv(n.more))}${(n.more.examples ?? []).map(e => `<br><i>${esc(e.it)}</i> – ${esc(e.sv)}`).join('')}</details>` : '';
+  return `<div class="note">${title ? `<b>${rich(title)}</b><br>` : ''}${rich(sv(n))}${ex}${more}</div>`;
 }
 
 function grammarHtml(g) {
-  let h = `<h3 id="${esc(g.id)}">${esc(sv(g.title))} <span class="tag">${esc(g.id)}</span></h3>`;
+  let h = `<h3 id="${esc(g.id)}">${rich(sv(g.title))} <span class="tag">${esc(g.id)}</span></h3>`;
   let part = 0;
   for (const b of g.blocks ?? []) {
     // a point split into parts (shown after chapter 1, 2… in the learner view): a sub-heading per part
-    if ((g.parts ?? []).length > 1 && (b.part ?? 1) !== part) { part = b.part ?? 1; h += `<h4>Part ${part}: ${esc(sv(g.parts[part - 1]))}</h4>`; }
+    if ((g.parts ?? []).length > 1 && (b.part ?? 1) !== part) { part = b.part ?? 1; h += `<h4>Part ${part}: ${rich(sv(g.parts[part - 1]))}</h4>`; }
     if (b.type === 'table') {
       // optional `headers` for tables that are not verb tables (e.g. a question-word list)
       h += `<table><tr>${(b.headers ?? ['person', b.verb ?? '', 'svenska']).map(x => `<th>${esc(x)}</th>`).join('')}</tr>` +
         (b.persons ?? []).map((p, i) => `<tr><td>${esc(p)}</td><td>${esc(b.forms?.[i] ?? b.endings?.[i] ?? '')}</td><td>${esc(b.sv_persons?.[i] ?? '')}</td></tr>`).join('') + '</table>';
-    } else if (b.type === 'rule') h += `<p>${esc(sv(b))}</p>`;
+    } else if (b.type === 'rule') h += `<p>${rich(sv(b))}</p>`;
     else h += noteHtml(b);
   }
   return h;
@@ -111,7 +113,7 @@ function exerciseHtml(e, content, lesson) {
   switch (e.type) {
     case 'choice': case 'gap':
       if (e.it) body += `<p><i>${esc(e.it)}</i></p>`;
-      body += '<ul>' + (e.options ?? []).map(o => `<li class="${o.correct ? 'answer' : ''}">${esc(o.it)}${o.correct ? ' ✓' : ''}${o.feedback ? ` <span class="meta">– ${esc(sv(o.feedback))}</span>` : ''}${!o.correct && o.approved === false ? ' <span class="tag">not approved</span>' : ''}</li>`).join('') + '</ul>';
+      body += '<ul>' + (e.options ?? []).map(o => `<li class="${o.correct ? 'answer' : ''}">${esc(o.it)}${o.correct ? ' ✓' : ''}${o.feedback ? ` <span class="meta">– ${rich(sv(o.feedback))}</span>` : ''}${!o.correct && o.approved === false ? ' <span class="tag">not approved</span>' : ''}</li>`).join('') + '</ul>';
       break;
     case 'translate':
       body += `<p>${esc(e.sv)}</p><p class="answer">${esc(e.it)}</p>`;
@@ -133,7 +135,7 @@ function exerciseHtml(e, content, lesson) {
       body += `<pre>${esc(JSON.stringify(e, null, 2))}</pre>`;
   }
   if (e.accept?.length) body += `<p class="meta small">Also accepted: ${e.accept.map(esc).join(' · ')}</p>`;
-  if (e.common_errors?.length) body += `<p class="meta small">Common errors: ${e.common_errors.map(c => `${esc(c.it)}${c.feedback ? ` – ${esc(sv(c.feedback))}` : ''}`).join(' · ')}</p>`;
+  if (e.common_errors?.length) body += `<p class="meta small">Common errors: ${e.common_errors.map(c => `${esc(c.it)}${c.feedback ? ` – ${rich(sv(c.feedback))}` : ''}`).join(' · ')}</p>`;
   return `<div class="ex"><span class="type">${esc(e.type)}${e.et ? ` · ${e.et} s` : ''}</span>${body}</div>`;
 }
 
@@ -153,7 +155,7 @@ function lessonPage(r, content, findings) {
   // unnamed roles get a Swedish label (Linnea, L003 review) from the one shared list in scripts/lib/roles.mjs
   // (also used by the learner view); new roles go there, not here
   const who = id => content.characters.get(id)?.name ?? ROLE_LABELS[id] ?? id;
-  const wordRow = id => { const w = content.words.get(id); return `<tr><td><b>${esc(w?.it ?? id)}</b></td><td>${esc(w?.sv ?? '?')}</td><td class="meta small">${esc(w?.pos ?? '')}${w?.gender ? ' ' + esc(w.gender) : ''}</td></tr>`; };
+  const wordRow = id => { const w = content.words.get(id); return `<tr><td><b>${esc(w?.it ?? id)}</b></td><td>${rich(w?.sv ?? "?")}</td><td class="meta small">${esc(w?.pos ?? '')}${w?.gender ? ' ' + esc(w.gender) : ''}</td></tr>`; };
   let h = `<h1>${esc(L.id)} · ${esc(sv(L.theme) || L.title || '')}</h1>
 <p class="meta">${esc(L.kind ?? 'core')}${L.arc ? ' · ' + esc(L.arc) : ''} · ${esc(L.level ?? '')} · status: ${esc(L.status ?? 'draft')} · ${r.counts.total} Italian words · new ${r.newWords.length} · coverage after the lesson ${(r.reread * 100).toFixed(0)}%</p>
 <div class="box"><b>Checker:</b> <span class="${nBlock ? 'block' : ''}">${nBlock} block</span>, <span class="${nWarn ? 'warn' : ''}">${nWarn} warn</span> <a href="#checker">details</a></div>`;
@@ -206,7 +208,7 @@ function indexPage(content, results, findings) {
   for (const s of slots) {
     const r = byId.get(s.id);
     const name = r ? `<a href="${esc(s.id)}.html">${esc(s.id)}</a>` : esc(s.id);
-    const gram = (s.grammar ?? []).map(g => esc(sv(points.get(g)?.title) || g)).join('<br>');
+    const gram = (s.grammar ?? []).map(g => rich(sv(points.get(g)?.title) || g)).join('<br>');
     const words = r ? `${r.newWords.length} new` : (s.new_max != null ? `≤ ${s.new_max}` : '');
     h += `<tr><td>${name}</td><td class="small">${esc(s.kind ?? '')}${s.arc ? '<br>' + esc(s.arc) : ''}</td><td class="small">${esc(sv(s.theme) || s.theme || '')}${s.functions ? `<br><span class="meta">${esc([].concat(s.functions).join('; '))}</span>` : ''}</td><td class="small">${gram}</td><td class="small">${words}</td></tr>`;
   }
@@ -223,7 +225,7 @@ function grammarPage(content) {
   if (content.specials.size) h += '<h2>Specials</h2>' + [...content.specials.values()].map(noteHtml).join('');
   if (content.pronunciation.size) h += '<h2>Pronunciation</h2>' + [...content.pronunciation.values()].map(noteHtml).join('');
   const planned = (content.curriculum?.grammar_points ?? []).filter(p => !content.grammar.has(p.id));
-  if (planned.length) h += '<h2>Planned, not written yet</h2><table>' + planned.map(p => `<tr><td>${esc(firstIn.get(p.id) ?? '')}</td><td>${esc(sv(p.title) || p.id)}</td><td class="meta small">${esc(p.id)}${p.requires?.length ? ' · needs ' + p.requires.map(esc).join(', ') : ''}</td></tr>`).join('') + '</table>';
+  if (planned.length) h += '<h2>Planned, not written yet</h2><table>' + planned.map(p => `<tr><td>${esc(firstIn.get(p.id) ?? '')}</td><td>${rich(sv(p.title) || p.id)}</td><td class="meta small">${esc(p.id)}${p.requires?.length ? ' · needs ' + p.requires.map(esc).join(', ') : ''}</td></tr>`).join('') + '</table>';
   return page('Grammar – Hippolangus', h);
 }
 
@@ -233,7 +235,7 @@ function wordsPage(content, results) {
   for (const r of results) {
     total += r.newWords.length;
     h += `<h3><a href="${esc(r.id)}.html">${esc(r.id)}</a> <span class="tag">${r.newWords.length} new · ${total} in total</span></h3><table>` +
-      r.newWords.map(id => { const w = content.words.get(id); return `<tr><td><b>${esc(w?.it ?? id)}</b></td><td>${esc(w?.sv ?? '')}</td></tr>`; }).join('') + '</table>';
+      r.newWords.map(id => { const w = content.words.get(id); return `<tr><td><b>${esc(w?.it ?? id)}</b></td><td>${rich(w?.sv ?? '')}</td></tr>`; }).join('') + '</table>';
   }
   return page('Words – Hippolangus', h);
 }

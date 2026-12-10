@@ -6,6 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { useApp } from './AppContext';
 import { recognitionLevel, productionLevel, LEVEL_ICON, type Level } from '../engine/levels';
 import { dojoQueue } from '../engine/queues';
+import { Rich } from './parts';
 
 const sortKey = (it: string) => it.toLowerCase().replace(/^(il|lo|la|l'|i|gli|le|un|una|uno|un')\s+/, '').replace(/^l'/, '');
 
@@ -41,7 +42,7 @@ export function OrdlistaScreen({ go }: { go: (hash: string) => void }) {
             {g.words.map(w => (
               <li key={w.id}>
                 <button type="button" className="wordrow" onClick={() => go(`#/word/${w.id}`)}>
-                  <span lang="it" className="wit">{w.it}</span><span className="wsv">{w.sv}</span>
+                  <span lang="it" className="wit">{w.it}</span><span className="wsv"><Rich text={w.sv} /></span>
                 </button>
               </li>
             ))}

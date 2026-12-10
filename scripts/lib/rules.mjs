@@ -184,6 +184,20 @@ export function analyse(content) {
     add('report', last, 'owed-words', `words to reuse in the next lessons: ${owed.map(o => `${o.id} (from ${o.from}, ${o.need} more within ${o.left})`).join('; ')}`);
   }
 
+  // --- *…* marks (content model P7): an odd number of * would show a raw asterisk in the app
+  const scan = (x, where, path, seen = new Set()) => {
+    if (typeof x === 'string') {
+      if ((x.match(/\*/g) ?? []).length % 2) add('block', where, 'marks', `unpaired * in ${path}: "${x.length > 70 ? x.slice(0, 70) + '…' : x}"`);
+      return;
+    }
+    if (!x || typeof x !== 'object' || seen.has(x)) return;
+    seen.add(x);
+    if (x instanceof Map) { for (const [k, v] of x) scan(v, where === 'content' ? String(k) : where, `${path}.${k}`, seen); return; }
+    for (const [k, v] of Object.entries(x)) scan(v, where, `${path}.${k}`, seen);
+  };
+  for (const L of content.lessons) scan(L, L.id, L.id);
+  for (const key of ['words', 'grammar', 'desserts', 'notes', 'specials', 'pronunciation']) if (content[key] instanceof Map) scan(content[key], 'content', key);
+
   findings.push(...checkCurriculum(content));
   return { findings, results, owed };
 }

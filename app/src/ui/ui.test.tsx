@@ -328,3 +328,11 @@ test('Italian words marked *…* in notes render as styled Italian; the style fo
   expect(document.documentElement.dataset.itstyle).toBe('blue');
   expect(await store.get('settings')).toMatchObject({ itStyle: 'blue' });
 });
+
+test('feedback with *…* marks shows styled Italian, never literal asterisks', async () => {
+  const { Feedback } = await import('./answering');
+  const r = render(<Feedback grade="wrong" label="Inte riktigt" answer="sono" feedback="*Sono* = jag är. Till ett barn: *sei*." onNext={() => {}} />);
+  expect([...r.container.querySelectorAll('b.itw')].map(b => b.textContent)).toEqual(['Sono', 'sei']);
+  expect(r.container.textContent).not.toContain('*');
+  r.unmount();
+});

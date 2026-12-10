@@ -4,7 +4,7 @@
 :root {
   --green: #1E3D2F; --green-mid: #3A6B4A; --stone: #d4c5ac; --soil: #7A5C3E;
   --red: #a0503b; --yellow-soft: #E8CC7A; --sky-deep: #4A7A96; --sky-pale: #B8D4E0;
-  --text: #1A1A18; --muted: #7A7260; --white: #FDFAF4; --paper: #fff;
+  --text: #1A1A18; --muted: #7A7260; --white: #FDFAF4; --paper: #fff; --story-sv: #55534c;
 }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
@@ -58,8 +58,10 @@ button:disabled { opacity: .55; cursor: default; }
 .w:focus-visible { outline: 2px solid var(--sky-deep); }
 .line .head { display: flex; align-items: center; gap: 0.4rem; }
 .line .head .who { flex: 1; }
-.sv { margin-top: 0.25rem; font-size: 1.125rem; }
-.action { margin: 0.9rem 0; padding: 0.1rem 0 0.1rem 0.6rem; border-left: 4px solid var(--stone); }
+/* Swedish in the story (translations and narration) is dark grey, the Italian lines stay in the normal text colour
+   (Edvard, 2026-12-10). #55534c on --white is about 7.3:1, above WCAG AAA. */
+.sv { margin-top: 0.25rem; font-size: 1.125rem; color: var(--story-sv); }
+.action { margin: 0.9rem 0; padding: 0.1rem 0 0.1rem 0.6rem; border-left: 4px solid var(--stone); color: var(--story-sv); }
 .note { background: var(--paper); border-left: 4px solid var(--stone); padding: 0.5rem 0.75rem; margin: 0.6rem 0; font-size: 1.06rem; white-space: pre-line; }
 .note i { font-style: normal; font-weight: 600; }
 details summary { cursor: pointer; color: var(--green-mid); min-height: 32px; }

@@ -23,8 +23,9 @@ export function PlayButton({ text, slow = false, label }: { text: string; slow?:
 }
 
 /**
- * Note text with Italian words marked *…* by the author (Edvard, 2026-12-10). Marked words get lang="it" and the
- * learner's chosen style (Settings: bold + italics, bold + dark green, bold + dark blue). Unmarked text is plain.
+ * Swedish text with Italian words marked *…* by the author (Edvard, 2026-12-10): notes, note and grammar titles,
+ * word meanings, feedback, hints and desserts. Marked words get lang="it" and the learner's chosen style
+ * (Settings: bold + italics, bold + dark green, bold + dark blue). Unmarked text is plain.
  */
 export function Rich({ text }: { text: string | null | undefined }) {
   if (!text) return null;
@@ -40,7 +41,7 @@ export function NoteBox({ n }: { n: Note }) {
   const { t } = useTranslation();
   return (
     <div className="note">
-      {n.title && <><b>{n.title}</b><br /></>}
+      {n.title && <><b><Rich text={n.title} /></b><br /></>}
       <Rich text={n.text} />
       <Examples ex={n.examples} />
       {n.more && (
@@ -57,7 +58,7 @@ export function GrammarView({ g, part = null, skip = new Set<string>() }: { g: G
   const sub = part !== null && g.parts.length > 1 ? g.parts[part - 1] : '';
   return (
     <section>
-      <h3>{sub || g.title}</h3>
+      <h3><Rich text={sub || g.title} /></h3>
       {blocks.map((b, i) => {
         if (b.type === 'table') return (
           <table key={i}><thead><tr>{b.headers!.map((h, j) => <th key={j}>{h}</th>)}</tr></thead>

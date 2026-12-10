@@ -28,8 +28,8 @@ export function RevealCard({ word, note, onRate, onKnown, attempt = 1 }: {
         <button type="button" className="primary" onClick={() => setShown(true)}>{t('rate.show')}</button>
       ) : (
         <>
-          <p className="prompt">{word.sv}</p>
-          {notes.map((n, i) => <div className="note" key={i}>{n.title && <><b>{n.title}</b><br /></>}<Rich text={n.text} /></div>)}
+          <p className="prompt"><Rich text={word.sv} /></p>
+          {notes.map((n, i) => <div className="note" key={i}>{n.title && <><b><Rich text={n.title} /></b><br /></>}<Rich text={n.text} /></div>)}
           <p className="muted">{t('rate.how')}</p>
           <div className="row rate">
             {([1, 2, 3, 4] as Rating[]).map(r => (
@@ -175,7 +175,7 @@ export function Feedback({ grade, result, label, answer, feedback, children, onN
     <div ref={ref} className={`fb ${grade === 'dont-know' ? '' : grade}${grade === 'ok' && isSlip(result) ? ' slip' : ''}`} role="status">
       <div className="label">{mark}{label}</div>
       {answer && <div className="answer"><span lang="it">{answer}</span> <PlayButton text={answer} /></div>}
-      {feedback && <p>{feedback}</p>}
+      {feedback && <p><Rich text={feedback} /></p>}
       {children}
       {onOverride && (grade === 'wrong' || grade === 'almost') && (
         <button type="button" className="link" disabled={overridden} onClick={onOverride}>{overridden ? t('ex.overridden') : t('ex.override')}</button>

@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { useApp } from './AppContext';
 import { makeBackup, shareBackup, importBackup, BackupError } from '../storage/backup';
 import { italianVoiceName, setSpeechRate, speechAvailable } from './speech';
-import { TopBar } from './parts';
+import { Rich, TopBar } from './parts';
 import { isLeech, lapses } from '../engine/levels';
 
 const LICENCES = [
@@ -88,7 +88,7 @@ export function SettingsScreen({ onBack }: { onBack: () => void }) {
       <h2>{t('settings.leechTitle')}</h2>
       <p className="muted">{t('settings.leechHelp')}</p>
       {leeches.length === 0 ? <p className="muted">{t('settings.noLeeches')}</p> : (
-        <ul>{leeches.map(w => <li key={w.wordId}><span lang="it">{content.words[w.wordId].it}</span> – {content.words[w.wordId].sv} ({t('settings.lapses', { n: lapses(w) })})</li>)}</ul>
+        <ul>{leeches.map(w => <li key={w.wordId}><span lang="it">{content.words[w.wordId].it}</span> – <Rich text={content.words[w.wordId].sv} /> ({t('settings.lapses', { n: lapses(w) })})</li>)}</ul>
       )}
 
       <h2>{t('settings.about')}</h2>

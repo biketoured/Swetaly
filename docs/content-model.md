@@ -80,10 +80,13 @@ lesson ──exercises──▶ exercise ──(derived: links)──▶ word(s)
 - Word notes, grammar notes, specials and pronunciation boxes share one shape and one ID space (`n-`, `s-`, `p-`), and lessons show them by ID (`shows_notes`).
 - The learner's own note (Ordlista) is stored in the app's log, never in content. So a content update never overwrites what the learner wrote.
 
-**P7. Italian words in notes are marked `*…*`.** Decided by Edvard, 2026-12-10; the app side is done, the content is still to be marked.
-- In any note text (word notes, grammar notes and rules, specials, exercise feedback notes), write Italian words as `*capisco*`.
-- The app shows them bold, in the learner's chosen style: italics (default), dark green or dark blue (Settings). Unmarked text stays plain, so older notes still work; they just aren't styled until marked.
-- The review pages (`npm run pages`) show the asterisks as typed.
+**P7. Italian words in Swedish text are marked `*…*`.** Decided by Edvard, 2026-12-10. All existing content was marked by hand on 2026-12-10 (311 texts in 23 files).
+- Mark Italian words in every Swedish explanation text: word meanings (`sv` in words/), note titles and texts, grammar titles, part titles and rules, specials, option and common-error `feedback`, hints, and dessert titles and texts. Example: `*Sono* = jag är.`
+- Not marked: the story itself (lines, scenes, narration, chapter titles), lesson themes, exercise prompts to translate, `examples` (already split into Italian and Swedish), proper names (Vicenza, Via Postumia) and loanwords used in a Swedish sense (espresso, grappan, cappuccinon).
+- Punctuation stays outside the marks: `*come stai*?`. Endings are marked: `*-are*`. Quotes around a purely Italian phrase are dropped.
+- The app shows marked words bold, in the learner's chosen style: italics (default), dark green or dark blue (Settings). Unmarked text stays plain.
+- The review pages (`npm run pages`) show them bold italic.
+- Stories are the exception (Edvard, 2026-12-10): Italian lines in the normal text style, Swedish translations and narration in dark grey (`--story-sv`, #55534c).
 
 **P8. Verb grids.** The app side is done (2026-12-10); no lesson has one yet.
 - An exercise `type: verb-grid` with `verb: w-…` and an optional `tense:` (default `presente`). `models: [w-parlare, w-abitare]` is optional: the pattern verbs, shown folded. `common_errors` work as for typed answers.
