@@ -252,7 +252,7 @@ Format: `- [ ] (date added) task — context`. When finished: `- [x] (date added
 - [x] (2026-12-10, done 2026-12-10) **Grid pass-mark rule** (one exercise, right only if every blank is right): OK'd by Edvard.
 - [ ] (2026-12-10) **Verb grid `then:` follow-up sentence** (the archived L001 example has one): not shown by the app yet; the build warns.
 - [x] (2026-12-10, superseded 2026-12-10) ~~Edvard: push app-v1 yourself~~: app-v1 is merged into main; push main instead (next line).
-- [ ] (2026-12-10) **Edvard: push main yourself.** Claude's push failed (no GitHub credentials in Claude's shell; earlier also the safety check). Run `git -C C:\Ego\Hippolangus push origin main`. The branch app-v1 needs no push (merged); its worktree `.claude/worktrees/app-v1` can be removed with `git worktree remove .claude/worktrees/app-v1` once you are happy.
+- [x] (2026-12-10, done 2026-12-10: origin/main reached 9a6b1c0 during the session) **Edvard: push main yourself.** Later memory commits still need a push. Claude's push failed (no GitHub credentials in Claude's shell; earlier also the safety check). Run `git -C C:\Ego\Hippolangus push origin main`. The branch app-v1 needs no push (merged); its worktree `.claude/worktrees/app-v1` can be removed with `git worktree remove .claude/worktrees/app-v1` once you are happy.
 - [ ] (2026-12-10) **App name:** not decided (Hippolangus is the placeholder).
 - [x] (2026-12-10, done 2026-12-10, ae13167) **FSRS over weeks + a break:** tests pass (8 weeks daily; a 2-month break piles up all due words, least remembered first).
 - [x] (2026-12-10, done 2026-12-10, d7ec066) **Verb grid exercise (app side).**
