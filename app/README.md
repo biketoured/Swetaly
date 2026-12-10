@@ -13,7 +13,8 @@ $env:Path = "C:\Program Files\nodejs;" + $env:Path
 |---|---|
 | Install, the first time | `npm install` |
 | Develop in the browser, http://127.0.0.1:5173 | `npm run dev` |
-| Everything that must pass before a commit | `npm run check` (content build + type check + tests) |
+| Everything that must pass before a commit | `npm run check` (content build + type check + lint + tests + licences) |
+| Only the linter | `npm run lint` (Oxlint; rules in `.oxlintrc.json`) |
 | Build the installable app into `app/dist/` | `npm run build` |
 | Serve the built app for the phone | `npm run phone` (see below) |
 
@@ -39,6 +40,12 @@ $env:Path = "C:\Program Files\nodejs;" + $env:Path
 - **Storage** (`src/storage/`) holds the IndexedDB event log (append-only; the master record), settings, and backup/import. Import merges by event id, so nothing is ever deleted.
 - **Screens** (`src/ui/`) are React. `AppContext.tsx` is the only bridge to storage.
 - **Texts** live in `src/locales/sv.json` and `en.json`. A test fails if a key is missing in either file.
+
+## Linter
+Oxlint (MIT), not ESLint: typescript-eslint supports TypeScript only up to 6.0 and the app uses 7 (checked 2026-12-10). `npm run lint` fails on any warning. Rules switched off in `.oxlintrc.json`, and why:
+- `jsx-a11y/prefer-tag-over-role`: `role="status"`, `"dialog"` and `"progressbar"` on a `div` are valid ARIA; the native `<output>`, `<dialog>` and `<progress>` behave and look different.
+- `react/exhaustive-effect-dependencies`, `react/memo-dependencies`: duplicates of `react-hooks/exhaustive-deps`, which stays on.
+- Single lines are excused with `// eslint-disable-next-line <rule>` and a comment saying why.
 
 ## How it fails, and who finds out
 - **IndexedDB refused** (private mode, or storage blocked): the app runs in memory and Settings shows a red warning to make a backup.

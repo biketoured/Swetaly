@@ -97,13 +97,15 @@ test('a word forgotten 8 times after learning it is a leech, 7 times is not', ()
   const evs: AppEvent[] = [];
   let t = T0;
   evs.push(ans(t, 'w-a', 3));
+  let leechAfter7: boolean | null = null;
   for (let i = 0; i < 8; i++) {
-    if (i === 7) expect(isLeech(replay(evs, content).words.get('w-a')!)).toBe(false);
+    if (i === 7) leechAfter7 = isLeech(replay(evs, content).words.get('w-a')!);
     t = replay(evs, content).words.get('w-a')!.recognise!.due.getTime() + DAY;   // answered in review…
     evs.push(ans(t, 'w-a', 3));
     t += DAY * 3; evs.push(ans(t, 'w-a', 1));                                     // …then forgotten
   }
   const w = replay(evs, content).words.get('w-a')!;
+  expect(leechAfter7).toBe(false);
   expect(lapses(w)).toBeGreaterThanOrEqual(8);
   expect(isLeech(w)).toBe(true);
   expect(isLeech(replay([ans(T0, 'w-b', 1)], content).words.get('w-b')!)).toBe(false);

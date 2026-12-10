@@ -13,7 +13,9 @@ export function RevealCard({ word, note, onRate, onKnown, attempt = 1 }: {
 }) {
   const { t } = useTranslation();
   const [shown, setShown] = useState(false);
-  useEffect(() => { setShown(false); say(word.it); }, [word.id, attempt]);
+  // A new word (or a second attempt) hides the answer again and says the word.
+  // eslint-disable-next-line react/set-state-in-effect
+  useEffect(() => { setShown(false); say(word.it); }, [word.id, word.it, attempt]);
   const notes = note ? [{ title: t('tap.yourNote'), text: note }] : word.notes;
   return (
     <div className="reveal">

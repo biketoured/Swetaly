@@ -25,7 +25,7 @@ export function norm(s: string | null | undefined): string {
     .normalize('NFC')
     .replace(/[’‘`´]/g, "'")
     .toLowerCase()
-    .replace(/[.,!?¿¡;:"«»()\[\]…–—]/g, ' ')
+    .replace(/[.,!?¿¡;:"«»()[\]…–—]/g, ' ')
     .replace(/(^|\s)-+|-+(\s|$)/g, ' ')
     .replace(/\s+/g, ' ')
     .trim();

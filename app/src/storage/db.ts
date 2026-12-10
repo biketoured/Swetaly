@@ -30,11 +30,11 @@ function stamp(e: NewEvent, ts: number): AppEvent {
 
 export async function openStore(name = DB_NAME): Promise<Store> {
   const db: IDBPDatabase = await openDB(name, DB_VERSION, {
-    async upgrade(db, oldVersion, _newVersion, tx) {
+    async upgrade(udb, oldVersion, _newVersion, tx) {
       if (oldVersion < 1) {
-        db.createObjectStore('events', { keyPath: 'id' }).createIndex('ts', 'ts');
-        db.createObjectStore('kv');
-        db.createObjectStore('snapshots', { keyPath: 'takenAt' });
+        udb.createObjectStore('events', { keyPath: 'id' }).createIndex('ts', 'ts');
+        udb.createObjectStore('kv');
+        udb.createObjectStore('snapshots', { keyPath: 'takenAt' });
       }
       // Future migrations go below. Before any change to existing data, snapshot the log:
       if (oldVersion >= 1) {

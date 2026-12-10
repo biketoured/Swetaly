@@ -31,6 +31,8 @@ function Screens() {
   const [hash, go] = useHash();
   const [runKey, setRunKey] = useState(0);
   useEffect(() => { setSpeechRate(settings.speechRate); }, [settings.speechRate]);
+  // Stop speech on every route change: hash is the trigger, not an input.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   useEffect(() => { stopSpeech(); }, [hash]);
   const [, route, arg] = hash.split('/');
 

@@ -15,7 +15,9 @@ export function TapBar({ tapped, onClose }: { tapped: Tapped | null; onClose: ()
   const [tree, setTree] = useState(false);
   const [showNotes, setShowNotes] = useState(false);
 
+  // A new tap closes the verb tree and the note, says the word and logs the lookup.
   useEffect(() => {
+    // eslint-disable-next-line react/set-state-in-effect
     setTree(false);
     setShowNotes(false);
     if (tapped) {

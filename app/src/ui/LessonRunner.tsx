@@ -206,6 +206,8 @@ export function LessonRunner({ lesson: L, onLeave, onRetry }: { lesson: Lesson; 
       );
       break;
     case 'end':
+      // scored is final when the end step renders (the step change itself causes this render)
+      // eslint-disable-next-line react/refs
       body = <EndView practice={practice} scored={scored.current} onFinish={finish} onLeave={onLeave} onRetry={onRetry} />;
       break;
   }
@@ -252,7 +254,7 @@ function ChapterView({ ch, lessonId, onTap, onNext }: { ch: Chapter; lessonId: s
           <div className="it" lang="it">
             {(l.parts ?? [{ t: l.it! }]).map((p, i) => p.g
               ? <span key={i} className="w" role="button" tabIndex={0} onClick={() => onTap({ key: p.g!, text: p.t, lessonId })}
-                  onKeyDown={e => { if (e.key === 'Enter') onTap({ key: p.g!, text: p.t, lessonId }); }}>{p.t}</span>
+                  onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onTap({ key: p.g!, text: p.t, lessonId }); } }}>{p.t}</span>
               : <span key={i}>{p.t}</span>)}
           </div>
           {showSv.has(l.id) && <div className="sv">{l.sv}</div>}
@@ -378,9 +380,13 @@ function ExerciseView({ e, attempt, knownForms, onAnswer, onOverride, onUndo, on
   );
 }
 
+/** Says the text once when it appears (an effect, not a side effect during render: React may render twice). */
 function AutoSay({ text }: { text: string | null }) {
-  const said = useRef(false);
-  if (text && !said.current) { said.current = true; setTimeout(() => say(text), 0); }
+  useEffect(() => {
+    if (!text) return;
+    const id = setTimeout(() => say(text), 0);
+    return () => clearTimeout(id);
+  }, [text]);
   return null;
 }
 
