@@ -64,6 +64,12 @@ export function SettingsScreen({ onBack }: { onBack: () => void }) {
           <option value="0.7">{t('settings.rateSlow')}</option><option value="0.85">{t('settings.rateBitSlow')}</option><option value="1">{t('settings.rateNormal')}</option>
         </select>
       </label>
+      <label className="field">{t('settings.itStyle')}
+        <select value={settings.itStyle} onChange={e => void setSettings({ itStyle: e.target.value as 'italic' | 'green' | 'blue' })}>
+          <option value="italic">{t('settings.itItalic')}</option><option value="green">{t('settings.itGreen')}</option><option value="blue">{t('settings.itBlue')}</option>
+        </select>
+      </label>
+      <p className="muted">{t('settings.itExample')} <b className="itw" lang="it">capisco</b>.</p>
       <p className="muted">{!speechAvailable() ? t('settings.noSpeech') : italianVoiceName() ? t('settings.voice', { name: italianVoiceName() }) : t('settings.noItalianVoice')}</p>
       <label className="field check">
         <input type="checkbox" checked={settings.backlogCounter} onChange={e => void setSettings({ backlogCounter: e.target.checked })} />

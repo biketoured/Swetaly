@@ -93,17 +93,18 @@ test('production is capped at the recognition level, and bemästrat needs a chec
   expect(productionLevel(tagged)).toBe(2);   // ● needs a checked correct production answer, self-ratings stop at ◑
 });
 
-test('a word forgotten 5 times after learning it is a leech', () => {
+test('a word forgotten 8 times after learning it is a leech, 7 times is not', () => {
   const evs: AppEvent[] = [];
   let t = T0;
   evs.push(ans(t, 'w-a', 3));
-  for (let i = 0; i < 5; i++) {
+  for (let i = 0; i < 8; i++) {
+    if (i === 7) expect(isLeech(replay(evs, content).words.get('w-a')!)).toBe(false);
     t = replay(evs, content).words.get('w-a')!.recognise!.due.getTime() + DAY;   // answered in review…
     evs.push(ans(t, 'w-a', 3));
     t += DAY * 3; evs.push(ans(t, 'w-a', 1));                                     // …then forgotten
   }
   const w = replay(evs, content).words.get('w-a')!;
-  expect(lapses(w)).toBeGreaterThanOrEqual(5);
+  expect(lapses(w)).toBeGreaterThanOrEqual(8);
   expect(isLeech(w)).toBe(true);
   expect(isLeech(replay([ans(T0, 'w-b', 1)], content).words.get('w-b')!)).toBe(false);
 });

@@ -85,11 +85,18 @@ textarea { font-size: 1.06rem; min-height: 7rem; }
 
 /* feedback */
 .fb { border-radius: 10px; padding: 0.75rem 0.9rem; margin-top: 0.9rem; border: 2px solid var(--stone); background: var(--paper); }
-.fb.ok { border-color: var(--green-mid); }
+/* four tiers (Edvard, 2026-12-10): dark green exact, light green forgiven slip, yellow almost, red wrong */
+.fb.ok { border-color: var(--green); background: #d6e6da; }
+.fb.ok.slip { border-color: #7fb88c; background: #eef7f0; }
 .fb.almost { border-color: var(--soil); background: #fbf3dc; }
 .fb.wrong { border-color: var(--red); }
 .fb .label { font-weight: 700; }
-.fb.ok .label { color: var(--green-mid); } .fb.wrong .label { color: var(--red); } .fb.almost .label { color: var(--soil); }
+.fb.ok .label { color: var(--green); } .fb.ok.slip .label { color: var(--green-mid); }
+/* Italian words marked *…* in notes (Settings: itStyle) */
+.itw { font-weight: 700; }
+html[data-itstyle="italic"] .itw { font-style: italic; }
+html[data-itstyle="green"] .itw { color: var(--green); }
+html[data-itstyle="blue"] .itw { color: #1d3f63; } .fb.wrong .label { color: var(--red); } .fb.almost .label { color: var(--soil); }
 .answer { font-size: 1.25rem; font-weight: 600; margin: 0.4rem 0; }
 
 /* reveal card (word round, reviews, dojo) */

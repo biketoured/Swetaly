@@ -3,7 +3,8 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { Word } from '../content/types';
 import type { Rating } from '../engine/events';
-import { PlayButton } from './parts';
+import { PlayButton, Rich } from './parts';
+import { isSlip } from '../engine/answer';
 import { say } from './speech';
 
 /** Italian word → reveal the meaning → rate yourself (Igen / Svårt / Bra / Lätt), optionally "Kan redan". */
@@ -23,7 +24,7 @@ export function RevealCard({ word, note, onRate, onKnown, attempt = 1 }: {
       ) : (
         <>
           <p className="prompt">{word.sv}</p>
-          {notes.map((n, i) => <div className="note" key={i}>{n.title && <><b>{n.title}</b><br /></>}{n.text}</div>)}
+          {notes.map((n, i) => <div className="note" key={i}>{n.title && <><b>{n.title}</b><br /></>}<Rich text={n.text} /></div>)}
           <p className="muted">{t('rate.how')}</p>
           <div className="row rate">
             {([1, 2, 3, 4] as Rating[]).map(r => (
@@ -73,8 +74,10 @@ export function TypedAnswer({ onSubmit, onDontKnow, disabled, emptyMessage }: {
 export type FbGrade = 'ok' | 'almost' | 'wrong' | 'dont-know';
 
 /** Feedback after a checked answer: a text label as well as the colour (never colour alone). */
-export function Feedback({ grade, label, answer, feedback, children, onNext, onOverride, onUndo, overridden }: {
-  grade: FbGrade; label: string; answer?: string | null; feedback?: string; children?: ReactNode;
+// Colours (Edvard, 2026-12-10): dark green = exact; light green = right with a forgiven slip (typo, harmless
+// accent); yellow = "almost" (double consonant, meaning-changing accent; Svårt); red = wrong.
+export function Feedback({ grade, result, label, answer, feedback, children, onNext, onOverride, onUndo, overridden }: {
+  grade: FbGrade; result?: string; label: string; answer?: string | null; feedback?: string; children?: ReactNode;
   onNext: () => void; onOverride?: () => void; onUndo?: () => void; overridden?: boolean;
 }) {
   const { t } = useTranslation();
@@ -82,7 +85,7 @@ export function Feedback({ grade, label, answer, feedback, children, onNext, onO
   useEffect(() => { ref.current?.scrollIntoView?.({ block: 'nearest', behavior: 'smooth' }); }, []);
   const mark = grade === 'ok' ? '✓ ' : grade === 'wrong' ? '✗ ' : '';
   return (
-    <div ref={ref} className={`fb ${grade === 'dont-know' ? '' : grade}`} role="status">
+    <div ref={ref} className={`fb ${grade === 'dont-know' ? '' : grade}${grade === 'ok' && isSlip(result) ? ' slip' : ''}`} role="status">
       <div className="label">{mark}{label}</div>
       {answer && <div className="answer"><span lang="it">{answer}</span> <PlayButton text={answer} /></div>}
       {feedback && <p>{feedback}</p>}

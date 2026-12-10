@@ -78,6 +78,9 @@ export function gradeOf(result: string): Grade {
   return 'wrong';
 }
 
+/** Right, but with a forgiven slip (shown light green, not dark green; Edvard 2026-12-10). */
+export const isSlip = (result: string | null | undefined): boolean => result === 'typo' || result === 'accent-mild';
+
 /** Checks a typed answer against an item ({it, accept, common_errors}); knownForms = every Italian form, normalised. */
 export function checkTyped(input: string, item: CheckItem, knownForms?: Set<string>): CheckResult {
   const n = norm(input);

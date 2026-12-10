@@ -297,7 +297,7 @@ function ExerciseView({ e, attempt, knownForms, onAnswer, onOverride, onUndo, on
   const kind = <div className="kind">{t(`ex.kind.${e.type}`)}{attempt > 1 ? ` · ${t('ex.again')}` : ''}</div>;
   const label = (a: Answered) => a.grade === 'dont-know' ? t('ex.hereIsAnswer') : (LABELS[a.result as Result] ?? (a.grade === 'ok' ? LABELS.exact : LABELS.wrong));
   const fb = answered && (
-    <Feedback grade={answered.grade} label={label(answered)} overridden={overridden}
+    <Feedback grade={answered.grade} result={answered.result} label={label(answered)} overridden={overridden}
       answer={answered.grade === 'ok' && answered.result === 'exact' && e.type !== 'gap' ? null : e.correct}
       feedback={answered.feedback}
       onOverride={async () => { setOverridden(true); await onOverride(answered.evs); }}
@@ -413,7 +413,7 @@ function ProduceReview({ wordId, knownForms, lessonId, practice, onNext }: {
         onSubmit={text => { if (!text.trim()) return false; void submit(text, false); return true; }}
         onDontKnow={text => void submit(text, true)} />
       {res && (
-        <Feedback grade={res.grade} label={res.grade === 'dont-know' ? t('ex.hereIsAnswer') : LABELS[res.result as Result] ?? ''} answer={w.it}
+        <Feedback grade={res.grade} result={res.result} label={res.grade === 'dont-know' ? t('ex.hereIsAnswer') : LABELS[res.result as Result] ?? ''} answer={w.it}
           overridden={overridden}
           onOverride={async () => { setOverridden(true); await log(res.evs.map(e => ({ type: 'override' as const, target: e.id }))); }}
           onNext={() => onNext(res.grade === 'wrong' && !overridden)} />

@@ -246,3 +246,32 @@ test('a backup can be imported through Settings; importing it again adds nothing
   await act(async () => { fireEvent.change(input, { target: { files: [new File(['{"format":"x"}'], 'x.txt')] } }); });
   expect(await screen.findByText('Filen är inte en Hippolangus-backup.')).toBeTruthy();
 });
+
+test('feedback has four colour tiers: exact, forgiven slip, almost, wrong', async () => {
+  const { Feedback } = await import('./answering');
+  const cls = (grade: 'ok' | 'almost' | 'wrong', result: string) => {
+    const r = render(<Feedback grade={grade} result={result} label="x" onNext={() => {}} />);
+    const c = r.container.querySelector('.fb')!.className; r.unmount(); return c;
+  };
+  expect(cls('ok', 'exact')).toBe('fb ok');
+  expect(cls('ok', 'accepted-variant')).toBe('fb ok');
+  expect(cls('ok', 'typo')).toBe('fb ok slip');
+  expect(cls('ok', 'accent-mild')).toBe('fb ok slip');
+  expect(cls('almost', 'double')).toBe('fb almost');
+  expect(cls('wrong', 'wrong')).toBe('fb wrong');
+});
+
+test('Italian words marked *…* in notes render as styled Italian; the style follows Settings', async () => {
+  const { Rich } = await import('./parts');
+  const r = render(<p><Rich text="På svenska säger man *jag förstår*: *capisco*. Utan stjärnor: vanlig text." /></p>);
+  const marked = [...r.container.querySelectorAll('b.itw')];
+  expect(marked.map(b => [b.textContent, b.getAttribute('lang')])).toEqual([['jag förstår', 'it'], ['capisco', 'it']]);
+  expect(r.container.textContent).toBe('På svenska säger man jag förstår: capisco. Utan stjärnor: vanlig text.');
+  r.unmount();
+  const store = memoryStore();
+  await start(store, '#/settings');
+  expect(document.documentElement.dataset.itstyle).toBe('italic');
+  await act(async () => { fireEvent.change(screen.getByLabelText('Italienska ord i förklaringar'), { target: { value: 'blue' } }); });
+  expect(document.documentElement.dataset.itstyle).toBe('blue');
+  expect(await store.get('settings')).toMatchObject({ itStyle: 'blue' });
+});

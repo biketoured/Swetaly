@@ -15,9 +15,11 @@ export interface Settings {
   speechRate: number;
   /** show the number of due words in the dojo (Edvard, 2026-12-09: toggleable, off by default) */
   backlogCounter: boolean;
+  /** how Italian words marked *…* in notes look (Edvard, 2026-12-10): bold + italics by default, or bold + a colour */
+  itStyle: 'italic' | 'green' | 'blue';
 }
 
-export const DEFAULT_SETTINGS: Settings = { uiLang: 'sv', fontScale: 1, speechRate: 1, backlogCounter: false };
+export const DEFAULT_SETTINGS: Settings = { uiLang: 'sv', fontScale: 1, speechRate: 1, backlogCounter: false, itStyle: 'italic' };
 
 interface Ctx {
   content: Content;
@@ -46,6 +48,7 @@ export function useApp(): Ctx {
 export function applySettings(s: Settings): void {
   document.documentElement.style.fontSize = `${100 * s.fontScale}%`;
   document.documentElement.lang = s.uiLang;
+  document.documentElement.dataset.itstyle = s.itStyle;
   void i18n.changeLanguage(s.uiLang);
 }
 

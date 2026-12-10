@@ -22,6 +22,16 @@ export function PlayButton({ text, slow = false, label }: { text: string; slow?:
   );
 }
 
+/**
+ * Note text with Italian words marked *…* by the author (Edvard, 2026-12-10). Marked words get lang="it" and the
+ * learner's chosen style (Settings: bold + italics, bold + dark green, bold + dark blue). Unmarked text is plain.
+ */
+export function Rich({ text }: { text: string | null | undefined }) {
+  if (!text) return null;
+  const parts = text.split(/\*([^*\n]+)\*/);
+  return <>{parts.map((p, i) => i % 2 ? <b key={i} className="itw" lang="it">{p}</b> : p)}</>;
+}
+
 function Examples({ ex }: { ex?: { it: string; sv: string }[] }) {
   return <>{(ex ?? []).map((e, i) => <span key={i}><br /><i lang="it">{e.it}</i> – {e.sv}</span>)}</>;
 }
@@ -31,10 +41,10 @@ export function NoteBox({ n }: { n: Note }) {
   return (
     <div className="note">
       {n.title && <><b>{n.title}</b><br /></>}
-      {n.text}
+      <Rich text={n.text} />
       <Examples ex={n.examples} />
       {n.more && (
-        <details><summary>{t('common.readMore')}</summary>{n.more.text}<Examples ex={n.more.examples} /></details>
+        <details><summary>{t('common.readMore')}</summary><Rich text={n.more.text} /><Examples ex={n.more.examples} /></details>
       )}
     </div>
   );
@@ -53,7 +63,7 @@ export function GrammarView({ g, part = null, skip = new Set<string>() }: { g: G
           <table key={i}><thead><tr>{b.headers!.map((h, j) => <th key={j}>{h}</th>)}</tr></thead>
             <tbody>{b.rows!.map((r, j) => <tr key={j}>{r.map((c, k) => <td key={k} lang={k === 1 ? 'it' : undefined}>{c}</td>)}</tr>)}</tbody></table>
         );
-        if (b.type === 'rule') return <p key={i}>{b.text}</p>;
+        if (b.type === 'rule') return <p key={i}><Rich text={b.text} /></p>;
         return <NoteBox key={i} n={b as unknown as Note} />;
       })}
     </section>

@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { tapInfo } from '../content/lookup';
 import { useApp } from './AppContext';
-import { PlayButton, VerbTree } from './parts';
+import { PlayButton, Rich, VerbTree } from './parts';
 import { say } from './speech';
 
 export interface Tapped { key: string; text: string; lessonId?: string }
@@ -60,7 +60,7 @@ export function TapBar({ tapped, onClose }: { tapped: Tapped | null; onClose: ()
         <div className="gloss-more">
           {/* Short notes show at once; long ones fold, so the bar never hides the story (smoke test 2026-12-10). */}
           {notes.reduce((n, x) => n + x.text.length, 0) <= 160 || showNotes
-            ? notes.map(n => <p key={n.key}>{n.title && <b>{n.title}: </b>}{n.text}</p>)
+            ? notes.map(n => <p key={n.key}>{n.title && <b>{n.title}: </b>}<Rich text={n.text} /></p>)
             : <button type="button" className="link" onClick={() => setShowNotes(true)}>{t('tap.showNote')}</button>}
         </div>
       )}
