@@ -36,8 +36,27 @@ export const TENSES = {
 // Which memory an exercise trains (Claude's interpretation, docs/app-build-plan.md; Edvard can veto):
 // typed translation sv → it trains production; choosing among Italian options and dictation train recognition;
 // speaking is postponed and trains nothing.
-const CARD = { translate: 'produce', choice: 'recognise', gap: 'recognise', dictation: 'recognise', speak: null };
-const CHECKED = new Set(['translate', 'choice', 'gap', 'dictation']);
+const CARD = { translate: 'produce', choice: 'recognise', gap: 'recognise', dictation: 'recognise', speak: null, 'verb-grid': 'produce' };
+const CHECKED = new Set(['translate', 'choice', 'gap', 'dictation', 'verb-grid']);
+
+/**
+ * A verb-grid exercise's data (`src` = the exercise as written in the lesson YAML; `words` = the app's word
+ * table). The six forms come from the dictionary's table for the tense (presente by default); the lesson's
+ * `answers` are used only when the dictionary has no table. Returns null (and warns) when there are no forms.
+ */
+export function gridOf(src, words, warn) {
+  const tense = src.tense ?? 'presente';
+  if (!TENSES[tense]) { warn(`(verb-grid) has an unknown tense "${tense}" (skipped)`); return null; }
+  const v = words[src.verb];
+  const forms = v?.tables?.[tense] ?? (Array.isArray(src.answers) && src.answers.length === 6 ? src.answers.map(String) : null);
+  if (!v || !forms) { warn(`(verb-grid) has no six forms for "${src.verb}" in ${tense}: add tables.${tense} to the word (skipped)`); return null; }
+  if (v.tables?.[tense] && Array.isArray(src.answers) && src.answers.some((a, i) => normalise(a) !== normalise(forms[i]))) {
+    warn(`answers [${src.answers.join(', ')}] differ from the dictionary's ${tense} of ${v.it} [${forms.join(', ')}]; the dictionary wins`);
+  }
+  if (src.then) warn(`has a "then" sentence, which the app doesn't show yet`);
+  const models = (src.models ?? []).map(id => words[id]).filter(m => m?.tables?.[tense]).map(m => ({ it: m.it, forms: m.tables[tense] }));
+  return { verb: v.id, infinitive: v.it, tense, tenseName: TENSES[tense], forms, models };
+}
 
 function build() {
   const warnings = [];
@@ -94,7 +113,26 @@ function build() {
     }
     const names = L.names ?? [];
     const linksOf = text => [...new Set(linkLine(text ?? '', content.index, names).flatMap(t => t.ids ?? []))].filter(id => taught.has(id));
+    // Verb grid (content/README.md; Edvard 2026-12-10: 2–3 random blanks typed, one FSRS answer per blank).
+    // The six forms come from the dictionary's table for the tense (presente by default); `answers` in the
+    // lesson only fills in when the dictionary has no table. A grid without forms is dropped with a warning.
+    out.exercises = out.exercises.filter(e => {
+      if (e.type !== 'verb-grid') return true;
+      const src = (L.exercises ?? []).find(x => x.id === e.id) ?? {};
+      const grid = gridOf(src, words, msg => warnings.push(`${L.id}: ${e.id} ${msg}`));
+      if (!grid) return false;
+      e.grid = grid;
+      e.correct = grid.forms.join(', ');
+      return true;
+    });
     for (const e of out.exercises) {
+      if (e.type === 'verb-grid') {
+        e.links = taught.has(e.grid.verb) ? [e.grid.verb] : [];
+        e.card = 'produce'; e.checked = true;
+        e.et = (L.exercises ?? []).find(x => x.id === e.id)?.et ?? null;
+        if (!e.links.length) warnings.push(`${L.id}: ${e.id} practises ${e.grid.infinitive}, which no lesson up to here teaches (it still counts for the pass mark, but updates no word)`);
+        continue;
+      }
       const right = e.options.find(o => o.correct)?.it ?? null;
       // For a gap, only the chosen word is tested; for the rest, the whole correct answer.
       const answer = e.type === 'gap' ? right : e.type === 'choice' ? right : e.it;

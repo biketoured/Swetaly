@@ -28,7 +28,16 @@ export interface Option { it: string; correct: boolean; feedback: string; notes:
 
 export interface CommonError { it: string; result: string | null; feedback: string; notes: Note[] }
 
-export type ExerciseType = 'choice' | 'gap' | 'translate' | 'dictation' | 'speak';
+export type ExerciseType = 'choice' | 'gap' | 'translate' | 'dictation' | 'speak' | 'verb-grid';
+
+/** A verb grid: one verb, one tense, six persons; the app blanks 2–3 at random (Edvard, 2026-12-10). */
+export interface Grid {
+  verb: string; infinitive: string; tense: string; tenseName: string;
+  /** io, tu, lui/lei/Lei, noi, voi, loro (from the dictionary's table) */
+  forms: string[];
+  /** model verbs shown as a pattern, with their forms in the same tense */
+  models: { it: string; forms: string[] }[];
+}
 
 export interface Exercise {
   id: string;
@@ -54,6 +63,8 @@ export interface Exercise {
   checked: boolean;
   /** Expected time in seconds (from the lesson file), for the Today estimate. */
   et: number | null;
+  /** only for type 'verb-grid' */
+  grid?: Grid;
 }
 
 export interface GrammarBlock {

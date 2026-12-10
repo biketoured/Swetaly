@@ -76,6 +76,14 @@
   - New screen tests: undo of an answer, "Jag hade rätt", a practice replay of a passed lesson (no FSRS change), a production review of a känt word, and importing a backup through Settings (again: nothing added; a foreign file: refused).
   - Tests: 34 app + 27 content-tool, all pass; `tsc` clean; licences OK; `vite build` OK; Edge smoke test as before, no JS errors.
   - Checked and found fine: override and undo flows, practice flags, the finish guard, the requeue order, the word screen, Settings import.
+- **2026-12-10 day, commits 3db8dbd, abcd123, ae13167, 0055432 and the next one (Edvard's answers to the checklist):**
+  - Feedback colours in four tiers; note style setting (Italian words marked `*…*`: bold + italics / dark green / dark blue); leech line 8.
+  - Linter: Oxlint in `npm run check` (typescript-eslint doesn't support TypeScript 7). Its first run found that AutoSay spoke from inside render (now an effect) and that story words didn't open with the space key.
+  - FSRS tests over eight weeks and a two-month break. Measured: all-Bra reviews on day 0, 2, 13, 59.
+  - Hidden words and "Lägg till fler ord" in the dojo (the 15% rule; an unanswered added word counts as due).
+  - Verb grid (`verb-grid`): 2–3 random blanks, one FSRS answer per blank; spec in docs/content-model.md P8.
+  - Languages postponed (Edvard: the app is for Swedes).
+  - Tests: 44 app + 29 content-tool; build OK; Edge smoke test clean.
 - **NEXT (not started; each needs Edvard or real content):**
   - test on the phone over USB (Edvard);
   - P1 `tables` for irregular verbs (Lesson Builder, native-checked);

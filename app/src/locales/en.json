@@ -69,8 +69,12 @@
       "translate": "Write it in Italian",
       "dictation": "Listen and write",
       "speak": "Say it aloud",
-      "produce": "Write the word in Italian"
+      "produce": "Write the word in Italian",
+      "verb-grid": "Conjugate the verb"
     },
+    "fillAll": "Fill in all the empty boxes first.",
+    "gridModels": "Show the pattern ({{verbs}})",
+    "gridBlank": "The form for {{person}}",
     "again": "once more",
     "yourAnswer": "Your answer",
     "dontKnow": "Don't know",

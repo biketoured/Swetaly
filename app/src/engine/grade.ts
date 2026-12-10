@@ -6,14 +6,26 @@ import { containsForm } from './answer';
 
 export type ExerciseGrade = 'ok' | 'almost' | 'wrong' | 'dont-know';
 
+/** One typed blank of a verb grid. */
+export interface BlankOutcome { person: number; given: string; grade: 'ok' | 'almost' | 'wrong'; result: string }
+
 export interface ExerciseOutcome {
   grade: ExerciseGrade;
   attempt: number;
   result?: string;
   given?: string;
+  /** verb grid only: each typed blank */
+  blanks?: BlankOutcome[];
 }
 
 const RATING: Record<'ok' | 'almost' | 'wrong', Rating> = { ok: 3, almost: 2, wrong: 1 };
+
+/** A verb grid's overall grade, for the pass mark: right only if every blank is right. */
+export function gridGrade(blanks: BlankOutcome[]): 'ok' | 'almost' | 'wrong' {
+  if (blanks.some(b => b.grade === 'wrong')) return 'wrong';
+  if (blanks.some(b => b.grade === 'almost')) return 'almost';
+  return 'ok';
+}
 
 export function exerciseEvents(
   lessonId: string, ex: Exercise, out: ExerciseOutcome, content: Content, practice: boolean,
@@ -25,6 +37,13 @@ export function exerciseEvents(
   if (!ex.card) return evs;
   const card = ex.card;
   for (const wordId of ex.links) {
+    // Verb grid (Edvard, 2026-12-10): one FSRS answer per typed blank, each with its own grade.
+    if (ex.type === 'verb-grid' && out.grade !== 'dont-know' && out.blanks?.length) {
+      for (const b of out.blanks) {
+        evs.push({ type: 'answer', wordId, card, rating: RATING[b.grade], source: 'auto', where: 'lesson', lessonId, exerciseId: ex.id, practice, result: b.result, given: b.given });
+      }
+      continue;
+    }
     if (out.grade === 'dont-know') {
       evs.push({ type: 'dont-know', wordId, card, where: 'lesson', lessonId, exerciseId: ex.id, practice });
       continue;

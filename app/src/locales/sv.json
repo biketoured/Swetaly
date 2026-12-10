@@ -69,8 +69,12 @@
       "translate": "Skriv på italienska",
       "dictation": "Lyssna och skriv",
       "speak": "Säg det högt",
-      "produce": "Skriv ordet på italienska"
+      "produce": "Skriv ordet på italienska",
+      "verb-grid": "Böj verbet"
     },
+    "fillAll": "Fyll i alla tomma rutor först.",
+    "gridModels": "Visa mönstret ({{verbs}})",
+    "gridBlank": "Formen för {{person}}",
     "again": "en gång till",
     "yourAnswer": "Ditt svar",
     "dontKnow": "Vet inte",

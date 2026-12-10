@@ -8,11 +8,11 @@ import { useTranslation } from 'react-i18next';
 import type { Chapter, Exercise, Lesson } from '../content/types';
 import type { AppEvent, Rating } from '../engine/events';
 import { checkTyped, LABELS, type Result } from '../engine/answer';
-import { exerciseEvents, type ExerciseOutcome } from '../engine/grade';
+import { exerciseEvents, gridGrade, type BlankOutcome, type ExerciseOutcome } from '../engine/grade';
 import { lessonReviews, passes, type ReviewItem } from '../engine/queues';
 import { CONFIG } from '../engine/config';
 import { useApp } from './AppContext';
-import { Feedback, RevealCard, TypedAnswer, type FbGrade } from './answering';
+import { Feedback, GridAnswer, RevealCard, TypedAnswer, type FbGrade } from './answering';
 import { GrammarView, NoteBox, PlayButton, SpeakerIcon, TopBar } from './parts';
 import { TapBar, type Tapped } from './TapBar';
 import { say, stopSpeech } from './speech';
@@ -29,7 +29,7 @@ type Step =
   | { k: 'dessert'; seg: number }
   | { k: 'end'; seg: number };
 
-const SUPPORTED = new Set(['choice', 'gap', 'translate', 'dictation', 'speak']);
+const SUPPORTED = new Set(['choice', 'gap', 'translate', 'dictation', 'speak', 'verb-grid']);
 
 export function buildSteps(L: Lesson, reviews: ReviewItem[]): Step[] {
   const steps: Step[] = [];
@@ -290,9 +290,9 @@ function ExerciseView({ e, attempt, knownForms, onAnswer, onOverride, onUndo, on
   const [revealed, setRevealed] = useState(false);
   const busy = useRef(false);
 
-  const answer = async (grade: FbGrade, result: string, given: string | undefined, feedback: string | undefined, notes: Exercise['notes']) => {
+  const answer = async (grade: FbGrade, result: string, given: string | undefined, feedback: string | undefined, notes: Exercise['notes'], blanks?: BlankOutcome[]) => {
     if (busy.current) return; busy.current = true;
-    const evs = await onAnswer({ grade, attempt, result, given });
+    const evs = await onAnswer({ grade, attempt, result, given, blanks });
     setAnswered({ grade, result, given, feedback, notes, evs });
   };
 
@@ -353,6 +353,22 @@ function ExerciseView({ e, attempt, knownForms, onAnswer, onOverride, onUndo, on
           onDontKnow={text => void answer('dont-know', 'dont-know', text, undefined, e.notes)} />
         {fb}
         <AutoSay text={e.type === 'dictation' ? e.it : null} />
+      </>
+    );
+  }
+  if (e.type === 'verb-grid' && e.grid) {
+    return (
+      <>
+        {kind}
+        <GridAnswer grid={e.grid} e={e} knownForms={knownForms} disabled={!!answered}
+          onSubmit={blanks => {
+            const grade = gridGrade(blanks);
+            const worst = blanks.find(b => b.grade === grade)!;
+            const fbText = blanks.map(b => e.common_errors.find(c => c.it.toLowerCase() === b.given.trim().toLowerCase())?.feedback).find(Boolean);
+            void answer(grade, worst.result, blanks.map(b => b.given).join(', '), fbText, e.notes, blanks);
+          }}
+          onDontKnow={() => void answer('dont-know', 'dont-know', undefined, undefined, e.notes)} />
+        {fb}
       </>
     );
   }

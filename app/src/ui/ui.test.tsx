@@ -270,6 +270,36 @@ test('"Lägg till fler ord" in the dojo adds one hidden word of a started lesson
   expect(screen.getByText('Inga fler ord att lägga till just nu. Nästa lektion ger fler.')).toBeTruthy();
 });
 
+test('a verb grid blanks 2–3 persons; each typed blank is its own FSRS answer; the grid is right only if all are', async () => {
+  // A copy of the content with one grid in L003 (capire is taught there); the real content has no grid yet.
+  const c = JSON.parse(JSON.stringify(content)) as Content;
+  const L3 = c.lessons.find(l => l.id === 'L003')!;
+  const forms = c.words['w-capire'].tables!.presente;
+  L3.exercises.unshift({
+    id: 'L003-grid', type: 'verb-grid', after: L3.chapters[0].id, mode: null, prompt: '', context: '', hint: '', sv: null, it: null,
+    accept: [], common_errors: [], options: [], notes: [], correct: forms.join(', '), links: ['w-capire'], card: 'produce', checked: true, et: 60,
+    grid: { verb: 'w-capire', infinitive: 'capire', tense: 'presente', tenseName: 'presens', forms, models: [] },
+  });
+  const store = memoryStore();
+  await pass(store, 'L001'); await pass(store, 'L002');
+  location.hash = '#/lesson/L003';
+  render(<App content={c} store={store} />);
+  await waitFor(() => expect(document.querySelector('main') && !screen.queryByText('Laddar …')).toBeTruthy());
+  await drive(L3, () => !!screen.queryByText('Böj verbet'));
+  const inputs = screen.getAllByLabelText(/^Formen för /) as HTMLInputElement[];
+  expect(inputs.length === 2 || inputs.length === 3).toBe(true);
+  const person = (el: HTMLInputElement) => c.persons.indexOf(el.getAttribute('aria-label')!.replace('Formen för ', ''));
+  // all right except the last blank
+  inputs.forEach((el, i) => fireEvent.change(el, { target: { value: i < inputs.length - 1 ? forms[person(el)] : 'capiamo-x' } }));
+  await click(byName(/^Kontrollera$/)!);
+  const evs = await store.all();
+  const answers = evs.filter(e => e.type === 'answer' && e.exerciseId === 'L003-grid');
+  expect(answers.map(e => e.type === 'answer' && [e.wordId, e.card, e.rating])).toEqual(
+    inputs.map((_, i) => ['w-capire', 'produce', i < inputs.length - 1 ? 3 : 1]));
+  expect(evs.find(e => e.type === 'exercise' && e.exerciseId === 'L003-grid')).toMatchObject({ grade: 'wrong', attempt: 1 });
+  expect(screen.getAllByText('✓').length).toBe(inputs.length - 1);
+});
+
 test('feedback has four colour tiers: exact, forgiven slip, almost, wrong', async () => {
   const { Feedback } = await import('./answering');
   const cls = (grade: 'ok' | 'almost' | 'wrong', result: string) => {

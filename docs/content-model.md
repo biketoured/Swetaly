@@ -80,5 +80,16 @@ lesson ──exercises──▶ exercise ──(derived: links)──▶ word(s)
 - Word notes, grammar notes, specials and pronunciation boxes share one shape and one ID space (`n-`, `s-`, `p-`), and lessons show them by ID (`shows_notes`).
 - The learner's own note (Ordlista) is stored in the app's log, never in content. So a content update never overwrites what the learner wrote.
 
+**P7. Italian words in notes are marked `*…*`.** Decided by Edvard, 2026-12-10; the app side is done, the content is still to be marked.
+- In any note text (word notes, grammar notes and rules, specials, exercise feedback notes), write Italian words as `*capisco*`.
+- The app shows them bold, in the learner's chosen style: italics (default), dark green or dark blue (Settings). Unmarked text stays plain, so older notes still work; they just aren't styled until marked.
+- The review pages (`npm run pages`) show the asterisks as typed.
+
+**P8. Verb grids.** The app side is done (2026-12-10); no lesson has one yet.
+- An exercise `type: verb-grid` with `verb: w-…` and an optional `tense:` (default `presente`). `models: [w-parlare, w-abitare]` is optional: the pattern verbs, shown folded. `common_errors` work as for typed answers.
+- The six forms come from the verb's dictionary `tables` (or `conj` for regular verbs in the present). `answers:` in the lesson is used only when the dictionary has no table for that tense; if both exist and differ, the dictionary wins and the build warns.
+- The app blanks 2 or 3 persons at random each time (Edvard). Each typed blank is one FSRS answer on the verb's production card (Edvard chose this over one answer per grid). For the 60% pass mark the grid is one exercise, right only if every blank is right (Claude's choice, for review).
+- A `then:` follow-up sentence (as in the archived L001 example) is not shown yet; the build warns.
+
 ## What the app reads
 Only `app/public/content.json` (schema 1), described in `app/src/content/types.ts`. A field added to the JSON must be added to that file too; the type check catches a mismatch. Old progress keeps working when content changes, because it's keyed by IDs. An answer for a removed word stays in the log and is ignored.

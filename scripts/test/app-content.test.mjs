@@ -1,7 +1,7 @@
 // Tests for scripts/build-app-content.mjs (the v1 app's content.json).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { build, PERSONS, TENSES } from '../build-app-content.mjs';
+import { build, gridOf, PERSONS, TENSES } from '../build-app-content.mjs';
 
 const { data, warnings } = build();
 
@@ -25,7 +25,7 @@ test('app content: exercise links only point to words taught in this lesson or e
 });
 
 test('app content: each exercise type trains the agreed memory', () => {
-  const want = { translate: 'produce', choice: 'recognise', gap: 'recognise', dictation: 'recognise', speak: null };
+  const want = { translate: 'produce', choice: 'recognise', gap: 'recognise', dictation: 'recognise', speak: null, 'verb-grid': 'produce' };
   for (const l of data.lessons) for (const e of l.exercises) {
     assert.equal(e.card, want[e.type] ?? null, `${e.id} (${e.type})`);
     assert.equal(e.checked, e.type !== 'speak', `${e.id} checked`);
@@ -45,6 +45,30 @@ test('app content: regular verbs get a present table and a form index for the ta
   assert.deepEqual(w.formInfo.parlano, [{ tense: 'presente', person: 5 }]);
   assert.equal(PERSONS.length, 6);
   assert.ok(TENSES.condizionale);
+});
+
+test('app content: hidden words are the lesson\'s known and side words, all in the dictionary', () => {
+  for (const l of data.lessons) {
+    for (const id of l.hiddenWords) assert.ok(data.words[id], `${l.id}: hidden word ${id} not in the dictionary`);
+    for (const id of l.hiddenWords) assert.ok(!l.newWords.includes(id), `${l.id}: ${id} is both new and hidden`);
+  }
+  assert.ok(data.lessons.find(l => l.id === 'L003').hiddenWords.includes('w-vendemmia'));
+});
+
+test('app content: a verb grid takes its forms from the dictionary; answers only fill in; no forms = skipped', () => {
+  const words = data.words, warns = [];
+  const g = gridOf({ verb: 'w-lavorare', models: ['w-parlare', 'w-nonexistent'] }, words, m => warns.push(m));
+  assert.deepEqual(g.forms, ['lavoro', 'lavori', 'lavora', 'lavoriamo', 'lavorate', 'lavorano']);
+  assert.equal(g.tense, 'presente');
+  assert.deepEqual(g.models.map(m => m.it), ['parlare']);
+  assert.equal(warns.length, 0);
+  gridOf({ verb: 'w-lavorare', answers: ['lavoro', 'lavori', 'lavora', 'lavoramo', 'lavorate', 'lavorano'] }, words, m => warns.push(m));
+  assert.match(warns.pop(), /dictionary wins/);
+  assert.equal(gridOf({ verb: 'w-lavorare', tense: 'futuro' }, words, m => warns.push(m)), null);
+  assert.match(warns.pop(), /no six forms/);
+  const fromAnswers = gridOf({ verb: 'w-lavorare', tense: 'futuro', answers: ['a', 'b', 'c', 'd', 'e', 'f'] }, words, () => {});
+  assert.deepEqual(fromAnswers.forms, ['a', 'b', 'c', 'd', 'e', 'f']);
+  assert.equal(gridOf({ verb: 'w-x' }, words, () => {}), null);
 });
 
 test('app content: no warning about unknown tenses or broken tables in the real content', () => {
