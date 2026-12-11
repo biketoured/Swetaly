@@ -282,4 +282,5 @@ Format: `- [ ] (date added) task — context`. When finished: `- [x] (date added
 - [ ] (2026-12-10) **npm audit: 4 moderate, build tools only** (glob, minimatch under vite-plugin-pwa → workbox-build). Not in the shipped app. The only offered fix downgrades vite-plugin-pwa to 1.1.0 (breaking). Re-check when workbox-build moves past glob ^11.
 - [ ] (LATER) Simulated learner over months (Edvard: later).
 - [x] (done 2026-12-11: all six answered, applied in step 5) (2026-12-10) **L015 step 4:** six questions in content/drafts/L015.md §5.
+- [ ] (2026-12-11) **Design page: Edvard tries #/design** (merged cbdaf1e; 84 app tests). Not yet visually checked in a real browser; not on the test site yet (rebuild with `npm run web` when he says so, after tonight's test). He sends "Kopiera ändringar" text or layout wishes; Claude makes them permanent in style.css.
 - [ ] (2026-12-11) **L015 step 6:** Edvard reads the refined draft (content/drafts/L015.md, build/pages/L015.html) and gives feedback in §6; then done. Unchecked facts: Swedish "student" from Latin (SAOB); the 1946 Naples/Trento results are from Il Post only.
