@@ -73,6 +73,7 @@ export function makeCompiler(warnings) {
     id: n.id, title: sv(n.title), text: sv(n),
     examples: (n.examples ?? []).map(e => ({ it: e.it, sv: e.sv })),
     more: sv(n.more) ? { text: sv(n.more), examples: (n.more.examples ?? []).map(e => ({ it: e.it, sv: e.sv })) } : null,
+    table: n.table?.sv ? { headers: n.table.sv.headers ?? [], rows: n.table.sv.rows ?? [], caption: n.table.sv.caption ?? null } : null,
   });
 
   // A grammar point may be split into `parts` (titles); each block says its `part` (1 when missing).

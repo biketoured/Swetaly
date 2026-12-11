@@ -512,3 +512,17 @@ test('a clue asked for with text in the field is shown below it until the next l
   fireEvent.change(input(), { target: { value: 'xy' } });
   expect(document.querySelector('p.clue')).toBeNull();
 });
+
+test('a note table renders headings, row headings and marked Italian words in cells', async () => {
+  const { NoteBox } = await import('./parts');
+  const L = content.lessons.find(l => l.id === 'L001')!;
+  const n = [...L.specials, ...L.chapters.flatMap(c => c.notes)].find(x => x.id === 'p-ci-chi')!;
+  const r = render(<NoteBox n={n} />);
+  const table = r.container.querySelector('table.notetable')!;
+  expect(table.querySelectorAll('thead th').length).toBe(3);
+  expect([...table.querySelectorAll('tbody th[scope=row]')].map(th => th.textContent)).toEqual(['C', 'G', 'Byt ljud']);
+  expect([...table.querySelectorAll('td b.itw')].map(b => b.textContent)).toContain('chiamo');
+  expect(table.textContent).not.toContain('*');
+  expect(table.querySelector('caption')?.textContent).toMatch(/^Tumregel/);
+  r.unmount();
+});

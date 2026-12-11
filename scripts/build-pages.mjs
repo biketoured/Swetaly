@@ -86,7 +86,10 @@ function noteHtml(n) {
   const title = sv(n.title);
   const ex = (n.examples ?? []).map(e => `<br><i>${esc(e.it)}</i> – ${esc(e.sv)}`).join('');
   const more = sv(n.more) ? `<details><summary>Läs mer</summary>${rich(sv(n.more))}${(n.more.examples ?? []).map(e => `<br><i>${esc(e.it)}</i> – ${esc(e.sv)}`).join('')}</details>` : '';
-  return `<div class="note">${title ? `<b>${rich(title)}</b><br>` : ''}${rich(sv(n))}${ex}${more}</div>`;
+  const t = n.table?.sv;
+  const table = t ? `<table>${t.caption ? `<caption>${rich(t.caption)}</caption>` : ''}<tr>${(t.headers ?? []).map(h => `<th>${rich(h)}</th>`).join('')}</tr>` +
+    (t.rows ?? []).map(r => `<tr>${r.map((c, j) => j ? `<td>${rich(c)}</td>` : `<th>${rich(c)}</th>`).join('')}</tr>`).join('') + '</table>' : '';
+  return `<div class="note">${title ? `<b>${rich(title)}</b><br>` : ''}${rich(sv(n))}${table}${ex}${more}</div>`;
 }
 
 function grammarHtml(g) {

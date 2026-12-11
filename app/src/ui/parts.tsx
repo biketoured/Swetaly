@@ -37,12 +37,26 @@ function Examples({ ex }: { ex?: { it: string; sv: string }[] }) {
   return <>{(ex ?? []).map((e, i) => <span key={i}><br /><i lang="it">{e.it}</i> – {e.sv}</span>)}</>;
 }
 
+/** A note's table: headings across the top, the first column as row headings, Italian words marked *…*. */
+function NoteTable({ t }: { t: NonNullable<Note['table']> }) {
+  return (
+    <table className="notetable">
+      {t.caption && <caption><Rich text={t.caption} /></caption>}
+      <thead><tr>{t.headers.map((h, i) => <th key={i} scope="col"><Rich text={h} /></th>)}</tr></thead>
+      <tbody>{t.rows.map((r, i) => (
+        <tr key={i}>{r.map((c, j) => j === 0 ? <th key={j} scope="row"><Rich text={c} /></th> : <td key={j}><Rich text={c} /></td>)}</tr>
+      ))}</tbody>
+    </table>
+  );
+}
+
 export function NoteBox({ n }: { n: Note }) {
   const { t } = useTranslation();
   return (
     <div className="note">
       {n.title && <><b><Rich text={n.title} /></b><br /></>}
       <Rich text={n.text} />
+      {n.table && <NoteTable t={n.table} />}
       <Examples ex={n.examples} />
       {n.more && (
         <details><summary>{t('common.readMore')}</summary><Rich text={n.more.text} /><Examples ex={n.more.examples} /></details>

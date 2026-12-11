@@ -9,6 +9,8 @@ export interface Note {
   text: string;
   examples?: { it: string; sv: string }[];
   more?: { text: string; examples: { it: string; sv: string }[] } | null;
+  /** a small table in the note (content model: note tables); cells may mark Italian *…*; first column = row heading */
+  table?: { headers: string[]; rows: string[][]; caption: string | null } | null;
 }
 
 export interface GlossPart { t: string; g?: string }

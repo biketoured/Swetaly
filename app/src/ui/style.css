@@ -100,6 +100,12 @@ textarea { font-size: 1.06rem; min-height: 7rem; }
 /* verb grid: one input per blank row */
 table.grid input { width: 100%; min-height: 44px; font-size: 1.06rem; }
 table.grid td:last-child { width: 5.5rem; }
+/* a table in a note (pronunciation c/g, 2026-12-11): row headings bold, caption under the table */
+.notetable { margin: 0.6rem 0; font-size: 1rem; white-space: normal; }
+.notetable th, .notetable td { vertical-align: top; }
+.notetable thead th { font-size: 0.95rem; color: var(--green); }
+.notetable tbody th { font-weight: 700; width: 4.5rem; }
+.notetable caption { caption-side: bottom; text-align: left; font-size: 0.95rem; padding-top: 0.4rem; }
 /* dojo: "Lägg till fler ord" */
 .more { margin-top: 2rem; border-top: 1px solid var(--stone); padding-top: 1rem; }
 .more button { width: 100%; }

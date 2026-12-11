@@ -37,15 +37,25 @@ pronunciation:
   - id: p-ci-chi
     source: "Claude, 2026-12-06 (L001), after the L001 review (teacher, Linnea, Bengt, devil's advocate); needs native check"
     misleads: [sv]
-    title: {sv: "Uttal: *ciao* och *chiamo*", en: ""}
-    sv: "C och g låter mjukt före i och e, som engelskans ch i church och j i John. Står ett obetonat i före a, o eller u hörs det inte: det visar bara det mjuka ljudet. *Ciao* låter ungefär \"tchao\", *buongiorno* \"bwon-JOR-no\" (j som i John, inte som i jord). Med h blir c och g hårda: *chiamo* låter ungefär \"k-jamo\", med ett hårt k (inte kj som i kjol). Svenska tj och dj (tjugo, djur) passar inte här."
+    title: {sv: "Italienska uttal: *ciao* och *chiamo*", en: ""}
+    sv: "I svenskan har G och K i Gran och Kran hårt uttal men mjukt uttal i Göra och Köra. I italienskan har C och G mjukt läte före i och e. Mjuka C uttalas 'tsch' som i church, och mjuka G uttalas 'dJ' som i John. Annars fungerar hårda C som K och hårda G som G. Står ett i före a, o eller u hörs det inte, utan man uttalar bara det mjuka ljudet på vokalen efter. I:et i *Ciao* försvinner och det blir ungefär \"tschao\", *buongiorno* blir \"bwon-dJOR-no\". Bokstaven H är i regel ljudlös i Italienskan, men CH och GH ger alltid ett hårt uttal. *chiamo* låter ungefär \"k-jamo\", med ett hårt k. C+H = K och G+H = G."
     en: ""
     examples:
-      - {it: "ciao", sv: "hej (ungefär tchao)"}
-      - {it: "buongiorno", sv: "god morgon (ungefär bwon-JOR-no)"}
-      - {it: "piacere", sv: "trevligt att träffas (ce = tche)"}
+      - {it: "ciao", sv: "hej (ungefär tschao)"}
+      - {it: "buongiorno", sv: "god morgon (ungefär bwon-dJOR-no)"}
+      - {it: "piacere", sv: "trevligt att träffas (ce = tsche)"}
       - {it: "mi chiamo", sv: "jag heter (chi = ki)"}
-    check: "Teacher/native: are the English anchors right for Swedish readers who know some English? The audio carries the real sound."
+    # The 2x2 table (Edvard, 2026-12-11): letter x sound, then the two spellings that switch the sound.
+    # Examples are course words where one exists; gelato and spaghetti are known to Swedes (no course word yet).
+    table:
+      sv:
+        headers: ["", "Hårt ljud (k, g)", "Mjukt ljud (tsch, dj)"]
+        rows:
+          - ["C", "före a, o, u: *cane*, *cosa*, *come*", "före e, i: *piacere*, *cento*, *città*"]
+          - ["G", "före a, o, u och konsonant: *guardare*, *grazie*", "före e, i: *gelato*, *gelateria*"]
+          - ["Byt ljud", "lägg till h före e, i: *che*, *chi*, *chiamo*, *spaghetti*", "lägg till i före a, o, u (i:et hörs inte): *ciao*, *buongiorno*, *mangiare*"]
+        caption: "Tumregel: e och i gör c och g mjuka, ungefär som e, i, y, ä och ö gör k och g mjuka i svenskan (kran – köra, gran – göra). Ett h gör dem hårda igen, och ett i före a, o, u gör dem mjuka utan att själv höras."
+    check: "Teacher/native: are the English anchors right for Swedish readers who know some English? (Edvard, 2026-12-11: yes.) The audio carries the real sound. The table (2026-12-11): gelato/gelateria and spaghetti are not course words; is the Swedish kran/köra analogy helpful or misleading (Swedish soft k is tj, not tsch)?"
 
   - id: p-gn-gli
     source: "Edvard, 2026-12-06 (L005 §3, his wording); the English anchor for gli is Claude's; needs native check"

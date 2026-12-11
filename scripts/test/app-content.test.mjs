@@ -74,3 +74,13 @@ test('app content: a verb grid takes its forms from the dictionary; answers only
 test('app content: no warning about unknown tenses or broken tables in the real content', () => {
   assert.equal(warnings.filter(w => /tables/.test(w)).length, 0, warnings.join('\n'));
 });
+
+test('app content: a note table (p-ci-chi, 2026-12-11) reaches the app with its rows and caption', () => {
+  const L = data.lessons.find(l => l.id === 'L001');
+  const n = [...L.specials, ...L.chapters.flatMap(c => c.notes)].find(x => x.id === 'p-ci-chi');
+  assert.ok(n?.table, 'p-ci-chi has a table');
+  assert.equal(n.table.headers.length, 3);
+  assert.ok(n.table.rows.every(r => r.length === 3));
+  assert.match(n.table.rows[0][1], /\*cane\*/);
+  assert.ok(n.table.caption);
+});

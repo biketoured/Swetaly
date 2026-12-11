@@ -210,6 +210,14 @@ export function analyse(content) {
   for (const L of content.lessons) scan(L, L.id, L.id);
   for (const key of ['words', 'grammar', 'desserts', 'notes', 'specials', 'pronunciation']) if (content[key] instanceof Map) scan(content[key], 'content', key);
 
+  // --- note tables (2026-12-11): every row has one cell per heading, or the table renders crooked
+  for (const [id, n] of content.notes) {
+    const t = n.table?.sv;
+    if (!n.table) continue;
+    if (!t || !Array.isArray(t.headers) || !Array.isArray(t.rows)) { add('block', id, 'note-table', 'table needs sv: {headers: [...], rows: [[...]]}'); continue; }
+    t.rows.forEach((r, i) => { if (!Array.isArray(r) || r.length !== t.headers.length) add('block', id, 'note-table', `row ${i + 1} has ${Array.isArray(r) ? r.length : 0} cells, the headers have ${t.headers.length}`); });
+  }
+
   findings.push(...checkCurriculum(content));
   return { findings, results, owed };
 }

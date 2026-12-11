@@ -154,3 +154,16 @@ test('an unpaired * (content model P7) blocks; paired marks pass', () => {
   assert.equal(marks[0].level, 'block');
   assert.equal(marks[0].where, w.id);
 });
+
+test('a note table with a row that does not match its headers blocks; a good one passes', () => {
+  const c = basic();
+  const id = 'p-test-table', n = { id, sv: 'Test.' };
+  c.notes.set(id, n);
+  n.table = { sv: { headers: ['', 'Hårt', 'Mjukt'], rows: [['C', '*cane*', '*cento*']] } };
+  assert.equal(analyse(c).findings.filter(f => f.rule === 'note-table').length, 0);
+  n.table.sv.rows.push(['G', '*gatto*']);
+  const f = analyse(c).findings.filter(f => f.rule === 'note-table');
+  assert.equal(f.length, 1);
+  assert.equal(f[0].where, id);
+  assert.equal(f[0].level, 'block');
+});
