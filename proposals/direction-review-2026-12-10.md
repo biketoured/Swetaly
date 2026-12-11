@@ -1,7 +1,7 @@
 # Direction review 2026-12-10: the panel's verdict, for Edvard to decide
 
-> **Status:** proposals only. No code, lesson or decision has been changed.
-> **Who answered:** six experts, independently (product manager, market analyst, language-learning researcher, story editor, developer, devil's advocate). The other four experts and the 11 personas vote after 02:43. All are AI role-play: opinions, not user data.
+> **Status:** all 21 have voted (2026-12-11); the result is in §10. Your answers so far are filled in.
+> **Who answered:** six experts, independently (product manager, market analyst, language-learning researcher, story editor, developer, devil's advocate). The other four experts and the 11 personas voted on 2026-12-11 (§10). All are AI role-play: opinions, not user data.
 > **Evidence:** `direction-review-2026-12-10-evidence.md`; corrections to it are in §6 here.
 > **How to answer:** write Y, N or ? after each line.
 
@@ -15,10 +15,10 @@
 | ID | Fix | How sure | Y/N |
 |---|---|---|---|
 | A1 | **Take the two *Soldi* lyric lines out of the public build** until the copyright is checked | Verified in `.web/content.json` | **Edvard: yes. Done 2026-12-11** in the local build (not pushed). The next `npm run web` brings them back, since the source is unchanged |
-| A2 | **Runaway voice:** press "Läs allt", go on, and the voice keeps reading over the next screen | Read in `LessonRunner.tsx` (`playAll`); not run | |
-| A3 | **Warn on screen if an answer can't be saved** | Developer, from code | |
-| A4 | **"Vet inte" on a word's first dictation, then leaving:** the word never reaches the dojo | Developer, from code | |
-| A5 | **Log the response time.** The plan promises it; the event has no field, and it can't be recovered later | `events.ts` has no such field | |
+| A2 | **Runaway voice:** press "Läs allt", go on, and the voice keeps reading over the next screen | Read in `LessonRunner.tsx` (`playAll`); not run | **Edvard 2026-12-11:** remove the read-all button. Each line already has its own |
+| A3 | **Warn on screen if an answer can't be saved** | Developer, from code | **Edvard 2026-12-11:** yes |
+| A4 | **"Vet inte" on a word's first dictation, then leaving:** the word never reaches the dojo | Developer, from code | **Edvard 2026-12-11:** yes |
+| A5 | **Log the response time.** The plan promises it; the event has no field, and it can't be recovered later | `events.ts` has no such field | **Edvard 2026-12-11:** no |
 
 Also: Android's Back button leaves a lesson without asking. Not fixed by A1–A5 (about 4 hours), so avoid it in the test.
 
@@ -33,13 +33,13 @@ Also: Android's Back button leaves a lesson without asking. Not fixed by A1–A5
 ## 4. A smarter engine, in build order
 | ID | Proposal | Hours | Y/N |
 |---|---|---|---|
-| C1 | **Stop the prompts giving the answer away.** 40 of 93 taught words show their own Italian in the Swedish gloss (*basta*: "nog! (*basta, grazie*…)"). Must come before C2 | 2 content | |
-| C2 | **Production dojo in v1, with a daily cap.** Developer: 10 a day. Researcher: start at recognition stability 10 days. Simulated (§6): 10 a day gives about 280 bemästrat, 20 a day about 485, against about 67 today. (Changes "production dojo in v2".) | 6–8 | |
-| C3 | **Fix which old words a lesson picks:** never-produced words jump the queue, so started words rarely return | part of C2 | |
-| C4 | **Fair grading:** a grammar slip (*parli* for *parlo*) no longer marks the word as forgotten; a multiple-choice hit no longer counts as Bra for a word that already has a card. Old answers can be regraded | 4 | |
+| C1 | **Stop the prompts giving the answer away.** 40 of 93 taught words show their own Italian in the Swedish gloss (*basta*: "nog! (*basta, grazie*…)"). Must come before C2 | 2 content | **Edvard 2026-12-11:** yes. Scrolling up to peek at a word is fine: "that counts as a repetition kind of" |
+| C2 | **Production dojo in v1, with a daily cap.** Developer: 10 a day. Researcher: start at recognition stability 10 days. Simulated (§6): 10 a day gives about 280 bemästrat, 20 a day about 485, against about 67 today. (Changes "production dojo in v2".) | 6–8 | **Edvard 2026-12-11:** yes, at most **15** a day |
+| C3 | **Fix which old words a lesson picks:** never-produced words jump the queue, so started words rarely return | part of C2 | **Edvard 2026-12-11:** **no, pick at random.** Built |
+| C4 | **Fair grading:** a grammar slip (*parli* for *parlo*) no longer marks the word as forgotten; a multiple-choice hit no longer counts as Bra for a word that already has a card. Old answers can be regraded | 4 | **Edvard 2026-12-11:** yes. Built (old answers not regraded) |
 | C5 | **Grammar mistakes come back** next day, in a different sentence. Needs a grammar tag on each exercise: cheap now (87), expensive later. (Changes "postponed to the grammar dojo".) | 8 + 3 content | **Edvard 2026-12-11: yes**, in the dojo and E lessons, a few in regular lessons. Now part of `grammar-dojo-plan-2026-12-10.md` |
-| C6 | **Hint before the answer** on typed exercises | 4 + 3 content | |
-| C7 | **Level adaptation, later:** above 85% right, gaps are typed; below 70%, multiple choice. Too early to tune with one user | – | |
+| C6 | **Hint before the answer** on typed exercises | 4 + 3 content | **Edvard 2026-12-11:** **yes**, as grey letters in the field that vanish when you type. Built |
+| C7 | **Level adaptation, later:** above 85% right, gaps are typed; below 70%, multiple choice. Too early to tune with one user | – | **Edvard 2026-12-11:** long-term plan |
 
 ## 5. More immersion
 | ID | Proposal | Cost | Y/N |
@@ -47,8 +47,8 @@ Also: Android's Back button leaves a lesson without asking. Not fixed by A1–A5
 | D1 | **Cliffhanger last.** L014's "Vem kan det vara?" is followed by exercises, reviews, 14 word cards and a dessert. Make it the last screen | small app change | |
 | D2 | **"Lyssna om":** a passed lesson returns after 1 and 7 days, audio first, text on tap | 5 hours | |
 | D3 | **"Tidigare…":** three old lines in audio open each lesson, under 20 seconds, skippable | 1–2 min per lesson | |
-| D4 | **Cut explaining narration, and let Italian narrate what it can:** 1–2 lines per chapter, known words only, Swedish on tap. A ramp to L031, not a cliff (Swedish stays the default) | about 0 | |
-| D5 | **The L015 letter looks like a letter**, with a plain-text button for dyslexic and weak-sighted readers | 5 min | |
+| D4 | **Cut explaining narration, and let Italian narrate what it can:** 1–2 lines per chapter, known words only, Swedish on tap. A ramp to L031, not a cliff (Swedish stays the default) | about 0 | **Edvard 2026-12-11:** new idea, short-term to-do: tap the Swedish narration to see it in Italian. Cutting it: not answered |
+| D5 | **The L015 letter looks like a letter**, with a plain-text button for dyslexic and weak-sighted readers | 5 min | **Edvard 2026-12-11:** yes, an image of a handwritten letter |
 | D6 | **Hear what the hero hears:** one line per lesson is audio only first, as fast as Axel hears it | 2–5 min per lesson | |
 
 **L015, before drafting:** L014 is mid-May plus "tra due settimane", so Gotland is around 30 May. The dinner is 2 June, but the trip comes in L017.
@@ -110,3 +110,47 @@ Looked at more closely on 2026-12-10 (evidence file, §8).
 | F3 | **Mark today's grammar in colour in the story** (Tá Falado), when its note is open. Needs E1's tags | 1–2 h | **Edvard 2026-12-11: "really really" wants Tá Falado's three-line layout** (TL, CL, UL). That is E5 |
 
 **Market size, rough guess:** 220–440 active users. Several assumptions multiplied, so only good for "hundreds, not thousands".
+
+## 10. The vote (2026-12-11, AI opinions)
+**Direction: nobody wants to change it.** Of these 15, 14 say adjust and 1 (legal) says keep. Their worry is new, though: **too much typing and too many features** (UX, Amira, Oskar, Karin).
+
+| ID | Experts (max 4: retention, UX, teacher, legal) | 11 personas | Claude |
+|---|---|---|---|
+| B1 New promise | 3 yes, 1 unsure | not asked | Yes, without "until you stop": it overpromises (teacher) |
+| B3 Friends' test | 4 yes | 8 yes, 3 unsure | Yes, but **7 lessons**, not 3: at one a day, 3 run out before day 7 |
+| B4 Freeze accounts, streaks | 4 yes | not asked | Yes |
+| C3 Started words first | 3 yes | **11 yes** | Yes, with one place of five kept for a new word |
+| C6 Hint | 3 yes | **11 yes** | Yes |
+| D1 Cliffhanger last | 3 yes | **11 yes** | **Yes: the clearest win, and cheap** |
+| D2 "Lyssna om" | 2 yes, 1 no | 8 yes, 2 no, 1 unsure | Yes, but optional; never "overdue" |
+| D3 "Tidigare…" | 3 yes | 8 yes, 3 no | Yes, skippable |
+| D4 Cut narration | 3 yes | 7 yes, 1 no, 3 unsure | Yes, with Swedish on tap |
+| D6 Audio first | 2 yes, 1 unsure | 7 yes, 1 no, 3 unsure | Yes, with slow replay and "Visa text" |
+| F1 Character goes through your mistakes | **3 no** | 3 yes, 4 no, 4 unsure | **No:** it sours the ending and the dojo already does it |
+| F3 Grammar in colour | 4 yes | 10 yes, 1 no | Yes, with underline too (colour blindness) |
+
+**Where experts and personas differ:** F1 (experts all no, the young personas want to be teased) and D2 (UX fears a second daily queue).
+
+**Scroll-down lesson:** 3 experts and 9 personas yes; Bengt and Oskar no, because they lose their place. Rules that fix it: the next part appears only after an answer or "Vet inte", the app reopens where you left, and ✓/✗/~ stand beside the colours. Several want peeked answers to count less. **You have decided that peeking is fine, so nothing to do.**
+
+**Three lines:** all 14 asked yes. **Off by default**, hidden in exercises (9 personas and 2 experts; only Linnea wants it on). Top right is hard to reach with one hand (UX, Amira). Where word-for-word Swedish misleads: *vado dal medico* → "går från läkaren", *mi piace*, polite *Lei* → "hon".
+
+**The teacher checked your sentence:** all six forms are right. *Vorrei **cantare sempre*** sounds more natural. The four rules hold; add: no *essere* past tense (*sono andato/siamo andati*), no jobs, no *piacere*, no *piove/c'è*.
+
+**The handwritten letter (D5):** needs a "Vanlig text" button and audio. Oskar can't read handwriting; a screen reader sees no text in an image.
+
+**Legal, important before you switch the site on:** on GitHub's free plan, Pages requires a **public** repository, which would show your notes and all source code. If GitHub asks for that, stop.
+
+### C3 in plain words
+A lesson repeats at most 5 old words. Today, words you have **never typed** always come first.
+*Example:* you typed *formaggio* right last week, and it's due today. But 8 words you have never typed are waiting, and they take all 5 places. *Formaggio* isn't asked, and you forget it.
+**The question:** should words you have already started go first? (Claude: yes, keeping one place for a new word.)
+
+### C6 examples: a "Ledtråd" button beside "Vet inte"
+| Question | First tap | Second tap |
+|---|---|---|
+| Skriv: *Jag skulle vilja ha en smörgås* | 3 ord: `V_____ __ p_____` | `Vorrei __ p_____` |
+| Skriv ordet: *mjölken* | `__ l____` (the article stays hidden) | `__ latte` |
+| *Luca ___ le pecore* (guardare) | lui/lei → **-a** | – |
+
+A hinted answer counts as Svårt at best.
