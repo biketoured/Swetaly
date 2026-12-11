@@ -14,7 +14,7 @@ Format: `- [ ] (date added) task — context`. When finished: `- [x] (date added
 - [ ] (2026-12-11) **Tap the Swedish narration to see it in Italian** (Edvard, from D4): for curious minds. Short term. Needs an Italian text per narration line (native check).
 - [ ] (2026-12-11) **L015 letter as an image of a handwritten letter** (Edvard, D5: yes). Also needs: real text behind a "Vanlig text" button, with audio (dyslexia, screen readers). Own handwriting = no licence question.
 - [x] (2026-12-11, done 2026-12-11) **Fixes before the test weekend:** A2, A3, A4, C1, C2 merged into main (852ac43).
-- [ ] (2026-12-11) **Merge `before-test` into main** (C3, C6, P2; needs Edvard's OK), then **update the test site** when he says so, before 12–13 Dec (he asked to wait).
+- [ ] (2026-12-11) **Update the test site** (C3, C6, P2 merged into main b0ae1ee on 2026-12-11) when he says so, before 12–13 Dec (he asked to wait).
 - [ ] (2026-12-11) **The *di/a/in* rule in L012 doesn't explain two uses the dojo now asks about:** *di* = Swedish -s (*la bandiera di Gotland*) and *per* (*per un anno*). Suggest adding them to g-prep-di-a-in (Edvard + native check).
 - [ ] (2026-12-11) **P1: six drawings for place prepositions** (Edvard: yes). NOT tied to the sheep lesson: prepositions aren't taught there, so the drawings may use another noun, from the lesson that teaches *su, sotto, dentro, dietro, davanti a, accanto a*. Edvard draws.
 - [ ] (2026-12-11) **P3: connecting words** (Edvard: yes): at least one *ma, poi* or *però* in every new lesson; order in proposals/pedagogics-2026-12-11.md. For the lesson loop.

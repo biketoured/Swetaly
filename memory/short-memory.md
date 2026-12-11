@@ -29,7 +29,7 @@ _Last updated: 2026-12-11_
 - **Grammar dojo merged into main (2026-12-11, Edvard: yes)**: commits 32a2658 (dojo), f4b8ba3 (Soldi lyrics out), then the name removed from app/index.html. main not pushed (Edvard does that). **Test site: gh-pages pushed to origin (15c8bb2) for the first time**; on GitHub, but not live until Edvard turns Pages on (todo "Phone test via GitHub Pages"). Next: L015 q1–q6.
 - **Direction review finished (2026-12-11):** all 21 voted, nobody wants a change of direction; §10 of `proposals/direction-review-2026-12-10.md`. `proposals/pedagogics-2026-12-11.md`: Edvard answered P1–P4, all yes. He answers B1–B4, D1–D4, D6, F1, F3 later.
 - **Fixes A2–A4, C1, C2 merged into main** (852ac43, 2026-12-11; 68 app + 38 content tests). **Test site NOT updated, on purpose** (Edvard: "more will be done before testing"): don't run `npm run web` or push gh-pages until he says so.
-- **On branch `before-test` (worktree grammar-dojo), not merged:** C3 random old words + C6 Ledtråd (49b5cc8), and P2 preposition buttons (f7e3193). 80 app + 39 content tests pass; Ledtråd checked in a headless browser at 390 px and 320 px/200%.
+- **C3 random old words, C6 Ledtråd, P2 preposition buttons merged into main** (b0ae1ee, 2026-12-11, Edvard: yes). 80 app + 39 content tests pass; Ledtråd checked in a headless browser at 390 px and 320 px/200%.
 
 ## Recent sessions
 - 2026-12-05: vision, scoping, the panel (21 agents), repo reviews (approvals G1–G21, Q6–Q16 recorded), v1 scope, archived example L001.
