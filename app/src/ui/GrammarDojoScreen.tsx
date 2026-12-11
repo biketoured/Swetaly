@@ -7,6 +7,7 @@ import { nextDrill, openDrills } from '../engine/grammar';
 import { DrillView } from './DrillView';
 import { Rich, TopBar } from './parts';
 import { stopSpeech } from './speech';
+import { scrollTop } from './designMode';
 
 export function GrammarDojoScreen({ onBack }: { onBack: () => void }) {
   const { t } = useTranslation();
@@ -19,7 +20,7 @@ export function GrammarDojoScreen({ onBack }: { onBack: () => void }) {
     stopSpeech();
     setDrill(nextDrill(content, state, now(), drill?.point ?? null));
     setDone(n => n + 1); setTurn(x => x + 1);
-    window.scrollTo?.(0, 0);
+    scrollTop();
   };
   const open = [...openDrills(content, state).keys()];
   return (

@@ -10,6 +10,7 @@ import type { Rating } from '../engine/events';
 import { PlayButton, Rich } from './parts';
 import { isSlip } from '../engine/answer';
 import { say } from './speech';
+import { designMode } from './designMode';
 
 /** Italian word → reveal the meaning → rate yourself (Igen / Svårt / Bra / Lätt), optionally "Kan redan". */
 export function RevealCard({ word, note, onRate, onKnown, attempt = 1 }: {
@@ -184,7 +185,7 @@ export function Feedback({ grade, result, label, answer, feedback, children, onN
 }) {
   const { t } = useTranslation();
   const ref = useRef<HTMLDivElement>(null);
-  useEffect(() => { ref.current?.scrollIntoView?.({ block: 'nearest', behavior: 'smooth' }); }, []);
+  useEffect(() => { if (!designMode.on) ref.current?.scrollIntoView?.({ block: 'nearest', behavior: 'smooth' }); }, []);
   const mark = grade === 'ok' ? '✓ ' : grade === 'wrong' ? '✗ ' : '';
   return (
     <div ref={ref} className={`fb ${grade === 'dont-know' ? '' : grade}${grade === 'ok' && isSlip(result) ? ' slip' : ''}`} role="status">

@@ -66,9 +66,11 @@ interface ProviderProps {
   content?: Content;
   store?: Store;
   now?: () => number;
+  /** false on the design page: the page, not each frame, sets text size, language and the Italian-word style */
+  applyGlobal?: boolean;
 }
 
-export function AppProvider({ children, content: givenContent, store: givenStore, now = Date.now }: ProviderProps) {
+export function AppProvider({ children, content: givenContent, store: givenStore, now = Date.now, applyGlobal = true }: ProviderProps) {
   const [content, setContent] = useState<Content | null>(givenContent ?? null);
   const [store, setStore] = useState<Store | null>(givenStore ?? null);
   const [memoryOnly, setMemoryOnly] = useState(false);
@@ -93,14 +95,14 @@ export function AppProvider({ children, content: givenContent, store: givenStore
         const [evs, st] = await Promise.all([s.all(), s.get<Settings>('settings')]);
         if (cancelled) return;
         const merged = { ...DEFAULT_SETTINGS, ...(st ?? {}) };
-        applySettings(merged);
+        if (applyGlobal) applySettings(merged);
         setContent(c); setStore(s); setEvents(evs); setSettingsState(merged); setReady(true);
       } catch (e) {
         if (!cancelled) setError(e instanceof Error ? e.message : String(e));
       }
     })();
     return () => { cancelled = true; };
-  }, [givenContent, givenStore]);
+  }, [givenContent, givenStore, applyGlobal]);
 
   const state = useMemo(() => replay(events, content), [events, content]);
 
@@ -141,17 +143,17 @@ export function AppProvider({ children, content: givenContent, store: givenStore
     if (!store) return;
     const next = { ...settings, ...patch };
     setSettingsState(next);
-    applySettings(next);
+    if (applyGlobal) applySettings(next);
     await store.set('settings', next);
-  }, [store, settings]);
+  }, [store, settings, applyGlobal]);
 
   const reload = useCallback(async () => {
     if (!store) return;
     const saved = await store.all(), ids = new Set(saved.map(e => e.id));
     setEvents([...saved, ...pending.current.filter(e => !ids.has(e.id))]);
     const st = await store.get<Settings>('settings');
-    if (st) { const merged = { ...DEFAULT_SETTINGS, ...st }; setSettingsState(merged); applySettings(merged); }
-  }, [store]);
+    if (st) { const merged = { ...DEFAULT_SETTINGS, ...st }; setSettingsState(merged); if (applyGlobal) applySettings(merged); }
+  }, [store, applyGlobal]);
 
   if (error) return <main><h1>Hippolangus</h1><div className="warnbox" role="alert">{i18n.t('app.loadError', { error })}</div></main>;
   if (!content || !store || !ready) return <main><p className="muted">{i18n.t('app.loading')}</p></main>;
@@ -163,7 +165,7 @@ export function AppProvider({ children, content: givenContent, store: givenStore
   );
 }
 
-async function loadContent(): Promise<Content> {
+export async function loadContent(): Promise<Content> {
   const r = await fetch('./content.json', { cache: 'no-cache' });
   if (!r.ok) throw new Error(`content.json: HTTP ${r.status}`);
   const c = (await r.json()) as Content;

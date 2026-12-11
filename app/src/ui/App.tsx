@@ -18,14 +18,16 @@ import { SettingsScreen } from './SettingsScreen';
 import { openLessons } from '../engine/queues';
 import { setSpeechRate, stopSpeech } from './speech';
 
-function useHash(): [string, (h: string) => void] {
-  const [hash, setHash] = useState(() => location.hash || '#/');
+/** The address bar's hash; or, inside a design-page frame (`local`), a hash of its own that never touches the page. */
+function useHash(local?: string): [string, (h: string) => void] {
+  const [hash, setHash] = useState(() => local ?? (location.hash || '#/'));
   useEffect(() => {
+    if (local !== undefined) return;
     const on = () => setHash(location.hash || '#/');
     window.addEventListener('hashchange', on);
     return () => window.removeEventListener('hashchange', on);
-  }, []);
-  return [hash, (h: string) => { location.hash = h; }];
+  }, [local]);
+  return [hash, local !== undefined ? setHash : (h: string) => { location.hash = h; }];
 }
 
 /** Warns on every screen when answers aren't being saved (Edvard, 2026-12-11). */
@@ -40,16 +42,17 @@ function SaveBanner() {
   );
 }
 
-function Screens() {
+export function Screens({ startHash }: { startHash?: string } = {}) {
   const { t } = useTranslation();
   const { content, state, settings } = useApp();
-  const [hash, go] = useHash();
+  const [hash, go] = useHash(startHash);
+  const back = (fallback: string) => startHash === undefined && history.length > 1 ? history.back() : go(fallback);
   const [runKey, setRunKey] = useState(0);
   useEffect(() => { setSpeechRate(settings.speechRate); }, [settings.speechRate]);
   // Stop speech on every route change: hash is the trigger, not an input.
   // eslint-disable-next-line react-hooks/exhaustive-deps
   useEffect(() => { stopSpeech(); }, [hash]);
-  const [, route, arg] = hash.split('/');
+  const [, route, arg, sub] = hash.split('/');
 
   let screen;
   let nav = true;
@@ -57,13 +60,13 @@ function Screens() {
     const L = content.lessons.find(l => l.id === arg);
     if (L && openLessons(content, state).has(L.id)) {
       nav = false;
-      screen = <LessonRunner key={`${L.id}-${runKey}`} lesson={L} onLeave={() => go('#/')} onRetry={() => setRunKey(k => k + 1)} />;
+      screen = <LessonRunner key={`${L.id}-${runKey}`} lesson={L} startAt={sub} onLeave={() => go('#/')} onRetry={() => setRunKey(k => k + 1)} />;
     } else screen = <main><p>{t('lessons.notOpen')}</p><button type="button" onClick={() => go('#/')}>{t('lesson.toLessons')}</button></main>;
   } else if (route === 'ordlista') screen = <OrdlistaScreen go={go} />;
   else if (route === 'word' && arg) { nav = false; screen = <WordScreen key={arg} wordId={arg} onBack={() => go('#/ordlista')} />; }
-  else if (route === 'dojo') { nav = false; screen = <DojoScreen onBack={() => history.length > 1 ? history.back() : go('#/ordlista')} />; }
-  else if (route === 'grammar') { nav = false; screen = <GrammarDojoScreen onBack={() => history.length > 1 ? history.back() : go('#/')} />; }
-  else if (route === 'write') { nav = false; screen = <WriteDojoScreen onBack={() => history.length > 1 ? history.back() : go('#/')} />; }
+  else if (route === 'dojo') { nav = false; screen = <DojoScreen onBack={() => back('#/ordlista')} />; }
+  else if (route === 'grammar') { nav = false; screen = <GrammarDojoScreen onBack={() => back('#/')} />; }
+  else if (route === 'write') { nav = false; screen = <WriteDojoScreen onBack={() => back('#/')} />; }
   else if (route === 'settings') { nav = false; screen = <SettingsScreen onBack={() => go('#/')} />; }
   else screen = <LessonsScreen go={go} />;
 
