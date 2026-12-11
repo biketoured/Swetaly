@@ -14,6 +14,8 @@ export interface ExerciseOutcome {
   attempt: number;
   result?: string;
   given?: string;
+  /** clues ("Ledtråd") shown before the answer */
+  hint?: number;
   /** verb grid only: each typed blank */
   blanks?: BlankOutcome[];
 }
@@ -33,8 +35,9 @@ export function exerciseEvents(
   hasCard: (wordId: string, card: CardKind) => boolean = () => false,
 ): NewEvent[] {
   const evs: NewEvent[] = [];
+  const hint = out.hint || undefined;
   if (ex.checked) {
-    evs.push({ type: 'exercise', lessonId, exerciseId: ex.id, attempt: out.attempt, grade: out.grade, result: out.result, given: out.given, practice });
+    evs.push({ type: 'exercise', lessonId, exerciseId: ex.id, attempt: out.attempt, grade: out.grade, result: out.result, given: out.given, hint, practice });
   }
   if (!ex.card) return evs;
   const card = ex.card;
@@ -54,11 +57,12 @@ export function exerciseEvents(
     // A typed sentence: each word is graded on its own. A word the learner wrote right counts as Bra even
     // when the sentence as a whole was wrong; a missing word is Igen.
     const typed = ex.type === 'translate' || ex.type === 'dictation';
-    if (typed && out.grade !== 'ok') {
+    if (typed && out.grade !== 'ok' && out.result !== 'hint') {
       const w = content.words[wordId];
       const found = !!w && containsForm(out.given ?? '', w.forms);
       rating = found ? (out.grade === 'almost' ? 2 : 3) : 1;
     }
+    if (hint && rating > 2) rating = 2;   // with a clue: Svårt at best (C6)
     // Picking among options (fair grading, C4 + E3, Edvard 2026-12-10/11): a right pick may be a guess, so it counts
     // only for a word without a card; and a wrong pick that holds the word (another form of it, or the same word in
     // another sentence) says nothing about the word: the mistake is the grammar's (engine/grammar.ts).
@@ -66,7 +70,7 @@ export function exerciseEvents(
       if (out.grade === 'ok' && hasCard(wordId, card)) continue;
       if (out.grade === 'wrong' && containsForm(out.given ?? '', content.words[wordId]?.forms ?? [])) continue;
     }
-    evs.push({ type: 'answer', wordId, card, rating, source: 'auto', where: 'lesson', lessonId, exerciseId: ex.id, practice, result: out.result, given: out.given });
+    evs.push({ type: 'answer', wordId, card, rating, source: 'auto', where: 'lesson', lessonId, exerciseId: ex.id, practice, result: out.result, given: out.given, hint });
   }
   return evs;
 }

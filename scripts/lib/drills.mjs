@@ -4,6 +4,7 @@
 // this file finds the words in the story lines that show it:
 //   covers: {verbs: [w-essere], tense: presente, persons: [io, tu, lei]}   or   {conj: are, …}   → blank a verb form
 //   covers: {articles: [il, la, "l'"]}                                                           → blank an article
+//   covers: {prepositions: [di, a, in, per]}                                                     → blank a preposition
 // Edvard's example sentences (content/words/verb-examples.yaml) give more drills: one sentence, six persons.
 //
 // How it fails: a wrong id, person, tense or sentence stops the build with the file named (ContentError).
@@ -29,11 +30,16 @@ export function resolveCovers(point, content, words, tenses) {
   const bad = msg => { throw new ContentError(point.file ?? point.id, `${point.id}: covers: ${msg}`); };
   const skip = new Set(list(c.skip));
   for (const id of skip) if (!content.ids.has(id)) bad(`skip names the line "${id}", which does not exist`);
+  if ([c.articles, c.prepositions, c.verbs ?? c.conj].filter(Boolean).length > 1) bad('has more than one of articles, prepositions and verbs; use one');
+  if (c.prepositions) {
+    const prepositions = list(c.prepositions).map(normalise);
+    for (const p of prepositions) if (![...(content.index.single.get(p) ?? [])].some(id => words[id]?.pos === 'prep')) bad(`"${p}" is not a preposition in the dictionary`);
+    return { kind: 'preposition', prepositions, skip };
+  }
   if (c.articles) {
-    if (c.verbs || c.conj) bad('has both articles and verbs; use one');
     return { kind: 'article', articles: list(c.articles).map(normalise), skip };
   }
-  if (!c.verbs && !c.conj) bad('needs verbs, conj or articles');
+  if (!c.verbs && !c.conj) bad('needs verbs, conj, articles or prepositions');
   const tense = c.tense ?? 'presente';
   if (!tenses[tense]) bad(`unknown tense "${tense}" (allowed: ${Object.keys(tenses).join(', ')})`);
   const persons = list(c.persons ?? PERSON_KEYS).map(p => {
@@ -85,6 +91,12 @@ function lineDrills(line, lesson, point, cov, content, words) {
       if (person === undefined) continue;
       if (toks.some(x => x !== t && x.tok === t.tok)) continue;   // the same form elsewhere in the line gives the answer away
       out.push({ it: blanked(t.start, t.end), answer: line.it.slice(t.start, t.end), word: id, tense: cov.tense, person });
+    }
+  } else if (cov.kind === 'preposition') {
+    for (const t of toks) {
+      if (t.multi || !cov.prepositions.includes(t.tok)) continue;   // a set phrase (per favore, in tutto): not a choice
+      if (toks.some(x => x !== t && x.tok === t.tok)) continue;     // the same one elsewhere gives the answer away
+      out.push({ it: blanked(t.start, t.end), answer: t.tok, options: cov.prepositions });
     }
   } else {
     toks.forEach((t, i) => {

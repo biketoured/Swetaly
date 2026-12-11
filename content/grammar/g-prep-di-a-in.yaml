@@ -1,6 +1,11 @@
 # DRAFT 2026-12-09, written by Claude for L012 (slot grammar). Needs native review.
 id: g-prep-di-a-in
 level: A1
+# What the grammar dojo drills for this point (docs/grammar-dojo.md; Edvard, 2026-12-11: P2). Left out, because a second
+# button would also be right: "a studiare", "a visitare", "a vedere" (per), and "per me/Lei/chi" with no verb (a).
+covers:
+  prepositions: [di, a, in, per]
+  skip: [L008-c2-10, L009-c1-18, L009-c2-14, L009-c2-15, L012-c1-09, L014-c2-03, L014-c2-06, L015-c1-02]
 title:
   sv: "*Di*, *a*, *in*: varifrån, var och vart"
   en: ""

@@ -4,6 +4,7 @@ Decided by Edvard 2026-12-10 and 2026-12-11; built 2026-12-11 on the branch `gra
 
 The grammar dojo asks about grammar the learner has met, when it is time to repeat it. A question is a sentence from a story with one word missing:
 - **Articles** (*il/la/l'*, *un/una*): pick from buttons.
+- **Prepositions** (*di/a/in/per*): pick from buttons. Opens after L012.
 - **Verbs:** type the form. The Swedish sentence, the infinitive, the tense and the person are shown, so only one answer fits.
 
 It opens from Lektioner ("Öppna grammatikdojon"), and only when something is due.
@@ -26,6 +27,7 @@ The sentences show under the verb tree at once. They become dojo questions when 
 ```yaml
 covers: {verbs: [w-essere], tense: presente, persons: [io, tu, lei]}   # or {conj: are, tense: presente, …}
 covers: {articles: [il, la, "l'"]}
+covers: {prepositions: [di, a, in, per]}
 ```
 The build finds the sentences by itself; nothing is tagged by hand. `skip: [L011-c2-09]` leaves out a line that would be wrong (there, *sei* means six).
 
@@ -34,7 +36,7 @@ The build finds the sentences by itself; nothing is tagged by hand. `skip: [L011
 1. **A point opens** when its lesson is passed and at least 6 different sentences come from passed lessons.
 2. **Answers are pooled per point**, from the dojo and from lesson exercises (first try only, never practice). When the point is due and the pool holds 4 answers, they count as **one** review: Bra from 85% right, Svårt from 70%, otherwise Igen. FSRS then picks the next day. Before its first review, a point is always due.
 3. **A miss** brings the point back the next day (04:00), normally with another sentence. It doesn't reset the memory.
-4. **"Vet inte"** is neutral: the point waits until the next day.
+4. **"Vet inte"** is neutral: the point waits until the next day. A right answer **with a clue** ("Ledtråd") is worth half.
 5. **Lessons take some too.** A regular lesson has at most 5 reviews, of which at most 2 are grammar. An E lesson adds up to 6 grammar questions. They don't count towards the 60% pass mark.
 
 The numbers are in `app/src/engine/config.ts` (`grammar`).

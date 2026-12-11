@@ -382,6 +382,17 @@ test('the grammar dojo: a whole round with one miss is logged, ends, and comes b
   expect(duePoints(content, s, Date.now() + 864e5)).toContain(first.point);
 });
 
+test('the grammar dojo asks prepositions with four buttons once L012 is passed', async () => {
+  const store = memoryStore();
+  await upTo(store, 'L012');
+  await start(store, '#/grammar');
+  for (let i = 0; i < 40 && !screen.queryByText(/Välj rätt preposition/); i++) { await answerDrill(true); await click(byName(/^Fortsätt$/)!); }
+  expect(openOptions().map(b => b.textContent)).toEqual(['di', 'a', 'in', 'per']);
+  const d = await answerDrill(false);
+  expect(d.kind).toBe('preposition');
+  expect(document.querySelector('.fb.wrong .answer')!.textContent).toContain(d.full);
+});
+
 test('undo in the grammar dojo shows the same question again', async () => {
   const store = memoryStore();
   await upTo(store, 'L008');
@@ -463,4 +474,41 @@ test('a lesson has no read-all button; each line has its own', async () => {
   await click(byName(/^Börja$/)!);
   expect(byName(/Läs upp hela/)).toBeUndefined();
   expect(document.querySelectorAll('.line .play').length).toBe(content.lessons[0].chapters[0].lines.filter(l => l.it).length);
+});
+
+// ---------- the clue (C6, 2026-12-11) ----------
+test('the clue: grey letters in the empty field, gone while typing; the right answer then counts as Svårt', async () => {
+  const store = memoryStore();
+  await recognised(store, 'w-basta');
+  await start(store, '#/write');
+  const field = () => document.querySelector('.typed .clue');
+  const input = () => screen.getByLabelText('Ditt svar');
+  expect(field()).toBeNull();
+  await click(byName(/^Ledtråd$/)!);
+  expect(field()!.textContent).toMatch(/^b____/);
+  await click(byName(/^Ledtråd$/)!);
+  expect(field()!.textContent).toMatch(/^ba___/);
+  expect(byName(/^Ledtråd$/)).toBeUndefined();                       // no more clues
+  fireEvent.change(input(), { target: { value: 'b' } });
+  expect(field()!.classList.contains('off')).toBe(true);
+  fireEvent.change(input(), { target: { value: '' } });
+  expect(field()!.classList.contains('off')).toBe(false);
+  fireEvent.change(input(), { target: { value: 'basta' } });
+  await click(byName(/^Kontrollera$/)!);
+  expect(screen.getByText(/Rätt, med ledtråd/)).toBeTruthy();
+  expect(byName(/Jag hade rätt/)).toBeUndefined();
+  expect((await store.all()).filter(e => e.type === 'answer' && e.card === 'produce')).toMatchObject([{ rating: 2, hint: 2, result: 'hint' }]);
+});
+
+test('a clue asked for with text in the field is shown below it until the next letter; the text stays', async () => {
+  const store = memoryStore();
+  await recognised(store, 'w-basta');
+  await start(store, '#/write');
+  const input = () => screen.getByLabelText('Ditt svar') as HTMLInputElement;
+  fireEvent.change(input(), { target: { value: 'x' } });
+  await click(byName(/^Ledtråd$/)!);
+  expect(input().value).toBe('x');
+  expect(document.querySelector('p.clue')!.textContent).toMatch(/^b____/);
+  fireEvent.change(input(), { target: { value: 'xy' } });
+  expect(document.querySelector('p.clue')).toBeNull();
 });

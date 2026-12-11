@@ -34,7 +34,7 @@ export function GrammarDojoScreen({ onBack }: { onBack: () => void }) {
             <p className="muted">{t('grammarDojo.points')}</p>
             <ul>{open.map(id => {
               const g = state.grammar.get(id);
-              return <li key={id}><Rich text={content.grammar![id].title} />{g && g.total > 0 && <span className="muted"> · {t('grammarDojo.score', { right: g.right, total: g.total })}</span>}</li>;
+              return <li key={id}><Rich text={content.grammar![id].title} />{g && g.total > 0 && <span className="muted"> · {t('grammarDojo.score', { right: Math.floor(g.right), total: g.total })}</span>}</li>;
             })}</ul>
           </>}
         </div>

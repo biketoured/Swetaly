@@ -23,6 +23,8 @@ export interface AnswerEvent extends Base {
   /** the checker's verdict, for later analysis */
   result?: string;
   given?: string;
+  /** how many clues ("Ledtråd") were shown before the answer; absent = none */
+  hint?: number;
 }
 
 /** "Vet inte": neutral for FSRS, but the word comes back soon. */
@@ -50,7 +52,7 @@ export interface ExerciseEvent extends Base {
   type: 'exercise';
   lessonId: string; exerciseId: string; attempt: number;
   grade: 'ok' | 'almost' | 'wrong' | 'dont-know';
-  result?: string; given?: string; practice?: boolean;
+  result?: string; given?: string; hint?: number; practice?: boolean;
 }
 
 /** One answer to a grammar drill (the grammar dojo, or a grammar question in a lesson). */
@@ -60,7 +62,7 @@ export interface GrammarEvent extends Base {
   grade: 'ok' | 'almost' | 'wrong' | 'dont-know';
   where: 'dojo' | 'review';
   lessonId?: string; practice?: boolean;
-  result?: string; given?: string;
+  result?: string; given?: string; hint?: number;
 }
 
 export interface LessonStartEvent extends Base { type: 'lesson-start'; lessonId: string; practice: boolean }

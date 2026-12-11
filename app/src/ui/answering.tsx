@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import type { Grid, Word } from '../content/types';
 import type { BlankOutcome } from '../engine/grade';
 import { checkTyped } from '../engine/answer';
+import { spokenHint } from '../engine/hint';
 import { useApp } from './AppContext';
 import type { Rating } from '../engine/events';
 import { PlayButton, Rich } from './parts';
@@ -127,30 +128,44 @@ export function GridAnswer({ grid, e, knownForms, disabled, onSubmit, onDontKnow
   );
 }
 
-/** A text field for Italian with accent buttons, "Vet inte" and "Kontrollera". */
-export function TypedAnswer({ onSubmit, onDontKnow, disabled, emptyMessage }: {
-  onSubmit: (text: string) => boolean; onDontKnow: (text: string) => void; disabled: boolean; emptyMessage: string;
+/**
+ * A text field for Italian with accent buttons, "Vet inte", "Ledtråd" and "Kontrollera". The clue is grey letters in
+ * the empty field, and is gone once the learner types (Edvard, 2026-12-11: C6). `hints`: the clues, one per tap.
+ */
+export function TypedAnswer({ onSubmit, onDontKnow, disabled, emptyMessage, hints }: {
+  hints: string[]; onSubmit: (text: string, hint: number) => boolean; onDontKnow: (text: string) => void; disabled: boolean; emptyMessage: string;
 }) {
   const { t } = useTranslation();
   const [value, setValue] = useState('');
   const [msg, setMsg] = useState('');
+  const [level, setLevel] = useState(0);
+  // tapped with text in the field: the clue is shown below it until the next letter, so nothing typed is lost
+  const [below, setBelow] = useState(false);
+  const clue = level > 0 ? hints[level - 1] : null;
   const ref = useRef<HTMLInputElement>(null);
-  const submit = () => { if (!onSubmit(value)) setMsg(emptyMessage); else setMsg(''); };
+  const submit = () => { if (!onSubmit(value, level)) setMsg(emptyMessage); else setMsg(''); };
   const insert = (c: string) => {
     const el = ref.current; if (!el) return;
     const s = el.selectionStart ?? value.length, e = el.selectionEnd ?? s;
     const v = value.slice(0, s) + c + value.slice(e);
-    setValue(v);
+    setValue(v); setBelow(false);
     requestAnimationFrame(() => { el.focus(); el.setSelectionRange(s + 1, s + 1); });
   };
   return (
     <>
-      <input ref={ref} type="text" lang="it" value={value} disabled={disabled} aria-label={t('ex.yourAnswer')}
-        autoComplete="off" autoCapitalize="off" autoCorrect="off" spellCheck={false} enterKeyHint="done"
-        onChange={e => setValue(e.target.value)} onKeyDown={e => { if (e.key === 'Enter') submit(); }} />
+      <div className="typed">
+        <input ref={ref} type="text" lang="it" value={value} disabled={disabled} aria-label={t('ex.yourAnswer')}
+          autoComplete="off" autoCapitalize="off" autoCorrect="off" spellCheck={false} enterKeyHint="done"
+          onChange={e => { setValue(e.target.value); setBelow(false); }} onKeyDown={e => { if (e.key === 'Enter') submit(); }} />
+        {/* kept (invisible) while typing, so the field doesn't change height under the finger */}
+        {clue && <span className={`clue${value ? ' off' : ''}`} lang="it" aria-hidden="true">{clue}</span>}
+      </div>
+      {clue && value && below && <p className="clue" lang="it" aria-hidden="true">{clue}</p>}
+      <span className="sronly" role="status">{clue ? t('ex.hintSays', { hint: spokenHint(clue) }) : ''}</span>
       <div className="accents">{ACCENTS.map(c => <button type="button" key={c} className="small" disabled={disabled} onClick={() => insert(c)}>{c}</button>)}</div>
       <div className="row">
         <button type="button" disabled={disabled} onClick={() => onDontKnow(value)}>{t('ex.dontKnow')}</button>
+        {hints.length > 0 && <button type="button" disabled={disabled || level >= hints.length} onClick={() => { setLevel(x => x + 1); setBelow(!!value); }}>{t('ex.hint')}</button>}
         <button type="button" className="solid" disabled={disabled} onClick={submit}>{t('ex.check')}</button>
       </div>
       {msg && <p className="muted" role="status">{msg}</p>}
@@ -177,7 +192,7 @@ export function Feedback({ grade, result, label, answer, feedback, children, onN
       {answer && <div className="answer"><span lang="it">{answer}</span> <PlayButton text={answer} /></div>}
       {feedback && <p><Rich text={feedback} /></p>}
       {children}
-      {onOverride && (grade === 'wrong' || grade === 'almost') && (
+      {onOverride && result !== 'hint' && (grade === 'wrong' || grade === 'almost') && (
         <button type="button" className="link" disabled={overridden} onClick={onOverride}>{overridden ? t('ex.overridden') : t('ex.override')}</button>
       )}
       {onUndo && <button type="button" className="link" onClick={onUndo}>{t('ex.undo')}</button>}
