@@ -1,6 +1,6 @@
 // npm run web: build the app and put it, ready to push, in C:\Ego\Hippolangus\.web (branch "site").
 // The site branch holds only the built app (no source, no history shared with main). It is pushed to the PUBLIC repo
-// biketoured/swetaly-app, served by GitHub Pages (Edvard, 2026-12-11: the free plan only serves public repos).
+// biketoured/italianized, served by GitHub Pages (Edvard, 2026-12-11: the free plan only serves public repos).
 // Its commits use GitHub's no-reply address, so Edvard's private email never reaches the public repo.
 // This script never pushes: Edvard pushes himself (Claude's shell has no GitHub login).
 //   node scripts/publish-web.mjs               build, copy, commit on site
@@ -14,7 +14,7 @@ import { fileURLToPath } from 'node:url';
 
 const BRANCH = 'site';
 const IDENTITY = '-c user.name=biketoured -c user.email=biketoured@users.noreply.github.com';
-const PUSH = `git -C .web push https://github.com/biketoured/swetaly-app.git ${BRANCH}:main`;
+const PUSH = `git -C .web push https://github.com/biketoured/italianized.git ${BRANCH}:main`;
 
 const app = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const root = resolve(app, '..');
