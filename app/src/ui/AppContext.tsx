@@ -1,10 +1,10 @@
 // The one place screens get data from: content, the learner's state (replayed from the log), settings,
 // and log(), the only way to change anything. Screens never touch storage directly (architecture rule 1).
-import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import type { Content } from '../content/types';
 import type { AppEvent, NewEvent } from '../engine/events';
 import { replay, type LearnerState } from '../engine/state';
-import { openStore, memoryStore, type Store } from '../storage/db';
+import { openStore, memoryStore, stamp, type Store } from '../storage/db';
 import i18n from '../i18n';
 
 export interface Settings {
@@ -21,11 +21,19 @@ export interface Settings {
 
 export const DEFAULT_SETTINGS: Settings = { uiLang: 'sv', fontScale: 1, speechRate: 1, backlogCounter: false, itStyle: 'italic' };
 
+/** A save that takes longer than this counts as failed (it is retried, and repeating a save is harmless). */
+const SAVE_TIMEOUT_MS = 4000;
+const SAVE_RETRY_MS = 10_000;
+
 interface Ctx {
   content: Content;
   store: Store;
   /** true when IndexedDB failed and progress lives only in memory until the page closes */
   memoryOnly: boolean;
+  /** answers that could not be saved to the phone yet (0 = all saved) */
+  unsaved: number;
+  /** tries again to save them */
+  retrySave: () => Promise<void>;
   events: AppEvent[];
   state: LearnerState;
   settings: Settings;
@@ -65,6 +73,8 @@ export function AppProvider({ children, content: givenContent, store: givenStore
   const [store, setStore] = useState<Store | null>(givenStore ?? null);
   const [memoryOnly, setMemoryOnly] = useState(false);
   const [events, setEvents] = useState<AppEvent[]>([]);
+  const [unsaved, setUnsaved] = useState(0);
+  const pending = useRef<AppEvent[]>([]);
   const [settings, setSettingsState] = useState<Settings>(DEFAULT_SETTINGS);
   const [error, setError] = useState<string | null>(null);
   // Screens must not render before the log is read: some (LessonRunner's practice flag) decide once, on mount.
@@ -94,12 +104,38 @@ export function AppProvider({ children, content: givenContent, store: givenStore
 
   const state = useMemo(() => replay(events, content), [events, content]);
 
+  // Saving (Edvard, 2026-12-11: warn on screen when an answer can't be saved). If a save fails, the lesson goes on:
+  // the answers stay in memory, a banner says so, and they are saved again with the next answer or every 10 seconds.
+  const retrySave = useCallback(async () => {
+    if (!store) return;
+    const batch = [...pending.current];
+    if (batch.length) {
+      let timer: ReturnType<typeof setTimeout> | undefined;
+      try {
+        await Promise.race([store.save(batch), new Promise((_, no) => { timer = setTimeout(() => no(new Error('timeout')), SAVE_TIMEOUT_MS); })]);
+        const done = new Set(batch.map(e => e.id));
+        pending.current = pending.current.filter(e => !done.has(e.id));
+      } catch (e) { console.warn('save failed', e); }
+      clearTimeout(timer);
+    }
+    setUnsaved(pending.current.length);
+  }, [store]);
+
+  useEffect(() => {
+    if (!unsaved) return;
+    const id = setInterval(() => void retrySave(), SAVE_RETRY_MS);
+    return () => clearInterval(id);
+  }, [unsaved, retrySave]);
+
   const log = useCallback(async (evs: NewEvent[]) => {
     if (!store) throw new Error('store not ready');
-    const added = await store.appendMany(evs, now());
+    const ts = now();
+    const added = evs.map(e => stamp(e, ts));
+    pending.current = [...pending.current, ...added];
+    await retrySave();
     setEvents(prev => [...prev, ...added]);
     return added;
-  }, [store, now]);
+  }, [store, now, retrySave]);
 
   const setSettings = useCallback(async (patch: Partial<Settings>) => {
     if (!store) return;
@@ -111,7 +147,8 @@ export function AppProvider({ children, content: givenContent, store: givenStore
 
   const reload = useCallback(async () => {
     if (!store) return;
-    setEvents(await store.all());
+    const saved = await store.all(), ids = new Set(saved.map(e => e.id));
+    setEvents([...saved, ...pending.current.filter(e => !ids.has(e.id))]);
     const st = await store.get<Settings>('settings');
     if (st) { const merged = { ...DEFAULT_SETTINGS, ...st }; setSettingsState(merged); applySettings(merged); }
   }, [store]);
@@ -120,7 +157,7 @@ export function AppProvider({ children, content: givenContent, store: givenStore
   if (!content || !store || !ready) return <main><p className="muted">{i18n.t('app.loading')}</p></main>;
 
   return (
-    <AppCtx.Provider value={{ content, store, memoryOnly, events, state, settings, log, setSettings, reload, now }}>
+    <AppCtx.Provider value={{ content, store, memoryOnly, unsaved, retrySave, events, state, settings, log, setSettings, reload, now }}>
       {children}
     </AppCtx.Provider>
   );

@@ -51,7 +51,6 @@ button:disabled { opacity: .55; cursor: default; }
 
 /* story */
 .line { margin: 0.9rem 0; padding: 0.25rem 0; border-radius: 6px; }
-.line.playing { background: var(--sky-pale); }
 .who { font-weight: 700; font-size: 1rem; }
 .it { font-size: 1.25rem; }
 .w { border-bottom: 2px dashed var(--sky-deep); cursor: pointer; }
@@ -146,3 +145,6 @@ html[data-itstyle="blue"] .itw { color: #1d3f63; } .fb.wrong .label { color: var
 .drillverb { font-size: 1.0625rem; margin: 0.25rem 0 0.5rem; }
 .verbex { list-style: none; padding: 0; margin: 0.5rem 0 0; }
 .verbex li { margin: 0.375rem 0; }
+
+/* answers not saved */
+.savebanner { position: sticky; top: 0; z-index: 20; background: var(--yellow-soft); border-bottom: 2px solid var(--text); padding: 0.6rem 0.9rem; font-size: 1rem; }

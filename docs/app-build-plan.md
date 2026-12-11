@@ -88,6 +88,13 @@
   - The grammar dojo, grammar questions in lessons, pooled grammar reviews, fair blame for picked options (C4), and example sentences in the verb tree. Everything is in `docs/grammar-dojo.md`.
   - 154 questions from 5 grammar points, found by the build; nothing tagged by hand.
   - Tests: 59 app + 35 content-tool, all pass; `tsc`, Oxlint and licences clean. Headless Edge at 390 px: a whole round of 16 questions, answers kept after a reload, no JS errors, no overflow at 320 px with 200% text.
+- **2026-12-11, branch `before-test` (Edvard's answers to the direction review):**
+  - "Läs upp hela" removed (A2). Each line keeps its own speaker button.
+  - A banner on every screen when answers can't be saved (A3). The lesson goes on, the answers stay in memory, and they are saved again with the next answer or every 10 seconds. Closing the app before that loses them.
+  - A word met in a lesson that was left early reaches the dojo the next day (A4).
+  - The Swedish prompt never shows the Italian answer (C1): `scripts/lib/prompts.mjs`; exceptions with `prompt:` in `content/words/a1.yaml`.
+  - **Skrivdojo** (C2), `#/write`: Swedish → Italian, typed, at most 15 words a day. A word enters at 10 days' recognition stability. Numbers in `engine/config.ts` (`writeDojo`).
+  - Tests: 68 app + 38 content-tool; `tsc` and Oxlint clean.
 - **NEXT (not started; each needs Edvard or real content):**
   - test on the phone over USB (Edvard);
   - P1 `tables` for irregular verbs (Lesson Builder, native-checked);

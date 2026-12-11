@@ -13,8 +13,9 @@ import { lessonMix, passes, type ReviewItem } from '../engine/queues';
 import { CONFIG } from '../engine/config';
 import { useApp } from './AppContext';
 import { Feedback, GridAnswer, RevealCard, TypedAnswer, type FbGrade } from './answering';
-import { GrammarView, NoteBox, PlayButton, Rich, SpeakerIcon, TopBar } from './parts';
+import { GrammarView, NoteBox, PlayButton, Rich, TopBar } from './parts';
 import { DrillView } from './DrillView';
+import { ProduceCard } from './ProduceCard';
 import { TapBar, type Tapped } from './TapBar';
 import { say, stopSpeech } from './speech';
 
@@ -181,7 +182,7 @@ export function LessonRunner({ lesson: L, onLeave, onRetry }: { lesson: Lesson; 
             if (r === 1) requeue(step);
             next();
           }} />
-        : <ProduceReview key={viewKey} wordId={w.id} attempt={step.attempt} knownForms={knownForms} lessonId={L.id} practice={practice}
+        : <ProduceCard key={viewKey} wordId={w.id} where="review" lessonId={L.id} practice={practice}
             onNext={wrong => { if (wrong) requeue(step); next(); }} />;
       if (step.attempt > 1) body = <><div className="kind">{t('ex.again')}</div>{body}</>;
       break;
@@ -234,27 +235,12 @@ export function LessonRunner({ lesson: L, onLeave, onRetry }: { lesson: Lesson; 
 function ChapterView({ ch, lessonId, onTap, onNext }: { ch: Chapter; lessonId: string; onTap: (t: Tapped) => void; onNext: () => void }) {
   const { t } = useTranslation();
   const [showSv, setShowSv] = useState<Set<string>>(new Set());
-  const [playing, setPlaying] = useState<number | null>(null);
-  const playingRef = useRef(false);
-  const lines = ch.lines.filter(l => l.it);
-  const playAll = () => {
-    if (playingRef.current) { playingRef.current = false; stopSpeech(); setPlaying(null); return; }
-    playingRef.current = true;
-    const stepTo = (i: number) => {
-      if (!playingRef.current || i >= lines.length) { playingRef.current = false; setPlaying(null); return; }
-      setPlaying(i);
-      document.getElementById(`line-${lines[i].id}`)?.scrollIntoView?.({ block: 'center', behavior: 'smooth' });
-      say(lines[i].it!, { onEnd: () => setTimeout(() => stepTo(i + 1), 350) });
-    };
-    stepTo(0);
-  };
   return (
     <>
       <h2>{ch.title}</h2>
-      <div className="row" style={{ marginTop: 0 }}><button type="button" onClick={playAll}>{playing !== null ? `■ ${t('lesson.stop')}` : <><SpeakerIcon /> {t('lesson.readAll')}</>}</button></div>
       <p className="muted">{t('lesson.tapHint')}</p>
       {ch.lines.map(l => l.action ? <p key={l.id} className="action">{l.action}</p> : (
-        <div key={l.id} id={`line-${l.id}`} className={`line${playing !== null && lines[playing]?.id === l.id ? ' playing' : ''}`}>
+        <div key={l.id} id={`line-${l.id}`} className="line">
           <div className="head">
             <span className="who">{l.who}</span>
             <PlayButton text={l.it!} />
@@ -414,44 +400,6 @@ function AutoSay({ text }: { text: string | null }) {
     return () => clearTimeout(id);
   }, [text]);
   return null;
-}
-
-/** A known word reviewed in production: Swedish → type the Italian (checked by the app). */
-function ProduceReview({ wordId, knownForms, lessonId, practice, onNext }: {
-  wordId: string; attempt?: number; knownForms: Set<string>; lessonId: string; practice: boolean; onNext: (wrong: boolean) => void;
-}) {
-  const { t } = useTranslation();
-  const { content, log } = useApp();
-  const w = content.words[wordId];
-  const [res, setRes] = useState<{ grade: FbGrade; result: string; evs: AppEvent[] } | null>(null);
-  const [overridden, setOverridden] = useState(false);
-  const item = { it: w.it, accept: w.forms };
-  const submit = async (text: string, dontKnow: boolean) => {
-    if (dontKnow) {
-      const evs = await log([{ type: 'dont-know', wordId, card: 'produce', where: 'review', lessonId, practice }]);
-      setRes({ grade: 'dont-know', result: 'dont-know', evs });
-      return;
-    }
-    const r = checkTyped(text, item, knownForms);
-    const rating: Rating = r.grade === 'ok' ? 3 : r.grade === 'almost' ? 2 : 1;
-    const evs = await log([{ type: 'answer', wordId, card: 'produce', rating, source: 'auto', where: 'review', lessonId, practice, result: r.result, given: text }]);
-    setRes({ grade: r.grade as FbGrade, result: r.result, evs });
-  };
-  return (
-    <>
-      <div className="kind">{t('ex.kind.produce')}</div>
-      <p className="prompt"><Rich text={w.sv} /></p>
-      <TypedAnswer disabled={!!res} emptyMessage={LABELS.empty}
-        onSubmit={text => { if (!text.trim()) return false; void submit(text, false); return true; }}
-        onDontKnow={text => void submit(text, true)} />
-      {res && (
-        <Feedback grade={res.grade} result={res.result} label={res.grade === 'dont-know' ? t('ex.hereIsAnswer') : LABELS[res.result as Result] ?? ''} answer={w.it}
-          overridden={overridden}
-          onOverride={async () => { setOverridden(true); await log(res.evs.map(e => ({ type: 'override' as const, target: e.id }))); }}
-          onNext={() => onNext(res.grade === 'wrong' && !overridden)} />
-      )}
-    </>
-  );
 }
 
 function EndView({ practice, scored, onFinish, onLeave, onRetry }: { practice: boolean; scored: Scored[]; onFinish: () => Promise<void>; onLeave: () => void; onRetry: () => void }) {

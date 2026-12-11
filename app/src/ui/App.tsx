@@ -2,7 +2,7 @@
 //   #/            Lektioner          #/lesson/L001   a lesson
 //   #/ordlista    Ordlista           #/word/w-caffe  a word
 //   #/dojo        the dojo           #/settings      Inställningar
-//   #/grammar     the grammar dojo
+//   #/grammar     the grammar dojo   #/write         the writing dojo
 // Main menu (merged 2026-12-09): Lektioner, Ordlista; Inställningar behind a gear. Later: Ordspel, Grammatik, Uttal.
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -13,6 +13,7 @@ import { OrdlistaScreen } from './OrdlistaScreen';
 import { WordScreen } from './WordScreen';
 import { DojoScreen } from './DojoScreen';
 import { GrammarDojoScreen } from './GrammarDojoScreen';
+import { WriteDojoScreen } from './WriteDojoScreen';
 import { SettingsScreen } from './SettingsScreen';
 import { openLessons } from '../engine/queues';
 import { setSpeechRate, stopSpeech } from './speech';
@@ -25,6 +26,18 @@ function useHash(): [string, (h: string) => void] {
     return () => window.removeEventListener('hashchange', on);
   }, []);
   return [hash, (h: string) => { location.hash = h; }];
+}
+
+/** Warns on every screen when answers aren't being saved (Edvard, 2026-12-11). */
+function SaveBanner() {
+  const { t } = useTranslation();
+  const { unsaved, retrySave, memoryOnly } = useApp();
+  if (!unsaved && !memoryOnly) return null;
+  return (
+    <div className="savebanner" role="alert">
+      {unsaved ? <>{t('save.failed', { n: unsaved })} <button type="button" className="small" onClick={() => void retrySave()}>{t('save.retry')}</button></> : t('save.memoryOnly')}
+    </div>
+  );
 }
 
 function Screens() {
@@ -50,12 +63,14 @@ function Screens() {
   else if (route === 'word' && arg) { nav = false; screen = <WordScreen key={arg} wordId={arg} onBack={() => go('#/ordlista')} />; }
   else if (route === 'dojo') { nav = false; screen = <DojoScreen onBack={() => history.length > 1 ? history.back() : go('#/ordlista')} />; }
   else if (route === 'grammar') { nav = false; screen = <GrammarDojoScreen onBack={() => history.length > 1 ? history.back() : go('#/')} />; }
+  else if (route === 'write') { nav = false; screen = <WriteDojoScreen onBack={() => history.length > 1 ? history.back() : go('#/')} />; }
   else if (route === 'settings') { nav = false; screen = <SettingsScreen onBack={() => go('#/')} />; }
   else screen = <LessonsScreen go={go} />;
 
   const tab = route === 'ordlista' ? 'words' : 'lessons';
   return (
     <>
+      <SaveBanner />
       {nav && (
         <header className="apphead">
           <span className="brand">Hippolangus</span>

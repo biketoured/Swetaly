@@ -23,10 +23,13 @@ function dueForDojo(due: number, state: number, now: number): boolean {
 export function dojoQueue(content: Content, state: LearnerState, now: number): string[] {
   const items: { id: string; group: number; due: number; r: number }[] = [];
   for (const w of state.words.values()) {
-    if (!content.words[w.wordId] || w.knownTag || !w.recognise) continue;
-    if (w.recognise.reps === 0) {
+    if (!content.words[w.wordId] || w.knownTag) continue;
+    if (!w.recognise || w.recognise.reps === 0) {
       // a word just added with "Lägg till fler ord": shown at once, before the other reviews
       if (w.addedAt !== null) items.push({ id: w.wordId, group: 1, due: w.addedAt, r: -1 });
+      // met in a lesson that was left before its word round (a dictation answered wrong or "Vet inte"): from the next
+      // learning day, or it would never come back (Edvard, 2026-12-11: A4)
+      else if (w.metAt !== null && nextDayStart(w.metAt) < nextDayStart(now)) items.push({ id: w.wordId, group: 1, due: w.metAt, r: 0 });
       continue;
     }
     const due = w.recognise.due.getTime();
@@ -81,6 +84,34 @@ export function dojoBacklog(content: Content, state: LearnerState, now: number):
   return dojoQueue(content, state, now).length;
 }
 
+/**
+ * The writing dojo (Edvard, 2026-12-11): words to write in Italian, at most 15 different ones per learning day.
+ * Due words first (the least remembered first), then words never written (the best recognised first). A word answered
+ * right is done for the day; a wrong one comes back last, until it is right. Words tagged "Kan redan" stay out.
+ */
+export function writeQueue(content: Content, state: LearnerState, now: number): { queue: string[]; today: number } {
+  const day = nextDayStart(now);
+  const items: { id: string; group: number; key: number }[] = [], missed: { id: string; ts: number }[] = [];
+  let today = 0;
+  for (const w of state.words.values()) {
+    const word = content.words[w.wordId];
+    if (!word || word.prompt === null) continue;
+    if (w.written && nextDayStart(w.written.ts) === day) {
+      today++;
+      if (w.written.missed && !w.knownTag) missed.push({ id: w.wordId, ts: w.written.ts });
+      continue;
+    }
+    if (w.knownTag || !w.recognise || w.recognise.reps === 0 || w.recognise.stability < CONFIG.writeDojo.fromStability) continue;
+    const c = w.produce;
+    if (c && c.due.getTime() >= day) continue;
+    items.push(c && c.reps > 0 ? { id: w.wordId, group: 0, key: recall(c, now) } : { id: w.wordId, group: 1, key: -w.recognise.stability });
+  }
+  items.sort((a, b) => a.group - b.group || a.key - b.key || (a.id < b.id ? -1 : 1));
+  missed.sort((a, b) => a.ts - b.ts);
+  const room = Math.max(0, CONFIG.writeDojo.perDay - today);
+  return { queue: [...items.slice(0, room).map(i => i.id), ...missed.map(m => m.id)], today };
+}
+
 export interface ReviewItem { wordId: string; card: 'recognise' | 'produce' }
 
 /**
@@ -104,7 +135,7 @@ export function lessonReviews(lesson: Lesson, content: Content, state: LearnerSt
   const cands: (ReviewItem & { r: number })[] = [];
   for (const w of state.words.values()) {
     if (inLesson.has(w.wordId) || !content.words[w.wordId] || w.metAt === null) continue;
-    if (isKnown(w)) {
+    if (isKnown(w) && content.words[w.wordId].prompt !== null) {
       const c = w.produce;
       if (!c || c.reps === 0 || c.due.getTime() < nextDayStart(now)) cands.push({ wordId: w.wordId, card: 'produce', r: c && c.reps ? recall(c, now) : 0.5 });
     } else if (w.recognise && w.recognise.reps > 0 && w.recognise.due.getTime() < nextDayStart(now)) {

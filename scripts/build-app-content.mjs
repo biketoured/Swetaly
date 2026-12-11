@@ -14,6 +14,7 @@ import { mkdirSync, writeFileSync, renameSync } from 'node:fs';
 import { loadContent, ContentError, tokenize, linkLine, conjugate, normalise } from './lib/content.mjs';
 import { makeCompiler, sv } from './lib/compile.mjs';
 import { buildGrammar, exercisePoints } from './lib/drills.mjs';
+import { wordPrompt } from './lib/prompts.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const args = process.argv.slice(2);
@@ -81,9 +82,11 @@ function build() {
     for (const [tense, forms] of Object.entries(tables)) forms.forEach((f, p) => {
       for (const t of tokenize(f)) (formInfo[t] ??= []).push({ tense, person: p });
     });
+    const prompt = wordPrompt(w, sv(w), m => warnings.push(m));
     words[w.id] = {
       id: w.id, it: w.it, sv: sv(w), pos: w.pos ?? null, gender: w.gender ?? null,
       forms: w.forms,
+      ...(prompt === sv(w) ? {} : { prompt }),
       notes: (w.notes ?? []).map(n => ({ id: n.id, title: sv(n.title), text: sv(n) })),
       tables: Object.keys(tables).length ? tables : null,
       formInfo: Object.keys(formInfo).length ? formInfo : null,

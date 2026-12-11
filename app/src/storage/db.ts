@@ -16,6 +16,8 @@ const KEEP_SNAPSHOTS = 5;
 export interface Store {
   append(e: NewEvent, ts?: number): Promise<AppEvent>;
   appendMany(es: NewEvent[], ts?: number): Promise<AppEvent[]>;
+  /** Writes stamped events, all or nothing. Safe to repeat: the same id is the same event. */
+  save(events: AppEvent[]): Promise<void>;
   all(): Promise<AppEvent[]>;
   get<T>(key: string): Promise<T | undefined>;
   set(key: string, value: unknown): Promise<void>;
@@ -24,7 +26,7 @@ export interface Store {
   readonly persistent: boolean;
 }
 
-function stamp(e: NewEvent, ts: number): AppEvent {
+export function stamp(e: NewEvent, ts: number): AppEvent {
   return { ...e, id: newId(ts), ts } as AppEvent;
 }
 
@@ -57,6 +59,10 @@ export async function openStore(name = DB_NAME): Promise<Store> {
       await Promise.all([...out.map(ev => tx.store.put(ev)), tx.done]);   // all or nothing
       return out;
     },
+    async save(es) {
+      const tx = db.transaction('events', 'readwrite');
+      await Promise.all([...es.map(ev => tx.store.put(ev)), tx.done]);
+    },
     async all() { return (await db.getAllFromIndex('events', 'ts')) as AppEvent[]; },
     async get<T>(key: string) { return (await db.get('kv', key)) as T | undefined; },
     async set(key, value) { await db.put('kv', value, key); },
@@ -78,6 +84,7 @@ export function memoryStore(): Store {
     persistent: false,
     async append(e, ts = Date.now()) { const ev = stamp(e, ts); events.set(ev.id, ev); return ev; },
     async appendMany(es, ts = Date.now()) { const out = es.map(e => stamp(e, ts)); out.forEach(ev => events.set(ev.id, ev)); return out; },
+    async save(es) { es.forEach(ev => events.set(ev.id, ev)); },
     async all() { return [...events.values()].sort((a, b) => a.ts - b.ts); },
     async get<T>(key: string) { return kv.get(key) as T | undefined; },
     async set(key, value) { kv.set(key, value); },

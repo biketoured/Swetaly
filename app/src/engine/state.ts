@@ -24,6 +24,8 @@ export interface WordState {
   metAt: number | null;
   /** added from the hidden words with "Lägg till fler ord" (null = met in a lesson, or not met) */
   addedAt: number | null;
+  /** last time it was asked in the writing dojo, and whether that answer was wrong */
+  written: { ts: number; missed: boolean } | null;
 }
 
 export interface LessonState {
@@ -46,7 +48,7 @@ export interface LearnerState {
 }
 
 const emptyWord = (wordId: string): WordState => ({
-  wordId, recognise: null, produce: null, knownTag: false, produceCheckedOk: false, note: null, metAt: null, addedAt: null,
+  wordId, recognise: null, produce: null, knownTag: false, produceCheckedOk: false, note: null, metAt: null, addedAt: null, written: null,
 });
 
 export function replay(events: AppEvent[], content: Content | null = null): LearnerState {
@@ -82,6 +84,7 @@ export function replay(events: AppEvent[], content: Content | null = null): Lear
         const key: CardKind = e.card;
         w[key] = review(w[key] ?? newCard(e.ts), e.ts, rating);
         if (key === 'produce' && e.source === 'auto' && rating >= 3) w.produceCheckedOk = true;
+        if (key === 'produce' && e.where === 'dojo') w.written = { ts: e.ts, missed: rating === 1 };
         break;
       }
       case 'dont-know': {
@@ -91,6 +94,7 @@ export function replay(events: AppEvent[], content: Content | null = null): Lear
         // Neutral: the memory estimate is unchanged, but the word is due again at the start of the next
         // learning day (decided 2026-12-05: "always due again within the next 1–3 days").
         const soon = nextDayStart(e.ts) + (CONFIG.dontKnowDueDays - 1) * 864e5;
+        if (e.card === 'produce' && e.where === 'dojo') w.written = { ts: e.ts, missed: false };
         const c = w[e.card] ?? newCard(e.ts);
         w[e.card] = { ...c, due: new Date(soon) };
         break;

@@ -22,6 +22,11 @@ export const CONFIG = {
    *   perLesson   grammar questions in a regular lesson (taken from the lesson's max of 5 reviews) and in an E lesson
    */
   grammar: { pool: 4, good: 0.85, hard: 0.7, minDrills: 6, perLesson: { core: 2, filler: 6 } },
+  /**
+   * The writing dojo (production, Swedish → Italian; Edvard, 2026-12-11: at most 15 words a day). A word enters when
+   * its recognition stability reaches `fromStability` days (the review's proposal): normally after two right reviews.
+   */
+  writeDojo: { perDay: 15, fromStability: 10 },
   /** Pass mark: share right at the first try on checked exercises (Edvard, 2026-12-10). */
   passMark: 0.6,
   /** A wrong exercise or an "Igen" word comes back at most once more in the same lesson. */

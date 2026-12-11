@@ -409,3 +409,58 @@ test('a regular lesson asks two grammar questions from earlier lessons', async (
   expect(n).toBe(2);
   expect((await store.all()).filter(e => e.type === 'grammar')).toMatchObject([{ where: 'review', lessonId: 'L009' }, { where: 'review', lessonId: 'L009' }]);
 });
+
+// ---------- fixes before the test weekend (2026-12-11) ----------
+/** Recognised right three times over two weeks, so it has reached the writing dojo. */
+const recognised = async (store: Store, wordId: string) => {
+  for (const d of [15, 13, 1]) await store.append({ type: 'answer', wordId, card: 'recognise', rating: 3, source: 'self', where: 'dojo' }, Date.now() - d * 864e5);
+};
+
+test('the writing dojo: the Swedish never shows the answer; a wrong word comes back until it is right', async () => {
+  const store = memoryStore();
+  await recognised(store, 'w-basta');
+  await start(store);
+  await click(byName(/Öppna skrivdojon/)!);
+  expect(document.querySelector('.prompt')!.textContent).toBe('nog!, det räcker!');
+  const type = async (text: string) => {
+    fireEvent.change(screen.getByLabelText('Ditt svar'), { target: { value: text } });
+    await click(byName(/^Kontrollera$/)!);
+  };
+  await type('xyzq');
+  await click(byName(/^Fortsätt$/)!);
+  expect(document.querySelector('.prompt')!.textContent).toBe('nog!, det räcker!');
+  await type('basta');
+  await click(byName(/^Fortsätt$/)!);
+  expect(screen.getByText(/Du har skrivit 1 ord i dag/)).toBeTruthy();
+  expect((await store.all()).filter(e => e.type === 'answer' && e.card === 'produce')).toMatchObject([{ rating: 1, where: 'dojo' }, { rating: 3, where: 'dojo' }]);
+});
+
+test('an answer that cannot be saved: a warning on screen, the lesson goes on, and it is saved later, once', async () => {
+  const real = memoryStore();
+  await recognised(real, 'w-basta');
+  let broken = true;
+  const store: Store = { ...real, save: async es => { if (broken) throw new Error('disk full'); await real.save(es); } };
+  const quiet = vi.spyOn(console, 'warn').mockImplementation(() => {});
+  await start(store, '#/write');
+  expect(screen.queryByRole('alert')).toBeNull();
+  fireEvent.change(screen.getByLabelText('Ditt svar'), { target: { value: 'basta' } });
+  await click(byName(/^Kontrollera$/)!);
+  expect(screen.getByRole('alert').textContent).toMatch(/inte sparade än \(1\)/);
+  expect((await real.all()).length).toBe(3);
+  await click(byName(/^Fortsätt$/)!);                                              // the app still works
+  expect(screen.getByText(/Du har skrivit 1 ord i dag/)).toBeTruthy();
+  await click(byName(/^Försök igen$/)!);
+  expect(screen.getByRole('alert')).toBeTruthy();                                  // still broken, still warned
+  broken = false;
+  await click(byName(/^Försök igen$/)!);
+  expect(screen.queryByRole('alert')).toBeNull();
+  expect((await real.all()).filter(e => e.type === 'answer' && e.card === 'produce').length).toBe(1);
+  quiet.mockRestore();
+});
+
+test('a lesson has no read-all button; each line has its own', async () => {
+  await start(memoryStore(), '#/lesson/L001');
+  await click(byName(/^Börja$/)!);
+  expect(byName(/Läs upp hela/)).toBeUndefined();
+  expect(document.querySelectorAll('.line .play').length).toBe(content.lessons[0].chapters[0].lines.filter(l => l.it).length);
+});

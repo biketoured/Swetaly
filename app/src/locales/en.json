@@ -28,6 +28,8 @@
     "allDone": "You have passed every lesson there is right now. More are coming.",
     "dojo": "Open the dojo: words are waiting for review",
     "dojoCount": "Open the dojo: {{n}} words to review",
+    "write": "Open the writing dojo",
+    "writeCount": "Open the writing dojo: {{n}} words to write",
     "grammar": "Open the grammar dojo",
     "grammarCount": "Open the grammar dojo: {{n}} to review"
   },
@@ -45,8 +47,6 @@
     "draft": "Draft: the Italian has not been checked by a native speaker yet.",
     "practice": "You have already passed this lesson. This is practice: your answers don't change your reviews.",
     "grammar": "Grammar",
-    "readAll": "Read it all aloud",
-    "stop": "Stop",
     "tapHint": "Tap a word to see what it means. \"sv\" shows the line in Swedish.",
     "showSv": "Show Swedish",
     "goodToKnow": "Good to know",
@@ -127,6 +127,17 @@
     "moreHelp": "Adds one random word from the lessons you have done: words that look like Swedish and words that only appeared in the story. {{n}} left.",
     "moreBlocked": "Review first: {{due}} words are due within {{days}} days. You can add more when {{limit}} or fewer are left.",
     "moreEmpty": "No more words to add right now. The next lesson brings more."
+  },
+  "writeDojo": {
+    "name": "Writing dojo",
+    "nothingDue": "No words to write right now. Words come here once you recognise them well.",
+    "finished": "Done for now! You have written {{n}} words today.",
+    "full": "Done for today! You have written today's {{n}} words."
+  },
+  "save": {
+    "failed": "Your latest answers aren't saved yet ({{n}}). Don't close the app.",
+    "retry": "Try again",
+    "memoryOnly": "The phone won't let the app save. What you do now is lost when you close it."
   },
   "grammarDojo": {
     "name": "Grammar dojo",

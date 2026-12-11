@@ -93,5 +93,7 @@ lesson ──exercises──▶ exercise ──(derived: links)──▶ word(s)
 - The app blanks 2 or 3 persons at random each time (Edvard). Each typed blank is one FSRS answer on the verb's production card (Edvard chose this over one answer per grid). For the 60% pass mark the grid is one exercise, right only if every blank is right (Claude's choice, for review).
 - A `then:` follow-up sentence (as in the archived L001 example) is not shown yet; the build warns.
 
+**P9. A word may carry `prompt:`.** Done 2026-12-11. It is the Swedish the learner sees when they must write the word. Without it the build cuts the Italian answer out of `sv` by itself, and warns if it can't. `prompt: false` = never asked (*il*, *ah*).
+
 ## What the app reads
 Only `app/public/content.json` (schema 1), described in `app/src/content/types.ts`. A field added to the JSON must be added to that file too; the type check catches a mismatch. Old progress keeps working when content changes, because it's keyed by IDs. An answer for a removed word stays in the log and is ignored.

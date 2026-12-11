@@ -28,6 +28,8 @@
     "allDone": "Du har klarat alla lektioner som finns just nu. Nya kommer.",
     "dojo": "Öppna dojon: ord väntar på repetition",
     "dojoCount": "Öppna dojon: {{n}} ord att repetera",
+    "write": "Öppna skrivdojon",
+    "writeCount": "Öppna skrivdojon: {{n}} ord att skriva",
     "grammar": "Öppna grammatikdojon",
     "grammarCount": "Öppna grammatikdojon: {{n}} att repetera"
   },
@@ -45,8 +47,6 @@
     "draft": "Utkast: italienskan är inte granskad av en infödd talare än.",
     "practice": "Du har redan klarat den här lektionen. Det här är övning: svaren påverkar inte dina repetitioner.",
     "grammar": "Grammatik",
-    "readAll": "Läs upp hela",
-    "stop": "Stoppa",
     "tapHint": "Tryck på ett ord för att se vad det betyder. \"sv\" visar repliken på svenska.",
     "showSv": "Visa svenska",
     "goodToKnow": "Bra att veta",
@@ -127,6 +127,17 @@
     "moreHelp": "Lägger till ett slumpat ord från lektionerna du har gjort: ord som liknar svenskan och ord som bara förekom i berättelsen. {{n}} kvar.",
     "moreBlocked": "Repetera först: {{due}} ord ska repeteras inom {{days}} dagar. Du kan lägga till fler när högst {{limit}} är kvar.",
     "moreEmpty": "Inga fler ord att lägga till just nu. Nästa lektion ger fler."
+  },
+  "writeDojo": {
+    "name": "Skrivdojo",
+    "nothingDue": "Inga ord att skriva just nu. Orden kommer hit när du känner igen dem väl.",
+    "finished": "Klart för nu! Du har skrivit {{n}} ord i dag.",
+    "full": "Klart för i dag! Du har skrivit dagens {{n}} ord."
+  },
+  "save": {
+    "failed": "Dina senaste svar är inte sparade än ({{n}}). Stäng inte appen.",
+    "retry": "Försök igen",
+    "memoryOnly": "Telefonen låter inte appen spara. Det du gör nu försvinner när du stänger den."
   },
   "grammarDojo": {
     "name": "Grammatikdojo",

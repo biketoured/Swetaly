@@ -104,6 +104,8 @@ export interface Word {
   id: string;
   it: string;
   sv: string;
+  /** what to show when the learner must write the word (the meaning without the answer); absent = sv, null = never asked */
+  prompt?: string | null;
   pos: string | null;
   gender: string | null;
   forms: string[];
