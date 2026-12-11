@@ -2,6 +2,10 @@
 // Works without any voice installed: say() then does nothing and calls onEnd, so the app never blocks on audio.
 let voice: SpeechSynthesisVoice | null = null;
 let rate = 1;
+let muted = false;
+
+/** Silences all speech (the design page, where many screens are mounted at once). */
+export function setSpeechMuted(m: boolean): void { muted = m; if (m) stopSpeech(); }
 
 function pickVoice(): void {
   if (typeof speechSynthesis === 'undefined') return;
@@ -14,7 +18,7 @@ export function italianVoiceName(): string | null { return voice?.name ?? null; 
 export function speechAvailable(): boolean { return typeof speechSynthesis !== 'undefined'; }
 
 export function say(text: string, opts: { slow?: boolean; onEnd?: () => void } = {}): void {
-  if (typeof speechSynthesis === 'undefined' || !text) { opts.onEnd?.(); return; }
+  if (typeof speechSynthesis === 'undefined' || !text || muted) { opts.onEnd?.(); return; }
   speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(text);
   u.lang = 'it-IT';

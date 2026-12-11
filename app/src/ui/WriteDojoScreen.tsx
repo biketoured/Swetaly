@@ -8,6 +8,7 @@ import { useApp } from './AppContext';
 import { ProduceCard } from './ProduceCard';
 import { TopBar } from './parts';
 import { stopSpeech } from './speech';
+import { scrollTop } from './designMode';
 
 export function WriteDojoScreen({ onBack }: { onBack: () => void }) {
   const { t } = useTranslation();
@@ -20,7 +21,7 @@ export function WriteDojoScreen({ onBack }: { onBack: () => void }) {
     stopSpeech();
     setWordId(queue.find(id => id !== wordId) ?? queue[0] ?? null);
     setTurn(x => x + 1);
-    window.scrollTo?.(0, 0);
+    scrollTop();
   };
   const full = today >= CONFIG.writeDojo.perDay;
   return (

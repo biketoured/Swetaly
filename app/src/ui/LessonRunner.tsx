@@ -20,6 +20,7 @@ import { DrillView } from './DrillView';
 import { ProduceCard } from './ProduceCard';
 import { TapBar, type Tapped } from './TapBar';
 import { say, stopSpeech } from './speech';
+import { scrollTop } from './designMode';
 
 type Step =
   | { k: 'scene'; seg: number }
@@ -77,7 +78,8 @@ export function lessonMinutes(L: Lesson): number {
 
 interface Scored { exerciseId: string; attempt: number; grade: FbGrade; ids: string[] }
 
-export function LessonRunner({ lesson: L, onLeave, onRetry }: { lesson: Lesson; onLeave: () => void; onRetry: () => void }) {
+/** `startAt` (design page only): open at the first step of a kind, e.g. "chapter", "grammar", "vocab", "dessert", "ex-choice". */
+export function LessonRunner({ lesson: L, onLeave, onRetry, startAt }: { lesson: Lesson; onLeave: () => void; onRetry: () => void; startAt?: string }) {
   const { t } = useTranslation();
   const { content, state, log, now } = useApp();
   const practice = useMemo(() => state.lessons.get(L.id)?.passed ?? false, [L.id]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -86,7 +88,7 @@ export function LessonRunner({ lesson: L, onLeave, onRetry }: { lesson: Lesson; 
     const mix = lessonMix(L, content, state, now());
     return buildSteps(L, mix.words, mix.drills);
   });
-  const [pos, setPos] = useState(0);
+  const [pos, setPos] = useState(() => startAt ? Math.max(0, steps.findIndex(s => s.k === startAt || (s.k === 'ex' && 'ex-' + s.e.type === startAt))) : 0);
   const [viewKey, setViewKey] = useState(0);
   const [tapped, setTapped] = useState<Tapped | null>(null);
   const scored = useRef<Scored[]>([]);
@@ -95,7 +97,7 @@ export function LessonRunner({ lesson: L, onLeave, onRetry }: { lesson: Lesson; 
   const knownForms = useMemo(() => new Set(content.forms), [content]);
 
   const step = steps[pos];
-  const next = () => { stopSpeech(); setTapped(null); setPos(p => Math.min(p + 1, steps.length - 1)); setViewKey(k => k + 1); window.scrollTo?.(0, 0); };
+  const next = () => { stopSpeech(); setTapped(null); setPos(p => Math.min(p + 1, steps.length - 1)); setViewKey(k => k + 1); scrollTop(); };
   const requeue = (s: Step & { attempt: number }) => {
     if (s.attempt >= CONFIG.maxAttempts) return;
     setSteps(prev => {
