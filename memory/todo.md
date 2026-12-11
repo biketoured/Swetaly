@@ -25,7 +25,7 @@ Format: `- [ ] (date added) task — context`. When finished: `- [x] (date added
 
 ## Decisions needed (Edvard)
 - [ ] (2026-12-10) **Answer the rest of the direction review:** B1–B4, D1–D4, D6, F1, F3, in proposals/direction-review-2026-12-10.md. Edvard answers "at a later time".
-- [ ] (2026-12-10) **L015 date clash:** L014 is mid-May + "tra due settimane" = about 30 May for Gotland, but the Festa della Repubblica dinner is 2 June and the trip is L017. Edvard decides.
+- [x] (done 2026-12-11: L014 now "Slutet av maj", q2) (2026-12-10) **L015 date clash:** L014 is mid-May + "tra due settimane" = about 30 May for Gotland, but the Festa della Repubblica dinner is 2 June and the trip is L017. Edvard decides.
 - [ ] (2026-12-08; LATER, not now) **Per-note buttons** (Edvard): under each grammar/info note: "Jag förstår redan" (never shown again), "Det här är nyttigt" (shown again at the next occurrence), "Jag kommer att glömma det" (no cooldown). Edvard: implement later, it risks path dependency and complexity now. Needs: note ids stable across lessons (they are), a per-note state in the event log.
 - [ ] (2026-12-08) **Rewrite grammar and info notes in Edvard's style** (L003 done 2026-12-08 as the model): more pedagogical, relatable for Swedes, comparisons with other languages, a title per note. Ask Edvard whether to do L001, L002, L005–L009 the same way.
 - [x] (2026-12-08, done 2026-12-08) **Renumber lessons** (Edvard): number = place in the course; core L, fillers E (E004, E007 … E097); original pattern, slot 100 core. Mapping and what was (not) changed: docs/renumbering-2026-12-08.md.
@@ -281,4 +281,5 @@ Format: `- [ ] (date added) task — context`. When finished: `- [x] (date added
 - [x] (2026-12-10, done 2026-12-10) **Merge app-v1 into main** (Edvard asked).
 - [ ] (2026-12-10) **npm audit: 4 moderate, build tools only** (glob, minimatch under vite-plugin-pwa → workbox-build). Not in the shipped app. The only offered fix downgrades vite-plugin-pwa to 1.1.0 (breaking). Re-check when workbox-build moves past glob ^11.
 - [ ] (LATER) Simulated learner over months (Edvard: later).
-- [ ] (2026-12-10) **L015 step 4:** six questions in content/drafts/L015.md §5 wait for Edvard (q2 covers the date clash). Unchecked facts: Swedish "student" from Latin (SAOB).
+- [x] (done 2026-12-11: all six answered, applied in step 5) (2026-12-10) **L015 step 4:** six questions in content/drafts/L015.md §5.
+- [ ] (2026-12-11) **L015 step 6:** Edvard reads the refined draft (content/drafts/L015.md, build/pages/L015.html) and gives feedback in §6; then done. Unchecked facts: Swedish "student" from Latin (SAOB); the 1946 Naples/Trento results are from Il Post only.

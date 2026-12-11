@@ -16,7 +16,7 @@ theme:
   sv: "Una pecora con la bandiera!"
   en: ""
 scene:
-  sv: "Mitten av maj. Studenthuset på Campus Valla i Linköping är fullt av studenter som pluggar inför tentorna."
+  sv: "Slutet av maj. Studenthuset på Campus Valla i Linköping är fullt av studenter som pluggar inför tentorna."
   en: ""
 grammar: [g-are-sg]
 specials: []

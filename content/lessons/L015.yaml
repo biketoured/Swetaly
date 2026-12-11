@@ -22,11 +22,11 @@ grammar: []
 specials: []
 pronunciation: []
 
-new_words:     # 15 items (cap 15). Edvard's: festeggiare, incontrare, amare, ci vediamo, ogni (anno), vecchio, città, davvero, vuole, (con) te;
-               # letter words: caro, lettera; needed by his scenes: noi, giugno, fratello
-  [w-festeggiare, w-amare, w-incontrare, w-ci-vediamo, w-ogni, w-caro, w-lettera, w-noi, w-giugno, w-fratello, w-citta, w-vecchio, w-volere, w-te, w-davvero]
+new_words:     # 15 items (cap 15). Edvard's: festeggiare, conoscere (was incontrare, q3), amare, ci vediamo, ogni (anno), vecchio, città, davvero, vuole, (con) te;
+               # re (q5: drilled, lettera became a side word); needed by his scenes: caro, noi, giugno, fratello
+  [w-festeggiare, w-amare, w-conoscere, w-ci-vediamo, w-ogni, w-caro, w-re, w-noi, w-giugno, w-fratello, w-citta, w-vecchio, w-volere, w-te, w-davvero]
 known_words: [w-festa, w-natura, w-repubblica, w-studente, w-film]   # fest, natur, republik, student, film
-side_words: [w-re, w-abbraccio, w-canederli, w-sfogliatella]          # re: Edvard (option A); the dishes: Edvard
+side_words: [w-lettera, w-addio, w-abbraccio, w-canederli, w-sfogliatella]   # lettera: q5; addio: Edvard 2026-12-11; the dishes: Edvard
 names: [Alice, Luca, Marta, Felix, Linköping, Gotland, Visby, Svezia, Napoli, Trento, Knödel]
 
 chapters:
@@ -34,7 +34,7 @@ chapters:
     title: {sv: "Brevet", en: ""}
     et: 110
     lines:
-      - {id: L015-c1-01, action: {sv: "Alice sätter sig på sängen och öppnar kuvertet. Papperet är fullskrivet för hand, med blått bläck.", en: ""}}
+      - {id: L015-c1-01, action: {sv: "Alice sätter sig på sängen och öppnar kuvertet. Papperet är finskrivet för hand, med blått bläck.", en: ""}}
       - {id: L015-c1-02, who: alice, it: "Una lettera? Per me?",                      sv: "Ett brev? Till mig?"}
       - {id: L015-c1-03, action: {sv: "Hon vecklar ut det och börjar läsa.", en: ""}}   # no sender yet: the signature ends the riddle (story editor)
       - {id: L015-c1-04, who: brevet, it: "Ciao, cara Alice! Come stai?",              sv: "Hej, kära Alice! Hur mår du?"}   # Edvard's opening
@@ -42,7 +42,7 @@ chapters:
       - {id: L015-c1-08, who: brevet, it: "Noi amiamo la Svezia!",                      sv: "Vi älskar Sverige!"}
       - {id: L015-c1-09, who: brevet, it: "È bello avere un'amica come te.",           sv: "Det är fint att ha en vän som du."}   # for Edvard's "Ti apprezziamo come una amica" (§5)
       - {id: L015-c1-10, who: brevet, it: "Il due giugno festeggiamo la Repubblica.",  sv: "Den andra juni firar vi republiken."}
-      - {id: L015-c1-11, who: brevet, it: "1946: ciao, re! E ciao, Repubblica!",       sv: "1946: hej då, kungen! Och hej, republiken!"}   # ciao = bye and hi
+      - {id: L015-c1-11, who: brevet, it: "1946: addio, re! E ciao, Repubblica!",      sv: "1946: farväl, kungen! Och hej, republiken!"}   # addio: Edvard 2026-12-11 (ciao read as hi)
       - {id: L015-c1-12, who: brevet, it: "Mangiamo, parliamo e guardiamo un film.",   sv: "Vi äter, pratar och tittar på en film."}
       - {id: L015-c1-13, who: brevet, it: "Vuoi festeggiare con me e Luca?",           sv: "Vill du fira med mig och Luca?"}
       - {id: L015-c1-14, who: brevet, it: "Ci vediamo il due giugno!",                 sv: "Vi ses den andra juni!"}
@@ -52,7 +52,7 @@ chapters:
     shows_notes: [n-noi-amo]
 
   - id: L015-c2
-    title: {sv: "Ciao, re!", en: ""}
+    title: {sv: "Addio, re!", en: ""}
     et: 130
     lines:
       - {id: L015-c2-01, action: {sv: "Den 2 juni, i Martas korridorskök. Över spisen hänger en girlang i grönt, vitt och rött. Felix sitter redan vid bordet. Luca lyfter på locket till en stor gryta.", en: ""}}
@@ -61,26 +61,30 @@ chapters:
       - {id: L015-c2-04, who: alice, it: "È tedesco?",                                sv: "Är det tyskt?"}   # Edvard
       - {id: L015-c2-05, who: felix, it: "Sì, io sono tedesco!",                      sv: "Ja, jag är tysk!"}   # callback to L012-c1-17
       - {id: L015-c2-06, action: {sv: "Alla skrattar. Luca förklarar: canederli är knödel på italienska. Hans hörn av Alperna hörde till Österrike-Ungern till slutet av första världskriget. Sedan blev det en del av Italien.", en: ""}}
-      - {id: L015-c2-07, who: luca,  it: "Ogni anno festeggiamo: ciao, re!",          sv: "Varje år firar vi: hej då, kungen!"}   # Luca: Trento voted 85% for the republic, Naples 79% for the king
+      - {id: L015-c2-07, who: luca,  it: "Ogni anno festeggiamo: addio, re!",         sv: "Varje år firar vi: farväl, kungen!"}   # Luca: Trento voted 85% for the republic, Naples 79% for the king (Il Post)
       - {id: L015-c2-08, who: alice, it: "E noi, il sei giugno, festeggiamo… un re!", sv: "Och vi, den sjätte juni, firar… en kung!"}   # not "vecchio": Gustav Vasa was about 27 in 1523 (devil's advocate)
       - {id: L015-c2-09, who: marta, it: "Un re? Davvero?",                           sv: "En kung? På riktigt?"}
       - {id: L015-c2-10, action: {sv: "Alice berättar om Gustav Vasa, som valdes till kung den 6 juni 1523. Italienarna firar att de blev av med sin kung. Svenskarna firar att de fick en.", en: ""}}
-      - {id: L015-c2-11, who: luca,  it: "E il re… ama le pecore?",                   sv: "Och kungen… älskar han får?"}
-      - {id: L015-c2-12, action: {sv: "Ingen vet. Marta dukar fram kaffe och spröda bakverk, formade som snäckor.", en: ""}}
-      - {id: L015-c2-13, who: marta, it: "Un caffè e una sfogliatella di Napoli!",    sv: "En kaffe och en sfogliatella från Neapel!"}
+      - {id: L015-c2-11, who: marta, it: "Anche Napoli ama il re!",                   sv: "Neapel älskar också kungen!"}   # q4 (Edvard: the petty argument, 2026-12-11)
+      - {id: L015-c2-29, who: luca,  it: "Napoli, sì. Trento, no!",                   sv: "Neapel, ja. Trento, nej!"}
+      - {id: L015-c2-30, action: {sv: "1946 röstade Neapel för kungen och Trento för republiken. Det är inte första gången Marta och Luca bråkar om det. Marta dukar fram kaffe och spröda bakverk, formade som snäckor.", en: ""}}
+      - {id: L015-c2-13, who: marta, it: "Un caffè e una sfogliatella di Napoli…",    sv: "En kaffe och en sfogliatella från Neapel…"}
+      - {id: L015-c2-31, who: marta, it: "…ma non per Trento!",                       sv: "…men inte till Trento!"}
+      - {id: L015-c2-32, who: luca,  it: "Ah… anche Trento ama il re!",               sv: "Åh… Trento älskar också kungen!"}
+      - {id: L015-c2-12, action: {sv: "Alla skrattar. Luca får sin sfogliatella.", en: ""}}
       - {id: L015-c2-14, who: alice, it: "Poi festeggiamo mio fratello: è studente!", sv: "Sedan firar vi min lillebror: han är student!"}   # "tar studenten" gave the wrong meaning and killed the joke (five reviewers)
       - {id: L015-c2-15, who: luca,  it: "Anche io sono studente! Dov'è la mia festa?", sv: "Jag är också student! Var är min fest?"}
       - {id: L015-c2-16, action: {sv: "Alice skrattar och visar en bild på vita mössor och ett lastbilsflak fullt av björkris.", en: ""}}
-      - {id: L015-c2-17, who: marta, it: "Ah! Vorrei incontrare tuo fratello!",       sv: "Åh! Jag skulle vilja träffa din bror!"}
-      - {id: L015-c2-18, who: luca,  it: "E io vorrei incontrare le pecore!",         sv: "Och jag skulle vilja träffa fåren!"}
+      - {id: L015-c2-17, who: marta, it: "Ah! Vorrei conoscere tuo fratello!",        sv: "Åh! Jag skulle vilja träffa din bror!"}   # conoscere: meet for the first time (q3)
+      - {id: L015-c2-18, who: luca,  it: "E io vorrei conoscere le pecore!",          sv: "Och jag skulle vilja träffa fåren!"}
       - {id: L015-c2-20, who: marta, it: "Alice, tra una settimana andiamo a Gotland!", sv: "Alice, om en vecka åker vi till Gotland!"}   # Edvard
       - {id: L015-c2-21, who: marta, it: "Luca vuole parlare un po' con le pecore svedesi.", sv: "Luca vill prata lite med de svenska fåren."}   # Edvard
       - {id: L015-c2-22, who: marta, it: "E io vorrei vedere la città vecchia di Visby…", sv: "Och jag skulle vilja se Visbys gamla stad…"}   # Edvard; la città vecchia = gamla stan (teacher)
       - {id: L015-c2-23, who: marta, it: "…e la natura di Gotland. Vieni con noi?",   sv: "…och Gotlands natur. Följer du med oss?"}   # Edvard (Vorresti andare anche tu?)
       - {id: L015-c2-25, who: alice, it: "Con piacere! Vorrei davvero viaggiare con te e Luca!", sv: "Gärna! Jag skulle verkligen vilja resa med dig och Luca!"}   # Edvard (Sarebbe un piacere! … andare con te e Luca)
       - {id: L015-c2-28, who: felix, it: "E io?!",                                    sv: "Och jag då?!"}
-      - {id: L015-c2-26, action: {sv: "Alice skrattar och håller upp telefonen: fyra färjebiljetter till Visby. Det var ju hon som bokade dem. Luca höjer kaffekoppen.", en: ""}}   # ties to L014 (seven reviewers)
-      - {id: L015-c2-27, who: luca,  it: "Ciao, re! E ciao, pecore!",                 sv: "Hej då, kungen! Och hej, fåren!"}
+      - {id: L015-c2-26, action: {sv: "Alice skrattar och håller upp telefonen: fyra färjebiljetter till Visby. Det var ju hon som bokade dem. Luca har ätit upp sin sfogliatella. Han höjer kaffekoppen.", en: ""}}   # ties to L014 (seven reviewers)
+      - {id: L015-c2-27, who: luca,  it: "Addio, re! E ciao, pecore!",                sv: "Farväl, kungen! Och hej, fåren!"}   # addio (Edvard); the republican again after the pastry
 
 exercises:
   - id: L015-e01
@@ -158,10 +162,11 @@ exercises:
     type: translate
     et: 25
     sv: "Jag skulle vilja träffa din bror."
-    it: "Vorrei incontrare tuo fratello."
-    accept: ["Io vorrei incontrare tuo fratello."]
+    it: "Vorrei conoscere tuo fratello."
+    accept: ["Io vorrei conoscere tuo fratello."]
     common_errors:
-      - {it: "Vorrei incontrare il tuo fratello.", result: hard, feedback: {sv: "Ingen artikel här: *mio fratello*, *tuo fratello*. Så är det med familjen, precis som *mio nonno*.", en: ""}}
+      - {it: "Vorrei incontrare tuo fratello.", feedback: {sv: "*Incontrare* = stöta på, träffas igen. Första gången man träffar någon: *conoscere*.", en: ""}}
+      - {it: "Vorrei conoscere il tuo fratello.", result: hard, feedback: {sv: "Ingen artikel här: *mio fratello*, *tuo fratello*. Så är det med familjen, precis som *mio nonno*.", en: ""}}
 
   - id: L015-e08
     after: L015-c2
