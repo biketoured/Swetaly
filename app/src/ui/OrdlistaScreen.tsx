@@ -42,7 +42,7 @@ export function OrdlistaScreen({ go }: { go: (hash: string) => void }) {
             {g.words.map(w => (
               <li key={w.id}>
                 <button type="button" className="wordrow" onClick={() => go(`#/word/${w.id}`)}>
-                  <span lang="it" className="wit">{w.it}</span><span className="wsv"><Rich text={w.sv} /></span>
+                  <span lang="it" className="wit">{w.it}</span><span className="wsv"><Rich text={w.sv} speak={false} /></span>
                 </button>
               </li>
             ))}

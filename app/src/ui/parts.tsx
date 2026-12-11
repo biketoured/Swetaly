@@ -26,11 +26,26 @@ export function PlayButton({ text, slow = false, label }: { text: string; slow?:
  * Swedish text with Italian words marked *…* by the author (Edvard, 2026-12-10): notes, note and grammar titles,
  * word meanings, feedback, hints and desserts. Marked words get lang="it" and the learner's chosen style
  * (Settings: bold + italics, bold + dark green, bold + dark blue). Unmarked text is plain.
+ * Tapping a marked word says it in Italian (Edvard, 2026-12-12: everywhere it is styled, with a dotted underline).
+ * `speak={false}` where the text sits inside something already tappable (an Ordlista row is a button).
  */
-export function Rich({ text }: { text: string | null | undefined }) {
+export function Rich({ text, speak = true }: { text: string | null | undefined; speak?: boolean }) {
   if (!text) return null;
   const parts = text.split(/\*([^*\n]+)\*/);
-  return <>{parts.map((p, i) => i % 2 ? <b key={i} className="itw" lang="it">{p}</b> : p)}</>;
+  return <>{parts.map((p, i) => {
+    if (i % 2 === 0) return p;
+    if (!speak || !sayable(p)) return <b key={i} className="itw" lang="it">{p}</b>;
+    const play = (e: { stopPropagation: () => void }) => { e.stopPropagation(); say(p); };
+    return (
+      <b key={i} className="itw say" lang="it" role="button" tabIndex={0} onClick={play}
+        onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); play(e); } }}>{p}</b>
+    );
+  })}</>;
+}
+
+/** Endings (*-are*, *-o*) and bare elided articles (*l'*, *un'*) are not words to listen to. */
+export function sayable(p: string): boolean {
+  return !/^-|-$/.test(p.trim()) && !/^(l|un|d|dell|dall|nell|sull|all|quell)'$/i.test(p.trim());
 }
 
 function Examples({ ex }: { ex?: { it: string; sv: string }[] }) {

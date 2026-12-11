@@ -526,3 +526,24 @@ test('a note table renders headings, row headings and marked Italian words in ce
   expect(table.querySelector('caption')?.textContent).toMatch(/^Tumregel/);
   r.unmount();
 });
+
+test('tapping a marked Italian word says it; endings and word-list rows are not tappable', async () => {
+  const spoken: string[] = [];
+  vi.stubGlobal('SpeechSynthesisUtterance', class { text: string; lang = ''; rate = 1; voice = null; onend = null; onerror = null; constructor(t: string) { this.text = t; } });
+  vi.stubGlobal('speechSynthesis', { speak: (u: { text: string }) => spoken.push(u.text), cancel: () => {}, getVoices: () => [] });
+  const { Rich, sayable } = await import('./parts');
+  const r = render(<p><Rich text="Verb på *-are*: *mi chiamo*. Före vokal: *l'*. *Spaghetti*!" /></p>);
+  const say = [...r.container.querySelectorAll('b.itw.say')];
+  expect(say.map(b => b.textContent)).toEqual(['mi chiamo', 'Spaghetti']);
+  expect(r.container.querySelectorAll('b.itw').length).toBe(4);
+  fireEvent.click(say[0]);
+  fireEvent.keyDown(say[1], { key: 'Enter' });
+  expect(spoken).toEqual(['mi chiamo', 'Spaghetti']);
+  expect([sayable('-o'), sayable("un'"), sayable("po'"), sayable('è'), sayable('a')]).toEqual([false, false, true, true, true]);
+  r.unmount();
+  // in a word-list row (a button) the meaning's Italian words stay plain, so a tap opens the word page as before
+  const plain = render(<button type="button"><Rich text="också (*anche io*!)" speak={false} /></button>);
+  expect(plain.container.querySelector('.say, [role=button]')).toBeNull();
+  plain.unmount();
+  vi.unstubAllGlobals();
+});
