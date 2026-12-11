@@ -1,5 +1,5 @@
-// One grammar question: a story sentence with one word blanked (the grammar dojo, and lessons). Articles are
-// buttons; verb forms are typed. The Swedish and the person are always shown, so only one answer fits.
+// One grammar question: a story sentence with one word blanked (the grammar dojo, and lessons). Articles and
+// prepositions are buttons; verb forms are typed. The Swedish and the person are always shown, so only one answer fits.
 import { useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { Drill } from '../content/types';
@@ -44,13 +44,13 @@ export function DrillView({ drill: d, where, lessonId, practice = false, onNext,
 
   return (
     <>
-      <div className="kind">{t(d.kind === 'verb' ? 'grammarDojo.verb' : 'grammarDojo.article')}</div>
+      <div className="kind">{t(d.kind === 'verb' ? 'grammarDojo.verb' : d.kind === 'article' ? 'grammarDojo.article' : 'grammarDojo.preposition')}</div>
       <p className="gapline" lang="it">{before}<span className="blank" aria-label={t('ex.gap')} />{after}</p>
       <p className="muted">{d.sv}</p>
       {d.kind === 'verb' && w && (
         <p className="drillverb"><b lang="it">{w.it}</b> · {content.tenses[d.tense!] ?? d.tense} · {content.personsSv[d.person!]}</p>
       )}
-      {d.kind === 'article' ? (
+      {d.kind !== 'verb' ? (
         <>
           {(d.options ?? []).map(o => {
             const isRight = !!res && norm(o) === norm(d.answer), isWrong = !!res && chosen === o && !isRight;

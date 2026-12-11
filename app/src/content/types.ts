@@ -122,13 +122,13 @@ export interface Word {
 export interface VerbExample { it: string[]; sv: string[]; gap: string }
 
 /** A grammar point the lessons teach; drill = null when the dojo can't drill it yet. */
-export interface GrammarInfo { id: string; title: string; taughtIn: string; drill: 'verb' | 'article' | null }
+export interface GrammarInfo { id: string; title: string; taughtIn: string; drill: 'verb' | 'article' | 'preposition' | null }
 
 /** One question in the grammar dojo: a sentence with one word blanked (built by scripts/lib/drills.mjs). */
 export interface Drill {
   id: string;
   point: string;
-  kind: 'verb' | 'article';
+  kind: 'verb' | 'article' | 'preposition';
   /** the lesson that must be passed first */
   lesson: string;
   /** the sentence with ___ */
@@ -137,7 +137,7 @@ export interface Drill {
   /** the whole sentence, shown and read aloud after the answer */
   full: string;
   sv: string;
-  /** kind 'article': the buttons */
+  /** kinds 'article' and 'preposition': the buttons */
   options?: string[];
   /** kind 'verb' */
   word?: string; tense?: string; person?: number;

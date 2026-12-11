@@ -30,7 +30,15 @@ test('a verb drill asks for a form the point covers, and never shows its own ans
     const rest = normalise(d.it).split(/[^\p{L}']+/u);
     assert.ok(!rest.includes(normalise(d.answer)), `${d.id}: "${d.it}" shows "${d.answer}"`);
   }
-  for (const d of data.drills.filter(x => x.kind === 'article')) assert.ok(d.options.includes(d.answer), d.id);
+  for (const d of data.drills.filter(x => x.kind !== 'verb')) assert.ok(d.options.includes(d.answer), d.id);
+});
+
+test('prepositions: story sentences with buttons; set phrases and double answers are left out', () => {
+  const ds = data.drills.filter(d => d.kind === 'preposition');
+  const n = a => new Set(ds.filter(d => d.answer === a).map(d => d.it)).size;
+  assert.ok(n('a') >= 6 && n('di') >= 6 && n('in') >= 1 && n('per') >= 1, ['a', 'di', 'in', 'per'].map(a => a + ' ' + n(a)).join(', '));
+  assert.ok(ds.some(d => d.it === 'Vado ___ Italia!' && d.answer === 'in'));
+  for (const bad of ['favore', 'tutto', 'studiare', 'visitare', '___ me']) assert.ok(!ds.some(d => d.it.includes(bad) && !(bad === 'favore' && d.answer === 'di')), bad);
 });
 
 test('known traps are left out: commands, sei = six, set phrases', () => {
@@ -46,6 +54,8 @@ test('bad covers stop the build with the file named', () => {
   assert.throws(run({ verbs: ['w-essere'], persons: ['jag'] }), /unknown person "jag"/);
   assert.throws(run({ verbs: ['w-essere'], tense: 'futur' }), /unknown tense/);
   assert.throws(run({ articles: ['il'], skip: ['L999-c1-01'] }), /does not exist/);
+  assert.throws(run({ prepositions: ['sul'] }), /not a preposition/);
+  assert.throws(run({ prepositions: ['di'], articles: ['il'] }), /use one/);
   assert.equal(resolveCovers({ id: 'g-x' }, content, data.words, TENSES), null);
 });
 

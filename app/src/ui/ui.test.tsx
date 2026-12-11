@@ -382,6 +382,17 @@ test('the grammar dojo: a whole round with one miss is logged, ends, and comes b
   expect(duePoints(content, s, Date.now() + 864e5)).toContain(first.point);
 });
 
+test('the grammar dojo asks prepositions with four buttons once L012 is passed', async () => {
+  const store = memoryStore();
+  await upTo(store, 'L012');
+  await start(store, '#/grammar');
+  for (let i = 0; i < 40 && !screen.queryByText(/Välj rätt preposition/); i++) { await answerDrill(true); await click(byName(/^Fortsätt$/)!); }
+  expect(openOptions().map(b => b.textContent)).toEqual(['di', 'a', 'in', 'per']);
+  const d = await answerDrill(false);
+  expect(d.kind).toBe('preposition');
+  expect(document.querySelector('.fb.wrong .answer')!.textContent).toContain(d.full);
+});
+
 test('undo in the grammar dojo shows the same question again', async () => {
   const store = memoryStore();
   await upTo(store, 'L008');

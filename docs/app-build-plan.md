@@ -99,7 +99,8 @@
   - **Ledtråd** (C6; `engine/hint.ts`): a button on every typed answer (not the verb grid). Grey letters in the empty field, gone while the learner types. First tap: the first letter of each word; second tap: the first word. An article is never shown. A regular verb form shows its ending.
   - A right answer with a clue is Svårt at best (result `hint`), so it doesn't count towards the 60%, like "almost". In a grammar point's pool it is worth half (`grammar.hinted`).
   - **Old words in a lesson are picked at random** among the due ones (C3).
-  - Tests: 79 app + 38 content-tool.
+  - **Prepositions in the grammar dojo** (P2): 35 questions with the buttons *di, a, in, per*, from L012. Lines where two buttons would be right are skipped in `g-prep-di-a-in.yaml`.
+  - Tests: 80 app + 39 content-tool.
 - **NEXT (not started; each needs Edvard or real content):**
   - test on the phone over USB (Edvard);
   - P1 `tables` for irregular verbs (Lesson Builder, native-checked);

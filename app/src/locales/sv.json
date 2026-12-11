@@ -145,6 +145,7 @@
     "name": "Grammatikdojo",
     "verb": "Skriv rätt form av verbet",
     "article": "Välj rätt artikel",
+    "preposition": "Välj rätt preposition",
     "missed": "Den här regeln kommer tillbaka i morgon, med en annan mening.",
     "rule": "Visa regeln",
     "nothingDue": "Ingen grammatik att repetera just nu.",

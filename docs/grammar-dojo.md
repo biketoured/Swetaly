@@ -4,6 +4,7 @@ Decided by Edvard 2026-12-10 and 2026-12-11; built 2026-12-11 on the branch `gra
 
 The grammar dojo asks about grammar the learner has met, when it is time to repeat it. A question is a sentence from a story with one word missing:
 - **Articles** (*il/la/l'*, *un/una*): pick from buttons.
+- **Prepositions** (*di/a/in/per*): pick from buttons. Opens after L012.
 - **Verbs:** type the form. The Swedish sentence, the infinitive, the tense and the person are shown, so only one answer fits.
 
 It opens from Lektioner ("Öppna grammatikdojon"), and only when something is due.
@@ -26,6 +27,7 @@ The sentences show under the verb tree at once. They become dojo questions when 
 ```yaml
 covers: {verbs: [w-essere], tense: presente, persons: [io, tu, lei]}   # or {conj: are, tense: presente, …}
 covers: {articles: [il, la, "l'"]}
+covers: {prepositions: [di, a, in, per]}
 ```
 The build finds the sentences by itself; nothing is tagged by hand. `skip: [L011-c2-09]` leaves out a line that would be wrong (there, *sei* means six).
 
