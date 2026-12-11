@@ -95,6 +95,8 @@ export function LessonRunner({ lesson: L, onLeave, onRetry, startAt }: { lesson:
   const started = useRef<number | null>(null);
   const finished = useRef(false);
   const knownForms = useMemo(() => new Set(content.forms), [content]);
+  // the words this lesson is about: underlined in the story (Edvard, 2026-12-12); other words can still be tapped
+  const focus = useMemo(() => new Set([...L.newWords, ...L.hiddenWords]), [L]);
 
   const step = steps[pos];
   const next = () => { stopSpeech(); setTapped(null); setPos(p => Math.min(p + 1, steps.length - 1)); setViewKey(k => k + 1); scrollTop(); };
@@ -141,7 +143,7 @@ export function LessonRunner({ lesson: L, onLeave, onRetry, startAt }: { lesson:
       );
       break;
     case 'chapter':
-      body = <ChapterView ch={step.ch} lessonId={L.id} onTap={setTapped} onNext={next} />;
+      body = <ChapterView ch={step.ch} lessonId={L.id} focus={focus} onTap={setTapped} onNext={next} />;
       break;
     case 'grammar':
       body = (
@@ -214,7 +216,7 @@ export function LessonRunner({ lesson: L, onLeave, onRetry, startAt }: { lesson:
     case 'dessert':
       body = (
         <>
-          <h2>{t('lesson.dessert')}</h2>
+          <h2 className="center">{t('lesson.dessert')}</h2>
           <div className="dessert">{L.dessert!.title && <><b><Rich text={L.dessert!.title} /></b><br /></>}<Rich text={L.dessert!.text} /></div>
           <button type="button" className="primary" onClick={next}>{t('common.continue')}</button>
         </>
@@ -236,8 +238,10 @@ export function LessonRunner({ lesson: L, onLeave, onRetry, startAt }: { lesson:
   );
 }
 
-function ChapterView({ ch, lessonId, onTap, onNext }: { ch: Chapter; lessonId: string; onTap: (t: Tapped) => void; onNext: () => void }) {
+function ChapterView({ ch, lessonId, focus, onTap, onNext }: { ch: Chapter; lessonId: string; focus: Set<string>; onTap: (t: Tapped) => void; onNext: () => void }) {
   const { t } = useTranslation();
+  const { content } = useApp();
+  const marked = (g: string) => (content.glossary[g]?.ids ?? []).some(id => focus.has(id));
   const [showSv, setShowSv] = useState<Set<string>>(new Set());
   return (
     <>
@@ -253,7 +257,7 @@ function ChapterView({ ch, lessonId, onTap, onNext }: { ch: Chapter; lessonId: s
           </div>
           <div className="it" lang="it">
             {(l.parts ?? [{ t: l.it! }]).map((p, i) => p.g
-              ? <span key={i} className="w" role="button" tabIndex={0} onClick={() => onTap({ key: p.g!, text: p.t, lessonId })}
+              ? <span key={i} className={marked(p.g) ? 'w' : 'w plain'} role="button" tabIndex={0} onClick={() => onTap({ key: p.g!, text: p.t, lessonId })}
                   onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onTap({ key: p.g!, text: p.t, lessonId }); } }}>{p.t}</span>
               : <span key={i}>{p.t}</span>)}
           </div>

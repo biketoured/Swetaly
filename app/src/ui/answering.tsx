@@ -35,7 +35,7 @@ export function RevealCard({ word, note, onRate, onKnown, attempt = 1 }: {
           <p className="muted">{t('rate.how')}</p>
           <div className="row rate">
             {([1, 2, 3, 4] as Rating[]).map(r => (
-              <button type="button" key={r} onClick={() => onRate(r)}>{t(`rate.r${r}`)}</button>
+              <button type="button" key={r} className={`r${r}`} onClick={() => onRate(r)}>{t(`rate.r${r}`)}</button>
             ))}
           </div>
           {onKnown && <button type="button" className="known" onClick={onKnown}>{t('rate.known')}</button>}
@@ -188,7 +188,7 @@ export function Feedback({ grade, result, label, answer, feedback, children, onN
   useEffect(() => { if (!designMode.on) ref.current?.scrollIntoView?.({ block: 'nearest', behavior: 'smooth' }); }, []);
   const mark = grade === 'ok' ? '✓ ' : grade === 'wrong' ? '✗ ' : '';
   return (
-    <div ref={ref} className={`fb ${grade === 'dont-know' ? '' : grade}${grade === 'ok' && isSlip(result) ? ' slip' : ''}`} role="status">
+    <div ref={ref} className={`fb ${grade === 'dont-know' ? '' : grade}${grade === 'ok' && isSlip(result) ? ' slip' : ''}${grade === 'ok' && (result === 'exact' || result === 'accepted-variant') ? ' exact' : ''}`} role="status">
       <div className="label">{mark}{label}</div>
       {answer && <div className="answer"><span lang="it">{answer}</span> <PlayButton text={answer} /></div>}
       {feedback && <p><Rich text={feedback} /></p>}

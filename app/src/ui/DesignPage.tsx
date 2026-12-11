@@ -42,6 +42,9 @@ export const COLOURS: [string, string, string][] = [
   ['--fb-almost-bg', 'Nästan: bakgrund', 'gula nivån'],
   ['--opt-right-bg', 'Rätt alternativ', 'bakgrund i flerval'],
   ['--opt-wrong-bg', 'Fel alternativ', 'bakgrund i flerval'],
+  ['--rate-again', 'Knapp Igen', 'färg när den trycks'],
+  ['--rate-good', 'Knapp Bra', 'färg när den trycks'],
+  ['--rate-easy', 'Knapp Lätt', 'färg när den trycks'],
   ['--story-sv', 'Svenska i berättelsen', 'översättning och berättartext'],
   ['--it-blue', 'Italienska ord, blå', 'när stilen "blå" är vald'],
 ];

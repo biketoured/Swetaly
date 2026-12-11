@@ -306,8 +306,8 @@ test('feedback has four colour tiers: exact, forgiven slip, almost, wrong', asyn
     const r = render(<Feedback grade={grade} result={result} label="x" onNext={() => {}} />);
     const c = r.container.querySelector('.fb')!.className; r.unmount(); return c;
   };
-  expect(cls('ok', 'exact')).toBe('fb ok');
-  expect(cls('ok', 'accepted-variant')).toBe('fb ok');
+  expect(cls('ok', 'exact')).toBe('fb ok exact');   // exact also gets the green burst (2026-12-12)
+  expect(cls('ok', 'accepted-variant')).toBe('fb ok exact');
   expect(cls('ok', 'typo')).toBe('fb ok slip');
   expect(cls('ok', 'accent-mild')).toBe('fb ok slip');
   expect(cls('almost', 'double')).toBe('fb almost');
@@ -546,4 +546,37 @@ test('tapping a marked Italian word says it; endings and word-list rows are not 
   expect(plain.container.querySelector('.say, [role=button]')).toBeNull();
   plain.unmount();
   vi.unstubAllGlobals();
+});
+
+test('story: only the lesson\'s new, side and known words are underlined; others stay tappable', async () => {
+  const L = content.lessons[0];
+  await start(memoryStore(), `#/lesson/${L.id}`);
+  await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Börja' })); });
+  const focus = new Set([...L.newWords, ...L.hiddenWords]);
+  const words = [...document.querySelectorAll('.it .w')];
+  expect(words.length).toBeGreaterThan(0);
+  const underlined = words.filter(w => !w.classList.contains('plain'));
+  expect(underlined.length).toBeGreaterThan(0);
+  // every underlined word belongs to the lesson's lists, every plain one does not
+  const ids = (w: Element) => {
+    const part = L.chapters.flatMap(c => c.lines).flatMap(l => l.parts ?? []).find(p => p.t === w.textContent && p.g);
+    return content.glossary[part!.g!].ids;
+  };
+  for (const w of underlined) expect(ids(w).some(id => focus.has(id))).toBe(true);
+  for (const w of words.filter(x => x.classList.contains('plain'))) { expect(ids(w).some(id => focus.has(id))).toBe(false); expect(w.getAttribute('role')).toBe('button'); }
+});
+
+test('a completely right answer gets the green burst; a forgiven typo does not; rating buttons carry their colour class', async () => {
+  const { Feedback, RevealCard } = await import('./answering');
+  const r1 = render(<Feedback grade="ok" result="exact" label="Rätt!" onNext={() => {}} />);
+  expect(r1.container.querySelector('.fb.ok.exact')).not.toBeNull();
+  r1.unmount();
+  const r2 = render(<Feedback grade="ok" result="typo" label="Rätt, med ett litet stavfel." onNext={() => {}} />);
+  expect(r2.container.querySelector('.fb.exact')).toBeNull();
+  r2.unmount();
+  const w = Object.values(content.words)[0];
+  const r3 = render(<RevealCard word={w} onRate={() => {}} />);
+  await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Visa' })); });
+  expect([...r3.container.querySelectorAll('.rate button')].map(b => b.className)).toEqual(['r1', 'r2', 'r3', 'r4']);
+  r3.unmount();
 });
