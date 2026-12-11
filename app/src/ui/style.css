@@ -80,6 +80,13 @@ table { border-collapse: collapse; width: 100%; font-size: 1.06rem; } td, th { b
 input[type=text], textarea, select { font: inherit; font-size: 1.25rem; width: 100%; padding: 0.6rem; border: 2px solid var(--stone); border-radius: 10px; background: var(--paper); color: var(--text); }
 select { font-size: 1.06rem; min-height: 48px; margin-top: 0.25rem; }
 textarea { font-size: 1.06rem; min-height: 7rem; }
+/* the clue: grey letters in the empty answer field (C6). #8c887f on white is about 3.5:1: pale, but readable at this size */
+.typed { display: grid; }
+.typed > * { grid-area: 1 / 1; min-width: 0; }
+.clue { font-size: 1.25rem; color: #8c887f; letter-spacing: .12em; word-spacing: .3em; overflow-wrap: anywhere; margin: 0.4rem 0 0; }
+.typed .clue { pointer-events: none; align-self: center; margin: 0; padding: calc(0.6rem + 2px) calc(0.6rem + 2px); }
+.clue.off { visibility: hidden; }
+.sronly { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .accents { display: flex; gap: 0.25rem; margin-top: 0.4rem; flex-wrap: wrap; }
 .accents button { min-width: 44px; padding: 0.25rem; }
 .big { font-size: 1.6rem; font-weight: 600; margin: 1rem 0 0.5rem; }

@@ -95,6 +95,11 @@
   - The Swedish prompt never shows the Italian answer (C1): `scripts/lib/prompts.mjs`; exceptions with `prompt:` in `content/words/a1.yaml`.
   - **Skrivdojo** (C2), `#/write`: Swedish → Italian, typed, at most 15 words a day. A word enters at 10 days' recognition stability. Numbers in `engine/config.ts` (`writeDojo`).
   - Tests: 68 app + 38 content-tool; `tsc` and Oxlint clean.
+- **2026-12-11, also on `before-test`:**
+  - **Ledtråd** (C6; `engine/hint.ts`): a button on every typed answer (not the verb grid). Grey letters in the empty field, gone while the learner types. First tap: the first letter of each word; second tap: the first word. An article is never shown. A regular verb form shows its ending.
+  - A right answer with a clue is Svårt at best (result `hint`), so it doesn't count towards the 60%, like "almost". In a grammar point's pool it is worth half (`grammar.hinted`).
+  - **Old words in a lesson are picked at random** among the due ones (C3).
+  - Tests: 79 app + 38 content-tool.
 - **NEXT (not started; each needs Edvard or real content):**
   - test on the phone over USB (Edvard);
   - P1 `tables` for irregular verbs (Lesson Builder, native-checked);

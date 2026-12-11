@@ -7,8 +7,10 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { Chapter, Drill, Exercise, Lesson } from '../content/types';
 import type { AppEvent, Rating } from '../engine/events';
-import { checkTyped, LABELS, type Result } from '../engine/answer';
+import { checkTyped, LABELS, withHint, type Result } from '../engine/answer';
 import { exerciseEvents, gridGrade, type BlankOutcome, type ExerciseOutcome } from '../engine/grade';
+import { typedHints } from '../engine/hint';
+import { shuffle } from '../engine/shuffle';
 import { lessonMix, passes, type ReviewItem } from '../engine/queues';
 import { CONFIG } from '../engine/config';
 import { useApp } from './AppContext';
@@ -159,7 +161,7 @@ export function LessonRunner({ lesson: L, onLeave, onRetry }: { lesson: Lesson; 
           }}
           onOverride={async evs => {
             await log(evs.filter(e => e.type === 'answer' || e.type === 'exercise').map(e => ({ type: 'override' as const, target: e.id })));
-            const s = scored.current.find(x => x.ids.includes(evs[0]?.id)); if (s) s.grade = 'ok';
+            const s = scored.current.find(x => x.ids.includes(evs[0]?.id)); if (s) s.grade = evs.some(e => 'hint' in e && e.hint) ? 'almost' : 'ok';   // with a clue: Svårt at best
           }}
           onUndo={async evs => {
             await log(evs.map(e => ({ type: 'undo' as const, target: e.id })));
@@ -262,12 +264,6 @@ function ChapterView({ ch, lessonId, onTap, onNext }: { ch: Chapter; lessonId: s
   );
 }
 
-function shuffle<T>(a: T[]): T[] {
-  const b = [...a];
-  for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; }
-  return b;
-}
-
 interface Answered { grade: FbGrade; result: string; given?: string; feedback?: string; notes: Exercise['notes']; evs: AppEvent[] }
 
 function ExerciseView({ e, attempt, knownForms, onAnswer, onOverride, onUndo, onNext, onSkip }: {
@@ -286,9 +282,9 @@ function ExerciseView({ e, attempt, knownForms, onAnswer, onOverride, onUndo, on
   const [revealed, setRevealed] = useState(false);
   const busy = useRef(false);
 
-  const answer = async (grade: FbGrade, result: string, given: string | undefined, feedback: string | undefined, notes: Exercise['notes'], blanks?: BlankOutcome[]) => {
+  const answer = async (grade: FbGrade, result: string, given: string | undefined, feedback: string | undefined, notes: Exercise['notes'], blanks?: BlankOutcome[], hint = 0) => {
     if (busy.current) return; busy.current = true;
-    const evs = await onAnswer({ grade, attempt, result, given, blanks });
+    const evs = await onAnswer({ grade, attempt, result, given, blanks, hint });
     setAnswered({ grade, result, given, feedback, notes, evs });
   };
 
@@ -339,11 +335,11 @@ function ExerciseView({ e, attempt, knownForms, onAnswer, onOverride, onUndo, on
         {e.type === 'translate'
           ? <><p className="prompt">{e.sv}</p>{e.hint && <p className="muted"><Rich text={e.hint} /></p>}</>
           : <div className="row"><PlayButton text={e.it ?? ''} /><PlayButton text={e.it ?? ''} slow /></div>}
-        <TypedAnswer disabled={!!answered} emptyMessage={LABELS.empty}
-          onSubmit={text => {
-            const r = checkTyped(text, e, knownForms);
+        <TypedAnswer disabled={!!answered} emptyMessage={LABELS.empty} hints={typedHints(e.it ?? '')}
+          onSubmit={(text, hint) => {
+            const r = withHint(checkTyped(text, e, knownForms), hint);
             if (r.grade === 'empty') return false;
-            void answer(r.grade, r.result, text, r.error?.feedback, [...((r.error as { notes?: Exercise['notes'] })?.notes ?? []), ...e.notes]);
+            void answer(r.grade, r.result, text, r.error?.feedback, [...((r.error as { notes?: Exercise['notes'] })?.notes ?? []), ...e.notes], undefined, hint);
             return true;
           }}
           onDontKnow={text => void answer('dont-know', 'dont-know', text, undefined, e.notes)} />

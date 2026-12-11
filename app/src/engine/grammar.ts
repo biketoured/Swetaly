@@ -47,17 +47,17 @@ export function poolRating(n: number, right: number): Rating {
   return share >= CONFIG.grammar.good ? 3 : share >= CONFIG.grammar.hard ? 2 : 1;
 }
 
-/** One answer (changes `g`; used by replay, which owns it). */
-export function addEvidence(g: GrammarState, ts: number, ok: boolean): void {
+/** One answer, worth 1 (right), 0 (wrong) or in between (right, with a clue). Changes `g`; used by replay, which owns it. */
+export function addEvidence(g: GrammarState, ts: number, credit: number): void {
   const due = isDue(g, ts);
   g.total++; g.pool.n++;
-  if (ok) { g.right++; g.pool.right++; }
+  g.right += credit; g.pool.right += credit;
   if (due && g.pool.n >= CONFIG.grammar.pool) {
     g.card = reviewGrammar(g.card ?? newCard(ts), ts, poolRating(g.pool.n, g.pool.right));
     g.pool = { n: 0, right: 0 };
     g.soon = null; g.notBefore = null;
   }
-  if (!ok) g.soon = Math.min(g.soon ?? Infinity, nextDayStart(ts));
+  if (credit === 0) g.soon = Math.min(g.soon ?? Infinity, nextDayStart(ts));
 }
 
 /** "Vet inte": neutral for the memory, as for words, but the point comes back the next learning day. */

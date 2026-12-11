@@ -4,6 +4,7 @@ import type { Content, Drill, Lesson } from '../content/types';
 import { CONFIG } from './config';
 import { recall, State } from './fsrs';
 import { isKnown } from './levels';
+import { shuffle } from './shuffle';
 import { nextDayStart, type LearnerState } from './state';
 import { lessonDrills } from './grammar';
 
@@ -128,22 +129,22 @@ export function lessonMix(lesson: Lesson, content: Content, state: LearnerState,
 /**
  * The old words a lesson reviews (Edvard, 2026-12-09: 3–5 due old words), by stage (2026-12-10):
  * not yet känt → recognition card, self-rated; känt → checked production (typed sv → it).
- * Only words that are due; fewer than 3 if fewer are due. The least remembered first.
+ * Only words that are due; fewer than 3 if fewer are due. Picked at random among them (Edvard,
+ * 2026-12-11: C3).
  */
-export function lessonReviews(lesson: Lesson, content: Content, state: LearnerState, now: number): ReviewItem[] {
+export function lessonReviews(lesson: Lesson, content: Content, state: LearnerState, now: number, rand: () => number = Math.random): ReviewItem[] {
   const inLesson = new Set(lesson.newWords);
-  const cands: (ReviewItem & { r: number })[] = [];
+  const cands: ReviewItem[] = [];
   for (const w of state.words.values()) {
     if (inLesson.has(w.wordId) || !content.words[w.wordId] || w.metAt === null) continue;
     if (isKnown(w) && content.words[w.wordId].prompt !== null) {
       const c = w.produce;
-      if (!c || c.reps === 0 || c.due.getTime() < nextDayStart(now)) cands.push({ wordId: w.wordId, card: 'produce', r: c && c.reps ? recall(c, now) : 0.5 });
+      if (!c || c.reps === 0 || c.due.getTime() < nextDayStart(now)) cands.push({ wordId: w.wordId, card: 'produce' });
     } else if (w.recognise && w.recognise.reps > 0 && w.recognise.due.getTime() < nextDayStart(now)) {
-      cands.push({ wordId: w.wordId, card: 'recognise', r: recall(w.recognise, now) });
+      cands.push({ wordId: w.wordId, card: 'recognise' });
     }
   }
-  cands.sort((a, b) => a.r - b.r);
-  return cands.slice(0, CONFIG.lessonReviews.max).map(({ wordId, card }) => ({ wordId, card }));
+  return shuffle(cands, rand).slice(0, CONFIG.lessonReviews.max);
 }
 
 /**

@@ -81,6 +81,8 @@
     "yourAnswer": "Ditt svar",
     "dontKnow": "Vet inte",
     "check": "Kontrollera",
+    "hint": "Ledtråd",
+    "hintSays": "Ledtråd: {{hint}}",
     "gap": "lucka",
     "rightAnswer": "rätt svar",
     "yourWrong": "ditt svar, fel",

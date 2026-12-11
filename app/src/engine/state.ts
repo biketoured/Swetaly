@@ -80,7 +80,7 @@ export function replay(events: AppEvent[], content: Content | null = null): Lear
         if (e.practice || !exists(e.wordId)) break;
         const w = word(e.wordId);
         w.metAt ??= e.ts;
-        const rating: Rating = overridden.has(e.id) ? 3 : e.rating;
+        const rating: Rating = overridden.has(e.id) ? (e.hint ? 2 : 3) : e.rating;   // with a clue: Svårt at best
         const key: CardKind = e.card;
         w[key] = review(w[key] ?? newCard(e.ts), e.ts, rating);
         if (key === 'produce' && e.source === 'auto' && rating >= 3) w.produceCheckedOk = true;
@@ -126,9 +126,10 @@ export function replay(events: AppEvent[], content: Content | null = null): Lear
         if (e.practice || (content && !content.grammar?.[e.pointId])) break;
         const g = point(e.pointId);
         g.seen.set(e.drillId, e.ts);
-        if (overridden.has(e.id)) addEvidence(g, e.ts, true);
+        const credit = e.hint ? CONFIG.grammar.hinted : 1;
+        if (overridden.has(e.id)) addEvidence(g, e.ts, credit);
         else if (e.grade === 'dont-know') postpone(g, e.ts);
-        else addEvidence(g, e.ts, e.grade !== 'wrong');
+        else addEvidence(g, e.ts, e.grade === 'wrong' ? 0 : credit);
         break;
       }
       case 'exercise': {
@@ -137,8 +138,8 @@ export function replay(events: AppEvent[], content: Content | null = null): Lear
         const ex = exercises.get(e.exerciseId);
         if (e.practice || e.attempt > 1 || !ex?.grammar?.length) break;
         if (e.grade === 'dont-know') ex.grammar.forEach(id => postpone(point(id), e.ts));
-        else if (e.grade !== 'wrong' || overridden.has(e.id)) ex.grammar.forEach(id => addEvidence(point(id), e.ts, true));
-        else blamedPoints(ex, e.given, content).forEach(id => addEvidence(point(id), e.ts, false));
+        else if (e.grade !== 'wrong' || overridden.has(e.id)) ex.grammar.forEach(id => addEvidence(point(id), e.ts, e.hint ? CONFIG.grammar.hinted : 1));
+        else blamedPoints(ex, e.given, content).forEach(id => addEvidence(point(id), e.ts, 0));
         break;
       }
       default: break;

@@ -4,7 +4,8 @@ import { useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { Drill } from '../content/types';
 import type { AppEvent } from '../engine/events';
-import { checkTyped, LABELS, norm, type Result } from '../engine/answer';
+import { checkTyped, LABELS, norm, withHint, type Result } from '../engine/answer';
+import { verbHints } from '../engine/hint';
 import { useApp } from './AppContext';
 import { Feedback, TypedAnswer, type FbGrade } from './answering';
 import { GrammarView } from './parts';
@@ -26,17 +27,17 @@ export function DrillView({ drill: d, where, lessonId, practice = false, onNext,
   const known = useMemo(() => new Set([...content.forms, ...(table ?? [])].map(norm)), [content, table]);
   const point = useMemo(() => content.lessons.flatMap(l => l.grammar).find(g => g.id === d.point), [content, d.point]);
 
-  const answer = async (grade: FbGrade, result: string, given?: string) => {
+  const answer = async (grade: FbGrade, result: string, given?: string, hint = 0) => {
     if (busy.current) return; busy.current = true;
-    const evs = await log([{ type: 'grammar', pointId: d.point, drillId: d.id, grade, where, lessonId, practice, result, given }]);
+    const evs = await log([{ type: 'grammar', pointId: d.point, drillId: d.id, grade, where, lessonId, practice, result, given, hint: hint || undefined }]);
     setRes({ grade, result, evs });
   };
-  const typed = (text: string): boolean => {
+  const typed = (text: string, hint: number): boolean => {
     // "io parlo" is as right as "parlo"
     const subjects = d.person === undefined ? [] : (content.persons[d.person] ?? '').split('/');
-    const r = checkTyped(text, { it: d.answer, accept: subjects.map(s => `${s} ${d.answer}`) }, known);
+    const r = withHint(checkTyped(text, { it: d.answer, accept: subjects.map(s => `${s} ${d.answer}`) }, known), hint);
     if (r.grade === 'empty') return false;
-    void answer(r.grade, r.result, text);
+    void answer(r.grade, r.result, text, hint);
     return true;
   };
   const [before, after = ''] = d.it.split('___');
@@ -64,7 +65,7 @@ export function DrillView({ drill: d, where, lessonId, practice = false, onNext,
           <div className="row"><button type="button" disabled={!!res} onClick={() => void answer('dont-know', 'dont-know')}>{t('ex.dontKnow')}</button></div>
         </>
       ) : (
-        <TypedAnswer disabled={!!res} emptyMessage={LABELS.empty} onSubmit={typed} onDontKnow={text => void answer('dont-know', 'dont-know', text)} />
+        <TypedAnswer disabled={!!res} emptyMessage={LABELS.empty} hints={verbHints(d.answer, w?.it ?? '', d.tense, d.person)} onSubmit={typed} onDontKnow={text => void answer('dont-know', 'dont-know', text)} />
       )}
       {res && (
         <Feedback grade={res.grade} result={res.result} overridden={overridden} answer={d.full}

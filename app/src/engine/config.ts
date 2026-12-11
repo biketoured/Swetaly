@@ -19,9 +19,10 @@ export const CONFIG = {
    *   pool        answers that close one review of a point
    *   good, hard  share right for Bra / Svårt; below that, Igen (from Lexicommons)
    *   minDrills   a point with fewer sentences stays out of the dojo, so it never repeats itself
+   *   hinted      what a right answer with a clue is worth (a wrong one is 0, a right one 1)
    *   perLesson   grammar questions in a regular lesson (taken from the lesson's max of 5 reviews) and in an E lesson
    */
-  grammar: { pool: 4, good: 0.85, hard: 0.7, minDrills: 6, perLesson: { core: 2, filler: 6 } },
+  grammar: { pool: 4, good: 0.85, hard: 0.7, minDrills: 6, hinted: 0.5, perLesson: { core: 2, filler: 6 } },
   /**
    * The writing dojo (production, Swedish → Italian; Edvard, 2026-12-11: at most 15 words a day). A word enters when
    * its recognition stability reaches `fromStability` days (the review's proposal): normally after two right reviews.

@@ -9,7 +9,7 @@
 
 export type Result =
   | 'exact' | 'accepted-variant' | 'accent-mild' | 'typo'
-  | 'accent-meaning' | 'double' | 'hard'
+  | 'accent-meaning' | 'double' | 'hard' | 'hint'
   | 'wrong' | 'empty';
 export type Grade = 'ok' | 'almost' | 'wrong' | 'empty';
 
@@ -73,7 +73,7 @@ function typoResult(input: string, target: string, knownForms?: Set<string>): Re
 
 export function gradeOf(result: string): Grade {
   if (['exact', 'accepted-variant', 'accent-mild', 'typo'].includes(result)) return 'ok';
-  if (['accent-meaning', 'double', 'hard'].includes(result)) return 'almost';
+  if (['accent-meaning', 'double', 'hard', 'hint'].includes(result)) return 'almost';
   if (result === 'empty') return 'empty';
   return 'wrong';
 }
@@ -98,6 +98,10 @@ export function checkTyped(input: string, item: CheckItem, knownForms?: Set<stri
   for (const t of targets) { const r = typoResult(n, t, knownForms); if (r) return { result: r, grade: 'ok' }; }
   return { result: 'wrong', grade: 'wrong' };
 }
+
+/** An answer typed after a clue counts as Svårt at best (Edvard, 2026-12-11: C6). */
+export const withHint = (r: CheckResult, hint: number): CheckResult =>
+  hint > 0 && r.grade === 'ok' ? { ...r, result: 'hint', grade: 'almost' } : r;
 
 /**
  * Whether one word's form appears in what the learner typed (accents and double consonants ignored).
@@ -124,6 +128,7 @@ export const LABELS: Record<Result, string> = {
   'double': 'Nästan: enkel eller dubbel konsonant ändrar ordet.',
   'typo': 'Rätt, med ett litet stavfel.',
   'hard': 'Nästan.',
+  'hint': 'Rätt, med ledtråd.',
   'wrong': 'Inte riktigt.',
   'empty': 'Skriv ett svar först.',
 };

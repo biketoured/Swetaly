@@ -81,6 +81,8 @@
     "yourAnswer": "Your answer",
     "dontKnow": "Don't know",
     "check": "Check",
+    "hint": "Clue",
+    "hintSays": "Clue: {{hint}}",
     "gap": "gap",
     "rightAnswer": "right answer",
     "yourWrong": "your answer, wrong",
