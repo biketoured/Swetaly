@@ -3,7 +3,8 @@
 import type { Content, Drill, Exercise, Lesson, Word } from '../content/types';
 import type { AppEvent, NewEvent } from './events';
 import { nextDayStart, replay } from './state';
-import { addEvidence, emptyGrammar, duePoints, isDue, lessonDrills, nextDrill, openDrills, poolRating } from './grammar';
+import { addEvidence, emptyGrammar, drillFor, duePoints, isDue, lessonDrills, openDrills, poolRating } from './grammar';
+import { lockedQueue, nextAhead } from './queues';
 import { lessonMix } from './queues';
 import { exerciseEvents } from './grade';
 import { CONFIG } from './config';
@@ -98,19 +99,20 @@ test('a miss brings the point back the next day without resetting its memory', (
 
 test('the sentence just missed is not the one that comes back', () => {
   const evs = [pass('L001'), pass('L002')];
-  const missed = nextDrill(content, st(evs), T0, null, () => 0)!;
+  const missed = drillFor(content, st(evs), duePoints(content, st(evs), T0)[0], () => 0)!;
   evs.push(g(T0, 'wrong', missed.id, missed.point));
-  for (let i = 0; i < 20; i++) expect(nextDrill(content, st(evs), T0 + DAY, null, () => i / 20)!.id).not.toBe(missed.id);
+  for (let i = 0; i < 20; i++) expect(drillFor(content, st(evs), duePoints(content, st(evs), T0 + DAY)[0], () => i / 20)!.id).not.toBe(missed.id);
 });
 
 test('the dojo mixes the points and ends; "Vet inte" puts a point off until tomorrow', () => {
   const evs = [pass('L001'), pass('L002')];
-  let t = T0, last: string | null = null;
+  let t = T0, ahead: string[] = [];
   const order: string[] = [];
-  for (let i = 0; i < 30; i++) {
-    const d = nextDrill(content, st(evs), t, last);
+  for (let i = 0; i < 30; i++) {   // as GrammarDojoScreen: the three-card rule over the due points
+    const q = lockedQueue(duePoints(content, st(evs), t), ahead);
+    const d = drillFor(content, st(evs), q[0]);
     if (!d) break;
-    order.push(d.point); last = d.point;
+    order.push(d.point); ahead = nextAhead(q);
     evs.push(g(t, 'ok', d.id, d.point)); t += 1000;
   }
   expect(order).toEqual(['g-are', 'g-il', 'g-are', 'g-il', 'g-are', 'g-il', 'g-are', 'g-il']);
@@ -138,7 +140,8 @@ test('undo and "Jag hade rätt" work on a drill; an old log without grammar stil
   expect(st([miss, log(T0 + 1, { type: 'override', target: miss.id })]).grammar.get('g-are')!.right).toBe(1);
   const { grammar: _g, drills: _d, noteGrammar: _n, ...old } = content;            // content.json from before the dojo
   expect(replay([pass('L001'), exEv(T0)], old as Content).lessons.get('L001')!.passed).toBe(true);
-  expect(nextDrill(old as Content, replay([pass('L001')], old as Content), T0)).toBeNull();
+  expect(duePoints(old as Content, replay([pass('L001')], old as Content), T0)).toEqual([]);
+  expect(drillFor(old as Content, replay([pass('L001')], old as Content), undefined)).toBeNull();
 });
 
 test('a regular lesson takes at most 2 grammar questions and 5 reviews in all; an E lesson takes more', () => {

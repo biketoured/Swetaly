@@ -1,9 +1,11 @@
 // The grammar dojo (docs/grammar-dojo.md; Edvard, 2026-12-10/11): the grammar points that are due, mixed, one
 // sentence at a time. A point with a miss comes back the next day with another sentence.
+// The three-card rule (Edvard, 2026-12-12): the three points after the one asked are fixed (lockedQueue).
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useApp } from './AppContext';
-import { nextDrill, openDrills } from '../engine/grammar';
+import { duePoints, drillFor, openDrills } from '../engine/grammar';
+import { lockedQueue, nextAhead } from '../engine/queues';
 import { DrillView } from './DrillView';
 import { Rich, TopBar } from './parts';
 import { stopSpeech } from './speech';
@@ -13,12 +15,15 @@ export function GrammarDojoScreen({ onBack }: { onBack: () => void }) {
   const { t } = useTranslation();
   const { content, state, now } = useApp();
   // The question stays the same while it is answered (the log changes under it), until "Fortsätt".
-  const [drill, setDrill] = useState(() => nextDrill(content, state, now()));
+  const [ahead, setAhead] = useState<string[]>(() => nextAhead(duePoints(content, state, now())));
+  const [drill, setDrill] = useState(() => drillFor(content, state, duePoints(content, state, now())[0]));
   const [turn, setTurn] = useState(0);
   const [done, setDone] = useState(0);
   const next = () => {
     stopSpeech();
-    setDrill(nextDrill(content, state, now(), drill?.point ?? null));
+    const q = lockedQueue(duePoints(content, state, now()), ahead);
+    setDrill(drillFor(content, state, q[0]));
+    setAhead(nextAhead(q));
     setDone(n => n + 1); setTurn(x => x + 1);
     scrollTop();
   };

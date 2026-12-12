@@ -121,12 +121,10 @@ function pick(drills: Drill[], seen: Map<string, number> | undefined, used: Set<
   return left.reduce<Drill | null>((best, d) => (!best || seen!.get(d.id)! < seen!.get(best.id)! ? d : best), null);
 }
 
-/** The dojo's next question; null = nothing due. `last` = the point just asked (another one goes first if there is one). */
-export function nextDrill(content: Content, state: LearnerState, now: number, last: string | null = null, rand: () => number = Math.random): Drill | null {
-  const open = openDrills(content, state);
-  const due = duePoints(content, state, now, open);
-  const id = due.find(x => x !== last) ?? due[0];
-  return id ? pick(open.get(id)!, state.grammar.get(id)?.seen, new Set(), rand) : null;
+/** A question for a point (the dojo picks the point with lockedQueue over duePoints); null = no point. */
+export function drillFor(content: Content, state: LearnerState, id: string | undefined, rand: () => number = Math.random): Drill | null {
+  const drills = id ? openDrills(content, state).get(id) : undefined;
+  return drills ? pick(drills, state.grammar.get(id!)?.seen, new Set(), rand) : null;
 }
 
 /** Up to `max` grammar questions for a lesson, spread over the due points. */

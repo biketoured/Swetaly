@@ -3,10 +3,11 @@
 // dojo and tags it känt). The backlog counter shows only when switched on in Settings.
 // "Ångra" steps back one card at a time, back to the first card of this visit (Edvard, 2026-12-12);
 // the undone card comes back first so it can be rated again.
+// The three-card rule (Edvard, 2026-12-12): the three cards after the one shown are fixed (engine/queues.ts, lockedQueue).
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useApp } from './AppContext';
-import { dojoQueue, hiddenPool, moreWords } from '../engine/queues';
+import { dojoQueue, hiddenPool, lockedQueue, moreWords, nextAhead } from '../engine/queues';
 import { CONFIG } from '../engine/config';
 import { RevealCard } from './answering';
 import { TopBar } from './parts';
@@ -17,20 +18,20 @@ export function DojoScreen({ onBack }: { onBack: () => void }) {
   const { content, state, log, now, settings } = useApp();
   const [doneCount, setDoneCount] = useState(0);
   const [history, setHistory] = useState<AppEvent[][]>([]);   // this visit's steps, newest last
-  const [front, setFront] = useState<string | null>(null);     // an undone card, shown again first
   const [turn, setTurn] = useState(0);
-  const due = dojoQueue(content, state, now());
-  const queue = front && due.includes(front) ? [front, ...due.filter(id => id !== front)] : due;
+  // the card shown and the three locked behind it, fixed when it was shown
+  const [order, setOrder] = useState<string[]>(() => dojoQueue(content, state, now()).slice(0, 1 + CONFIG.lockAhead));
+  const queue = lockedQueue(dojoQueue(content, state, now()), order);
   const wordId = queue[0];
   const w = wordId ? content.words[wordId] : null;
-  const answered = (evs: AppEvent[]) => { setHistory(h => [...h, evs]); setFront(null); setDoneCount(n => n + 1); setTurn(x => x + 1); };
+  const answered = (evs: AppEvent[]) => { setHistory(h => [...h, evs]); setOrder(nextAhead(queue)); setDoneCount(n => n + 1); setTurn(x => x + 1); };
   const undo = async () => {
     const evs = history.at(-1);
     if (!evs) return;
     await log(evs.map(e => ({ type: 'undo' as const, target: e.id })));
     const back = evs.find(e => e.type === 'answer' || e.type === 'known');
     setHistory(h => h.slice(0, -1));
-    setFront(back && 'wordId' in back ? back.wordId : null);
+    setOrder(back && 'wordId' in back ? [back.wordId, ...queue.slice(0, CONFIG.lockAhead)] : queue.slice(0, 1 + CONFIG.lockAhead));
     if (back) setDoneCount(n => Math.max(0, n - 1));
     setTurn(x => x + 1);
   };
@@ -42,6 +43,7 @@ export function DojoScreen({ onBack }: { onBack: () => void }) {
     if (!pool.length || !more.allowed) return;
     const pick = pool[Math.floor(Math.random() * pool.length)];   // fully random (Edvard, 2026-12-10)
     const evs = await log([{ type: 'add', wordId: pick }]);
+    setOrder(queue.slice(0, 1 + CONFIG.lockAhead));   // the added word waits behind the card shown and the next three
     setHistory(h => [...h, evs]);
     setTurn(x => x + 1);
   };

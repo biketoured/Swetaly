@@ -41,6 +41,9 @@ export const CONFIG = {
   leechLapses: 8,
   /** The dojo shows learning cards that fall due within this many minutes (as Anki's learn-ahead limit). */
   learnAheadMinutes: 20,
+  /** The three-card rule (Edvard, 2026-12-12): in the dojos and a lesson's word cards, the next this many cards are
+   *  fixed. A card answered again, or one that falls due, goes in after them at the earliest. */
+  lockAhead: 3,
   /** "Lägg till fler ord" (Edvard, 2026-12-10): allowed while the words due within `windowDays` are fewer than
    *  `maxDueShare` of the words with a card. */
   moreWords: { windowDays: 3, maxDueShare: 0.15 },

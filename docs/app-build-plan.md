@@ -9,6 +9,7 @@
 - **känt** = recognition stability ≥ 21 days, or tagged with "I already know this". **bemästrat** = production stability ≥ 21 days and at least one checked correct production answer. The production level shown is never higher than the recognition level.
 - **Ordlista:** two sections, Kända ord (recognition levels) and Bemästrade ord (production levels). The word detail screen has "undo known" and the editable note.
 - **Dojo** (UI name "dojo"): Anki-style recognition review (it → sv) of due words, with a backlog counter you can switch on. Buttons: Igen, Svårt, Bra, Lätt, and "I already know this", which removes the word from the dojo and tags it känt. A production dojo comes in v2.
+  - **Three-card rule** (Edvard, 2026-12-12; all dojos and a lesson's word cards): the three cards after the one shown are fixed, so a card answered again, or one that falls due, can't jump in front of them. It comes fourth at the earliest (behind any card more urgent than it), after the others if fewer are left, and at once if it is the last card. In a lesson, a word answered Igen comes back after the next three cards (it was: at the end of the part); wrong exercises still come back at the end of their part.
 - **Lesson mix:** all new words, plus 3–5 due old words, plus a repeat of every word answered "igen" in the lesson.
 - **Old words in lessons are reviewed by stage:** words not yet känt get a recognition card (self-rated); känt words get a checked production exercise (typed sv → it).
 - **Every same-day answer feeds FSRS** (ts-fsrs defaults, target retention 0.90).

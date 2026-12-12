@@ -26,7 +26,7 @@ export function dojoQueue(content: Content, state: LearnerState, now: number): s
   for (const w of state.words.values()) {
     if (!content.words[w.wordId] || w.knownTag) continue;
     if (!w.recognise || w.recognise.reps === 0) {
-      // a word just added with "Lägg till fler ord": shown at once, before the other reviews
+      // a word just added with "Lägg till fler ord": before the other reviews (behind the three locked cards)
       if (w.addedAt !== null) items.push({ id: w.wordId, group: 1, due: w.addedAt, r: -1 });
       // met in a lesson that was left before its word round (a dictation answered wrong or "Vet inte"): from the next
       // learning day, or it would never come back (Edvard, 2026-12-11: A4)
@@ -42,6 +42,22 @@ export function dojoQueue(content: Content, state: LearnerState, now: number): s
   items.sort((a, b) => a.group - b.group || (a.group === 1 ? a.r - b.r : a.due - b.due));
   return items.map(i => i.id);
 }
+
+/**
+ * The three-card rule (Edvard, 2026-12-12): `ahead` = the cards that stood next in line when the current card was
+ * shown (at most CONFIG.lockAhead). Those still due keep their places at the front; every other due card follows in
+ * `due` order. So a card answered again goes to the fourth place at the earliest, behind any card more urgent than
+ * it; if fewer cards are left, it comes after them, and if it is the only one, it is shown again at once.
+ */
+export function lockedQueue(due: string[], ahead: string[]): string[] {
+  const dueSet = new Set(due);
+  const keep = ahead.filter(id => dueSet.has(id));
+  const kept = new Set(keep);
+  return [...keep, ...due.filter(id => !kept.has(id))];
+}
+
+/** The cards to lock behind the one shown first. */
+export const nextAhead = (queue: string[]): string[] => queue.slice(1, 1 + CONFIG.lockAhead);
 
 /**
  * Hidden words that "Lägg till fler ord" can add (Edvard, 2026-12-10): the known words (cognates) and side words

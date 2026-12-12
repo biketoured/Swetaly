@@ -3,7 +3,7 @@ import type { Content, Lesson, Exercise, Word } from '../content/types';
 import { newId, type AppEvent, type NewEvent } from './events';
 import { replay, nextDayStart } from './state';
 import { recognitionLevel, productionLevel, isKnown, isLeech, lapses } from './levels';
-import { dojoQueue, lessonReviews, openLessons, nextLesson, passes } from './queues';
+import { dojoQueue, lessonReviews, lockedQueue, nextAhead, openLessons, nextLesson, passes } from './queues';
 import { exerciseEvents, firstTryScore } from './grade';
 
 const DAY = 864e5;
@@ -125,6 +125,31 @@ test('the dojo shows due recognition cards, never "already known" words, and Ige
   expect(q).not.toContain('w-c');      // tagged known: removed from the dojo
   const later = dojoQueue(content, replay(evs, content), T0 + 5 * DAY);
   expect(later).toContain('w-b');
+});
+
+test('the three-card rule: the next three stay put; a card answered again goes fourth at the earliest', () => {
+  expect(lockedQueue(['x', 'a', 'b', 'c', 'd'], ['a', 'b', 'c'])).toEqual(['a', 'b', 'c', 'x', 'd']);   // x is urgent, still 4th
+  expect(lockedQueue(['a', 'x'], ['a'])).toEqual(['a', 'x']);          // only one other card left: after it
+  expect(lockedQueue(['x'], [])).toEqual(['x']);                       // the last card: shown again at once
+  expect(lockedQueue(['b', 'x'], ['a', 'b'])).toEqual(['b', 'x']);     // a locked card no longer due drops out
+  expect(nextAhead(['now', 'a', 'b', 'c', 'd'])).toEqual(['a', 'b', 'c']);
+});
+
+test('in the dojo, a word falling due cannot jump in front of the three locked cards', () => {
+  const evs = [ans(T0 - 9 * DAY, 'w-b', 4), ans(T0 - 9 * DAY, 'w-c', 4), ans(T0 - 9 * DAY, 'w-d', 4), ans(T0, 'w-a', 1)];
+  let q = dojoQueue(content, replay(evs, content), T0 + 1000);
+  expect(q.slice(0, 3).sort()).toEqual(['w-b', 'w-c', 'w-d']);   // three due reviews, then w-a (due in a minute)
+  expect(q[3]).toBe('w-a');
+  const shown = q[0], ahead = nextAhead(q);
+  evs.push(ans(T0 + 120_000, shown, 3));                                // two minutes later w-a is due and first in dojoQueue
+  expect(dojoQueue(content, replay(evs, content), T0 + 120_000)[0]).toBe('w-a');
+  q = lockedQueue(dojoQueue(content, replay(evs, content), T0 + 120_000), ahead);
+  expect(q).toEqual(ahead);                                             // …but the two reviews locked before it stay first
+  // the next card answered Igen: only two others are left, so it comes after them
+  const again = q[0], ahead2 = nextAhead(q);
+  evs.push(ans(T0 + 130_000, again, 1));
+  q = lockedQueue(dojoQueue(content, replay(evs, content), T0 + 130_000), ahead2);
+  expect(q).toEqual([...ahead2, again]);
 });
 
 test('in the dojo, a word just answered Igen comes back after the other due words, not straight away', () => {

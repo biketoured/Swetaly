@@ -1,9 +1,10 @@
 // The writing dojo (Edvard, 2026-12-11): Swedish → Italian, typed, at most 15 different words a day. Words come here
 // when the learner recognises them well (engine/queues.ts, writeQueue). The other dojo asks Italian → Swedish.
+// The three-card rule (Edvard, 2026-12-12): the three words after the one shown are fixed (lockedQueue).
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { CONFIG } from '../engine/config';
-import { writeQueue } from '../engine/queues';
+import { lockedQueue, nextAhead, writeQueue } from '../engine/queues';
 import { useApp } from './AppContext';
 import { ProduceCard } from './ProduceCard';
 import { TopBar } from './parts';
@@ -16,10 +17,13 @@ export function WriteDojoScreen({ onBack }: { onBack: () => void }) {
   const { queue, today } = writeQueue(content, state, now());
   // The word stays the same while it is answered (the log changes under it), until "Fortsätt".
   const [wordId, setWordId] = useState<string | null>(() => queue[0] ?? null);
+  const [ahead, setAhead] = useState<string[]>(() => nextAhead(queue));   // the three words locked behind it
   const [turn, setTurn] = useState(0);
   const next = () => {
     stopSpeech();
-    setWordId(queue.find(id => id !== wordId) ?? queue[0] ?? null);
+    const q = lockedQueue(queue, ahead);
+    setWordId(q[0] ?? null);
+    setAhead(nextAhead(q));
     setTurn(x => x + 1);
     scrollTop();
   };

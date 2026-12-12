@@ -125,6 +125,54 @@ test('the dojo can undo card by card back to the first one, and shows the undone
   expect(document.querySelector('.reveal .big')?.textContent).toBe(shown[0]);   // the first card is back
 });
 
+/** Shows the card, rates it, and returns its Italian. */
+async function rate(name: string) {
+  const it = document.querySelector('.reveal .big')?.textContent ?? '';
+  fireEvent.click(await screen.findByRole('button', { name: 'Visa' }));
+  await act(async () => { fireEvent.click(screen.getByRole('button', { name })); });
+  return it;
+}
+
+test('three-card rule (2026-12-12): a dojo card answered Igen comes back fourth, after the three locked cards', async () => {
+  const store = memoryStore();
+  const words = content.lessons[0].newWords.slice(0, 5);
+  // all five answered Igen an hour ago, one second apart: learning cards, due now, oldest first
+  for (const [i, w] of words.entries()) await store.append({ type: 'answer', wordId: w, card: 'recognise', rating: 1, source: 'self', where: 'lesson' }, Date.now() - 3600_000 + i * 1000);
+  await start(store, '#/dojo');
+  const shown = [await rate('Igen')];
+  for (let i = 0; i < 5; i++) shown.push(await rate('Bra'));
+  expect(new Set(shown.slice(0, 5)).size).toBe(5);   // the three locked cards, then the fifth word: already due, so more urgent…
+  expect(shown[5]).toBe(shown[0]);                    // …than the card answered Igen (due a minute later), which comes next
+});
+
+test('three-card rule: a card falling due cannot jump in front of the three locked cards', async () => {
+  const t0 = Date.now();
+  let clock = t0;
+  const spy = vi.spyOn(Date, 'now').mockImplementation(() => clock);
+  try {
+    const store = memoryStore();
+    const [x, ...reviews] = content.lessons[0].newWords.slice(0, 4);
+    for (const w of reviews) await store.append({ type: 'answer', wordId: w, card: 'recognise', rating: 4, source: 'self', where: 'lesson' }, t0 - 9 * 864e5);
+    await store.append({ type: 'answer', wordId: x, card: 'recognise', rating: 1, source: 'self', where: 'lesson' }, t0 - 50_000);   // due in ~10 s
+    await start(store, '#/dojo');
+    const xIt = content.words[x].it;
+    const first = await rate('Bra');                 // a due review; behind it: the two other reviews, then x
+    expect(first).not.toBe(xIt);
+    clock = t0 + 60_000;                             // x is due now and would sort first…
+    const next = [await rate('Bra'), await rate('Bra')];
+    expect(next).not.toContain(xIt);                 // …but the two locked reviews come first
+    expect(await rate('Bra')).toBe(xIt);
+  } finally { spy.mockRestore(); }
+});
+
+test('three-card rule in a lesson: a new word answered Igen comes back after the next three words', async () => {
+  await start(memoryStore(), '#/lesson/L001/vocab');   // opens at the first word card
+  const shown = [await rate('Igen')];
+  for (let i = 0; i < 4; i++) shown.push(await rate('Bra'));
+  expect(new Set(shown.slice(0, 4)).size).toBe(4);
+  expect(shown[4]).toBe(shown[0]);
+});
+
 test('the learner can change a word\'s note, and reset it to the author\'s', async () => {
   const store = memoryStore();
   const w = Object.values(content.words).find(x => x.notes.length > 0)!;

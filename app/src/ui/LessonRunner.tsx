@@ -101,11 +101,14 @@ export function LessonRunner({ lesson: L, onLeave, onRetry, startAt }: { lesson:
 
   const step = steps[pos];
   const next = () => { stopSpeech(); tapApi?.close(); setPos(p => Math.min(p + 1, steps.length - 1)); setViewKey(k => k + 1); scrollTop(); };
-  const requeue = (s: Step & { attempt: number }) => {
+  // A wrong exercise comes back at the end of its part. A word card answered "Igen" comes back after the next three
+  // cards (the three-card rule, Edvard, 2026-12-12), or at the end of the part if fewer are left.
+  const requeue = (s: Step & { attempt: number }, card = false) => {
     if (s.attempt >= CONFIG.maxAttempts) return;
     setSteps(prev => {
       let last = pos;
       for (let i = pos + 1; i < prev.length; i++) if (prev[i].seg === s.seg) last = i;
+      if (card) last = Math.min(last, pos + CONFIG.lockAhead);
       const copy = [...prev];
       copy.splice(last + 1, 0, { ...s, attempt: s.attempt + 1 } as Step);
       return copy;
@@ -186,11 +189,11 @@ export function LessonRunner({ lesson: L, onLeave, onRetry, startAt }: { lesson:
       body = step.item.card === 'recognise'
         ? <RevealCard key={viewKey} word={w} note={state.words.get(w.id)?.note} attempt={step.attempt} onRate={async r => {
             await log([{ type: 'answer', wordId: w.id, card: 'recognise', rating: r, source: 'self', where: 'review', lessonId: L.id, practice }]);
-            if (r === 1) requeue(step);
+            if (r === 1) requeue(step, true);
             next();
           }} />
         : <ProduceCard key={viewKey} wordId={w.id} where="review" lessonId={L.id} practice={practice}
-            onNext={wrong => { if (wrong) requeue(step); next(); }} />;
+            onNext={wrong => { if (wrong) requeue(step, true); next(); }} />;
       if (step.attempt > 1) body = <><div className="kind">{t('ex.again')}</div>{body}</>;
       break;
     }
@@ -207,7 +210,7 @@ export function LessonRunner({ lesson: L, onLeave, onRetry, startAt }: { lesson:
           <div className="kind">{t('lesson.word')}{step.attempt > 1 ? ` · ${t('ex.again')}` : ''}</div>
           <RevealCard key={viewKey} word={w} note={state.words.get(w.id)?.note} attempt={step.attempt} onRate={async (r: Rating) => {
             await log([{ type: 'answer', wordId: w.id, card: 'recognise', rating: r, source: 'self', where: 'lesson', lessonId: L.id, practice }]);
-            if (r === 1) requeue(step);
+            if (r === 1) requeue(step, true);
             next();
           }} />
         </>

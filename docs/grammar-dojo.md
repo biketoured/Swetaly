@@ -37,7 +37,8 @@ The build finds the sentences by itself; nothing is tagged by hand. `skip: [L011
 2. **Answers are pooled per point**, from the dojo and from lesson exercises (first try only, never practice). When the point is due and the pool holds 4 answers, they count as **one** review: Bra from 85% right, Svårt from 70%, otherwise Igen. FSRS then picks the next day. Before its first review, a point is always due.
 3. **A miss** brings the point back the next day (04:00), normally with another sentence. It doesn't reset the memory.
 4. **"Vet inte"** is neutral: the point waits until the next day. A right answer **with a clue** ("Ledtråd") is worth half.
-5. **Lessons take some too.** A regular lesson has at most 5 reviews, of which at most 2 are grammar. An E lesson adds up to 6 grammar questions. They don't count towards the 60% pass mark.
+5. **The three-card rule** (Edvard, 2026-12-12): the three points after the one being asked are fixed. A point asked again comes back fourth at the earliest; if fewer points are due, it comes after them, and if it is the only one, it is asked again at once. The same rule holds in the word dojo, the writing dojo and a lesson's word cards (`lockedQueue` in `app/src/engine/queues.ts`).
+6. **Lessons take some too.** A regular lesson has at most 5 reviews, of which at most 2 are grammar. An E lesson adds up to 6 grammar questions. They don't count towards the 60% pass mark.
 
 The numbers are in `app/src/engine/config.ts` (`grammar`).
 
