@@ -43,6 +43,7 @@
     "notOpen": "This lesson isn't open yet. Pass the lesson before it first."
   },
   "lesson": {
+    "cl": "Word for word",
     "start": "Start",
     "draft": "Draft: the Italian has not been checked by a native speaker yet.",
     "practice": "You have already passed this lesson. This is practice: your answers don't change your reviews.",

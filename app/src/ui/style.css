@@ -4,7 +4,7 @@
 :root {
   --green: #1E3D2F; --green-mid: #3A6B4A; --stone: #d4c5ac; --soil: #7A5C3E;
   --red: #a0503b; --yellow-soft: #E8CC7A; --sky-deep: #4A7A96; --sky-pale: #B8D4E0;
-  --text: #1A1A18; --muted: #7A7260; --white: #FDFAF4; --paper: #fff; --story-sv: #55534c;
+  --text: #1A1A18; --muted: #7A7260; --white: #FDFAF4; --paper: #fff; --story-sv: #55534c; --story-cl: #6b5235;
   /* design page controls (#/design); these defaults are the current look */
   --radius: 10px; --font: system-ui, sans-serif; --lh: 1.55;
   --fb-ok-bg: #d6e6da; --fb-slip: #7fb88c; --fb-slip-bg: #eef7f0; --fb-almost-bg: #fbf3dc; --it-blue: #1d3f63;
@@ -67,6 +67,9 @@ button:disabled { opacity: .55; cursor: default; }
 /* Swedish in the story (translations and narration) is dark grey, the Italian lines stay in the normal text colour
    (Edvard, 2026-12-10). #55534c on --white is about 7.3:1, above WCAG AAA. */
 .sv { margin-top: 0.25rem; font-size: 1.125rem; color: var(--story-sv); }
+.cl { margin-top: 0.15rem; font-size: 1.0625rem; font-style: italic; color: var(--story-cl); }
+.chaphead { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
+.chaphead button[aria-pressed="true"] { background: var(--sky-pale); border-color: var(--sky-deep); }
 .action { margin: 0.9rem 0; padding: 0.1rem 0 0.1rem 0.6rem; border-left: 4px solid var(--stone); color: var(--story-sv); }
 .note { background: var(--paper); border-left: 4px solid var(--stone); padding: 0.5rem 0.75rem; margin: 0.6rem 0; font-size: 1.06rem; white-space: pre-line; }
 .note i { font-style: normal; font-weight: 600; }

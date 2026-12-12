@@ -167,3 +167,13 @@ test('a note table with a row that does not match its headers blocks; a good one
   assert.equal(f[0].where, id);
   assert.equal(f[0].level, 'block');
 });
+
+test('a story line without cl (word for word, 2026-12-12) warns; with cl on every line, no warning', () => {
+  const c = basic();
+  const L = c.lessons[0];
+  const lines = L.chapters.flatMap(ch => ch.lines ?? []).filter(l => l.it);
+  for (const l of lines) l.cl = 'ord för ord';
+  assert.equal(has(analyse(c).findings, L.id, 'cl'), false);
+  delete lines[0].cl;
+  assert.equal(has(analyse(c).findings, L.id, 'cl', 'warn'), true);
+});

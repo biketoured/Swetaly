@@ -117,7 +117,7 @@ export function makeCompiler(warnings) {
       lines: (ch.lines ?? []).map(l => {
         const o = l.action
           ? { id: l.id, action: sv(l.action) }
-          : { id: l.id, who: who(l.who), it: l.it, sv: l.sv, parts: glossLine(l.it, content, glossary) };
+          : { id: l.id, who: who(l.who), it: l.it, sv: l.sv, cl: l.cl ?? null, parts: glossLine(l.it, content, glossary) };
         lineById.set(l.id, o);
         return o;
       }),

@@ -21,6 +21,8 @@ export interface Line {
   who?: string;
   it?: string;
   sv?: string;
+  /** word for word Swedish in Italian order (CL; absent in content built before 2026-12-12) */
+  cl?: string;
   parts?: GlossPart[];
 }
 

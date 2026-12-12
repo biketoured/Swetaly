@@ -46,6 +46,7 @@ export const COLOURS: [string, string, string][] = [
   ['--rate-good', 'Knapp Bra', 'färg när den trycks'],
   ['--rate-easy', 'Knapp Lätt', 'färg när den trycks'],
   ['--story-sv', 'Svenska i berättelsen', 'översättning och berättartext'],
+  ['--story-cl', 'Ordagrant', 'ord för ord under italienskan'],
   ['--it-blue', 'Italienska ord, blå', 'när stilen "blå" är vald'],
 ];
 

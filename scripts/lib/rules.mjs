@@ -54,6 +54,9 @@ export function analyse(content) {
     if (!L.dessert) add('warn', where, 'dessert', 'no dessert (every lesson ends with one, decision Q13)');
     else if (!content.desserts.has(L.dessert)) add('block', where, 'ref', `dessert "${L.dessert}" not found`);
     const lineIds = new Set((L.chapters ?? []).flatMap(ch => (ch.lines ?? []).map(l => l.id)));
+    // CL, the word-for-word Swedish under each line (Edvard, 2026-12-12): the Lesson Builder writes it in the last step
+    const noCl = (L.chapters ?? []).flatMap(ch => ch.lines ?? []).filter(l => l.it && !String(l.cl ?? '').trim()).map(l => l.id);
+    if (noCl.length) add('warn', where, 'cl', `${noCl.length} line(s) without cl (word for word): ${noCl.slice(0, 3).join(', ')}${noCl.length > 3 ? ' …' : ''}`);
     for (const ch of L.chapters ?? []) for (const n of ch.shows_notes ?? []) if (!content.notes.has(n)) add('block', where, 'ref', `note "${n}" (chapter ${ch.id}) not found`);
     for (const e of L.exercises ?? []) {
       for (const n of e.notes ?? []) if (!content.notes.has(n)) add('block', where, 'ref', `note "${n}" (exercise ${e.id}) not found`);

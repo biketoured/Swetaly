@@ -32,7 +32,7 @@ The process is defined in `docs/lesson-workflow.md`; the curriculum in `docs/cur
 Apply the answers. Update the draft in place; log every change with its reason in §7. Re-run checker and pages. Status → `step 6 (waiting for feedback)`. Commit.
 
 ## Step 6 → done
-Apply Edvard's feedback, re-run checker (no block allowed) and pages, set the lesson YAML `status: draft` (it becomes `checked` only after Edvard's native check), status line → `done`, update `memory/short-memory.md`, commit, and propose the next lesson's idea (step 1 for L0NN+1).
+Apply Edvard's feedback. Then, as the last building step (Edvard, 2026-12-12), write `cl:` on every story line, after `sv:`: the word-for-word Swedish (CL) in Italian word order. Rules: one Swedish chunk per Italian word, several Swedish words for one Italian word joined with a hyphen (*sono* "jag-är", *vorrei* "jag-skulle-vilja", but "Jag är" when *io* is said); the literal meaning where it teaches something (*Come stai?* "Hur står-du?", *Mi chiamo* "Mig jag-kallar", *tra* "mellan", *per favore* "för gunst", *Perché no?* "Varför nej?"); il/la + noun as the Swedish definite form ("hunden"), but article + possessive kept ("den min fest"); polite *Lei* as "Ni"; adjectives after the noun stay after ("fåren svenska"). Match the CL already written in earlier lessons. The checker warns (rule `cl`) for a line without it. Edvard edits the CL by hand afterwards. Re-run checker (no block allowed) and pages, set the lesson YAML `status: draft` (it becomes `checked` only after Edvard's native check), status line → `done`, update `memory/short-memory.md`, commit, and propose the next lesson's idea (step 1 for L0NN+1).
 
 ## Rules that always apply
 - Never edit outside `c:\Ego\Hippolangus`. Temporary files go to `.scratch/`.

@@ -615,3 +615,19 @@ test('tap-to-know everywhere: a marked word outside the stories opens the tap ba
   await act(async () => { location.hash = '#/ordlista'; window.dispatchEvent(new HashChangeEvent('hashchange')); });
   expect(screen.queryByRole('dialog')).toBeNull();
 });
+
+test('"Ordagrant" shows the word-for-word line (CL) under every Italian line, and hides it again (2026-12-12)', async () => {
+  const L = content.lessons[0];
+  await start(memoryStore(), `#/lesson/${L.id}`);
+  await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Börja' })); });
+  expect(document.querySelectorAll('.line .cl')).toHaveLength(0);
+  const toggle = screen.getByRole('button', { name: 'Ordagrant' });
+  await act(async () => { fireEvent.click(toggle); });
+  const ch = L.chapters[0];
+  const want = ch.lines.filter(l => l.it && l.cl).map(l => l.cl);
+  expect(want.length).toBeGreaterThan(0);
+  expect([...document.querySelectorAll('.line .cl')].map(x => x.textContent)).toEqual(want);
+  expect(toggle.getAttribute('aria-pressed')).toBe('true');
+  await act(async () => { fireEvent.click(toggle); });
+  expect(document.querySelectorAll('.line .cl')).toHaveLength(0);
+});

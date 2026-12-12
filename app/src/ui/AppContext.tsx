@@ -17,9 +17,11 @@ export interface Settings {
   backlogCounter: boolean;
   /** how Italian words marked *…* in notes look (Edvard, 2026-12-10): bold + italics by default, or bold + a colour */
   itStyle: 'italic' | 'green' | 'blue';
+  /** "Ordagrant": the word-for-word Swedish (CL) under each Italian story line (Edvard, 2026-12-12; E5) */
+  showCl: boolean;
 }
 
-export const DEFAULT_SETTINGS: Settings = { uiLang: 'sv', fontScale: 1, speechRate: 1, backlogCounter: false, itStyle: 'italic' };
+export const DEFAULT_SETTINGS: Settings = { uiLang: 'sv', fontScale: 1, speechRate: 1, backlogCounter: false, itStyle: 'italic', showCl: false };
 
 /** A save that takes longer than this counts as failed (it is retried, and repeating a save is harmless). */
 const SAVE_TIMEOUT_MS = 4000;

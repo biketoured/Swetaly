@@ -242,12 +242,17 @@ export function LessonRunner({ lesson: L, onLeave, onRetry, startAt }: { lesson:
 
 function ChapterView({ ch, lessonId, focus, onTap, onNext }: { ch: Chapter; lessonId: string; focus: Set<string>; onTap: (t: Tapped) => void; onNext: () => void }) {
   const { t } = useTranslation();
-  const { content } = useApp();
+  const { content, settings, setSettings } = useApp();
   const marked = (g: string) => (content.glossary[g]?.ids ?? []).some(id => focus.has(id));
   const [showSv, setShowSv] = useState<Set<string>>(new Set());
   return (
     <>
-      <h2>{ch.title}</h2>
+      <div className="chaphead">
+        <h2>{ch.title}</h2>
+        {ch.lines.some(l => l.cl) && (
+          <button type="button" className="small" aria-pressed={settings.showCl} onClick={() => void setSettings({ showCl: !settings.showCl })}>{t('lesson.cl')}</button>
+        )}
+      </div>
       <p className="muted">{t('lesson.tapHint')}</p>
       {ch.lines.map(l => l.action ? <p key={l.id} className="action">{l.action}</p> : (
         <div key={l.id} id={`line-${l.id}`} className="line">
@@ -263,6 +268,7 @@ function ChapterView({ ch, lessonId, focus, onTap, onNext }: { ch: Chapter; less
                   onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onTap({ key: p.g!, text: p.t, lessonId }); } }}>{p.t}</span>
               : <span key={i}>{p.t}</span>)}
           </div>
+          {settings.showCl && l.cl && <div className="cl">{l.cl}</div>}
           {showSv.has(l.id) && <div className="sv">{l.sv}</div>}
         </div>
       ))}
