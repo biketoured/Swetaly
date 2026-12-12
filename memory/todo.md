@@ -53,6 +53,7 @@ Open items only. Format: `- [ ] (date added) task — context`. When done, delet
 - [ ] (2026-12-12) Italian names for word stages (Swedish for now): *Seme · Germoglio · Pianta · Albero*; *Nuovo · In corso · Quasi · Saputo*; *Nuovo · Visto · Quasi · Mio*.
 
 ## Long term
+- [ ] (2026-12-12) **Lesson-completed summary** (Edvard): a screen at the end of a lesson that sums it up. Related ideas under "App ideas" (a can-do line, a progress count, the promised dessert). Mind the rule in long memory: learners never see accuracy %, graphs or counts of Vet inte/undo. Design it with Edvard before building.
 - [ ] (2026-12-11) C7 level adaptation: above 85% right, gaps are typed; below 70%, multiple choice.
 - [ ] (2026-12-10) English content: the build writes content.sv.json / content.en.json, each text falling back to Swedish; English-UL users need their own contrast notes.
 - [ ] (2026-12-09) Streaks, hearts, lire: gated on Edvard's explicit choice about noise (see long memory).

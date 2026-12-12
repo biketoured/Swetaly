@@ -22,7 +22,7 @@
 }
 /* Colour themes, chosen in Settings (Edvard, 2026-12-12). Each block overrides every colour of :root.
    Chosen for style, not checked for colour blindness (Italia is the safe one). All text pairs pass WCAG 4.5:1 and
-   tints sit at OKLCH lightness ≈ 0.93; the page stays warm and light (Rello & Bigham 2017), text and buttons are
+   tints sit at OKLCH lightness ≈ 0.93; pages are light (warm in three of four: Rello & Bigham 2017), text and buttons are
    dark on light (Schloss & Palmer 2011: preference rises with lightness contrast). */
 /* Bläck: raven, cream, royal blue and grey, with traffic-light feedback */
 html[data-theme="ink"] {
@@ -33,9 +33,10 @@ html[data-theme="ink"] {
   --stone: #c5c7cb; --sky-deep: #2750c7; --sky-pale: #cadcf9; --it-blue: #193ba1;
   --story-sv: #4b4d52; --story-cl: #625245; --prev: #595b5e; --gram: #6c329f;
 }
-/* Venezia: deep wine red, lagoon blues and gold frames on warm ivory; very light wine text on wine buttons */
+/* Venezia: deep wine red, lagoon blues and gold frames; a light-blue page with ivory cards (Edvard swapped them, 2026-12-12);
+   very light wine text on wine buttons */
 html[data-theme="venezia"] {
-  --bg: #fcf6ed; --paper: #e1f3fe; --main: #63162d; --on-main: #ffeaed; --text: #211516; --muted: #56626e;
+  --bg: #e1f3fe; --paper: #fcf6ed; --main: #63162d; --on-main: #ffeaed; --text: #211516; --muted: #56626e;
   --accent: #ca9d42;
   --ok: #006d64; --almost: #8a5600; --wrong: #ac172b; --ok-bg: #cdf3ed; --almost-bg: #fce6c9; --wrong-bg: #ffe2e0;
   --slip: #3f9086; --slip-bg: #e7faf7;
