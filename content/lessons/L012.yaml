@@ -119,6 +119,9 @@ exercises:
     sv: "Jag är från Rom. Jag bor här."
     it: "Sono di Roma. Abito qui."
     accept: ["Io sono di Roma. Abito qui.", "Sono di Roma. Io abito qui.", "Io sono di Roma. Io abito qui."]
+    common_errors:   # correct Italian, but not the word practised (Edvard's phone test, 2026-12-12)
+      - {it: "Sono di Roma. Vivo qui.", result: hard, feedback: {sv: "Rätt italienska: *vivo* (av *vivere*) betyder också jag bor. Här övar vi *abito*.", en: ""}}
+      - {it: "Io sono di Roma. Vivo qui.", result: hard, feedback: {sv: "Rätt italienska: *vivo* (av *vivere*) betyder också jag bor. Här övar vi *abito*.", en: ""}}
 
   - id: L012-e05
     after: L012-c2

@@ -135,6 +135,9 @@ exercises:
     sv: "Vill du fira med mig?"
     it: "Vuoi festeggiare con me?"
     accept: ["Tu vuoi festeggiare con me?"]
+    common_errors:   # correct Italian, but not the form practised (Edvard's phone test, 2026-12-12)
+      - {it: "Vorresti festeggiare con me?", result: hard, feedback: {sv: "Rätt italienska, men *vorresti* = skulle du vilja. Här övar vi *vuoi* = vill du.", en: ""}}
+      - {it: "Tu vorresti festeggiare con me?", result: hard, feedback: {sv: "Rätt italienska, men *vorresti* = skulle du vilja. Här övar vi *vuoi* = vill du.", en: ""}}
 
   - id: L015-e06
     after: L015-c2
