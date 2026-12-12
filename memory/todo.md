@@ -6,6 +6,7 @@ Open items only. Format: `- [ ] (date added) task — context`. When done, delet
 - [ ] (2026-12-12) **B4 streaks plan (write, don't build):** costs, risks (guilt, against the niche), options. The accounts plan is parked until an official launch: proposals/accounts-plan-2026-12-12.md.
 
 ## Waiting for Edvard
+- [ ] (2026-12-12) Push the test site (build 9a9bcbe on branch `site`, content 2026-12-12 21:46: Venezia with a light-blue page; command in long memory). On the phone: tap "Uppdatera nu" between lessons, or reload.
 - [ ] (2026-12-11) L015 step 6: feedback on the refined draft (content/drafts/L015.md §6); then done.
 - [ ] (2026-12-12) Edit the CL lines (`cl:` on L001–L015 story lines); check them in the app with "Ordagrant".
 - [ ] (2026-12-11) Try the design page `#/design` on the phone; send "Kopiera ändringar" text or layout wishes. Then Claude makes them permanent in style.css.

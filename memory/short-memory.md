@@ -6,5 +6,5 @@ Keep this to a few lines. Delete lines when they are finished; move anything las
 - **App v1** is on main: lessons, tap bar, Ordlista, word/writing/grammar dojos, design page, CL lines ("Ordagrant"), three-card rule.
 - **Phone test** (2026-12-12): Edvard tested on the test site and his backup was analysed; decisions are in long memory.
 - **Built 2026-12-12:** numbers 1–8 as eight cards; D1 `ending:` (L014), F3 grammar marks (placeholder colour), D3 "Tidigare…" (`previously:`, picked in the lesson loop). 99 app + 41 tool tests; checker 0 block, 75 warn. Not seen in a real browser yet.
-- **Palette and four colour themes 2026-12-12** (Italia default; Bläck, Venezia, Toscana in Settings → Färgtema); live on the test site (build 94070f0, content 20:20, pushed); Edvard saw it on his phone: "looks much better than before".
+- **Palette and four colour themes 2026-12-12** (Italia default; Bläck, Venezia, Toscana in Settings → Färgtema); Edvard saw them on his phone (build 94070f0): "looks much better than before". Venezia then swapped to a light-blue page with ivory cards: build 9a9bcbe waits for his push.
 - **Git:** main is ahead of origin; Edvard pushes.
