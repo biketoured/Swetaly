@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Palette picker · research rule</title>
+<!--
+  Palette picker, research rule (Edvard, 2026-12-12). Open in a browser; nothing is installed or sent anywhere.
+  Colours are set in OKLCH (Ottosson 2020), where L follows perceived lightness. The page checks the rule:
+    1. Background: warm, light, low chroma (Rello & Bigham 2017: warm backgrounds helped reading).
+    2. Main: dark; at least 7:1 on the background (WCAG 1.4.6). Preference rises with lightness contrast
+       (Schloss & Palmer 2011).
+    3. Accent: hue near the background's (Schloss & Palmer 2011: harmony rises with hue similarity; no support for
+       harmony from hue contrast).
+    4. Accent and main differ in lightness, so red-green colour-blind users tell them apart (checked with the
+       Machado et al. 2009 simulation).
+    5. Contrast floors: an accent fill 3:1 on the background (WCAG 1.4.11) or used with dark text on it (4.5:1);
+       accent text uses a darker shade found automatically (4.5:1, WCAG 1.4.3).
+  The thresholds marked "judgement" in RULE are Claude's choices, not from a study.
+-->
+<style>
+  :root { --bg: #f7efe0; --card: #fdfaf4; --main: #1e4731; --accent: #c5953b; --accent-text: #845a0f; --text: #1d1a15; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.5 system-ui, sans-serif; color: #1a1a18; background: #eeece8; }
+  nav { background: #fff; border-bottom: 1px solid #ddd; padding: 8px 16px; display: flex; gap: 16px; }
+  nav a { color: #1a1a18; } nav a[aria-current] { font-weight: 700; text-decoration: none; }
+  main { max-width: 1060px; margin: 0 auto; padding: 16px; display: grid; gap: 16px; grid-template-columns: 1fr; }
+  @media (min-width: 860px) { main { grid-template-columns: 360px 1fr; } }
+  h1 { font-size: 1.3rem; margin: 0 0 4px; } h2 { font-size: 1rem; margin: 0 0 8px; } h3 { font-size: .95rem; margin: 12px 0 4px; }
+  section { background: #fff; border-radius: 10px; padding: 14px; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+  label.row { display: grid; grid-template-columns: 84px 1fr 70px; gap: 8px; align-items: center; margin: 4px 0; }
+  input[type=range] { width: 100%; } input[type=number] { width: 70px; padding: 3px; font: inherit; }
+  select, button { font: inherit; padding: 5px 10px; border-radius: 8px; border: 1px solid #bbb; background: #fff; }
+  .hint { color: #6b685f; font-size: .85rem; margin: 4px 0 0; }
+  .swatches { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
+  .sw { border-radius: 10px; overflow: hidden; border: 1px solid #0001; }
+  .sw .chip { height: 72px; display: flex; align-items: flex-end; padding: 8px; font-weight: 600; }
+  .sw .info { padding: 8px; font-size: .8rem; background: #fff; }
+  .checks li { margin: 4px 0; } .pass { color: #1e6b37; } .fail { color: #a0303b; } .warn { color: #8a6200; }
+  .views { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; }
+  .pv { background: var(--bg); color: var(--text); border-radius: 10px; padding: 12px; font-size: .9rem; }
+  .pv .title { color: var(--main); font-weight: 700; font-size: 1.05rem; }
+  .pv .card { background: var(--card); border-radius: 8px; padding: 10px; margin-top: 8px; }
+  .pv .btn { display: inline-block; background: var(--main); color: var(--card); padding: 5px 12px; border-radius: 8px; font-weight: 600; margin-top: 8px; }
+  .pv .chipA { display: inline-block; background: var(--accent); color: var(--text); padding: 2px 8px; border-radius: 6px; font-weight: 600; }
+  .pv .mark { border-bottom: 3px solid var(--accent); }
+  .pv .atext { color: var(--accent-text); font-weight: 700; }
+  .pv .label { font-size: .75rem; color: #6b685f; background: #fff; display: inline-block; padding: 0 6px; border-radius: 4px; margin-bottom: 6px; }
+  textarea { width: 100%; height: 130px; font: 12px/1.4 ui-monospace, monospace; }
+  .sources li { font-size: .85rem; }
+</style>
+</head>
+<body>
+<nav><a href="index.html">Golden-angle rule (old)</a><a href="research.html" aria-current="page">Research rule</a></nav>
+<main>
+  <div style="display:grid;gap:16px;align-content:start">
+    <section>
+      <h1>Research rule</h1>
+      <p class="hint">Set the colours in OKLCH: L = perceived lightness (0–1), C = chroma (colourfulness), h = hue (°). The checks on the right say whether the rule holds.</p>
+      <div id="controls"></div>
+      <h3>Accent preset</h3>
+      <select id="preset">
+        <option value="">(custom)</option>
+        <option value="0.70,0.12,80">Ochre / dark yellow</option>
+        <option value="0.58,0.12,40">Terracotta</option>
+        <option value="0.62,0.11,60">Amber</option>
+        <option value="0.48,0.09,340">Dusty plum (hue contrast)</option>
+      </select>
+      <p><button id="reset" type="button">Back to the proposal</button></p>
+    </section>
+  </div>
+  <div style="display:grid;gap:16px;align-content:start">
+    <section><h2>The colours</h2><div class="swatches" id="swatches"></div></section>
+    <section><h2>Rule checks</h2><ul class="checks" id="checks"></ul></section>
+    <section>
+      <h2>Preview, also as seen with colour blindness (simulated)</h2>
+      <div class="views" id="views"></div>
+    </section>
+    <section>
+      <h2>Copy</h2>
+      <textarea id="css" readonly></textarea>
+      <p><button id="copy" type="button">Copy</button> <span id="copied" class="hint"></span></p>
+    </section>
+    <section>
+      <h2>Sources</h2>
+      <ul class="sources">
+        <li>Ottosson, B. (2020). A perceptual color space for image processing (Oklab). bottosson.github.io/posts/oklab</li>
+        <li>Rello, L. &amp; Bigham, J. (2017). Good background colors for readers: a study of people with and without dyslexia. ASSETS '17.</li>
+        <li>Schloss, K. &amp; Palmer, S. (2011). Aesthetic response to color combinations: preference, harmony, and similarity. Attention, Perception &amp; Psychophysics 73, 551–571.</li>
+        <li>Machado, G., Oliveira, M. &amp; Fernandes, L. (2009). A physiologically-based model for simulation of color vision deficiency. IEEE TVCG 15(6).</li>
+        <li>W3C (2023). WCAG 2.2: 1.4.1 use of colour, 1.4.3 contrast (4.5:1), 1.4.6 enhanced contrast (7:1), 1.4.11 non-text contrast (3:1).</li>
+      </ul>
+    </section>
+  </div>
+</main>
+<script>
+// ---------- the rule (thresholds; "judgement" = Claude's choice, not from a study) ----------
+const RULE = {
+  bgL: [0.93, 0.98],        // light background (judgement: light enough for 7:1 text, not glaring white)
+  bgC: 0.035,               // at most this chroma: beige, not a coloured page (judgement)
+  bgHue: [40, 100],         // warm hues (Rello & Bigham 2017)
+  mainOnBg: 7,              // WCAG 1.4.6
+  accentHueNear: 45,        // accent hue within ±45° of the background hue (judgement on Schloss & Palmer 2011)
+  accentMainDL: 0.2,        // lightness gap accent–main (judgement; lightness is what colour-blind users keep)
+  cvdDE: 0.1,               // Oklab distance main–accent under simulated colour blindness (judgement; ~0.02 is barely visible)
+  fill: 3, text: 4.5,       // WCAG 1.4.11 and 1.4.3
+};
+const PROPOSAL = { bg: [0.955, 0.022, 85], card: [0.985, 0.008, 85], main: [0.36, 0.06, 158], accent: [0.70, 0.12, 80], text: [0.22, 0.01, 85] };
+const NAMES = { bg: 'Background', card: 'Card', main: 'Main', accent: 'Accent', text: 'Text' };
+let col = JSON.parse(JSON.stringify(PROPOSAL));
+
+// ---------- colour maths ----------
+const $ = id => document.getElementById(id);
+const toLin = v => (v /= 255, v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
+const toByte = v => Math.round(255 * Math.min(1, Math.max(0, v <= 0.0031308 ? 12.92 * v : 1.055 * v ** (1 / 2.4) - 0.055)));
+function oklchToLin(L, C, h) {
+  const a = C * Math.cos(h * Math.PI / 180), b = C * Math.sin(h * Math.PI / 180);
+  const l = (L + 0.3963377774 * a + 0.2158037573 * b) ** 3, m = (L - 0.1055613458 * a - 0.0638541728 * b) ** 3, s = (L - 0.0894841775 * a - 1.2914855480 * b) ** 3;
+  return [4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s, -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s, -0.0041960863 * l - 0.7034186147 * m + 1.7076147010 * s];
+}
+function linToOklab([r, g, b]) {
+  const l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b), m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b), s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
+  return [0.2104542553 * l + 0.7936177850 * m - 0.0040720468 * s, 1.9779984951 * l - 2.4285922050 * m + 0.4505937099 * s, 0.0259040371 * l + 0.7827717662 * m - 0.8086757660 * s];
+}
+const inGamut = lin => lin.every(v => v >= -1e-4 && v <= 1 + 1e-4);
+/** The colour as the screen can show it: chroma lowered until it fits sRGB. Returns lin, hex and the chroma used. */
+function fit([L, C, h]) {
+  let lin = oklchToLin(L, C, h);
+  if (inGamut(lin)) return { lin, C };
+  let lo = 0, hi = C;
+  for (let i = 0; i < 30; i++) { const mid = (lo + hi) / 2; if (inGamut(oklchToLin(L, mid, h))) lo = mid; else hi = mid; }
+  return { lin: oklchToLin(L, lo, h), C: lo };
+}
+const hex = lin => '#' + lin.map(toByte).map(x => x.toString(16).padStart(2, '0')).join('');
+const shown = lin => lin.map(toByte).map(v => toLin(v));    // what the screen shows, after rounding to bytes
+const Y = lin => 0.2126 * lin[0] + 0.7152 * lin[1] + 0.0722 * lin[2];
+const contrast = (a, b) => { const [x, y] = [Y(a), Y(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
+const dE = (a, b) => { const [p, q] = [linToOklab(a), linToOklab(b)]; return Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]); };
+const hueDiff = (a, b) => { const d = Math.abs(a - b) % 360; return d > 180 ? 360 - d : d; };
+// Machado et al. (2009), severity 1.0, applied to linear RGB
+const CVD = {
+  deutan: [[0.367322, 0.860646, -0.227968], [0.280085, 0.672501, 0.047413], [-0.011820, 0.042940, 0.968881]],
+  protan: [[0.152286, 1.052583, -0.204868], [0.114503, 0.786281, 0.099216], [-0.003882, -0.048116, 1.051998]],
+  tritan: [[1.255528, -0.076749, -0.178779], [-0.078411, 0.930809, 0.147602], [0.004733, 0.691367, 0.303900]],
+};
+const sim = (M, v) => M.map(r => Math.min(1, Math.max(0, r[0] * v[0] + r[1] * v[1] + r[2] * v[2])));
+
+/** The accent's darker shade for text: same hue, lightness lowered until 4.5:1 on the background. */
+function accentText(bgLin) {
+  const [L0, C, h] = col.accent;
+  for (let L = Math.min(L0, 0.75); L > 0.05; L -= 0.005) {
+    const f = fit([L, C, h]);
+    if (contrast(shown(f.lin), bgLin) >= RULE.text) return { lch: [L, f.C, h], lin: f.lin };
+  }
+  return { lch: [0.2, 0, h], lin: oklchToLin(0.2, 0, h) };
+}
+
+// ---------- page ----------
+function controls() {
+  $('controls').innerHTML = Object.keys(col).map(k => `<h3>${NAMES[k]}</h3>` + [['L', 0, 1, 0.005], ['C', 0, 0.25, 0.002], ['h', 0, 360, 1]].map(([p, min, max, step], i) =>
+    `<label class="row">${p} <input type="range" data-k="${k}" data-i="${i}" min="${min}" max="${max}" step="${step}"><input type="number" data-k="${k}" data-i="${i}" min="${min}" max="${max}" step="${step}"></label>`).join('')).join('');
+  for (const el of document.querySelectorAll('#controls input')) el.addEventListener('input', e => {
+    const v = +e.target.value; if (!Number.isFinite(v)) return;
+    col[e.target.dataset.k][+e.target.dataset.i] = v;
+    if (e.target.dataset.k === 'accent') $('preset').value = '';
+    render();
+  });
+}
+
+function render() {
+  for (const el of document.querySelectorAll('#controls input')) {
+    const v = col[el.dataset.k][+el.dataset.i];
+    if (document.activeElement !== el) el.value = +v.toFixed(3);
+  }
+  const f = Object.fromEntries(Object.entries(col).map(([k, v]) => [k, fit(v)]));
+  const lin = Object.fromEntries(Object.entries(f).map(([k, x]) => [k, shown(x.lin)]));
+  const at = accentText(lin.bg); lin['accent-text'] = shown(at.lin);
+  const lchOf = { ...Object.fromEntries(Object.entries(col).map(([k, v]) => [k, [v[0], f[k].C, v[2]]])), 'accent-text': at.lch };
+  const fmt = ([L, C, h]) => `oklch(${L.toFixed(3)} ${C.toFixed(3)} ${h.toFixed(0)})`;
+
+  $('swatches').innerHTML = Object.keys(lin).map(k => {
+    const fg = contrast(lin[k], lin.text) > contrast(lin[k], lin.card) ? 'var(--text)' : '#fff';
+    const clipped = f[k] && f[k].C < col[k][1] - 1e-3 ? `<br><span class="warn">chroma cut to ${f[k].C.toFixed(3)} to fit the screen</span>` : '';
+    return `<div class="sw"><div class="chip" style="background:${hex(lin[k])};color:${fg}">${NAMES[k] ?? 'Accent, text shade'}</div>
+      <div class="info"><code>${hex(lin[k])}</code><br>${fmt(lchOf[k])}${clipped}</div></div>`;
+  }).join('');
+
+  // checks
+  const c = (ok, text, level = 'fail') => `<li class="${ok ? 'pass' : level}">${ok ? '✓' : level === 'warn' ? '!' : '✗'} ${text}</li>`;
+  const [bL, bC, bh] = col.bg, aL = col.accent[0], mL = col.main[0];
+  const mainBg = contrast(lin.main, lin.bg), accBg = contrast(lin.accent, lin.bg), textOnAcc = contrast(lin.text, lin.accent);
+  const cvd = Object.fromEntries(Object.entries(CVD).map(([n, M]) => [n, dE(sim(M, lin.main), sim(M, lin.accent))]));
+  const rows = [
+    c(bL >= RULE.bgL[0] && bL <= RULE.bgL[1], `Background lightness ${bL.toFixed(3)} (rule ${RULE.bgL.join('–')})`),
+    c(f.bg.C <= RULE.bgC, `Background chroma ${f.bg.C.toFixed(3)} (rule ≤ ${RULE.bgC}: beige, not a coloured page)`),
+    c(bh >= RULE.bgHue[0] && bh <= RULE.bgHue[1], `Background hue ${bh.toFixed(0)}° is warm (rule ${RULE.bgHue.join('–')}°; Rello & Bigham 2017)`),
+    c(mainBg >= RULE.mainOnBg, `Main on background ${mainBg.toFixed(1)}:1 (rule ≥ ${RULE.mainOnBg}:1, WCAG 1.4.6)`),
+    c(contrast(lin.text, lin.bg) >= RULE.mainOnBg, `Text on background ${contrast(lin.text, lin.bg).toFixed(1)}:1 (≥ ${RULE.mainOnBg}:1)`),
+    c(contrast(lin.card, lin.main) >= RULE.text, `Button text (card colour) on main ${contrast(lin.card, lin.main).toFixed(1)}:1 (≥ ${RULE.text}:1)`),
+    c(hueDiff(col.accent[2], bh) <= RULE.accentHueNear, `Accent hue ${hueDiff(col.accent[2], bh).toFixed(0)}° from the background's (rule ≤ ${RULE.accentHueNear}°: harmony from hue similarity, Schloss & Palmer 2011)`, 'warn'),
+    c(Math.abs(aL - mL) >= RULE.accentMainDL, `Accent and main differ in lightness by ${Math.abs(aL - mL).toFixed(2)} (rule ≥ ${RULE.accentMainDL})`),
+    c(Math.min(...Object.values(cvd)) >= RULE.cvdDE, `Main vs accent under colour blindness: deutan ${cvd.deutan.toFixed(2)}, protan ${cvd.protan.toFixed(2)}, tritan ${cvd.tritan.toFixed(2)} (rule ≥ ${RULE.cvdDE}; normal vision ${dE(lin.main, lin.accent).toFixed(2)})`),
+    accBg >= RULE.fill
+      ? c(true, `Accent as a fill or line on background ${accBg.toFixed(1)}:1 (≥ ${RULE.fill}:1, WCAG 1.4.11)`)
+      : c(textOnAcc >= RULE.text, `Accent on background only ${accBg.toFixed(1)}:1, so use it as a fill with dark text on it: ${textOnAcc.toFixed(1)}:1 (≥ ${RULE.text}:1). Not for thin lines or icons.`, 'warn'),
+    c(contrast(lin['accent-text'], lin.bg) >= RULE.text, `Accent text shade ${hex(lin['accent-text'])} on background ${contrast(lin['accent-text'], lin.bg).toFixed(1)}:1 (found automatically, ≥ ${RULE.text}:1)`),
+    c(false, 'Colour is never the only signal (WCAG 1.4.1): right/wrong also need ✓/✗ and words. Not checkable here; a reminder.', 'warn'),
+  ];
+  $('checks').innerHTML = rows.join('');
+
+  // previews: normal and simulated
+  const views = [['Normal vision', null], ['Deuteranopia (green-weak, ~5% of men)', CVD.deutan], ['Protanopia (red-weak, ~1% of men)', CVD.protan], ['Tritanopia (blue-weak, rare)', CVD.tritan]];
+  $('views').innerHTML = views.map(([name, M]) => {
+    const vars = Object.entries(lin).map(([k, v]) => `--${k}:${hex(M ? sim(M, v) : v)}`).join(';');
+    return `<div class="pv" style="${vars}"><span class="label">${name}</span><div class="title">Lezione 17 · Gotland</div>
+      <div>Luca <span class="mark">ha fame</span>. <span class="chipA">Nuovo</span> <span class="atext">accent text</span></div>
+      <div class="card">A card. <span class="mark">marked word</span> · <span class="atext">accent text</span><br><span class="btn">Fortsätt</span></div></div>`;
+  }).join('');
+
+  for (const k in lin) document.documentElement.style.setProperty('--' + k, hex(lin[k]));
+  $('css').value = `/* research rule (tools/palette/research.html) */\n` + Object.keys(lin).map(k => `--${k}: ${hex(lin[k])}; /* ${fmt(lchOf[k])} */`).join('\n');
+  const hash = '#' + Object.entries(col).map(([k, v]) => `${k}=${v.map(x => +x.toFixed(3)).join(',')}`).join('&');
+  try { history.replaceState(null, '', hash); } catch { try { location.replace(hash); } catch { /* the page still works */ } }
+}
+
+function readHash() {
+  const q = new URLSearchParams(location.hash.slice(1));
+  for (const k of Object.keys(col)) {
+    const v = (q.get(k) ?? '').split(',').map(Number);
+    if (v.length === 3 && v.every(Number.isFinite)) col[k] = v;
+  }
+}
+
+$('preset').addEventListener('change', e => { if (e.target.value) { col.accent = e.target.value.split(',').map(Number); render(); } });
+$('reset').addEventListener('click', () => { col = JSON.parse(JSON.stringify(PROPOSAL)); $('preset').value = '0.70,0.12,80'; render(); });
+$('copy').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText($('css').value); $('copied').textContent = 'Copied.'; }
+  catch { $('css').select(); $('copied').textContent = 'Selected: press Ctrl+C.'; }
+});
+
+controls(); readHash();
+const same = o => o.value && o.value.split(',').map(Number).every((v, i) => Math.abs(v - col.accent[i]) < 1e-9);
+$('preset').value = [...$('preset').options].find(same)?.value ?? '';
+render();
+</script>
+</body>
+</html>
