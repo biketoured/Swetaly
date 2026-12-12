@@ -32,6 +32,7 @@ known_words: []
 side_words: [w-studiare, w-all-estero, w-ottantasei]   # Edvard's side words; ottantasei: the nonna's age (Edvard, q3)
 names: [Alice, Luca, Marta, Felix, Linköping, Napoli, Trento, Italia, Roma, Milano, Svezia]   # Roma, Milano, Svezia: exercises only (SLA researcher: test the rule on unseen places)
 
+previously: [L011-c2-14, L011-c2-20]   # D3 "Tidigare…": read aloud at the start
 chapters:
   - id: L012-c1
     title: {sv: "Tinnerö", en: ""}

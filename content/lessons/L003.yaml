@@ -27,6 +27,7 @@ side_words: [w-vendemmia, w-aiutare, w-passare-del-tempo, w-ho-tempo]   # the fi
 names: [Omeo]                     # the girl's way of saying Umeå
 
 ending: [L003-c2-25]   # D1: the hook into the next lesson, shown after the dessert
+previously: [L002-c2-12, L002-c2-13, L002-c2-17]   # D3 "Tidigare…": read aloud at the start
 chapters:
   - id: L003-c1
     title: {sv: "Non capisco!", en: ""}

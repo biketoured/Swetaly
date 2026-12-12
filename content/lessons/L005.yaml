@@ -26,7 +26,8 @@ known_words: [w-mamma, w-e]   # e (och): Edvard 2026-12-06, "an easy word that m
 side_words: [w-coniglio, w-ce-un-coniglio, w-ehi, w-cosi]   # coniglio and ehi: Edvard; c'è un coniglio: his line
 names: [Paola, Marco, Anna, Luigi, nove, diciannove]   # relatives' names; number words count as numbers (class N) until numbers get a slot (work file §5 q1)
 
-ending: [L005-c2-16, L005-c2-22]   # D1: the hook into the next lesson, shown after the dessert
+ending: [L005-c2-24, L005-c2-22]   # D1: the hook into the next lesson, shown after the dessert
+previously: [L003-c2-16, L003-c2-13, L003-c2-22]   # D3 "Tidigare…": read aloud at the start
 chapters:
   - id: L005-c1
     title: {sv: "Vieni!", en: ""}
@@ -83,7 +84,8 @@ chapters:
       - {id: L005-c2-15, who: giulia,  it: "Nonna! Lui ha diciannove anni!",    sv: "Mormor! Han är nitton år!", cl: "Mormor! Han har nitton år!"}
       - {id: L005-c2-17, action: {sv: "Nonnan pekar på Giulia, som har munnen full av druvor.", en: ""}}
       - {id: L005-c2-18, who: nonna,   it: "E Giulia? Lei ha fame!",            sv: "Och Giulia? Hon är hungrig!", cl: "Och Giulia? Hon har hunger!"}
-      - {id: L005-c2-16, action: {sv: "Alla skrattar. Då förstår Axel: i kväll blir det middag med hela släkten.", en: ""}}
+      - {id: L005-c2-16, action: {sv: "Alla skrattar.", en: ""}}
+      - {id: L005-c2-24, action: {sv: "Axel förstår: i kväll blir det middag med hela släkten.", en: ""}}
       - {id: L005-c2-22, action: {sv: "Bara ett problem… Han tittar ner på sina sandaler och vita tennissockor, som har fått ett par fläckar av druvjuice.", en: ""}}
     shows_notes: [n-lei-she]
 

@@ -29,6 +29,7 @@ known_words: [w-festa, w-natura, w-repubblica, w-studente, w-film]   # fest, nat
 side_words: [w-lettera, w-addio, w-abbraccio, w-canederli, w-sfogliatella]   # lettera: q5; addio: Edvard 2026-12-11; the dishes: Edvard
 names: [Alice, Luca, Marta, Felix, Linköping, Gotland, Visby, Svezia, Napoli, Trento, Knödel]
 
+previously: [L014-c2-08, L014-c2-10, L014-c2-15]   # D3 "Tidigare…": read aloud at the start
 chapters:
   - id: L015-c1
     title: {sv: "Brevet", en: ""}

@@ -67,10 +67,10 @@ export function analyse(content) {
     if (ending.length && ending.every(id => lineIds.has(id)) && ending.some(id => !order.slice(-ending.length).includes(id))) {
       add('warn', where, 'ending', 'the ending lines are not the last lines of the story');
     }
-    // D3 "Tidigare…" (Edvard, 2026-12-12): three Italian lines from earlier lessons, read aloud in under 20 s
+    // D3 "Tidigare…" (Edvard, 2026-12-12): up to three Italian lines from earlier lessons, read aloud in under 20 s
     const prev = L.previously ?? [];
     for (const id of prev) if (!(lineAt.get(id) < li)) add('block', where, 'previously', `"${id}" is not an Italian line of an earlier lesson`);
-    if (prev.length && prev.length !== 3) add('warn', where, 'previously', `${prev.length} lines (aim 3)`);
+    if (prev.length > 3) add('warn', where, 'previously', `${prev.length} lines (at most 3; one or two can be enough)`);
     const prevWords = prev.flatMap(id => content.lessons[lineAt.get(id)]?.chapters?.flatMap(ch => ch.lines ?? []).filter(l => l.id === id) ?? []).reduce((n, l) => n + tokenize(l.it).length, 0);
     if (prevWords > 30) add('warn', where, 'previously', `${prevWords} Italian words; keep "Tidigare…" under 20 s (about 30 words)`);
     for (const ch of L.chapters ?? []) for (const n of ch.shows_notes ?? []) if (!content.notes.has(n)) add('block', where, 'ref', `note "${n}" (chapter ${ch.id}) not found`);

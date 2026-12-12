@@ -190,7 +190,7 @@ test('ending (D1): a line of another lesson blocks; lines that are not the last 
   assert.equal(has(analyse(c).findings, L.id, 'ending', 'block'), true);
 });
 
-test('previously (D3): only Italian lines of earlier lessons; aim 3', () => {
+test('previously (D3): only Italian lines of earlier lessons; at most 3', () => {
   const c = basic();
   assert.ok(c.lessons.length >= 2, 'the fixture needs two lessons');
   const [A, B] = c.lessons;
@@ -199,7 +199,9 @@ test('previously (D3): only Italian lines of earlier lessons; aim 3', () => {
   B.previously = [itA[0]];
   let f = analyse(c).findings;
   assert.equal(has(f, B.id, 'previously', 'block'), false);
-  assert.equal(has(f, B.id, 'previously', 'warn'), true);       // 1 line, aim 3
+  assert.equal(has(f, B.id, 'previously', 'warn'), false);      // one line can be enough
+  B.previously = [itA[0], itA[0], itA[0], itA[0]];
+  assert.equal(has(analyse(c).findings, B.id, 'previously', 'warn'), true);   // more than 3
   B.previously = [itB[0]];                                       // its own line
   assert.equal(has(analyse(c).findings, B.id, 'previously', 'block'), true);
   A.previously = [itB[0]];                                       // a later lesson's line
