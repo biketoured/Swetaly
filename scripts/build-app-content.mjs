@@ -146,10 +146,10 @@ function build() {
     out.ending = out.chapters.flatMap(ch => ch.lines.filter(l => endIds.has(l.id)));
     if (out.ending.length !== endIds.size) warnings.push(`${L.id}: ending names a line that is not in this lesson`);
     for (const ch of out.chapters) ch.lines = ch.lines.filter(l => !endIds.has(l.id));
-    // D3 (Edvard, 2026-12-12): "Tidigare…", lines from earlier lessons read aloud at the start (without today's marks)
+    // D3 (Edvard, 2026-12-12): "Tidigare…", narration and dialogue from earlier lessons, read aloud at the start (without their marks)
     out.previously = (L.previously ?? []).map(id => {
       const at = lineIndex.get(id);
-      if (!at || at.lessonId === L.id || !at.line.it) { warnings.push(`${L.id}: previously names "${id}", which is not an Italian line of an earlier lesson`); return null; }
+      if (!at || at.lessonId === L.id) { warnings.push(`${L.id}: previously names "${id}", which is not a line of an earlier lesson`); return null; }
       const { gm, ...line } = at.line;
       return { ...line, lessonId: at.lessonId };
     }).filter(Boolean);

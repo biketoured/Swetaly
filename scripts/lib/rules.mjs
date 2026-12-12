@@ -29,9 +29,9 @@ export function analyse(content) {
   const cognates = new Set();        // known_words seen so far
   const sideLessons = new Map();     // wordId → lessons that declared it as a side word
   const results = [];
-  // every Italian story line → its lesson's place in the course ("Tidigare…", D3)
-  const lineAt = new Map();
-  content.lessons.forEach((L, i) => { for (const ch of L.chapters ?? []) for (const l of ch.lines ?? []) if (l.it) lineAt.set(l.id, i); });
+  // every story line (dialogue and narration) → its lesson's place in the course ("Tidigare…", D3)
+  const lineAt = new Map(), lineById = new Map();
+  content.lessons.forEach((L, i) => { for (const ch of L.chapters ?? []) for (const l of ch.lines ?? []) { lineAt.set(l.id, i); lineById.set(l.id, l); } });
 
   for (const [li, L] of content.lessons.entries()) {
     const pos = lessonNumber(L.id);
@@ -67,12 +67,12 @@ export function analyse(content) {
     if (ending.length && ending.every(id => lineIds.has(id)) && ending.some(id => !order.slice(-ending.length).includes(id))) {
       add('warn', where, 'ending', 'the ending lines are not the last lines of the story');
     }
-    // D3 "Tidigare…" (Edvard, 2026-12-12): up to three Italian lines from earlier lessons, read aloud in under 20 s
+    // D3 "Tidigare…" (Edvard, 2026-12-12): up to three lines (narration counts) from earlier lessons, read aloud in about 20 s
     const prev = L.previously ?? [];
-    for (const id of prev) if (!(lineAt.get(id) < li)) add('block', where, 'previously', `"${id}" is not an Italian line of an earlier lesson`);
+    for (const id of prev) if (!(lineAt.get(id) < li)) add('block', where, 'previously', `"${id}" is not a line of an earlier lesson`);
     if (prev.length > 3) add('warn', where, 'previously', `${prev.length} lines (at most 3; one or two can be enough)`);
-    const prevWords = prev.flatMap(id => content.lessons[lineAt.get(id)]?.chapters?.flatMap(ch => ch.lines ?? []).filter(l => l.id === id) ?? []).reduce((n, l) => n + tokenize(l.it).length, 0);
-    if (prevWords > 30) add('warn', where, 'previously', `${prevWords} Italian words; keep "Tidigare…" under 20 s (about 30 words)`);
+    const prevWords = prev.map(id => lineById.get(id)).filter(Boolean).reduce((n, l) => n + tokenize(l.it ?? l.action?.sv ?? '').length, 0);
+    if (prevWords > 45) add('warn', where, 'previously', `${prevWords} words; keep "Tidigare…" to about 20 s (about 45 words)`);
     for (const ch of L.chapters ?? []) for (const n of ch.shows_notes ?? []) if (!content.notes.has(n)) add('block', where, 'ref', `note "${n}" (chapter ${ch.id}) not found`);
     for (const e of L.exercises ?? []) {
       for (const n of e.notes ?? []) if (!content.notes.has(n)) add('block', where, 'ref', `note "${n}" (exercise ${e.id}) not found`);

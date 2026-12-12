@@ -27,7 +27,7 @@ side_words: [w-coniglio, w-ce-un-coniglio, w-ehi, w-cosi]   # coniglio and ehi: 
 names: [Paola, Marco, Anna, Luigi, nove, diciannove]   # relatives' names; number words count as numbers (class N) until numbers get a slot (work file §5 q1)
 
 ending: [L005-c2-24, L005-c2-22]   # D1: the hook into the next lesson, shown after the dessert
-previously: [L003-c2-16, L003-c2-13, L003-c2-22]   # D3 "Tidigare…": read aloud at the start
+previously: [L003-c2-16, L003-c2-13, L003-c2-25]   # D3 "Tidigare…": read aloud at the start
 chapters:
   - id: L005-c1
     title: {sv: "Vieni!", en: ""}

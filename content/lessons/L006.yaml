@@ -27,7 +27,7 @@ known_words: [w-pasta, w-e]                             # pasta = pasta; e (och)
 side_words: [w-ragu, w-grappa, w-tiramisu, w-ancora, w-tagliare]   # Edvard's three (§2) + ancora (his "bonus", step 6) + tagliare (moved from new words for ecco); 5 = the block limit
 names: [Verona]
 
-previously: [L005-c2-15, L005-c2-18]   # D3 "Tidigare…": read aloud at the start
+previously: [L005-c2-18, L005-c2-24, L005-c2-22]   # D3 "Tidigare…": read aloud at the start
 chapters:
   - id: L006-c1
     title: {sv: "Basta, grazie!", en: ""}

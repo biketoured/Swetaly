@@ -30,7 +30,7 @@ side_words: [w-costare, w-ce, w-bottiglia, w-qualche, w-tempo]   # costano; c'è
 names: [Lucia, Julian, Giacomo]   # Julian: the hiker (Edvard, step 6); Giacomo = Jacob in Italian
 
 ending: [L011-c2-19, L011-c2-20, L011-c2-25]   # D1: the hook into the next lesson, shown after the dessert
-previously: [L009-c2-22]   # D3 "Tidigare…": read aloud at the start
+previously: [L009-c2-20, L009-c2-21, L009-c2-22]   # D3 "Tidigare…": read aloud at the start
 chapters:
   - id: L011-c1
     title: {sv: "Tutto bene?", en: ""}

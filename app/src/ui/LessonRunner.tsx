@@ -259,12 +259,17 @@ export function LessonRunner({ lesson: L, onLeave, onRetry, startAt }: { lesson:
   );
 }
 
-/** "Tidigare…" (D3, Edvard 2026-12-12): three lines from earlier lessons, read aloud once at the start; skip any time. */
+/** "Tidigare…" (D3, Edvard 2026-12-12): up to three lines from earlier lessons, narration and dialogue, read aloud once
+ *  at the start (narration with the Swedish voice); skip any time. */
 function PreviouslyView({ lines, onTap, onNext }: { lines: (Line & { lessonId: string })[]; onTap: (t: Tapped) => void; onNext: () => void }) {
   const { t } = useTranslation();
   const play = useCallback(() => {
     let i = 0;
-    const go = () => { if (i < lines.length) say(lines[i++].it ?? '', { onEnd: go }); };
+    const go = () => {
+      if (i >= lines.length) return;
+      const l = lines[i++];
+      if (l.action) say(l.action, { lang: 'sv', onEnd: go }); else say(l.it ?? '', { onEnd: go });
+    };
     go();
   }, [lines]);
   useEffect(() => { play(); return () => stopSpeech(); }, [play]);

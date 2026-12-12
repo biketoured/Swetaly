@@ -64,7 +64,7 @@ button:disabled { opacity: .55; cursor: default; }
 .w:focus-visible { outline: 2px solid var(--sky-deep); }
 /* only the lesson's new, side and known words are underlined; the others can still be tapped (Edvard, 2026-12-12) */
 .w.plain { border-bottom: none; }
-.previously .who, .previously .it { color: var(--prev); }
+.previously .who, .previously .it, .previously .action { color: var(--prev); }
 .gm { color: var(--gram); text-decoration: underline 2px var(--gram); text-underline-offset: 3px; }
 .line .head { display: flex; align-items: center; gap: 0.4rem; }
 .line .head .who { flex: 1; }

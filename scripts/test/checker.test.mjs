@@ -190,7 +190,7 @@ test('ending (D1): a line of another lesson blocks; lines that are not the last 
   assert.equal(has(analyse(c).findings, L.id, 'ending', 'block'), true);
 });
 
-test('previously (D3): only Italian lines of earlier lessons; at most 3', () => {
+test('previously (D3): only lines of earlier lessons; at most 3', () => {
   const c = basic();
   assert.ok(c.lessons.length >= 2, 'the fixture needs two lessons');
   const [A, B] = c.lessons;
