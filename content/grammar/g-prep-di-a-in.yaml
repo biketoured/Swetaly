@@ -32,6 +32,15 @@ blocks:
       sv: "Regioner och stora öar tar också *in*: *in Toscana*, *in Sicilia*. Små öar tar *a*: *a Capri*."
       examples: []
 
+  # DRAFT 2026-12-12 (Claude, for Edvard to edit): the two uses the grammar dojo asks about that the rule above
+  # doesn't explain: di as Swedish -s / "av" (L009, L014, L015) and per = för (L008, L011, L015). Needs native check.
+  - id: n-di-per
+    type: contrast
+    misleads: [sv]
+    title: {sv: "*Di* som svenskans -s, och *per* = för", en: ""}
+    sv: "*Di* gör mer än att säga var du kommer ifrån. Det är också italienskans svar på svenskans -s. Italienskan har inget genitiv-s, så ägaren kommer efter, med *di* framför: *la bandiera di Gotland* = Gotlands flagga, ordagrant flaggan av Gotland. Engelskan gör likadant med of (the flag of Gotland), franskan med de. Samma *di* säger vad något innehåller eller består av: *una bottiglia di vino* = en vinflaska, *un'isola di pecore* = en ö full av får, *un po' di latte* = lite mjölk. *Per* betyder oftast för: *cento per la riparazione* = hundra för reparationen, *un americano per Lei?* = en americano till dig? Tips: kan du sätta ett -s eller säga av på svenska blir det *di*; säger du för blir det *per*."
+    en: ""
+
   # Verb grid and note for L012 (Edvard, 2026-12-09: "Andare and Essere in present tense for I, you, he/she and we only")
   - id: g-l012-andare-table
     type: table

@@ -21,7 +21,7 @@ Open items only. Format: `- [ ] (date added) task — context`. When done, delet
 - [ ] (2026-12-05) When convenient: try impara-italiano as a benchmark; Frantastique screenshots; cultural excerpts and quotes he likes, with sources.
 
 ## Content and stories
-- [ ] (2026-12-11) **g-prep-di-a-in** doesn't explain two uses the dojo asks about: *di* = Swedish -s (*la bandiera di Gotland*) and *per* (*per un anno*). Add them (Edvard + native check).
+- [ ] (2026-12-11) **g-prep-di-a-in: Edvard edits the draft note n-di-per** (*di* as Swedish -s / "av", *per* = för; the uses the dojo asks about). Native check line in content/checks-pending.md.
 - [ ] (2026-12-11) **P1:** six drawings for *su, sotto, dentro, dietro, davanti a, accanto a*, in the lesson that teaches them (any noun). Edvard draws.
 - [ ] (2026-12-11) **P3:** at least one *ma, poi* or *però* in every new lesson; order in proposals/pedagogics-2026-12-11.md.
 - [ ] (2026-12-11) **Tap the Swedish narration to see it in Italian** — needs an Italian text per narration line (native check).
