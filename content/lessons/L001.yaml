@@ -13,7 +13,7 @@ theme:
   sv: "Ciao eller buongiorno?"
   en: ""
 scene:
-  sv: "Vicenza, järnvägsstationen, en tidig morgon. Axel är 19 och tågluffar genom Europa. Planen: en enda dag i Italien, sedan vidare. Han kan ett enda italienskt ord: ciao, från en film. Han sitter på en bänk och väntar på tåget till Verona. Bredvid honom sitter en äldre dam med en stor resväska."
+  sv: "Tidig morgon på järnvägsstationen i Vicenza. Axel är 19 och tågluffar genom Europa. Han kan några enstaka fraser på italienska, mest från filmer han sett. Han sitter på en bänk och väntar på tåget till Verona. Bredvid honom sitter en äldre dam med en stor resväska."
   en: ""
 grammar: []                       # slot L001: no grammar point; every new item is a fixed phrase
 specials: []
@@ -44,7 +44,7 @@ chapters:
       - {id: L001-c1-11, who: teresa, it: "Bene, grazie! E tu?",      sv: "Bra, tack! Och du?"}
       - {id: L001-c1-12, who: luca,   it: "Bene, bene!",              sv: "Bra, bra!"}
       - {id: L001-c1-13, action: {sv: "Axel tittar på dem. Han tänker efter.", en: ""}}
-    shows_notes: [n-ciao-register, n-ciao-ni, n-ciao-use, p-ci-chi]
+    shows_notes: [n-ciao-register, n-ciao-ni, n-ciao-use ]
 
   - id: L001-c2
     title: {sv: "Buongiorno, signora!", en: ""}

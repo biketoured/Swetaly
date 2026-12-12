@@ -50,8 +50,9 @@ blocks:
   - id: n-io-o-tu-i
     type: contrast
     misleads: []
+    title: {sv: "Jag skrivo, du skrivi", en: ""}
     # Edvard's note (L012 q-answers, 2026-12-09), verbatim. Teacher check: true for the present indicative (sono, ho, vado; sei, hai, vai).
-    sv: "Verb i nutid som \"jag\" genomför slutar alltid på *-o* på italienska! Verb i nutid slutar på *i* om du genomför dem."
+    sv: "Verb i nutid som \"jag\" genomför slutar alltid på *-o* på italienska! Verb i nutid slutar på *-i* om du genomför dem: *io scrivo*, *tu scrivi*."
     en: ""
 
   - id: n-a-isola

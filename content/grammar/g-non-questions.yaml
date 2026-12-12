@@ -23,7 +23,7 @@ blocks:
     part: 1
     misleads: [sv]
     title: {sv: "Inte före verbet", en: ""}
-    sv: "På italienska vill man vara tydlig med inte redan från början, så *non* kommer före verbet. På svenska kommer inte efter verbet. *Non ho tempo* blir ordagrant \"jag inte har tid\". Det här är en skillnad mellan de flesta medelhavsspråk och de germanska språken. Ich bin nicht…, I am not…, Jeg er ikke… mot italienskans *Non sono*…, spanskans No soy… och till och med grekiskans Δεν είμαι… (den íme), där nekandet också kommer först. Det kan vara svårt för sydeuropéer att vänja sig vid vår lättvindiga behandling av ett så viktigt ord. Det fina är att du redan kan ordningen: i bisatser gör svenskan precis som italienskan. *Perché non capisco* = för att jag inte förstår. Vill du undvika att låta som en nybörjare, vänj dig vid *non* före verbet från början: *non capisco*, *non sono*."
+    sv: "På italienska vill man vara tydlig med att man ska säga en negativ mening redan från början, så *non* kommer före verbet. På svenska kommer inte efter verbet. *Non ho tempo* blir ordagrant \"jag inte har tid\". Det här är en skillnad mellan de flesta medelhavsspråk och de germanska språken. Ich bin nicht…, I am not…, Jeg er ikke… mot italienskans *Non sono*…, spanskans No soy… och till och med grekiskans Δεν είμαι… (den íme), där nekandet också kommer först. Det kan vara svårt för sydeuropéer att vänja sig vid vår lättvindiga behandling av ett så viktigt ord. Det fina är att du redan kan ordningen: i bisatser gör svenskan precis som italienskan. *Perché non capisco* = för att jag inte förstår. Vill du undvika att låta som en nybörjare, vänj dig vid *non* före verbet från början: *non capisco*, *non sono*."
     en: ""
 
   - id: n-no-non
@@ -31,7 +31,7 @@ blocks:
     part: 1
     misleads: [sv]
     title: {sv: "*No* eller *non*?", en: ""}
-    sv: "*No* betyder nej och står för sig självt: *No*! (Nej!) *Non* betyder inte och behöver alltid ett ord efter sig: *non capisco*, *non sono*. Här snubblar många, för spanskan klarar sig med ett ord till båda: No entiendo. Säger du *no capisco* låter du alltså spansk. En finess: *no* kan också ersätta en hel mening som aldrig sägs. *Perché no*? betyder Varför inte? (varför inte stanna?). Inget verb följer, och därför blir det *no* och inte *non*."
+    sv: "*No* betyder nej och står för sig självt: *No*! (Nej!) *Non* betyder inte och behöver alltid ett ord efter sig: *non capisco*, *non sono*. Här snubblar många, för spanskan klarar sig med ett ord till båda: No entiendo. Säger du *no capisco* låter du alltså spansk."
     en: ""
 
   - id: n-ch-k

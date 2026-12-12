@@ -330,7 +330,7 @@ words:
         type: contrast
         misleads: [sv]
         title: {sv: "*Perché*: varför och för att", en: ""}
-        sv: "*Perché* är ett ovanligt praktiskt ord, för det betyder både varför och för att. *Perché*? – *Perché non capisco*! (Varför? – För att jag inte förstår!) Samma ord i frågan och i svaret; det är bara tonen som skiljer. Flickans *Perché sì*! betyder ordagrant \"för att ja\", alltså vårt eget envisa \"Därför!\". Accenten är *é* som i idé, inte *è* (är), och betoningen ligger sist: per-KÉ."
+        sv: "*Perché* är ett ovanligt praktiskt ord, för det betyder både varför och för att. *Perché*? – *Perché non capisco*! (Varför? – För att jag inte förstår!) Samma ord i frågan och i svaret; det är bara tonen som skiljer. Flickans *Perché sì*! betyder ordagrant \"för att ja\", precis som svenslams \"Därför!\". Accenten är *é* som i idé, inte *è* (är), och betoningen ligger sist: per-KÉ."
         en: ""
 
   - id: w-vino
@@ -523,7 +523,8 @@ words:
       - id: n-basta
         type: contrast
         misleads: [sv]
-        sv: "Svenskan har lånat ordet: \"och därmed basta!\" Bara *basta*! låter lika bryskt på italienska: sluta nu! Det är *grazie* som gör det artigt. *Basta, grazie*! (eller *basta così, grazie*) är det vanliga sättet att säga nej tack, det räcker, när någon fyller på ditt glas eller din tallrik."
+        title: {sv: "*Bastare*", en: ""}
+        sv: "Svenskan har lånat ordet: \"och därmed basta!\". Bara *basta*! låter lika bryskt på italienska och är kanske något som småbarnsföräldrar mest använder: sluta nu! Lägger man till *grazie* blir det mer artigt. *Basta, grazie*! (eller *basta così, grazie*) är det vanliga sättet att säga nej tack, det räcker, när någon fyller på ditt glas eller din tallrik."
         en: ""
 
   - id: w-nonno
@@ -607,6 +608,7 @@ words:
       - id: n-mio-family
         type: contrast
         misleads: [sv]
+        title: {sv: "Släkten behöver inte *il*/*la*", en: ""}
         sv: "*Mio* liknar svenskans min. Med släktord i singular står det oftast utan artikel: *mio zio*, *mio padre*. Med *nonno*, *nonna*, *mamma* och *papà* går båda: *mio nonno* eller *il mio nonno*. Annars brukar artikeln vara med: *il mio caffè* (mitt kaffe)."
         en: ""
     # pos adj: a possessive adjective (aggettivo possessivo), so it may be a known word (content rule 5 covers article, prep, pronoun, conj)
@@ -719,7 +721,7 @@ words:
       - id: n-numeri
         type: contrast
         misleads: []
-        sv: "1 *uno*, 2 *due*, 3 *tre*, 4 *quattro*, 5 *cinque*, 6 *sei*, 7 *sette*, 8 *otto*. *Uno* är samma ord som *un* och *una*. *Sei* betyder också du är: *sei americano*? = är du amerikan? Uttal: c före e och i låter som ch i engelskans church: *cinque*, *cento* (inte sento), *cinquanta*. *Sette* och *otto* har långa konsonanter, som i svenskan."
+        sv: "1 *uno*, 2 *due*, 3 *tre*, 4 *quattro*, 5 *cinque*, 6 *sei*, 7 *sette*, 8 *otto*. *Uno* är samma ord som *un* och *una*. *Sei* betyder också du är: *sei americano*? = är du amerikan? Tänk på uttalet: c före e och i låter som ch i engelskans church: *cinque*, *cento* (inte sento), *cinquanta*."
         en: ""
   - {id: w-cento,      it: "cento",      pos: num, forms: ["cento", "centootto"], sv: "hundra (*centootto* = *cento* + *otto* = 108)", en: ""}
   - {id: w-in-tutto,    it: "in tutto",       pos: phrase, forms: ["in tutto"],      sv: "totalt, sammanlagt", en: ""}
@@ -774,9 +776,17 @@ words:
       - id: n-verb-groups
         type: contrast
         misleads: []
+        title: {sv: "*-are*, *-ere*, *-ire*", en: ""}
         # Edvard's note (L012 brief, 2026-12-09), toned down after the review (his q4 answer: "tone it down, fix the words
         # and the note with vado, vai and andiamo"): "de flesta", "nästan alla", "verbgrupperna", "kommer du lätt att kunna"
-        sv: "*Vado*, *vai* och *andiamo* hör alla till samma verb: *andare*. Nästan alla italienska verb slutar på *-are*, *-ere* eller *-ire*, och de flesta verb inom verbgrupperna böjs likadant. I slutet av kursen kommer du lätt att kunna veta nästan alla former av ett verb enbart av att kunna en form av verbet. De fyra viktigaste verben att kunna är tyvärr oregelbundna: *avere* → *ho*, *essere* → *sono*, *fare* → *faccio*, och *andare* → *vado*. Jag har, är, gör, går."
+        # Split in two on Edvard's request (2026-12-12): the verb groups here, the four irregular verbs in n-four-irregular.
+        sv: "*Vado*, *vai* och *andiamo* hör alla till samma verb: *andare*. Nästan alla italienska verb slutar på *-are*, *-ere* eller *-ire*, och de flesta verb inom verbgrupperna böjs likadant. I slutet av kursen kommer du lätt att kunna veta nästan alla former av ett verb enbart av att kunna en form av verbet."
+        en: ""
+      - id: n-four-irregular
+        type: trap
+        misleads: []
+        title: {sv: "De fyra oregelbundna", en: ""}
+        sv: "De fyra viktigaste verben att kunna är tyvärr oregelbundna: *avere* → *ho*, *essere* → *sono*, *fare* → *faccio*, och *andare* → *vado*. Jag har, är, gör, går."
         en: ""
   - {id: w-quando,       it: "quando",         pos: adverb, forms: ["quando"],           sv: "när (*quando vai*? = när åker du?; *quando sei a Trento* = när du är i Trento)", en: ""}
   - {id: w-tra,          it: "tra",            pos: prep,   forms: ["tra"],              sv: "om (om en tid: *tra quattro mesi* = om fyra månader); mellan. *Fra* betyder samma sak.", en: "", prompt: "om (till exempel om fyra månader); mellan"}
@@ -820,9 +830,10 @@ words:
       - id: n-noi-amo
         type: contrast
         misleads: []
+        title: {sv: "Älskar gemensamhet", en: ""}
         # Edvard's note (L015, 2026-12-10), verbatim; only the *...* marks added (content model P7).
         # 2026-12-11, q1 (Edvard: yes): added the sentence "Det kommer alltid ett i före: …".
-        sv: "Alla verb som utförs av \"vi\" i nutid slutar på *-amo*. Det kommer alltid ett i före: *parl-iamo*, *ved-iamo*. Samtidigt betyder *amo* jag älskar. Italienare älskar att vara och göra saker tillsammans. För att minnas verbens vi-form är *-amo* en bergsäker minnesregel, precis som *-o* för jag-form och *-i* för du-form. Det ska vi minnas! *Lo ricordiamo*!"
+        sv: "Alla verb som utförs av \"vi\" (*noi*) i nutid slutar på *-amo*, eller egentligen *-iamo*: det kommer alltid ett i före: *parl-iamo*, *ved-iamo*. Samtidigt betyder *amo* jag älskar. Italienare älskar att vara och göra saker tillsammans. För att minnas verbens vi-form är *-amo* en bergsäker minnesregel, precis som *-o* för jag-form och *-i* för du-form. Det ska vi minnas! *Lo ricordiamo*!"
         en: ""
   - {id: w-giugno,       it: "giugno",         pos: noun, gender: m, forms: ["giugno"], sv: "juni (*il due giugno* = den andra juni)", en: ""}
   - {id: w-fratello,     it: "il fratello",    pos: noun, gender: m, forms: ["fratello"], sv: "brodern (*mio fratello* = min bror)", en: ""}

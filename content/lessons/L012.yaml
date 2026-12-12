@@ -46,8 +46,6 @@ chapters:
       - {id: L012-c1-04, who: alice, it: "Alice. Sono svedese. Abito qui, a Linköping.", sv: "Alice. Jag är svensk. Jag bor här, i Linköping."}
       - {id: L012-c1-16, who: alice, it: "E tu? Di dove sei?",                   sv: "Och du? Var kommer du ifrån?"}   # the teacher: what Italians ask
       - {id: L012-c1-05, who: marta, it: "Io sono Marta. Sono di Napoli.",        sv: "Jag heter Marta. Jag är från Neapel."}
-      - {id: L012-c1-06, who: luca,    it: "Io sono qui per un anno.",              sv: "Jag är här i ett år."}
-      - {id: L012-c1-07, who: marta, it: "Anche io!",                             sv: "Jag också!"}
       - {id: L012-c1-08, action: {sv: "De går en bit under de stora ekarna. Runt omkring dem pratar studenterna engelska, spanska och tyska.", en: ""}}
       - {id: L012-c1-09, who: alice, it: "Vado a studiare all'estero.",           sv: "Jag ska plugga utomlands."}
       - {id: L012-c1-10, who: alice, it: "Vado in Italia!",                       sv: "Jag ska åka till Italien!"}   # the slot's chunk as one line (SLA researcher)
@@ -55,7 +53,7 @@ chapters:
       - {id: L012-c1-12, who: alice, it: "A Trento.",                             sv: "I Trento."}
       - {id: L012-c1-13, action: {sv: "Luca stannar mitt på stigen.", en: ""}}
       - {id: L012-c1-14, who: luca,    it: "A Trento? Io sono di Trento!",          sv: "I Trento? Jag är från Trento!"}
-      - {id: L012-c1-15, action: {sv: "Marta tittar på Alice och sedan på Luca, och ler. Innan bussen går tillbaka till stan byter Alice och Luca nummer. Marta blinkar åt Alice.", en: ""}}
+      - {id: L012-c1-15, action: {sv: "Marta tittar på Alice och sedan på Luca, och ler. Innan bussen går tillbaka till stan byter de nummer. Marta blinkar åt Alice.", en: ""}}
     shows_notes: [n-di-a-in]
 
   - id: L012-c2
@@ -79,7 +77,7 @@ chapters:
       - {id: L012-c2-18, who: alice, it: "In montagna? Con la nonna?!",           sv: "Upp i bergen? Med mormor?!"}
       - {id: L012-c2-15, who: luca,    it: "Sì!",                                 sv: "Ja!"}
       - {id: L012-c2-16, action: {sv: "Luca visar en bild på telefonen: en liten dam i vandringskängor på en bergstopp. Bredvid henne står en stor resväska.", en: ""}}
-    shows_notes: [n-verb-groups, n-io-o-tu-i]
+    shows_notes: [n-verb-groups, n-four-irregular, n-io-o-tu-i]
 
 exercises:
   - id: L012-e01

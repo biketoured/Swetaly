@@ -83,7 +83,6 @@ chapters:
       - {id: L006-c2-12, who: nonna,   it: "Ciao, Axel!",                  sv: "Hej då, Axel!"}
       - {id: L006-c2-13, who: axel,    it: "Ciao, nonna!",                 sv: "Hej då, nonna!"}
       - {id: L006-c2-14, action: {sv: "På perrongen i Vicenza var det Luca som sa Ciao, nonna! till sin mormor. Nu säger Axel det själv. Italienskan har gjort honom till en i familjen.", en: ""}}
-    shows_notes: [n-en-ett]
 
 exercises:
   # Order: article items spread out and two of them after c2 (SLA, Peter); answers are new sentences except the dictation and the speak item.
