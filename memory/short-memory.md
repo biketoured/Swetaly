@@ -6,4 +6,5 @@ Keep this to a few lines. Delete lines when they are finished; move anything las
 - **App v1** is on main: lessons, tap bar, Ordlista, word/writing/grammar dojos, design page, CL lines ("Ordagrant"), three-card rule.
 - **Phone test** (2026-12-12): Edvard tested on the test site and his backup was analysed; decisions are in long memory. Test site build a4c8e3f (content 14:55, includes all of today) waits for his push.
 - **Built 2026-12-12:** numbers 1–8 as eight cards; D1 `ending:` (L014), F3 grammar marks (placeholder colour), D3 "Tidigare…" (`previously:`, picked in the lesson loop). 99 app + 41 tool tests; checker 0 block, 75 warn. Not seen in a real browser yet.
+- **Palette applied 2026-12-12** (beige, dark green, ochre accent, teal/amber/rust feedback); seen in headless Chrome on the design page, not yet on the phone; test site not rebuilt.
 - **Git:** main is ahead of origin; Edvard pushes.

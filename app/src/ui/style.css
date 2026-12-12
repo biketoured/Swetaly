@@ -1,45 +1,50 @@
-/* Hippolangus v1. Colours: docs/architecture.md §9a (Edvard's palette). Ported from the learner test view (deleted 2026-12-12; in git history).
+/* Hippolangus v1. Colours: docs/architecture.md (Edvard's palette, 2026-12-12; tools/palette/research.html). Ported from the learner test view (deleted 2026-12-12; in git history).
    Font sizes are in rem, so the text-size setting (root font size) scales everything.
    Phone width only: on a computer it is a centred phone-width column (Edvard, 2026-12-07). */
 :root {
-  --green: #1E3D2F; --green-mid: #3A6B4A; --stone: #d4c5ac; --soil: #7A5C3E;
-  --red: #a0503b; --yellow-soft: #E8CC7A; --sky-deep: #4A7A96; --sky-pale: #B8D4E0;
-  --text: #1A1A18; --muted: #7A7260; --white: #FDFAF4; --paper: #fff; --story-sv: #55534c; --story-cl: #6b5235;
-  --prev: #66645e; /* "Tidigare…": a bleaker story text (Edvard; 5.7:1 on paper) */
-  --gram: #6E3FA3; /* F3 today's grammar in the story: placeholder until Edvard's palette (6.9:1 on paper) */
-  /* design page controls (#/design); these defaults are the current look */
+  /* the palette (Edvard, 2026-12-12): a warm beige page, dark green main colour, an ochre accent */
+  --bg: #f7efe0; --paper: #fdfaf4; --green: #1e4731; --text: #1d1a15;
+  --muted: #716b5f; /* 4.6:1 on the beige page (the old #7A7260 fell to 4.2:1) */
+  --accent: #c5953b; --accent-tint: #f6e6cb; /* fills only, never text: its text shade looks like "almost" */
+  /* feedback: colour-blind-safe hues (teal, amber, dark rust), each ≥ 4.5:1; tints at OKLCH lightness 0.93, chroma 0.04 */
+  --ok: #157365; --almost: #8d5e00; --wrong: #791a00;
+  --ok-bg: #ccf1e9; --almost-bg: #f8e5cb; --wrong-bg: #ffe0d8;
+  --slip: #519e8f; --slip-bg: #e6f8f4; /* the forgiven-slip tier: a lighter teal */
+  /* kept from the first palette (Edvard): stone lines, sky blue for tap words and info, purple grammar marks */
+  --stone: #d4c5ac; --sky-deep: #4A7A96; --sky-pale: #B8D4E0; --it-blue: #1d3f63;
+  --story-sv: #55534c; --story-cl: #6b5235;
+  --prev: #66645e; /* "Tidigare…": a bleaker story text (Edvard; 5.2:1 on the beige) */
+  --gram: #6E3FA3; /* F3 today's grammar in the story (Edvard: keep the purple; 6.3:1 on the beige) */
+  /* design page controls (#/design) */
   --radius: 10px; --font: system-ui, sans-serif; --lh: 1.55;
-  --fb-ok-bg: #d6e6da; --fb-slip: #7fb88c; --fb-slip-bg: #eef7f0; --fb-almost-bg: #fbf3dc; --it-blue: #1d3f63;
-  --opt-right-bg: #e8f0e9; --opt-wrong-bg: #f6e7e2;
-  --rate-again: #f2cfc6; --rate-good: #cfe5d4; --rate-easy: #c4e8e3;
 }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--white); color: var(--text); font: 1.125rem/var(--lh) var(--font); }
+body { margin: 0; background: var(--bg); color: var(--text); font: 1.125rem/var(--lh) var(--font); }
 main { max-width: 30rem; margin: 0 auto; padding: 0.5rem 1rem 9rem; }
 h1 { font-size: 1.5rem; margin: 0.75rem 0 0.25rem; } h2 { font-size: 1.3rem; margin: 1rem 0 0.5rem; } h3 { font-size: 1.125rem; margin: 0.9rem 0 0.4rem; }
 .muted { color: var(--muted); font-size: 1rem; }
-a { color: var(--green-mid); }
+a { color: var(--green); }
 
 /* header and main menu */
 .apphead { max-width: 30rem; margin: 0 auto; display: flex; align-items: center; padding: 0.4rem 1rem 0; }
 .apphead .brand { flex: 1; font-weight: 700; color: var(--green); }
-.mainnav { position: fixed; left: 0; right: 0; bottom: 0; display: flex; justify-content: center; gap: 0.5rem; background: var(--white); border-top: 1px solid var(--stone); padding: 0.4rem 0.5rem calc(0.4rem + env(safe-area-inset-bottom)); z-index: 8; }
+.mainnav { position: fixed; left: 0; right: 0; bottom: 0; display: flex; justify-content: center; gap: 0.5rem; background: var(--bg); border-top: 1px solid var(--stone); padding: 0.4rem 0.5rem calc(0.4rem + env(safe-area-inset-bottom)); z-index: 8; }
 .mainnav button { flex: 1; max-width: 14rem; border: none; border-radius: var(--radius); background: none; color: var(--muted); }
 .mainnav button.on { background: var(--sky-pale); color: var(--green); font-weight: 700; }
 
 /* top bar with progress */
-.top { position: sticky; top: 0; background: var(--white); padding: 0.5rem 0 0.4rem; z-index: 5; display: flex; align-items: center; gap: 0.5rem; }
+.top { position: sticky; top: 0; background: var(--bg); padding: 0.5rem 0 0.4rem; z-index: 5; display: flex; align-items: center; gap: 0.5rem; }
 .top .title { flex: 1; font-size: 0.95rem; color: var(--muted); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .bar { height: 6px; background: var(--stone); border-radius: 3px; overflow: hidden; margin-bottom: 0.5rem; }
-.bar > div { height: 100%; background: var(--green-mid); }
+.bar > div { height: 100%; background: var(--green); }
 
 /* buttons: touch targets ≥ 44 px (§9) */
 button { font: inherit; min-height: 48px; padding: 0.5rem 1rem; border-radius: var(--radius); border: 2px solid var(--green); background: var(--paper); color: var(--green); cursor: pointer; }
-button.primary { background: var(--green); color: var(--white); width: 100%; margin-top: 1rem; }
-button.solid { background: var(--green); color: var(--white); }
+button.primary { background: var(--green); color: var(--paper); width: 100%; margin-top: 1rem; }
+button.solid { background: var(--green); color: var(--paper); }
 button.small { min-height: 44px; min-width: 44px; padding: 0.25rem 0.6rem; font-size: 1rem; }
-button.link { border: none; background: none; color: var(--green-mid); text-decoration: underline; min-height: 44px; padding: 0.25rem 0.5rem; }
+button.link { border: none; background: none; color: var(--green); text-decoration: underline; min-height: 44px; padding: 0.25rem 0.5rem; }
 button:disabled { opacity: .55; cursor: default; }
 .row { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.75rem; }
 .row > button { flex: 1; }
@@ -52,9 +57,9 @@ button:disabled { opacity: .55; cursor: default; }
 .lesson { display: flex; width: 100%; text-align: left; align-items: center; gap: 0.75rem; padding: 0.75rem; margin: 0.5rem 0; border: 1px solid var(--stone); border-radius: var(--radius); background: var(--paper); color: var(--text); min-height: 64px; }
 .lesson .id { font-weight: 700; min-width: 3rem; }
 .lesson .th { flex: 1; }
-.lesson.locked { opacity: 1; color: var(--muted); background: var(--white); }
+.lesson.locked { opacity: 1; color: var(--muted); background: var(--bg); }
 .tag { font-size: 0.875rem; border: 1px solid var(--stone); border-radius: var(--radius); padding: 0 0.5rem; color: var(--muted); white-space: nowrap; }
-.tag.done { border-color: var(--green-mid); color: var(--green-mid); }
+.tag.done { border-color: var(--ok); color: var(--ok); }
 
 /* story */
 .line { margin: 0.9rem 0; padding: 0.25rem 0; border-radius: 6px; }
@@ -64,12 +69,14 @@ button:disabled { opacity: .55; cursor: default; }
 .w:focus-visible { outline: 2px solid var(--sky-deep); }
 /* only the lesson's new, side and known words are underlined; the others can still be tapped (Edvard, 2026-12-12) */
 .w.plain { border-bottom: none; }
+/* Settings: the underline in ochre instead of blue (Edvard, 2026-12-12). Paler: 2.4:1 on the beige, blue 4.1:1 */
+html[data-wordline="accent"] .w:not(.plain) { border-bottom-color: var(--accent); }
 .previously .who, .previously .it, .previously .action { color: var(--prev); }
 .gm { color: var(--gram); text-decoration: underline 2px var(--gram); text-underline-offset: 3px; }
 .line .head { display: flex; align-items: center; gap: 0.4rem; }
 .line .head .who { flex: 1; }
 /* Swedish in the story (translations and narration) is dark grey, the Italian lines stay in the normal text colour
-   (Edvard, 2026-12-10). #55534c on --white is about 7.3:1, above WCAG AAA. */
+   (Edvard, 2026-12-10). #55534c is 6.7:1 on the beige page and 7.4:1 on cards. */
 .sv { margin-top: 0.25rem; font-size: 1.125rem; color: var(--story-sv); }
 .cl { margin-top: 0.15rem; font-size: 1.0625rem; font-style: italic; color: var(--story-cl); }
 .chaphead { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
@@ -77,7 +84,7 @@ button:disabled { opacity: .55; cursor: default; }
 .action { margin: 0.9rem 0; padding: 0.1rem 0 0.1rem 0.6rem; border-left: 4px solid var(--stone); color: var(--story-sv); }
 .note { background: var(--paper); border-left: 4px solid var(--stone); padding: 0.5rem 0.75rem; margin: 0.6rem 0; font-size: 1.06rem; white-space: pre-line; }
 .note i { font-style: normal; font-weight: 600; }
-details summary { cursor: pointer; color: var(--green-mid); min-height: 32px; }
+details summary { cursor: pointer; color: var(--green); min-height: 32px; }
 table { border-collapse: collapse; width: 100%; font-size: 1.06rem; } td, th { border-bottom: 1px solid var(--stone); padding: 0.35rem; text-align: left; }
 
 /* exercises */
@@ -87,10 +94,10 @@ table { border-collapse: collapse; width: 100%; font-size: 1.06rem; } td, th { b
 .blank { display: inline-block; min-width: 3em; border-bottom: 3px solid var(--text); }
 .opt { display: block; width: 100%; text-align: left; margin: 0.5rem 0; font-size: 1.25rem; }
 .opt:disabled { opacity: 1; }
-.opt.right { border-color: var(--green-mid); background: var(--opt-right-bg); }
-.opt.chosen-wrong { border-color: var(--red); background: var(--opt-wrong-bg); }
+.opt.right { border-color: var(--ok); background: var(--ok-bg); }
+.opt.chosen-wrong { border-color: var(--wrong); background: var(--wrong-bg); }
 .opt .mark { font-weight: 700; }
-.opt.right .mark { color: var(--green-mid); } .opt.chosen-wrong .mark { color: var(--red); }
+.opt.right .mark { color: var(--ok); } .opt.chosen-wrong .mark { color: var(--wrong); }
 input[type=text], textarea, select { font: inherit; font-size: 1.25rem; width: 100%; padding: 0.6rem; border: 2px solid var(--stone); border-radius: var(--radius); background: var(--paper); color: var(--text); }
 select { font-size: 1.06rem; min-height: 48px; margin-top: 0.25rem; }
 textarea { font-size: 1.06rem; min-height: 7rem; }
@@ -119,13 +126,13 @@ table.grid td:last-child { width: 5.5rem; }
 /* dojo: "Lägg till fler ord" */
 .more { margin-top: 2rem; border-top: 1px solid var(--stone); padding-top: 1rem; }
 .more button { width: 100%; }
-/* four tiers (Edvard, 2026-12-10): dark green exact, light green forgiven slip, yellow almost, red wrong */
-.fb.ok { border-color: var(--green); background: var(--fb-ok-bg); }
-.fb.ok.slip { border-color: var(--fb-slip); background: var(--fb-slip-bg); }
-.fb.almost { border-color: var(--soil); background: var(--fb-almost-bg); }
-.fb.wrong { border-color: var(--red); }
+/* four tiers (Edvard, 2026-12-10; colours 2026-12-12): teal exact, light teal forgiven slip, amber almost, dark rust wrong */
+.fb.ok { border-color: var(--ok); background: var(--ok-bg); }
+.fb.ok.slip { border-color: var(--slip); background: var(--slip-bg); }
+.fb.almost { border-color: var(--almost); background: var(--almost-bg); }
+.fb.wrong { border-color: var(--wrong); background: var(--wrong-bg); }
 .fb .label { font-weight: 700; }
-.fb.ok .label { color: var(--green); } .fb.ok.slip .label { color: var(--green-mid); }
+.fb.ok .label { color: var(--ok); } .fb.ok.slip .label { color: var(--ok); }
 /* Italian words marked *…* in notes (Settings: itStyle) */
 .itw { font-weight: 700; }
 html[data-itstyle="italic"] .itw { font-style: italic; }
@@ -135,7 +142,7 @@ html[data-itstyle="italic"] .itw { font-style: italic; }
 .itw.say { cursor: pointer; text-decoration: underline dotted var(--sky-deep); text-decoration-thickness: 2px; text-underline-offset: 0.2em; border-radius: 3px; }
 .itw.say:focus-visible { outline: 2px solid var(--sky-deep); outline-offset: 1px; }
 html[data-itstyle="green"] .itw { color: var(--green); }
-html[data-itstyle="blue"] .itw { color: var(--it-blue); } .fb.wrong .label { color: var(--red); } .fb.almost .label { color: var(--soil); }
+html[data-itstyle="blue"] .itw { color: var(--it-blue); } .fb.wrong .label { color: var(--wrong); } .fb.almost .label { color: var(--almost); }
 .answer { font-size: 1.25rem; font-weight: 600; margin: 0.4rem 0; }
 
 /* reveal card (word round, reviews, dojo) */
@@ -145,15 +152,15 @@ html[data-itstyle="blue"] .itw { color: var(--it-blue); } .fb.wrong .label { col
 .reveal .known { width: 100%; margin-top: 0.75rem; border-style: dashed; }
 .dojo .reveal .big { font-size: 2rem; margin-top: 2rem; }
 
-.dessert { background: var(--yellow-soft); border-radius: var(--radius); padding: 0.9rem; margin: 0.75rem 0; }
-.warnbox { background: var(--yellow-soft); border-radius: var(--radius); padding: 0.6rem 0.75rem; margin: 0.6rem 0; font-size: 1rem; }
+.dessert { background: var(--accent-tint); border-left: 4px solid var(--accent); border-radius: var(--radius); padding: 0.9rem; margin: 0.75rem 0; }
+.warnbox { background: var(--almost-bg); border-radius: var(--radius); padding: 0.6rem 0.75rem; margin: 0.6rem 0; font-size: 1rem; }
 .infobox { background: var(--sky-pale); border-radius: var(--radius); padding: 0.6rem 0.75rem; margin: 0.6rem 0; font-size: 1rem; }
-.infobox.ok { background: var(--opt-right-bg); } .infobox.warn { background: var(--yellow-soft); }
+.infobox.ok { background: var(--ok-bg); } .infobox.warn { background: var(--almost-bg); }
 
 /* Ordlista */
 .tabs { display: flex; gap: 0.5rem; margin: 1rem 0 0.25rem; }
 .tabs button { flex: 1; }
-.tabs button.on { background: var(--green); color: var(--white); }
+.tabs button.on { background: var(--green); color: var(--paper); }
 .wordlist { list-style: none; padding: 0; margin: 0; }
 .wordrow { display: flex; width: 100%; gap: 0.75rem; text-align: left; border: none; border-bottom: 1px solid var(--stone); border-radius: 0; background: none; color: var(--text); padding: 0.5rem 0.25rem; }
 .wordrow .wit { font-weight: 600; min-width: 40%; }
@@ -179,11 +186,11 @@ html[data-itstyle="blue"] .itw { color: var(--it-blue); } .fb.wrong .label { col
 .verbex li { margin: 0.375rem 0; }
 
 /* answers not saved */
-.savebanner { position: sticky; top: 0; z-index: 20; background: var(--yellow-soft); border-bottom: 2px solid var(--text); padding: 0.6rem 0.9rem; font-size: 1rem; }
+.savebanner { position: sticky; top: 0; z-index: 20; background: var(--almost-bg); border-bottom: 2px solid var(--text); padding: 0.6rem 0.9rem; font-size: 1rem; }
 
 /* ---- Design page (#/design, Edvard 2026-12-11): every screen in a phone-sized frame, plus live controls ---- */
 .design { font-size: 1rem; }
-.design .dhead { position: sticky; top: 0; z-index: 20; background: var(--white); border-bottom: 1px solid var(--stone); padding: 0.5rem 1rem; }
+.design .dhead { position: sticky; top: 0; z-index: 20; background: var(--bg); border-bottom: 1px solid var(--stone); padding: 0.5rem 1rem; }
 .design .dhead h1 { font-size: 1.2rem; margin: 0; }
 .design .dhead .row { margin-top: 0.4rem; align-items: center; }
 .design .dhead .row > button { flex: 0 0 auto; }
@@ -198,22 +205,24 @@ html[data-itstyle="blue"] .itw { color: var(--it-blue); } .fb.wrong .label { col
 .design figure { margin: 0; }
 .design figcaption { font-weight: 700; margin-bottom: 0.3rem; font-size: 0.95rem; }
 /* transform makes the frame the containing block for the app's fixed bars (menu, tap bar), so they stay inside it */
-.dframe { position: relative; transform: translateZ(0); overflow: hidden; height: 780px; border: 1px solid var(--stone); border-radius: 18px; background: var(--white); box-shadow: 0 2px 10px rgba(0,0,0,.08); }
+.dframe { position: relative; transform: translateZ(0); overflow: hidden; height: 780px; border: 1px solid var(--stone); border-radius: 18px; background: var(--bg); box-shadow: 0 2px 10px rgba(0,0,0,.08); }
 .dframe-scroll { height: 100%; overflow-y: auto; }
 .dframe-scroll main { padding-bottom: 6rem; }
 .design .copied { white-space: pre; font: 0.8rem/1.4 ui-monospace, monospace; background: var(--paper); border: 1px solid var(--stone); padding: 0.5rem; width: 100%; height: 8rem; }
 
 /* Edvard, 2026-12-12 */
 h2.center { text-align: center; }
-/* rating buttons (Igen / Svårt / Bra / Lätt) take a colour while pressed; Svårt keeps the plain look */
-.rate button.r1:active { background: var(--rate-again); }
-.rate button.r3:active { background: var(--rate-good); }
-.rate button.r4:active { background: var(--rate-easy); }
-/* a completely right answer (the dark-green tier) sends out a green ring */
+/* rating buttons take a colour while pressed (Edvard, 2026-12-12): Igen, Svårt, Bra = the three feedback tints,
+   Lätt = light blue; "Kan redan" stays plain */
+.rate button.r1:active { background: var(--wrong-bg); }
+.rate button.r2:active { background: var(--almost-bg); }
+.rate button.r3:active { background: var(--ok-bg); }
+.rate button.r4:active { background: var(--sky-pale); }
+/* a completely right answer (the exact tier) sends out a ring in the correct colour */
 @keyframes fb-burst {
-  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--green-mid) 60%, transparent); transform: scale(0.98); }
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--ok) 60%, transparent); transform: scale(0.98); }
   35% { transform: scale(1.015); }
-  100% { box-shadow: 0 0 0 22px color-mix(in srgb, var(--green-mid) 0%, transparent); transform: scale(1); }
+  100% { box-shadow: 0 0 0 22px color-mix(in srgb, var(--ok) 0%, transparent); transform: scale(1); }
 }
 .fb.ok.exact { animation: fb-burst 0.75s ease-out 1; }
 @media (prefers-reduced-motion: reduce) { .fb.ok.exact { animation: none; } }

@@ -70,6 +70,11 @@ export function SettingsScreen({ onBack }: { onBack: () => void }) {
         </select>
       </label>
       <p className="muted">{t('settings.itExample')} <b className="itw" lang="it">capisco</b>.</p>
+      <label className="field">{t('settings.wordLine')}
+        <select value={settings.wordLine} onChange={e => void setSettings({ wordLine: e.target.value as 'blue' | 'accent' })}>
+          <option value="blue">{t('settings.lineBlue')}</option><option value="accent">{t('settings.lineAccent')}</option>
+        </select>
+      </label>
       <p className="muted">{!speechAvailable() ? t('settings.noSpeech') : italianVoiceName() ? t('settings.voice', { name: italianVoiceName() }) : t('settings.noItalianVoice')}</p>
       <label className="field check">
         <input type="checkbox" checked={settings.backlogCounter} onChange={e => void setSettings({ backlogCounter: e.target.checked })} />

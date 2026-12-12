@@ -403,6 +403,11 @@ test('Italian words marked *…* in notes render as styled Italian; the style fo
   await act(async () => { fireEvent.change(screen.getByLabelText('Italienska ord i förklaringar'), { target: { value: 'blue' } }); });
   expect(document.documentElement.dataset.itstyle).toBe('blue');
   expect(await store.get('settings')).toMatchObject({ itStyle: 'blue' });
+  // the underline of the lesson's words: blue by default, ochre on request (Edvard, 2026-12-12)
+  expect(document.documentElement.dataset.wordline).toBe('blue');
+  await act(async () => { fireEvent.change(screen.getByLabelText(/Understrykning av lektionens ord/), { target: { value: 'accent' } }); });
+  expect(document.documentElement.dataset.wordline).toBe('accent');
+  expect(await store.get('settings')).toMatchObject({ wordLine: 'accent' });
 });
 
 test('feedback with *…* marks shows styled Italian, never literal asterisks', async () => {

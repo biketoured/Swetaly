@@ -19,9 +19,11 @@ export interface Settings {
   itStyle: 'italic' | 'green' | 'blue';
   /** "Ordagrant": the word-for-word Swedish (CL) under each Italian story line (Edvard, 2026-12-12; E5) */
   showCl: boolean;
+  /** the underline of the lesson's words in the story: blue (default) or the ochre accent (Edvard, 2026-12-12) */
+  wordLine: 'blue' | 'accent';
 }
 
-export const DEFAULT_SETTINGS: Settings = { uiLang: 'sv', fontScale: 1, speechRate: 1, backlogCounter: false, itStyle: 'italic', showCl: false };
+export const DEFAULT_SETTINGS: Settings = { uiLang: 'sv', fontScale: 1, speechRate: 1, backlogCounter: false, itStyle: 'italic', showCl: false, wordLine: 'blue' };
 
 /** A save that takes longer than this counts as failed (it is retried, and repeating a save is harmless). */
 const SAVE_TIMEOUT_MS = 4000;
@@ -59,6 +61,7 @@ export function applySettings(s: Settings): void {
   document.documentElement.style.fontSize = `${100 * s.fontScale}%`;
   document.documentElement.lang = s.uiLang;
   document.documentElement.dataset.itstyle = s.itStyle;
+  document.documentElement.dataset.wordline = s.wordLine;
   void i18n.changeLanguage(s.uiLang);
 }
 
