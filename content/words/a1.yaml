@@ -460,6 +460,15 @@ words:
     en: ""
     # a chunk from stare; the verb comes with g-fare-stare.
 
+  - id: w-faccio
+    it: "faccio"
+    pos: verb
+    forms: ["faccio"]
+    sv: "jag gör (av *fare*, att göra)"
+    en: ""
+    # Edvard 2026-12-12: new in L005 (the nonna's "Faccio così."), as a word of its own like andiamo. The verb fare,
+    # its full table and grammar come with g-fare-stare (L020).
+
   - {id: w-ehi,       it: "ehi!",      pos: interj,  forms: ["ehi"],       sv: "hallå!, hörru!",          en: ""}
 
   - id: w-ce-un-coniglio

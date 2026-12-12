@@ -20,10 +20,10 @@ grammar: [g-avere-sg]
 specials: []
 pronunciation: [p-gn-gli]         # Edvard's gn/gli note (L005 §3); h is silent: a note in g-avere-sg (n-h-silent)
 
-new_words:     # 10 items (slot max 10)
-  [w-avere, w-io, w-lui, w-fame, w-sete, w-anno, w-vieni, w-nonna, w-come-ti-chiami, w-sto-bene]
+new_words:     # 11 items (slot max 10; faccio added by Edvard 2026-12-12)
+  [w-avere, w-io, w-lui, w-fame, w-sete, w-anno, w-vieni, w-nonna, w-come-ti-chiami, w-sto-bene, w-faccio]
 known_words: [w-mamma, w-e]   # e (och): Edvard 2026-12-06, "an easy word that most swedes kind of know" (exception in checker-config knownGrammarWords)
-side_words: [w-coniglio, w-ce-un-coniglio, w-ehi]   # coniglio and ehi: Edvard; c'è un coniglio: his line
+side_words: [w-coniglio, w-ce-un-coniglio, w-ehi, w-cosi]   # coniglio and ehi: Edvard; c'è un coniglio: his line
 names: [Paola, Marco, Anna, Luigi, nove, diciannove]   # relatives' names; number words count as numbers (class N) until numbers get a slot (work file §5 q1)
 
 chapters:
@@ -41,6 +41,7 @@ chapters:
       - {id: L005-c1-22, who: nonna,   it: "Sto bene. Come ti chiami?",         sv: "Jag mår bra. Vad heter du?"}
       - {id: L005-c1-23, who: axel,    it: "Axel.",                             sv: "Axel."}
       - {id: L005-c1-05, who: nonna,   it: "Vieni! Vieni, Axel!",               sv: "Kom! Kom, Axel!"}
+      - {id: L005-c1-24, who: nonna,   it: "Faccio così.",              sv: "Jag gör så här…"}   # Edvard 2026-12-12
       - {id: L005-c1-06, action: {sv: "Nonnan visar hur man gör: ett snabbt klipp, och klasen ligger i korgen.", en: ""}}
       - {id: L005-c1-19, action: {sv: "Axel klipper ett par klasar och passar på att äta ett par druvor som lossnar och faller ned på marken.", en: ""}}
       - {id: L005-c1-07, who: nonna,   it: "Hai fame?",                         sv: "Är du hungrig? (Har du hunger?)"}
