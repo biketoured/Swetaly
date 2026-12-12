@@ -3,7 +3,7 @@
 Open items only. Format: `- [ ] (date added) task — context`. When done, delete the line (put anything lasting in long-memory.md first). Native and fact checks are in `content/checks-pending.md`.
 
 ## Next (Claude builds)
-- [ ] (2026-12-12) **Backfill `previously:` ("Tidigare…") and `ending:` in the written lessons?** Built and in the lesson loop; only L014 has an ending so far, and no lesson has `previously:` yet. Candidates for an ending: L009 (the engine), L011 (the zio's call). Ask Edvard.
+- [ ] (2026-12-12) **Backfill `previously:` ("Tidigare…") in the written lessons?** No lesson has it yet, so the screen never shows. Endings are set for L002, L003, L005, L009, L011, L014. Ask Edvard.
 - [ ] (2026-12-12) **B4 plans (write, don't build):** accounts/sync and streaks: costs, risks, options. Include a 6-hour cooldown on a completed lesson (failed lessons are now retaken at once and passed on short-term memory) and the data rules in long memory.
 
 ## Waiting for Edvard
