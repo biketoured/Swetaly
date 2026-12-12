@@ -1,6 +1,6 @@
 # Accounts and sync: a plan (draft)
 
-**Status:** draft for Edvard, 2026-12-12. Nothing is built. Decisions A1–A5 at the end.
+**Status:** parked until an official launch (Edvard, 2026-12-12): no hosting or server choice before then. Nothing is built. Decisions A1–A5 at the end; A4 (cooldown) needs no account.
 
 ## What an account is for
 - **One thing at first: your progress survives a lost or new phone.** Today that needs a manual backup file.
