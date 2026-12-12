@@ -54,24 +54,45 @@ test('a colour change applies to the whole page, is copied as text, and is gone 
   const r = render(<Root />);
   await waitFor(() => expect(document.querySelectorAll('.dframe').length).toBeGreaterThan(10), { timeout: 5000 });
   const root = document.documentElement;
-  fireEvent.change(within(document.querySelector('.panel') as HTMLElement).getByLabelText('Mörkgrön'), { target: { value: '#123456' } });
-  expect(root.style.getPropertyValue('--green')).toBe('#123456');
+  fireEvent.change(within(document.querySelector('.panel') as HTMLElement).getByLabelText('Huvudfärg'), { target: { value: '#123456' } });
+  expect(root.style.getPropertyValue('--main')).toBe('#123456');
   fireEvent.change(within(document.querySelector('.panel') as HTMLElement).getByLabelText(/^Textstorlek/), { target: { value: '1.2' } });
   expect(root.style.fontSize).toBe('120%');
   await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Kopiera ändringar' })); });
   const copied = (screen.getByLabelText('Ändringarna') as HTMLTextAreaElement).value;
-  expect(copied).toContain('--green: #123456;');
+  expect(copied).toContain('--main: #123456;');
   expect(copied).toContain('Textstorlek: 120 %');
-  expect(JSON.parse(localStorage.getItem('hippo-design-draft')!).vars['--green']).toBe('#123456');
+  expect(JSON.parse(localStorage.getItem('hippo-design-draft')!).vars['--main']).toBe('#123456');
   // leaving: back to the app, its own look
   await act(async () => { location.hash = '#/'; window.dispatchEvent(new HashChangeEvent('hashchange')); });
   await waitFor(() => expect(document.querySelector('.design')).toBeNull());
-  expect(root.style.getPropertyValue('--green')).toBe('');
+  expect(root.style.getPropertyValue('--main')).toBe('');
   expect(designMode.on).toBe(false);
   r.unmount();
 });
 
+test('a theme choice shows the page in that theme, drops colour changes, and the app gets its own theme back', async () => {
+  const root = document.documentElement;
+  root.dataset.theme = 'toscana'; // the learner's own choice
+  location.hash = '#/design/ink'; // a direct link opens a theme
+  const r = render(<Root />);
+  await waitFor(() => expect(document.querySelectorAll('.dframe').length).toBeGreaterThan(10), { timeout: 5000 });
+  expect(root.dataset.theme).toBe('ink');
+  const panel = within(document.querySelector('.panel') as HTMLElement);
+  fireEvent.change(panel.getByLabelText('Huvudfärg'), { target: { value: '#123456' } });
+  fireEvent.change(panel.getByLabelText('Färgtema'), { target: { value: 'venezia' } });
+  expect(root.dataset.theme).toBe('venezia');
+  expect(root.style.getPropertyValue('--main')).toBe('');
+  fireEvent.change(panel.getByLabelText('Accent'), { target: { value: '#abcdef' } });
+  await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Kopiera ändringar' })); });
+  expect((screen.getByLabelText('Ändringarna') as HTMLTextAreaElement).value).toBe('Tema: Venezia\nhtml[data-theme="venezia"] {\n  --accent: #abcdef;\n}');
+  await act(async () => { location.hash = '#/'; window.dispatchEvent(new HashChangeEvent('hashchange')); });
+  await waitFor(() => expect(document.querySelector('.design')).toBeNull());
+  expect(root.dataset.theme).not.toBe('venezia');
+  r.unmount();
+});
+
 test('draftText lists only the changes', () => {
-  expect(draftText({ vars: {}, fontScale: 1, itStyle: 'italic', width: 390 })).toBe('Inga ändringar.');
-  expect(draftText({ vars: { '--radius': '4px' }, fontScale: 1, itStyle: 'blue', width: 360 })).toBe(':root {\n  --radius: 4px;\n}\nItalienska ord: blue');
+  expect(draftText({ vars: {}, fontScale: 1, itStyle: 'italic', width: 390, theme: 'italia' })).toBe('Inga ändringar.');
+  expect(draftText({ vars: { '--radius': '4px' }, fontScale: 1, itStyle: 'blue', width: 360, theme: 'italia' })).toBe(':root {\n  --radius: 4px;\n}\nItalienska ord: blue');
 });

@@ -6,6 +6,8 @@
 // - Control values live only in this browser (localStorage); "Kopiera ändringar" copies them, and Claude makes them
 //   permanent in style.css. Leaving the page removes them, so the app itself is unchanged.
 // - Speech is off here (many screens would talk at once). Labels are Swedish only: this is an authoring tool.
+// - A theme choice shows the whole page in that colour theme; #/design/venezia opens it directly (for screenshots).
+//   Colour changes belong to one theme, so switching theme drops them.
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import type { Content } from '../content/types';
 import type { AppEvent, NewEvent } from '../engine/events';
@@ -13,7 +15,7 @@ import { replay } from '../engine/state';
 import { openLessons } from '../engine/queues';
 import { LABELS } from '../engine/answer';
 import { memoryStore, stamp } from '../storage/db';
-import { AppProvider, loadContent } from './AppContext';
+import { AppProvider, loadContent, THEMES, type Theme } from './AppContext';
 import { Screens } from './App';
 import { Feedback } from './answering';
 import { designMode } from './designMode';
@@ -24,23 +26,24 @@ const DAY = 86_400_000;
 
 /** The colour variables of style.css, with what each one paints. */
 export const COLOURS: [string, string, string][] = [
-  ['--green', 'Mörkgrön', 'huvudfärgen: knappar, ramar, länkar, framstegsstapel'],
+  ['--main', 'Huvudfärg', 'knappar, ramar, länkar, framstegsstapel'],
+  ['--on-main', 'Text på huvudfärgen', 'text på fyllda knappar och valda flikar'],
   ['--text', 'Text', 'all brödtext'],
   ['--muted', 'Dämpad text', 'hjälptext, inaktiva menyval'],
-  ['--bg', 'Bakgrund', 'sidans beige bakgrund'],
+  ['--bg', 'Bakgrund', 'sidans bakgrund'],
   ['--paper', 'Kort', 'kort, anteckningar, svarsrutor'],
-  ['--accent', 'Accent (korall)', 'efterrättens kant; aldrig text'],
+  ['--accent', 'Accent', 'efterrättens kant, ordens understrykning om vald; aldrig text'],
   ['--stone', 'Linjer', 'kanter, avdelare'],
   ['--sky-pale', 'Ljusblå', 'vald meny, ordrutan, infobox, knappen Lätt'],
   ['--sky-deep', 'Mörkblå', 'streckad linje under tryckbara ord'],
-  ['--ok', 'Rätt', 'ram, text och klart-märken (teal)'],
-  ['--almost', 'Nästan', 'ram och text (bärnsten)'],
-  ['--wrong', 'Fel', 'ram och text (mörk rost)'],
+  ['--ok', 'Rätt', 'ram, text och klart-märken'],
+  ['--almost', 'Nästan', 'ram och text'],
+  ['--wrong', 'Fel', 'ram och text'],
   ['--ok-bg', 'Rätt: bakgrund', 'svarsruta, rätt alternativ, knappen Bra'],
   ['--almost-bg', 'Nästan: bakgrund', 'svarsruta, varningar, knappen Svårt'],
   ['--wrong-bg', 'Fel: bakgrund', 'svarsruta, fel alternativ, knappen Igen'],
-  ['--slip', 'Litet stavfel: ram', 'ljus teal'],
-  ['--slip-bg', 'Litet stavfel: bakgrund', 'ljus teal'],
+  ['--slip', 'Litet stavfel: ram', 'ljusare än Rätt'],
+  ['--slip-bg', 'Litet stavfel: bakgrund', 'ljusare än Rätt'],
   ['--story-sv', 'Svenska i berättelsen', 'översättning och berättartext'],
   ['--story-cl', 'Ordagrant', 'ord för ord under italienskan'],
   ['--prev', 'Tidigare…', 'blekare berättartext i början av lektionen'],
@@ -56,11 +59,33 @@ export const FONTS: [string, string][] = [
   ['"Segoe UI", Roboto, sans-serif', 'Segoe UI / Roboto'],
 ];
 
-export interface Draft { vars: Record<string, string>; fontScale: number; itStyle: 'italic' | 'green' | 'blue'; width: number }
-const EMPTY: Draft = { vars: {}, fontScale: 1, itStyle: 'italic', width: 390 };
+export const THEME_NAMES: Record<Theme, string> = { italia: 'Italia', ink: 'Bläck', venezia: 'Venezia', toscana: 'Toscana' };
+
+export interface Draft { vars: Record<string, string>; fontScale: number; itStyle: 'italic' | 'green' | 'blue'; width: number; theme: Theme }
+const EMPTY: Draft = { vars: {}, fontScale: 1, itStyle: 'italic', width: 390, theme: 'italia' };
+const isTheme = (t: unknown): t is Theme => (THEMES as readonly unknown[]).includes(t);
+const COLOUR_VARS = new Set(COLOURS.map(c => c[0]));
 
 function readDraft(): Draft {
-  try { return { ...EMPTY, ...(JSON.parse(localStorage.getItem(KEY) ?? '{}') as Partial<Draft>) }; } catch { return EMPTY; }
+  let d = EMPTY;
+  try { d = { ...EMPTY, ...(JSON.parse(localStorage.getItem(KEY) ?? '{}') as Partial<Draft>) }; } catch { /* a broken draft: start empty */ }
+  if (!isTheme(d.theme)) d = { ...d, theme: 'italia' };
+  const fromHash = /^#\/design\/(\w+)/.exec(location.hash)?.[1];
+  if (isTheme(fromHash) && fromHash !== d.theme) d = { ...d, theme: fromHash, vars: withoutColours(d.vars) };
+  return d;
+}
+
+function withoutColours(vars: Record<string, string>): Record<string, string> {
+  return Object.fromEntries(Object.entries(vars).filter(([k]) => !COLOUR_VARS.has(k)));
+}
+
+/** The stylesheet's own values for a theme: drop the draft's inline values, switch theme, read. */
+function themeDefaults(theme: Theme): Record<string, string> {
+  const root = document.documentElement;
+  for (const v of COLOUR_VARS) root.style.removeProperty(v);
+  root.dataset.theme = theme;
+  const cs = getComputedStyle(root);
+  return Object.fromEntries([...COLOUR_VARS, '--radius', '--font', '--lh'].map(v => [v, cs.getPropertyValue(v).trim()]));
 }
 
 /** #abc → #aabbcc (the colour picker needs six digits). */
@@ -73,7 +98,9 @@ function hex6(v: string): string {
 export function draftText(d: Draft): string {
   const lines = Object.entries(d.vars).map(([k, v]) => `  ${k}: ${v};`);
   const out = [];
-  if (lines.length) out.push(`:root {\n${lines.join('\n')}\n}`);
+  if (d.theme !== 'italia') out.push(`Tema: ${THEME_NAMES[d.theme]}`);
+  const sel = d.theme === 'italia' ? ':root' : `html[data-theme="${d.theme}"]`;
+  if (lines.length) out.push(`${sel} {\n${lines.join('\n')}\n}`);
   if (d.fontScale !== 1) out.push(`Textstorlek: ${Math.round(d.fontScale * 100)} %`);
   if (d.itStyle !== 'italic') out.push(`Italienska ord: ${d.itStyle}`);
   return out.join('\n') || 'Inga ändringar.';
@@ -173,11 +200,13 @@ export function DesignPage() {
   const [error, setError] = useState<string | null>(null);
   const [draft, setDraft] = useState<Draft>(readDraft);
   const [copied, setCopied] = useState<string | null>(null);
-  // the stylesheet's own values, read before any change is applied
-  const [defaults] = useState(() => {
-    const cs = getComputedStyle(document.documentElement);
-    return Object.fromEntries([...COLOURS.map(c => c[0]), '--radius', '--font', '--lh'].map(v => [v, cs.getPropertyValue(v).trim()]));
-  });
+  // the app's own theme, given back on leaving; the stylesheet's values for the chosen theme, read before any change
+  const [appTheme] = useState(() => document.documentElement.dataset.theme);
+  const [defaults, setDefaults] = useState(() => themeDefaults(draft.theme));
+  const chooseTheme = (theme: Theme) => {
+    setDefaults(themeDefaults(theme));
+    setDraft(d => ({ ...d, theme, vars: withoutColours(d.vars) }));
+  };
 
   useEffect(() => {
     designMode.on = true;
@@ -194,6 +223,7 @@ export function DesignPage() {
     }
     root.style.fontSize = `${100 * draft.fontScale}%`;
     root.dataset.itstyle = draft.itStyle;
+    root.dataset.theme = draft.theme; // again here: the cleanup below also runs when the theme's defaults change
     try { localStorage.setItem(KEY, JSON.stringify(draft)); } catch { /* private mode: the draft lasts until the tab closes */ }
   }, [draft, defaults]);
   // leaving the page: the app gets its own look back
@@ -201,7 +231,8 @@ export function DesignPage() {
     const root = document.documentElement;
     for (const v of Object.keys(defaults)) root.style.removeProperty(v);
     root.style.fontSize = '';
-  }, [defaults]);
+    if (appTheme) root.dataset.theme = appTheme; else delete root.dataset.theme;
+  }, [defaults, appTheme]);
 
   const [now] = useState(() => Date.now());
   const events = useMemo(() => content ? sampleEvents(content, now) : [], [content, now]);
@@ -225,6 +256,11 @@ export function DesignPage() {
         <details className="panel" open>
           <summary>Färger, text och former</summary>
           <div className="controls">
+            <label>Färgtema
+              <select value={draft.theme} onChange={e => chooseTheme(e.target.value as Theme)}>
+                {THEMES.map(th => <option key={th} value={th}>{THEME_NAMES[th]}</option>)}
+              </select>
+            </label>
             {COLOURS.map(([v, name, what]) => (
               <label key={v}>
                 <input type="color" value={hex6(value(v))} onChange={e => setVar(v, e.target.value)} aria-label={name} />
@@ -247,7 +283,7 @@ export function DesignPage() {
             </label>
             <label>Italienska ord
               <select value={draft.itStyle} onChange={e => setDraft(d => ({ ...d, itStyle: e.target.value as Draft['itStyle'] }))}>
-                <option value="italic">fet + kursiv</option><option value="green">fet + mörkgrön</option><option value="blue">fet + mörkblå</option>
+                <option value="italic">fet + kursiv</option><option value="green">fet + huvudfärgen</option><option value="blue">fet + mörkblå</option>
               </select>
             </label>
             <label>Ramens bredd
@@ -259,7 +295,7 @@ export function DesignPage() {
         </details>
         <div className="row">
           <button type="button" className="solid" onClick={() => void copy()}>Kopiera ändringar</button>
-          <button type="button" onClick={() => { setDraft(EMPTY); setCopied(null); }}>Återställ allt</button>
+          <button type="button" onClick={() => { setDefaults(themeDefaults('italia')); setDraft(EMPTY); setCopied(null); }}>Återställ allt</button>
           <a href="#/">← Till appen</a>
         </div>
         {copied !== null && <textarea className="copied" readOnly value={copied} aria-label="Ändringarna" onFocus={e => e.target.select()} />}

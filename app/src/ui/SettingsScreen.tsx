@@ -2,7 +2,7 @@
 // import, and where the data lives. Never nags: the last backup date is just shown.
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useApp } from './AppContext';
+import { useApp, THEMES, type Theme } from './AppContext';
 import { makeBackup, shareBackup, importBackup, BackupError } from '../storage/backup';
 import { italianVoiceName, setSpeechRate, speechAvailable } from './speech';
 import { Rich, TopBar } from './parts';
@@ -57,6 +57,11 @@ export function SettingsScreen({ onBack }: { onBack: () => void }) {
       <label className="field">{t('settings.textSize')}
         <select value={String(settings.fontScale)} onChange={e => void setSettings({ fontScale: Number(e.target.value) })}>
           <option value="1">{t('settings.sizeNormal')}</option><option value="1.15">{t('settings.sizeLarge')}</option><option value="1.3">{t('settings.sizeLarger')}</option>
+        </select>
+      </label>
+      <label className="field">{t('settings.theme')}
+        <select value={settings.theme} onChange={e => void setSettings({ theme: e.target.value as Theme })}>
+          {THEMES.map(th => <option key={th} value={th}>{t(`settings.theme_${th}`)}</option>)}
         </select>
       </label>
       <label className="field">{t('settings.speechRate')}

@@ -403,11 +403,18 @@ test('Italian words marked *…* in notes render as styled Italian; the style fo
   await act(async () => { fireEvent.change(screen.getByLabelText('Italienska ord i förklaringar'), { target: { value: 'blue' } }); });
   expect(document.documentElement.dataset.itstyle).toBe('blue');
   expect(await store.get('settings')).toMatchObject({ itStyle: 'blue' });
-  // the underline of the lesson's words: blue by default, ochre on request (Edvard, 2026-12-12)
+  // the underline of the lesson's words: blue by default, the accent on request (Edvard, 2026-12-12)
   expect(document.documentElement.dataset.wordline).toBe('blue');
   await act(async () => { fireEvent.change(screen.getByLabelText(/Understrykning av lektionens ord/), { target: { value: 'accent' } }); });
   expect(document.documentElement.dataset.wordline).toBe('accent');
   expect(await store.get('settings')).toMatchObject({ wordLine: 'accent' });
+  // the colour theme: Italia by default, four to choose from (Edvard, 2026-12-12)
+  expect(document.documentElement.dataset.theme).toBe('italia');
+  const themeSelect = screen.getByLabelText('Färgtema') as HTMLSelectElement;
+  expect([...themeSelect.options].map(o => o.value)).toEqual(['italia', 'ink', 'venezia', 'toscana']);
+  await act(async () => { fireEvent.change(themeSelect, { target: { value: 'venezia' } }); });
+  expect(document.documentElement.dataset.theme).toBe('venezia');
+  expect(await store.get('settings')).toMatchObject({ theme: 'venezia' });
 });
 
 test('feedback with *…* marks shows styled Italian, never literal asterisks', async () => {

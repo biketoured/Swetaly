@@ -19,11 +19,16 @@ export interface Settings {
   itStyle: 'italic' | 'green' | 'blue';
   /** "Ordagrant": the word-for-word Swedish (CL) under each Italian story line (Edvard, 2026-12-12; E5) */
   showCl: boolean;
-  /** the underline of the lesson's words in the story: blue (default) or the coral accent (Edvard, 2026-12-12) */
+  /** the underline of the lesson's words in the story: blue (default) or the theme's accent (Edvard, 2026-12-12) */
   wordLine: 'blue' | 'accent';
+  /** the colour theme (Edvard, 2026-12-12): Italia is the default and the one checked for colour blindness; style.css */
+  theme: Theme;
 }
 
-export const DEFAULT_SETTINGS: Settings = { uiLang: 'sv', fontScale: 1, speechRate: 1, backlogCounter: false, itStyle: 'italic', showCl: false, wordLine: 'blue' };
+export const THEMES = ['italia', 'ink', 'venezia', 'toscana'] as const;
+export type Theme = typeof THEMES[number];
+
+export const DEFAULT_SETTINGS: Settings = { uiLang: 'sv', fontScale: 1, speechRate: 1, backlogCounter: false, itStyle: 'italic', showCl: false, wordLine: 'blue', theme: 'italia' };
 
 /** A save that takes longer than this counts as failed (it is retried, and repeating a save is harmless). */
 const SAVE_TIMEOUT_MS = 4000;
@@ -62,6 +67,7 @@ export function applySettings(s: Settings): void {
   document.documentElement.lang = s.uiLang;
   document.documentElement.dataset.itstyle = s.itStyle;
   document.documentElement.dataset.wordline = s.wordLine;
+  document.documentElement.dataset.theme = s.theme;
   void i18n.changeLanguage(s.uiLang);
 }
 
