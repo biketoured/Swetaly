@@ -315,3 +315,14 @@ Format: `- [ ] (date added) task — context`. When finished: `- [x] (date added
 - [ ] (2026-12-12) **New palette:** Edvard updates the palette soon (mild colours + one accent). Apply it via the design page / style.css when he sends it.
 - [ ] (2026-12-12) **B2 (Edvard):** the 30-minute Duolingo check (Swedish → Italian: do its explanations ever mention Swedish?). Relevant to his promise's "Till skillnad från Duolingo".
 - [ ] (LATER, 2026-12-12) **B3 friends' test** (Edvard: later). Needs a native check of the lessons first; panel: 7 lessons, not 3.
+
+## Edvard's phone-test backup (analysed 2026-12-12; .scratch/hippolangus-backup-2026-12-12.txt, script .scratch/analyse-backup.mjs)
+- [ ] (2026-12-12) **Dojo shows a card again 1–2 s after Igen/Svårt** (13 times in his log). Cause (queues.ts dueForDojo): learning cards due within learnAheadMinutes (20) are shown when nothing else is due, as Anki does. Proposal: a card never comes back within N cards / 1 minute; otherwise "Klart för nu, X ord kommer tillbaka om några minuter". Ask Edvard.
+- [ ] (2026-12-12) **Lesson minutes are wall-clock:** L001 practice logged 375.1 min (active ≈ 1.9 min; he stopped 01:05→07:19). L006 32.2 vs ≈ 8.7, L009 37 vs ≈ 7.2. Fix: count active time (gaps > 5 min dropped) in lesson-finish.minutes.
+- [ ] (2026-12-12) **Correct Italian graded wrong:** L012-e04 "vivo qui" (vivere, correct; taught word is abitare); L015-e05 "vorresti festeggiare con me" (correct, conditional; want "Vuoi …"). Proposal: accept as "almost: rätt italienska, men här övar vi …" via accept/common_errors.
+- [ ] (2026-12-12) **Phone autocorrect in answers:** "alice vive in limone" (Linköping → limone), "alice abbia a linkoping", "Teresa ety". The inputs set autocorrect=off; Gboard may ignore it. Ask which keyboard he used.
+- [ ] (2026-12-12) **Same wrong option twice on the second try** (4 times: L003-e01, L009-e06, L012-e05, L014-e03). Ask Edvard: deliberate testing, or did the feedback not show the right answer clearly?
+- [ ] (2026-12-12) **Undo hides mistakes from the pass mark:** e.g. L005 "Sono fame" undone → 9/9. 21 exercise answers undone in total (mostly his testing). Decide whether a lesson's first-try score should count undone answers.
+- [ ] (2026-12-12) **Failed lessons are retaken at once and passed:** L002 4/7 → 7/7 in 1.0 min; L003 4/7 → 5/7 in 1.1 min. Immediate retry tests short-term memory. Decide later (e.g. retry shuffles, or next day).
+- [ ] (2026-12-12) **"Jag sa det" accepted a real error:** L008-e06 dictation "un'americana" (want "americano"). Consider showing the difference before the override.
+- [ ] (2026-12-12) **Re-taps:** 19 times the same word tapped again within 1.5 s (come ti chiami 10×, sto bene 8× in L005). Probably replaying the sound; ask Edvard.
