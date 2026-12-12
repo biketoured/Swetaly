@@ -47,7 +47,9 @@ Open items only. Format: `- [ ] (date added) task — context`. When done, delet
 ## Later
 - [ ] (2026-12-11) **F2 save a word:** tap a word in a story (side words too) and put it in the dojo.
 - [ ] (2026-12-08) **Per-note buttons:** "Jag förstår redan" / "Det här är nyttigt" / "Jag kommer att glömma det". Needs a per-note state in the log.
-- [ ] (2026-12-12) **B3 friends' test:** after a native check; 7 lessons, not 3. No typing data is collected or analysed (Edvard, 2026-12-12).
+- [ ] (2026-12-12) **Results analyser / exercise health report** from `.scratch/analyse-backup.mjs` (submitted answers only): per exercise first-try wrong rate, wrong answers, overrides, flags. Ask Edvard before building; worth it before the friends' test.
+- [ ] (2026-12-12) **B3 friends' test:** after a native check; 7 lessons, not 3. Consent text in long memory.
+- [ ] (2026-12-12) Swedish-speaker error patterns → `common_errors`, once real beginners have used the app.
 - [ ] (2026-12-06) Speaking (when built): after a mismatch in L007+, self-rating or retry only? Do speaking results feed FSRS?
 - [ ] (2026-12-10) npm audit: 4 moderate, build tools only (glob/minimatch under vite-plugin-pwa → workbox-build). Re-check when workbox-build moves past glob ^11.
 - [ ] (2026-12-10) Simulated learner over months.
@@ -59,7 +61,7 @@ Open items only. Format: `- [ ] (date added) task — context`. When done, delet
 - [ ] (2026-12-09) Streaks, hearts, lire: gated on Edvard's explicit choice about noise (see long memory).
 - [ ] (2026-12-09) Menu: Ordspel (arcade word games; never change the FSRS schedule), Uttal (pronunciation pages, starting with p-vowels-sv), Grammatik as a grammar book, an Arkiv to re-read stories.
 - [ ] (2026-12-09) Exercise types: multi-gap texts and matching.
-- [ ] (2026-12-05) Engine layers, tuned on logged data: a 4-week log check (how often "Vet inte" hits learned cards; self-ratings vs checked answers); answer strength; Focus/Chill weighting; weakness per grammar point and skill; 5–6 level criteria (an "A2" claim needs an opt-in blind mock test); old words woven into new exercises; an ET table per activity.
+- [ ] (2026-12-05; Edvard 2026-12-12: yes, "a smart script that turns local data on the phone into smarter learning") Engine layers, tuned on logged data: a 4-week log check (how often "Vet inte" hits learned cards; self-ratings vs checked answers); answer strength; Focus/Chill weighting; weakness per grammar point and skill; 5–6 level criteria (an "A2" claim needs an opt-in blind mock test); old words woven into new exercises; an ET table per activity.
 - [ ] (2026-12-05) A2 idea: drop words the learner can infer (never grammar words); reference list proposals/frequent-words.md.
 - [ ] (2026-12-05) v2 product: transparency panel, grammar reference tables, opt-in goal-date forecast, placement and skip-ahead tests, audio-only mode, human voice recordings, scripted dialogues, film or song clips as desserts, one opt-in reminder, next interval on grade buttons, Anki export, frequency coverage, maybe a Frantastique-like feed with an AI speaking bot (needs spending caps).
 
