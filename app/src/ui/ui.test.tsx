@@ -297,6 +297,11 @@ test('a known word comes back in the next lesson as a checked production review'
   expect(screen.getByText(/^✓ Rätt/)).toBeTruthy();
   const a = (await store.all()).find(e => e.type === 'answer' && e.wordId === wid && e.card === 'produce')!;
   expect(a).toMatchObject({ source: 'auto', where: 'review', rating: 3, practice: false });
+  // "Ångra" (Edvard, 2026-12-12): the answer is undone and the same word is asked again
+  await click(byName(/^Ångra/)!);
+  expect((await store.all()).some(e => e.type === 'undo' && e.target === a.id)).toBe(true);
+  expect(screen.getByText('Skriv ordet på italienska')).toBeTruthy();
+  expect((screen.getByLabelText('Ditt svar') as HTMLInputElement).value).toBe('');
 });
 
 test('a backup can be imported through Settings; importing it again adds nothing; a foreign file is refused', async () => {

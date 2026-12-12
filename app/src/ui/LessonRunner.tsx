@@ -200,7 +200,8 @@ export function LessonRunner({ lesson: L, onLeave, onRetry, startAt }: { lesson:
             next();
           }} />
         : <ProduceCard key={viewKey} wordId={w.id} where="review" lessonId={L.id} practice={practice}
-            onNext={wrong => { if (wrong) requeue(step, true); next(); }} />;
+            onNext={wrong => { if (wrong) requeue(step, true); next(); }}
+            onUndone={() => setViewKey(k => k + 1)} />;   // "Ångra" in a lesson's writing review too (Edvard, 2026-12-12)
       if (step.attempt > 1) body = <><div className="kind">{t('ex.again')}</div>{body}</>;
       break;
     }
