@@ -47,6 +47,7 @@ export const COLOURS: [string, string, string][] = [
   ['--rate-easy', 'Knapp Lätt', 'färg när den trycks'],
   ['--story-sv', 'Svenska i berättelsen', 'översättning och berättartext'],
   ['--story-cl', 'Ordagrant', 'ord för ord under italienskan'],
+  ['--prev', 'Tidigare…', 'blekare berättartext i början av lektionen'],
   ['--gram', 'Dagens grammatik', 'färg och understrykning i berättelsen (platshållare)'],
   ['--it-blue', 'Italienska ord, blå', 'när stilen "blå" är vald'],
 ];

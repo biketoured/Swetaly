@@ -271,7 +271,7 @@ function PreviouslyView({ lines, onTap, onNext }: { lines: (Line & { lessonId: s
     <>
       <h2>{t('lesson.previously')}</h2>
       <p className="muted">{t('lesson.previouslyHint')}</p>
-      <StoryLines lines={lines} lessonId={lines[0]?.lessonId ?? ''} focus={new Set()} onTap={onTap} />
+      <div className="previously"><StoryLines lines={lines} lessonId={lines[0]?.lessonId ?? ''} focus={new Set()} onTap={onTap} /></div>
       <div className="row">
         <button type="button" onClick={play}>{t('lesson.playAgain')}</button>
         <button type="button" className="primary" onClick={onNext}>{t('common.continue')}</button>
