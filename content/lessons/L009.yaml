@@ -28,6 +28,7 @@ known_words: [w-mio, w-panino, w-caffellatte, w-bravo, w-un]   # panino: Edvard 
 side_words: [w-riposare, w-bottiglia, w-scontrino, w-zucchero] # riposare, bottiglia: Edvard; scontrino: the receipt beat; zucchero: side in L008, Edvard's "senza zucchero"
 names: [Verona, Autogrill]
 
+ending: [L009-c2-20, L009-c2-21, L009-c2-22]   # D1: the hook into the next lesson, shown after the dessert
 chapters:
   - id: L009-c1
     title: {sv: "Vorrei riposare un po'", en: ""}

@@ -24,6 +24,7 @@ new_words:     # 8 items (slot max 8)
 known_words: [w-no, w-mamma]      # "no" is understood from English; "mamma" is the same in Swedish
 side_words: [w-sciopero]
 
+ending: [L002-c2-18]   # D1: the hook into the next lesson, shown after the dessert
 chapters:
   - id: L002-c1
     title: {sv: "Lei è tedesco?", en: ""}

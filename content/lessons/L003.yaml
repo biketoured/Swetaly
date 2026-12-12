@@ -26,6 +26,7 @@ known_words: [w-produrre, w-papa, w-eh]   # produce ≈ producerar; papà ≈ pa
 side_words: [w-vendemmia, w-aiutare, w-passare-del-tempo, w-ho-tempo]   # the first three: Edvard's choice (L003 §2); ho tempo: his step-5 edit
 names: [Omeo]                     # the girl's way of saying Umeå
 
+ending: [L003-c2-25]   # D1: the hook into the next lesson, shown after the dessert
 chapters:
   - id: L003-c1
     title: {sv: "Non capisco!", en: ""}
