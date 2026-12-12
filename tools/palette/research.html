@@ -16,6 +16,10 @@
        Machado et al. 2009 simulation).
     5. Contrast floors: an accent fill 3:1 on the background (WCAG 1.4.11) or used with dark text on it (4.5:1);
        accent text uses a darker shade found automatically (4.5:1, WCAG 1.4.3).
+    6. Feedback (correct, almost, wrong; Edvard, 2026-12-12): each has a strong shade (icon and label text, 4.5:1)
+       and a pale tint (the answer box). Hues follow the usual green / yellow / red meaning, but correct leans
+       blue-green and wrong leans vermilion, as in the Okabe & Ito (2008) colour-blind-safe palette, so the three
+       stay apart under simulated colour blindness; ✓ ≈ ✗ and words still carry the meaning (WCAG 1.4.1).
   The thresholds marked "judgement" in RULE are Claude's choices, not from a study.
 -->
 <style>
@@ -45,6 +49,10 @@
   .pv .chipA { display: inline-block; background: var(--accent); color: var(--text); padding: 2px 8px; border-radius: 6px; font-weight: 600; }
   .pv .mark { border-bottom: 3px solid var(--accent); }
   .pv .atext { color: var(--accent-text); font-weight: 700; }
+  .pv .fb { margin-top: 6px; border-left: 4px solid; padding: 4px 8px; border-radius: 6px; color: var(--text); }
+  .pv .fb.ok { background: var(--ok-bg); border-color: var(--ok); } .pv .fb.ok b { color: var(--ok); }
+  .pv .fb.almost { background: var(--almost-bg); border-color: var(--almost); } .pv .fb.almost b { color: var(--almost); }
+  .pv .fb.wrong { background: var(--wrong-bg); border-color: var(--wrong); } .pv .fb.wrong b { color: var(--wrong); }
   .pv .label { font-size: .75rem; color: #6b685f; background: #fff; display: inline-block; padding: 0 6px; border-radius: 4px; margin-bottom: 6px; }
   textarea { width: 100%; height: 130px; font: 12px/1.4 ui-monospace, monospace; }
   .sources li { font-size: .85rem; }
@@ -56,7 +64,7 @@
   <div style="display:grid;gap:16px;align-content:start">
     <section>
       <h1>Research rule</h1>
-      <p class="hint">Set the colours in OKLCH: L = perceived lightness (0–1), C = chroma (colourfulness), h = hue (°). The checks on the right say whether the rule holds.</p>
+      <p class="hint">Type a #hex code in any colour's Hex field, or set it in OKLCH: L = perceived lightness (0–1), C = chroma (colourfulness), h = hue (°). The checks on the right say whether the rule holds.</p>
       <div id="controls"></div>
       <h3>Accent preset</h3>
       <select id="preset">
@@ -65,6 +73,13 @@
         <option value="0.58,0.12,40">Terracotta</option>
         <option value="0.62,0.11,60">Amber</option>
         <option value="0.48,0.09,340">Dusty plum (hue contrast)</option>
+      </select>
+      <h3>Feedback preset (correct, almost, wrong)</h3>
+      <select id="fbPreset">
+        <option value="">(custom)</option>
+        <option value="safe">Colour-blind safe (teal, amber, dark rust)</option>
+        <option value="traffic">Plain traffic light (for comparison)</option>
+        <option value="app">Today's app colours</option>
       </select>
       <p><button id="reset" type="button">Back to the proposal</button></p>
     </section>
@@ -88,6 +103,7 @@
         <li>Rello, L. &amp; Bigham, J. (2017). Good background colors for readers: a study of people with and without dyslexia. ASSETS '17.</li>
         <li>Schloss, K. &amp; Palmer, S. (2011). Aesthetic response to color combinations: preference, harmony, and similarity. Attention, Perception &amp; Psychophysics 73, 551–571.</li>
         <li>Machado, G., Oliveira, M. &amp; Fernandes, L. (2009). A physiologically-based model for simulation of color vision deficiency. IEEE TVCG 15(6).</li>
+        <li>Okabe, M. &amp; Ito, K. (2008). Color Universal Design: how to make figures and presentations that are friendly to colorblind people. jfly.uni-koeln.de/color</li>
         <li>W3C (2023). WCAG 2.2: 1.4.1 use of colour, 1.4.3 contrast (4.5:1), 1.4.6 enhanced contrast (7:1), 1.4.11 non-text contrast (3:1).</li>
       </ul>
     </section>
@@ -104,9 +120,22 @@ const RULE = {
   accentMainDL: 0.2,        // lightness gap accent–main (judgement; lightness is what colour-blind users keep)
   cvdDE: 0.1,               // Oklab distance main–accent under simulated colour blindness (judgement; ~0.02 is barely visible)
   fill: 3, text: 4.5,       // WCAG 1.4.11 and 1.4.3
+  fbHue: { ok: [120, 200], almost: [55, 110], wrong: [15, 50] },   // green / yellow / red, by convention
+  fbDE: 0.1,                // strong shades apart from each other under colour blindness (judgement, as cvdDE)
+  tintDE: 0.02,             // tints apart from each other and from the background (judgement: about one visible step)
+  fbAccentDE: 0.1,          // feedback colours not mistaken for the accent or the main colour (judgement)
 };
-const PROPOSAL = { bg: [0.955, 0.022, 85], card: [0.985, 0.008, 85], main: [0.36, 0.06, 158], accent: [0.70, 0.12, 80], text: [0.22, 0.01, 85] };
-const NAMES = { bg: 'Background', card: 'Card', main: 'Main', accent: 'Accent', text: 'Text' };
+const FB = {
+  // found by a grid search (2026-12-12): every check passes; the closest pair under colour blindness is 0.13 apart,
+  // about the most possible while all three keep 4.5:1 on the beige
+  safe:    { ok: [0.50, 0.085, 200], almost: [0.52, 0.12, 60], wrong: [0.38, 0.134, 35], tint: [0.93, 0.04, 0] },
+  traffic: { ok: [0.55, 0.17, 142], almost: [0.62, 0.13, 95], wrong: [0.55, 0.20, 27], tint: [0.93, 0.04, 0] },
+  app:     { ok: [0.48, 0.076, 153], almost: [0.85, 0.107, 91], wrong: [0.53, 0.111, 36], tint: [0.93, 0.03, 0] },
+};
+const FB_KEYS = ['ok', 'almost', 'wrong'];
+const PROPOSAL = { bg: [0.955, 0.022, 85], card: [0.985, 0.008, 85], main: [0.36, 0.06, 158], accent: [0.70, 0.12, 80], text: [0.22, 0.01, 85], ...FB.safe };
+const NAMES = { bg: 'Background', card: 'Card', main: 'Main', accent: 'Accent', text: 'Text', 'accent-text': 'Accent, text shade',
+  ok: 'Correct', almost: 'Almost', wrong: 'Wrong', tint: 'Feedback tints (answer boxes)', 'ok-bg': 'Correct, tint', 'almost-bg': 'Almost, tint', 'wrong-bg': 'Wrong, tint' };
 let col = JSON.parse(JSON.stringify(PROPOSAL));
 
 // ---------- colour maths ----------
@@ -121,6 +150,14 @@ function oklchToLin(L, C, h) {
 function linToOklab([r, g, b]) {
   const l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b), m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b), s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
   return [0.2104542553 * l + 0.7936177850 * m - 0.0040720468 * s, 1.9779984951 * l - 2.4285922050 * m + 0.4505937099 * s, 0.0259040371 * l + 0.7827717662 * m - 0.8086757660 * s];
+}
+/** #rrggbb → [L, C, h]; a grey keeps the hue it had (`keepH`). */
+function hexToOklch(t, keepH = 0) {
+  const m = /^#?([0-9a-f]{6}|[0-9a-f]{3})$/i.exec(t.trim()); if (!m) return null;
+  const x = m[1].length === 3 ? m[1].replace(/./g, c => c + c) : m[1];
+  const n = parseInt(x, 16), [L, a, b] = linToOklab([n >> 16, (n >> 8) & 255, n & 255].map(toLin));
+  const C = Math.hypot(a, b);
+  return [+L.toFixed(4), +C.toFixed(4), C < 0.002 ? keepH : +((Math.atan2(b, a) * 180 / Math.PI + 360) % 360).toFixed(1)];
 }
 const inGamut = lin => lin.every(v => v >= -1e-4 && v <= 1 + 1e-4);
 /** The colour as the screen can show it: chroma lowered until it fits sRGB. Returns lin, hex and the chroma used. */
@@ -157,31 +194,48 @@ function accentText(bgLin) {
 
 // ---------- page ----------
 function controls() {
-  $('controls').innerHTML = Object.keys(col).map(k => `<h3>${NAMES[k]}</h3>` + [['L', 0, 1, 0.005], ['C', 0, 0.25, 0.002], ['h', 0, 360, 1]].map(([p, min, max, step], i) =>
+  const params = k => k === 'tint' ? [['L', 0.8, 1, 0.005], ['C', 0, 0.1, 0.002]] : [['L', 0, 1, 0.005], ['C', 0, 0.25, 0.002], ['h', 0, 360, 1]];
+  const hexRow = k => k === 'tint' ? '' : `<label class="row">Hex <input type="text" data-hex="${k}" spellcheck="false" style="font:inherit;padding:3px"><span class="hexmsg"></span></label>`;
+  $('controls').innerHTML = Object.keys(col).map(k => `<h3>${NAMES[k]}</h3>` + hexRow(k) + params(k).map(([p, min, max, step], i) =>
     `<label class="row">${p} <input type="range" data-k="${k}" data-i="${i}" min="${min}" max="${max}" step="${step}"><input type="number" data-k="${k}" data-i="${i}" min="${min}" max="${max}" step="${step}"></label>`).join('')).join('');
-  for (const el of document.querySelectorAll('#controls input')) el.addEventListener('input', e => {
+  for (const el of document.querySelectorAll('#controls input[data-hex]')) el.addEventListener('change', e => {
+    const k = e.target.dataset.hex, v = hexToOklch(e.target.value, col[k][2]);
+    e.target.parentElement.querySelector('.hexmsg').textContent = v ? '' : 'not a hex code';
+    if (!v) return;
+    col[k] = v;
+    if (k === 'accent') $('preset').value = '';
+    if (FB_KEYS.includes(k)) $('fbPreset').value = '';
+    render();
+  });
+  for (const el of document.querySelectorAll('#controls input[data-k]')) el.addEventListener('input', e => {
     const v = +e.target.value; if (!Number.isFinite(v)) return;
     col[e.target.dataset.k][+e.target.dataset.i] = v;
     if (e.target.dataset.k === 'accent') $('preset').value = '';
+    if (FB_KEYS.includes(e.target.dataset.k) || e.target.dataset.k === 'tint') $('fbPreset').value = '';
     render();
   });
 }
 
 function render() {
-  for (const el of document.querySelectorAll('#controls input')) {
+  for (const el of document.querySelectorAll('#controls input[data-k]')) {
     const v = col[el.dataset.k][+el.dataset.i];
     if (document.activeElement !== el) el.value = +v.toFixed(3);
   }
-  const f = Object.fromEntries(Object.entries(col).map(([k, v]) => [k, fit(v)]));
+  const f = Object.fromEntries(Object.entries(col).filter(([k]) => k !== 'tint').map(([k, v]) => [k, fit(v)]));
   const lin = Object.fromEntries(Object.entries(f).map(([k, x]) => [k, shown(x.lin)]));
   const at = accentText(lin.bg); lin['accent-text'] = shown(at.lin);
-  const lchOf = { ...Object.fromEntries(Object.entries(col).map(([k, v]) => [k, [v[0], f[k].C, v[2]]])), 'accent-text': at.lch };
+  const lchOf = { ...Object.fromEntries(Object.keys(f).map(k => [k, [col[k][0], f[k].C, col[k][2]]])), 'accent-text': at.lch };
+  for (const k of FB_KEYS) {   // a tint per feedback colour: its hue at the shared tint lightness and chroma
+    const t = fit([col.tint[0], col.tint[1], col[k][2]]);
+    lin[k + '-bg'] = shown(t.lin); lchOf[k + '-bg'] = [col.tint[0], t.C, col[k][2]];
+  }
   const fmt = ([L, C, h]) => `oklch(${L.toFixed(3)} ${C.toFixed(3)} ${h.toFixed(0)})`;
 
+  for (const el of document.querySelectorAll('#controls input[data-hex]')) if (document.activeElement !== el) el.value = hex(lin[el.dataset.hex]);
   $('swatches').innerHTML = Object.keys(lin).map(k => {
     const fg = contrast(lin[k], lin.text) > contrast(lin[k], lin.card) ? 'var(--text)' : '#fff';
     const clipped = f[k] && f[k].C < col[k][1] - 1e-3 ? `<br><span class="warn">chroma cut to ${f[k].C.toFixed(3)} to fit the screen</span>` : '';
-    return `<div class="sw"><div class="chip" style="background:${hex(lin[k])};color:${fg}">${NAMES[k] ?? 'Accent, text shade'}</div>
+    return `<div class="sw"><div class="chip" style="background:${hex(lin[k])};color:${fg}">${NAMES[k]}</div>
       <div class="info"><code>${hex(lin[k])}</code><br>${fmt(lchOf[k])}${clipped}</div></div>`;
   }).join('');
 
@@ -204,8 +258,36 @@ function render() {
       ? c(true, `Accent as a fill or line on background ${accBg.toFixed(1)}:1 (≥ ${RULE.fill}:1, WCAG 1.4.11)`)
       : c(textOnAcc >= RULE.text, `Accent on background only ${accBg.toFixed(1)}:1, so use it as a fill with dark text on it: ${textOnAcc.toFixed(1)}:1 (≥ ${RULE.text}:1). Not for thin lines or icons.`, 'warn'),
     c(contrast(lin['accent-text'], lin.bg) >= RULE.text, `Accent text shade ${hex(lin['accent-text'])} on background ${contrast(lin['accent-text'], lin.bg).toFixed(1)}:1 (found automatically, ≥ ${RULE.text}:1)`),
-    c(false, 'Colour is never the only signal (WCAG 1.4.1): right/wrong also need ✓/✗ and words. Not checkable here; a reminder.', 'warn'),
   ];
+  // feedback checks
+  const pairs = [['ok', 'almost'], ['ok', 'wrong'], ['almost', 'wrong']];
+  const worst = (suffix, list = pairs) => {
+    let w = { d: Infinity };
+    for (const [a, b] of list) for (const [n, M] of [['normal', null], ...Object.entries(CVD)]) {
+      const d = M ? dE(sim(M, lin[a + suffix]), sim(M, lin[b + suffix])) : dE(lin[a + suffix], lin[b + suffix]);
+      if (d < w.d) w = { d, a, b, n };
+    }
+    return w;
+  };
+  const ws = worst(''), wt = worst('-bg');
+  const fbName = k => NAMES[k].toLowerCase();
+  rows.push('<li style="list-style:none;margin-top:10px"><b>Feedback: correct, almost, wrong</b></li>');
+  for (const k of FB_KEYS) {
+    const [lo, hi] = RULE.fbHue[k], h = col[k][2];
+    rows.push(c(contrast(lin[k], lin.bg) >= RULE.text && contrast(lin[k], lin[k + '-bg']) >= RULE.text,
+      `${NAMES[k]} ${hex(lin[k])}: on background ${contrast(lin[k], lin.bg).toFixed(1)}:1, on its tint ${contrast(lin[k], lin[k + '-bg']).toFixed(1)}:1 (≥ ${RULE.text}:1, for "✓ Rätt"-style labels)`));
+    rows.push(c(h >= lo && h <= hi, `${NAMES[k]} hue ${h.toFixed(0)}° (usual meaning: ${lo}–${hi}°)`, 'warn'));
+  }
+  const tintText = Math.min(...FB_KEYS.map(k => contrast(lin.text, lin[k + '-bg'])));
+  rows.push(c(tintText >= RULE.text, `Text on the tints at least ${tintText.toFixed(1)}:1 (≥ ${RULE.text}:1)`));
+  const tintBg = Math.min(...FB_KEYS.map(k => dE(lin[k + '-bg'], lin.bg)));
+  rows.push(c(tintBg >= RULE.tintDE, `Tints visible against the background: smallest difference ${tintBg.toFixed(3)} (≥ ${RULE.tintDE})`));
+  rows.push(c(ws.d >= RULE.fbDE, `Strong shades apart, also under colour blindness: closest pair ${fbName(ws.a)} vs ${fbName(ws.b)} (${ws.n}) ${ws.d.toFixed(2)} (≥ ${RULE.fbDE}; Okabe & Ito 2008)`));
+  rows.push(c(wt.d >= RULE.tintDE, `Tints apart, also under colour blindness: closest pair ${fbName(wt.a)} vs ${fbName(wt.b)} (${wt.n}) ${wt.d.toFixed(3)} (≥ ${RULE.tintDE})`, 'warn'));
+  let near = { d: Infinity };
+  for (const k of FB_KEYS) for (const o of ['main', 'accent']) { const d = dE(lin[k], lin[o]); if (d < near.d) near = { d, k, o }; }
+  rows.push(c(near.d >= RULE.fbAccentDE, `Feedback not mistaken for the ${near.o} colour: ${fbName(near.k)} vs ${near.o} ${near.d.toFixed(2)} (≥ ${RULE.fbAccentDE})`, 'warn'));
+  rows.push(c(false, 'Colour is never the only signal (WCAG 1.4.1): right/wrong also need ✓/✗ and words. Not checkable here; a reminder.', 'warn'));
   $('checks').innerHTML = rows.join('');
 
   // previews: normal and simulated
@@ -214,7 +296,10 @@ function render() {
     const vars = Object.entries(lin).map(([k, v]) => `--${k}:${hex(M ? sim(M, v) : v)}`).join(';');
     return `<div class="pv" style="${vars}"><span class="label">${name}</span><div class="title">Lezione 17 · Gotland</div>
       <div>Luca <span class="mark">ha fame</span>. <span class="chipA">Nuovo</span> <span class="atext">accent text</span></div>
-      <div class="card">A card. <span class="mark">marked word</span> · <span class="atext">accent text</span><br><span class="btn">Fortsätt</span></div></div>`;
+      <div class="card">A card. <span class="mark">marked word</span> · <span class="atext">accent text</span><br><span class="btn">Fortsätt</span></div>
+      <div class="fb ok"><b>✓ Rätt!</b> Ho fame.</div>
+      <div class="fb almost"><b>≈ Nästan.</b> Accenten: <i>è</i>.</div>
+      <div class="fb wrong"><b>✗ Inte riktigt.</b> Rätt svar: <i>ho fame</i>.</div></div>`;
   }).join('');
 
   for (const k in lin) document.documentElement.style.setProperty('--' + k, hex(lin[k]));
@@ -232,7 +317,8 @@ function readHash() {
 }
 
 $('preset').addEventListener('change', e => { if (e.target.value) { col.accent = e.target.value.split(',').map(Number); render(); } });
-$('reset').addEventListener('click', () => { col = JSON.parse(JSON.stringify(PROPOSAL)); $('preset').value = '0.70,0.12,80'; render(); });
+$('fbPreset').addEventListener('change', e => { if (e.target.value) { Object.assign(col, JSON.parse(JSON.stringify(FB[e.target.value]))); render(); } });
+$('reset').addEventListener('click', () => { col = JSON.parse(JSON.stringify(PROPOSAL)); $('preset').value = '0.70,0.12,80'; $('fbPreset').value = 'safe'; render(); });
 $('copy').addEventListener('click', async () => {
   try { await navigator.clipboard.writeText($('css').value); $('copied').textContent = 'Copied.'; }
   catch { $('css').select(); $('copied').textContent = 'Selected: press Ctrl+C.'; }
@@ -241,6 +327,8 @@ $('copy').addEventListener('click', async () => {
 controls(); readHash();
 const same = o => o.value && o.value.split(',').map(Number).every((v, i) => Math.abs(v - col.accent[i]) < 1e-9);
 $('preset').value = [...$('preset').options].find(same)?.value ?? '';
+const eq = (a, b) => a.length === b.length && a.every((v, i) => Math.abs(v - b[i]) < 1e-9);
+$('fbPreset').value = Object.keys(FB).find(n => ['ok', 'almost', 'wrong', 'tint'].every(k => eq(FB[n][k], col[k]))) ?? '';
 render();
 </script>
 </body>
