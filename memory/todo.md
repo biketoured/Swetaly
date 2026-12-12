@@ -7,7 +7,7 @@ Open items only. Format: `- [ ] (date added) task — context`. When done, delet
 
 ## Waiting for Edvard
 - [ ] (2026-12-11) L015 step 6: feedback on the refined draft (content/drafts/L015.md §6); then done.
-- [ ] (2026-12-12) Push the test site (build 63abca9 on branch `site`; command in long memory).
+- [ ] (2026-12-12) Push the test site (build a4c8e3f on branch `site`, content 2026-12-12 14:55; command in long memory).
 - [ ] (2026-12-12) Edit the CL lines (`cl:` on L001–L015 story lines); check them in the app with "Ordagrant".
 - [ ] (2026-12-11) Try the design page `#/design` on the phone; send "Kopiera ändringar" text or layout wishes. Then Claude makes them permanent in style.css.
 - [ ] (2026-12-12) Send the new palette (mild colours + one accent); Claude applies it, including the grammar-mark colour `--gram` (placeholder purple #6E3FA3).

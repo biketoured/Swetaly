@@ -4,6 +4,6 @@ Keep this to a few lines. Delete lines when they are finished; move anything las
 
 - **Lessons written:** L001, L002, L003, L005, L006, L008, L009, L011, L012, L014 done; L015 at step 6 (waiting for Edvard). All YAMLs stay `status: draft` until the native check. Next core slot: L017 (students on Gotland).
 - **App v1** is on main: lessons, tap bar, Ordlista, word/writing/grammar dojos, design page, CL lines ("Ordagrant"), three-card rule.
-- **Phone test** (2026-12-12): Edvard tested on the test site and his backup was analysed; decisions are in long memory. Test site build 63abca9 waits for his push.
+- **Phone test** (2026-12-12): Edvard tested on the test site and his backup was analysed; decisions are in long memory. Test site build a4c8e3f (content 14:55, includes all of today) waits for his push.
 - **Built 2026-12-12:** numbers 1–8 as eight cards; D1 `ending:` (L014), F3 grammar marks (placeholder colour), D3 "Tidigare…" (`previously:`, picked in the lesson loop). 99 app + 41 tool tests; checker 0 block, 75 warn. Not seen in a real browser yet.
 - **Git:** main is ahead of origin; Edvard pushes.
