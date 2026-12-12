@@ -124,7 +124,11 @@ export interface Word {
 export interface VerbExample { it: string[]; sv: string[]; gap: string }
 
 /** A grammar point the lessons teach; drill = null when the dojo can't drill it yet. */
-export interface GrammarInfo { id: string; title: string; taughtIn: string; drill: 'verb' | 'article' | 'preposition' | null }
+export interface GrammarInfo {
+  id: string; title: string; taughtIn: string; drill: 'verb' | 'article' | 'preposition' | null;
+  /** drills one of the twelve core verbs: a right review strengthens it less (2026-12-12; absent in older content) */
+  core?: boolean;
+}
 
 /** One question in the grammar dojo: a sentence with one word blanked (built by scripts/lib/drills.mjs). */
 export interface Drill {

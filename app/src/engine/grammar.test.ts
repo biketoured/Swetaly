@@ -3,9 +3,10 @@
 import type { Content, Drill, Exercise, Lesson, Word } from '../content/types';
 import type { AppEvent, NewEvent } from './events';
 import { nextDayStart, replay } from './state';
-import { duePoints, isDue, lessonDrills, nextDrill, openDrills, poolRating } from './grammar';
+import { addEvidence, emptyGrammar, duePoints, isDue, lessonDrills, nextDrill, openDrills, poolRating } from './grammar';
 import { lessonMix } from './queues';
 import { exerciseEvents } from './grade';
+import { CONFIG } from './config';
 
 const DAY = 864e5;
 const T0 = new Date(2026, 11, 10, 18, 0, 0).getTime();
@@ -164,4 +165,26 @@ test('fair grading: a wrong form of the right word is not a forgotten word; a lu
   expect(run('wrong', 'mangio', true)).toMatchObject([{ wordId: 'w-parlare', rating: 1 }]);
   expect(run('ok', 'parlo', true)).toEqual([]);
   expect(run('ok', 'parlo', false)).toMatchObject([{ rating: 3 }]);
+});
+
+test('core verbs (2026-12-12): the same right answers make a core point grow less and come back sooner; a miss is the same', () => {
+  const t0 = Date.UTC(2026, 11, 1, 10);
+  const run = (core: boolean, credit: number) => {
+    const pt = emptyGrammar('g-x', core);
+    let ts = t0;
+    const days: number[] = [];
+    for (let r = 0; r < 4; r++) {                       // each review on the day the point falls due
+      for (let i = 0; i < CONFIG.grammar.pool; i++) addEvidence(pt, ts + i, credit);
+      days.push(pt.card!.scheduled_days);
+      ts = Math.max(pt.card!.due.getTime(), ts + 864e5);
+    }
+    return Object.assign(pt.card!, { days });
+  };
+  const core = run(true, 1), plain = run(false, 1);
+  // measured 2026-12-12 with coreGrowth 0.5: core 1, 4, 11, 28 days; other points 2, 11, 46, 163
+  expect(core.stability).toBeLessThan(plain.stability);
+  expect(core.due.getTime()).toBeLessThan(plain.due.getTime());
+  expect(core.scheduled_days).toBeGreaterThanOrEqual(1);
+  const coreMiss = run(true, 0), plainMiss = run(false, 0);
+  expect(coreMiss.stability).toBe(plainMiss.stability);
 });

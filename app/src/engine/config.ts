@@ -21,8 +21,10 @@ export const CONFIG = {
    *   minDrills   a point with fewer sentences stays out of the dojo, so it never repeats itself
    *   hinted      what a right answer with a clue is worth (a wrong one is 0, a right one 1)
    *   perLesson   grammar questions in a regular lesson (taken from the lesson's max of 5 reviews) and in an E lesson
+   *   coreGrowth  the twelve core verbs (essere, avere, fare …): share of FSRS's stability growth a passed review keeps
+   *               (Edvard 2026-12-12: weaker strength, more repetition; 0.5 is Claude's proposal)
    */
-  grammar: { pool: 4, good: 0.85, hard: 0.7, minDrills: 6, hinted: 0.5, perLesson: { core: 2, filler: 6 } },
+  grammar: { pool: 4, good: 0.85, hard: 0.7, minDrills: 6, hinted: 0.5, perLesson: { core: 2, filler: 6 }, coreGrowth: 0.5 },
   /**
    * The writing dojo (production, Swedish → Italian; Edvard, 2026-12-11: at most 15 words a day). A word enters when
    * its recognition stability reaches `fromStability` days (the review's proposal): normally after two right reviews.

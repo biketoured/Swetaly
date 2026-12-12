@@ -151,6 +151,13 @@ export function verbExamples(docs, content, words, tenses, warn) {
   return out;
 }
 
+/**
+ * The twelve core verbs (Edvard, 2026-12-12): the most frequent irregular verbs, from quickitalian.eu's
+ * "Italian Irregular Verbs" (ordered by corpus frequency). A point that drills one of them is `core`: in the
+ * grammar dojo a right review strengthens it less, so it takes more repetition (app CONFIG.grammar.coreGrowth).
+ */
+export const CORE_VERBS = ['essere', 'avere', 'fare', 'dire', 'potere', 'volere', 'dovere', 'sapere', 'andare', 'stare', 'venire', 'dare'];
+
 /** The grammar data of content.json: the points, the drills, and which point a note belongs to. */
 export function buildGrammar(content, words, tenses, warn) {
   const taughtIn = new Map();
@@ -163,7 +170,8 @@ export function buildGrammar(content, words, tenses, warn) {
   for (const g of content.grammar.values()) {
     const cov = resolveCovers(g, content, words, tenses);
     if (!taughtIn.has(g.id)) continue;                       // not in any lesson yet
-    points[g.id] = { id: g.id, title: (g.title?.sv ?? g.title ?? g.id), taughtIn: taughtIn.get(g.id), drill: cov?.kind ?? null };
+    const core = cov?.kind === 'verb' && [...cov.verbs].some(v => CORE_VERBS.includes(words[v]?.it));
+    points[g.id] = { id: g.id, title: (g.title?.sv ?? g.title ?? g.id), taughtIn: taughtIn.get(g.id), drill: cov?.kind ?? null, core };
     if (cov) covers.set(g.id, cov);
   }
   for (const [id, cov] of covers) {
