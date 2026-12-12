@@ -464,17 +464,14 @@ test('the grammar dojo asks prepositions with four buttons once L012 is passed',
   expect(document.querySelector('.fb.wrong .answer')!.textContent).toContain(d.full);
 });
 
-test('undo in the grammar dojo shows the same question again', async () => {
+test('the grammar dojo has no "Ångra" (Edvard, 2026-12-12); "Jag hade rätt" stays', async () => {
   const store = memoryStore();
   await upTo(store, 'L008');
   await start(store, '#/grammar');
-  const before = document.querySelector('.gapline')!.textContent;
   await answerDrill(false);
-  await click(byName(/^Ångra svaret$/)!);
-  expect(document.querySelector('.gapline')!.textContent).toBe(before);
-  expect(screen.queryByText(/kommer tillbaka i morgon/)).toBeNull();
-  const { replay } = await import('../engine/state');
-  expect([...replay(await store.all(), content).grammar.values()].reduce((n, x) => n + x.total, 0)).toBe(0);
+  expect(screen.queryByText(/kommer tillbaka i morgon/)).toBeTruthy();   // the feedback is showing
+  expect(byName(/^Ångra/)).toBeUndefined();
+  expect(byName(/^Jag hade rätt$/)).toBeTruthy();
 });
 
 test('a regular lesson asks two grammar questions from earlier lessons', async () => {
@@ -509,6 +506,7 @@ test('the writing dojo: the Swedish never shows the answer; a wrong word comes b
     await click(byName(/^Kontrollera$/)!);
   };
   await type('xyzq');
+  expect(byName(/^Ångra/)).toBeUndefined();                     // no "Ångra" in the writing dojo (Edvard, 2026-12-12)
   await click(byName(/^Fortsätt$/)!);
   expect(document.querySelector('.prompt')!.textContent).toBe('nog!, det räcker!');
   await type('basta');

@@ -1,6 +1,7 @@
 // The writing dojo (Edvard, 2026-12-11): Swedish → Italian, typed, at most 15 different words a day. Words come here
 // when the learner recognises them well (engine/queues.ts, writeQueue). The other dojo asks Italian → Swedish.
 // The three-card rule (Edvard, 2026-12-12): the three words after the one shown are fixed (lockedQueue).
+// No "Ångra" here (Edvard, 2026-12-12: only lessons and the word dojo have it); "Jag hade rätt" stays.
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { CONFIG } from '../engine/config';
@@ -33,7 +34,7 @@ export function WriteDojoScreen({ onBack }: { onBack: () => void }) {
       <TopBar title={t('writeDojo.name')} onLeave={onBack} />
       {settings.backlogCounter && <p className="muted">{t('dojo.left', { n: queue.length })}</p>}
       {wordId ? (
-        <ProduceCard key={`${wordId}-${turn}`} wordId={wordId} where="dojo" onNext={next} onUndone={() => setTurn(x => x + 1)} />
+        <ProduceCard key={`${wordId}-${turn}`} wordId={wordId} where="dojo" onNext={next} />
       ) : (
         <div className="card"><p>{full ? t('writeDojo.full', { n: CONFIG.writeDojo.perDay }) : today ? t('writeDojo.finished', { n: today }) : t('writeDojo.nothingDue')}</p></div>
       )}

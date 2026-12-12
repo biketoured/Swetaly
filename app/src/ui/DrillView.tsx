@@ -13,8 +13,8 @@ import { GrammarView } from './parts';
 export function DrillView({ drill: d, where, lessonId, practice = false, onNext, onUndone }: {
   drill: Drill; where: 'dojo' | 'review'; lessonId?: string; practice?: boolean;
   onNext: () => void;
-  /** the answer was undone: show the question again */
-  onUndone: () => void;
+  /** the answer was undone: show the question again. No "Ångra" without it (the grammar dojo has none, Edvard 2026-12-12) */
+  onUndone?: () => void;
 }) {
   const { t } = useTranslation();
   const { content, log } = useApp();
@@ -72,7 +72,7 @@ export function DrillView({ drill: d, where, lessonId, practice = false, onNext,
           label={res.grade === 'dont-know' ? t('ex.hereIsAnswer') : LABELS[res.result as Result] ?? ''}
           feedback={res.grade === 'wrong' ? t('grammarDojo.missed') : undefined}
           onOverride={async () => { setOverridden(true); await log(res.evs.map(e => ({ type: 'override' as const, target: e.id }))); }}
-          onUndo={async () => { await log(res.evs.map(e => ({ type: 'undo' as const, target: e.id }))); onUndone(); }}
+          onUndo={onUndone && (async () => { await log(res.evs.map(e => ({ type: 'undo' as const, target: e.id }))); onUndone(); })}
           onNext={onNext}>
           {point && <details><summary>{t('grammarDojo.rule')}</summary><GrammarView g={point} /></details>}
         </Feedback>

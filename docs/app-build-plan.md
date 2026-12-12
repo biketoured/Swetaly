@@ -10,7 +10,7 @@
 - **Lesson flow:** start → "Tidigare…" (the lesson's `previously:` lines, read aloud once, skippable) → chapters (today's grammar marked with colour and underline, from the point's `covers:`) → exercises → reviews and grammar → word cards → dessert → `ending:` lines → score.
 - **Lesson mix:** all new words, 3–5 due old words picked at random, grammar questions (2 in a core lesson, up to 6 in an E lesson), and a repeat of every word answered Igen (after the next three cards). Old words by stage: recognition card until känt, then a typed production exercise.
 - **Pass mark:** 60% right at the first try on checked exercises. "Vet inte", clue answers and "almost" are not right; self-ratings and speaking don't count. Passing opens the next lesson; an E lesson opens when the lesson before it is passed. Replays of passed lessons are practice only (no FSRS update).
-- **Dojos:** word dojo (recognition), writing dojo (production, ≤ 15 a day, from recognition stability 10 days), grammar dojo (`docs/grammar-dojo.md`). Three-card rule everywhere: the next three cards are fixed.
+- **Dojos:** word dojo (recognition), writing dojo (production, ≤ 15 a day, from recognition stability 10 days), grammar dojo (`docs/grammar-dojo.md`). Three-card rule everywhere: the next three cards are fixed. "Ångra" only in lessons and the word dojo (Edvard, 2026-12-12); the grammar and writing dojos keep "Jag hade rätt".
 - **Every same-day answer feeds FSRS** (ts-fsrs defaults, retention 0.90). Numbers live in `app/src/engine/config.ts`.
 
 ## Grading rules

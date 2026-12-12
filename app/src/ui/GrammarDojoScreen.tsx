@@ -1,6 +1,7 @@
 // The grammar dojo (docs/grammar-dojo.md; Edvard, 2026-12-10/11): the grammar points that are due, mixed, one
 // sentence at a time. A point with a miss comes back the next day with another sentence.
 // The three-card rule (Edvard, 2026-12-12): the three points after the one asked are fixed (lockedQueue).
+// No "Ångra" here (Edvard, 2026-12-12: only lessons and the word dojo have it); "Jag hade rätt" stays.
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useApp } from './AppContext';
@@ -32,7 +33,7 @@ export function GrammarDojoScreen({ onBack }: { onBack: () => void }) {
     <main className="dojo">
       <TopBar title={t('grammarDojo.name')} onLeave={onBack} />
       {drill ? (
-        <DrillView key={`${drill.id}-${turn}`} drill={drill} where="dojo" onNext={next} onUndone={() => setTurn(x => x + 1)} />
+        <DrillView key={`${drill.id}-${turn}`} drill={drill} where="dojo" onNext={next} />
       ) : (
         <div className="card">
           <p>{!open.length ? t('grammarDojo.notYet') : done ? t('grammarDojo.finished', { n: done }) : t('grammarDojo.nothingDue')}</p>
