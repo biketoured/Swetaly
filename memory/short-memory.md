@@ -40,4 +40,4 @@ _Last updated: 2026-12-12_
 - The reference exam for the A1 claim (CILS recommended).
 - The world-file `open:` questions (needed by about L012).
 - Older items: repo-review approvals R1–R11/Q1–Q5, the remaining panel sections 3–5, Swetaly vs Hippolangus, palette roles, go/stop criteria.
-- **2026-12-12 phone test:** UI round 7d1d3b6 (burst, underline only lesson words, coloured rating buttons). Feedback round: his content edits + title fixes (b06c596), phrase tap targets (44d3fd0); 88 app + 42 tool tests pass; checker 0 block, 58 warn. Open questions listed in todo.md "Edvard's phone-test feedback". Site not rebuilt since fcfd9b3.
+- **2026-12-12 phone test:** UI round 7d1d3b6; feedback rounds: content + titles (b06c596), phrase taps (44d3fd0), tap-to-know everywhere (e884fb8), dojo undo (0b063bd), three irregular verbs + L012 ids (61301f3), faccio in L005 (1343a02), core verbs slower (14dc230), CL on all lines + Ordagrant (67a44e3, 392bd0b). 92 app + 43 tool tests; checker 0 block, 64 warn. Next: Edvard answers the questions due after the app test.
