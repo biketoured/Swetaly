@@ -123,6 +123,8 @@ table.grid td:last-child { width: 5.5rem; }
 .itw { font-weight: 700; }
 html[data-itstyle="italic"] .itw { font-style: italic; }
 /* a marked word you can tap to hear (Edvard, 2026-12-12): dotted, unlike the dashed "tap for meaning" line in stories */
+.itw .tap, i .tap { cursor: pointer; text-decoration: underline dotted var(--sky-deep); text-decoration-thickness: 2px; text-underline-offset: 0.2em; border-radius: 3px; }
+.itw .tap:focus-visible, i .tap:focus-visible { outline: 2px solid var(--sky-deep); outline-offset: 1px; }
 .itw.say { cursor: pointer; text-decoration: underline dotted var(--sky-deep); text-decoration-thickness: 2px; text-underline-offset: 0.2em; border-radius: 3px; }
 .itw.say:focus-visible { outline: 2px solid var(--sky-deep); outline-offset: 1px; }
 html[data-itstyle="green"] .itw { color: var(--green); }

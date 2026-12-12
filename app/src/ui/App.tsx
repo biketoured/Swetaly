@@ -15,6 +15,7 @@ import { DojoScreen } from './DojoScreen';
 import { GrammarDojoScreen } from './GrammarDojoScreen';
 import { WriteDojoScreen } from './WriteDojoScreen';
 import { SettingsScreen } from './SettingsScreen';
+import { TapProvider } from './TapBar';
 import { openLessons } from '../engine/queues';
 import { setSpeechRate, stopSpeech } from './speech';
 
@@ -72,7 +73,7 @@ export function Screens({ startHash }: { startHash?: string } = {}) {
 
   const tab = route === 'ordlista' ? 'words' : 'lessons';
   return (
-    <>
+    <TapProvider resetKey={hash}>
       <SaveBanner />
       {nav && (
         <header className="apphead">
@@ -87,7 +88,7 @@ export function Screens({ startHash }: { startHash?: string } = {}) {
           <button type="button" className={tab === 'words' ? 'on' : ''} aria-current={tab === 'words' ? 'page' : undefined} onClick={() => go('#/ordlista')}>{t('nav.words')}</button>
         </nav>
       )}
-    </>
+    </TapProvider>
   );
 }
 

@@ -103,6 +103,28 @@ test('the dojo reviews a due word; "Kan redan" removes it and the word screen ca
   expect((await store.all()).some(e => e.type === 'unknown' && e.wordId === w)).toBe(true);
 });
 
+test('the dojo can undo card by card back to the first one, and shows the undone card again (2026-12-12)', async () => {
+  const store = memoryStore();
+  const [a, b] = content.lessons[0].newWords;
+  for (const w of [a, b]) await store.append({ type: 'answer', wordId: w, card: 'recognise', rating: 1, source: 'self', where: 'lesson' }, Date.now() - 3600_000);
+  await start(store, '#/dojo');
+  const shown: string[] = [];   // the Italian of each card, in order
+  for (let i = 0; i < 2; i++) {
+    shown.push(document.querySelector('.reveal .big')?.textContent ?? '');
+    fireEvent.click(await screen.findByRole('button', { name: 'Visa' }));
+    await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Bra' })); });
+  }
+  const undoBtn = () => screen.queryByRole('button', { name: 'Ångra senaste' });
+  await act(async () => { fireEvent.click(undoBtn()!); });
+  await act(async () => { fireEvent.click(undoBtn()!); });
+  expect(undoBtn()).toBeNull();                                   // nothing left to undo
+  const evs = await store.all();
+  const dojoAnswers = evs.filter(e => e.type === 'answer' && e.where === 'dojo');
+  expect(dojoAnswers).toHaveLength(2);
+  expect(evs.filter(e => e.type === 'undo').map(e => e.type === 'undo' && e.target).sort()).toEqual(dojoAnswers.map(e => e.id).sort());
+  expect(document.querySelector('.reveal .big')?.textContent).toBe(shown[0]);   // the first card is back
+});
+
 test('the learner can change a word\'s note, and reset it to the author\'s', async () => {
   const store = memoryStore();
   const w = Object.values(content.words).find(x => x.notes.length > 0)!;
@@ -579,4 +601,17 @@ test('a completely right answer gets the green burst; a forgiven typo does not; 
   await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Visa' })); });
   expect([...r3.container.querySelectorAll('.rate button')].map(b => b.className)).toEqual(['r1', 'r2', 'r3', 'r4']);
   r3.unmount();
+});
+
+test('tap-to-know everywhere: a marked word outside the stories opens the tap bar; a new screen closes it (2026-12-12)', async () => {
+  // w-quando's meaning is marked: "när (*quando vai*? = när åker du? …)"; vai is a form of andare
+  expect(content.marks?.['quando vai']?.filter(p => p.g).map(p => p.t)).toEqual(['quando', 'vai']);
+  expect(content.marks?.['ci vediamo']).toEqual([{ t: 'ci vediamo', g: 'w-ci-vediamo' }]);   // a phrase: one target
+  await start(memoryStore(), '#/word/w-quando');
+  const vai = [...document.querySelectorAll('.prompt .itw .tap')].find(x => x.textContent === 'vai')!;
+  await act(async () => { fireEvent.click(vai); });
+  const bar = screen.getByRole('dialog', { name: /./ });
+  expect(bar.textContent).toContain(content.words['w-andare'].sv.replace(/\*/g, '').slice(0, 10));
+  await act(async () => { location.hash = '#/ordlista'; window.dispatchEvent(new HashChangeEvent('hashchange')); });
+  expect(screen.queryByRole('dialog')).toBeNull();
 });

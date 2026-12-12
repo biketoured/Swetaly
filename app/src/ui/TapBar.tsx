@@ -1,13 +1,36 @@
 // The tap-word bar at the bottom (Edvard's five parts, 2026-12-09/10). A lookup is free and neutral:
 // it is logged, but never changes FSRS (decided 2026-12-05).
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { tapInfo } from '../content/lookup';
 import { useApp } from './AppContext';
 import { PlayButton, Rich, VerbTree } from './parts';
 import { say } from './speech';
+import { TapCtx, useTap, type TapApi, type Tapped } from './tapContext';
 
-export interface Tapped { key: string; text: string; lessonId?: string }
+export type { Tapped };
+
+/** One tap bar for every screen inside it. It closes when `resetKey` changes (a new screen). */
+export function TapProvider({ resetKey, children }: { resetKey?: string; children: ReactNode }) {
+  const { content } = useApp();
+  const [tapped, setTapped] = useState<Tapped | null>(null);
+  const [lastKey, setLastKey] = useState(resetKey);
+  if (lastKey !== resetKey) { setLastKey(resetKey); setTapped(null); }
+  const api = useMemo<TapApi>(() => ({ tap: setTapped, close: () => setTapped(null), marks: content.marks ?? {} }), [content]);
+  return (
+    <TapCtx.Provider value={api}>
+      {children}
+      <TapBar tapped={tapped} onClose={() => setTapped(null)} />
+    </TapCtx.Provider>
+  );
+}
+
+/** Inside a lesson: taps are logged with the lesson's id. */
+export function TapScope({ lessonId, children }: { lessonId: string; children: ReactNode }) {
+  const parent = useTap();
+  const api = useMemo<TapApi | null>(() => parent && { ...parent, tap: t => parent.tap({ ...t, lessonId }) }, [parent, lessonId]);
+  return <TapCtx.Provider value={api}>{children}</TapCtx.Provider>;
+}
 
 export function TapBar({ tapped, onClose }: { tapped: Tapped | null; onClose: () => void }) {
   const { t } = useTranslation();

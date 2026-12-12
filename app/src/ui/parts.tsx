@@ -1,8 +1,9 @@
 // Small building blocks shared by the screens.
 import { useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import type { GrammarPoint, Note, VerbExample } from '../content/types';
+import type { GlossPart, GrammarPoint, Note, VerbExample } from '../content/types';
 import { say } from './speech';
+import { useTap, type TapApi } from './tapContext';
 
 export function SpeakerIcon() {
   return (
@@ -26,15 +27,21 @@ export function PlayButton({ text, slow = false, label }: { text: string; slow?:
  * Swedish text with Italian words marked *…* by the author (Edvard, 2026-12-10): notes, note and grammar titles,
  * word meanings, feedback, hints and desserts. Marked words get lang="it" and the learner's chosen style
  * (Settings: bold + italics, bold + dark green, bold + dark blue). Unmarked text is plain.
- * Tapping a marked word says it in Italian (Edvard, 2026-12-12: everywhere it is styled, with a dotted underline).
+ * Tap-to-know (Edvard, 2026-12-12): each marked word the dictionary knows opens the tap bar (meaning + sound);
+ * a marked phrase in the dictionary (*ci vediamo*) is one target. A marked word the dictionary doesn't know is
+ * only said aloud (tap-to-hear, 2026-12-12). Dotted underline on both.
  * `speak={false}` where the text sits inside something already tappable (an Ordlista row is a button).
  */
 export function Rich({ text, speak = true }: { text: string | null | undefined; speak?: boolean }) {
+  const api = useTap();
   if (!text) return null;
   const parts = text.split(/\*([^*\n]+)\*/);
   return <>{parts.map((p, i) => {
     if (i % 2 === 0) return p;
-    if (!speak || !sayable(p)) return <b key={i} className="itw" lang="it">{p}</b>;
+    if (!speak) return <b key={i} className="itw" lang="it">{p}</b>;
+    const known = api?.marks[p];
+    if (known && api) return <b key={i} className="itw" lang="it"><TapParts parts={known} api={api} /></b>;
+    if (!sayable(p)) return <b key={i} className="itw" lang="it">{p}</b>;
     const play = (e: { stopPropagation: () => void }) => { e.stopPropagation(); say(p); };
     return (
       <b key={i} className="itw say" lang="it" role="button" tabIndex={0} onClick={play}
@@ -43,13 +50,32 @@ export function Rich({ text, speak = true }: { text: string | null | undefined; 
   })}</>;
 }
 
+/** Glossed words as tap targets; the spaces and unknown words between them stay plain. */
+function TapParts({ parts, api }: { parts: GlossPart[]; api: TapApi }) {
+  return <>{parts.map((q, j) => {
+    if (!q.g) return q.t;
+    const open = (e: { stopPropagation: () => void }) => { e.stopPropagation(); api.tap({ key: q.g!, text: q.t }); };
+    return (
+      <span key={j} className="tap" role="button" tabIndex={0} onClick={open}
+        onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(e); } }}>{q.t}</span>
+    );
+  })}</>;
+}
+
+/** A whole Italian line (a note example), tappable word by word like a story line. */
+export function ItLine({ text }: { text: string }) {
+  const api = useTap();
+  const known = api?.marks[text];
+  return known && api ? <TapParts parts={known} api={api} /> : <>{text}</>;
+}
+
 /** Endings (*-are*, *-o*) and bare elided articles (*l'*, *un'*) are not words to listen to. */
 export function sayable(p: string): boolean {
   return !/^-|-$/.test(p.trim()) && !/^(l|un|d|dell|dall|nell|sull|all|quell)'$/i.test(p.trim());
 }
 
 function Examples({ ex }: { ex?: { it: string; sv: string }[] }) {
-  return <>{(ex ?? []).map((e, i) => <span key={i}><br /><i lang="it">{e.it}</i> – {e.sv}</span>)}</>;
+  return <>{(ex ?? []).map((e, i) => <span key={i}><br /><i lang="it"><ItLine text={e.it} /></i> – {e.sv}</span>)}</>;
 }
 
 /** A note's table: headings across the top, the first column as row headings, Italian words marked *…*. */

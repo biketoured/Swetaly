@@ -161,4 +161,6 @@ export interface Content {
   grammar?: Record<string, GrammarInfo>;
   drills?: Drill[];
   noteGrammar?: Record<string, string>;
+  /** every *…* text and note example line → its words, glossed (absent in content built before 2026-12-12) */
+  marks?: Record<string, GlossPart[]>;
 }

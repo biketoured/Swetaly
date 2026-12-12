@@ -61,10 +61,34 @@ export function gridOf(src, words, warn) {
   return { verb: v.id, infinitive: v.it, tense, tenseName: TENSES[tense], forms, models };
 }
 
+/**
+ * Tap-to-know everywhere (Edvard, 2026-12-12): every Italian text marked *…* anywhere in the content, and every
+ * note example's Italian line, glossed once with the story lookup. The app turns the glossed words into tap
+ * targets; a marked phrase that is in the dictionary (*ci vediamo*) is one target. Only texts with at least one
+ * known word are kept. Read before the glossary grows, so a gloss's own text is included too.
+ */
+export function markParts(data, gloss) {
+  const texts = new Set();
+  const walk = (x, inExamples) => {
+    if (typeof x === 'string') { for (const m of x.matchAll(/\*([^*\n]+)\*/g)) texts.add(m[1]); return; }
+    if (Array.isArray(x)) { for (const v of x) walk(v, inExamples); return; }
+    if (!x || typeof x !== 'object') return;
+    if (inExamples && typeof x.it === 'string') texts.add(x.it);              // a note example's Italian line
+    for (const [k, v] of Object.entries(x)) if (k !== 'marks' && k !== 'forms') walk(v, k === 'examples');
+  };
+  walk(data, false);
+  const out = {};
+  for (const t of [...texts].sort()) {
+    const parts = gloss(t);
+    if (parts.some(p => p.g)) out[t] = parts;
+  }
+  return out;
+}
+
 function build() {
   const warnings = [];
   const content = loadContent(root);
-  const { lessonOut } = makeCompiler(warnings);
+  const { lessonOut, glossLine } = makeCompiler(warnings);
   const glossary = { name: { ids: [], it: '', sv: 'ett namn' } };
 
   // ---------- words ----------
@@ -178,6 +202,7 @@ function build() {
     lessons, words, glossary, forms,
     grammar: grammar.points, drills: grammar.drills, noteGrammar: grammar.noteGrammar,
   };
+  data.marks = markParts(data, t => glossLine(t, content, glossary));
   return { data, warnings: [...new Set(warnings)] };
 }
 

@@ -18,7 +18,8 @@ import { Feedback, GridAnswer, RevealCard, TypedAnswer, type FbGrade } from './a
 import { GrammarView, NoteBox, PlayButton, Rich, TopBar } from './parts';
 import { DrillView } from './DrillView';
 import { ProduceCard } from './ProduceCard';
-import { TapBar, type Tapped } from './TapBar';
+import { TapScope, type Tapped } from './TapBar';
+import { useTap } from './tapContext';
 import { say, stopSpeech } from './speech';
 import { scrollTop } from './designMode';
 
@@ -90,7 +91,7 @@ export function LessonRunner({ lesson: L, onLeave, onRetry, startAt }: { lesson:
   });
   const [pos, setPos] = useState(() => startAt ? Math.max(0, steps.findIndex(s => s.k === startAt || (s.k === 'ex' && 'ex-' + s.e.type === startAt))) : 0);
   const [viewKey, setViewKey] = useState(0);
-  const [tapped, setTapped] = useState<Tapped | null>(null);
+  const tapApi = useTap();   // the app's one tap bar (2026-12-12)
   const scored = useRef<Scored[]>([]);
   const started = useRef<number | null>(null);
   const finished = useRef(false);
@@ -99,7 +100,7 @@ export function LessonRunner({ lesson: L, onLeave, onRetry, startAt }: { lesson:
   const focus = useMemo(() => new Set([...L.newWords, ...L.hiddenWords]), [L]);
 
   const step = steps[pos];
-  const next = () => { stopSpeech(); setTapped(null); setPos(p => Math.min(p + 1, steps.length - 1)); setViewKey(k => k + 1); scrollTop(); };
+  const next = () => { stopSpeech(); tapApi?.close(); setPos(p => Math.min(p + 1, steps.length - 1)); setViewKey(k => k + 1); scrollTop(); };
   const requeue = (s: Step & { attempt: number }) => {
     if (s.attempt >= CONFIG.maxAttempts) return;
     setSteps(prev => {
@@ -143,7 +144,7 @@ export function LessonRunner({ lesson: L, onLeave, onRetry, startAt }: { lesson:
       );
       break;
     case 'chapter':
-      body = <ChapterView ch={step.ch} lessonId={L.id} focus={focus} onTap={setTapped} onNext={next} />;
+      body = <ChapterView ch={step.ch} lessonId={L.id} focus={focus} onTap={x => tapApi?.tap(x)} onNext={next} />;
       break;
     case 'grammar':
       body = (
@@ -231,9 +232,10 @@ export function LessonRunner({ lesson: L, onLeave, onRetry, startAt }: { lesson:
 
   return (
     <main>
-      {top}
-      {body}
-      <TapBar tapped={tapped} onClose={() => setTapped(null)} />
+      <TapScope lessonId={L.id}>
+        {top}
+        {body}
+      </TapScope>
     </main>
   );
 }
