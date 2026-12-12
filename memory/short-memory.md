@@ -21,7 +21,7 @@ _Last updated: 2026-12-12_
 - **Curriculum (2026-12-07):** L011 became a core lesson (the meeting), so 71 core + 29 filler; L009 is the road to Verona.
 - **Procedure decisions updated 2026-12-08:** `proposals/procedure-decisions-2026-12-08.md` (D1 closed by the one-sitting test; D1′ = write L011 before or after testing L003–L009; D2–D9 with fresh facts). Waiting for Edvard's `Svar:` lines.
 - **Clean-ups done 2026-12-08:** `scripts/lib/roles.mjs` is the one role-label list (build-pages.mjs uses it; review pages identical apart from timestamps; tests 18/18); v1-scope Go/stop rewritten for the one-sitting test.
-- **Learner test view built (2026-12-07, second session):** `tools/learner-test/` + `scripts/build-learner.mjs` + `scripts/serve-learner.mjs`, `npm run learner` / `npm run serve:learner`. L001–L008 step by step, as on the phone, with tap glosses, TTS, answer checking, re-queue and a local log with "Kopiera". Tests 18/18. Smoke-tested in an isolated headless Chrome at 412 px: all 6 lessons finish, 0 JS errors. Run over USB (chrome://inspect port forwarding, 127.0.0.1:8767). Edvard tested L001–L002 on 2026-12-07/08; **L003–L009 he tests later** (restart the server then, to copy his results). Server stopped. Background: `proposals/phone-test-readiness-2026-12-06.md`.
+- **Clean-up 2026-12-12:** deleted HANDOFF.md, the learner test view (tools/learner-test, its scripts and test), and 4 finished proposals (L001-review, known-words-panel, phone-test-readiness, grammar-dojo-plan); all in git history. The merged worktrees app-v1 and grammar-dojo and their branches are removed. New: CLAUDE.md (rules for every session), docs/repo-structure.md rewritten.
 - **Git:** Edvard pushed 749e8bd. Uncommitted since: L001 notes, a1.yaml, L001.md, roles.mjs, build-pages.mjs, v1-scope.md, memory, both procedure files.
 
 - **App v1 (2026-12-10):** merged into main (7cec2b1); not pushed (Edvard pushes main himself). 45 app + 30 content-tool tests pass. Done today: colour tiers, note style, leech 8, Oxlint, FSRS weeks tests, hidden words + "Lägg till fler ord", verb grid, and the `*…*` marking of all content (559d5e6, 9a6b1c0) with story Swedish in dark grey. Languages postponed. Edvard OK'd the marking judgement calls (loanwords, names, Latin, themes stay plain). Main is pushed up to 9a6b1c0; later memory commits wait for his push. Open: the phone test via a GitHub Pages test site (weekend 12–13 Dec; built and committed on gh-pages in .web/, waiting for Edvard to check his plan and push, see todo.md), verb-grid content (todo.md "APP v1").
@@ -36,7 +36,7 @@ _Last updated: 2026-12-12_
 - 2026-12-06: the phone test (speech recognition is matched strictly; .txt backups), Pizzeria Sorpresa archived, the lesson workflow, the curriculum, L001 and L002 done, L003 drafted, reviewed and at step 4.
 
 ## Open, waiting for Edvard (details in todo.md)
-- D1′–D9 in proposals/procedure-decisions-2026-12-08.md. Edvard tests L003–L009 in the learner view.
+- D1′–D9 in proposals/procedure-decisions-2026-12-08.md.
 - The reference exam for the A1 claim (CILS recommended).
 - The world-file `open:` questions (needed by about L012).
 - Older items: repo-review approvals R1–R11/Q1–Q5, the remaining panel sections 3–5, Swetaly vs Hippolangus, palette roles, go/stop criteria.

@@ -1,4 +1,4 @@
-/* Hippolangus v1. Colours: docs/architecture.md §9a (Edvard's palette). Ported from tools/learner-test/style.css.
+/* Hippolangus v1. Colours: docs/architecture.md §9a (Edvard's palette). Ported from the learner test view (deleted 2026-12-12; in git history).
    Font sizes are in rem, so the text-size setting (root font size) scales everything.
    Phone width only: on a computer it is a centred phone-width column (Edvard, 2026-12-07). */
 :root {

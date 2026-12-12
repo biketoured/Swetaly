@@ -1,7 +1,7 @@
 # DRAFT 2026-12-06, written by Claude for L003; revised after the 7-agent review. Needs native review.
 # 2026-12-08: split into two parts and rewritten in Edvard's style (more pedagogical, relatable for Swedes). His own
 # text for the non note is the base of n-non-before-verb (language fixes listed in content/drafts/L003.md §7).
-# `parts`: the learner view shows part 1 after chapter 1 and part 2 after chapter 2. A block without `part` is part 1.
+# `parts`: the app shows part 1 after chapter 1 and part 2 after chapter 2. A block without `part` is part 1.
 id: g-non-questions
 level: A1
 title:

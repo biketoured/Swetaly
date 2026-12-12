@@ -37,7 +37,7 @@
 2. **Content build:** `scripts/build-app-content.mjs` compiles `content/` to `app/public/content.json`. It reuses the learner build's compile code and adds word links per exercise, course order, E/L kind, and word data (forms, notes).
 3. **Storage:** an IndexedDB event log (append-only, the master record), settings, backup/export as `.txt` JSON, import, and a snapshot before migrations.
 4. **Engine:** the ts-fsrs wrapper, two cards per word, state rebuilt from the log, lesson mix, pass rule and unlocking, dojo queue, känt and bemästrat levels, a config module, and tests with a fake clock.
-5. **Answer checking:** port `tools/learner-test/answer.mjs` with its tests ("it works good so far").
+5. **Answer checking:** port the learner test view's `answer.mjs` with its tests (deleted 2026-12-12; in git history) ("it works good so far").
 6. **Screens:** Lektioner (Today, lesson list with locks, the lesson runner moved over from the prototype, tap bar), Ordlista (Kända, Bemästrade, detail, dojo), Inställningar (UI language, font size, speech speed, backup).
 7. **Phone:** USB port forwarding from the computer (0 kr, private; `localhost` counts as a secure origin, so the PWA can be installed). A public host only with Edvard's OK.
 
@@ -55,7 +55,7 @@
 - **2026-12-10 00:30, commit 4894ef1:** steps 1–5 done.
   - `app/`: Vite 8 + React 19 + TypeScript 7 + Vitest 5, exact versions.
   - Content build: 94 of 97 exercises linked automatically. The 3 unlinked ones test *un/una*, which is a grammar word with no card.
-  - `scripts/lib/compile.mjs` is shared with the learner view; its output is byte-identical.
+  - `scripts/lib/compile.mjs` was shared with the learner view (deleted 2026-12-12); its output was byte-identical.
   - Engine: `app/src/engine/`.
   - Storage: `app/src/storage/`.
   - Tests: 27 content-tool + 21 app, all pass; `tsc` clean.

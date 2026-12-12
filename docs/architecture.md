@@ -2,7 +2,7 @@
 
 Technical companion to `project-overview.md`. The product plan lives in the overview; this file covers *how the code is built*.
 
-- Origin: the technical sections of `HANDOFF.md` (written by another tool), adapted to the decisions of 2026-12-05.
+- Origin: the technical sections of `HANDOFF.md` (written by another tool; deleted 2026-12-12; in git history), adapted to the decisions of 2026-12-05.
 - Status: target design. No code exists yet.
 
 ---

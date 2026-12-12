@@ -130,7 +130,7 @@ exercises:
 
   - id: L011-e06
     after: L011-c2
-    type: choice          # was listen-pair; the learner view cannot show that type yet
+    type: choice          # was listen-pair; the app cannot show that type yet
     et: 15
     prompt: {sv: "Frallan kostar sex euro och femtio. Vad säger kassörskan?", en: ""}
     options:

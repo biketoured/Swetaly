@@ -80,7 +80,7 @@
 - **Never:** points, mascots, leaderboards, guilt messages, backlog walls. (Streaks and hearts moved to "Later, gated" on 2026-12-09; before that they were listed here, following the panel's 05-12 consensus.)
 
 ## Go / stop
-- **Checkpoint (changed 2026-12-07):** a one-sitting usability test of the finished lessons (L001–L009) in the learner test view (`tools/learner-test/`), by Edvard on his phone. It replaces the earlier "two weeks of daily use" (Edvard: "No need to have an actual multiday phase for testing").
+- **Checkpoint (changed 2026-12-07):** a one-sitting usability test of the finished lessons (L001–L009) in the learner test view (deleted 2026-12-12: the app on the test site replaced it), by Edvard on his phone. It replaces the earlier "two weeks of daily use" (Edvard: "No need to have an actual multiday phase for testing").
   - It measures the layout, the flow, minutes per lesson, where he stops and which words he looks up.
   - It does not measure return days or retention.
   - Next step: the same view sent to friends who are beginners. Then the results analyser is worth building (todo).

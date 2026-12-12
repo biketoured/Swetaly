@@ -1,4 +1,4 @@
-// One lesson, step by step (docs/architecture.md §4, the flow tested in tools/learner-test/):
+// One lesson, step by step (docs/architecture.md §4, the flow first tested in the learner test view, deleted 2026-12-12):
 // scene → chapter → grammar part → exercises (per chapter) → old words and grammar due (5 in all) → word round
 // → dessert → end (score, pass at 60%, "Gör om lektionen").
 // Every answer is logged at once, so leaving in the middle keeps what was answered.

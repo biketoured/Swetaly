@@ -1,77 +1,76 @@
-# Repo structure (proposal, 2026-12-05)
+# Repo structure
 
-**Status:** proposal; nothing has been moved or created yet.
+**As it is on 2026-12-12.** This replaces the proposal of 2026-12-05, which planned a single `src/` at the root. The app ended up in its own folder, `app/`, beside the content tools. Update this page when a folder is added, moved or deleted.
 
-**Reference:** Bulletproof React, the most widely used guide to structuring React apps (MIT license, `docs/project-structure.md`). It is adapted to this project's architecture rules in `architecture.md` §2.
-
-## Principle: three kinds of files, kept apart
+## Three kinds of files, kept apart
 
 | Kind | Who edits it | Where |
 |---|---|---|
-| **Plan and decisions** | Edvard + Claude | `project-overview.md`, `docs/`, `proposals/`, `panel/`, `memory/` |
+| **Plan, decisions, memory** | Edvard + Claude | `project-overview.md`, `docs/`, `proposals/`, `panel/`, `memory/`, `CLAUDE.md` |
 | **Content** (Italian, glosses, stories) | Edvard + native reviewers; no code knowledge needed | `content/` |
-| **Code** | Claude + a future colleague | `src/`, `scripts/`, `tests/` |
+| **Code** | Claude + a future colleague | `app/` (the app), `scripts/` (content tools), `tools/` |
 
-Content never lives inside code, and code never contains Italian sentences. Edvard can then write lessons without touching code, and a developer can change code without touching lessons.
+Content never lives inside code, and code holds no Italian sentences. Edvard can write lessons without touching code, and a developer can change code without touching lessons.
 
 ## The tree
 
 ```text
 Hippolangus/
-├─ README.md            install, run, test: the handover criterion (architecture §10)
-├─ CLAUDE.md            rules the AI assistant must never break (G13)
-├─ package.json  vite.config.ts  tsconfig.json  eslint.config.js
-├─ project-overview.md  the product plan (stays at root; 20+ files refer to it)
-├─ docs/                architecture.md, repo-structure.md
-├─ proposals/  panel/  memory/      as today
-├─ .claude/agents/      the 21 panel agents, as today
+├─ CLAUDE.md             rules every Claude session follows (keep memory and the to-do list current)
+├─ project-overview.md   the product plan
+├─ package.json          content tools: npm run check:content, pages, serve:pages, test
 │
-├─ content/             ← Edvard's workspace: YAML only
-│   ├─ words/           a1.yaml: every word, permanent ID, article, gloss sv (en empty)
-│   ├─ grammar/         one file per grammar point: rule, table, contrast/trap notes per UL
-│   ├─ lessons/         L001-al-bar.yaml …: theme, chapters, exercises, ET, dessert
-│   ├─ world/           characters, running gags, tu/Lei table (G19)
-│   ├─ desserts/        fun facts and quotes, with source + licenseStatus
-│   └─ corrections/     native-speaker fixes, keyed by ID; always win (G5)
+├─ memory/               MEMORY.md (index), short-memory.md (now), long-memory.md (lasting, append only), todo.md
+├─ docs/                 how things work and what was decided:
+│   ├─ architecture.md     technical design and rules
+│   ├─ v1-scope.md         what v1 contains
+│   ├─ app-build-plan.md   the app's build log and interpretations
+│   ├─ content-model.md    the YAML formats
+│   ├─ curriculum.md       the 100-lesson plan; lesson-workflow.md = the lesson loop
+│   ├─ grammar-dojo.md     the grammar dojo
+│   └─ renumbering-2026-12-08.md   old → new lesson numbers (older notes use the old ones)
+├─ proposals/            panel reviews and proposals; decided ones say so at the top
+├─ panel/charter.md      how the 21-member panel works
 │
-├─ scripts/             build-content (YAML → JSON), validate-content, check
+├─ content/              ← Edvard's workspace: YAML and Markdown only
+│   ├─ words/            a1.yaml (every word: id, article, Swedish gloss, prompt), verb-examples.yaml
+│   ├─ grammar/          one file per grammar point; `covers:` feeds the grammar dojo
+│   ├─ lessons/          L001.yaml …: chapters, exercises, new words, dessert
+│   ├─ drafts/           one work file per lesson (the lesson loop's steps, questions, native-check list)
+│   ├─ world/            characters and story arcs
+│   ├─ desserts/         fun facts, with sources
+│   ├─ curriculum.yaml   the lesson slots
+│   ├─ templates/        lesson-builder and work-file templates
+│   └─ archive/          old examples; L001-example is the format example the lesson loop points to
 │
-├─ src/
-│   ├─ core/            pure TypeScript, no React, no browser:
-│   │                   scheduler (ts-fsrs wrapper), answer checker, session builder,
-│   │                   word groups, log → state replay, config.ts (all tunables)
-│   ├─ data/            IndexedDB repositories, event log, backup/export, migrations
-│   ├─ features/        one folder per screen area:
-│   │   ├─ today/       ├─ lesson/  (story reader + exercises)
-│   │   ├─ vocab-round/ ├─ your-words/
-│   │   └─ settings/
-│   ├─ components/      shared UI: button, grade bar, flag box, icons
-│   ├─ speech/          TTS + speech recognition wrappers (optional, rule 5)
-│   ├─ i18n/            sv.json, en.json, setup (rule 9)
-│   ├─ styles/          tokens.css (the palette), base styles
-│   ├─ generated/       content JSON built by scripts/ (not committed)
-│   └─ app/             app shell, routes, providers
+├─ scripts/              content tools (Node, no build step)
+│   ├─ check-content.mjs     the checker (rules in lib/rules.mjs, numbers in checker-config.mjs)
+│   ├─ build-pages.mjs       review pages → build/pages/ ; serve-pages.mjs serves them
+│   ├─ build-app-content.mjs YAML → app/public/content.json (a broken file stops the build, old content stays)
+│   ├─ lib/                  content.mjs (load), compile.mjs, drills.mjs, prompts.mjs, roles.mjs, rules.mjs
+│   └─ test/                 node --test; fixtures/ holds a tiny fake course
 │
-├─ tests/e2e/           whole-app browser tests
-├─ tools/              small standalone helpers, e.g. speech-test/ (phone capability test)
-└─ public/              app icon, manifest
+├─ app/                  the phone app: React + Vite + TypeScript PWA (app/README.md: install, run, test)
+│   ├─ src/engine/       pure learning logic, no React, no browser: answer checking, FSRS, replay of the
+│   │                    event log, queues, grammar pools, clues; every tunable number in config.ts
+│   ├─ src/storage/      IndexedDB event log (db.ts) and backup/import
+│   ├─ src/ui/           screens and shared widgets; style.css
+│   ├─ src/content/      types of content.json, word lookup
+│   ├─ src/locales/      sv.json, en.json (a test keeps them in step)
+│   ├─ scripts/          check-licences.mjs, publish-web.mjs (builds the test site into .web/)
+│   └─ public/           icon; content.json is generated, not committed
+│
+├─ tools/speech-test/    one-off phone capability test (2026-12-06); kept for when speech recognition returns
+└─ .claude/              agents/ (the panel and personas), skills/lesson-loop/
 ```
 
-## Rules that keep it tidy, checked by the linter
+**Not committed (in .gitignore):** `node_modules/`, `build/` (review pages), `.scratch/` (Claude's working files; `wordlists/` there holds licensed lists that must never be committed), `.web/` (the test-site branch `site`), `.claude/worktrees/` (parallel sessions).
 
-1. **Imports flow one way:** `core` ← `data` ← `features` ← `app`.
-   - `core` imports nothing from the rest, so the learning engine can be tested on its own and survives a future switch to a native app.
-   - `components`, `i18n` and `styles` are shared and may be used by anything.
-2. **Features never import each other.** They are combined in `app/`.
-3. Enforced with the ESLint rule `import/no-restricted-paths`, as Bulletproof React does. Breaking a rule fails `npm run check`.
-4. **No index ("barrel") files;** import the file directly. Bulletproof React no longer recommends barrel files: they can stop Vite from dropping unused code.
-5. **Unit tests sit next to the file they test** (`answer-check.ts` + `answer-check.test.ts`). Whole-app tests go in `tests/e2e/`.
-6. **Content is validated before every build.** A broken lesson stops the build instead of reaching the phone.
+## Rules that keep it tidy
+1. **`app/src/engine` imports nothing from `ui` or `storage`, and nothing from React or the browser.** So the learning logic can be tested alone. Checked by hand today, not by the linter.
+2. **Tests sit next to the file they test** (`answer.ts` + `answer.test.ts`). Screen tests are in `ui/ui.test.tsx`.
+3. **Content is checked before every build:** `npm run check` in `app/` builds the content, type-checks, lints, tests and checks licences.
+4. **A finished thing leaves the plan:** see `CLAUDE.md`.
 
-## Why this shape
-- Two of our architecture rules require it.
-  - Rule 4: answer checking is a pure function.
-  - Rule 2: exercises don't schedule.
-  - The `core/` folder makes both physical, not just good intentions.
-- The `content/` folder is the part that grows to 50 lessons. Keeping it free of code makes the content bottleneck cheaper.
-- One repo for content and code means a content version and the code that reads it are always committed together.
+## Deleted on 2026-12-12 (still in git history)
+`HANDOFF.md` (superseded on 2026-12-05), the learner test view (`tools/learner-test/`, `scripts/build-learner.mjs`, `serve-learner.mjs`; the app replaced it), and four finished proposals: `L001-review`, `known-words-panel`, `phone-test-readiness-2026-12-06`, `grammar-dojo-plan-2026-12-10`.

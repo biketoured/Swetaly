@@ -1,6 +1,6 @@
 # ARCHIVED EXAMPLE (2026-12-05). Claude's draft of lesson 1, kept as a model of the YAML format.
 # Edvard writes the real stories (content/drafts/, from content/templates/lesson-builder.md).
-# Review fixes from proposals/L001-review.md are applied: A1–A5, the load cut and the hook.
+# Review fixes from the L001 review (deleted 2026-12-12; in git history) are applied: A1–A5, the load cut and the hook.
 
 id: L001
 schema: 1

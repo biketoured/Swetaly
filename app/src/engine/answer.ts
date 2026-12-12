@@ -1,5 +1,5 @@
 // Answer checking for typed answers (translation, dictation): docs/architecture.md §5.
-// Ported unchanged in behaviour from tools/learner-test/answer.mjs (Edvard, 2026-12-10: "it works good so far").
+// Ported unchanged in behaviour from the learner test view's answer.mjs (deleted 2026-12-12; in git history) (Edvard, 2026-12-10: "it works good so far").
 // Pure functions, no DOM.
 //
 // Order: empty → exact → "also accepted" → the item's common errors → accent-only difference

@@ -1,6 +1,6 @@
 // Compiles loaded content (scripts/lib/content.mjs) into the JSON shape the learner screens read.
-// Shared by the learner test view (scripts/build-learner.mjs) and the v1 app (scripts/build-app-content.mjs).
-// Moved here unchanged from build-learner.mjs on 2026-12-10; the learner output is byte-identical (verified).
+// Used by the v1 app's content build (scripts/build-app-content.mjs). Moved here from the learner test view on
+// 2026-12-10; that view was deleted 2026-12-12 (in git history).
 import { normalise } from './content.mjs';
 import { ROLE_LABELS } from './roles.mjs';
 
@@ -89,7 +89,7 @@ export function makeCompiler(warnings) {
   });
 
   // A grammar point may be split into `parts` (titles); each block says its `part` (1 when missing).
-  // The learner view shows part n after chapter n (Edvard, L003, 2026-12-08).
+  // The app shows part n after chapter n (Edvard, L003, 2026-12-08).
   function grammarOut(g) {
     const parts = (g.parts ?? []).map(sv);
     for (const b of g.blocks ?? []) {
@@ -142,7 +142,7 @@ export function makeCompiler(warnings) {
         if (!line?.it) warnings.push(`${L.id}: ${e.id} points to line "${e.line}", which has no Italian text`);
         o.it = line?.it ?? '';
       }
-      if (!['choice', 'gap', 'translate', 'dictation', 'speak'].includes(e.type)) warnings.push(`${L.id}: ${e.id} has type "${e.type}", which the learner view can't show yet (skipped)`);
+      if (!['choice', 'gap', 'translate', 'dictation', 'speak'].includes(e.type)) warnings.push(`${L.id}: ${e.id} has type "${e.type}", which this compiler can't show yet (skipped)`);
       return o;
     });
     const wordOut = id => { const w = content.words.get(id); return w ? { id, it: w.it, sv: w.sv, notes: (w.notes ?? []).map(noteOut) } : null; };
