@@ -92,3 +92,18 @@ test('app content: a phrase is one tap target, and every line still reads exactl
   assert.ok(phrase?.g, '"Ci vediamo" is one tappable part');
   assert.ok(!lines.some(l => l.parts.some(p => p.t === 'vediamo' && p.g === phrase.g)), 'vediamo is not tappable on its own with the phrase gloss');
 });
+
+test('app content: today\'s grammar is marked in the story (F3), only for the lesson\'s own points', () => {
+  const L014 = data.lessons.find(l => l.id === 'L014');
+  const marked = L014.chapters.flatMap(ch => ch.lines).filter(l => l.gm).flatMap(l => l.gm.map(([a, b]) => l.it.slice(a, b).toLowerCase()));
+  assert.ok(marked.includes('studi') && marked.includes('parli'), `L014 marks: ${marked.join(', ')}`);
+  for (const l of data.lessons.flatMap(x => x.chapters.flatMap(ch => ch.lines))) for (const [a, b] of l.gm ?? []) assert.ok(a >= 0 && b <= l.it.length && a < b, l.id);
+  const L001 = data.lessons.find(l => l.id === 'L001');
+  assert.equal(L001.chapters.flatMap(ch => ch.lines).some(l => l.gm), false, 'L001 teaches no grammar point');
+});
+
+test('app content: ending lines (D1) leave their chapter and come last', () => {
+  const L014 = data.lessons.find(l => l.id === 'L014');
+  assert.deepEqual(L014.ending.map(l => l.id), ['L014-c2-14', 'L014-c2-15', 'L014-c2-16']);
+  assert.equal(L014.chapters.flatMap(ch => ch.lines).some(l => l.id === 'L014-c2-15'), false);
+});

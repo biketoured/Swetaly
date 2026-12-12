@@ -13,7 +13,7 @@ import { dirname, resolve, join } from 'node:path';
 import { mkdirSync, writeFileSync, renameSync } from 'node:fs';
 import { loadContent, ContentError, tokenize, linkLine, conjugate, normalise } from './lib/content.mjs';
 import { makeCompiler, sv } from './lib/compile.mjs';
-import { buildGrammar, exercisePoints } from './lib/drills.mjs';
+import { buildGrammar, exercisePoints, grammarMarks } from './lib/drills.mjs';
 import { wordPrompt } from './lib/prompts.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -133,8 +133,26 @@ function build() {
 
   // ---------- lessons, in course order ----------
   const taught = new Set();               // words taught (new_words) in this lesson or an earlier one
+  const marks = grammarMarks(content, words, TENSES);   // F3: where today's grammar shows in the story
+  const lineIndex = new Map();            // lineId → {line, lessonId} of the lessons built so far ("Tidigare…", D3)
   const lessons = content.lessons.map(L => {
     const out = lessonOut(L, content, glossary);
+    for (const ch of out.chapters) for (const l of ch.lines) {
+      if (marks[l.id]) l.gm = marks[l.id];
+      lineIndex.set(l.id, { line: l, lessonId: L.id });
+    }
+    // D1 (Edvard, 2026-12-12): `ending:` lines leave their chapter and show on the last screen, after the dessert
+    const endIds = new Set(L.ending ?? []);
+    out.ending = out.chapters.flatMap(ch => ch.lines.filter(l => endIds.has(l.id)));
+    if (out.ending.length !== endIds.size) warnings.push(`${L.id}: ending names a line that is not in this lesson`);
+    for (const ch of out.chapters) ch.lines = ch.lines.filter(l => !endIds.has(l.id));
+    // D3 (Edvard, 2026-12-12): "Tidigare…", lines from earlier lessons read aloud at the start (without today's marks)
+    out.previously = (L.previously ?? []).map(id => {
+      const at = lineIndex.get(id);
+      if (!at || at.lessonId === L.id || !at.line.it) { warnings.push(`${L.id}: previously names "${id}", which is not an Italian line of an earlier lesson`); return null; }
+      const { gm, ...line } = at.line;
+      return { ...line, lessonId: at.lessonId };
+    }).filter(Boolean);
     for (const id of L.new_words ?? []) {
       if (!words[id]) { warnings.push(`${L.id}: new word "${id}" is not in the dictionary`); continue; }
       taught.add(id);

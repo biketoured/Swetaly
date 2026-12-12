@@ -6,6 +6,7 @@ import { render, screen, fireEvent, act, waitFor } from '@testing-library/react'
 import type { Content } from '../content/types';
 import { memoryStore, type Store } from '../storage/db';
 import { App } from './App';
+import { buildSteps } from './LessonRunner';
 import sv from '../locales/sv.json';
 import en from '../locales/en.json';
 
@@ -678,4 +679,26 @@ test('"Ordagrant" shows the word-for-word line (CL) under every Italian line, an
   expect(toggle.getAttribute('aria-pressed')).toBe('true');
   await act(async () => { fireEvent.click(toggle); });
   expect(document.querySelectorAll('.line .cl')).toHaveLength(0);
+});
+
+// ---------- D1 ending, D3 "Tidigare…", F3 grammar marks (2026-12-12) ----------
+test('steps: "Tidigare…" comes right after the start, the ending lines right after the dessert', () => {
+  const L014 = content.lessons.find(l => l.id === 'L014')!;
+  const prev = content.lessons.find(l => l.id === 'L012')!.chapters[0].lines.filter(l => l.it).slice(0, 3).map(l => ({ ...l, lessonId: 'L012' }));
+  const kinds = buildSteps({ ...L014, previously: prev }, []).map(s => s.k);
+  expect(kinds.slice(0, 3)).toEqual(['scene', 'previously', 'chapter']);
+  expect(kinds.slice(-3)).toEqual(['dessert', 'ending', 'end']);
+  expect(buildSteps({ ...L014, ending: [], previously: [] }, []).map(s => s.k).filter(k => k === 'ending' || k === 'previously')).toEqual([]);
+});
+
+test('today\'s grammar is marked in the story; the line still reads exactly as written', async () => {
+  const store = memoryStore();
+  await upTo(store, 'L012');
+  await start(store, '#/lesson/L014');
+  await click(byName(/^Börja$/)!);
+  const marks = [...document.querySelectorAll('.line .gm')].map(e => e.textContent?.toLowerCase());
+  expect(marks.length).toBeGreaterThan(0);
+  expect(screen.getByText(/Dagens grammatik är markerad/)).toBeTruthy();
+  const first = content.lessons.find(l => l.id === 'L014')!.chapters[0].lines.find(l => l.it)!;
+  expect(document.querySelector(`#line-${first.id} .it`)!.textContent).toBe(first.it);
 });

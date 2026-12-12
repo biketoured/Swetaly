@@ -177,3 +177,31 @@ test('a story line without cl (word for word, 2026-12-12) warns; with cl on ever
   delete lines[0].cl;
   assert.equal(has(analyse(c).findings, L.id, 'cl', 'warn'), true);
 });
+
+test('ending (D1): a line of another lesson blocks; lines that are not the last ones warn; the last lines pass', () => {
+  const c = basic();
+  const L = c.lessons[0];
+  const ids = L.chapters.flatMap(ch => (ch.lines ?? []).map(l => l.id));
+  L.ending = ids.slice(-1);
+  assert.equal(has(analyse(c).findings, L.id, 'ending'), false);
+  L.ending = [ids[0]];
+  assert.equal(has(analyse(c).findings, L.id, 'ending', 'warn'), true);
+  L.ending = ['no-such-line'];
+  assert.equal(has(analyse(c).findings, L.id, 'ending', 'block'), true);
+});
+
+test('previously (D3): only Italian lines of earlier lessons; aim 3', () => {
+  const c = basic();
+  assert.ok(c.lessons.length >= 2, 'the fixture needs two lessons');
+  const [A, B] = c.lessons;
+  const itA = A.chapters.flatMap(ch => ch.lines ?? []).filter(l => l.it).map(l => l.id);
+  const itB = B.chapters.flatMap(ch => ch.lines ?? []).filter(l => l.it).map(l => l.id);
+  B.previously = [itA[0]];
+  let f = analyse(c).findings;
+  assert.equal(has(f, B.id, 'previously', 'block'), false);
+  assert.equal(has(f, B.id, 'previously', 'warn'), true);       // 1 line, aim 3
+  B.previously = [itB[0]];                                       // its own line
+  assert.equal(has(analyse(c).findings, B.id, 'previously', 'block'), true);
+  A.previously = [itB[0]];                                       // a later lesson's line
+  assert.equal(has(analyse(c).findings, A.id, 'previously', 'block'), true);
+});

@@ -3,9 +3,7 @@
 Open items only. Format: `- [ ] (date added) task — context`. When done, delete the line (put anything lasting in long-memory.md first). Native and fact checks are in `content/checks-pending.md`.
 
 ## Next (Claude builds)
-- [ ] (2026-12-12) **D1 `ending:`** — lesson field `ending: [line ids]`; those lines move to the last screen after the dessert. Add to L014 and other lessons ending on a hook; the lesson loop fills it.
-- [ ] (2026-12-12) **F3** — today's grammar marked in the story with colour + underline (colour blindness); colour on the design page.
-- [ ] (2026-12-12) **D3 "Tidigare…"** — three old lines in audio open each lesson, under 20 s, skippable. Settle with Edvard which lines and who picks.
+- [ ] (2026-12-12) **Backfill `previously:` ("Tidigare…") and `ending:` in the written lessons?** Built and in the lesson loop; only L014 has an ending so far, and no lesson has `previously:` yet. Candidates for an ending: L009 (the engine), L011 (the zio's call). Ask Edvard.
 - [ ] (2026-12-12) **B4 plans (write, don't build):** accounts/sync and streaks: costs, risks, options. Include a 6-hour cooldown on a completed lesson (failed lessons are now retaken at once and passed on short-term memory) and the data rules in long memory.
 
 ## Waiting for Edvard
@@ -13,7 +11,7 @@ Open items only. Format: `- [ ] (date added) task — context`. When done, delet
 - [ ] (2026-12-12) Push the test site (build 63abca9 on branch `site`; command in long memory).
 - [ ] (2026-12-12) Edit the CL lines (`cl:` on L001–L015 story lines); check them in the app with "Ordagrant".
 - [ ] (2026-12-11) Try the design page `#/design` on the phone; send "Kopiera ändringar" text or layout wishes. Then Claude makes them permanent in style.css.
-- [ ] (2026-12-12) Send the new palette (mild colours + one accent); Claude applies it.
+- [ ] (2026-12-12) Send the new palette (mild colours + one accent); Claude applies it, including the grammar-mark colour `--gram` (placeholder purple #6E3FA3).
 - [ ] (2026-12-11) Mockups: scroll-down lesson (answered questions stay green/red/yellow; peeking up is fine), and the TL/CL/UL layout.
 - [ ] (2026-12-11) L015 letter as an image of his handwriting, plus a "Vanlig text" button with audio.
 - [ ] (2026-12-11) Verb example sentences in content/words/verb-examples.yaml (six per verb and tense).

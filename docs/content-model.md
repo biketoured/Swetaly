@@ -17,7 +17,7 @@ Written by Claude, at Edvard's request (2026-12-10): *"feel free to change the a
 | **Verb table** (six persons of one tense) | the word's `tables`, or generated from `conj` for regular verbs | `tables: {presente: [6 forms], condizionale: [...]}` | content (irregular), build (regular) |
 | **Grammar point** | `content/grammar/g-*.yaml` | `id`, `title`, `parts`, `blocks` (rule / table / note) | content |
 | **Note** (trap, contrast, tip, special, pronunciation) | inside a word, a grammar point, `specials.yaml` or `pronunciation.yaml` | one shape everywhere: `id`, `type`, `misleads`, `title`, `sv`/`en`, `examples`, `more` | content |
-| **Lesson** | `content/lessons/L*.yaml`, `E*.yaml` | `new_words`, `known_words`, `side_words`, `names`, `grammar`, `chapters/lines`, `exercises`, `dessert` | content |
+| **Lesson** | `content/lessons/L*.yaml`, `E*.yaml` | `new_words`, `known_words`, `side_words`, `names`, `grammar`, `chapters/lines`, `exercises`, `dessert`, `ending`, `previously` | content |
 | **Curriculum slot** | `content/curriculum.yaml` | place in the course, kind (core / filler), grammar, `requires` | content |
 | **World** (arcs, characters, places) | `content/world/*.yaml` | names count as names in stories | content |
 | **Dessert** | `content/desserts/*.yaml` | facts and quotes with sources | content |

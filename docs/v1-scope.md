@@ -7,6 +7,7 @@
 **Lessons**
 - Story chapters: tap a word (meaning, audio, grammar line, verb tree, note); phrases are one tap target; a speaker button per line; speech speed setting; "Ordagrant" word-for-word line.
 - Exercises: multiple choice, gap fill, typed translation (with Ledtråd), verb grid, dictation, light speaking (listen and repeat).
+- "Tidigare…" (three earlier lines read aloud, skippable); today's grammar marked in the story; a cliffhanger ending after the dessert.
 - Word cards (new words, 3–5 due old words), grammar questions, a dessert.
 - Pass mark 60%; the next lesson opens; replays are practice only.
 

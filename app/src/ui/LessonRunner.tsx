@@ -1,11 +1,11 @@
 // One lesson, step by step (docs/architecture.md §4, the flow first tested in the learner test view, deleted 2026-12-12):
-// scene → chapter → grammar part → exercises (per chapter) → old words and grammar due (5 in all) → word round
-// → dessert → end (score, pass at 60%, "Gör om lektionen").
+// scene → "Tidigare…" (D3) → chapter → grammar part → exercises (per chapter) → old words and grammar due (5 in all)
+// → word round → dessert → ending lines (D1) → end (score, pass at 60%, "Gör om lektionen").
 // Every answer is logged at once, so leaving in the middle keeps what was answered.
 // A replay of a passed lesson is practice: logged with practice=true, never fed to FSRS (Edvard, 2026-12-10).
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import type { Chapter, Drill, Exercise, Lesson } from '../content/types';
+import type { Chapter, Drill, Exercise, Lesson, Line } from '../content/types';
 import type { AppEvent, Rating } from '../engine/events';
 import { checkTyped, LABELS, withHint, type Result } from '../engine/answer';
 import { exerciseEvents, gridGrade, type BlankOutcome, type ExerciseOutcome } from '../engine/grade';
@@ -25,6 +25,7 @@ import { scrollTop } from './designMode';
 
 type Step =
   | { k: 'scene'; seg: number }
+  | { k: 'previously'; seg: number }
   | { k: 'chapter'; ch: Chapter; seg: number }
   | { k: 'grammar'; part: number; skip: Set<string>; seg: number }
   | { k: 'ex'; e: Exercise; attempt: number; seg: number }
@@ -34,6 +35,7 @@ type Step =
   | { k: 'vocab-intro'; seg: number }
   | { k: 'vocab'; wordId: string; attempt: number; seg: number }
   | { k: 'dessert'; seg: number }
+  | { k: 'ending'; seg: number }
   | { k: 'end'; seg: number };
 
 const SUPPORTED = new Set(['choice', 'gap', 'translate', 'dictation', 'speak', 'verb-grid']);
@@ -42,6 +44,7 @@ export function buildSteps(L: Lesson, reviews: ReviewItem[], drills: Drill[] = [
   const steps: Step[] = [];
   let seg = 0;
   steps.push({ k: 'scene', seg: seg++ });
+  if (L.previously?.length) steps.push({ k: 'previously', seg: seg++ });
   const chIds = new Set(L.chapters.map(c => c.id));
   L.chapters.forEach((ch, i) => {
     steps.push({ k: 'chapter', ch, seg });
@@ -66,6 +69,7 @@ export function buildSteps(L: Lesson, reviews: ReviewItem[], drills: Drill[] = [
     seg++;
   }
   if (L.dessert) steps.push({ k: 'dessert', seg: seg++ });
+  if (L.ending?.length) steps.push({ k: 'ending', seg: seg++ });
   steps.push({ k: 'end', seg: seg++ });
   return steps;
 }
@@ -145,6 +149,9 @@ export function LessonRunner({ lesson: L, onLeave, onRetry, startAt }: { lesson:
           <button type="button" className="primary" onClick={() => void start()}>{t('lesson.start')}</button>
         </>
       );
+      break;
+    case 'previously':
+      body = <PreviouslyView lines={L.previously ?? []} onTap={x => tapApi?.tap(x)} onNext={next} />;
       break;
     case 'chapter':
       body = <ChapterView ch={step.ch} lessonId={L.id} focus={focus} onTap={x => tapApi?.tap(x)} onNext={next} />;
@@ -226,6 +233,14 @@ export function LessonRunner({ lesson: L, onLeave, onRetry, startAt }: { lesson:
         </>
       );
       break;
+    case 'ending':
+      body = (
+        <>
+          <StoryLines lines={L.ending ?? []} lessonId={L.id} focus={focus} onTap={x => tapApi?.tap(x)} />
+          <button type="button" className="primary" onClick={next}>{t('common.continue')}</button>
+        </>
+      );
+      break;
     case 'end':
       // scored is final when the end step renders (the step change itself causes this render)
       // eslint-disable-next-line react/refs
@@ -243,11 +258,85 @@ export function LessonRunner({ lesson: L, onLeave, onRetry, startAt }: { lesson:
   );
 }
 
-function ChapterView({ ch, lessonId, focus, onTap, onNext }: { ch: Chapter; lessonId: string; focus: Set<string>; onTap: (t: Tapped) => void; onNext: () => void }) {
+/** "Tidigare…" (D3, Edvard 2026-12-12): three lines from earlier lessons, read aloud once at the start; skip any time. */
+function PreviouslyView({ lines, onTap, onNext }: { lines: (Line & { lessonId: string })[]; onTap: (t: Tapped) => void; onNext: () => void }) {
   const { t } = useTranslation();
-  const { content, settings, setSettings } = useApp();
+  const play = useCallback(() => {
+    let i = 0;
+    const go = () => { if (i < lines.length) say(lines[i++].it ?? '', { onEnd: go }); };
+    go();
+  }, [lines]);
+  useEffect(() => { play(); return () => stopSpeech(); }, [play]);
+  return (
+    <>
+      <h2>{t('lesson.previously')}</h2>
+      <p className="muted">{t('lesson.previouslyHint')}</p>
+      <StoryLines lines={lines} lessonId={lines[0]?.lessonId ?? ''} focus={new Set()} onTap={onTap} />
+      <div className="row">
+        <button type="button" onClick={play}>{t('lesson.playAgain')}</button>
+        <button type="button" className="primary" onClick={onNext}>{t('common.continue')}</button>
+      </div>
+    </>
+  );
+}
+
+/** A part of a line, with today's grammar (F3) wrapped in .gm; `off` = where the part starts in the line. */
+function withGrammar(text: string, off: number, gm?: [number, number][]): React.ReactNode {
+  if (!gm?.length) return text;
+  const out: React.ReactNode[] = [];
+  let i = 0;
+  for (const [a, b] of gm) {
+    const s = Math.max(a - off, i), e = Math.min(b - off, text.length);
+    if (e <= s) continue;
+    if (s > i) out.push(text.slice(i, s));
+    out.push(<span key={s} className="gm">{text.slice(s, e)}</span>);
+    i = e;
+  }
+  if (i === 0) return text;
+  if (i < text.length) out.push(text.slice(i));
+  return out;
+}
+
+/** Story lines: speaker, audio, tappable words, today's grammar marked, Ordagrant and the Swedish on demand. */
+function StoryLines({ lines, lessonId, focus, onTap }: { lines: Line[]; lessonId: string; focus: Set<string>; onTap: (t: Tapped) => void }) {
+  const { t } = useTranslation();
+  const { content, settings } = useApp();
   const marked = (g: string) => (content.glossary[g]?.ids ?? []).some(id => focus.has(id));
   const [showSv, setShowSv] = useState<Set<string>>(new Set());
+  return (
+    <>
+      {lines.map(l => l.action ? <p key={l.id} className="action">{l.action}</p> : (
+        <div key={l.id} id={`line-${l.id}`} className="line">
+          <div className="head">
+            <span className="who">{l.who}</span>
+            <PlayButton text={l.it!} />
+            <button type="button" className="small" aria-pressed={showSv.has(l.id)} aria-label={t('lesson.showSv')}
+              onClick={() => setShowSv(s => { const n = new Set(s); if (n.has(l.id)) n.delete(l.id); else n.add(l.id); return n; })}>sv</button>
+          </div>
+          <div className="it" lang="it">
+            {(() => {
+              let off = 0;
+              return (l.parts ?? [{ t: l.it! }]).map((p, i) => {
+                const at = off; off += p.t.length;
+                const text = withGrammar(p.t, at, l.gm);
+                return p.g
+                  ? <span key={i} className={marked(p.g) ? 'w' : 'w plain'} role="button" tabIndex={0} onClick={() => onTap({ key: p.g!, text: p.t, lessonId })}
+                      onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onTap({ key: p.g!, text: p.t, lessonId }); } }}>{text}</span>
+                  : <span key={i}>{text}</span>;
+              });
+            })()}
+          </div>
+          {settings.showCl && l.cl && <div className="cl">{l.cl}</div>}
+          {showSv.has(l.id) && <div className="sv">{l.sv}</div>}
+        </div>
+      ))}
+    </>
+  );
+}
+
+function ChapterView({ ch, lessonId, focus, onTap, onNext }: { ch: Chapter; lessonId: string; focus: Set<string>; onTap: (t: Tapped) => void; onNext: () => void }) {
+  const { t } = useTranslation();
+  const { settings, setSettings } = useApp();
   return (
     <>
       <div className="chaphead">
@@ -257,24 +346,8 @@ function ChapterView({ ch, lessonId, focus, onTap, onNext }: { ch: Chapter; less
         )}
       </div>
       <p className="muted">{t('lesson.tapHint')}</p>
-      {ch.lines.map(l => l.action ? <p key={l.id} className="action">{l.action}</p> : (
-        <div key={l.id} id={`line-${l.id}`} className="line">
-          <div className="head">
-            <span className="who">{l.who}</span>
-            <PlayButton text={l.it!} />
-            <button type="button" className="small" aria-pressed={showSv.has(l.id)} aria-label={t('lesson.showSv')}
-              onClick={() => setShowSv(s => { const n = new Set(s); if (n.has(l.id)) n.delete(l.id); else n.add(l.id); return n; })}>sv</button>
-          </div>
-          <div className="it" lang="it">
-            {(l.parts ?? [{ t: l.it! }]).map((p, i) => p.g
-              ? <span key={i} className={marked(p.g) ? 'w' : 'w plain'} role="button" tabIndex={0} onClick={() => onTap({ key: p.g!, text: p.t, lessonId })}
-                  onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onTap({ key: p.g!, text: p.t, lessonId }); } }}>{p.t}</span>
-              : <span key={i}>{p.t}</span>)}
-          </div>
-          {settings.showCl && l.cl && <div className="cl">{l.cl}</div>}
-          {showSv.has(l.id) && <div className="sv">{l.sv}</div>}
-        </div>
-      ))}
+      {ch.lines.some(l => l.gm?.length) && <p className="muted">{t('lesson.gmHint')}</p>}
+      <StoryLines lines={ch.lines} lessonId={lessonId} focus={focus} onTap={onTap} />
       {ch.notes.length > 0 && <><h3>{t('lesson.goodToKnow')}</h3>{ch.notes.map(n => <NoteBox key={n.id} n={n} />)}</>}
       <button type="button" className="primary" onClick={onNext}>{t('common.continue')}</button>
     </>

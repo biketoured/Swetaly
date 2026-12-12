@@ -29,6 +29,7 @@ new_words:     # 14 items (cap 15 since 2026-12-09, Edvard: "they are all repeat
 known_words: [w-comunicare]   # Edvard's "comunicare?": a cognate (kommunicera)
 side_words: [w-bandiera, w-strano, w-visitare]   # Edvard 2026-12-09: bandiera and strano side words; visitare as in L008 (Claude)
 names: [Alice, Luca, Marta, Felix, Gotland, Svezia, Stoccolma, Napoli, Berlino]
+ending: [L014-c2-14, L014-c2-15, L014-c2-16]   # D1: the letter cliffhanger moves to the last screen, after the dessert
 
 chapters:
   - id: L014-c1

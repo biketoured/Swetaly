@@ -5,6 +5,7 @@
   --green: #1E3D2F; --green-mid: #3A6B4A; --stone: #d4c5ac; --soil: #7A5C3E;
   --red: #a0503b; --yellow-soft: #E8CC7A; --sky-deep: #4A7A96; --sky-pale: #B8D4E0;
   --text: #1A1A18; --muted: #7A7260; --white: #FDFAF4; --paper: #fff; --story-sv: #55534c; --story-cl: #6b5235;
+  --gram: #6E3FA3; /* F3 today's grammar in the story: placeholder until Edvard's palette (6.9:1 on paper) */
   /* design page controls (#/design); these defaults are the current look */
   --radius: 10px; --font: system-ui, sans-serif; --lh: 1.55;
   --fb-ok-bg: #d6e6da; --fb-slip: #7fb88c; --fb-slip-bg: #eef7f0; --fb-almost-bg: #fbf3dc; --it-blue: #1d3f63;
@@ -62,6 +63,7 @@ button:disabled { opacity: .55; cursor: default; }
 .w:focus-visible { outline: 2px solid var(--sky-deep); }
 /* only the lesson's new, side and known words are underlined; the others can still be tapped (Edvard, 2026-12-12) */
 .w.plain { border-bottom: none; }
+.gm { color: var(--gram); text-decoration: underline 2px var(--gram); text-underline-offset: 3px; }
 .line .head { display: flex; align-items: center; gap: 0.4rem; }
 .line .head .who { flex: 1; }
 /* Swedish in the story (translations and narration) is dark grey, the Italian lines stay in the normal text colour

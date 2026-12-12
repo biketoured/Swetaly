@@ -75,10 +75,13 @@ function placed(text, content, names) {
   return out;
 }
 
-/** Every drill one story line gives for one grammar point. */
-function lineDrills(line, lesson, point, cov, content, words) {
+/**
+ * Every place in one story line where a grammar point shows: [{start, end, dup, ...drill fields}]. `dup` = the same
+ * form is elsewhere in the line, so a drill would give the answer away (still marked in the story, F3).
+ */
+function lineHits(line, point, cov, content, words, names) {
   if (cov.skip.has(line.id)) return [];
-  const toks = placed(line.it, content, lesson.names ?? []);
+  const toks = placed(line.it, content, names);
   if (!toks) return [];
   const out = [];
   const blanked = (start, end, pad = '') => line.it.slice(0, start) + BLANK + pad + line.it.slice(end);
@@ -89,14 +92,14 @@ function lineDrills(line, lesson, point, cov, content, words) {
       if (!id) continue;
       const person = cov.persons.find(p => normalise(words[id].tables[cov.tense][p]) === t.tok);
       if (person === undefined) continue;
-      if (toks.some(x => x !== t && x.tok === t.tok)) continue;   // the same form elsewhere in the line gives the answer away
-      out.push({ it: blanked(t.start, t.end), answer: line.it.slice(t.start, t.end), word: id, tense: cov.tense, person });
+      const dup = toks.some(x => x !== t && x.tok === t.tok);   // the same form elsewhere in the line gives the answer away
+      out.push({ start: t.start, end: t.end, dup, it: blanked(t.start, t.end), answer: line.it.slice(t.start, t.end), word: id, tense: cov.tense, person });
     }
   } else if (cov.kind === 'preposition') {
     for (const t of toks) {
       if (t.multi || !cov.prepositions.includes(t.tok)) continue;   // a set phrase (per favore, in tutto): not a choice
-      if (toks.some(x => x !== t && x.tok === t.tok)) continue;     // the same one elsewhere gives the answer away
-      out.push({ it: blanked(t.start, t.end), answer: t.tok, options: cov.prepositions });
+      const dup = toks.some(x => x !== t && x.tok === t.tok);     // the same one elsewhere gives the answer away
+      out.push({ start: t.start, end: t.end, dup, it: blanked(t.start, t.end), answer: t.tok, options: cov.prepositions });
     }
   } else {
     toks.forEach((t, i) => {
@@ -110,10 +113,35 @@ function lineDrills(line, lesson, point, cov, content, words) {
       const between = art === t.tok && toks[i + 1] ? line.it.slice(t.end, toks[i + 1].start) : '';
       if (between.trim() || !nounIds.some(x => words[x]?.pos === 'noun')) return;
       const end = t.start + art.length;
-      out.push({ it: blanked(t.start, end, art.endsWith("'") ? ' ' : ''), answer: normalise(line.it.slice(t.start, end)), options: cov.articles });
+      out.push({ start: t.start, end, dup: false, it: blanked(t.start, end, art.endsWith("'") ? ' ' : ''), answer: normalise(line.it.slice(t.start, end)), options: cov.articles });
     });
   }
-  return out.map((d, n) => ({ id: `${line.id}:${point.id}:${n}`, point: point.id, kind: cov.kind, lesson: lesson.id, full: line.it, sv: line.sv ?? '', ...d }));
+  return out;
+}
+
+/** Every drill one story line gives for one grammar point. */
+function lineDrills(line, lesson, point, cov, content, words) {
+  return lineHits(line, point, cov, content, words, lesson.names ?? []).filter(h => !h.dup)
+    .map(({ start, end, dup, ...d }, n) => ({ id: `${line.id}:${point.id}:${n}`, point: point.id, kind: cov.kind, lesson: lesson.id, full: line.it, sv: line.sv ?? '', ...d }));
+}
+
+/**
+ * F3 (Edvard, 2026-12-12): where the lesson's own grammar shows in its story, as character ranges per line:
+ * lineId → [[start, end], …]. Only the grammar points the lesson teaches, only its own lines.
+ */
+export function grammarMarks(content, words, tenses) {
+  const out = {};
+  for (const L of content.lessons) for (const gid of L.grammar ?? []) {
+    const g = content.grammar.get(gid);
+    const cov = g && resolveCovers(g, content, words, tenses);
+    if (!cov) continue;
+    for (const ch of L.chapters ?? []) for (const line of ch.lines ?? []) {
+      if (!line.it) continue;
+      for (const h of lineHits(line, g, cov, content, words, L.names ?? [])) (out[line.id] ??= []).push([h.start, h.end]);
+    }
+  }
+  for (const r of Object.values(out)) r.sort((a, b) => a[0] - b[0]);
+  return out;
 }
 
 /**

@@ -24,6 +24,8 @@ export interface Line {
   /** word for word Swedish in Italian order (CL; absent in content built before 2026-12-12) */
   cl?: string;
   parts?: GlossPart[];
+  /** today's grammar in this line (F3): character ranges in `it` */
+  gm?: [number, number][];
 }
 
 export interface Chapter { id: string; title: string; lines: Line[]; notes: Note[] }
@@ -102,6 +104,10 @@ export interface Lesson {
   /** known words (cognates) and side words: no card in the lesson; "Lägg till fler ord" in the dojo adds them */
   hiddenWords: string[];
   dessert: { title: string; text: string; kind: string } | null;
+  /** D1: lines moved out of the story to the last screen, after the dessert */
+  ending?: Line[];
+  /** D3 "Tidigare…": lines from earlier lessons, read aloud at the start */
+  previously?: (Line & { lessonId: string })[];
 }
 
 export interface Word {

@@ -7,6 +7,7 @@
 ## Engine rules
 - **Words:** two FSRS cards per word, recognise (it → sv) and produce (sv → it). Only a lesson's `new_words` get cards; cognates (`known_words`) and side words don't, unless the learner adds them with "Lägg till fler ord". A word is met (gets cards) at its first graded answer.
 - **Levels:** **känt** = recognition stability ≥ 21 days, or tagged "Kan redan". **bemästrat** = production stability ≥ 21 days and at least one checked correct production answer. The production level shown is never above the recognition level.
+- **Lesson flow:** start → "Tidigare…" (the lesson's `previously:` lines, read aloud once, skippable) → chapters (today's grammar marked with colour and underline, from the point's `covers:`) → exercises → reviews and grammar → word cards → dessert → `ending:` lines → score.
 - **Lesson mix:** all new words, 3–5 due old words picked at random, grammar questions (2 in a core lesson, up to 6 in an E lesson), and a repeat of every word answered Igen (after the next three cards). Old words by stage: recognition card until känt, then a typed production exercise.
 - **Pass mark:** 60% right at the first try on checked exercises. "Vet inte", clue answers and "almost" are not right; self-ratings and speaking don't count. Passing opens the next lesson; an E lesson opens when the lesson before it is passed. Replays of passed lessons are practice only (no FSRS update).
 - **Dojos:** word dojo (recognition), writing dojo (production, ≤ 15 a day, from recognition stability 10 days), grammar dojo (`docs/grammar-dojo.md`). Three-card rule everywhere: the next three cards are fixed.
@@ -26,4 +27,4 @@
 - **Scheduler bug:** fix the rule and replay the log; nothing is lost.
 
 ## Not built yet
-D1 `ending:`, F3 grammar marking, D3 "Tidigare…", speech recognition, and the items in `memory/todo.md`.
+Speech recognition, and the items in `memory/todo.md`.
