@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Palette picker</title>
+<!--
+  Palette picker (Edvard, 2026-12-12). Open this file in a browser; nothing is installed or sent anywhere.
+  Pick a main colour (hue, saturation, brightness in HSB/HSV). The other three follow from the rules:
+    accent = hue − 137.5° (the golden angle), brightness 95 %, saturation as the main colour
+    light  = same hue, brightness 81 %, saturation − 61 percentage points (not below 0);
+             the switch under "Rules" can instead take 61 % of the saturation away (saturation × 0.39)
+    dark   = same hue and saturation, brightness × 0.382 (1/φ²)
+  The rule numbers can be changed under "Rules". The address bar keeps the choice, so a bookmark saves it.
+-->
+<style>
+  :root { --main: #3a6b4a; --accent: #a0503b; --light: #d6e6da; --dark: #1e3d2f; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.5 system-ui, sans-serif; color: #1a1a18; background: #f4f2ee; }
+  main { max-width: 980px; margin: 0 auto; padding: 16px; display: grid; gap: 16px; grid-template-columns: 1fr; }
+  @media (min-width: 820px) { main { grid-template-columns: 340px 1fr; } }
+  h1 { font-size: 1.3rem; margin: 0 0 4px; }
+  h2 { font-size: 1rem; margin: 0 0 8px; }
+  section { background: #fff; border-radius: 10px; padding: 14px; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+  label.row { display: grid; grid-template-columns: 92px 1fr 64px; gap: 8px; align-items: center; margin: 6px 0; }
+  input[type=range] { width: 100%; }
+  input[type=number] { width: 64px; padding: 3px; font: inherit; }
+  .hint { color: #6b685f; font-size: .85rem; margin: 4px 0 0; }
+  .swatches { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+  .sw { border-radius: 10px; overflow: hidden; border: 1px solid #0001; background: #fff; }
+  .sw .chip { height: 86px; display: flex; align-items: flex-end; padding: 8px; font-weight: 600; }
+  .sw .info { padding: 8px; font-size: .85rem; }
+  .sw code { font-size: .95rem; }
+  .ok { color: #1e6b37; } .bad { color: #a0303b; }
+  table { border-collapse: collapse; width: 100%; font-size: .9rem; }
+  td, th { padding: 4px 6px; border-bottom: 1px solid #eee; text-align: left; }
+  .preview { background: var(--light); border-radius: 10px; padding: 16px; color: var(--dark); }
+  .preview .card { background: #fff; border-radius: 10px; padding: 14px; margin-top: 10px; color: #1a1a18; }
+  .preview h3 { margin: 0; color: var(--dark); }
+  .preview .btn { display: inline-block; background: var(--main); color: #fff; padding: 8px 16px; border-radius: 10px; font-weight: 600; }
+  .preview .btn.dark { background: var(--dark); }
+  .preview .acc { color: var(--accent); font-weight: 700; }
+  .preview .mark { border-bottom: 3px solid var(--accent); }
+  .preview .tag { background: var(--accent); color: #1a1a18; padding: 2px 8px; border-radius: 6px; font-size: .85rem; }
+  textarea { width: 100%; height: 92px; font: 13px/1.4 ui-monospace, monospace; }
+  button { font: inherit; padding: 6px 14px; border-radius: 8px; border: 1px solid #bbb; background: #fff; cursor: pointer; }
+  details summary { cursor: pointer; font-weight: 600; }
+</style>
+</head>
+<body>
+<main>
+  <div>
+    <section>
+      <h1>Palette picker</h1>
+      <p class="hint">Pick the main colour. The accent, light and dark shades follow from the rules below.</p>
+      <h2 style="margin-top:12px">Main colour (HSB)</h2>
+      <label class="row">Hue <input id="h" type="range" min="0" max="360" step="0.5"><input id="hN" type="number" min="0" max="360" step="0.5"></label>
+      <label class="row">Saturation <input id="s" type="range" min="0" max="100" step="1"><input id="sN" type="number" min="0" max="100" step="1"></label>
+      <label class="row">Brightness <input id="b" type="range" min="0" max="100" step="1"><input id="bN" type="number" min="0" max="100" step="1"></label>
+      <label class="row">Or pick <input id="pick" type="color"><span></span></label>
+      <label class="row">Or hex <input id="hex" type="text" placeholder="#3a6b4a" style="font:inherit;padding:3px"><span></span></label>
+    </section>
+    <section style="margin-top:16px">
+      <details>
+        <summary>Rules</summary>
+        <label class="row">Accent hue <input id="rHue" type="number" step="0.5" style="width:100%"><span>°</span></label>
+        <label class="row">Accent bright. <input id="rAccB" type="number" step="1" style="width:100%"><span>%</span></label>
+        <label class="row">Accent sat. <input id="rAccS" type="number" step="1" style="width:100%" placeholder="as main"><span>%</span></label>
+        <label class="row">Light bright. <input id="rLightB" type="number" step="1" style="width:100%"><span>%</span></label>
+        <label class="row">Light sat. − <input id="rLightS" type="number" step="1" style="width:100%"><select id="rLightMode" style="font:inherit"><option value="pts">pts</option><option value="pct">%</option></select></label>
+        <label class="row">Dark bright. × <input id="rDarkB" type="number" step="0.001" style="width:100%"><span></span></label>
+        <p class="hint">Accent saturation empty = the same as the main colour. Light saturation: "pts" subtracts percentage points (never below 0, so a main saturation of 61 or less gives a grey light shade); "%" takes that share away (61 % → saturation × 0.39).</p>
+        <button id="reset" type="button">Reset rules</button>
+      </details>
+    </section>
+  </div>
+  <div style="display:grid;gap:16px">
+    <section>
+      <h2>The four colours</h2>
+      <div class="swatches" id="swatches"></div>
+    </section>
+    <section>
+      <h2>Contrast (WCAG: 4.5 for text, 3 for large text and icons)</h2>
+      <table id="contrast"></table>
+    </section>
+    <section>
+      <h2>Preview</h2>
+      <div class="preview">
+        <h3>Lezione 17 · Gotland</h3>
+        <p>Light background with dark text. <span class="acc">Accent text</span>, and a word with today's grammar: <span class="mark">ho fame</span>.</p>
+        <span class="btn">Main button</span> <span class="btn dark">Dark button</span> <span class="tag">Accent tag</span>
+        <div class="card">A white card on the light background: <span class="acc">accent</span>, <span class="mark">marked word</span>.</div>
+      </div>
+    </section>
+    <section>
+      <h2>Copy</h2>
+      <textarea id="css" readonly></textarea>
+      <p><button id="copy" type="button">Copy</button> <span id="copied" class="hint"></span></p>
+    </section>
+  </div>
+</main>
+<script>
+const RULES = { hue: -137.5, accB: 95, accS: null, lightB: 81, lightS: 61, lightMode: 'pts', darkB: 0.382 };
+let rules = { ...RULES };
+let main = { h: 140, s: 46, b: 42 };
+
+const $ = id => document.getElementById(id);
+const clamp = (x, lo, hi) => Math.min(hi, Math.max(lo, x));
+const wrap = h => ((h % 360) + 360) % 360;
+
+/** HSB/HSV (h 0–360, s and b 0–100) → [r, g, b] 0–255. */
+function hsbToRgb(h, s, b) {
+  s /= 100; b /= 100;
+  const k = n => (n + h / 60) % 6;
+  const f = n => b * (1 - s * Math.max(0, Math.min(k(n), 4 - k(n), 1)));
+  return [f(5), f(3), f(1)].map(x => Math.round(x * 255));
+}
+function rgbToHsb(r, g, b) {
+  r /= 255; g /= 255; b /= 255;
+  const max = Math.max(r, g, b), min = Math.min(r, g, b), d = max - min;
+  let h = 0;
+  if (d) h = max === r ? ((g - b) / d) % 6 : max === g ? (b - r) / d + 2 : (r - g) / d + 4;
+  return { h: wrap(h * 60), s: max ? (d / max) * 100 : 0, b: max * 100 };
+}
+const hex = rgb => '#' + rgb.map(x => x.toString(16).padStart(2, '0')).join('');
+const fromHex = t => { const m = /^#?([0-9a-f]{6})$/i.exec(t.trim()); if (!m) return null; const n = parseInt(m[1], 16); return [n >> 16, (n >> 8) & 255, n & 255]; };
+/** WCAG relative luminance and contrast ratio. */
+const lum = rgb => { const [r, g, b] = rgb.map(v => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+const contrast = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
+
+/** The four colours from the main colour and the rules. */
+function palette(m, r) {
+  return {
+    main:   { h: m.h, s: m.s, b: m.b },
+    accent: { h: wrap(m.h + r.hue), s: r.accS === null ? m.s : clamp(r.accS, 0, 100), b: clamp(r.accB, 0, 100) },
+    light:  { h: m.h, s: clamp(r.lightMode === 'pct' ? m.s * (1 - r.lightS / 100) : m.s - r.lightS, 0, 100), b: clamp(r.lightB, 0, 100) },
+    dark:   { h: m.h, s: m.s, b: clamp(m.b * r.darkB, 0, 100) },
+  };
+}
+
+const WHITE = [255, 255, 255], TEXT = [0x1a, 0x1a, 0x18];
+const ratio = x => { const ok = x >= 4.5 ? 'ok' : x >= 3 ? '' : 'bad'; return `<span class="${ok}">${x.toFixed(1)}:1${x >= 4.5 ? ' ✓' : x >= 3 ? ' (large only)' : ' ✗'}</span>`; };
+const fmt = c => `H ${c.h.toFixed(1)}° · S ${c.s.toFixed(0)}% · B ${c.b.toFixed(0)}%`;
+
+function render() {
+  for (const k of ['h', 's', 'b']) { $(k).value = main[k]; $(k + 'N').value = +main[k].toFixed(1); }
+  const p = palette(main, rules);
+  const rgb = Object.fromEntries(Object.entries(p).map(([k, c]) => [k, hsbToRgb(c.h, c.s, c.b)]));
+  $('pick').value = hex(rgb.main);
+  for (const k in rgb) document.documentElement.style.setProperty('--' + k, hex(rgb[k]));
+  $('swatches').innerHTML = Object.entries(p).map(([k, c]) => {
+    const fg = contrast(rgb[k], WHITE) >= contrast(rgb[k], TEXT) ? '#fff' : '#1a1a18';
+    return `<div class="sw"><div class="chip" style="background:${hex(rgb[k])};color:${fg}">${k}</div>
+      <div class="info"><code>${hex(rgb[k])}</code><br>${fmt(c)}<br>RGB ${rgb[k].join(', ')}</div></div>`;
+  }).join('');
+  const rows = [
+    ['Main on white (text, links; also white text on a main button)', contrast(rgb.main, WHITE)],
+    ['Accent on white', contrast(rgb.accent, WHITE)],
+    ['Dark text on accent (tag)', contrast(rgb.accent, TEXT)],
+    ['Dark on light (headings on the light background)', contrast(rgb.dark, rgb.light)],
+    ['Body text #1a1a18 on light', contrast(TEXT, rgb.light)],
+    ['Main on light', contrast(rgb.main, rgb.light)],
+    ['Accent on light', contrast(rgb.accent, rgb.light)],
+    ['Dark on white', contrast(rgb.dark, WHITE)],
+  ];
+  $('contrast').innerHTML = '<tr><th>Pair</th><th>Ratio</th></tr>' + rows.map(([n, x]) => `<tr><td>${n}</td><td>${ratio(x)}</td></tr>`).join('');
+  $('css').value = `/* main ${fmt(p.main)}; rules: accent hue ${rules.hue}°, B ${rules.accB}%, S ${rules.accS ?? 'as main'}; light B ${rules.lightB}%, S −${rules.lightS}${rules.lightMode === 'pct' ? '%' : ' pts'}; dark B ×${rules.darkB} */\n`
+    + Object.keys(rgb).map(k => `--${k}: ${hex(rgb[k])};`).join('\n');
+  // keep the choice in the address bar (a bookmark saves it); some browsers refuse replaceState on a file opened from disk
+  const hash = '#' + new URLSearchParams({ h: main.h, s: main.s, b: main.b, ...Object.fromEntries(Object.entries(rules).filter(([, v]) => v !== null)) });
+  try { history.replaceState(null, '', hash); } catch { try { location.replace(hash); } catch { /* the page still works */ } }
+}
+
+function readHash() {
+  const q = new URLSearchParams(location.hash.slice(1));
+  const num = (k, d) => (q.has(k) && Number.isFinite(+q.get(k)) ? +q.get(k) : d);
+  main = { h: wrap(num('h', main.h)), s: clamp(num('s', main.s), 0, 100), b: clamp(num('b', main.b), 0, 100) };
+  rules = { hue: num('hue', RULES.hue), accB: num('accB', RULES.accB), accS: q.has('accS') ? num('accS', null) : null,
+    lightB: num('lightB', RULES.lightB), lightS: num('lightS', RULES.lightS), lightMode: q.get('lightMode') === 'pct' ? 'pct' : 'pts', darkB: num('darkB', RULES.darkB) };
+}
+function showRules() {
+  $('rHue').value = rules.hue; $('rAccB').value = rules.accB; $('rAccS').value = rules.accS ?? '';
+  $('rLightB').value = rules.lightB; $('rLightS').value = rules.lightS; $('rLightMode').value = rules.lightMode; $('rDarkB').value = rules.darkB;
+}
+
+for (const k of ['h', 's', 'b']) {
+  $(k).addEventListener('input', e => { main[k] = +e.target.value; render(); });
+  $(k + 'N').addEventListener('change', e => { const v = +e.target.value; if (Number.isFinite(v)) main[k] = k === 'h' ? wrap(v) : clamp(v, 0, 100); render(); });
+}
+const setRgb = rgb => { const c = rgbToHsb(...rgb); main = { h: +c.h.toFixed(1), s: Math.round(c.s), b: Math.round(c.b) }; render(); };
+$('pick').addEventListener('input', e => setRgb(fromHex(e.target.value)));
+$('hex').addEventListener('change', e => { const rgb = fromHex(e.target.value); if (rgb) setRgb(rgb); });
+const ruleInputs = { rHue: 'hue', rAccB: 'accB', rAccS: 'accS', rLightB: 'lightB', rLightS: 'lightS', rDarkB: 'darkB' };
+for (const [id, k] of Object.entries(ruleInputs)) $(id).addEventListener('input', e => {
+  const t = e.target.value.trim();
+  if (k === 'accS' && t === '') rules.accS = null;
+  else if (t !== '' && Number.isFinite(+t)) rules[k] = +t;
+  render();
+});
+$('rLightMode').addEventListener('change', e => { rules.lightMode = e.target.value; render(); });
+$('reset').addEventListener('click', () => { rules = { ...RULES }; showRules(); render(); });
+$('copy').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText($('css').value); $('copied').textContent = 'Copied.'; }
+  catch { $('css').select(); $('copied').textContent = 'Select-all done: press Ctrl+C.'; }
+});
+
+readHash(); showRules(); render();
+</script>
+</body>
+</html>

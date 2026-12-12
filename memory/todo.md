@@ -10,7 +10,7 @@ Open items only. Format: `- [ ] (date added) task — context`. When done, delet
 - [ ] (2026-12-12) Push the test site (build a4c8e3f on branch `site`, content 2026-12-12 14:55; command in long memory).
 - [ ] (2026-12-12) Edit the CL lines (`cl:` on L001–L015 story lines); check them in the app with "Ordagrant".
 - [ ] (2026-12-11) Try the design page `#/design` on the phone; send "Kopiera ändringar" text or layout wishes. Then Claude makes them permanent in style.css.
-- [ ] (2026-12-12) Send the new palette (mild colours + one accent); Claude applies it, including the grammar-mark colour `--gram` (placeholder purple #6E3FA3).
+- [ ] (2026-12-12) Send the new palette (mild colours + one accent); Claude applies it, including the grammar-mark colour `--gram` (placeholder purple #6E3FA3). Tool: tools/palette/index.html (built 2026-12-12; his rules: accent hue −137.5°, B 95%; light B 81%, S −61 pts; dark B ×0.382). Open: map the four colours to the app's roles (style.css :root), and accent saturation (assumed = main).
 - [ ] (2026-12-11) Mockups: scroll-down lesson (answered questions stay green/red/yellow; peeking up is fine), and the TL/CL/UL layout.
 - [ ] (2026-12-11) L015 letter as an image of his handwriting, plus a "Vanlig text" button with audio.
 - [ ] (2026-12-11) Verb example sentences in content/words/verb-examples.yaml (six per verb and tense).
