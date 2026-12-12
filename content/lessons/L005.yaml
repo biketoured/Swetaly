@@ -43,6 +43,8 @@ chapters:
       - {id: L005-c1-05, who: nonna,   it: "Vieni! Vieni, Axel!",               sv: "Kom! Kom, Axel!", cl: "Kom! Kom, Axel!"}
       - {id: L005-c1-24, who: nonna,   it: "Faccio così.",              sv: "Jag gör så här…", cl: "Jag-gör så."}   # Edvard 2026-12-12
       - {id: L005-c1-06, action: {sv: "Nonnan visar hur man gör: ett snabbt klipp, och klasen ligger i korgen.", en: ""}}
+      - {id: L005-c1-25, who: axel,    it: "Faccio così?",              sv: "Gör jag så här?", cl: "Jag-gör så?"}   # Claude's fix, Edvard OK 2026-12-12: faccio and così 2×
+      - {id: L005-c1-26, who: nonna,   it: "Sì, così!",                 sv: "Ja, så!", cl: "Ja, så!"}
       - {id: L005-c1-19, action: {sv: "Axel klipper ett par klasar och passar på att äta ett par druvor som lossnar och faller ned på marken.", en: ""}}
       - {id: L005-c1-07, who: nonna,   it: "Hai fame?",                         sv: "Är du hungrig? (Har du hunger?)", cl: "Du-har hunger?"}
       - {id: L005-c1-08, who: axel,    it: "No… non ho fame.",                  sv: "Nej… jag är inte hungrig.", cl: "Nej… inte jag-har hunger."}
