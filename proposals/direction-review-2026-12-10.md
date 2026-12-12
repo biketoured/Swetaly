@@ -25,10 +25,15 @@ Also: Android's Back button leaves a lesson without asking. Not fixed by A1–A5
 ## 3. Direction
 | ID | Proposal | Y/N |
 |---|---|---|
-| B1 | **New USP:** *"Italian from zero for Swedes: a funny story in instalments that catches the mistakes Swedish makes you make, and brings them back until you stop."* Niche: adult Swedish beginners who want grammar explained and dislike gamification | |
+| B1 | **New USP:** *"Italian from zero for Swedes: a funny story in instalments that catches the mistakes Swedish makes you make, and brings them back until you stop."* Niche: adult Swedish beginners who want grammar explained and dislike gamification  | **Edvard 2026-12-12:** his own wording, see "B1: Edvard's promise" below |
 | B2 | **Edvard's 30-minute check:** Duolingo set to Swedish → Italian. Do its explanations ever mention Swedish? If yes, B1 falls too | |
-| B3 | **Friends' test:** five Swedish beginners, L001–L003, no reminders. **Pass:** at least 3 open the app on 3 or more later days. Needs L001–L003 native-checked first (changes D2, "at about lesson 20") | |
-| B4 | **Freeze accounts, app stores, streaks, hearts and lire until B3 passes** | |
+| B3 | **Friends' test:** five Swedish beginners, L001–L003, no reminders. **Pass:** at least 3 open the app on 3 or more later days. Needs L001–L003 native-checked first (changes D2, "at about lesson 20")  | **Edvard 2026-12-12:** later |
+| B4 | **Freeze accounts, app stores, streaks, hearts and lire until B3 passes** | **Edvard 2026-12-12:** no; write plans now for **accounts/sync** and **streaks** (not hearts, lire, app stores) |
+
+### B1: Edvard's promise (2026-12-12, verbatim)
+> "*name of course* lär dig italienska ur en svensks perspektiv genom fyndiga historier, adaptiv repetitionsalgoritm, och pedagogiska exempel." Appen anpassar innehållet efter dina svar och lär dig rätta till misstag längs vägen på ett pedagogiskt, samtidigt som det du redan kan inte repeteras i onödan. Till skillnad från Duolingo fokuserar appen på att du faktiskt förstår språket; alltifrån uttal och idiom till grammatik och kulturen. Testa en lektion och gör din egen bedömning!
+
+**Niche, as a thought (not to be quoted):** Swedish adults who have an interest in learning Italian and some culture, with only features that enhance the learning, but also a bit addictive if it serves the purpose. No fringes that take attention away, no unnecessary "stryka medhårs" or guilt-tripping, no repetitive over-enthusiastic celebration, but also no grey neutral app. Mild colours and an accent colour are welcome.
 
 ## 4. A smarter engine, in build order
 | ID | Proposal | Hours | Y/N |
@@ -44,12 +49,12 @@ Also: Android's Back button leaves a lesson without asking. Not fixed by A1–A5
 ## 5. More immersion
 | ID | Proposal | Cost | Y/N |
 |---|---|---|---|
-| D1 | **Cliffhanger last.** L014's "Vem kan det vara?" is followed by exercises, reviews, 14 word cards and a dessert. Make it the last screen | small app change | |
-| D2 | **"Lyssna om":** a passed lesson returns after 1 and 7 days, audio first, text on tap | 5 hours | |
-| D3 | **"Tidigare…":** three old lines in audio open each lesson, under 20 seconds, skippable | 1–2 min per lesson | |
-| D4 | **Cut explaining narration, and let Italian narrate what it can:** 1–2 lines per chapter, known words only, Swedish on tap. A ramp to L031, not a cliff (Swedish stays the default) | about 0 | **Edvard 2026-12-11:** new idea, short-term to-do: tap the Swedish narration to see it in Italian. Cutting it: not answered |
+| D1 | **Cliffhanger last.** L014's "Vem kan det vara?" is followed by exercises, reviews, 14 word cards and a dessert. Make it the last screen | small app change | **Edvard 2026-12-12:** yes, via a lesson field `ending:` (line ids moved to the last screen, after the dessert) |
+| D2 | **"Lyssna om":** a passed lesson returns after 1 and 7 days, audio first, text on tap | 5 hours  | **Edvard 2026-12-12:** no |
+| D3 | **"Tidigare…":** three old lines in audio open each lesson, under 20 seconds, skippable | 1–2 min per lesson  | **Edvard 2026-12-12:** yes, skippable |
+| D4 | **Cut explaining narration, and let Italian narrate what it can:** 1–2 lines per chapter, known words only, Swedish on tap. A ramp to L031, not a cliff (Swedish stays the default) | about 0 | **Edvard 2026-12-11:** new idea, short-term to-do: tap the Swedish narration to see it in Italian. Cutting it: not answered  **2026-12-12:** no cut: "narration gives life to the environment and people in the story. It is essential for retention of users." |
 | D5 | **The L015 letter looks like a letter**, with a plain-text button for dyslexic and weak-sighted readers | 5 min | **Edvard 2026-12-11:** yes, an image of a handwritten letter |
-| D6 | **Hear what the hero hears:** one line per lesson is audio only first, as fast as Axel hears it | 2–5 min per lesson | |
+| D6 | **Hear what the hero hears:** one line per lesson is audio only first, as fast as Axel hears it | 2–5 min per lesson  | **Edvard 2026-12-12:** no |
 
 **L015, before drafting:** L014 is mid-May plus "tra due settimane", so Gotland is around 30 May. The dinner is 2 June, but the trip comes in L017.
 
@@ -105,9 +110,9 @@ Looked at more closely on 2026-12-10 (evidence file, §8).
 
 | ID | Borrow | Cost (Claude's guess) | Y/N |
 |---|---|---|---|
-| F1 | **"Rättningen"** (Saga Baldoria): a character ends the lesson by going through *your* mistakes. No AI: we already have the feedback texts. Comes before the cliffhanger (D1) | 4–6 h | **Edvard 2026-12-11** likes three other things in that app: answered questions stay marked green, red or yellow; scrolling down instead of clicking through; "I don't know" (which we have). The character recap itself: not answered |
+| F1 | **"Rättningen"** (Saga Baldoria): a character ends the lesson by going through *your* mistakes. No AI: we already have the feedback texts. Comes before the cliffhanger (D1) | 4–6 h | **Edvard 2026-12-11** likes three other things in that app: answered questions stay marked green, red or yellow; scrolling down instead of clicking through; "I don't know" (which we have). The character recap itself: not answer [2026-12-12: **no for now**]ed |
 | F2 | **Save a word:** tap any word in a story and put it in your dojo | 2–3 h | **Edvard 2026-12-11: yes** ("some users may wanna save particular side words") |
-| F3 | **Mark today's grammar in colour in the story** (Tá Falado), when its note is open. Needs E1's tags | 1–2 h | **Edvard 2026-12-11: "really really" wants Tá Falado's three-line layout** (TL, CL, UL). That is E5 |
+| F3 | **Mark today's grammar in colour in the story** (Tá Falado), when its note is open. Needs E1's tags | 1–2 h | **Edvard 2026-12-11: "really really" wants Tá Falado's three-line layout** (TL, CL, UL). That is E5. **2026-12-12: yes, colour + underline** |
 
 **Market size, rough guess:** 220–440 active users. Several assumptions multiplied, so only good for "hundreds, not thousands".
 

@@ -308,3 +308,10 @@ Format: `- [ ] (date added) task — context`. When finished: `- [x] (date added
 - [ ] (LATER, 2026-12-12) **Italian names for the word-list / dojo progress stages** (Edvard: Swedish for now, keep these for the long-term plan): plants *Seme · Germoglio · Pianta · Albero* (Claude's pick); plain *Nuovo · In corso · Quasi · Saputo*; personal *Nuovo · Visto · Quasi · Mio*.
 - [ ] (2026-12-12) **Test site 63abca9** (undo, tap-to-know everywhere, phrases, faccio, core verbs, Ordagrant): waiting for Edvard's push.
 - [ ] (2026-12-12) **Next (Edvard):** answer the questions and decisions due after the app test.
+- [ ] (2026-12-12) **D1 build:** lesson field `ending: [line ids]`; those lines move to the last screen after the dessert. Add to L014 (and other lessons ending on a hook); Lesson Builder fills it.
+- [ ] (2026-12-12) **F3 build:** today's grammar marked in the story with colour + underline (colour blindness); colour on the design page.
+- [ ] (2026-12-12) **D3 build:** "Tidigare…": three old lines in audio open each lesson, under 20 s, skippable. Details to settle when building (which lines, who picks).
+- [ ] (2026-12-12) **Plans to write (B4): accounts/sync and streaks.** A written plan each: costs, risks (GDPR for sync; guilt for streaks, against the niche), options. Not building.
+- [ ] (2026-12-12) **New palette:** Edvard updates the palette soon (mild colours + one accent). Apply it via the design page / style.css when he sends it.
+- [ ] (2026-12-12) **B2 (Edvard):** the 30-minute Duolingo check (Swedish → Italian: do its explanations ever mention Swedish?). Relevant to his promise's "Till skillnad från Duolingo".
+- [ ] (LATER, 2026-12-12) **B3 friends' test** (Edvard: later). Needs a native check of the lessons first; panel: 7 lessons, not 3.
