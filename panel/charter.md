@@ -9,8 +9,8 @@ The panel is a set of simulated advisers (Claude Code agents) that review plans 
 ## Before every task, read
 1. `project-overview.md`: the product plan and the single source of truth.
 2. `docs/architecture.md`: the technical design.
-3. `memory/long-memory.md`: decisions with reasons. Anything marked SUPERSEDED no longer applies.
-4. `memory/todo.md`: open items, imminent and long-term.
+3. `memory/long-memory.md`: current facts and rules.
+4. `memory/todo.md`: open items.
 5. Any file the caller names in the task.
 
 ## Rules

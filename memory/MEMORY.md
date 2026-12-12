@@ -1,6 +1,7 @@
 # Memory index — Hippolangus
 
-- [short-memory.md](short-memory.md): current state, recent sessions, work in progress.
-- [long-memory.md](long-memory.md): lasting facts, decisions with reasons, lessons learned. Append only.
-- [todo.md](todo.md): open tasks with dates and context.
-- [../project-overview.md](../project-overview.md): structured description of the whole app (flow, building blocks, model, scope).
+- [short-memory.md](short-memory.md): where things stand now, in a few lines.
+- [long-memory.md](long-memory.md): current facts and rules by topic (product, content rules, story world, app, repo, legal, working lessons).
+- [todo.md](todo.md): open tasks only.
+- [../project-overview.md](../project-overview.md): what the app is and how it works, in brief.
+- Native and fact checks still to do: [../content/checks-pending.md](../content/checks-pending.md).

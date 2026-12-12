@@ -1,5 +1,5 @@
 // Turns one answered exercise into events: one ExerciseEvent (for the pass mark) and one answer per linked
-// word (for FSRS). Rules in docs/app-build-plan.md ("Interpretations Claude made").
+// word (for FSRS). Rules in docs/app-build-plan.md ("Grading rules").
 import type { CardKind, Content, Exercise } from '../content/types';
 import type { NewEvent, Rating } from './events';
 import { containsForm } from './answer';

@@ -1,4 +1,4 @@
-// Builds app/public/content.json for the v1 app (docs/app-build-plan.md, step 2).
+// Builds app/public/content.json for the v1 app (docs/app-build-plan.md).
 // It reuses the learner compile code (scripts/lib/compile.mjs) and adds what the engine needs:
 //   - per exercise: `links` (taught words found in the correct answer), `card` (which memory it trains), `checked`
 //   - per lesson: `kind` (core / filler), `number` (place in the course), `newWords` (word ids)
@@ -36,7 +36,7 @@ export const TENSES = {
   imperativo: 'imperativ',
 };
 
-// Which memory an exercise trains (Claude's interpretation, docs/app-build-plan.md; Edvard can veto):
+// Which memory an exercise trains (docs/app-build-plan.md, "Grading rules"):
 // typed translation sv → it trains production; choosing among Italian options and dictation train recognition;
 // speaking is postponed and trains nothing.
 const CARD = { translate: 'produce', choice: 'recognise', gap: 'recognise', dictation: 'recognise', speak: null, 'verb-grid': 'produce' };

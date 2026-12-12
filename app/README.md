@@ -1,7 +1,7 @@
 # Hippolangus v1 app
 
 An offline web app (PWA) for learning Italian from Swedish: lessons, a word list (Ordlista) and the dojo.
-The plan, every decision and the progress log are in `docs/app-build-plan.md`.
+How the app works: `docs/app-build-plan.md`.
 
 ## Run it
 Node.js 22 or newer must be installed. On Edvard's computer it is in `C:\Program Files\nodejs`, which isn't on PATH, so add it in each new terminal:

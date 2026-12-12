@@ -1,6 +1,6 @@
 # Repo structure
 
-**As it is on 2026-12-12.** This replaces the proposal of 2026-12-05, which planned a single `src/` at the root. The app ended up in its own folder, `app/`, beside the content tools. Update this page when a folder is added, moved or deleted.
+Update this page when a folder or main file is added, moved or deleted.
 
 ## Three kinds of files, kept apart
 
@@ -20,11 +20,11 @@ Hippolangus/
 ├─ project-overview.md   the product plan
 ├─ package.json          content tools: npm run check:content, pages, serve:pages, test
 │
-├─ memory/               MEMORY.md (index), short-memory.md (now), long-memory.md (lasting, append only), todo.md
+├─ memory/               MEMORY.md (index), short-memory.md (now), long-memory.md (current facts and rules), todo.md (open tasks)
 ├─ docs/                 how things work and what was decided:
 │   ├─ architecture.md     technical design and rules
 │   ├─ v1-scope.md         what v1 contains
-│   ├─ app-build-plan.md   the app's build log and interpretations
+│   ├─ app-build-plan.md   how the app works: engine and grading rules
 │   ├─ content-model.md    the YAML formats
 │   ├─ curriculum.md       the 100-lesson plan; lesson-workflow.md = the lesson loop
 │   ├─ grammar-dojo.md     the grammar dojo
@@ -40,6 +40,7 @@ Hippolangus/
 │   ├─ world/            characters and story arcs
 │   ├─ desserts/         fun facts, with sources
 │   ├─ curriculum.yaml   the lesson slots
+│   ├─ checks-pending.md native-check and fact-check list (for the check at about L020)
 │   ├─ templates/        lesson-builder and work-file templates
 │   └─ archive/          old examples; L001-example is the format example the lesson loop points to
 │
@@ -60,7 +61,7 @@ Hippolangus/
 │   ├─ scripts/          check-licences.mjs, publish-web.mjs (builds the test site into .web/)
 │   └─ public/           icon; content.json is generated, not committed
 │
-├─ tools/speech-test/    one-off phone capability test (2026-12-06); kept for when speech recognition returns
+├─ tools/speech-test/    one-off phone capability test; kept for when speech recognition returns
 └─ .claude/              agents/ (the panel and personas), skills/lesson-loop/
 ```
 
@@ -71,6 +72,3 @@ Hippolangus/
 2. **Tests sit next to the file they test** (`answer.ts` + `answer.test.ts`). Screen tests are in `ui/ui.test.tsx`.
 3. **Content is checked before every build:** `npm run check` in `app/` builds the content, type-checks, lints, tests and checks licences.
 4. **A finished thing leaves the plan:** see `CLAUDE.md`.
-
-## Deleted on 2026-12-12 (still in git history)
-`HANDOFF.md` (superseded on 2026-12-05), the learner test view (`tools/learner-test/`, `scripts/build-learner.mjs`, `serve-learner.mjs`; the app replaced it), and four finished proposals: `L001-review`, `known-words-panel`, `phone-test-readiness-2026-12-06`, `grammar-dojo-plan-2026-12-10`.
