@@ -31,51 +31,51 @@ chapters:
     title: {sv: "Non capisco!", en: ""}
     et: 90
     lines:
-      - {id: L003-c1-01, who: axel,    it: "Che cosa? Non capisco!",        sv: "Vad? Jag förstår inte!"}
+      - {id: L003-c1-01, who: axel,    it: "Che cosa? Non capisco!",        sv: "Vad? Jag förstår inte!", cl: "Vad sak? Inte jag-förstår!"}
       - {id: L003-c1-02, action: {sv: "Mamman skrattar och börjar om, långsamt.", en: ""}}
-      - {id: L003-c1-03, who: chiara,  it: "Mi chiamo Chiara. E tu?",       sv: "Jag heter Chiara. Och du?"}
-      - {id: L003-c1-04, who: axel,    it: "Axel. Piacere! Sono svedese. Umeå!", sv: "Axel. Trevligt att träffas! Jag är svensk. Umeå!"}
-      - {id: L003-c1-05, who: chiara,  it: "Che cosa?",                     sv: "Vad?"}
+      - {id: L003-c1-03, who: chiara,  it: "Mi chiamo Chiara. E tu?",       sv: "Jag heter Chiara. Och du?", cl: "Mig jag-kallar Chiara. Och du?"}
+      - {id: L003-c1-04, who: axel,    it: "Axel. Piacere! Sono svedese. Umeå!", sv: "Axel. Trevligt att träffas! Jag är svensk. Umeå!", cl: "Axel. Nöje! Jag-är svensk. Umeå!"}
+      - {id: L003-c1-05, who: chiara,  it: "Che cosa?",                     sv: "Vad?", cl: "Vad sak?"}
       - {id: L003-c1-06, action: {sv: "Axel säger det igen, långsamt: U-me-å. Chiara försöker. Det blir något helt annat.", en: ""}}
-      - {id: L003-c1-07, who: bambina, it: "Non capisco!",                  sv: "Jag förstår inte!"}
+      - {id: L003-c1-07, who: bambina, it: "Non capisco!",                  sv: "Jag förstår inte!", cl: "Inte jag-förstår!"}
       - {id: L003-c1-08, action: {sv: "Alla skrattar. Chiara visar en bild på telefonen: en man och en stor vinthund mitt i en vinodling.", en: ""}}
-      - {id: L003-c1-09, who: axel,    it: "Chi è?",                        sv: "Vem är det?"}
-      - {id: L003-c1-10, who: bambina, it: "È papà!",                       sv: "Det är pappa!"}
+      - {id: L003-c1-09, who: axel,    it: "Chi è?",                        sv: "Vem är det?", cl: "Vem är?"}
+      - {id: L003-c1-10, who: bambina, it: "È papà!",                       sv: "Det är pappa!", cl: "Det-är pappa!"}
       - {id: L003-c1-16, action: {sv: "Axel pekar på hunden och ler.", en: ""}}
-      - {id: L003-c1-11, who: axel,    it: "Chi è? Papà?",                  sv: "Vem är det? Pappa?"}
-      - {id: L003-c1-12, who: bambina, it: "No! Non è papà! È Bruno!",      sv: "Nej! Det är inte pappa! Det är Bruno! (hunden)"}
-      - {id: L003-c1-13, who: chiara,  it: "Papà produce vino.",            sv: "Pappa producerar vin."}
-      - {id: L003-c1-14, who: axel,    it: "Vino? Vino italiano?",          sv: "Vin? Italienskt vin?"}
+      - {id: L003-c1-11, who: axel,    it: "Chi è? Papà?",                  sv: "Vem är det? Pappa?", cl: "Vem är? Pappa?"}
+      - {id: L003-c1-12, who: bambina, it: "No! Non è papà! È Bruno!",      sv: "Nej! Det är inte pappa! Det är Bruno! (hunden)", cl: "Nej! Inte det-är pappa! Det-är Bruno!"}
+      - {id: L003-c1-13, who: chiara,  it: "Papà produce vino.",            sv: "Pappa producerar vin.", cl: "Pappa producerar vin."}
+      - {id: L003-c1-14, who: axel,    it: "Vino? Vino italiano?",          sv: "Vin? Italienskt vin?", cl: "Vin? Vin italienskt?"}
     shows_notes: [n-ch-k]                     # 2026-12-08: non notes are in grammar part 1, shown right after
 
   - id: L003-c2
     title: {sv: "Perché? Perché sì!", en: ""}
     et: 110
     lines:
-      - {id: L003-c2-01, who: bambina, it: "Vendemmia!",                    sv: "Vinskörd!"}
-      - {id: L003-c2-02, who: axel,    it: "Che cosa?",                     sv: "Vad?"}
+      - {id: L003-c2-01, who: bambina, it: "Vendemmia!",                    sv: "Vinskörd!", cl: "Vinskörd!"}
+      - {id: L003-c2-02, who: axel,    it: "Che cosa?",                     sv: "Vad?", cl: "Vad sak?"}
       - {id: L003-c2-03, action: {sv: "Flickan låtsas klippa av druvklasar och äta druvor, en i taget, med ett leende.", en: ""}}
-      - {id: L003-c2-04, who: chiara,  it: "Eh… aiutare papà… passare del tempo… sì?", sv: "Eh… hjälpa pappa… tillbringa lite tid… ja?"}
+      - {id: L003-c2-04, who: chiara,  it: "Eh… aiutare papà… passare del tempo… sì?", sv: "Eh… hjälpa pappa… tillbringa lite tid… ja?", cl: "Eh… hjälpa pappa… passera av-den tid… ja?"}
       - {id: L003-c2-26, action: {sv: "Hon pekar på ett hus på bilden, högst upp på en kulle: deras hus.", en: ""}}
       - {id: L003-c2-17, action: {sv: "Axel förstår ungefär: de vill att han hjälper till med vindruvor. Men han har lärt sig att tempo kan betyda antingen väder eller tid. Och varför han, en främling i tennissockor?", en: ""}}
-      - {id: L003-c2-05, who: axel,    it: "Perché?",                       sv: "Varför?"}
-      - {id: L003-c2-06, who: bambina, it: "Perché sì!",                    sv: "Därför! (ordagrant: för att ja)"}
+      - {id: L003-c2-05, who: axel,    it: "Perché?",                       sv: "Varför?", cl: "Varför?"}
+      - {id: L003-c2-06, who: bambina, it: "Perché sì!",                    sv: "Därför! (ordagrant: för att ja)", cl: "För-att ja!"}
       - {id: L003-c2-24, action: {sv: "Flickan ler förväntansfullt och tittar på mamma Chiara.", en: ""}}
-      - {id: L003-c2-07, who: axel,    it: "Non capisco… No, no, grazie!",  sv: "Jag förstår inte… Nej, nej, tack!"}
-      - {id: L003-c2-08, who: chiara,  it: "Perché no?",                    sv: "Varför inte?"}
-      - {id: L003-c2-18, who: axel,    it: "Perché… non capisco!",          sv: "För att… jag förstår inte!"}
+      - {id: L003-c2-07, who: axel,    it: "Non capisco… No, no, grazie!",  sv: "Jag förstår inte… Nej, nej, tack!", cl: "Inte jag-förstår… Nej, nej, tack!"}
+      - {id: L003-c2-08, who: chiara,  it: "Perché no?",                    sv: "Varför inte?", cl: "Varför nej?"}
+      - {id: L003-c2-18, who: axel,    it: "Perché… non capisco!",          sv: "För att… jag förstår inte!", cl: "För-att… inte jag-förstår!"}
       - {id: L003-c2-09, action: {sv: "Chiara skrattar och visar bilden igen: vinodlingen, solen, Bruno. Axel tänker. Formel 1-loppet i Monza är först om två veckor, och han har nog tid för oväntade inbjudningar. Dessutom har han sett vinodlingar genom tågfönstret och längtat efter att besöka en själv.", en: ""}}
-      - {id: L003-c2-19, who: axel,    it: "Sì… perché no! Ho tempo!", sv: "Ja… varför inte! Jag har tid!"}
+      - {id: L003-c2-19, who: axel,    it: "Sì… perché no! Ho tempo!", sv: "Ja… varför inte! Jag har tid!", cl: "Ja… varför nej! Jag-har tid!"}
       - {id: L003-c2-20, action: {sv: "Flickan har redan tagit hans ryggsäck och springer mot bilen. Längre bort på perrongen lyfter Giorgio på hatten.", en: ""}}
-      - {id: L003-c2-21, who: giorgio, it: "Ciao, Axel!",                   sv: "Hej då, Axel!"}
+      - {id: L003-c2-21, who: giorgio, it: "Ciao, Axel!",                   sv: "Hej då, Axel!", cl: "Hej, Axel!"}
       - {id: L003-c2-10, action: {sv: "En timme senare, en het augustidag, står Axel i sandaler och vita tennissockor mitt i en vinodling. En stor man och en stor hund kommer emot honom.", en: ""}}
-      - {id: L003-c2-11, who: axel,    it: "Buongiorno! Come sta?",         sv: "God morgon! Hur mår du? (artigt)"}
-      - {id: L003-c2-12, who: papa,    it: "Bene, grazie! E tu?",           sv: "Bra, tack! Och du?"}
-      - {id: L003-c2-15, who: axel,    it: "Bene, grazie!",                 sv: "Bra, tack!"}
-      - {id: L003-c2-16, who: papa,    it: "Chiara, chi è? È tedesco?",     sv: "Chiara, vem är det? Är han tysk?"}
-      - {id: L003-c2-13, who: axel,    it: "No! Non sono tedesco. Sono svedese!", sv: "Nej! Jag är inte tysk. Jag är svensk!"}
-      - {id: L003-c2-22, who: bambina, it: "Omeo!",                         sv: "Umeå! (fast hon säger Omeo)"}
-      - {id: L003-c2-23, who: papa,    it: "Che cosa?",                     sv: "Vad?"}
+      - {id: L003-c2-11, who: axel,    it: "Buongiorno! Come sta?",         sv: "God morgon! Hur mår du? (artigt)", cl: "Goddag! Hur står-Ni?"}
+      - {id: L003-c2-12, who: papa,    it: "Bene, grazie! E tu?",           sv: "Bra, tack! Och du?", cl: "Bra, tack! Och du?"}
+      - {id: L003-c2-15, who: axel,    it: "Bene, grazie!",                 sv: "Bra, tack!", cl: "Bra, tack!"}
+      - {id: L003-c2-16, who: papa,    it: "Chiara, chi è? È tedesco?",     sv: "Chiara, vem är det? Är han tysk?", cl: "Chiara, vem är? Han-är tysk?"}
+      - {id: L003-c2-13, who: axel,    it: "No! Non sono tedesco. Sono svedese!", sv: "Nej! Jag är inte tysk. Jag är svensk!", cl: "Nej! Inte jag-är tysk. Jag-är svensk!"}
+      - {id: L003-c2-22, who: bambina, it: "Omeo!",                         sv: "Umeå! (fast hon säger Omeo)", cl: "Omeo!"}
+      - {id: L003-c2-23, who: papa,    it: "Che cosa?",                     sv: "Vad?", cl: "Vad sak?"}
       - {id: L003-c2-14, action: {sv: "Hunden Bruno nosar på tennissockorna.", en: ""}}
       - {id: L003-c2-25, action: {sv: "Någon visslar och ropar på hunden, som snabbt springer upp till huset på kullens krön. I dörren står en liten, gammal dam och tittar på Axel. Nonna.", en: ""}}
     shows_notes: [n-perche, n-tempo]          # 2026-12-08: no/non in grammar part 1; question tone and cosa/come in part 2

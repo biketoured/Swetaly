@@ -33,26 +33,26 @@ chapters:
     et: 120
     lines:
       - {id: L008-c1-01, action: {sv: "Jacob är italiensk-amerikan och har rest runt i Italien i två månader för att hitta sina rötter. Italienskan har inte riktigt fastnat än. Vid disken står en gammal man med en tidning. Bakom disken står Rosa. Hittills har kusinerna alltid beställt åt honom. I dag är han ensam.", en: ""}}
-      - {id: L008-c1-02, who: rosa,    it: "Buongiorno! Un caffè?",            sv: "God morgon! En kaffe?"}
-      - {id: L008-c1-03, who: jacob,   it: "Buongiorno! Un latte, per favore.", sv: "God morgon! En latte, tack."}
-      - {id: L008-c1-04, who: rosa,    it: "Subito!",                          sv: "Genast!"}
+      - {id: L008-c1-02, who: rosa,    it: "Buongiorno! Un caffè?",            sv: "God morgon! En kaffe?", cl: "Goddag! En kaffe?"}
+      - {id: L008-c1-03, who: jacob,   it: "Buongiorno! Un latte, per favore.", sv: "God morgon! En latte, tack.", cl: "Goddag! En mjölk, för gunst."}
+      - {id: L008-c1-04, who: rosa,    it: "Subito!",                          sv: "Genast!", cl: "Genast!"}
       - {id: L008-c1-05, action: {sv: "Rosa ställer fram ett stort glas kall mjölk.", en: ""}}
-      - {id: L008-c1-06, who: rosa,    it: "Ecco il latte!",                   sv: "Här är mjölken!"}
-      - {id: L008-c1-07, who: jacob,   it: "No, no! Un caffè con latte!",      sv: "Nej, nej! En kaffe med mjölk!"}
-      - {id: L008-c1-08, who: rosa,    it: "Ah! Un cappuccino?",               sv: "Jaha! En cappuccino?"}
-      - {id: L008-c1-09, who: jacob,   it: "Sì! Un cappuccino, per favore.",   sv: "Ja! En cappuccino, tack."}
-      - {id: L008-c1-10, who: rosa,    it: "Con zucchero?",                    sv: "Med socker?"}
-      - {id: L008-c1-11, who: jacob,   it: "Senza, grazie.",                   sv: "Utan, tack."}
-      - {id: L008-c1-12, who: rosa,    it: "Senza zucchero. Va bene!",         sv: "Utan socker. Okej!"}
+      - {id: L008-c1-06, who: rosa,    it: "Ecco il latte!",                   sv: "Här är mjölken!", cl: "Se-här mjölken!"}
+      - {id: L008-c1-07, who: jacob,   it: "No, no! Un caffè con latte!",      sv: "Nej, nej! En kaffe med mjölk!", cl: "Nej, nej! En kaffe med mjölk!"}
+      - {id: L008-c1-08, who: rosa,    it: "Ah! Un cappuccino?",               sv: "Jaha! En cappuccino?", cl: "Ah! En cappuccino?"}
+      - {id: L008-c1-09, who: jacob,   it: "Sì! Un cappuccino, per favore.",   sv: "Ja! En cappuccino, tack.", cl: "Ja! En cappuccino, för gunst."}
+      - {id: L008-c1-10, who: rosa,    it: "Con zucchero?",                    sv: "Med socker?", cl: "Med socker?"}
+      - {id: L008-c1-11, who: jacob,   it: "Senza, grazie.",                   sv: "Utan, tack.", cl: "Utan, tack."}
+      - {id: L008-c1-12, who: rosa,    it: "Senza zucchero. Va bene!",         sv: "Utan socker. Okej!", cl: "Utan socker. Går bra!"}
       - {id: L008-c1-13, action: {sv: "Gubben tittar på Jacob, sedan ut genom fönstret på motorcykeln, och sedan på Jacob igen.", en: ""}}
-      - {id: L008-c1-14, who: vecchio, it: "Una motocicletta… Americano?",     sv: "En motorcykel… Amerikan?"}
-      - {id: L008-c1-15, who: jacob,   it: "Sì! Americano!",                   sv: "Ja! Amerikan!"}
+      - {id: L008-c1-14, who: vecchio, it: "Una motocicletta… Americano?",     sv: "En motorcykel… Amerikan?", cl: "En motorcykel… Amerikan?"}
+      - {id: L008-c1-15, who: jacob,   it: "Sì! Americano!",                   sv: "Ja! Amerikan!", cl: "Ja! Amerikan!"}
       - {id: L008-c1-21, action: {sv: "Rosa tittar på Jacob.", en: ""}}
-      - {id: L008-c1-16, who: rosa,    it: "Un americano per Lei? Va bene. Subito!", sv: "En americano till dig? Okej. Genast! (artigt)"}
+      - {id: L008-c1-16, who: rosa,    it: "Un americano per Lei? Va bene. Subito!", sv: "En americano till dig? Okej. Genast! (artigt)", cl: "En americano för Er? Går bra. Genast!"}
       - {id: L008-c1-17, action: {sv: "Jacob nickar, lite förvirrad. Strax står det två koppar på disken: en cappuccino och en americano.", en: ""}}
-      - {id: L008-c1-18, who: jacob,   it: "No, no! Il cappuccino è mio!",     sv: "Nej, nej! Cappuccinon är min!"}
+      - {id: L008-c1-18, who: jacob,   it: "No, no! Il cappuccino è mio!",     sv: "Nej, nej! Cappuccinon är min!", cl: "Nej, nej! Cappuccinon är min!"}
       - {id: L008-c1-19, action: {sv: "Gubben drar till sig americanon och lyfter koppen mot Jacob.", en: ""}}
-      - {id: L008-c1-20, who: vecchio, it: "Grazie, americano!",               sv: "Tack, amerikan!"}
+      - {id: L008-c1-20, who: vecchio, it: "Grazie, americano!",               sv: "Tack, amerikan!", cl: "Tack, amerikan!"}
     shows_notes: [n-latte, n-tack, n-lo-uno]
 
   - id: L008-c2
@@ -60,21 +60,21 @@ chapters:
     et: 80
     lines:
       - {id: L008-c2-01, action: {sv: "Rosa torkar av disken och tittar nyfiket på Jacob.", en: ""}}
-      - {id: L008-c2-02, who: rosa,    it: "Lei è americano… e un po' italiano?", sv: "Du är amerikan… och lite italienare?"}
-      - {id: L008-c2-03, who: jacob,   it: "Un po'! Mio nonno è di Modena.",   sv: "Lite! Min farfar är från Modena."}
+      - {id: L008-c2-02, who: rosa,    it: "Lei è americano… e un po' italiano?", sv: "Du är amerikan… och lite italienare?", cl: "Ni är amerikan… och en bit italienare?"}
+      - {id: L008-c2-03, who: jacob,   it: "Un po'! Mio nonno è di Modena.",   sv: "Lite! Min farfar är från Modena.", cl: "En bit! Min farfar är från Modena."}
       - {id: L008-c2-04, action: {sv: "Han har hälsat på kusiner i hela trakten. Näst på tur är...", en: ""}}
-      - {id: L008-c2-05, who: jacob,   it: "Visito mio zio. Lui è di Verona.", sv: "Jag ska hälsa på min farbror. Han är från Verona."}
+      - {id: L008-c2-05, who: jacob,   it: "Visito mio zio. Lui è di Verona.", sv: "Jag ska hälsa på min farbror. Han är från Verona.", cl: "Jag-besöker min farbror. Han är från Verona."}
       - {id: L008-c2-06, action: {sv: "Gubbens ansikte lyser upp.", en: ""}}
-      - {id: L008-c2-07, who: vecchio, it: "Verona? Lo stadio!",               sv: "Verona? Stadion!"}
+      - {id: L008-c2-07, who: vecchio, it: "Verona? Lo stadio!",               sv: "Verona? Stadion!", cl: "Verona? Stadion!"}
       - {id: L008-c2-08, action: {sv: "Han säger något långt och snabbt om fotboll. Jacob förstår inte ett ord.", en: ""}}
-      - {id: L008-c2-15, who: jacob,   it: "Non capisco…",                    sv: "Jag förstår inte…"}
-      - {id: L008-c2-16, who: rosa,    it: "Basta! Basta!",                   sv: "Nog nu! Nog nu!"}
+      - {id: L008-c2-15, who: jacob,   it: "Non capisco…",                    sv: "Jag förstår inte…", cl: "Inte jag-förstår…"}
+      - {id: L008-c2-16, who: rosa,    it: "Basta! Basta!",                   sv: "Nog nu! Nog nu!", cl: "Räcker! Räcker!"}
       - {id: L008-c2-17, action: {sv: "Rosa säger det till gubben, inte till Jacob. Gubben skrattar.", en: ""}}
       - {id: L008-c2-09, action: {sv: "Jacob betalar: mjölken, cappuccinon och gubbens americano. Han tar på sig hjälmen. Rosa pekar på det stora glaset mjölk, som fortfarande står kvar på disken.", en: ""}}
-      - {id: L008-c2-10, who: rosa,    it: "E il latte? Per Lei!",             sv: "Och mjölken? Till dig!"}
-      - {id: L008-c2-11, who: jacob,   it: "Un po' di latte… va bene. Grazie.", sv: "Lite mjölk… okej. Tack."}
+      - {id: L008-c2-10, who: rosa,    it: "E il latte? Per Lei!",             sv: "Och mjölken? Till dig!", cl: "Och mjölken? För Er!"}
+      - {id: L008-c2-11, who: jacob,   it: "Un po' di latte… va bene. Grazie.", sv: "Lite mjölk… okej. Tack.", cl: "En bit av mjölk… går bra. Tack."}
       - {id: L008-c2-12, action: {sv: "Han dricker upp hela glaset. Gubben höjer sin kopp.", en: ""}}
-      - {id: L008-c2-13, who: vecchio, it: "Ciao, americano!",                 sv: "Hej då, amerikan!"}
+      - {id: L008-c2-13, who: vecchio, it: "Ciao, americano!",                 sv: "Hej då, amerikan!", cl: "Hej, amerikan!"}
       - {id: L008-c2-14, action: {sv: "Jacob tar sig via autostradan (motorvägen) norrut genom det flacka landskapet mot kullarna som kallas Prealpi (för-Alperna). Samtidigt, öster om Verona, vandrar en tysk i ullstrumpor och en svensk i vita tennissockor.", en: ""}}
     shows_notes: [n-mio-family, n-basta]
 

@@ -34,23 +34,23 @@ chapters:
     et: 100
     lines:
       - {id: L009-c1-01, action: {sv: "Samma förmiddag, öster om Verona. Axel och den tyske vandraren går västerut längs den gamla romerska vägen. Vandraren går fort. Axel halkar efter. På vägen har de börjat säga tu till varandra, som vandrare gör.", en: ""}}
-      - {id: L009-c1-02, who: escursionista, it: "Andiamo!",                     sv: "Kom nu!"}
+      - {id: L009-c1-02, who: escursionista, it: "Andiamo!",                     sv: "Kom nu!", cl: "Vi-går!"}
       - {id: L009-c1-03, action: {sv: "Efter tre timmar sätter sig Axel på en låg stenmur.", en: ""}}
-      - {id: L009-c1-04, who: escursionista, it: "Tutto bene?",                  sv: "Är allt bra?"}
-      - {id: L009-c1-05, who: axel,          it: "Basta! Ho sete e ho fame.",    sv: "Nu räcker det! Jag är törstig och hungrig."}
-      - {id: L009-c1-17, who: axel,          it: "Vorrei riposare un po'.",       sv: "Jag skulle vilja vila lite."}
-      - {id: L009-c1-06, who: escursionista, it: "Va bene. Dov'è l'acqua?",       sv: "Okej. Var är vattnet?"}
+      - {id: L009-c1-04, who: escursionista, it: "Tutto bene?",                  sv: "Är allt bra?", cl: "Allt bra?"}
+      - {id: L009-c1-05, who: axel,          it: "Basta! Ho sete e ho fame.",    sv: "Nu räcker det! Jag är törstig och hungrig.", cl: "Räcker! Jag-har törst och jag-har hunger."}
+      - {id: L009-c1-17, who: axel,          it: "Vorrei riposare un po'.",       sv: "Jag skulle vilja vila lite.", cl: "Jag-skulle-vilja vila en bit."}
+      - {id: L009-c1-06, who: escursionista, it: "Va bene. Dov'è l'acqua?",       sv: "Okej. Var är vattnet?", cl: "Går bra. Var-är vattnet?"}
       - {id: L009-c1-07, action: {sv: "Axel öppnar nonnans påse: bröd, en flaska vatten och en flaska vin.", en: ""}}
       - {id: L009-c1-15, action: {sv: "Innan Axel hinner dricka tar vandraren vattenflaskan. Han dricker. Och dricker. Flaskan är tom.", en: ""}}
-      - {id: L009-c1-16, who: axel,          it: "La bottiglia… è tua.",          sv: "Flaskan… är din."}
-      - {id: L009-c1-09, who: escursionista, it: "Grazie mille! E il vino? È tuo?", sv: "Tack så mycket! Och vinet? Är det ditt?"}
-      - {id: L009-c1-10, who: axel,          it: "Sì, è la mia bottiglia di vino!", sv: "Ja, det är min vinflaska!"}
-      - {id: L009-c1-18, who: escursionista, it: "Un po' per me?",               sv: "Lite till mig?"}
+      - {id: L009-c1-16, who: axel,          it: "La bottiglia… è tua.",          sv: "Flaskan… är din.", cl: "Flaskan… är din."}
+      - {id: L009-c1-09, who: escursionista, it: "Grazie mille! E il vino? È tuo?", sv: "Tack så mycket! Och vinet? Är det ditt?", cl: "Tack tusen! Och vinet? Det-är ditt?"}
+      - {id: L009-c1-10, who: axel,          it: "Sì, è la mia bottiglia di vino!", sv: "Ja, det är min vinflaska!", cl: "Ja, det-är den min flaska av vin!"}
+      - {id: L009-c1-18, who: escursionista, it: "Un po' per me?",               sv: "Lite till mig?", cl: "En bit för mig?"}
       - {id: L009-c1-11, action: {sv: "En present från nonnan. Axel kramar flaskan. Vandraren skrattar, bryter brödet och ger Axel den största biten.", en: ""}}
-      - {id: L009-c1-08, who: escursionista, it: "Il pane è tuo.",               sv: "Brödet är ditt."}
-      - {id: L009-c1-12, who: axel,          it: "Dov'è Verona?",                sv: "Var ligger Verona?"}
+      - {id: L009-c1-08, who: escursionista, it: "Il pane è tuo.",               sv: "Brödet är ditt.", cl: "Brödet är ditt."}
+      - {id: L009-c1-12, who: axel,          it: "Dov'è Verona?",                sv: "Var ligger Verona?", cl: "Var-är Verona?"}
       - {id: L009-c1-13, action: {sv: "Vandraren pekar västerut, längs den raka vägen, och tar på sig ryggsäcken.", en: ""}}
-      - {id: L009-c1-14, who: escursionista, it: "Andiamo!",                     sv: "Nu går vi!"}
+      - {id: L009-c1-14, who: escursionista, it: "Andiamo!",                     sv: "Nu går vi!", cl: "Vi-går!"}
     shows_notes: [n-poss-thing]
 
   - id: L009-c2
@@ -58,30 +58,30 @@ chapters:
     et: 110
     lines:
       - {id: L009-c2-01, action: {sv: "Samtidigt, på autostradan norr om Modena. Jacob svänger in på ett Autogrill, en vägkrog med bar, kassa och butik. Han har övat hela vägen. Han går raka vägen till baren.", en: ""}}
-      - {id: L009-c2-02, who: jacob,    it: "Buongiorno! Vorrei un caffellatte senza zucchero…", sv: "God dag! Jag skulle vilja ha en caffellatte utan socker…"}
+      - {id: L009-c2-02, who: jacob,    it: "Buongiorno! Vorrei un caffellatte senza zucchero…", sv: "God dag! Jag skulle vilja ha en caffellatte utan socker…", cl: "Goddag! Jag-skulle-vilja en kaffe-mjölk utan socker…"}
       - {id: L009-c2-23, action: {sv: "Han tar ett andetag. Hittills går det bra.", en: ""}}
-      - {id: L009-c2-24, who: jacob,    it: "…e un panino, per favore.",       sv: "…och en panino, tack."}
-      - {id: L009-c2-03, who: barista,  it: "Lo scontrino?",                   sv: "Kvittot?"}
-      - {id: L009-c2-04, who: jacob,    it: "Come?",                           sv: "Va? (Hur?)"}
+      - {id: L009-c2-24, who: jacob,    it: "…e un panino, per favore.",       sv: "…och en panino, tack.", cl: "…och en fralla, för gunst."}
+      - {id: L009-c2-03, who: barista,  it: "Lo scontrino?",                   sv: "Kvittot?", cl: "Kvittot?"}
+      - {id: L009-c2-04, who: jacob,    it: "Come?",                           sv: "Va? (Hur?)", cl: "Hur?"}
       - {id: L009-c2-05, action: {sv: "Baristan pekar mot kassan vid ingången, där det står en lång kö. I en italiensk bar betalar man ofta först i kassan och visar sedan kvittot, lo scontrino, i baren. Det har kusinerna aldrig berättat.", en: ""}}
       - {id: L009-c2-06, action: {sv: "Jacob ställer sig i kön och beställer en gång till, i kassan.", en: ""}}
       - {id: L009-c2-25, action: {sv: "Kassörskan pratar fort, som om allt vore ett enda ord.", en: ""}}
-      - {id: L009-c2-07, who: cassiera, it: "Lei è americano?",                sv: "Är du amerikan? (artigt)"}
-      - {id: L009-c2-08, who: jacob,    it: "Come?",                           sv: "Va?"}
-      - {id: L009-c2-09, who: cassiera, it: "Lei… è… americano?",              sv: "Är… du… amerikan?"}
-      - {id: L009-c2-10, who: jacob,    it: "Sì… e un po' italiano!",          sv: "Ja… och lite italienare!"}
-      - {id: L009-c2-11, who: cassiera, it: "Bravo! Ecco lo scontrino.",       sv: "Bra! Här är kvittot."}
-      - {id: L009-c2-12, who: jacob,    it: "Grazie mille, signora!",          sv: "Tack så mycket!"}
+      - {id: L009-c2-07, who: cassiera, it: "Lei è americano?",                sv: "Är du amerikan? (artigt)", cl: "Ni är amerikan?"}
+      - {id: L009-c2-08, who: jacob,    it: "Come?",                           sv: "Va?", cl: "Hur?"}
+      - {id: L009-c2-09, who: cassiera, it: "Lei… è… americano?",              sv: "Är… du… amerikan?", cl: "Ni… är… amerikan?"}
+      - {id: L009-c2-10, who: jacob,    it: "Sì… e un po' italiano!",          sv: "Ja… och lite italienare!", cl: "Ja… och en bit italienare!"}
+      - {id: L009-c2-11, who: cassiera, it: "Bravo! Ecco lo scontrino.",       sv: "Bra! Här är kvittot.", cl: "Duktig! Se-här kvittot."}
+      - {id: L009-c2-12, who: jacob,    it: "Grazie mille, signora!",          sv: "Tack så mycket!", cl: "Tack tusen, frun!"}
       - {id: L009-c2-13, action: {sv: "Tillbaka i baren. Jacob lägger kvittot på disken som ett vinnande lottkort. Baristan ställer fram en panino och två caffellatte. En lastbilschaufför sträcker sig efter den ena.", en: ""}}
-      - {id: L009-c2-14, who: barista,  it: "Un caffellatte… per chi?",        sv: "En caffellatte… till vem?"}
-      - {id: L009-c2-15, who: jacob,    it: "Per me!",                         sv: "Till mig!"}
+      - {id: L009-c2-14, who: barista,  it: "Un caffellatte… per chi?",        sv: "En caffellatte… till vem?", cl: "En kaffe-mjölk… för vem?"}
+      - {id: L009-c2-15, who: jacob,    it: "Per me!",                         sv: "Till mig!", cl: "För mig!"}
       - {id: L009-c2-16, action: {sv: "Han smakar. Sedan i morse tycker Jacob om mjölk.", en: ""}}
-      - {id: L009-c2-17, who: jacob,    it: "Un po' più di latte, per favore.", sv: "Lite mer mjölk, tack."}
-      - {id: L009-c2-18, who: barista,  it: "Più latte? Così?",                sv: "Mer mjölk? Så här? (med höjda ögonbryn)"}
-      - {id: L009-c2-19, who: jacob,    it: "Sì, così!",                       sv: "Ja, så!"}
+      - {id: L009-c2-17, who: jacob,    it: "Un po' più di latte, per favore.", sv: "Lite mer mjölk, tack.", cl: "En bit mer av mjölk, för gunst."}
+      - {id: L009-c2-18, who: barista,  it: "Più latte? Così?",                sv: "Mer mjölk? Så här? (med höjda ögonbryn)", cl: "Mer mjölk? Så?"}
+      - {id: L009-c2-19, who: jacob,    it: "Sì, così!",                       sv: "Ja, så!", cl: "Ja, så!"}
       - {id: L009-c2-20, action: {sv: "På eftermiddagen tar Jacob fel avfart och hamnar på småvägar mellan vinodlingarna sydost om Verona. Då börjar motorcykeln hosta. Sedan tystnar den. Inga bilar, inga hus, bara vinrankor och hettan.", en: ""}}
       - {id: L009-c2-21, action: {sv: "Steg på grusvägen. Två män kommer gående: den ena i kängor och ullstrumpor, den andra i sandaler och vita tennissockor.", en: ""}}
-      - {id: L009-c2-22, who: axel,     it: "Tutto bene?",                     sv: "Är allt bra?"}
+      - {id: L009-c2-22, who: axel,     it: "Tutto bene?",                     sv: "Är allt bra?", cl: "Allt bra?"}
     shows_notes: [n-scontrino, n-cosa-come]
 
 exercises:

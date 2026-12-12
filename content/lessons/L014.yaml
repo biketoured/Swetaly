@@ -36,21 +36,21 @@ chapters:
     et: 110
     lines:
       - {id: L014-c1-01, action: {sv: "Alice, Luca, Marta och Felix sitter vid ett bord och pluggar. Marta läser en svensk bok. Luca har hörlurar och ler åt telefonen.", en: ""}}
-      - {id: L014-c1-02, who: alice, it: "Marta, cosa studi?",                  sv: "Marta, vad pluggar du?"}
-      - {id: L014-c1-03, who: marta, it: "Studio svedese!",                     sv: "Jag pluggar svenska!"}
-      - {id: L014-c1-04, who: alice, it: "Parli svedese?",                      sv: "Pratar du svenska?"}
-      - {id: L014-c1-05, who: marta, it: "Sì, un po'. Ma Luca…",                sv: "Ja, lite grann. Men Luca…"}
-      - {id: L014-c1-06, who: felix, it: "Luca non studia. Luca guarda le pecore!", sv: "Luca pluggar inte. Luca tittar på får!"}
+      - {id: L014-c1-02, who: alice, it: "Marta, cosa studi?",                  sv: "Marta, vad pluggar du?", cl: "Marta, vad du-studerar?"}
+      - {id: L014-c1-03, who: marta, it: "Studio svedese!",                     sv: "Jag pluggar svenska!", cl: "Jag-studerar svenska!"}
+      - {id: L014-c1-04, who: alice, it: "Parli svedese?",                      sv: "Pratar du svenska?", cl: "Du-talar svenska?"}
+      - {id: L014-c1-05, who: marta, it: "Sì, un po'. Ma Luca…",                sv: "Ja, lite grann. Men Luca…", cl: "Ja, en bit. Men Luca…"}
+      - {id: L014-c1-06, who: felix, it: "Luca non studia. Luca guarda le pecore!", sv: "Luca pluggar inte. Luca tittar på får!", cl: "Luca inte studerar. Luca tittar fåren!"}
       - {id: L014-c1-07, action: {sv: "På Lucas skärm: en film med får som betar på en äng.", en: ""}}
-      - {id: L014-c1-08, who: alice, it: "Luca! Cosa guardi?",                  sv: "Luca! Vad tittar du på?"}
-      - {id: L014-c1-09, who: luca,  it: "Le pecore! Mio nonno ha cinquanta pecore e un cane.", sv: "Fåren! Min farfar har femtio får och en hund."}   # owed: nonno, cane, cinquanta. Edvard 2026-12-09: farfar (q2), cinquanta (work-file edit)
-      - {id: L014-c1-10, who: luca,  it: "In montagna, a Trento.",              sv: "I bergen, i Trento."}
-      - {id: L014-c1-11, who: marta, it: "Luca parla con le pecore!",           sv: "Luca pratar med fåren!"}
-      - {id: L014-c1-12, who: luca,  it: "Sì! La cosa è che io comunico con le pecore.", sv: "Ja! Grejen är att jag kommunicerar med fåren."}   # Edvard's edit; Swedish follows the new Italian (Claude)
+      - {id: L014-c1-08, who: alice, it: "Luca! Cosa guardi?",                  sv: "Luca! Vad tittar du på?", cl: "Luca! Vad du-tittar?"}
+      - {id: L014-c1-09, who: luca,  it: "Le pecore! Mio nonno ha cinquanta pecore e un cane.", sv: "Fåren! Min farfar har femtio får och en hund.", cl: "Fåren! Min farfar har femtio får och en hund."}   # owed: nonno, cane, cinquanta. Edvard 2026-12-09: farfar (q2), cinquanta (work-file edit)
+      - {id: L014-c1-10, who: luca,  it: "In montagna, a Trento.",              sv: "I bergen, i Trento.", cl: "I berg, i Trento."}
+      - {id: L014-c1-11, who: marta, it: "Luca parla con le pecore!",           sv: "Luca pratar med fåren!", cl: "Luca talar med fåren!"}
+      - {id: L014-c1-12, who: luca,  it: "Sì! La cosa è che io comunico con le pecore.", sv: "Ja! Grejen är att jag kommunicerar med fåren.", cl: "Ja! Saken är att jag kommunicerar med fåren."}   # Edvard's edit; Swedish follows the new Italian (Claude)
       - {id: L014-c1-13, action: {sv: "Alice tar fram sin telefon och visar en bild: en blå flagga med en vit bagge som håller en stav med en röd flagga.", en: ""}}   # Edvard's edit in the work file, 2026-12-09
-      - {id: L014-c1-14, who: alice, it: "Luca, guarda! La bandiera di Gotland.", sv: "Luca, titta! Gotlands flagga."}
-      - {id: L014-c1-15, who: luca,  it: "Una pecora… con la bandiera!",        sv: "Ett får… med en flagga!"}
-      - {id: L014-c1-16, who: alice, it: "Gotland è una bella isola. Un'isola di pecore!", sv: "Gotland är en vacker ö. En ö full av får!"}   # Edvard's own revision (work file, 23:37)
+      - {id: L014-c1-14, who: alice, it: "Luca, guarda! La bandiera di Gotland.", sv: "Luca, titta! Gotlands flagga.", cl: "Luca, titta! Flaggan av Gotland."}
+      - {id: L014-c1-15, who: luca,  it: "Una pecora… con la bandiera!",        sv: "Ett får… med en flagga!", cl: "Ett får… med flaggan!"}
+      - {id: L014-c1-16, who: alice, it: "Gotland è una bella isola. Un'isola di pecore!", sv: "Gotland är en vacker ö. En ö full av får!", cl: "Gotland är en vacker ö. En ö av får!"}   # Edvard's own revision (work file, 23:37)
       - {id: L014-c1-17, action: {sv: "Luca tar av sig hörlurarna och ögonen lyser av entusiasm.", en: ""}}   # Edvard's edit in the work file, 2026-12-09
     shows_notes: [n-are-sg-who]
 
@@ -59,20 +59,20 @@ chapters:
     et: 110
     lines:
       - {id: L014-c2-01, action: {sv: "Lunch i Studenthuset. Felix lyxar till det med en räksmörgås, som han äter med kniv och gaffel.", en: ""}}   # Edvard's edit
-      - {id: L014-c2-12, who: marta, it: "Mangi il pane con forchetta e coltello?! Che strano.", sv: "Äter du bröd med gaffel och kniv?! Vad konstigt."}   # Edvard's edit; owed: pane, forchetta, coltello
+      - {id: L014-c2-12, who: marta, it: "Mangi il pane con forchetta e coltello?! Che strano.", sv: "Äter du bröd med gaffel och kniv?! Vad konstigt.", cl: "Du-äter brödet med gaffel och kniv?! Vad konstigt."}   # Edvard's edit; owed: pane, forchetta, coltello
       - {id: L014-c2-13, action: {sv: "Marta skakar på huvudet. Marta visar sin mobilskärm för de andra.", en: ""}}   # Edvard's edit (replaces Claude's bridge)
-      - {id: L014-c2-02, who: marta, it: "Guarda! Tra un mese vado a Napoli.", sv: "Titta! Om en månad åker jag till Neapel."}   # Edvard's edit
-      - {id: L014-c2-03, who: felix, it: "E io vado a Berlino per visitare un amico.", sv: "Och jag åker till Berlin för att hälsa på en vän."}   # Edvard's edit
-      - {id: L014-c2-04, who: luca,  it: "Ma… e la Svezia? Io vorrei viaggiare!", sv: "Men… och Sverige då? Jag skulle vilja resa!"}   # teacher: "Ma la Svezia?" sounds like an objection
-      - {id: L014-c2-05, who: alice, it: "Viaggiare? Dove? A Stoccolma?",      sv: "Resa? Vart? Till Stockholm?"}
-      - {id: L014-c2-06, who: luca,  it: "No! A Gotland! Per vedere le pecore!", sv: "Nej! Till Gotland! För att se fåren!"}   # Edvard's edit; teacher: natural (per + infinitive = för att)
-      - {id: L014-c2-07, who: marta, it: "Luca e le pecore… mamma mia!",        sv: "Luca och fåren… herregud!"}
-      - {id: L014-c2-08, who: felix, it: "Va bene. Andiamo a Gotland!",         sv: "Okej. Vi åker till Gotland!"}
-      - {id: L014-c2-09, who: alice, it: "Quando? Tra due settimane?",          sv: "När? Om två veckor?"}
-      - {id: L014-c2-10, who: luca,  it: "Sì! Tra due settimane!",              sv: "Ja! Om två veckor!"}
+      - {id: L014-c2-02, who: marta, it: "Guarda! Tra un mese vado a Napoli.", sv: "Titta! Om en månad åker jag till Neapel.", cl: "Titta! Mellan en månad jag-går till Neapel."}   # Edvard's edit
+      - {id: L014-c2-03, who: felix, it: "E io vado a Berlino per visitare un amico.", sv: "Och jag åker till Berlin för att hälsa på en vän.", cl: "Och jag går till Berlin för att-besöka en vän."}   # Edvard's edit
+      - {id: L014-c2-04, who: luca,  it: "Ma… e la Svezia? Io vorrei viaggiare!", sv: "Men… och Sverige då? Jag skulle vilja resa!", cl: "Men… och Sverige? Jag skulle-vilja resa!"}   # teacher: "Ma la Svezia?" sounds like an objection
+      - {id: L014-c2-05, who: alice, it: "Viaggiare? Dove? A Stoccolma?",      sv: "Resa? Vart? Till Stockholm?", cl: "Resa? Var? Till Stockholm?"}
+      - {id: L014-c2-06, who: luca,  it: "No! A Gotland! Per vedere le pecore!", sv: "Nej! Till Gotland! För att se fåren!", cl: "Nej! Till Gotland! För att-se fåren!"}   # Edvard's edit; teacher: natural (per + infinitive = för att)
+      - {id: L014-c2-07, who: marta, it: "Luca e le pecore… mamma mia!",        sv: "Luca och fåren… herregud!", cl: "Luca och fåren… mamma min!"}
+      - {id: L014-c2-08, who: felix, it: "Va bene. Andiamo a Gotland!",         sv: "Okej. Vi åker till Gotland!", cl: "Går bra. Vi-går till Gotland!"}
+      - {id: L014-c2-09, who: alice, it: "Quando? Tra due settimane?",          sv: "När? Om två veckor?", cl: "När? Mellan två veckor?"}
+      - {id: L014-c2-10, who: luca,  it: "Sì! Tra due settimane!",              sv: "Ja! Om två veckor!", cl: "Ja! Mellan två veckor!"}
       - {id: L014-c2-11, action: {sv: "Samma kväll bokar Alice färjan till Visby: fyra biljetter. Luca skickar bilden på flaggan till sin nonna. Svaret kommer direkt: ett foto av en förlovningsring. Lucas storasyster har förlovat sig!", en: ""}}
       - {id: L014-c2-14, action: {sv: "Samma vecka kommer Alice hem trött efter en tenta. Hon sneglar i brevfacket och ser för ovanlighetens skull ett brev. Hon hör sig själv tänka:", en: ""}}   # Edvard's cliffhanger (2026-12-10); split so Che strano is an Italian line
-      - {id: L014-c2-15, who: alice, it: "Che strano…", sv: "Vad konstigt…"}   # Edvard's cliffhanger
+      - {id: L014-c2-15, who: alice, it: "Che strano…", sv: "Vad konstigt…", cl: "Vad konstigt…"}   # Edvard's cliffhanger
       - {id: L014-c2-16, action: {sv: "Vem kan det vara?", en: ""}}   # Edvard's cliffhanger; who sent the letter: open (L015)
     shows_notes: [n-a-isola]
 

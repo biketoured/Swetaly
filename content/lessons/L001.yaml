@@ -29,20 +29,20 @@ chapters:
     title: {sv: "Ciao!", en: ""}
     et: 90
     lines:
-      - {id: L001-c1-01, who: axel,   it: "Ciao!",                    sv: "Hej!"}
-      - {id: L001-c1-02, who: teresa, it: "…Buongiorno.",             sv: "…God morgon."}
-      - {id: L001-c1-03, who: axel,   it: "Ciao! Come stai?",         sv: "Hej! Hur mår du?"}
+      - {id: L001-c1-01, who: axel,   it: "Ciao!",                    sv: "Hej!", cl: "Hej!"}
+      - {id: L001-c1-02, who: teresa, it: "…Buongiorno.",             sv: "…God morgon.", cl: "…Goddag."}
+      - {id: L001-c1-03, who: axel,   it: "Ciao! Come stai?",         sv: "Hej! Hur mår du?", cl: "Hej! Hur står-du?"}
       - {id: L001-c1-04, action: {sv: "Damen tittar på tågtavlan. Hon svarar inte.", en: ""}}
-      - {id: L001-c1-05, who: axel,   it: "Mi chiamo Axel. E tu?",    sv: "Jag heter Axel. Och du?"}
+      - {id: L001-c1-05, who: axel,   it: "Mi chiamo Axel. E tu?",    sv: "Jag heter Axel. Och du?", cl: "Mig jag-kallar Axel. Och du?"}
       - {id: L001-c1-14, action: {sv: "Damen vänder sig mot honom och säger, långsamt och tydligt:", en: ""}}
-      - {id: L001-c1-06, who: teresa, it: "Buongiorno.",              sv: "God morgon."}
+      - {id: L001-c1-06, who: teresa, it: "Buongiorno.",              sv: "God morgon.", cl: "Goddag."}
       - {id: L001-c1-07, action: {sv: "En ung man kommer springande längs perrongen.", en: ""}}
-      - {id: L001-c1-08, who: luca,   it: "Ciao, nonna!",             sv: "Hej, mormor!"}
+      - {id: L001-c1-08, who: luca,   it: "Ciao, nonna!",             sv: "Hej, mormor!", cl: "Hej, mormor!"}
       - {id: L001-c1-15, action: {sv: "Damen lyser upp.", en: ""}}
-      - {id: L001-c1-09, who: teresa, it: "Ciao, Luca!",              sv: "Hej, Luca!"}
-      - {id: L001-c1-10, who: luca,   it: "Come stai?",               sv: "Hur mår du?"}
-      - {id: L001-c1-11, who: teresa, it: "Bene, grazie! E tu?",      sv: "Bra, tack! Och du?"}
-      - {id: L001-c1-12, who: luca,   it: "Bene, bene!",              sv: "Bra, bra!"}
+      - {id: L001-c1-09, who: teresa, it: "Ciao, Luca!",              sv: "Hej, Luca!", cl: "Hej, Luca!"}
+      - {id: L001-c1-10, who: luca,   it: "Come stai?",               sv: "Hur mår du?", cl: "Hur står-du?"}
+      - {id: L001-c1-11, who: teresa, it: "Bene, grazie! E tu?",      sv: "Bra, tack! Och du?", cl: "Bra, tack! Och du?"}
+      - {id: L001-c1-12, who: luca,   it: "Bene, bene!",              sv: "Bra, bra!", cl: "Bra, bra!"}
       - {id: L001-c1-13, action: {sv: "Axel tittar på dem. Han tänker efter.", en: ""}}
     shows_notes: [n-ciao-register, n-ciao-ni, n-ciao-use ]
 
@@ -50,16 +50,16 @@ chapters:
     title: {sv: "Buongiorno, signora!", en: ""}
     et: 100
     lines:
-      - {id: L001-c2-01, who: axel,   it: "Buongiorno, signora!",             sv: "God morgon!"}
+      - {id: L001-c2-01, who: axel,   it: "Buongiorno, signora!",             sv: "God morgon!", cl: "Goddag, frun!"}
       - {id: L001-c2-02, action: {sv: "Damen ler för första gången.", en: ""}}
-      - {id: L001-c2-03, who: teresa, it: "Buongiorno! Mi chiamo Teresa.",    sv: "God morgon! Jag heter Teresa."}
-      - {id: L001-c2-04, who: axel,   it: "Piacere! Mi chiamo Axel.",         sv: "Trevligt att träffas! Jag heter Axel."}
-      - {id: L001-c2-05, who: teresa, it: "Piacere, Axel.",                   sv: "Trevligt att träffas, Axel."}
-      - {id: L001-c2-06, who: luca,   it: "Ciao, Axel! Mi chiamo Luca. Come stai?", sv: "Hej, Axel! Jag heter Luca. Hur mår du?"}
-      - {id: L001-c2-07, who: axel,   it: "Bene, grazie! E tu?",              sv: "Bra, tack! Och du?"}
-      - {id: L001-c2-08, who: luca,   it: "Bene! Piacere!",                   sv: "Bra! Trevligt att träffas!"}
+      - {id: L001-c2-03, who: teresa, it: "Buongiorno! Mi chiamo Teresa.",    sv: "God morgon! Jag heter Teresa.", cl: "Goddag! Mig jag-kallar Teresa."}
+      - {id: L001-c2-04, who: axel,   it: "Piacere! Mi chiamo Axel.",         sv: "Trevligt att träffas! Jag heter Axel.", cl: "Nöje! Mig jag-kallar Axel."}
+      - {id: L001-c2-05, who: teresa, it: "Piacere, Axel.",                   sv: "Trevligt att träffas, Axel.", cl: "Nöje, Axel."}
+      - {id: L001-c2-06, who: luca,   it: "Ciao, Axel! Mi chiamo Luca. Come stai?", sv: "Hej, Axel! Jag heter Luca. Hur mår du?", cl: "Hej, Axel! Mig jag-kallar Luca. Hur står-du?"}
+      - {id: L001-c2-07, who: axel,   it: "Bene, grazie! E tu?",              sv: "Bra, tack! Och du?", cl: "Bra, tack! Och du?"}
+      - {id: L001-c2-08, who: luca,   it: "Bene! Piacere!",                   sv: "Bra! Trevligt att träffas!", cl: "Bra! Nöje!"}
       - {id: L001-c2-09, action: {sv: "Tåget till Venedig rullar in. Luca pratar i telefon, så Axel lyfter upp Teresas tunga resväska på tåget.", en: ""}}
-      - {id: L001-c2-10, who: teresa, it: "Grazie, Axel! Ciao!",              sv: "Tack, Axel! Hej då!"}
+      - {id: L001-c2-10, who: teresa, it: "Grazie, Axel! Ciao!",              sv: "Tack, Axel! Hej då!", cl: "Tack, Axel! Hej!"}
       - {id: L001-c2-11, action: {sv: "Ciao? Till honom? Axel blir förvirrad. Innan han hinner svara stängs dörrarna.", en: ""}}
       - {id: L001-c2-14, action: {sv: "Genom fönstret ler Teresa och vinkar lätt. Tåget går.", en: ""}}
       - {id: L001-c2-16, action: {sv: "Axel står kvar på perrongen. Då förstår han: hon såg honom inte längre som en främling. Han hjälpte henne, och nu är han en vän.", en: ""}}
