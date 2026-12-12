@@ -35,7 +35,7 @@ blocks:
   - id: n-e-ending
     type: trap
     misleads: [sv]
-    title: {sv: "*-e* är hermafroditisk", en: ""}
+    title: {sv: "*-e* kan vara båda", en: ""}
     sv: "Substantiv som slutar på *-e* kan vara båda könen: *il cane* och *il pane* är maskulina, men *la fame* och *la sete* är feminina. Det syns inte på ordet. Lär dig därför artikeln tillsammans med ordet; i ordlistan står den alltid med."
     en: ""
 

@@ -59,7 +59,7 @@ chapters:
       - {id: L015-c2-02, who: luca,  it: "Ecco! Canederli di Trento!",                sv: "Varsågoda! Canederli från Trento!"}
       - {id: L015-c2-03, who: felix, it: "Ah! Knödel!",                               sv: "Åh! Knödel!"}
       - {id: L015-c2-04, who: alice, it: "È tedesco?",                                sv: "Är det tyskt?"}   # Edvard
-      - {id: L015-c2-05, who: felix, it: "Sì, io sono tedesco!",                      sv: "Ja, jag är tysk!"}   # callback to L012-c1-17
+      - {id: L015-c2-05, who: felix, it: "Sì, io sono tedesco!",                      sv: "Ja, jag är tysk!"}   # callback to L012-c1-03
       - {id: L015-c2-06, action: {sv: "Alla skrattar. Luca förklarar: canederli är knödel på italienska. Hans hörn av Alperna hörde till Österrike-Ungern till slutet av första världskriget. Sedan blev det en del av Italien.", en: ""}}
       - {id: L015-c2-07, who: luca,  it: "Ogni anno festeggiamo: addio, re!",         sv: "Varje år firar vi: farväl, kungen!"}   # Luca: Trento voted 85% for the republic, Naples 79% for the king (Il Post)
       - {id: L015-c2-08, who: alice, it: "E noi, il sei giugno, festeggiamo… un re!", sv: "Och vi, den sjätte juni, firar… en kung!"}   # not "vecchio": Gustav Vasa was about 27 in 1523 (devil's advocate)

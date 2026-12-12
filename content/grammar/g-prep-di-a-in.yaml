@@ -5,7 +5,7 @@ level: A1
 # button would also be right: "a studiare", "a visitare", "a vedere" (per), and "per me/Lei/chi" with no verb (a).
 covers:
   prepositions: [di, a, in, per]
-  skip: [L008-c2-10, L009-c1-18, L009-c2-14, L009-c2-15, L012-c1-09, L014-c2-03, L014-c2-06, L015-c1-02]
+  skip: [L008-c2-10, L009-c1-18, L009-c2-14, L009-c2-15, L012-c1-11, L014-c2-03, L014-c2-06, L015-c1-02]
 title:
   sv: "*Di*, *a*, *in*: varifrån, var och vart"
   en: ""
