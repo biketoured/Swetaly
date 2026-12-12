@@ -84,3 +84,11 @@ test('app content: a note table (p-ci-chi, 2026-12-11) reaches the app with its 
   assert.match(n.table.rows[0][1], /\*cane\*/);
   assert.ok(n.table.caption);
 });
+
+test('app content: a phrase is one tap target, and every line still reads exactly as written (2026-12-12)', () => {
+  const lines = data.lessons.flatMap(l => l.chapters.flatMap(ch => ch.lines)).filter(l => l.parts);
+  for (const l of lines) assert.equal(l.parts.map(p => p.t).join(''), l.it, `${l.id} text changed`);
+  const phrase = lines.flatMap(l => l.parts).find(p => p.t === 'Ci vediamo');
+  assert.ok(phrase?.g, '"Ci vediamo" is one tappable part');
+  assert.ok(!lines.some(l => l.parts.some(p => p.t === 'vediamo' && p.g === phrase.g)), 'vediamo is not tappable on its own with the phrase gloss');
+});

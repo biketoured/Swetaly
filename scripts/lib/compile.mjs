@@ -36,12 +36,13 @@ export function makeCompiler(warnings) {
       return k;
     };
     const tokKey = new Array(toks.length).fill(null);
+    const tokInst = new Array(toks.length).fill(null);   // start token of the multiword match, so a phrase becomes one tap target
     // multiword entries, longest first
     const multi = [...index.multi.entries()].map(([form, ids]) => [form.split(' '), [...ids]]).sort((a, b) => b[0].length - a[0].length);
     for (const [mt, ids] of multi) {
       for (let s = 0; s + mt.length <= toks.length; s++) {
         if (tokKey.slice(s, s + mt.length).some(Boolean)) continue;
-        if (mt.every((t, j) => toks[s + j].n === t)) { const k = keyOf(ids); for (let j = 0; j < mt.length; j++) tokKey[s + j] = k; }
+        if (mt.every((t, j) => toks[s + j].n === t)) { const k = keyOf(ids); for (let j = 0; j < mt.length; j++) { tokKey[s + j] = k; tokInst[s + j] = s; } }
       }
     }
     // single words and world names
@@ -65,7 +66,18 @@ export function makeCompiler(warnings) {
       }
       return k;
     };
-    return parts.map((p, i) => (i % 2 === 1 && partKey.has(i)) ? { t: p, g: finalKey(partKey.get(i), p) } : { t: p }).filter(x => x.t !== '');
+    // the multiword instance of each display part (only when all its tokens belong to the same match)
+    const partInst = new Map();
+    toks.forEach((t, i) => { const prev = partInst.get(t.part); partInst.set(t.part, prev === undefined ? tokInst[i] : (prev === tokInst[i] ? prev : null)); });
+    const out = parts.map((p, i) => (i % 2 === 1 && partKey.has(i)) ? { t: p, g: finalKey(partKey.get(i), p), inst: partInst.get(i) ?? null } : { t: p });
+    // merge "ci" + " " + "vediamo" into one part when both words come from the same phrase match
+    const merged = [];
+    for (let i = 0; i < out.length; i++) {
+      const p = out[i], last = merged[merged.length - 1], nx = out[i + 1];
+      if (!p.g && last?.g && last.inst != null && nx?.g && nx.inst === last.inst && nx.g === last.g) { last.t += p.t + nx.t; i++; continue; }
+      merged.push({ ...p });
+    }
+    return merged.map(p => p.g ? { t: p.t, g: p.g } : { t: p.t }).filter(x => x.t !== '');
   }
 
   // ---------- notes, grammar ----------
