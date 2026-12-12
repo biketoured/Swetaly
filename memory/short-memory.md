@@ -1,6 +1,6 @@
 # Short memory — current state
 
-_Last updated: 2026-12-11_
+_Last updated: 2026-12-12_
 
 ## Where things stand
 - **Renumbered 2026-12-08** (Edvard): a lesson's number is its place in the course; core L, fillers E. Written lessons: L001, L002, L003, L005 (was L004), L006 (was L005), L008 (was L006), L009 (was L007), L011 (was L008, at step 6). Ids in this file use the new numbers. Mapping: docs/renumbering-2026-12-08.md. Checker output identical before/after (ids mapped); tests 21/21.
@@ -40,3 +40,4 @@ _Last updated: 2026-12-11_
 - The reference exam for the A1 claim (CILS recommended).
 - The world-file `open:` questions (needed by about L012).
 - Older items: repo-review approvals R1–R11/Q1–Q5, the remaining panel sections 3–5, Swetaly vs Hippolangus, palette roles, go/stop criteria.
+- **2026-12-12 phone test:** UI round 7d1d3b6 (burst, underline only lesson words, coloured rating buttons). Feedback round: his content edits + title fixes (b06c596), phrase tap targets (44d3fd0); 88 app + 42 tool tests pass; checker 0 block, 58 warn. Open questions listed in todo.md "Edvard's phone-test feedback". Site not rebuilt since fcfd9b3.

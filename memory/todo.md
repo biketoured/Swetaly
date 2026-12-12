@@ -284,3 +284,16 @@ Format: `- [ ] (date added) task — context`. When finished: `- [x] (date added
 - [x] (done 2026-12-11: all six answered, applied in step 5) (2026-12-10) **L015 step 4:** six questions in content/drafts/L015.md §5.
 - [ ] (2026-12-11) **Design page: Edvard tries #/design** (merged cbdaf1e; 84 app tests). Not yet visually checked in a real browser. On the test site from site 65e3232 (built 2026-12-11 22:57, Edvard asked); live once he pushes (the site at https://biketoured.github.io/italianized/ answered 200 with the earlier build 83cdd5e, which he pushed). He sends "Kopiera ändringar" text or layout wishes; Claude makes them permanent in style.css.
 - [ ] (2026-12-11) **L015 step 6:** Edvard reads the refined draft (content/drafts/L015.md, build/pages/L015.html) and gives feedback in §6; then done. Unchecked facts: Swedish "student" from Latin (SAOB); the 1946 Naples/Trento results are from Il Post only.
+
+## Edvard's phone-test feedback (2026-12-12)
+- [x] (2026-12-12) Titles he added fixed (lists → {sv, en}, marks, typos; L012's literal "(REMOVED TWO LINES)" broke the YAML). Commit b06c596.
+- [x] (2026-12-12) Andare note split: n-verb-groups (verb groups) + n-four-irregular (avere/essere/fare/andare), both in L012. b06c596.
+- [x] (2026-12-12) Phrases are one tap target (Ci vediamo, Va bene … 25 phrases). 44d3fd0, test added.
+- [ ] (2026-12-12) **L012: "Anche io!" and "Io sono qui per un anno." removed by Edvard** → 3 new warns (anche 1× in the story, qui 1×; aim ≥2). Ask: restore one line, or accept.
+- [ ] (2026-12-12) **caffellatte → "caffé latte"?** Edvard asked. Italian spelling is *caffè* (grave accent), and *caffellatte* is a standard Italian word (one word). Ask before changing. Occurs: fun-facts.yaml, L009 (3 lines), a1.yaml (w-caffellatte, latte note).
+- [ ] (2026-12-12) **"Word list needs more phases: Nuovo, …"** message cut off. Ask what phases (level names in the Ordlista?).
+- [ ] (2026-12-12) **Tap-to-know in grammar sections:** all Italian marked words should show meaning (tap bar), not only play audio. Decide: tap bar everywhere vs grammar only; build-time gloss of every mark.
+- [ ] (2026-12-12) **Anki: go back to the previous card.** Recommended: undo the last rating (Anki-style; an `undo` event type exists).
+- [ ] (2026-12-12) **CL line under the Italian (todo E5) not built.** Decide the source: authored per line, or assembled from dictionary glosses.
+- [ ] (2026-12-12) **"hermafroditisk"** in the g-gender-def-sg title "*-e* är hermafroditisk" is imprecise (each -e word has one gender). Suggestion only.
+- [ ] (2026-12-12) **Edvard's backup** (Settings → Gör backup nu → share → save in C:\Ego\Hippolangus\.scratch\) for analysing his test.
