@@ -7,7 +7,7 @@ Open items only. Format: `- [ ] (date added) task — context`. When done, delet
 
 ## Waiting for Edvard
 - [ ] (2026-12-11) L015 step 6: feedback on the refined draft (content/drafts/L015.md §6); then done.
-- [ ] (2026-12-12) Push the test site (build a4c8e3f on branch `site`, content 2026-12-12 14:55; command in long memory).
+- [ ] (2026-12-12) Push the test site (build 94070f0 on branch `site`, content 2026-12-12 20:20: palette and the four colour themes; command in long memory). Then on the phone: reload twice or close and reopen the app (the service worker serves the old build once).
 - [ ] (2026-12-12) Edit the CL lines (`cl:` on L001–L015 story lines); check them in the app with "Ordagrant".
 - [ ] (2026-12-11) Try the design page `#/design` on the phone; send "Kopiera ändringar" text or layout wishes. Then Claude makes them permanent in style.css.
 - [ ] (2026-12-11) Mockups: scroll-down lesson (answered questions stay green/red/yellow; peeking up is fine), and the TL/CL/UL layout.
