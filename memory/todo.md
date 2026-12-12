@@ -3,7 +3,7 @@
 Open items only. Format: `- [ ] (date added) task — context`. When done, delete the line (put anything lasting in long-memory.md first). Native and fact checks are in `content/checks-pending.md`.
 
 ## Next (Claude builds)
-- [ ] (2026-12-12) **B4 plans (write, don't build):** accounts/sync and streaks: costs, risks, options. Include a 6-hour cooldown on a completed lesson (failed lessons are now retaken at once and passed on short-term memory) and the data rules in long memory.
+- [ ] (2026-12-12) **B4 streaks plan (write, don't build):** costs, risks (guilt, against the niche), options. The accounts plan is written: proposals/accounts-plan-2026-12-12.md (Edvard answers A1–A5).
 
 ## Waiting for Edvard
 - [ ] (2026-12-11) L015 step 6: feedback on the refined draft (content/drafts/L015.md §6); then done.
