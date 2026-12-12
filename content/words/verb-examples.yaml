@@ -9,6 +9,7 @@
 #   1. The Swedish must name the person ([jag]), because Swedish verbs don't change.
 #   2. Nothing else may change with the person. Avoid adjectives (stanco/stanchi), mio/tuo/suo and mi/ti/si/ci/vi.
 #      Adverbs are fine: sempre, bene, molto never change. The build warns about words it suspects.
+#      The Swedish too: "[jag] är hungrig" would give "vi är hungrig" (should be hungriga). Prefer har/vill/kan + a noun or verb.
 #
 # A mistake here (a missing [verb], an unknown verb) stops the build and names this file.
 # Which verbs have a table: npm run content in app/, or "tables" / "conj" in a1.yaml.
@@ -18,3 +19,7 @@ verb_examples:
     condizionale:
       - it: "[verb] sempre cantare."               # Edvard's own example; native check: "cantare sempre"?
         sv: "[jag] skulle alltid vilja sjunga."
+  w-avere:                                       # the verb id from a1.yaml
+    presente:                                    # a tense the verb has a table for (here: tables.presente)
+      - it: "[verb] un cane."                      # Claude's example: ho un cane, hai un cane … hanno un cane
+        sv: "[jag] har en hund."                    # jag har en hund, du har en hund … de har en hund
