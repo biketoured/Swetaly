@@ -19,7 +19,7 @@ export interface Settings {
   itStyle: 'italic' | 'green' | 'blue';
   /** "Ordagrant": the word-for-word Swedish (CL) under each Italian story line (Edvard, 2026-12-12; E5) */
   showCl: boolean;
-  /** the underline of the lesson's words in the story: blue (default) or the ochre accent (Edvard, 2026-12-12) */
+  /** the underline of the lesson's words in the story: blue (default) or the coral accent (Edvard, 2026-12-12) */
   wordLine: 'blue' | 'accent';
 }
 

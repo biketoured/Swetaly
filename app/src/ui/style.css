@@ -2,10 +2,11 @@
    Font sizes are in rem, so the text-size setting (root font size) scales everything.
    Phone width only: on a computer it is a centred phone-width column (Edvard, 2026-12-07). */
 :root {
-  /* the palette (Edvard, 2026-12-12): a warm beige page, dark green main colour, an ochre accent */
+  /* the palette (Edvard, 2026-12-12): a warm beige page, dark green main colour, a coral accent (green, cream and red: Italy) */
   --bg: #f7efe0; --paper: #fdfaf4; --green: #1e4731; --text: #1d1a15;
   --muted: #716b5f; /* 4.6:1 on the beige page (the old #7A7260 fell to 4.2:1) */
-  --accent: #c5953b; --accent-tint: #f6e6cb; /* fills only, never text: its text shade looks like "almost" */
+  --accent: #e37e6a; /* coral: fills and edges only, never text (2.5:1 on the beige); 0.27 from the green for colour-blind users.
+     No pale accent tint: a pale coral is the same colour as the "wrong" tint */
   /* feedback: colour-blind-safe hues (teal, amber, dark rust), each ≥ 4.5:1; tints at OKLCH lightness 0.93, chroma 0.04 */
   --ok: #157365; --almost: #8d5e00; --wrong: #791a00;
   --ok-bg: #ccf1e9; --almost-bg: #f8e5cb; --wrong-bg: #ffe0d8;
@@ -69,7 +70,7 @@ button:disabled { opacity: .55; cursor: default; }
 .w:focus-visible { outline: 2px solid var(--sky-deep); }
 /* only the lesson's new, side and known words are underlined; the others can still be tapped (Edvard, 2026-12-12) */
 .w.plain { border-bottom: none; }
-/* Settings: the underline in ochre instead of blue (Edvard, 2026-12-12). Paler: 2.4:1 on the beige, blue 4.1:1 */
+/* Settings: the underline in coral instead of blue (Edvard, 2026-12-12). Paler: 2.5:1 on the beige, blue 4.1:1 */
 html[data-wordline="accent"] .w:not(.plain) { border-bottom-color: var(--accent); }
 .previously .who, .previously .it, .previously .action { color: var(--prev); }
 .gm { color: var(--gram); text-decoration: underline 2px var(--gram); text-underline-offset: 3px; }
@@ -152,7 +153,7 @@ html[data-itstyle="blue"] .itw { color: var(--it-blue); } .fb.wrong .label { col
 .reveal .known { width: 100%; margin-top: 0.75rem; border-style: dashed; }
 .dojo .reveal .big { font-size: 2rem; margin-top: 2rem; }
 
-.dessert { background: var(--accent-tint); border-left: 4px solid var(--accent); border-radius: var(--radius); padding: 0.9rem; margin: 0.75rem 0; }
+.dessert { background: var(--paper); border-left: 4px solid var(--accent); border-radius: var(--radius); padding: 0.9rem; margin: 0.75rem 0; }
 .warnbox { background: var(--almost-bg); border-radius: var(--radius); padding: 0.6rem 0.75rem; margin: 0.6rem 0; font-size: 1rem; }
 .infobox { background: var(--sky-pale); border-radius: var(--radius); padding: 0.6rem 0.75rem; margin: 0.6rem 0; font-size: 1rem; }
 .infobox.ok { background: var(--ok-bg); } .infobox.warn { background: var(--almost-bg); }
