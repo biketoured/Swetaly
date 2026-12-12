@@ -1,6 +1,8 @@
 // The dojo (Edvard, 2026-12-09/10): Anki-style recognition review of every due word. Pure Anki layout,
 // no distractions. Five buttons: Igen / Svårt / Bra / Lätt and "Kan redan" (removes the word from the
 // dojo and tags it känt). The backlog counter shows only when switched on in Settings.
+// "Ångra" steps back one card at a time, back to the first card of this visit (Edvard, 2026-12-12);
+// the undone card comes back first so it can be rated again.
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useApp } from './AppContext';
@@ -14,12 +16,24 @@ export function DojoScreen({ onBack }: { onBack: () => void }) {
   const { t } = useTranslation();
   const { content, state, log, now, settings } = useApp();
   const [doneCount, setDoneCount] = useState(0);
-  const [last, setLast] = useState<AppEvent[] | null>(null);
+  const [history, setHistory] = useState<AppEvent[][]>([]);   // this visit's steps, newest last
+  const [front, setFront] = useState<string | null>(null);     // an undone card, shown again first
   const [turn, setTurn] = useState(0);
-  const queue = dojoQueue(content, state, now());
+  const due = dojoQueue(content, state, now());
+  const queue = front && due.includes(front) ? [front, ...due.filter(id => id !== front)] : due;
   const wordId = queue[0];
   const w = wordId ? content.words[wordId] : null;
-  const answered = (evs: AppEvent[]) => { setLast(evs); setDoneCount(n => n + 1); setTurn(x => x + 1); };
+  const answered = (evs: AppEvent[]) => { setHistory(h => [...h, evs]); setFront(null); setDoneCount(n => n + 1); setTurn(x => x + 1); };
+  const undo = async () => {
+    const evs = history.at(-1);
+    if (!evs) return;
+    await log(evs.map(e => ({ type: 'undo' as const, target: e.id })));
+    const back = evs.find(e => e.type === 'answer' || e.type === 'known');
+    setHistory(h => h.slice(0, -1));
+    setFront(back && 'wordId' in back ? back.wordId : null);
+    if (back) setDoneCount(n => Math.max(0, n - 1));
+    setTurn(x => x + 1);
+  };
   const more = moreWords(content, state, now());
   // The highest number of due words that still allows adding: due < 15% of the words with a card.
   const limit = Math.max(0, Math.ceil(CONFIG.moreWords.maxDueShare * more.cards) - 1);
@@ -27,7 +41,8 @@ export function DojoScreen({ onBack }: { onBack: () => void }) {
     const pool = hiddenPool(content, state);
     if (!pool.length || !more.allowed) return;
     const pick = pool[Math.floor(Math.random() * pool.length)];   // fully random (Edvard, 2026-12-10)
-    setLast(await log([{ type: 'add', wordId: pick }]));
+    const evs = await log([{ type: 'add', wordId: pick }]);
+    setHistory(h => [...h, evs]);
     setTurn(x => x + 1);
   };
   return (
@@ -41,10 +56,8 @@ export function DojoScreen({ onBack }: { onBack: () => void }) {
       ) : (
         <div className="card"><p>{doneCount ? t('dojo.finished', { n: doneCount }) : t('dojo.nothingDue')}</p></div>
       )}
-      {last && (
-        <button type="button" className="link" onClick={async () => { await log(last.map(e => ({ type: 'undo' as const, target: e.id }))); setLast(null); setDoneCount(n => Math.max(0, n - 1)); setTurn(x => x + 1); }}>
-          {t('dojo.undo')}
-        </button>
+      {history.length > 0 && (
+        <button type="button" className="link" onClick={() => void undo()}>{t('dojo.undo')}</button>
       )}
       <section className="more" aria-label={t('dojo.moreTitle')}>
         <button type="button" disabled={!more.allowed} onClick={() => void addWord()}>{t('dojo.more')}</button>
