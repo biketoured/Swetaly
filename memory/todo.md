@@ -51,9 +51,7 @@ Open items only. Format: `- [ ] (date added) task — context`. When done, delet
 ## Later
 - [ ] (2026-12-11) **F2 save a word:** tap a word in a story (side words too) and put it in the dojo.
 - [ ] (2026-12-08) **Per-note buttons:** "Jag förstår redan" / "Det här är nyttigt" / "Jag kommer att glömma det". Needs a per-note state in the log.
-- [ ] (2026-12-12) **Results analyser / exercise health report** from `.scratch/analyse-backup.mjs`: per exercise first-try wrong rate, wrong answers, overrides, flags. Ask Edvard before building; worth it before the friends' test.
-- [ ] (2026-12-12) **B3 friends' test:** after a native check; 7 lessons, not 3. Consent text in long memory.
-- [ ] (2026-12-12) Swedish-speaker error patterns → `common_errors`, once real beginners have used the app.
+- [ ] (2026-12-12) **B3 friends' test:** after a native check; 7 lessons, not 3. No typing data is collected or analysed (Edvard, 2026-12-12).
 - [ ] (2026-12-06) Speaking (when built): after a mismatch in L007+, self-rating or retry only? Do speaking results feed FSRS?
 - [ ] (2026-12-10) npm audit: 4 moderate, build tools only (glob/minimatch under vite-plugin-pwa → workbox-build). Re-check when workbox-build moves past glob ^11.
 - [ ] (2026-12-10) Simulated learner over months.

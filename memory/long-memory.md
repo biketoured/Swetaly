@@ -65,8 +65,9 @@ Current facts and rules only, grouped by topic. When a fact changes, rewrite the
 - Never put local paths with the Windows username in repo files.
 
 ## Legal and data (panel advice)
-- Sync, if built, is backup only; Edvard then becomes data controller (privacy notice, DPA with the host, export/delete, breach report within 72 h, EU hosting). Content statistics only opt-in and aggregated (≥ ~10 learners per figure). Never send learner notes (NoteEvent.text) off the phone.
-- Friends' backups are personal data: consent text (verbatim) "Jag skickar min backup frivilligt. Den innehåller mina svar och tider. Edvard använder den bara för att förbättra kursen, delar den inte och raderar den senast [datum]. Jag kan ångra mig när som helst." Keep in `.scratch/`, delete by the date.
+- Sync, if built, is backup only; Edvard then becomes data controller (privacy notice, DPA with the host, export/delete, breach report within 72 h, EU hosting). Content statistics only opt-in and aggregated (≥ ~10 learners per figure) [superseded 2026-12-12: no content statistics, see the next line]. Never send learner notes (NoteEvent.text) off the phone.
+- Friends' backups are personal data: consent text (verbatim) "Jag skickar min backup frivilligt. Den innehåller mina svar och tider. Edvard använder den bara för att förbättra kursen, delar den inte och raderar den senast [datum]. Jag kan ångra mig när som helst." Keep in `.scratch/`, delete by the date. [Superseded 2026-12-12: no backups are collected for analysis.]
+- **No use of typing data (Edvard, 2026-12-12):** drop all ideas on using what learners typed (the answers in the log): no results analyser or exercise health report, no mining of Swedish-speaker error patterns, no content statistics, no friends' backups for analysis. The log stays on the phone for the app itself (FSRS, undo, backup). Asked after the panel (SLA, product, privacy) listed possible uses.
 - **Don't:** show learners accuracy %, graphs or counts of Vet inte/undo; use response times; tune FSRS or Focus/Chill on one learner's log; analytics SDKs or third-party/AI services on the logs.
 - impara-italiano content is CC BY-SA; Lexicommons AGPL + CC BY-SA: ideas only. Tatoeba sentences CC BY with per-sentence credit. Free browser voices only; never redistribute Edge voices.
 - Pricing anchors for later: HSK Nest €10/month, Babbel ≈ €96/year.
