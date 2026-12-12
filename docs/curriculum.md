@@ -1,6 +1,6 @@
 # Curriculum: lessons 1–100 (2026-12-06)
 
-> **Renumbered 2026-12-08** (Edvard): a lesson's number is its place in the course; core lessons are **L**, fillers/extras **E** (E004, E007 … E097). Pattern: L001–L003, then a filler every 3rd slot up to E061 and every 4th up to E097; slot 100 is core. 71 core + 29 fillers. Mapping old → new: `docs/renumbering-2026-12-08.md`. Fillers are written later, and only shown to a learner who has passed the lesson before them (repetition only, all words familiar).
+> **Renumbered 2026-12-08** (Edvard): a lesson's number is its place in the course; core lessons are **L**, fillers/extras **E** (E004, E007 … E097). Pattern: L001–L003, then a filler every 3rd slot up to E061 and every 4th up to E097; slot 100 is core. 71 core + 29 fillers. Mapping old → new: L004→L005, L005→L006, L006→L008, L007→L009, L008→L011. Fillers are written later, and only shown to a learner who has passed the lesson before them (repetition only, all words familiar).
 
 **Source of truth:** `content/curriculum.yaml` (all 100 slots and the 49 grammar points with what each requires). The full table, readable: `npm run pages` → `build/pages/index.html`.
 **Status:** built by Claude from verified research, as Edvard asked ("no approval checkpoint, but check the order against verifiable sources"). He can change anything; the checker re-verifies the order after every edit.

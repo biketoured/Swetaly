@@ -8,7 +8,7 @@ description: Run the Hippolangus lesson-writing loop (idea → Edvard's wishes �
 The process is defined in `docs/lesson-workflow.md`; the curriculum in `docs/curriculum.md` and `content/curriculum.yaml`; the checker rules in `proposals/checker-rules.md` and `scripts/checker-config.mjs`. Read those first in a new session, plus `memory/short-memory.md`.
 
 ## 0. Find where we are
-- **Numbering (2026-12-08):** a lesson's number is its place in the course. Core lessons are `L0NN`, fillers/extras `E0NN` (E004, E007 …); see `docs/renumbering-2026-12-08.md`. Work files before that date name lessons by their new numbers, except in Edvard's quoted words.
+- **Numbering (2026-12-08):** a lesson's number is its place in the course. Core lessons are `L0NN`, fillers/extras `E0NN` (E004, E007 …) (old → new: L004→L005, L005→L006, L006→L008, L007→L009, L008→L011). Work files before that date name lessons by their new numbers, except in Edvard's quoted words.
 - The current lesson is the work file (`content/drafts/L0NN.md` or `E0NN.md`) with the highest number whose status line is not `done`. If there is none, the next lesson is the first **core** slot (`kind: core`) without a file in `content/lessons/`. Fillers (E) are written later, only when Edvard asks for one.
 - Re-read the work file before every step. Edvard edits it between steps; never overwrite his text (§2, §5 "Svar:", §6).
 

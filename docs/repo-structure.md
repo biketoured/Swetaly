@@ -27,8 +27,7 @@ Hippolangus/
 │   ├─ app-build-plan.md   how the app works: engine and grading rules
 │   ├─ content-model.md    the YAML formats
 │   ├─ curriculum.md       the 100-lesson plan; lesson-workflow.md = the lesson loop
-│   ├─ grammar-dojo.md     the grammar dojo
-│   └─ renumbering-2026-12-08.md   old → new lesson numbers (older notes use the old ones)
+│   └─ grammar-dojo.md     the grammar dojo
 ├─ proposals/            panel reviews and proposals; decided ones say so at the top
 ├─ panel/charter.md      how the 21-member panel works
 │
