@@ -717,21 +717,26 @@ words:
         en: ""
 
   # L011 (2026-12-08, Claude's draft from Edvard's sketch; needs native check)
-  - id: w-numeri
-    it: "due … otto (2–8)"
+  - id: w-uno
+    it: "uno"
     pos: num
-    forms: ["due", "tre", "quattro", "cinque", "sei", "sette", "otto"]
-    sv: "två … åtta (*uno* = ett, samma ord som *un*/*una*)"
-    prompt: false
+    forms: ["uno"]
+    sv: "ett (talet 1; samma ord som artikeln *un*/*una*)"
     en: ""
-    # one item for the numbers 2–8 (Edvard, L011: first "1-12 is enough", then "due … otto" in his step-6 edit;
-    # "uno, un, una, un' can all be as the same word"). 9–12 come later.
+    # 1–8 are eight cards, so a sei/sette mix-up is caught (Edvard). "uno" is also a form of the article w-un.
     notes:
       - id: n-numeri
         type: contrast
         misleads: []
         sv: "1 *uno*, 2 *due*, 3 *tre*, 4 *quattro*, 5 *cinque*, 6 *sei*, 7 *sette*, 8 *otto*. *Uno* är samma ord som *un* och *una*. *Sei* betyder också du är: *sei americano*? = är du amerikan? Tänk på uttalet: c före e och i låter som ch i engelskans church: *cinque*, *cento* (inte sento), *cinquanta*."
         en: ""
+  - {id: w-due, it: "due", pos: num, forms: ["due"], sv: "två", en: ""}
+  - {id: w-tre, it: "tre", pos: num, forms: ["tre"], sv: "tre", en: ""}
+  - {id: w-quattro, it: "quattro", pos: num, forms: ["quattro"], sv: "fyra", en: ""}
+  - {id: w-cinque, it: "cinque", pos: num, forms: ["cinque"], sv: "fem", en: ""}
+  - {id: w-sei, it: "sei", pos: num, forms: ["sei"], sv: "sex (betyder också du är: *sei americano?*)", en: ""}
+  - {id: w-sette, it: "sette", pos: num, forms: ["sette"], sv: "sju", en: ""}
+  - {id: w-otto, it: "otto", pos: num, forms: ["otto", "centootto"], sv: "åtta", en: ""}   # centootto counts as otto too (Edvard)
   - {id: w-cento,      it: "cento",      pos: num, forms: ["cento", "centootto"], sv: "hundra (*centootto* = *cento* + *otto* = 108)", en: ""}
   - {id: w-in-tutto,    it: "in tutto",       pos: phrase, forms: ["in tutto"],      sv: "totalt, sammanlagt", en: ""}
   - {id: w-poi,          it: "poi",            pos: adverb, forms: ["poi"],           sv: "sedan, sen (*e poi* = och sedan)", en: ""}

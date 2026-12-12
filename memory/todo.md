@@ -7,7 +7,6 @@ Open items only. Format: `- [ ] (date added) task — context`. When done, delet
 - [ ] (2026-12-12) **F3** — today's grammar marked in the story with colour + underline (colour blindness); colour on the design page.
 - [ ] (2026-12-12) **D3 "Tidigare…"** — three old lines in audio open each lesson, under 20 s, skippable. Settle with Edvard which lines and who picks.
 - [ ] (2026-12-12) **B4 plans (write, don't build):** accounts/sync and streaks: costs, risks, options. Include a 6-hour cooldown on a completed lesson (failed lessons are now retaken at once and passed on short-term memory) and the data rules in long memory.
-- [ ] (2026-12-12) **"Jag sa det" accepted a real error** (L008-e06 dictation "un'americana" for "americano"): consider showing the difference before the override.
 
 ## Waiting for Edvard
 - [ ] (2026-12-11) L015 step 6: feedback on the refined draft (content/drafts/L015.md §6); then done.
@@ -33,8 +32,7 @@ Open items only. Format: `- [ ] (date added) task — context`. When done, delet
 - [ ] (2026-12-12) **Core verbs:** only essere and avere have present tables; add each tree as a lesson teaches it (fare/stare L020, volere/potere L027, andare/venire L032, dovere L041; dire, sapere, dare have no grammar point yet).
 - [ ] (2026-12-12) Reuse *faccio* in a later lesson (L005 "Faccio così?").
 - [ ] (2026-12-10) Verb grid `then:` follow-up sentence: not shown by the app yet (the build warns).
-- [ ] (2026-12-08) Place: the numbers 0 and 9–20 (L011 teaches 1–8); *mi piace / ti piace?* (the system comes in L033); a typed article gap on a feminine *-e* noun when one is taught (*la notte*).
-- [ ] (2026-12-08) Drill the numbers one by one: w-numeri is one item (2–8), so one card hides a sei/sette mix-up. Later: "listen and pick the price".
+- [ ] (2026-12-08) Place: the numbers 0 and 9–20 (L011 teaches 1–8, one card each); "listen and pick the price" later; *mi piace / ti piace?* (the system comes in L033); a typed article gap on a feminine *-e* noun when one is taught (*la notte*).
 - [ ] (2026-12-10) When the first E lesson is written: does it count toward the 7-lesson reuse window? (Claude: no, core only.) Ask Edvard.
 - [ ] (2026-12-09) L017: the students on Gotland. Ideas: "Beee!" (Luca's headphones come unplugged), Felix more Swedish than the Swede, football, a di/a/in item.
 - [ ] (2026-12-06) Open story questions: when Roger's arc starts; how the six stories share slots after L017; which lesson ends Axel's thread; the world files' `open:` lists (Roger's age/job/village, Jacob's US home and relatives, the zio's name).

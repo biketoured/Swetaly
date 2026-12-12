@@ -118,7 +118,7 @@ test('linkLine on the real dictionary: an elided word splits before multiword ma
 
 test('linkLine: a name the lesson lists wins over a dictionary word with the same spelling', () => {
   const c = loadContent(join(here, '..', '..'));
-  assert.ok(linkLine('Ho otto anni.', c.index).find(i => i.text === 'otto').ids.includes('w-numeri'));
+  assert.ok(linkLine('Ho otto anni.', c.index).find(i => i.text === 'otto').ids.includes('w-otto'));
   assert.equal(linkLine('Ho otto anni.', c.index, ['otto']).find(i => i.text === 'otto').name, 'otto');
 });
 

@@ -22,9 +22,9 @@ grammar: []
 specials: []
 pronunciation: []
 
-new_words:     # 7 items (slot max 10): Edvard's numbers (one item: due–otto, his step-6 edit; uno = un), cento, cinquanta,
+new_words:     # 14 items (cap 15): the numbers 1–8 as eight cards, cento, cinquanta,
                # mi scusi; in tutto, poi (his lines); soldi (q1 A: "non ho più soldi"). mi piace / ti piace? removed (Edvard, step 6)
-  [w-numeri, w-cento, w-cinquanta, w-mi-scusi, w-in-tutto, w-poi, w-soldi]
+  [w-uno, w-due, w-tre, w-quattro, w-cinque, w-sei, w-sette, w-otto, w-cento, w-cinquanta, w-mi-scusi, w-in-tutto, w-poi, w-soldi]
 known_words: [w-euro, w-motore, w-riparazione, w-mozzarella, w-salame, w-un, w-mamma, w-mio]   # mamma mia: mamma (L002) + mia (L008)   # cognates (Edvard: "riparazione"; mozzarella)
 side_words: [w-costare, w-ce, w-bottiglia, w-qualche, w-tempo]   # costano; c'è + tempo (his "Non c'è tempo"); bottiglia (L009); qualche (q2)
 names: [Lucia, Julian, Giacomo]   # Julian: the hiker (Edvard, step 6); Giacomo = Jacob in Italian
