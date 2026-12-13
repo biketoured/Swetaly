@@ -6,7 +6,7 @@ import type { AppEvent, AnswerEvent, Rating } from './events';
 import { CONFIG } from './config';
 import { newCard, review, type Card } from './fsrs';
 import { nextDayStart } from './day';
-import { addEvidence, blamedPoints, emptyGrammar, postpone, type GrammarState } from './grammar';
+import { addEvidence, blamedPoints, emptyGrammar, growthShare, postpone, type GrammarState } from './grammar';
 
 export { nextDayStart };
 
@@ -62,7 +62,7 @@ export function replay(events: AppEvent[], content: Content | null = null): Lear
   const words = new Map<string, WordState>();
   const lessons = new Map<string, LessonState>();
   const grammar = new Map<string, GrammarState>();
-  const point = (id: string) => { let g = grammar.get(id); if (!g) { g = emptyGrammar(id, content?.grammar?.[id]?.core ?? false); grammar.set(id, g); } return g; };
+  const point = (id: string) => { let g = grammar.get(id); if (!g) { g = emptyGrammar(id, growthShare(content?.grammar?.[id]?.growth)); grammar.set(id, g); } return g; };
   const exercises = new Map((content?.lessons ?? []).flatMap(l => l.exercises).map(x => [x.id, x]));
   const word = (id: string) => { let w = words.get(id); if (!w) { w = emptyWord(id); words.set(id, w); } return w; };
   const lesson = (id: string) => {

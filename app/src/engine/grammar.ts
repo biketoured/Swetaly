@@ -15,8 +15,8 @@ import { newCard, recall, reviewGrammar, type Card } from './fsrs';
 
 export interface GrammarState {
   pointId: string;
-  /** drills one of the twelve core verbs: a right review strengthens it less (CONFIG.grammar.coreGrowth) */
-  core: boolean;
+  /** share of FSRS's stability growth a passed review keeps: 1 normally, less for core verbs (CONFIG.grammar.growth) */
+  growth: number;
   /** the memory, after the first closed review (null before it) */
   card: Card | null;
   /** answers since the last closed review */
@@ -32,8 +32,11 @@ export interface GrammarState {
   right: number;
 }
 
-export const emptyGrammar = (pointId: string, core = false): GrammarState => ({
-  pointId, core, card: null, pool: { n: 0, right: 0 }, soon: null, notBefore: null, seen: new Map(), total: 0, right: 0,
+/** The growth share of a point's group (content.grammar[id].growth): 0.4 slow, 0.7 medium, 1 otherwise. */
+export const growthShare = (group?: 'slow' | 'medium'): number => (group ? CONFIG.grammar.growth[group] : 1);
+
+export const emptyGrammar = (pointId: string, growth = 1): GrammarState => ({
+  pointId, growth, card: null, pool: { n: 0, right: 0 }, soon: null, notBefore: null, seen: new Map(), total: 0, right: 0,
 });
 
 /** Whether a point is due before the learning day of `now` ends. A point without a closed review is always due. */
@@ -58,7 +61,7 @@ export function addEvidence(g: GrammarState, ts: number, credit: number): void {
     const before = g.card ?? newCard(ts);
     const rating = poolRating(g.pool.n, g.pool.right);
     g.card = reviewGrammar(before, ts, rating);
-    if (g.core) g.card = slowed(before, g.card, ts, rating);
+    if (g.growth < 1) g.card = slowed(before, g.card, ts, rating, g.growth);
     g.pool = { n: 0, right: 0 };
     g.soon = null; g.notBefore = null;
   }
@@ -66,13 +69,13 @@ export function addEvidence(g: GrammarState, ts: number, credit: number): void {
 }
 
 /**
- * The twelve core verbs (Edvard, 2026-12-12: "answering correctly has a weaker strength than usual so it takes
- * more repetition"). A passed review keeps only `coreGrowth` of the stability FSRS would add, and the next
- * interval shrinks by the same share (at least one day). A failed review is untouched.
+ * The core verbs (Edvard, 2026-12-12: "answering correctly has a weaker strength than usual so it takes more
+ * repetition"). A passed review keeps only `share` of the stability FSRS would add (0.4 or 0.7, CONFIG.grammar.growth),
+ * and the next interval shrinks by the same share (at least one day). A failed review is untouched.
  */
-export function slowed(before: Card, after: Card, ts: number, rating: Rating): Card {
+export function slowed(before: Card, after: Card, ts: number, rating: Rating, share: number): Card {
   if (rating === 1 || after.stability <= before.stability) return after;
-  const stability = before.stability + (after.stability - before.stability) * CONFIG.grammar.coreGrowth;
+  const stability = before.stability + (after.stability - before.stability) * share;
   const days = Math.max(1, Math.round(after.scheduled_days * stability / after.stability));
   return { ...after, stability, scheduled_days: days, due: new Date(ts + days * 864e5) };
 }

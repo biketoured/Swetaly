@@ -5,7 +5,7 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { build, TENSES } from '../build-app-content.mjs';
 import { loadContent, normalise } from '../lib/content.mjs';
-import { resolveCovers, verbExamples } from '../lib/drills.mjs';
+import { resolveCovers, verbExamples, growthOf, VERB_GROWTH } from '../lib/drills.mjs';
 import yaml from 'js-yaml';
 
 const { data } = build();
@@ -126,4 +126,16 @@ test('every verb + tense the dojo drills for a taught verb is listed for an exam
   const { wanted } = build();
   assert.ok(wanted.some(w => w.wordId === 'w-avere' && w.tense === 'presente'));
   for (const w of wanted) assert.ok(data.words[w.wordId]?.tables?.[w.tense], `${w.wordId} ${w.tense} has a table`);
+});
+
+test('growth groups (2026-12-13): essere and avere points are slow, a point takes its slowest verb, regular verbs grow normally', () => {
+  assert.equal(data.grammar['g-essere-sg'].growth, 'slow');
+  assert.equal(data.grammar['g-avere-sg'].growth, 'slow');
+  assert.equal(data.grammar['g-are-sg'].growth, undefined);
+  const words = { a: { it: 'stare' }, b: { it: 'fare' }, c: { it: 'parlare' }, d: { it: 'sapere' } };
+  assert.equal(growthOf(['a', 'b'], words), 'slow');
+  assert.equal(growthOf(['a', 'c'], words), 'medium');
+  assert.equal(growthOf(['d'], words), 'medium');
+  assert.equal(growthOf(['c'], words), undefined);
+  assert.equal(Object.keys(VERB_GROWTH).length, 12);
 });

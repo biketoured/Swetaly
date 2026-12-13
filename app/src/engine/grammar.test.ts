@@ -3,7 +3,7 @@
 import type { Content, Drill, Exercise, Lesson, Word } from '../content/types';
 import type { AppEvent, NewEvent } from './events';
 import { nextDayStart, replay } from './state';
-import { addEvidence, emptyGrammar, drillFor, duePoints, isDue, lessonDrills, openDrills, poolRating } from './grammar';
+import { addEvidence, emptyGrammar, growthShare, drillFor, duePoints, isDue, lessonDrills, openDrills, poolRating } from './grammar';
 import { lockedQueue, nextAhead } from './queues';
 import { lessonMix } from './queues';
 import { exerciseEvents } from './grade';
@@ -170,10 +170,10 @@ test('fair grading: a wrong form of the right word is not a forgotten word; a lu
   expect(run('ok', 'parlo', false)).toMatchObject([{ rating: 3 }]);
 });
 
-test('core verbs (2026-12-12): the same right answers make a core point grow less and come back sooner; a miss is the same', () => {
+test('core verbs (2026-12-13: slow 0.4, medium 0.7): the same right answers make a slower point grow less and come back sooner; a miss is the same', () => {
   const t0 = Date.UTC(2026, 11, 1, 10);
-  const run = (core: boolean, credit: number) => {
-    const pt = emptyGrammar('g-x', core);
+  const run = (growth: number, credit: number) => {
+    const pt = emptyGrammar('g-x', growth);
     let ts = t0;
     const days: number[] = [];
     for (let r = 0; r < 4; r++) {                       // each review on the day the point falls due
@@ -183,11 +183,13 @@ test('core verbs (2026-12-12): the same right answers make a core point grow les
     }
     return Object.assign(pt.card!, { days });
   };
-  const core = run(true, 1), plain = run(false, 1);
-  // measured 2026-12-12 with coreGrowth 0.5: core 1, 4, 11, 28 days; other points 2, 11, 46, 163
-  expect(core.stability).toBeLessThan(plain.stability);
-  expect(core.due.getTime()).toBeLessThan(plain.due.getTime());
+  const core = run(growthShare('slow'), 1), medium = run(growthShare('medium'), 1), plain = run(growthShare(), 1);
+  // measured 2026-12-13, four right reviews each on its due day: slow 1, 3, 8, 18 days; medium 1, 5, 18, 55; normal 2, 11, 46, 163
+  expect(core.stability).toBeLessThan(medium.stability);
+  expect(medium.stability).toBeLessThan(plain.stability);
+  expect(core.due.getTime()).toBeLessThan(medium.due.getTime());
+  expect(medium.due.getTime()).toBeLessThan(plain.due.getTime());
   expect(core.scheduled_days).toBeGreaterThanOrEqual(1);
-  const coreMiss = run(true, 0), plainMiss = run(false, 0);
+  const coreMiss = run(growthShare('slow'), 0), plainMiss = run(1, 0);
   expect(coreMiss.stability).toBe(plainMiss.stability);
 });

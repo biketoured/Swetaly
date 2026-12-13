@@ -180,11 +180,27 @@ export function verbExamples(docs, content, words, tenses, warn) {
 }
 
 /**
- * The twelve core verbs (Edvard, 2026-12-12): the most frequent irregular verbs, from quickitalian.eu's
- * "Italian Irregular Verbs" (ordered by corpus frequency). A point that drills one of them is `core`: in the
- * grammar dojo a right review strengthens it less, so it takes more repetition (app CONFIG.grammar.coreGrowth).
+ * The twelve core verbs (Edvard, 2026-12-12: the most frequent irregular verbs, from quickitalian.eu's "Italian
+ * Irregular Verbs", ordered by corpus frequency) grow slower in the grammar dojo: a right review strengthens the point
+ * less, so it takes more repetition. Two groups (Edvard, 2026-12-13; the choice is Claude's); the factors are in
+ * the app, CONFIG.grammar.growth (slow 0.4, medium 0.7); every other verb grows normally (1.0).
+ *   slow:   4–6 of 6 present forms can't be guessed from the infinitive, and they are everywhere
+ *           (auxiliaries and modals): sono/è/siamo, ho/hanno, faccio/fanno, vado/vanno, posso/può, voglio/vuoi, devo/dobbiamo.
+ *   medium: irregular, but by one pattern learned once: so/sai/sa/sanno like ho/hai/ha/hanno; sto/stai/sta and
+ *           do/dai/dà are short -are forms; dire keeps dic- (dico, diciamo); vengo/vieni/viene.
+ * A point drilling several verbs takes its slowest one (g-fare-stare is slow because of fare).
  */
-export const CORE_VERBS = ['essere', 'avere', 'fare', 'dire', 'potere', 'volere', 'dovere', 'sapere', 'andare', 'stare', 'venire', 'dare'];
+export const VERB_GROWTH = {
+  essere: 'slow', avere: 'slow', fare: 'slow', andare: 'slow', potere: 'slow', volere: 'slow', dovere: 'slow',
+  venire: 'medium', sapere: 'medium', dire: 'medium', stare: 'medium', dare: 'medium',
+};
+export const CORE_VERBS = Object.keys(VERB_GROWTH);
+
+/** The growth group of a verb point: its slowest verb ('slow' before 'medium'), or undefined for normal growth. */
+export function growthOf(verbIds, words) {
+  const groups = [...verbIds].map(v => VERB_GROWTH[words[v]?.it]);
+  return groups.includes('slow') ? 'slow' : groups.includes('medium') ? 'medium' : undefined;
+}
 
 /** The grammar data of content.json: the points, the drills, and which point a note belongs to. */
 export function buildGrammar(content, words, tenses, warn) {
@@ -198,8 +214,8 @@ export function buildGrammar(content, words, tenses, warn) {
   for (const g of content.grammar.values()) {
     const cov = resolveCovers(g, content, words, tenses);
     if (!taughtIn.has(g.id)) continue;                       // not in any lesson yet
-    const core = cov?.kind === 'verb' && [...cov.verbs].some(v => CORE_VERBS.includes(words[v]?.it));
-    points[g.id] = { id: g.id, title: (g.title?.sv ?? g.title ?? g.id), taughtIn: taughtIn.get(g.id), drill: cov?.kind ?? null, core };
+    const growth = cov?.kind === 'verb' ? growthOf(cov.verbs, words) : undefined;
+    points[g.id] = { id: g.id, title: (g.title?.sv ?? g.title ?? g.id), taughtIn: taughtIn.get(g.id), drill: cov?.kind ?? null, ...(growth && { growth }) };
     if (cov) covers.set(g.id, cov);
   }
   for (const [id, cov] of covers) {
