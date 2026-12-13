@@ -1,7 +1,7 @@
 # Panel proposals — final list for Edvard's approval (2026-12-05)
 
 The panel had nine members: DEV, PM, MKT, RET and five personas (Karin, Jonas, Amira, Elias, Bengt).
-- Round 1 produced the proposals: `panel-round1-merged.md`.
+- Round 1 produced the proposals (`panel-round1-merged.md`, deleted 2026-12-13; in git history).
 - Round 2 was a vote by all nine.
 - Votes are shown as **+ / 0 / −** out of 9.
 
