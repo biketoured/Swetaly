@@ -5,6 +5,9 @@ Open items only. Format: `- [ ] (date added) task — context`. When done, delet
 ## Next (Claude builds)
 - [ ] (2026-12-12) **B4 streaks plan (write, don't build):** costs, risks (guilt, against the niche), options. The accounts plan is parked until an official launch: proposals/accounts-plan-2026-12-12.md.
 
+- [ ] (2026-12-13) **Home-screen notice (Edvard decided):** after L001 is done, a slide-down notice "Har du sparat webbsidan på hemskärmen så sparas dina framsteg" for five seconds, on Android and iOS. Why: iPhone Safari deletes site data after ~7 days without a visit unless the app is on the home screen; installing also helps Android keep the data. Open before building: hide it when already installed (standalone mode)? Five seconds vs. until tapped? A "Så gör du" / Android "Installera" button? Text wording?
+- [ ] (2026-12-13) **Quiet backup reminder:** one line on the lesson-done screen when the last backup is older than ~14 days, with a "Spara backup" button; no guilt tone. Covers lost or replaced phones.
+
 ## Waiting for Edvard
 - [ ] (2026-12-12) Push the test site (build 9a9bcbe on branch `site`, content 2026-12-12 21:46: Venezia with a light-blue page; command in long memory). On the phone: tap "Uppdatera nu" between lessons, or reload.
 - [ ] (2026-12-11) L015 step 6: feedback on the refined draft (content/drafts/L015.md §6); then done.
