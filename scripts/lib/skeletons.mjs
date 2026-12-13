@@ -1,6 +1,7 @@
 // Empty example-sentence blocks in content/words/verb-examples.yaml (Edvard, 2026-12-13): when a lesson teaches a
 // grammar point that drills a verb, the content build adds six empty rows for each taught verb and tense the dojo
-// drills, and tops a shorter list up to six. Edvard fills them in by hand; empty rows are skipped by the build.
+// drills that has no block yet. Edvard fills them in by hand and decides how many to keep (2026-12-13: a block that
+// exists is never topped up, so rows he deletes stay deleted). Empty rows are skipped by the build.
 // - Text insertion only: existing lines, comments and sentences are never rewritten or moved.
 // - Before writing, the new text is parsed again and every existing row must be unchanged; otherwise nothing is
 //   written and the build warns (so a hand-formatted file can never be damaged).
@@ -45,18 +46,13 @@ export function addSkeletons(text, wanted, n = SKELETON_ROWS) {
       added.push(`${wordId} ${tense} (${n})`);
       continue;
     }
-    const tEnd = blockEnd(lines, t, 4);
-    const rows = lines.slice(t + 1, tEnd).filter(l => /^ {6}- /.test(l)).length;
-    if (rows < n) {
-      lines.splice(tEnd, 0, ...Array(n - rows).fill(ROW).flat());
-      added.push(`${wordId} ${tense} (${n - rows})`);
-    }
+    // the block exists: Edvard decides its length (never topped up)
   }
   return { text: lines.join('\n') + '\n', added };
 }
 
-/** True when every row of the old file is still there, unchanged, and each wanted block has at least n rows. */
-export function skeletonsSafe(oldText, newText, wanted, n = SKELETON_ROWS) {
+/** True when every row of the old file is still there, unchanged, and each wanted block exists. */
+export function skeletonsSafe(oldText, newText, wanted) {
   let before, after;
   try { before = yaml.load(oldText)?.verb_examples ?? {}; after = yaml.load(newText)?.verb_examples ?? {}; } catch { return false; }
   for (const [id, byTense] of Object.entries(before)) for (const [tense, rows] of Object.entries(byTense ?? {})) {
@@ -64,7 +60,7 @@ export function skeletonsSafe(oldText, newText, wanted, n = SKELETON_ROWS) {
     if (!isDeepStrictEqual(now.slice(0, old.length), old)) return false;
     if (!now.slice(old.length).every(r => r && r.it === '' && r.sv === '')) return false;
   }
-  return wanted.every(({ wordId, tense }) => (after?.[wordId]?.[tense]?.length ?? 0) >= n);
+  return wanted.every(({ wordId, tense }) => after?.[wordId] && tense in after[wordId]);
 }
 
 /** Adds the missing blocks to the file. Returns the list added, or throws an Error with the reason nothing was written. */

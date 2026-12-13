@@ -85,7 +85,7 @@ test('example sentences: one sentence becomes six; mistakes stop the build; risk
 // ---------- empty example blocks (lib/skeletons.mjs) ----------
 import { addSkeletons, skeletonsSafe } from '../lib/skeletons.mjs';
 
-test('skeletons: a new verb, a new tense and a short list get empty rows; comments and sentences stay; a second run adds nothing', () => {
+test('skeletons: a new verb and a new tense get six empty rows; an existing list is never topped up; comments and sentences stay', () => {
   const old = [
     '# header comment',
     'verb_examples:',
@@ -101,12 +101,11 @@ test('skeletons: a new verb, a new tense and a short list get empty rows; commen
   ].join('\n');
   const wanted = [{ wordId: 'w-avere', tense: 'presente' }, { wordId: 'w-volere', tense: 'presente' }, { wordId: 'w-fare', tense: 'presente' }];
   const { text, added } = addSkeletons(old, wanted);
-  assert.deepEqual(added, ['w-avere presente (5)', 'w-volere presente (6)', 'w-fare presente (6)']);
+  assert.deepEqual(added, ['w-volere presente (6)', 'w-fare presente (6)']);
   assert.ok(text.startsWith('# header comment\nverb_examples:\n  w-avere:                 # a comment\n    presente:\n      - it: "[verb] un cane."'));
   assert.ok(skeletonsSafe(old, text, wanted));
   const doc = yaml.load(text).verb_examples;
-  assert.equal(doc['w-avere'].presente.length, 6);
-  assert.deepEqual(doc['w-avere'].presente[1], { it: '', sv: '' });
+  assert.deepEqual(doc['w-avere'].presente, [{ it: '[verb] un cane.', sv: '[jag] har en hund.' }]);
   assert.deepEqual(doc['w-volere'].condizionale, [{ it: '[verb] ballare.', sv: '[jag] skulle vilja dansa.' }]);
   assert.equal(doc['w-volere'].presente.length, 6);
   assert.equal(doc['w-fare'].presente.length, 6);
