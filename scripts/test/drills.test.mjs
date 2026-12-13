@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { build, TENSES } from '../build-app-content.mjs';
 import { loadContent, normalise } from '../lib/content.mjs';
 import { resolveCovers, verbExamples } from '../lib/drills.mjs';
+import yaml from 'js-yaml';
 
 const { data } = build();
 const content = loadContent(resolve(dirname(fileURLToPath(import.meta.url)), '..', '..'));
@@ -79,4 +80,50 @@ test('example sentences: one sentence becomes six; mistakes stop the build; risk
   assert.throws(() => run([{ it: '[verb].', sv: '[jag].' }], 'w-parlare', 'futuro'), /no futuro table/);
   assert.match(run([{ it: '[verb] con mio fratello.', sv: '[jag] pratar.' }]).warnings[0], /"mio" may change/);
   assert.match(run([{ it: '[verb] italiano.', sv: '[jag] pratar.' }]).warnings[0], /adjective "italiano"/);
+});
+
+// ---------- empty example blocks (lib/skeletons.mjs) ----------
+import { addSkeletons, skeletonsSafe } from '../lib/skeletons.mjs';
+
+test('skeletons: a new verb, a new tense and a short list get empty rows; comments and sentences stay; a second run adds nothing', () => {
+  const old = [
+    '# header comment',
+    'verb_examples:',
+    '  w-avere:                 # a comment',
+    '    presente:',
+    '      - it: "[verb] un cane."',
+    '        sv: "[jag] har en hund."',
+    '  w-volere:',
+    '    condizionale:',
+    '      - it: "[verb] ballare."',
+    '        sv: "[jag] skulle vilja dansa."',
+    '',
+  ].join('\n');
+  const wanted = [{ wordId: 'w-avere', tense: 'presente' }, { wordId: 'w-volere', tense: 'presente' }, { wordId: 'w-fare', tense: 'presente' }];
+  const { text, added } = addSkeletons(old, wanted);
+  assert.deepEqual(added, ['w-avere presente (5)', 'w-volere presente (6)', 'w-fare presente (6)']);
+  assert.ok(text.startsWith('# header comment\nverb_examples:\n  w-avere:                 # a comment\n    presente:\n      - it: "[verb] un cane."'));
+  assert.ok(skeletonsSafe(old, text, wanted));
+  const doc = yaml.load(text).verb_examples;
+  assert.equal(doc['w-avere'].presente.length, 6);
+  assert.deepEqual(doc['w-avere'].presente[1], { it: '', sv: '' });
+  assert.deepEqual(doc['w-volere'].condizionale, [{ it: '[verb] ballare.', sv: '[jag] skulle vilja dansa.' }]);
+  assert.equal(doc['w-volere'].presente.length, 6);
+  assert.equal(doc['w-fare'].presente.length, 6);
+  assert.deepEqual(addSkeletons(text, wanted).added, []);
+});
+
+test('skeletons: a change to an existing sentence is caught, so nothing is written', () => {
+  const old = 'verb_examples:\n  w-avere:\n    presente:\n      - it: "[verb] un cane."\n        sv: "[jag] har en hund."\n';
+  const wanted = [{ wordId: 'w-avere', tense: 'presente' }];
+  const { text } = addSkeletons(old, wanted);
+  assert.ok(skeletonsSafe(old, text, wanted));
+  assert.equal(skeletonsSafe(old, text.replace('un cane', 'due cani'), wanted), false);
+  assert.equal(skeletonsSafe(old, text.replace('presente:', 'presente: [oops'), wanted), false);
+});
+
+test('every verb + tense the dojo drills for a taught verb is listed for an example block', () => {
+  const { wanted } = build();
+  assert.ok(wanted.some(w => w.wordId === 'w-avere' && w.tense === 'presente'));
+  for (const w of wanted) assert.ok(data.words[w.wordId]?.tables?.[w.tense], `${w.wordId} ${w.tense} has a table`);
 });

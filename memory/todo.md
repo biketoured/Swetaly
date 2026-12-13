@@ -15,7 +15,7 @@ Open items only. Format: `- [ ] (date added) task — context`. When done, delet
 - [ ] (2026-12-11) Try the design page `#/design` on the phone; send "Kopiera ändringar" text or layout wishes. Then Claude makes them permanent in style.css.
 - [ ] (2026-12-11) Mockups: scroll-down lesson (answered questions stay green/red/yellow; peeking up is fine), and the TL/CL/UL layout.
 - [ ] (2026-12-11) L015 letter as an image of his handwriting, plus a "Vanlig text" button with audio.
-- [ ] (2026-12-11) Verb example sentences in content/words/verb-examples.yaml (six per verb and tense).
+- [ ] (2026-12-11) Verb example sentences in content/words/verb-examples.yaml: fill the empty rows (2026-12-13: essere and eight -are verbs empty; avere and volere 5 of 6). The build adds rows for new verbs by itself.
 - [ ] (2026-12-10) Verb tables for irregular verbs from his grammar book (verb-grid `tables`).
 - [ ] (2026-12-12) B2: the 30-minute Duolingo check (does its Swedish → Italian course ever mention Swedish?).
 - [ ] (2026-12-08) Rewrite notes in his style for L001, L002, L005–L009? (L003 is the model.) Ask.

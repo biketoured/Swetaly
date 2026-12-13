@@ -221,7 +221,13 @@ export function buildGrammar(content, words, tenses, warn) {
     }
     if (!drilled) warn(`${wordId}: its ${tense} example sentences show in the verb tree, but no grammar point in a lesson drills them yet`);
   }
-  return { points, drills: drills.filter(d => d.lesson), noteGrammar, examples };
+  // the verb + tense pairs the dojo drills for verbs a lesson has taught: each gets an example block (lib/skeletons.mjs)
+  const wanted = new Map();
+  for (const cov of covers.values()) if (cov.kind === 'verb') for (const v of cov.verbs) {
+    if (words[v]?.taughtIn) wanted.set(`${v} ${cov.tense}`, { wordId: v, tense: cov.tense, lesson: words[v].taughtIn });
+  }
+  const wantedList = [...wanted.values()].sort((a, b) => a.lesson.localeCompare(b.lesson) || a.wordId.localeCompare(b.wordId));
+  return { points, drills: drills.filter(d => d.lesson), noteGrammar, examples, wanted: wantedList };
 }
 
 /** The grammar points an exercise tests: those of its notes, plus an optional `grammar:` in the lesson file. */

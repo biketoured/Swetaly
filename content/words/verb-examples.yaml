@@ -3,7 +3,11 @@
 # How to write one: one sentence, used in all six persons. The build makes the other five.
 #   it: "[verb] sempre cantare."               [verb] = where the verb form goes (exactly once)
 #   sv: "[jag] skulle alltid vilja sjunga."    [jag]  = the person, becomes jag/du/hon/vi/ni/de (exactly once)
-# Six sentences per verb and tense is the goal. Add a block by copying one; leave out verbs you haven't got to.
+# Six sentences per verb and tense is the goal. Write inside the quotes; a row left empty ("") is skipped.
+# The content build adds six empty rows by itself whenever a lesson teaches a verb that a grammar point drills
+# (and tops a shorter list up to six). It only adds lines; it never changes what you wrote.
+# All sentences for one tense go in ONE list under one key: writing "presente:" twice under a verb is an error.
+# Unseen words are fine here (Edvard, 2026-12-13): the Swedish shows the meaning.
 #
 # Two rules:
 #   1. The Swedish must name the person ([jag]), because Swedish verbs don't change.
@@ -17,9 +21,155 @@
 verb_examples:
   w-volere:
     condizionale:
-      - it: "[verb] sempre cantare."               # Edvard's own example; native check: "cantare sempre"?
+      - it: "[verb] sempre cantare."
         sv: "[jag] skulle alltid vilja sjunga."
-  w-avere:                                       # the verb id from a1.yaml
-    presente:                                    # a tense the verb has a table for (here: tables.presente)
-      - it: "[verb] un cane."                      # Claude's example: ho un cane, hai un cane … hanno un cane
-        sv: "[jag] har en hund."                    # jag har en hund, du har en hund … de har en hund
+      - it: "Che cosa [verb]?"
+        sv: "Vad skulle [jag] vilja ha?"
+      - it: "Non [verb] andare."
+        sv: "[jag] skulle inte vilja gå."
+      - it: "[verb] andare in montagna."
+        sv: "[jag] skulle vilja åka till fjällen."
+      - it: "[verb] ballare tutto il giorno."
+        sv: "[jag] skulle vilja dansa hela dagen."
+      - it: ""
+        sv: ""
+  w-avere:
+    presente:
+      - it: "[verb] un cane."
+        sv: "[jag] har en hund."
+      - it: "Non [verb] più soldi."
+        sv: "[jag] har inga pengar längre."
+      - it: "L'[verb] avuto."
+        sv: "[jag] har haft den."
+      - it: "[verb] provato a chiamare."
+        sv: "[jag] har försökt ringa."
+      - it: "[verb] ragione."
+        sv: "[jag] har rätt."
+      - it: ""
+        sv: ""
+  w-essere:
+    presente:
+      - it: "[verb] qui per la festa"
+        sv: "[jag"
+      - it: ""
+        sv: ""
+      - it: ""
+        sv: ""
+      - it: ""
+        sv: ""
+      - it: ""
+        sv: ""
+      - it: ""
+        sv: ""
+  w-abitare:
+    presente:
+      - it: ""
+        sv: ""
+      - it: ""
+        sv: ""
+      - it: ""
+        sv: ""
+      - it: ""
+        sv: ""
+      - it: ""
+        sv: ""
+      - it: ""
+        sv: ""
+  w-guardare:
+    presente:
+      - it: ""
+        sv: ""
+      - it: ""
+        sv: ""
+      - it: ""
+        sv: ""
+      - it: ""
+        sv: ""
+      - it: ""
+        sv: ""
+      - it: ""
+        sv: ""
+  w-mangiare:
+    presente:
+      - it: ""
+        sv: ""
+      - it: ""
+        sv: ""
+      - it: ""
+        sv: ""
+      - it: ""
+        sv: ""
+      - it: ""
+        sv: ""
+      - it: ""
+        sv: ""
+  w-parlare:
+    presente:
+      - it: ""
+        sv: ""
+      - it: ""
+        sv: ""
+      - it: ""
+        sv: ""
+      - it: ""
+        sv: ""
+      - it: ""
+        sv: ""
+      - it: ""
+        sv: ""
+  w-studiare:
+    presente:
+      - it: ""
+        sv: ""
+      - it: ""
+        sv: ""
+      - it: ""
+        sv: ""
+      - it: ""
+        sv: ""
+      - it: ""
+        sv: ""
+      - it: ""
+        sv: ""
+  w-viaggiare:
+    presente:
+      - it: ""
+        sv: ""
+      - it: ""
+        sv: ""
+      - it: ""
+        sv: ""
+      - it: ""
+        sv: ""
+      - it: ""
+        sv: ""
+      - it: ""
+        sv: ""
+  w-amare:
+    presente:
+      - it: ""
+        sv: ""
+      - it: ""
+        sv: ""
+      - it: ""
+        sv: ""
+      - it: ""
+        sv: ""
+      - it: ""
+        sv: ""
+      - it: ""
+        sv: ""
+  w-festeggiare:
+    presente:
+      - it: ""
+        sv: ""
+      - it: ""
+        sv: ""
+      - it: ""
+        sv: ""
+      - it: ""
+        sv: ""
+      - it: ""
+        sv: ""
+      - it: ""
+        sv: ""

@@ -19,7 +19,9 @@ verb_examples:
       - it: "[verb] sempre cantare."
         sv: "[jag] skulle alltid vilja sjunga."
 ```
-Two rules: the Swedish names the person (`[jag]`), and no other word may change with the person. Adjectives (*stanco/stanchi*) and *mio, tuo, mi, ti* change. Adverbs (*sempre, bene*) never do.
+Two rules: the Swedish names the person (`[jag]`), and no other word may change with the person, in either language. Adjectives (*stanco/stanchi*, Swedish *hungrig/hungriga*) and *mio, tuo, mi, ti* change. Adverbs (*sempre, bene*) never do. Unseen words are fine (Edvard): the Swedish gives the meaning.
+
+The content build adds the empty rows itself (`scripts/lib/skeletons.mjs`): for every verb and tense a grammar point drills, once a lesson has taught the verb, six rows with `it: ""` / `sv: ""`, and it tops a shorter list up to six. It only inserts lines; it checks that every existing sentence is unchanged before writing, otherwise it warns and leaves the file alone. Empty rows are skipped.
 
 The sentences show under the verb tree at once. They become dojo questions when a grammar point in a lesson covers that verb and tense, and the lesson where the verb is taught is passed.
 

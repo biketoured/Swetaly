@@ -47,7 +47,7 @@ Hippolangus/
 │   ├─ check-content.mjs     the checker (rules in lib/rules.mjs, numbers in checker-config.mjs)
 │   ├─ build-pages.mjs       review pages → build/pages/ ; serve-pages.mjs serves them
 │   ├─ build-app-content.mjs YAML → app/public/content.json (a broken file stops the build, old content stays)
-│   ├─ lib/                  content.mjs (load), compile.mjs, drills.mjs, prompts.mjs, roles.mjs, rules.mjs
+│   ├─ lib/                  content.mjs (load), compile.mjs, drills.mjs, skeletons.mjs (empty verb-example rows), prompts.mjs, roles.mjs, rules.mjs
 │   └─ test/                 node --test; fixtures/ holds a tiny fake course
 │
 ├─ app/                  the phone app: React + Vite + TypeScript PWA (app/README.md: install, run, test)
