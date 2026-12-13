@@ -18,8 +18,7 @@ Open items only. Format: `- [ ] (date added) task — context`. When done, delet
 - [ ] (2026-12-10) Verb tables for irregular verbs from his grammar book (verb-grid `tables`).
 - [ ] (2026-12-12) B2: the 30-minute Duolingo check (does its Swedish → Italian course ever mention Swedish?).
 - [ ] (2026-12-08) Rewrite notes in his style for L001, L002, L005–L009? (L003 is the model.) Ask.
-- [ ] (2026-12-08) Procedure questions D5–D9 in proposals/procedure-decisions-2026-12-08.md are unanswered (slot-swap protocol, checker tuning, automation, time logging, grade codes). Ask whether they still matter.
-- [ ] (2026-12-05) Decide: app name; reference exam for the A1 claim (CILS recommended); v1 success criteria (e.g. used 5+ days a week for 6 weeks); verb-trio adaptation rules; the remaining sections 3–5 of proposals/panel-final-for-approval.md.
+- [ ] (2026-12-05) Decide: app name; reference exam for the A1 claim (CILS recommended); verb-trio adaptation rules; N1 (who checks the Italian) and §3 (Claude: later/v2 for all) of proposals/panel-final-for-approval.md. (v1 success criterion decided 2026-12-13, in long memory; D5–D9 parked.)
 - [ ] (2026-12-05) When convenient: try impara-italiano as a benchmark; Frantastique screenshots; cultural excerpts and quotes he likes, with sources.
 
 ## Content and stories

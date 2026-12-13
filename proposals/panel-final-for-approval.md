@@ -1,5 +1,7 @@
 # Panel proposals — final list for Edvard's approval (2026-12-05)
 
+> **Status 2026-12-13:** N3 decided (Edvard): v1 succeeds when the whole panel finds the app "lagom" focused and "lagom" entertaining, fit for most adults from 15 up, and in the niche he aims for. N4 (time logging) dropped with D8. Still open: N1 (who checks the Italian), §3 (Claude recommends later/v2 for all; already on the long-term to-do list), §5 business (before a launch).
+
 The panel had nine members: DEV, PM, MKT, RET and five personas (Karin, Jonas, Amira, Elias, Bengt).
 - Round 1 produced the proposals (`panel-round1-merged.md`, deleted 2026-12-13; in git history).
 - Round 2 was a vote by all nine.

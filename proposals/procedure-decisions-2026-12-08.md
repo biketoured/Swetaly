@@ -1,5 +1,7 @@
 # Procedure decisions D1–D9, updated (2026-12-08)
 
+> **Status 2026-12-13 (Edvard):** D8 (time logging) dropped: unnecessary. D5, D6, D7 and D9: no large gain seen; parked. Re-check each fact below before acting on any of them (written 2026-12-08).
+
 Edvard postponed D1–D9 (`proposals/procedure-review-2026-12-06.md`) until after L005. L005 is done, L006 too, and L007 is at step 4, so they are due. This page rewrites each decision for where things stand now: what has happened since, the options and a recommendation. The reasons and the panel's arguments are in the original file. Every "since then" fact was checked in the files on 2026-12-08.
 
 **Write your answer on each `Svar:` line.**
