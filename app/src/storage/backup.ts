@@ -53,6 +53,13 @@ export async function importBackup(store: Store, text: string): Promise<{ added:
   return { added, total: b.events.length };
 }
 
+/** Makes, shares and dates a backup (Settings and the home-screen pop-up). Throws AbortError if the learner closes the share menu. */
+export async function backupNow(store: Store, contentVersion: string): Promise<'shared' | 'downloaded'> {
+  const how = await shareBackup(await makeBackup(store, contentVersion));
+  await store.set('lastBackup', new Date().toISOString());
+  return how;
+}
+
 /** Shares the backup through the phone's share menu, or downloads it where sharing files isn't possible. */
 export async function shareBackup(b: Backup): Promise<'shared' | 'downloaded'> {
   const name = backupFileName();

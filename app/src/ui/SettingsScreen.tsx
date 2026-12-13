@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useApp, THEMES, type Theme } from './AppContext';
-import { makeBackup, shareBackup, importBackup, BackupError } from '../storage/backup';
+import { backupNow, importBackup, BackupError } from '../storage/backup';
 import { italianVoiceName, setSpeechRate, speechAvailable } from './speech';
 import { Rich, TopBar } from './parts';
 import { isLeech, lapses } from '../engine/levels';
@@ -24,9 +24,8 @@ export function SettingsScreen({ onBack }: { onBack: () => void }) {
 
   const backup = async () => {
     try {
-      const how = await shareBackup(await makeBackup(store, content.version));
-      const at = new Date().toISOString();
-      await store.set('lastBackup', at); setLastBackup(at);
+      const how = await backupNow(store, content.version);
+      setLastBackup((await store.get<string>('lastBackup')) ?? null);
       setMsg(how === 'shared' ? t('settings.backupShared') : t('settings.backupDownloaded'));
     } catch (e) {
       if ((e as DOMException)?.name === 'AbortError') return;   // the learner closed the share menu

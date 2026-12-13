@@ -16,6 +16,7 @@ import { GrammarDojoScreen } from './GrammarDojoScreen';
 import { WriteDojoScreen } from './WriteDojoScreen';
 import { SettingsScreen } from './SettingsScreen';
 import { TapProvider } from './TapBar';
+import { HomeScreenHint } from './HomeScreenHint';
 import { openLessons } from '../engine/queues';
 import { setSpeechRate, stopSpeech } from './speech';
 
@@ -57,6 +58,7 @@ export function Screens({ startHash }: { startHash?: string } = {}) {
 
   let screen;
   let nav = true;
+  let lessonsScreen = false;
   if (route === 'lesson' && arg) {
     const L = content.lessons.find(l => l.id === arg);
     if (L && openLessons(content, state).has(L.id)) {
@@ -69,7 +71,7 @@ export function Screens({ startHash }: { startHash?: string } = {}) {
   else if (route === 'grammar') { nav = false; screen = <GrammarDojoScreen onBack={() => back('#/')} />; }
   else if (route === 'write') { nav = false; screen = <WriteDojoScreen onBack={() => back('#/')} />; }
   else if (route === 'settings') { nav = false; screen = <SettingsScreen onBack={() => go('#/')} />; }
-  else screen = <LessonsScreen go={go} />;
+  else { lessonsScreen = true; screen = <LessonsScreen go={go} />; }
 
   const tab = route === 'ordlista' ? 'words' : 'lessons';
   return (
@@ -82,6 +84,7 @@ export function Screens({ startHash }: { startHash?: string } = {}) {
         </header>
       )}
       {screen}
+      {lessonsScreen && startHash === undefined && <HomeScreenHint />}
       {nav && (
         <nav className="mainnav" aria-label={t('nav.main')}>
           <button type="button" className={tab === 'lessons' ? 'on' : ''} aria-current={tab === 'lessons' ? 'page' : undefined} onClick={() => go('#/')}>{t('nav.lessons')}</button>

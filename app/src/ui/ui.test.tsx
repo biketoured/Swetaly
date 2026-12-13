@@ -717,3 +717,57 @@ test('today\'s grammar is marked in the story; the line still reads exactly as w
   const first = content.lessons.find(l => l.id === 'L014')!.chapters[0].lines.find(l => l.it)!;
   expect(document.querySelector(`#line-${first.id} .it`)!.textContent).toBe(first.it);
 });
+
+// ---------- "Spara på hemskärmen" (Edvard, 2026-12-13) ----------
+const NOTICE = /Spara webbsidan på hemskärmen/;
+
+test('the home-screen notice waits for L001, shows once in a browser tab, and the pop-up opens and closes', async () => {
+  const store = memoryStore();
+  const r1 = await start(store);
+  expect(screen.queryByText(NOTICE)).toBeNull();          // L001 not done yet
+  r1.unmount();
+  await pass(store, 'L001');
+  const r2 = await start(store);
+  await waitFor(() => expect(screen.getByText(NOTICE)).toBeTruthy());
+  expect(await store.get('homeHintShown')).toBeTruthy();
+  await click(byName(/^Så gör du$/)!);
+  expect(screen.queryByText(NOTICE)).toBeNull();          // the pop-up replaces the notice
+  const dialog = screen.getByRole('dialog');
+  expect(dialog.textContent).toContain('Lägg till på hemskärmen');   // jsdom is neither iPhone nor Android: both lists
+  expect(dialog.textContent).toContain('Installera app');
+  await click(byName(/^Stäng$/)!);
+  expect(screen.queryByRole('dialog')).toBeNull();
+  r2.unmount();
+  await start(store);                                       // shown once only
+  await act(async () => { await new Promise(res => setTimeout(res, 50)); });
+  expect(screen.queryByText(NOTICE)).toBeNull();
+});
+
+test('the home-screen notice is not shown when the app was opened from the home screen', async () => {
+  const store = memoryStore();
+  await pass(store, 'L001');
+  const old = window.matchMedia;
+  window.matchMedia = ((q: string) => ({ matches: q.includes('standalone'), media: q })) as unknown as typeof window.matchMedia;
+  try {
+    await start(store);
+    await act(async () => { await new Promise(res => setTimeout(res, 50)); });
+    expect(screen.queryByText(NOTICE)).toBeNull();
+    expect(await store.get('homeHintShown')).toBeUndefined();   // still shown later if they open it in a browser tab
+  } finally { window.matchMedia = old; }
+});
+
+test('the home-screen notice slides out after 8 seconds', async () => {
+  vi.useFakeTimers({ shouldAdvanceTime: true });
+  try {
+    const store = memoryStore();
+    await pass(store, 'L001');
+    await start(store);
+    await waitFor(() => expect(screen.getByText(NOTICE)).toBeTruthy());
+    await act(async () => { vi.advanceTimersByTime(7_900); });
+    expect(document.querySelector('.homehint.in')).toBeTruthy();
+    await act(async () => { vi.advanceTimersByTime(200); });
+    expect(document.querySelector('.homehint.out')).toBeTruthy();
+    await act(async () => { vi.advanceTimersByTime(500); });
+    expect(screen.queryByText(NOTICE)).toBeNull();
+  } finally { vi.useRealTimers(); }
+});

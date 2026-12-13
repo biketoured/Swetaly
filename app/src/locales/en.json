@@ -181,6 +181,21 @@
     "ready": "A new version of the app is ready.",
     "apply": "Update now"
   },
+  "home": {
+    "notice": "Save the web page to your home screen to keep your progress safer.",
+    "how": "How to",
+    "title": "Save the app to your home screen",
+    "iosTitle": "iPhone (Safari)",
+    "ios1": "First make a backup. On iPhone your progress does not move to the home-screen app by itself.",
+    "ios2": "Tap the Share button (the square with an arrow pointing up). In newer iOS it is under ⋯.",
+    "ios3": "Choose “Add to Home Screen” and tap “Add”.",
+    "ios4": "Open the app from the icon on your home screen, go to Settings and choose “Load a backup”.",
+    "androidTitle": "Android (Chrome)",
+    "android1": "Tap the ⋮ menu at the top right.",
+    "android2": "Choose “Add to Home screen” or “Install app”.",
+    "android3": "Open the app from the icon. Your progress comes along.",
+    "close": "Close"
+  },
   "settings": {
     "memoryOnly": "The phone doesn't let the app store data. What you do now is lost when you close the page. Make a backup before you close it.",
     "language": "App language",

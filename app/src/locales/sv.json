@@ -181,6 +181,21 @@
     "ready": "En ny version av appen finns.",
     "apply": "Uppdatera nu"
   },
+  "home": {
+    "notice": "Spara webbsidan på hemskärmen så sparas dina framsteg säkrare.",
+    "how": "Så gör du",
+    "title": "Spara appen på hemskärmen",
+    "iosTitle": "iPhone (Safari)",
+    "ios1": "Gör först en backup. På iPhone följer dina framsteg inte med av sig själva till appen på hemskärmen.",
+    "ios2": "Tryck på Dela-knappen (fyrkanten med en pil uppåt). I nyare iOS ligger den under ⋯.",
+    "ios3": "Välj ”Lägg till på hemskärmen” och tryck ”Lägg till”.",
+    "ios4": "Öppna appen från ikonen på hemskärmen, gå till Inställningar och välj ”Läs in en backup”.",
+    "androidTitle": "Android (Chrome)",
+    "android1": "Tryck på menyn ⋮ uppe till höger.",
+    "android2": "Välj ”Lägg till på startskärmen” eller ”Installera app”.",
+    "android3": "Öppna appen från ikonen. Dina framsteg följer med.",
+    "close": "Stäng"
+  },
   "settings": {
     "memoryOnly": "Telefonen tillåter inte att appen sparar data. Det du gör nu försvinner när du stänger sidan. Gör en backup innan du stänger.",
     "language": "Språk i appen",
