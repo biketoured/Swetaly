@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hippolangus – startsidan med prickmålningar (mockup)</title>
+<!-- Mockup only (2026-12-14). Edvard's photos as dot paintings at the top of the main page: four layouts side by side.
+     The paintings are drawn live by dots.js from the 480×270 samples in paintings/ (embedded in paintings.js). -->
+<style>
+  :root { font-family: system-ui, sans-serif; }
+  body { margin: 0; background: #e9e6df; color: #1d1a15; }
+  header.ctl { position: sticky; top: 0; z-index: 10; background: #fffdf8; border-bottom: 1px solid #d4c5ac; padding: 0.6rem 1rem; display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; align-items: center; font-size: 0.95rem; }
+  header.ctl h1 { font-size: 1.1rem; margin: 0 1rem 0 0; }
+  header.ctl label { display: flex; gap: 0.4rem; align-items: center; }
+  header.ctl select, header.ctl button { font: inherit; padding: 0.25rem 0.5rem; }
+  .frames { display: flex; flex-wrap: wrap; gap: 2rem; justify-content: center; padding: 1.5rem 1rem; }
+  figure { margin: 0; }
+  figcaption { font-weight: 700; margin: 0 0 0.4rem; }
+  figcaption small { display: block; font-weight: 400; color: #555; max-width: 390px; }
+
+  /* the four colour themes of the app (style.css) */
+  .phone { --bg: #f7efe0; --paper: #fdfaf4; --main: #1e4731; --on-main: #fdfaf4; --text: #1d1a15; --muted: #716b5f; --accent: #e37e6a; --on-accent: #1d1a15; --stone: #d4c5ac; }
+  .t-ink .phone { --bg: #f8f3e6; --paper: #fefcf6; --main: #16181e; --on-main: #f9f5ea; --text: #101215; --muted: #616368; --accent: #2750c7; --on-accent: #ffffff; --stone: #c5c7cb; }
+  .t-venezia .phone { --bg: #e1f3fe; --paper: #fcf6ed; --main: #63162d; --on-main: #ffeaed; --text: #211516; --muted: #56626e; --accent: #ca9d42; --on-accent: #211516; --stone: #d8ba79; }
+  .t-toscana .phone { --bg: #efe3cf; --paper: #fbf6ec; --main: #503726; --on-main: #fbf6ec; --text: #201914; --muted: #64594c; --accent: #c5953b; --on-accent: #201914; --stone: #cdbba2; }
+
+  .phone { position: relative; width: 390px; height: 800px; overflow: hidden; border-radius: 30px; background: var(--bg); color: var(--text); box-shadow: 0 6px 24px rgba(0,0,0,.18); border: 8px solid #222; font-size: 18px; line-height: 1.5; }
+  .phone button { font: inherit; cursor: pointer; }
+  .content { position: relative; padding: 0 16px 24px; }
+  .greet { display: flex; align-items: center; gap: 8px; }
+  .greet h1 { margin: 0; font-size: 1.75rem; }
+  .greet .play, .gear { min-width: 44px; min-height: 44px; border-radius: 10px; border: 2px solid var(--main); background: var(--paper); color: var(--main); font-size: 1rem; }
+  .greet .spacer { flex: 1; }
+  .nextlesson { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; width: 100%; min-height: 8rem; margin: 14px 0; padding: 16px 18px; text-align: left; border-radius: 10px; border: 2px solid var(--accent); background: var(--accent); color: var(--on-accent); }
+  .nextlesson .k { font-size: 1rem; } .nextlesson .t { font-size: 1.4rem; font-weight: 700; } .nextlesson .g { margin-top: auto; font-weight: 700; }
+  .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .tile { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 2px; min-height: 5.5rem; border-radius: 10px; border: 2px solid var(--main); background: var(--main); color: var(--on-main); }
+  .tile b { font-size: 1.15rem; } .tile span { font-size: 0.9rem; }
+  .tile.soon { background: var(--bg); color: var(--muted); border: 2px dashed var(--stone); }
+  canvas.paint { display: block; width: 100%; }
+
+  /* A: the painting at the top, fading into the page */
+  .A .hero { position: relative; height: 270px; }
+  .A .hero canvas { height: 100%; -webkit-mask-image: linear-gradient(#000 62%, transparent); mask-image: linear-gradient(#000 62%, transparent); }
+  .A .hero .gear { position: absolute; top: 14px; right: 14px; background: color-mix(in srgb, var(--paper) 88%, transparent); }
+  .A .content { margin-top: -62px; }
+
+  /* B: the painting as the background of the whole page, washed out so the text stays readable */
+  .B canvas.bgpaint { position: absolute; inset: 0; height: 100%; }
+  .B .wash { position: absolute; inset: 0; background: linear-gradient(color-mix(in srgb, var(--bg) 20%, transparent) 0%, color-mix(in srgb, var(--bg) 62%, transparent) 45%, color-mix(in srgb, var(--bg) 80%, transparent) 100%); }
+  .B .content { padding-top: 150px; }
+  .B .greet { background: color-mix(in srgb, var(--paper) 90%, transparent); border-radius: 12px; padding: 6px 8px 6px 14px; }
+
+  /* C: the painting as a postcard with the place name */
+  .C .content { padding-top: 18px; }
+  .C .card { background: var(--paper); border: 1px solid var(--stone); border-radius: 12px; padding: 8px 8px 6px; margin: 12px 0 0; box-shadow: 0 2px 8px rgba(0,0,0,.08); }
+  .C .card canvas { height: 190px; border-radius: 6px; }
+  .C .card p { margin: 6px 4px 0; font-size: 0.95rem; color: var(--muted); }
+
+  /* D: a portrait photo: the end of a lesson */
+  .D .hero { position: relative; height: 380px; }
+  .D .hero canvas { height: 100%; -webkit-mask-image: linear-gradient(#000 70%, transparent); mask-image: linear-gradient(#000 70%, transparent); }
+  .D .content { margin-top: -40px; }
+  .D h2 { font-size: 1.6rem; margin: 0 0 4px; }
+  .D .primary { width: 100%; min-height: 48px; margin-top: 16px; border-radius: 10px; border: 2px solid var(--main); background: var(--main); color: var(--on-main); }
+  .D .ok { background: #ccf1e9; border-radius: 10px; padding: 10px 12px; margin: 12px 0; font-size: 1rem; }
+
+  .gallery { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; padding: 0 1rem 3rem; }
+  .gallery figure { background: #fffdf8; padding: 8px; border-radius: 8px; }
+  .gallery canvas { width: 240px; height: 135px; display: block; }
+  .gallery canvas.alto { width: 150px; height: 200px; }
+  .gallery figcaption { font-weight: 400; font-size: 0.85rem; margin: 4px 0 0; }
+  h2.sec { text-align: center; font-size: 1.1rem; margin: 0.5rem 0 1rem; }
+</style>
+</head>
+<body>
+<header class="ctl">
+  <h1>Startsidan: mockup</h1>
+  <label>Tavla <select id="pick"></select></label>
+  <label>Tema <select id="theme"><option value="">Italia</option><option value="t-venezia">Venezia</option><option value="t-ink">Bläck</option><option value="t-toscana">Toscana</option></select></label>
+  <label>Prickstorlek <input id="dot" type="range" min="2" max="12" value="3"> <span id="dotv">3</span></label>
+  <label>Suddighet <input id="blur" type="range" min="0" max="4" value="0"> <span id="blurv">0</span></label>
+  <button id="seed" type="button">Måla om</button>
+  <span id="count" style="color:#666"></span>
+</header>
+
+<div id="root">
+<div class="frames">
+  <figure>
+    <figcaption>A · Tavla överst <small>The painting fills the top and fades into the page; the greeting sits on the fade.</small></figcaption>
+    <div class="phone A">
+      <div class="hero"><canvas class="paint" data-role="main"></canvas><button class="gear" aria-label="Inställningar">⚙</button></div>
+      <div class="content">
+        <div class="greet"><h1 lang="it" class="hello">Buongiorno</h1><button class="play" aria-label="Lyssna">▶</button></div>
+        <button class="nextlesson"><span class="k">Nästa lektion</span><span class="t">L005 · Ho fame!</span><span class="g">Starta · ≈ 9 min</span></button>
+        <div class="tiles">
+          <button class="tile"><b>Ordlista</b></button><button class="tile soon" disabled><b>Grammatikbok</b><span>kommer snart</span></button>
+          <button class="tile"><b>Dojo</b><span>något väntar</span></button><button class="tile"><b>Arkiv</b></button>
+          <button class="tile soon" disabled><b>Spel</b><span>kommer snart</span></button>
+        </div>
+      </div>
+    </div>
+  </figure>
+
+  <figure>
+    <figcaption>B · Tavla som bakgrund <small>The painting behind the whole page, washed out towards the bottom so text and buttons stay readable.</small></figcaption>
+    <div class="phone B">
+      <canvas class="paint bgpaint" data-role="main"></canvas><div class="wash"></div>
+      <div class="content">
+        <div class="greet"><h1 lang="it" class="hello">Buongiorno</h1><button class="play" aria-label="Lyssna">▶</button><span class="spacer"></span><button class="gear" aria-label="Inställningar">⚙</button></div>
+        <button class="nextlesson"><span class="k">Nästa lektion</span><span class="t">L005 · Ho fame!</span><span class="g">Starta · ≈ 9 min</span></button>
+        <div class="tiles">
+          <button class="tile"><b>Ordlista</b></button><button class="tile soon" disabled><b>Grammatikbok</b><span>kommer snart</span></button>
+          <button class="tile"><b>Dojo</b><span>något väntar</span></button><button class="tile"><b>Arkiv</b></button>
+          <button class="tile soon" disabled><b>Spel</b><span>kommer snart</span></button>
+        </div>
+      </div>
+    </div>
+  </figure>
+
+  <figure>
+    <figcaption>C · Vykort <small>The painting as a framed postcard with the place name; calmer, takes less space.</small></figcaption>
+    <div class="phone C">
+      <div class="content">
+        <div class="greet"><h1 lang="it" class="hello">Buongiorno</h1><button class="play" aria-label="Lyssna">▶</button><span class="spacer"></span><button class="gear" aria-label="Inställningar">⚙</button></div>
+        <div class="card"><canvas class="paint" data-role="main"></canvas><p class="place">Matera, Basilicata</p></div>
+        <button class="nextlesson"><span class="k">Nästa lektion</span><span class="t">L005 · Ho fame!</span><span class="g">Starta · ≈ 9 min</span></button>
+        <div class="tiles">
+          <button class="tile"><b>Ordlista</b></button><button class="tile soon" disabled><b>Grammatikbok</b><span>kommer snart</span></button>
+          <button class="tile"><b>Dojo</b><span>något väntar</span></button><button class="tile"><b>Arkiv</b></button>
+          <button class="tile soon" disabled><b>Spel</b><span>kommer snart</span></button>
+        </div>
+      </div>
+    </div>
+  </figure>
+
+  <figure>
+    <figcaption>D · Stående bild: lektionen klar <small>A portrait photo used on another screen: here the end of a lesson, with the sugared-almond flowers.</small></figcaption>
+    <div class="phone D">
+      <div class="hero"><canvas class="paint" data-fixed="confetti-alto"></canvas></div>
+      <div class="content">
+        <h2>Lektionen är klar</h2>
+        <div>L005 · Ho fame!</div>
+        <div class="ok">✓ Godkänd. L006 är öppen.</div>
+        <button class="primary">Till startsidan</button>
+      </div>
+    </div>
+  </figure>
+</div>
+
+<h2 class="sec">Alla tavlor (samma inställningar)</h2>
+<div class="gallery" id="gallery"></div>
+</div>
+
+<script src="paintings.js"></script>
+<script src="dots.js"></script>
+<script>
+  const NAMES = { matera: 'Matera', sorrento: 'Sorrento och Vesuvio (kväll)', lago: 'Sjön', vento: 'Vindkraft och ginst', colline: 'Kullarna mot havet', muro: 'Den röda väggen', confetti: 'Sockrade mandelblommor', 'confetti-alto': 'Mandelblommor, stående', 'muro-alto': 'Röda väggen, stående' };
+  const PLACES = { matera: 'Matera, Basilicata', sorrento: 'Sorrento och Vesuvio, Kampanien' };
+  const LANDSCAPE = ['matera', 'sorrento', 'lago', 'vento', 'colline', 'muro', 'confetti'];
+  const pick = document.getElementById('pick');
+  for (const n of LANDSCAPE) pick.add(new Option(NAMES[n], n));
+  const imgs = {};
+  let seed = 7;
+  const load = n => imgs[n] ?? (imgs[n] = new Promise(res => { const i = new Image(); i.onload = () => res(i); i.src = window.PAINTINGS[n]; }));
+  async function render() {
+    const opts = { dot: +document.getElementById('dot').value, blur: +document.getElementById('blur').value, seed };
+    document.getElementById('dotv').textContent = opts.dot;
+    document.getElementById('blurv').textContent = opts.blur;
+    document.body.className = document.getElementById('theme').value;
+    const main = pick.value;
+    let n = 0;
+    for (const c of document.querySelectorAll('.phone canvas.paint')) {
+      const bg = getComputedStyle(c.closest('.phone')).getPropertyValue('--bg').trim();
+      n = Math.max(n, HippoDots.paint(c, await load(c.dataset.fixed ?? main), { ...opts, bg }));
+    }
+    document.querySelectorAll('.place').forEach(p => { p.textContent = PLACES[main] ?? 'Platsen: Edvard fyller i'; });
+    document.getElementById('count').textContent = `≈ ${n} prickar per tavla överst`;
+    const g = document.getElementById('gallery');
+    if (!g.childElementCount) for (const k of [...LANDSCAPE, 'confetti-alto', 'muro-alto']) {
+      const f = document.createElement('figure');
+      f.innerHTML = `<canvas class="${k.endsWith('alto') ? 'alto' : ''}" data-k="${k}"></canvas><figcaption>${NAMES[k]}</figcaption>`;
+      g.append(f);
+    }
+    for (const c of g.querySelectorAll('canvas')) HippoDots.paint(c, await load(c.dataset.k), { ...opts, bg: '#fffdf8' });
+  }
+  for (const id of ['pick', 'theme', 'dot', 'blur']) document.getElementById(id).addEventListener('input', render);
+  document.getElementById('seed').addEventListener('click', () => { seed++; render(); });
+  // ?p=sorrento&theme=t-venezia&dot=8 for screenshots
+  const q = new URLSearchParams(location.search);
+  if (q.get('p')) pick.value = q.get('p');
+  if (q.get('theme')) document.getElementById('theme').value = q.get('theme');
+  if (q.get('dot')) document.getElementById('dot').value = q.get('dot');
+  const h = new Date().getHours();
+  document.querySelectorAll('.hello').forEach(e => { e.textContent = h >= 4 && h < 13 ? 'Buongiorno' : h < 17 && h >= 13 ? 'Salve' : 'Buona sera'; });
+  render();
+</script>
+</body>
+</html>
