@@ -9,7 +9,7 @@
      stats later. The paintings are drawn live by dots.js from the 480×270 samples in paintings/ (embedded in paintings.js). -->
 <!-- Fonts for the mockup only: loaded from Google Fonts. The app would ship its own copy (no calls to Google). -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,600&family=Cormorant+Garamond:wght@500;600&family=EB+Garamond:wght@500;600&family=Lora:wght@500;600&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,600&family=Cormorant+Garamond:wght@500;600&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Lora:wght@500;600&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
 <style>
   :root { font-family: system-ui, sans-serif; }
   body { margin: 0; background: #e9e6df; color: #1d1a15; }
@@ -31,6 +31,8 @@
   .phone { --display: system-ui, sans-serif; }
   .phone { position: relative; width: 390px; height: 800px; overflow: hidden; border-radius: 30px; background: var(--bg); color: var(--text); box-shadow: 0 6px 24px rgba(0,0,0,.18); border: 8px solid #222; font-size: 18px; line-height: 1.5; }
   .phone button { font: inherit; cursor: pointer; }
+  /* "Hela appen": the chosen font for every text on the phone; Garamond's small letters need a larger size */
+  .phone.whole { font-family: var(--display); font-size: var(--bodysize, 18px); }
   .content { position: relative; padding: 0 16px 24px; }
   /* the place name: small, italic, beige-grey, at the bottom right of the painting; the greeting below it, full width */
   .place { text-align: right; font-size: 0.9rem; font-style: italic; color: var(--muted); font-family: var(--display); }
@@ -43,6 +45,9 @@
   .tile { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 2px; min-height: 5.5rem; border-radius: 10px; border: 2px solid var(--main); background: var(--main); color: var(--on-main); }
   .tile b { font-size: 1.15rem; } .tile span { font-size: 0.9rem; }
   .tile.soon { background: var(--bg); color: var(--muted); border: 2px dashed var(--stone); }
+  .tile svg { width: 30px; height: 30px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; margin-bottom: 2px; }
+  .tile svg text { fill: currentColor; stroke: none; font-family: 'EB Garamond', serif; font-size: 21px; font-weight: 600; }
+  .tile { min-height: 6.25rem; }
   canvas.paint { display: block; width: 100%; }
   .hero { position: relative; height: 270px; }
   .hero canvas { height: 100%; }
@@ -72,21 +77,22 @@
 </head>
 <body>
 <header class="ctl">
-  <h1>Startsidan: mockup 3</h1>
+  <h1>Startsidan: mockup 4</h1>
   <label>Tavla <select id="pick"></select></label>
   <label>Tema <select id="theme"><option value="">Italia</option><option value="t-venezia">Venezia</option><option value="t-ink">Bläck</option><option value="t-toscana">Toscana</option></select></label>
   <label>Prickstorlek <input id="dot" type="range" min="1" max="8" step="0.5" value="2"> <span id="dotv"></span></label>
   <label>Suddighet <input id="blur" type="range" min="0" max="4" value="1"> <span id="blurv"></span></label>
-  <label>Mosaikbit <input id="tile" type="range" min="2" max="10" step="0.5" value="4"> <span id="tilev"></span></label>
+  <label>Mosaikbit <input id="tile" type="range" min="2" max="10" step="0.5" value="3"> <span id="tilev"></span></label>
   <label>Namn <input id="name" value="Alessandro" size="11" placeholder="(inget konto)"></label>
   <label>Typsnitt <select id="font">
+    <option value="'EB Garamond', serif|2rem|19.5px" selected>EB Garamond</option>
     <option value="'Bodoni Moda', serif|1.9rem">Bodoni Moda</option>
     <option value="'Cormorant Garamond', serif|2.1rem">Cormorant Garamond</option>
     <option value="'Playfair Display', serif|1.85rem">Playfair Display</option>
-    <option value="'EB Garamond', serif|2rem">EB Garamond</option>
     <option value="'Lora', serif|1.8rem">Lora</option>
     <option value="system-ui, sans-serif|1.75rem">Systemfont (som nu)</option>
   </select></label>
+  <label><input id="whole" type="checkbox" checked> hela appen</label>
   <button id="seed" type="button">Måla om</button>
   <span id="count" style="color:#666"></span>
 </header>
@@ -100,25 +106,25 @@
         <div class="place"></div><div class="greet"><h1 lang="it" class="hello">Buongiorno</h1></div>
         <button class="nextlesson"><span class="k">Nästa lektion</span><span class="t">L005 · Ho fame!</span><span class="g">Starta · ≈ 9 min</span></button>
         <div class="tiles">
-          <button class="tile"><b>Ordlista</b></button><button class="tile soon" disabled><b>Grammatikbok</b><span>kommer snart</span></button>
-          <button class="tile"><b>Dojo</b><span>något väntar</span></button><button class="tile"><b>Arkiv</b></button>
-          <button class="tile soon" disabled><b>Spel</b><span>kommer snart</span></button>
+          <button class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M8.5 2.5v3M12 2.5v3M15.5 2.5v3M8.5 10h7M8.5 13.5h7M8.5 17h4.5"/></svg><b>Ordlista</b></button><button class="tile soon" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><text x="12" y="19" text-anchor="middle">§</text></svg><b>Grammatikbok</b><span>kommer snart</span></button>
+          <button class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 12h9"/><rect x="4" y="7.5" width="3.5" height="9" rx="1"/><rect x="16.5" y="7.5" width="3.5" height="9" rx="1"/><path d="M2.5 10v4M21.5 10v4"/></svg><b>Dojo</b><span>något väntar</span></button><button class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11.5L20 7.5V19a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/><path d="M8 4v5h7.5V4M12.5 5.5v2"/><rect x="7.5" y="13" width="9" height="7"/></svg><b>Arkiv</b></button>
+          <button class="tile soon" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="15.5" width="18" height="5" rx="1.5"/><path d="M9 15.5V9.5"/><circle cx="9" cy="7" r="2.5"/><circle cx="15" cy="13.6" r="1.1"/><circle cx="18" cy="13.6" r="1.1"/></svg><b>Spel</b><span>kommer snart</span></button>
         </div>
       </div>
     </div>
   </figure>
 
   <figure>
-    <figcaption>B · Mosaik <small>More abstract: small tiles (now 4 px) with grout lines, like an Italian floor mosaic. A clean edge instead of a fade.</small></figcaption>
+    <figcaption>B · Mosaik <small>More abstract: small tiles (3 px) with grout lines, like an Italian floor mosaic. A clean edge instead of a fade.</small></figcaption>
     <div class="phone B">
       <div class="hero"><canvas class="paint" data-style="mosaic"></canvas><button class="gear" aria-label="Inställningar">⚙</button></div>
       <div class="content">
         <div class="place"></div><div class="greet"><h1 lang="it" class="hello">Buongiorno</h1></div>
         <button class="nextlesson"><span class="k">Nästa lektion</span><span class="t">L005 · Ho fame!</span><span class="g">Starta · ≈ 9 min</span></button>
         <div class="tiles">
-          <button class="tile"><b>Ordlista</b></button><button class="tile soon" disabled><b>Grammatikbok</b><span>kommer snart</span></button>
-          <button class="tile"><b>Dojo</b><span>något väntar</span></button><button class="tile"><b>Arkiv</b></button>
-          <button class="tile soon" disabled><b>Spel</b><span>kommer snart</span></button>
+          <button class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M8.5 2.5v3M12 2.5v3M15.5 2.5v3M8.5 10h7M8.5 13.5h7M8.5 17h4.5"/></svg><b>Ordlista</b></button><button class="tile soon" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><text x="12" y="19" text-anchor="middle">§</text></svg><b>Grammatikbok</b><span>kommer snart</span></button>
+          <button class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 12h9"/><rect x="4" y="7.5" width="3.5" height="9" rx="1"/><rect x="16.5" y="7.5" width="3.5" height="9" rx="1"/><path d="M2.5 10v4M21.5 10v4"/></svg><b>Dojo</b><span>något väntar</span></button><button class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11.5L20 7.5V19a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/><path d="M8 4v5h7.5V4M12.5 5.5v2"/><rect x="7.5" y="13" width="9" height="7"/></svg><b>Arkiv</b></button>
+          <button class="tile soon" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="15.5" width="18" height="5" rx="1.5"/><path d="M9 15.5V9.5"/><circle cx="9" cy="7" r="2.5"/><circle cx="15" cy="13.6" r="1.1"/><circle cx="18" cy="13.6" r="1.1"/></svg><b>Spel</b><span>kommer snart</span></button>
         </div>
       </div>
     </div>
@@ -132,9 +138,9 @@
         <div class="place"></div><div class="greet"><h1 lang="it" class="hello">Buongiorno</h1></div>
         <button class="nextlesson"><span class="k">Nästa lektion</span><span class="t">L005 · Ho fame!</span><span class="g">Starta · ≈ 9 min</span></button>
         <div class="tiles">
-          <button class="tile"><b>Ordlista</b></button><button class="tile soon" disabled><b>Grammatikbok</b><span>kommer snart</span></button>
-          <button class="tile"><b>Dojo</b><span>något väntar</span></button><button class="tile"><b>Arkiv</b></button>
-          <button class="tile soon" disabled><b>Spel</b><span>kommer snart</span></button>
+          <button class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M8.5 2.5v3M12 2.5v3M15.5 2.5v3M8.5 10h7M8.5 13.5h7M8.5 17h4.5"/></svg><b>Ordlista</b></button><button class="tile soon" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><text x="12" y="19" text-anchor="middle">§</text></svg><b>Grammatikbok</b><span>kommer snart</span></button>
+          <button class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 12h9"/><rect x="4" y="7.5" width="3.5" height="9" rx="1"/><rect x="16.5" y="7.5" width="3.5" height="9" rx="1"/><path d="M2.5 10v4M21.5 10v4"/></svg><b>Dojo</b><span>något väntar</span></button><button class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11.5L20 7.5V19a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/><path d="M8 4v5h7.5V4M12.5 5.5v2"/><rect x="7.5" y="13" width="9" height="7"/></svg><b>Arkiv</b></button>
+          <button class="tile soon" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="15.5" width="18" height="5" rx="1.5"/><path d="M9 15.5V9.5"/><circle cx="9" cy="7" r="2.5"/><circle cx="15" cy="13.6" r="1.1"/><circle cx="18" cy="13.6" r="1.1"/></svg><b>Spel</b><span>kommer snart</span></button>
         </div>
       </div>
     </div>
@@ -173,8 +179,11 @@
     const opts = { dot: +$('dot').value, blur: +$('blur').value, tile: +$('tile').value, seed };
     $('dotv').textContent = opts.dot; $('blurv').textContent = opts.blur; $('tilev').textContent = opts.tile;
     document.body.className = $('theme').value;
-    const [fam, size] = $('font').value.split('|');
-    document.querySelectorAll('.phone').forEach(p => { p.style.setProperty('--display', fam); p.style.setProperty('--hsize', size); });
+    const [fam, size, body] = $('font').value.split('|');
+    document.querySelectorAll('.phone').forEach(p => {
+      p.style.setProperty('--display', fam); p.style.setProperty('--hsize', size); p.style.setProperty('--bodysize', body ?? '18px');
+      p.classList.toggle('whole', $('whole').checked);
+    });
     const name = $('name').value.trim();
     document.querySelectorAll('.hello').forEach(e => { e.textContent = name ? `${hello}, ${name}!` : hello; });
     const main = $('pick').value;
@@ -194,7 +203,7 @@
     }
     for (const c of g.querySelectorAll('canvas')) HippoDots.paint(c, await load(c.dataset.k), { ...opts, bg: '#fffdf8' });
   }
-  for (const id of ['pick', 'theme', 'dot', 'blur', 'tile', 'font', 'name']) $(id).addEventListener('input', render);
+  for (const id of ['pick', 'theme', 'dot', 'blur', 'tile', 'font', 'name', 'whole']) $(id).addEventListener('input', render);
   $('seed').addEventListener('click', () => { seed++; render(); });
   const hr = new Date().getHours();
   const hello = hr >= 4 && hr < 13 ? 'Buongiorno' : hr >= 13 && hr < 17 ? 'Salve' : 'Buona sera';
