@@ -20,10 +20,9 @@ for (const m of css.matchAll(/(?:^|\n)(:root|html\[data-theme="([a-z-]+)"\]) \{(
 // proposals for Toscana notte (Edvard, 2026-12-14: "a little more dark and brownish"); only in this mockup until he picks one
 const BROWN = {
   'toscana-notte-a': { bg: '#231512', paper: '#321f1b', stone: '#4f3730' },
-  'toscana-notte-b': { bg: '#1c1310', paper: '#2a1d18', stone: '#47352d' },
 };
 for (const [n, v] of Object.entries(BROWN)) themes[n] = { ...themes['toscana-notte'], ...v };
-const NAMES = { 'toscana-notte-a': 'Toscana notte, förslag A (lite mörkare, brunare)', 'toscana-notte-b': 'Toscana notte, förslag B (ännu mörkare, mer brunt)', italia: 'Italia', ink: 'Bläck', venezia: 'Venezia', toscana: 'Toscana', 'italia-notte': 'Italia notte', 'venezia-notte': 'Venezia notte', 'toscana-notte': 'Toscana notte' };
+const NAMES = { 'toscana-notte-a': 'Toscana notte, ny (A: mörkare, brunare)', italia: 'Italia', ink: 'Bläck', venezia: 'Venezia', toscana: 'Toscana', 'italia-notte': 'Italia notte', 'venezia-notte': 'Venezia notte', 'toscana-notte': 'Toscana notte' };
 const font = f => 'data:font/woff2;base64,' + readFileSync(join(root, 'app/src/ui/fonts', f)).toString('base64');
 const L = content.lessons.find(l => l.id === (process.argv[2] ?? 'L001'));
 const focus = new Set([...L.newWords, ...L.hiddenWords]);
@@ -99,10 +98,13 @@ button.small[aria-pressed="true"] { background: var(--sky-pale); }
 .chapno { text-align: center; font-variant: small-caps; letter-spacing: 0.08em; color: var(--muted); font-size: 1rem; }
 .new h2 { text-align: center; margin-top: 0; }
 /* proposal: the speaker's name is the play button (bold name, a small ▶ under it in the main colour); the button column keeps only sv */
-.name .who.speak { font: inherit; font-weight: 700; font-size: 1.1rem; color: var(--text); background: none; border: none; padding: 0.1rem 0 0; margin: 0;
-  min-height: 44px; min-width: 44px; display: flex; flex-direction: column; align-items: flex-end; line-height: 1.25; cursor: pointer; }
-.name .who.speak .pl { font-size: 0.75rem; color: var(--main); margin-top: 2px; }
-.name .who.speak:active .nm { color: var(--main); }
+.name .who.speak { font: inherit; font-weight: 700; font-size: 1.1rem; color: var(--main); background: var(--paper); border: 2px solid var(--main); border-radius: 10px;
+  padding: 2px 8px 3px; margin: 0; min-height: 44px; min-width: 44px; justify-self: stretch; display: flex; flex-direction: column; align-items: center; line-height: 1.2; cursor: pointer; }
+/* the box looks like the sv button; every box is as wide as the longest name, the name and ▶ centred in it (Edvard, 2026-12-14) */
+.name .who.speak .nm { display: block; }
+.name .who.speak .nm::first-letter { font-size: 1.25em; }
+.name .who.speak .pl { font-size: 0.7rem; margin-top: 1px; }
+.name .who.speak:active { background: var(--sky-pale); }
 </style></head>
 <body class="t-italia">
 <header class="ctl"><h1>${L.id}: ny berättelselayout (mockup)</h1>
@@ -112,7 +114,7 @@ button.small[aria-pressed="true"] { background: var(--sky-pale); }
 </header>
 <div class="frames">
   <figure><figcaption>Nu, i appen <small>Bold names right-aligned in one column; the Italian starts on the other side; narration across the full width. A large initial on the scene, an ornament and "Capitolo n" before each chapter. The second line has its Swedish open.</small></figcaption>${lesson('new')}</figure>
-  <figure><figcaption>Förslag: namnet spelar upp <small>Tap the speaker's name to hear the line; a small ▶ under the name shows it can be tapped. ▶ leaves the right-hand column, so only sv stays there and the Italian gets about 48 px more width.</small></figcaption>${lesson('name')}</figure>
+  <figure><figcaption>Förslag: namnet spelar upp <small>Tap the speaker's name to hear the line: a box like the sv button, the first letter a little larger, a small ▶ centred under the name. ▶ leaves the right-hand column, so only sv stays there and the Italian gets about 48 px more width.</small></figcaption>${lesson('name')}</figure>
 </div>
 <script>
   const t = document.getElementById('theme'), cl = document.getElementById('cl');

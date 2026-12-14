@@ -18,7 +18,6 @@ figure { margin: 0; } figcaption { font-weight: 700; margin-bottom: 0.4rem; } fi
 .t-venezia-notte .phone { --bg: #0f1a2a; --paper: #172539; --main: #8cc0ea; --on-main: #0c1828; --text: #f3ece0; --muted: #a6aebb; --accent: #dbb264; --on-accent: #1c1408; --ok: #66d1c4; --almost: #efc36c; --wrong: #ff8f96; --ok-bg: #123838; --almost-bg: #3d3015; --wrong-bg: #43182a; --slip: #88d6cc; --slip-bg: #143a3a; --stone: #33425b; --sky-deep: #eab0c0; --sky-pale: #3e2232; --it-blue: #add0f6; --story-sv: #cbd0d9; --story-cl: #e3bdad; --prev: #9ea6b2; --gram: #cbabf4; }
 .t-toscana-notte .phone { --bg: #2a1019; --paper: #3a1a25; --main: #9cc8f0; --on-main: #1c0b12; --text: #f5ebdc; --muted: #bfaab0; --accent: #dbb264; --on-accent: #1f1408; --ok: #6fd3bd; --almost: #f0bf5e; --wrong: #ff9a8f; --ok-bg: #173a33; --almost-bg: #3f2f13; --wrong-bg: #561c22; --slip: #88d6cc; --slip-bg: #183a36; --stone: #5a3a46; --sky-deep: #8fc4ea; --sky-pale: #1f2f45; --it-blue: #add0f6; --story-sv: #d8cacd; --story-cl: #e6c3a6; --prev: #ad9da2; --gram: #d6b3f7; }
 .t-toscana-notte-a .phone { --bg: #231512; --paper: #321f1b; --main: #9cc8f0; --on-main: #1c0b12; --text: #f5ebdc; --muted: #bfaab0; --accent: #dbb264; --on-accent: #1f1408; --ok: #6fd3bd; --almost: #f0bf5e; --wrong: #ff9a8f; --ok-bg: #173a33; --almost-bg: #3f2f13; --wrong-bg: #561c22; --slip: #88d6cc; --slip-bg: #183a36; --stone: #4f3730; --sky-deep: #8fc4ea; --sky-pale: #1f2f45; --it-blue: #add0f6; --story-sv: #d8cacd; --story-cl: #e6c3a6; --prev: #ad9da2; --gram: #d6b3f7; }
-.t-toscana-notte-b .phone { --bg: #1c1310; --paper: #2a1d18; --main: #9cc8f0; --on-main: #1c0b12; --text: #f5ebdc; --muted: #bfaab0; --accent: #dbb264; --on-accent: #1f1408; --ok: #6fd3bd; --almost: #f0bf5e; --wrong: #ff9a8f; --ok-bg: #173a33; --almost-bg: #3f2f13; --wrong-bg: #561c22; --slip: #88d6cc; --slip-bg: #183a36; --stone: #47352d; --sky-deep: #8fc4ea; --sky-pale: #1f2f45; --it-blue: #add0f6; --story-sv: #d8cacd; --story-cl: #e6c3a6; --prev: #ad9da2; --gram: #d6b3f7; }
 .phone { width: 390px; height: 800px; border: 8px solid #222; border-radius: 30px; overflow: hidden; background: var(--bg); color: var(--text); box-shadow: 0 6px 24px rgba(0,0,0,.18);
   font-family: 'EB Garamond', Georgia, serif; font-size: 18px; font-size-adjust: 0.46; line-height: 1.55; }
 .scroll { height: 100%; overflow-y: auto; padding: 0 16px 40px; box-sizing: border-box; }
@@ -52,15 +51,18 @@ button.small[aria-pressed="true"] { background: var(--sky-pale); }
 .chapno { text-align: center; font-variant: small-caps; letter-spacing: 0.08em; color: var(--muted); font-size: 1rem; }
 .new h2 { text-align: center; margin-top: 0; }
 /* proposal: the speaker's name is the play button (bold name, a small ▶ under it in the main colour); the button column keeps only sv */
-.name .who.speak { font: inherit; font-weight: 700; font-size: 1.1rem; color: var(--text); background: none; border: none; padding: 0.1rem 0 0; margin: 0;
-  min-height: 44px; min-width: 44px; display: flex; flex-direction: column; align-items: flex-end; line-height: 1.25; cursor: pointer; }
-.name .who.speak .pl { font-size: 0.75rem; color: var(--main); margin-top: 2px; }
-.name .who.speak:active .nm { color: var(--main); }
+.name .who.speak { font: inherit; font-weight: 700; font-size: 1.1rem; color: var(--main); background: var(--paper); border: 2px solid var(--main); border-radius: 10px;
+  padding: 2px 8px 3px; margin: 0; min-height: 44px; min-width: 44px; justify-self: stretch; display: flex; flex-direction: column; align-items: center; line-height: 1.2; cursor: pointer; }
+/* the box looks like the sv button; every box is as wide as the longest name, the name and ▶ centred in it (Edvard, 2026-12-14) */
+.name .who.speak .nm { display: block; }
+.name .who.speak .nm::first-letter { font-size: 1.25em; }
+.name .who.speak .pl { font-size: 0.7rem; margin-top: 1px; }
+.name .who.speak:active { background: var(--sky-pale); }
 </style></head>
 <body class="t-italia">
 <header class="ctl"><h1>L001: ny berättelselayout (mockup)</h1>
   <label>Tema <select id="theme">
-    <option value="t-italia">Italia</option><option value="t-ink">Bläck</option><option value="t-venezia">Venezia</option><option value="t-toscana">Toscana</option><option value="t-italia-notte">Italia notte</option><option value="t-venezia-notte">Venezia notte</option><option value="t-toscana-notte">Toscana notte</option><option value="t-toscana-notte-a">Toscana notte, förslag A (lite mörkare, brunare)</option><option value="t-toscana-notte-b">Toscana notte, förslag B (ännu mörkare, mer brunt)</option></select></label>
+    <option value="t-italia">Italia</option><option value="t-ink">Bläck</option><option value="t-venezia">Venezia</option><option value="t-toscana">Toscana</option><option value="t-italia-notte">Italia notte</option><option value="t-venezia-notte">Venezia notte</option><option value="t-toscana-notte">Toscana notte</option><option value="t-toscana-notte-a">Toscana notte, ny (A: mörkare, brunare)</option></select></label>
   <label><input type="checkbox" id="cl"> Ordagrant</label>
 </header>
 <div class="frames">
@@ -103,7 +105,7 @@ button.small[aria-pressed="true"] { background: var(--sky-pale); }
 <p class="action">Genom fönstret ler Teresa och vinkar lätt. Tåget går.</p>
 <p class="action">Axel står kvar på perrongen. Då förstår han: hon såg honom inte längre som en främling. Han hjälpte henne, och nu är han en vän.</p></div>
   </div></div></figure>
-  <figure><figcaption>Förslag: namnet spelar upp <small>Tap the speaker's name to hear the line; a small ▶ under the name shows it can be tapped. ▶ leaves the right-hand column, so only sv stays there and the Italian gets about 48 px more width.</small></figcaption><div class="phone new name"><div class="scroll">
+  <figure><figcaption>Förslag: namnet spelar upp <small>Tap the speaker's name to hear the line: a box like the sv button, the first letter a little larger, a small ▶ centred under the name. ▶ leaves the right-hand column, so only sv stays there and the Italian gets about 48 px more width.</small></figcaption><div class="phone new name"><div class="scroll">
     <div class="top">← Tillbaka <span>L001 · Ciao eller buongiorno?</span></div>
     <h1>Ciao eller buongiorno?</h1>
     <p class="scene">Tidig morgon på järnvägsstationen i Vicenza. Axel är 19 och tågluffar genom Europa. Han kan några enstaka fraser på italienska, mest från filmer han sett. Han sitter på en bänk och väntar på tåget till Verona. Bredvid honom sitter en äldre dam med en stor resväska.</p>
