@@ -7,6 +7,9 @@
 <!-- Mockup only. Round 2 (Edvard, 2026-12-14): A kept (dot 2, blur 1; place name bottom right; no play button);
      B and C are two more abstract styles of the same header (mosaic, watercolour); D = the end of a lesson with room for
      stats later. The paintings are drawn live by dots.js from the 480×270 samples in paintings/ (embedded in paintings.js). -->
+<!-- Fonts for the mockup only: loaded from Google Fonts. The app would ship its own copy (no calls to Google). -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,600&family=Cormorant+Garamond:wght@500;600&family=EB+Garamond:wght@500;600&family=Lora:wght@500;600&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
 <style>
   :root { font-family: system-ui, sans-serif; }
   body { margin: 0; background: #e9e6df; color: #1d1a15; }
@@ -25,12 +28,14 @@
   .t-venezia .phone { --bg: #e1f3fe; --paper: #fcf6ed; --main: #63162d; --on-main: #ffeaed; --text: #211516; --muted: #56626e; --accent: #ca9d42; --on-accent: #211516; --stone: #d8ba79; }
   .t-toscana .phone { --bg: #efe3cf; --paper: #fbf6ec; --main: #503726; --on-main: #fbf6ec; --text: #201914; --muted: #64594c; --accent: #c5953b; --on-accent: #201914; --stone: #cdbba2; }
 
+  .phone { --display: system-ui, sans-serif; }
   .phone { position: relative; width: 390px; height: 800px; overflow: hidden; border-radius: 30px; background: var(--bg); color: var(--text); box-shadow: 0 6px 24px rgba(0,0,0,.18); border: 8px solid #222; font-size: 18px; line-height: 1.5; }
   .phone button { font: inherit; cursor: pointer; }
   .content { position: relative; padding: 0 16px 24px; }
-  .greet { display: flex; align-items: baseline; gap: 8px; }
-  .greet h1 { margin: 0; font-size: 1.75rem; }
-  .greet .place { margin-left: auto; font-size: 0.9rem; font-style: italic; color: var(--muted); text-align: right; }
+  /* the place name: small, italic, beige-grey, at the bottom right of the painting; the greeting below it, full width */
+  .place { text-align: right; font-size: 0.9rem; font-style: italic; color: var(--muted); font-family: var(--display); }
+  .greet h1 { margin: 0; font-size: var(--hsize, 1.75rem); font-family: var(--display); font-weight: 600; line-height: 1.15; text-wrap: balance; }
+  .nextlesson .t, .tile b, .D h2 { font-family: var(--display); }
   .gear { position: absolute; top: 14px; right: 14px; min-width: 44px; min-height: 44px; border-radius: 10px; border: 2px solid var(--main); color: var(--main); background: color-mix(in srgb, var(--paper) 88%, transparent); font-size: 1rem; }
   .nextlesson { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; width: 100%; min-height: 8rem; margin: 14px 0; padding: 16px 18px; text-align: left; border-radius: 10px; border: 2px solid var(--accent); background: var(--accent); color: var(--on-accent); }
   .nextlesson .k { font-size: 1rem; } .nextlesson .t { font-size: 1.4rem; font-weight: 700; } .nextlesson .g { margin-top: auto; font-weight: 700; }
@@ -42,7 +47,7 @@
   .hero { position: relative; height: 270px; }
   .hero canvas { height: 100%; }
   .fade canvas { -webkit-mask-image: linear-gradient(#000 62%, transparent); mask-image: linear-gradient(#000 62%, transparent); }
-  .fade + .content { margin-top: -62px; }
+  .fade + .content { margin-top: -74px; }
 
   /* B: the mosaic has a clean edge, like a laid panel; the greeting sits under it */
   .B .hero { height: 250px; border-bottom: 3px solid var(--stone); }
@@ -67,23 +72,32 @@
 </head>
 <body>
 <header class="ctl">
-  <h1>Startsidan: mockup 2</h1>
+  <h1>Startsidan: mockup 3</h1>
   <label>Tavla <select id="pick"></select></label>
   <label>Tema <select id="theme"><option value="">Italia</option><option value="t-venezia">Venezia</option><option value="t-ink">Bläck</option><option value="t-toscana">Toscana</option></select></label>
   <label>Prickstorlek <input id="dot" type="range" min="1" max="8" step="0.5" value="2"> <span id="dotv"></span></label>
   <label>Suddighet <input id="blur" type="range" min="0" max="4" value="1"> <span id="blurv"></span></label>
-  <label>Mosaikbit <input id="tile" type="range" min="4" max="14" value="7"> <span id="tilev"></span></label>
+  <label>Mosaikbit <input id="tile" type="range" min="2" max="10" step="0.5" value="4"> <span id="tilev"></span></label>
+  <label>Namn <input id="name" value="Alessandro" size="11" placeholder="(inget konto)"></label>
+  <label>Typsnitt <select id="font">
+    <option value="'Bodoni Moda', serif|1.9rem">Bodoni Moda</option>
+    <option value="'Cormorant Garamond', serif|2.1rem">Cormorant Garamond</option>
+    <option value="'Playfair Display', serif|1.85rem">Playfair Display</option>
+    <option value="'EB Garamond', serif|2rem">EB Garamond</option>
+    <option value="'Lora', serif|1.8rem">Lora</option>
+    <option value="system-ui, sans-serif|1.75rem">Systemfont (som nu)</option>
+  </select></label>
   <button id="seed" type="button">Måla om</button>
   <span id="count" style="color:#666"></span>
 </header>
 
 <div class="frames">
   <figure>
-    <figcaption>A · Prickar <small>Your pick: the painting on top, fading into the page; the place name bottom right, on the greeting's row.</small></figcaption>
+    <figcaption>A · Prickar <small>Your pick: the painting on top, fading into the page; the place name bottom right; the greeting with the learner's name once there are accounts.</small></figcaption>
     <div class="phone A">
       <div class="hero fade"><canvas class="paint" data-style="dots"></canvas><button class="gear" aria-label="Inställningar">⚙</button></div>
       <div class="content">
-        <div class="greet"><h1 lang="it" class="hello">Buongiorno</h1><span class="place"></span></div>
+        <div class="place"></div><div class="greet"><h1 lang="it" class="hello">Buongiorno</h1></div>
         <button class="nextlesson"><span class="k">Nästa lektion</span><span class="t">L005 · Ho fame!</span><span class="g">Starta · ≈ 9 min</span></button>
         <div class="tiles">
           <button class="tile"><b>Ordlista</b></button><button class="tile soon" disabled><b>Grammatikbok</b><span>kommer snart</span></button>
@@ -95,11 +109,11 @@
   </figure>
 
   <figure>
-    <figcaption>B · Mosaik <small>More abstract: small tiles with grout lines, like an Italian floor mosaic. A clean edge instead of a fade.</small></figcaption>
+    <figcaption>B · Mosaik <small>More abstract: small tiles (now 4 px) with grout lines, like an Italian floor mosaic. A clean edge instead of a fade.</small></figcaption>
     <div class="phone B">
       <div class="hero"><canvas class="paint" data-style="mosaic"></canvas><button class="gear" aria-label="Inställningar">⚙</button></div>
       <div class="content">
-        <div class="greet"><h1 lang="it" class="hello">Buongiorno</h1><span class="place"></span></div>
+        <div class="place"></div><div class="greet"><h1 lang="it" class="hello">Buongiorno</h1></div>
         <button class="nextlesson"><span class="k">Nästa lektion</span><span class="t">L005 · Ho fame!</span><span class="g">Starta · ≈ 9 min</span></button>
         <div class="tiles">
           <button class="tile"><b>Ordlista</b></button><button class="tile soon" disabled><b>Grammatikbok</b><span>kommer snart</span></button>
@@ -115,7 +129,7 @@
     <div class="phone C">
       <div class="hero fade"><canvas class="paint" data-style="watercolour"></canvas><button class="gear" aria-label="Inställningar">⚙</button></div>
       <div class="content">
-        <div class="greet"><h1 lang="it" class="hello">Buongiorno</h1><span class="place"></span></div>
+        <div class="place"></div><div class="greet"><h1 lang="it" class="hello">Buongiorno</h1></div>
         <button class="nextlesson"><span class="k">Nästa lektion</span><span class="t">L005 · Ho fame!</span><span class="g">Starta · ≈ 9 min</span></button>
         <div class="tiles">
           <button class="tile"><b>Ordlista</b></button><button class="tile soon" disabled><b>Grammatikbok</b><span>kommer snart</span></button>
@@ -159,6 +173,10 @@
     const opts = { dot: +$('dot').value, blur: +$('blur').value, tile: +$('tile').value, seed };
     $('dotv').textContent = opts.dot; $('blurv').textContent = opts.blur; $('tilev').textContent = opts.tile;
     document.body.className = $('theme').value;
+    const [fam, size] = $('font').value.split('|');
+    document.querySelectorAll('.phone').forEach(p => { p.style.setProperty('--display', fam); p.style.setProperty('--hsize', size); });
+    const name = $('name').value.trim();
+    document.querySelectorAll('.hello').forEach(e => { e.textContent = name ? `${hello}, ${name}!` : hello; });
     const main = $('pick').value;
     let n = 0;
     for (const c of document.querySelectorAll('.phone canvas.paint')) {
@@ -176,10 +194,10 @@
     }
     for (const c of g.querySelectorAll('canvas')) HippoDots.paint(c, await load(c.dataset.k), { ...opts, bg: '#fffdf8' });
   }
-  for (const id of ['pick', 'theme', 'dot', 'blur', 'tile']) $(id).addEventListener('input', render);
+  for (const id of ['pick', 'theme', 'dot', 'blur', 'tile', 'font', 'name']) $(id).addEventListener('input', render);
   $('seed').addEventListener('click', () => { seed++; render(); });
-  const h = new Date().getHours();
-  document.querySelectorAll('.hello').forEach(e => { e.textContent = h >= 4 && h < 13 ? 'Buongiorno' : h >= 13 && h < 17 ? 'Salve' : 'Buona sera'; });
+  const hr = new Date().getHours();
+  const hello = hr >= 4 && hr < 13 ? 'Buongiorno' : hr >= 13 && hr < 17 ? 'Salve' : 'Buona sera';
   render();
 </script>
 </body>
