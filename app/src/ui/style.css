@@ -306,4 +306,7 @@ h2.center { text-align: center; }
   100% { box-shadow: 0 0 0 22px color-mix(in srgb, var(--ok) 0%, transparent); transform: scale(1); }
 }
 .fb.ok.exact { animation: fb-burst 0.75s ease-out 1; }
-@media (prefers-reduced-motion: reduce) { .fb.ok.exact { animation: none; } }
+/* a wrong answer gives the box a short shake (Edvard, 2026-12-14): small and quick, once */
+@keyframes fb-shake { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-5px); } 40% { transform: translateX(4px); } 60% { transform: translateX(-3px); } 80% { transform: translateX(2px); } }
+.fb.wrong { animation: fb-shake 0.35s ease-in-out 1; }
+@media (prefers-reduced-motion: reduce) { .fb.ok.exact, .fb.wrong { animation: none; } }
