@@ -1,7 +1,8 @@
 // Builds index.html: lesson 1 as the app shows it now and with the new story layout (Edvard, 2026-12-14):
 // bold speaker names in their own column, right-aligned so they end on one vertical line, the Italian starting on
 // the other side; narration across the whole width; a book feel (a large initial on the scene, an ornament between
-// chapters). Built into the app on 2026-12-14; this page now compares the old and new layout in every colour theme.
+// chapters). Built into the app on 2026-12-14. Now compares the app with a proposal (the name plays the line) in every colour theme,
+// plus two browner Toscana notte proposals.
 // Reads the real app/public/content.json and the theme colours from app/src/ui/style.css; the font is embedded so
 // the page works when opened as a local file. Run: node tools/story-mockup/build.mjs
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -16,7 +17,13 @@ const themes = {};
 for (const m of css.matchAll(/(?:^|\n)(:root|html\[data-theme="([a-z-]+)"\]) \{([^}]*)\}/g)) {
   themes[m[2] ?? 'italia'] = Object.fromEntries([...m[3].matchAll(/--([a-z-]+):\s*(#[0-9a-fA-F]{3,6})/g)].map(x => [x[1], x[2]]));
 }
-const NAMES = { italia: 'Italia', ink: 'Bläck', venezia: 'Venezia', toscana: 'Toscana', 'italia-notte': 'Italia notte', 'venezia-notte': 'Venezia notte', 'toscana-notte': 'Toscana notte' };
+// proposals for Toscana notte (Edvard, 2026-12-14: "a little more dark and brownish"); only in this mockup until he picks one
+const BROWN = {
+  'toscana-notte-a': { bg: '#231512', paper: '#321f1b', stone: '#4f3730' },
+  'toscana-notte-b': { bg: '#1c1310', paper: '#2a1d18', stone: '#47352d' },
+};
+for (const [n, v] of Object.entries(BROWN)) themes[n] = { ...themes['toscana-notte'], ...v };
+const NAMES = { 'toscana-notte-a': 'Toscana notte, förslag A (lite mörkare, brunare)', 'toscana-notte-b': 'Toscana notte, förslag B (ännu mörkare, mer brunt)', italia: 'Italia', ink: 'Bläck', venezia: 'Venezia', toscana: 'Toscana', 'italia-notte': 'Italia notte', 'venezia-notte': 'Venezia notte', 'toscana-notte': 'Toscana notte' };
 const font = f => 'data:font/woff2;base64,' + readFileSync(join(root, 'app/src/ui/fonts', f)).toString('base64');
 const L = content.lessons.find(l => l.id === (process.argv[2] ?? 'L001'));
 const focus = new Set([...L.newWords, ...L.hiddenWords]);
@@ -28,14 +35,17 @@ const lines = (ls, layout) => ls.map((l, i) => {
   if (l.action) return `<p class="action">${esc(l.action)}</p>`;
   const extra = `<div class="cl">${esc(l.cl)}</div>${showSv ? `<div class="sv">${esc(l.sv)}</div>` : ''}`;
   if (layout === 'now') return `<div class="line"><div class="head"><span class="who">${esc(l.who)}</span><button class="small">▶</button><button class="small"${showSv ? ' aria-pressed="true"' : ''}>sv</button></div><div class="it">${italian(l)}</div>${extra}</div>`;
+  const sv = `<button class="small"${showSv ? ' aria-pressed="true"' : ''}>sv</button>`;
+  // proposal (Edvard, 2026-12-14): the name is the play button, a small ▶ under it; only sv stays on the right
+  if (layout === 'name') return `<div class="line"><button class="who speak" aria-label="Spela upp: ${esc(l.who)}"><span class="nm">${esc(l.who)}</span><span class="pl" aria-hidden="true">▶</span></button><div class="txt"><div class="it">${italian(l)}</div>${extra}</div><span class="btns">${sv}</span></div>`;
   return `<div class="line"><span class="who">${esc(l.who)}</span><div class="txt"><div class="it">${italian(l)}</div>${extra}</div><span class="btns"><button class="small">▶</button><button class="small"${showSv ? ' aria-pressed="true"' : ''}>sv</button></span></div>`;
 }).join('\n');
 const lesson = layout => {
   const chapters = L.chapters.map((ch, n) => `
-    ${layout === 'new' ? `<div class="ornament" aria-hidden="true"><span>❦</span></div><div class="chapno">Capitolo ${n + 1}</div>` : ''}
+    ${layout !== 'now' ? `<div class="ornament" aria-hidden="true"><span>❦</span></div><div class="chapno">Capitolo ${n + 1}</div>` : ''}
     <h2>${esc(ch.title)}</h2>
     <div class="story">${lines(ch.lines, layout)}</div>`).join('\n');
-  return `<div class="phone ${layout}"><div class="scroll">
+  return `<div class="phone ${layout === 'name' ? 'new name' : layout}"><div class="scroll">
     <div class="top">← Tillbaka <span>${L.id} · ${esc(L.theme)}</span></div>
     <h1>${esc(L.theme)}</h1>
     <p class="scene">${esc(L.scene)}</p>
@@ -88,6 +98,11 @@ button.small[aria-pressed="true"] { background: var(--sky-pale); }
 .ornament::before, .ornament::after { content: ''; flex: 1; border-top: 1px solid var(--stone); }
 .chapno { text-align: center; font-variant: small-caps; letter-spacing: 0.08em; color: var(--muted); font-size: 1rem; }
 .new h2 { text-align: center; margin-top: 0; }
+/* proposal: the speaker's name is the play button (bold name, a small ▶ under it in the main colour); the button column keeps only sv */
+.name .who.speak { font: inherit; font-weight: 700; font-size: 1.1rem; color: var(--text); background: none; border: none; padding: 0.1rem 0 0; margin: 0;
+  min-height: 44px; min-width: 44px; display: flex; flex-direction: column; align-items: flex-end; line-height: 1.25; cursor: pointer; }
+.name .who.speak .pl { font-size: 0.75rem; color: var(--main); margin-top: 2px; }
+.name .who.speak:active .nm { color: var(--main); }
 </style></head>
 <body class="t-italia">
 <header class="ctl"><h1>${L.id}: ny berättelselayout (mockup)</h1>
@@ -96,8 +111,8 @@ button.small[aria-pressed="true"] { background: var(--sky-pale); }
   <label><input type="checkbox" id="cl"> Ordagrant</label>
 </header>
 <div class="frames">
-  <figure><figcaption>Förut <small>The old layout, before 2026-12-14.</small></figcaption>${lesson('now')}</figure>
   <figure><figcaption>Nu, i appen <small>Bold names right-aligned in one column; the Italian starts on the other side; narration across the full width. A large initial on the scene, an ornament and "Capitolo n" before each chapter. The second line has its Swedish open.</small></figcaption>${lesson('new')}</figure>
+  <figure><figcaption>Förslag: namnet spelar upp <small>Tap the speaker's name to hear the line; a small ▶ under the name shows it can be tapped. ▶ leaves the right-hand column, so only sv stays there and the Italian gets about 48 px more width.</small></figcaption>${lesson('name')}</figure>
 </div>
 <script>
   const t = document.getElementById('theme'), cl = document.getElementById('cl');
