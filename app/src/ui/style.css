@@ -1,6 +1,10 @@
 /* Hippolangus v1. Colours: docs/architecture.md (Edvard's palette, 2026-12-12; tools/palette/research.html). Ported from the learner test view (deleted 2026-12-12; in git history).
    Font sizes are in rem, so the text-size setting (root font size) scales everything.
    Phone width only: on a computer it is a centred phone-width column (Edvard, 2026-12-07). */
+/* EB Garamond (Edvard, 2026-12-14), the app's font; SIL Open Font License, text in public/fonts/OFL-EB-Garamond.txt.
+   Latin only (å ä ö and the Italian accents), variable weight 400–800: 44 KB upright + 48 KB italic. */
+@font-face { font-family: 'EB Garamond'; font-style: normal; font-display: swap; font-weight: 400 800; src: url(./fonts/eb-garamond-latin-wght-normal.woff2) format('woff2'); }
+@font-face { font-family: 'EB Garamond'; font-style: italic; font-display: swap; font-weight: 400 800; src: url(./fonts/eb-garamond-latin-wght-italic.woff2) format('woff2'); }
 :root {
   /* the default theme, Italia (Edvard, 2026-12-12): a warm beige page, dark green main colour, a coral accent (green, cream and red: Italy).
      The only theme checked for colour blindness; the other three (below) are chosen for style (Edvard, 2026-12-12). */
@@ -19,7 +23,7 @@
   --prev: #66645e; /* "Tidigare…": a bleaker story text (Edvard; 5.2:1 on the beige) */
   --gram: #6E3FA3; /* F3 today's grammar in the story (Edvard: keep the purple; 6.3:1 on the beige) */
   /* design page controls (#/design) */
-  --radius: 10px; --font: system-ui, sans-serif; --lh: 1.55;
+  --radius: 10px; --font: 'EB Garamond', Georgia, serif; --lh: 1.55;
 }
 /* Colour themes, chosen in Settings (Edvard, 2026-12-12). Each block overrides every colour of :root.
    Chosen for style, not checked for colour blindness (Italia is the safe one). All text pairs pass WCAG 4.5:1 and
@@ -56,22 +60,33 @@ html[data-theme="toscana"] {
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--bg); color: var(--text); font: 1.125rem/var(--lh) var(--font); }
+/* Garamond's small letters are about 15% smaller than the plain font's at the same size: font-size-adjust evens that out */
+html[data-font="garamond"] body { font-size-adjust: 0.46; }
+/* Settings → Typsnitt → Enkelt: the phone's own plain font, easier for some readers (dyslexia, weak eyesight) */
+html[data-font="plain"] { --font: system-ui, sans-serif; }
 main { max-width: 30rem; margin: 0 auto; padding: 0.5rem 1rem 9rem; }
 h1 { font-size: 1.5rem; margin: 0.75rem 0 0.25rem; } h2 { font-size: 1.3rem; margin: 1rem 0 0.5rem; } h3 { font-size: 1.125rem; margin: 0.9rem 0 0.4rem; }
 .muted { color: var(--muted); font-size: 1rem; }
 a { color: var(--main); }
 
-/* the main page (Edvard, 2026-12-14): greeting, the next lesson in the accent colour, tiles in the main colour, two per row */
-.homehead { display: flex; align-items: center; gap: 0.5rem; margin-top: 0.5rem; }
-.homehead h1 { margin: 0; font-size: 1.75rem; }
-.homehead .spacer { flex: 1; }
+/* the main page (Edvard, 2026-12-14; layout A of tools/home-mockup): the painting fading into the page, the place name
+   bottom right, the greeting, the next lesson in the accent colour, tiles in the main colour with icons, two per row */
+main.home { padding-top: 0; }
+.homehero { position: relative; height: 270px; margin: 0 -1rem; }
+canvas.painting { display: block; width: 100%; height: 100%; -webkit-mask-image: linear-gradient(#000 62%, transparent); mask-image: linear-gradient(#000 62%, transparent); }
+.homehero .gear { position: absolute; top: calc(0.75rem + env(safe-area-inset-top)); right: 0.9rem; background: color-mix(in srgb, var(--paper) 88%, transparent); }
+.homehead { position: relative; margin-top: -74px; }
+.homehead .place { text-align: right; font-size: 0.9rem; font-style: italic; color: var(--muted); }
+.homehead h1 { margin: 0; font-size: 2rem; font-weight: 600; line-height: 1.15; text-wrap: balance; }
 .nextlesson { display: flex; flex-direction: column; align-items: flex-start; gap: 0.2rem; width: 100%; min-height: 8rem; margin: 1rem 0;
   padding: 1rem 1.1rem; text-align: left; background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 .nextlesson .nl-kind { font-size: 1rem; }
 .nextlesson .nl-title { font-size: 1.4rem; font-weight: 700; }
 .nextlesson .nl-go { margin-top: auto; font-weight: 700; }
 .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
-.tile { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 0.2rem; min-height: 5.5rem; background: var(--main); color: var(--on-main); text-align: center; }
+.tile { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 0.2rem; min-height: 6.25rem; background: var(--main); color: var(--on-main); text-align: center; }
+.tile svg { width: 30px; height: 30px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.tile svg text { fill: currentColor; stroke: none; font-family: 'EB Garamond', Georgia, serif; font-size: 21px; font-weight: 600; }
 .tile-label { font-weight: 700; font-size: 1.15rem; }
 .tile-sub { font-size: 0.9rem; }
 .tile.soon:disabled { opacity: 1; background: var(--bg); color: var(--muted); border: 2px dashed var(--stone); }

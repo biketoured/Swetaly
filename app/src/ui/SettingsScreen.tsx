@@ -2,7 +2,7 @@
 // import, and where the data lives. Never nags: the last backup date is just shown.
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useApp, THEMES, type Theme } from './AppContext';
+import { useApp, THEMES, type Theme, type Settings } from './AppContext';
 import { backupNow, importBackup, BackupError } from '../storage/backup';
 import { italianVoiceName, setSpeechRate, speechAvailable } from './speech';
 import { Rich, TopBar } from './parts';
@@ -61,6 +61,16 @@ export function SettingsScreen({ onBack }: { onBack: () => void }) {
       <label className="field">{t('settings.theme')}
         <select value={settings.theme} onChange={e => void setSettings({ theme: e.target.value as Theme })}>
           {THEMES.map(th => <option key={th} value={th}>{t(`settings.theme_${th}`)}</option>)}
+        </select>
+      </label>
+      <label className="field">{t('settings.font')}
+        <select value={settings.font} onChange={e => void setSettings({ font: e.target.value as Settings['font'] })}>
+          <option value="garamond">{t('settings.fontGaramond')}</option><option value="plain">{t('settings.fontPlain')}</option>
+        </select>
+      </label>
+      <label className="field">{t('settings.picture')}
+        <select value={settings.picture} onChange={e => void setSettings({ picture: e.target.value as Settings['picture'] })}>
+          <option value="dots">{t('settings.pictureDots')}</option><option value="mosaic">{t('settings.pictureMosaic')}</option><option value="blur">{t('settings.pictureBlur')}</option>
         </select>
       </label>
       <label className="field">{t('settings.speechRate')}

@@ -1,14 +1,64 @@
-// The main page (Edvard, 2026-12-14): an Italian greeting for the phone's local time, one big accent-coloured button
-// to the next lesson, then tiles in the main colour, two per row: Ordlista, Grammatikbok (coming), Dojo, Arkiv,
-// Spel (coming). Settings behind the gear. No bottom menu: every other screen has a back arrow to this page.
+// The main page (Edvard, 2026-12-14; mockup in tools/home-mockup, layout A): one of Edvard's photos as a painting at
+// the top, fading into the page (style in Settings: dots, mosaic or blur; ui/painting.ts), the place name in its
+// bottom right corner, an Italian greeting for the phone's local time, one big accent-coloured button to the next
+// lesson, then tiles in the main colour with a line icon each, two per row: Ordlista, Grammatikbok (coming), Dojo,
+// Arkiv, Spel (coming). Settings behind the gear. No bottom menu: every other screen has a back arrow to this page.
 // Also the Dojo page: the three dojos (words, writing, grammar), each saying whether something is waiting.
+import { useEffect, useRef, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useApp } from './AppContext';
 import { nextLesson, dojoQueue, writeQueue } from '../engine/queues';
 import { duePoints } from '../engine/grammar';
 import { lessonMinutes } from './LessonRunner';
 import { UpdateBanner } from './UpdateBanner';
-import { PlayButton, TopBar } from './parts';
+import { TopBar } from './parts';
+import { paint, paintingFor, type PaintStyle } from './painting';
+
+/** Line icons for the tiles (drawn for Hippolangus; the stroke takes the tile's text colour). */
+const ICONS: Record<string, ReactNode> = {
+  words: <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2" /><path d="M8.5 2.5v3M12 2.5v3M15.5 2.5v3M8.5 10h7M8.5 13.5h7M8.5 17h4.5" /></svg>,
+  grammar: <svg viewBox="0 0 24 24" aria-hidden="true"><text x="12" y="19" textAnchor="middle">§</text></svg>,
+  dojo: <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 12h9" /><rect x="4" y="7.5" width="3.5" height="9" rx="1" /><rect x="16.5" y="7.5" width="3.5" height="9" rx="1" /><path d="M2.5 10v4M21.5 10v4" /></svg>,
+  archive: <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11.5L20 7.5V19a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z" /><path d="M8 4v5h7.5V4M12.5 5.5v2" /><rect x="7.5" y="13" width="9" height="7" /></svg>,
+  games: <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="15.5" width="18" height="5" rx="1.5" /><path d="M9 15.5V9.5" /><circle cx="9" cy="7" r="2.5" /><circle cx="15" cy="13.6" r="1.1" /><circle cx="18" cy="13.6" r="1.1" /></svg>,
+};
+
+/** The learning day as a number (the day starts at 04:00, local time), to pick today's painting. */
+function dayNumber(ts: number): number {
+  const d = new Date(ts - 4 * 3600_000);
+  return Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86_400_000);
+}
+
+/** Painted canvases, so returning to the main page doesn't paint again: key = picture, style, colours and size. */
+const painted = new Map<string, HTMLCanvasElement>();
+
+function Painting({ id, style, theme }: { id: string; style: PaintStyle; theme: string }) {
+  const ref = useRef<HTMLCanvasElement>(null);
+  useEffect(() => {
+    const canvas = ref.current;
+    if (!canvas || !canvas.getContext?.('2d')) return;
+    const css = getComputedStyle(document.documentElement);
+    const bg = css.getPropertyValue('--bg').trim(), grout = css.getPropertyValue('--stone').trim();
+    const key = [id, style, bg, grout, canvas.clientWidth, canvas.clientHeight].join('|');
+    const show = (from: HTMLCanvasElement) => {
+      canvas.width = from.width; canvas.height = from.height;
+      canvas.getContext('2d')!.drawImage(from, 0, 0);
+    };
+    const done = painted.get(key);
+    if (done) { show(done); return; }
+    let alive = true;
+    const img = new Image();
+    img.onload = () => {
+      if (!alive) return;
+      // paint off screen at the visible canvas's size, keep it, then copy it in
+      const off = document.createElement('canvas');
+      if (paint(off, img, { style, bg, grout, width: canvas.clientWidth, height: canvas.clientHeight })) { painted.set(key, off); show(off); }
+    };
+    img.src = `${import.meta.env.BASE_URL}paintings/${id}.jpg`;
+    return () => { alive = false; };
+  }, [id, style, theme]);
+  return <canvas ref={ref} className="painting" aria-hidden="true" />;
+}
 
 /** The greeting for an hour of the day (local time). Native check pending (content/checks-pending.md). */
 export function greeting(hour: number): string {
@@ -24,21 +74,25 @@ export function HomeScreen({ go }: { go: (hash: string) => void }) {
   const t0 = now();
   const waiting = dojoQueue(content, state, t0).length + writeQueue(content, state, t0).queue.length + duePoints(content, state, t0).length;
   const hello = greeting(new Date(t0).getHours());
-  const tile = (label: string, onClick: (() => void) | null, sub?: string) => (
+  const pic = paintingFor(dayNumber(t0));
+  const tile = (icon: string, label: string, onClick: (() => void) | null, sub?: string) => (
     <button type="button" className={`tile${onClick ? '' : ' soon'}`} disabled={!onClick} onClick={onClick ?? undefined}>
+      {ICONS[icon]}
       <span className="tile-label">{label}</span>
       {(sub || !onClick) && <span className="tile-sub">{onClick ? sub : t('home.soon')}</span>}
     </button>
   );
   return (
     <main className="home">
-      <UpdateBanner />
-      <div className="homehead">
-        <h1 lang="it">{hello}</h1>
-        <PlayButton text={hello} />
-        <span className="spacer" />
+      <div className="homehero">
+        <Painting id={pic.id} style={settings.picture} theme={settings.theme} />
         <button type="button" className="small gear" aria-label={t('nav.settings')} onClick={() => go('#/settings')}>⚙</button>
       </div>
+      <div className="homehead">
+        {pic.place && <div className="place">{pic.place}</div>}
+        <h1 lang="it">{hello}</h1>
+      </div>
+      <UpdateBanner />
       {nl ? (
         <button type="button" className="nextlesson" onClick={() => go(`#/lesson/${nl.id}`)}>
           <span className="nl-kind">{t('today.next')}</span>
@@ -47,11 +101,11 @@ export function HomeScreen({ go }: { go: (hash: string) => void }) {
         </button>
       ) : <div className="card"><p>{t('today.allDone')}</p></div>}
       <div className="tiles">
-        {tile(t('nav.words'), () => go('#/ordlista'))}
-        {tile(t('home.grammarBook'), null)}
-        {tile(t('home.dojo'), () => go('#/dojos'), waiting > 0 ? (settings.backlogCounter ? t('home.waitingCount', { n: waiting }) : t('home.waiting')) : undefined)}
-        {tile(t('home.archive'), () => go('#/arkiv'))}
-        {tile(t('home.games'), null)}
+        {tile('words', t('nav.words'), () => go('#/ordlista'))}
+        {tile('grammar', t('home.grammarBook'), null)}
+        {tile('dojo', t('home.dojo'), () => go('#/dojos'), waiting > 0 ? (settings.backlogCounter ? t('home.waitingCount', { n: waiting }) : t('home.waiting')) : undefined)}
+        {tile('archive', t('home.archive'), () => go('#/arkiv'))}
+        {tile('games', t('home.games'), null)}
       </div>
     </main>
   );

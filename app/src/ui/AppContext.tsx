@@ -6,6 +6,7 @@ import type { AppEvent, NewEvent } from '../engine/events';
 import { replay, type LearnerState } from '../engine/state';
 import { openStore, memoryStore, stamp, type Store } from '../storage/db';
 import i18n from '../i18n';
+import type { PaintStyle } from './painting';
 
 export interface Settings {
   uiLang: 'sv' | 'en';
@@ -23,12 +24,16 @@ export interface Settings {
   wordLine: 'blue' | 'accent';
   /** the colour theme (Edvard, 2026-12-12): Italia is the default and the one checked for colour blindness; style.css */
   theme: Theme;
+  /** the main page's painting (Edvard, 2026-12-14): dots (default), mosaic or a soft blur; ui/painting.ts */
+  picture: PaintStyle;
+  /** the app's font (Edvard, 2026-12-14): EB Garamond (default) or the phone's plain font, easier for some readers */
+  font: 'garamond' | 'plain';
 }
 
 export const THEMES = ['italia', 'ink', 'venezia', 'toscana'] as const;
 export type Theme = typeof THEMES[number];
 
-export const DEFAULT_SETTINGS: Settings = { uiLang: 'sv', fontScale: 1, speechRate: 1, backlogCounter: false, itStyle: 'italic', showCl: false, wordLine: 'blue', theme: 'italia' };
+export const DEFAULT_SETTINGS: Settings = { uiLang: 'sv', fontScale: 1, speechRate: 1, backlogCounter: false, itStyle: 'italic', showCl: false, wordLine: 'blue', theme: 'italia', picture: 'dots', font: 'garamond' };
 
 /** A save that takes longer than this counts as failed (it is retried, and repeating a save is harmless). */
 const SAVE_TIMEOUT_MS = 4000;
@@ -68,6 +73,7 @@ export function applySettings(s: Settings): void {
   document.documentElement.dataset.itstyle = s.itStyle;
   document.documentElement.dataset.wordline = s.wordLine;
   document.documentElement.dataset.theme = s.theme;
+  document.documentElement.dataset.font = s.font;
   void i18n.changeLanguage(s.uiLang);
 }
 

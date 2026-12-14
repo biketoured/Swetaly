@@ -54,7 +54,8 @@ Hippolangus/
 │   ├─ src/engine/       pure learning logic, no React, no browser: answer checking, FSRS, replay of the
 │   │                    event log, queues, grammar pools, clues; every tunable number in config.ts
 │   ├─ src/storage/      IndexedDB event log (db.ts) and backup/import
-│   ├─ src/ui/           screens and shared widgets; style.css
+│   ├─ src/ui/           screens and shared widgets; style.css; painting.ts (the main page painting); fonts/ (EB Garamond, latin)
+│   ├─ public/paintings/ 480×270 samples of Edvard's photos for the main page; public/fonts/ = the font's OFL licence text
 │   ├─ src/content/      types of content.json, word lookup
 │   ├─ src/locales/      sv.json, en.json (a test keeps them in step)
 │   ├─ scripts/          check-licences.mjs, publish-web.mjs (builds the test site into .web/)

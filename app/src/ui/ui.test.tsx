@@ -800,3 +800,40 @@ test('the home-screen notice slides out after 8 seconds', async () => {
     expect(screen.queryByText(NOTICE)).toBeNull();
   } finally { vi.useRealTimers(); }
 });
+
+// ---------- the main page's painting and the font (Edvard, 2026-12-14) ----------
+test('the painting blur keeps a flat colour flat and spreads a point; a new picture each day', async () => {
+  const { boxBlur, paintingFor, PAINTINGS } = await import('./painting');
+  const w = 9, h = 9, flat = new Uint8ClampedArray(w * h * 4).fill(120);
+  boxBlur(flat, w, h, 2);
+  expect([...flat].every(v => v === 120)).toBe(true);
+  const spot = new Uint8ClampedArray(w * h * 4);
+  spot[(4 * w + 4) * 4] = 255;                                   // one red pixel in the middle
+  boxBlur(spot, w, h, 1);
+  expect(spot[(4 * w + 4) * 4]).toBeLessThan(255);
+  expect(spot[(4 * w + 5) * 4]).toBeGreaterThan(0);              // its neighbour got some red
+  expect(spot[(0 * w + 0) * 4]).toBe(0);                         // the corner did not
+  const ids = Array.from({ length: PAINTINGS.length }, (_, d) => paintingFor(20_000 + d).id);
+  expect(new Set(ids).size).toBe(PAINTINGS.length);              // a week shows every picture once
+  expect(paintingFor(20_000).id).toBe(paintingFor(20_000 + PAINTINGS.length).id);
+});
+
+test('Settings: the font (Garamond or plain) and the main page picture (dotted, mosaic, blurred) are kept', async () => {
+  const store = memoryStore();
+  await start(store, '#/settings');
+  expect(document.documentElement.dataset.font).toBe('garamond');
+  await act(async () => { fireEvent.change(screen.getByLabelText('Typsnitt'), { target: { value: 'plain' } }); });
+  expect(document.documentElement.dataset.font).toBe('plain');
+  const pic = screen.getByLabelText('Startsidans bild') as HTMLSelectElement;
+  expect([...pic.options].map(o => o.textContent)).toEqual(['Prickad', 'Mosaik', 'Blurrad']);
+  await act(async () => { fireEvent.change(pic, { target: { value: 'mosaic' } }); });
+  expect(await store.get('settings')).toMatchObject({ font: 'plain', picture: 'mosaic' });
+  await act(async () => { fireEvent.change(screen.getByLabelText('Typsnitt'), { target: { value: 'garamond' } }); });
+});
+
+test('the main page: a painting at the top and an icon on every tile', async () => {
+  await start();
+  expect(document.querySelector('.homehero canvas.painting')).not.toBeNull();
+  expect(document.querySelectorAll('.tile svg').length).toBe(5);
+  expect(document.querySelector('.homehead .play')).toBeNull();   // no play button by the greeting (Edvard)
+});
