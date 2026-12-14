@@ -591,7 +591,7 @@ test('a lesson has no read-all button; each line has its own', async () => {
   expect(document.querySelectorAll('.line .play').length).toBe(content.lessons[0].chapters[0].lines.filter(l => l.it).length);
 });
 
-test('story layout (2026-12-14): ornament, "Capitolo 1" and the title; each line reads name, Italian, then its buttons', async () => {
+test('story layout (2026-12-14): ornament, "Capitolo 1" and the title; each line reads name (the play button), Italian, then sv', async () => {
   await start(memoryStore(), '#/lesson/L001');
   await click(byName(/^Börja$/)!);
   const ch = content.lessons[0].chapters[0];
@@ -600,7 +600,11 @@ test('story layout (2026-12-14): ornament, "Capitolo 1" and the title; each line
   expect(document.querySelector('h2.chaptitle')!.textContent).toBe(ch.title);
   const first = ch.lines.find(l => l.it)!;
   const parts = [...document.querySelector(`#line-${first.id}`)!.children].map(e => e.className);
-  expect(parts).toEqual(['who', 'txt', 'btns']);
+  expect(parts).toEqual(['who speak play', 'txt', 'btns']);
+  const who = document.querySelector(`#line-${first.id} .who`)!;
+  expect(who.tagName).toBe('BUTTON');
+  expect(who.getAttribute('aria-label')).toContain(first.who);
+  expect(document.querySelector(`#line-${first.id} .btns`)!.textContent).toBe('sv');
   // narration sits in the same grid, across the whole width (style.css), not inside a line
   expect(document.querySelectorAll('.story > .action')).toHaveLength(ch.lines.filter(l => l.action).length);
 });

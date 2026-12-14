@@ -79,14 +79,14 @@ html[data-theme="venezia-notte"] {
   --stone: #33425b; --sky-deep: #eab0c0; --sky-pale: #3e2232; --it-blue: #add0f6;
   --story-sv: #cbd0d9; --story-cl: #e3bdad; --prev: #9ea6b2; --gram: #cbabf4;
 }
-/* Toscana notte: a deep wine page, light-blue buttons and tiles, gold accent */
+/* Toscana notte: a dark brown-wine page, light-blue buttons and tiles, gold accent */
 html[data-theme="toscana-notte"] {
   color-scheme: dark;
-  --bg: #2a1019; --paper: #3a1a25; --main: #9cc8f0; --on-main: #1c0b12; --text: #f5ebdc; --muted: #bfaab0;
+  --bg: #231512; --paper: #321f1b; --main: #9cc8f0; --on-main: #1c0b12; --text: #f5ebdc; --muted: #bfaab0;
   --accent: #dbb264; --on-accent: #1f1408;
   --ok: #6fd3bd; --almost: #f0bf5e; --wrong: #ff9a8f; --ok-bg: #173a33; --almost-bg: #3f2f13; --wrong-bg: #561c22;
   --slip: #88d6cc; --slip-bg: #183a36;
-  --stone: #5a3a46; --sky-deep: #8fc4ea; --sky-pale: #1f2f45; --it-blue: #add0f6;
+  --stone: #4f3730; --sky-deep: #8fc4ea; --sky-pale: #1f2f45; --it-blue: #add0f6;
   --story-sv: #d8cacd; --story-cl: #e6c3a6; --prev: #ad9da2; --gram: #d6b3f7;
 }
 * { box-sizing: border-box; }
@@ -154,12 +154,18 @@ button:disabled { opacity: .55; cursor: default; }
 .tag { font-size: 0.875rem; border: 1px solid var(--stone); border-radius: var(--radius); padding: 0 0.5rem; color: var(--muted); white-space: nowrap; }
 .tag.done { border-color: var(--ok); color: var(--ok); }
 
-/* story (Edvard, 2026-12-14; tools/story-mockup): one grid, so the names column is as wide as the longest name; names bold and
-   right-aligned, the Italian starts on the other side of the same line; buttons on the right; narration across the whole width */
+/* story (Edvard, 2026-12-14; tools/story-mockup): one grid, so the names column is as wide as the longest name; the name is the
+   play button (a box like the sv button, every box as wide as the longest name, the name and ▶ centred, the first letter a
+   little larger); the Italian starts on the other side; sv on the right; narration across the whole width */
 .storywrap { container-type: inline-size; }
 .story { display: grid; grid-template-columns: max-content minmax(0, 1fr) auto; column-gap: 0.6rem; row-gap: 0.75rem; align-items: start; margin: 0.9rem 0; }
 .story .line { display: contents; }
-.story .who { grid-column: 1; text-align: right; font-weight: 700; font-size: 1.1rem; padding-top: 0.1rem; }
+.story .who { grid-column: 1; justify-self: stretch; display: flex; flex-direction: column; align-items: center; min-height: 44px; min-width: 44px;
+  margin: 0; padding: 2px 8px 3px; font-weight: 700; font-size: 1.1rem; line-height: 1.2; }
+.story .who .nm { display: block; }
+.story .who .nm::first-letter { font-size: 1.25em; }
+.story .who .pl { font-size: 0.7rem; margin-top: 1px; }
+.story .who:active { background: var(--sky-pale); }
 .story .txt { grid-column: 2; }
 .story .btns { grid-column: 3; display: flex; gap: 4px; }
 .story .action { grid-column: 1 / -1; margin: 0.1rem 0; color: var(--story-sv); }
@@ -167,7 +173,7 @@ button:disabled { opacity: .55; cursor: default; }
 @container (max-width: 20rem) {
   .story { display: block; }
   .story .line { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 0.4rem; align-items: center; margin: 0.9rem 0; }
-  .story .who { grid-column: 1; grid-row: 1; text-align: left; padding-top: 0; }
+  .story .who { grid-column: 1; grid-row: 1; justify-self: start; }
   .story .btns { grid-column: 2; grid-row: 1; }
   .story .txt { grid-column: 1 / -1; grid-row: 2; }
   .story .action { margin: 0.9rem 0; }
@@ -186,7 +192,7 @@ h2.chaptitle { text-align: center; margin-top: 0; }
 .w.plain { border-bottom: none; }
 /* Settings: the underline in coral instead of blue (Edvard, 2026-12-12). Paler: 2.5:1 on the beige, blue 4.1:1 */
 html[data-wordline="accent"] .w:not(.plain) { border-bottom-color: var(--accent); }
-.previously .who, .previously .it, .previously .action { color: var(--prev); }
+.previously .it, .previously .action { color: var(--prev); }
 .gm { color: var(--gram); text-decoration: underline 2px var(--gram); text-underline-offset: 3px; }
 /* Swedish in the story (translations and narration) is dark grey, the Italian lines stay in the normal text colour
    (Edvard, 2026-12-10). #55534c is 6.7:1 on the beige page and 7.4:1 on cards. */

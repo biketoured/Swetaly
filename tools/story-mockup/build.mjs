@@ -17,12 +17,7 @@ const themes = {};
 for (const m of css.matchAll(/(?:^|\n)(:root|html\[data-theme="([a-z-]+)"\]) \{([^}]*)\}/g)) {
   themes[m[2] ?? 'italia'] = Object.fromEntries([...m[3].matchAll(/--([a-z-]+):\s*(#[0-9a-fA-F]{3,6})/g)].map(x => [x[1], x[2]]));
 }
-// proposals for Toscana notte (Edvard, 2026-12-14: "a little more dark and brownish"); only in this mockup until he picks one
-const BROWN = {
-  'toscana-notte-a': { bg: '#231512', paper: '#321f1b', stone: '#4f3730' },
-};
-for (const [n, v] of Object.entries(BROWN)) themes[n] = { ...themes['toscana-notte'], ...v };
-const NAMES = { 'toscana-notte-a': 'Toscana notte, ny (A: mörkare, brunare)', italia: 'Italia', ink: 'Bläck', venezia: 'Venezia', toscana: 'Toscana', 'italia-notte': 'Italia notte', 'venezia-notte': 'Venezia notte', 'toscana-notte': 'Toscana notte' };
+const NAMES = { italia: 'Italia', ink: 'Bläck', venezia: 'Venezia', toscana: 'Toscana', 'italia-notte': 'Italia notte', 'venezia-notte': 'Venezia notte', 'toscana-notte': 'Toscana notte' };
 const font = f => 'data:font/woff2;base64,' + readFileSync(join(root, 'app/src/ui/fonts', f)).toString('base64');
 const L = content.lessons.find(l => l.id === (process.argv[2] ?? 'L001'));
 const focus = new Set([...L.newWords, ...L.hiddenWords]);
@@ -113,8 +108,8 @@ button.small[aria-pressed="true"] { background: var(--sky-pale); }
   <label><input type="checkbox" id="cl"> Ordagrant</label>
 </header>
 <div class="frames">
-  <figure><figcaption>Nu, i appen <small>Bold names right-aligned in one column; the Italian starts on the other side; narration across the full width. A large initial on the scene, an ornament and "Capitolo n" before each chapter. The second line has its Swedish open.</small></figcaption>${lesson('new')}</figure>
-  <figure><figcaption>Förslag: namnet spelar upp <small>Tap the speaker's name to hear the line: a box like the sv button, the first letter a little larger, a small ▶ centred under the name. ▶ leaves the right-hand column, so only sv stays there and the Italian gets about 48 px more width.</small></figcaption>${lesson('name')}</figure>
+  <figure><figcaption>Förut, med ▶-knapp <small>The layout from earlier on 2026-12-14. Bold names right-aligned in one column; the Italian starts on the other side; narration across the full width. A large initial on the scene, an ornament and "Capitolo n" before each chapter. The second line has its Swedish open.</small></figcaption>${lesson('new')}</figure>
+  <figure><figcaption>Nu, i appen: namnet spelar upp <small>Tap the speaker's name to hear the line: a box like the sv button, the first letter a little larger, a small ▶ centred under the name. ▶ leaves the right-hand column, so only sv stays there and the Italian gets about 48 px more width.</small></figcaption>${lesson('name')}</figure>
 </div>
 <script>
   const t = document.getElementById('theme'), cl = document.getElementById('cl');

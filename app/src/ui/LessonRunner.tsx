@@ -304,8 +304,9 @@ function withGrammar(text: string, off: number, gm?: [number, number][]): React.
 }
 
 /** Story lines: speaker, audio, tappable words, today's grammar marked, Ordagrant and the Swedish on demand. Also used by Arkiv.
- *  Layout (Edvard, 2026-12-14; tools/story-mockup): one grid, names bold and right-aligned in the first column, the Italian
- *  in the second, the buttons in the third; narration across the whole width. Stacked when the column is narrow (style.css). */
+ *  Layout (Edvard, 2026-12-14; tools/story-mockup): one grid; the first column holds the speaker's name as the play button
+ *  (a box like the sv button, ▶ under the name), the second the Italian, the third the sv button; narration across the
+ *  whole width. Stacked when the column is narrow (style.css). */
 export function StoryLines({ lines, lessonId, focus, onTap }: { lines: Line[]; lessonId: string; focus: Set<string>; onTap: (t: Tapped) => void }) {
   const { t } = useTranslation();
   const { content, settings } = useApp();
@@ -315,7 +316,9 @@ export function StoryLines({ lines, lessonId, focus, onTap }: { lines: Line[]; l
     <div className="storywrap"><div className="story">
       {lines.map(l => l.action ? <p key={l.id} className="action">{l.action}</p> : (
         <div key={l.id} id={`line-${l.id}`} className="line">
-          <span className="who">{l.who}</span>
+          <button type="button" className="who speak play" aria-label={`${t('common.listen')}: ${l.who}`} onClick={() => say(l.it!)}>
+            <span className="nm">{l.who}</span><span className="pl" aria-hidden="true">▶</span>
+          </button>
           <div className="txt">
             <div className="it" lang="it">
               {(() => {
@@ -334,7 +337,6 @@ export function StoryLines({ lines, lessonId, focus, onTap }: { lines: Line[]; l
             {showSv.has(l.id) && <div className="sv">{l.sv}</div>}
           </div>
           <span className="btns">
-            <PlayButton text={l.it!} />
             <button type="button" className="small" aria-pressed={showSv.has(l.id)} aria-label={t('lesson.showSv')}
               onClick={() => setShowSv(s => { const n = new Set(s); if (n.has(l.id)) n.delete(l.id); else n.add(l.id); return n; })}>sv</button>
           </span>

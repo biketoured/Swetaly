@@ -63,7 +63,7 @@ Hippolangus/
 │
 ├─ tools/palette/        palette picker, open in a browser: research.html = the research rule (OKLCH, contrast and colour-blindness checks); index.html = the old golden-angle rule
 ├─ tools/home-mockup/    main page with dot paintings of Edvard's photos, open index.html in a browser; dots.js paints, paintings/ = 480×270 samples (no originals), build.mjs embeds them in paintings.js
-├─ tools/story-mockup/   lesson 1 in the old and new story layout, in every colour theme; build.mjs writes index.html from app/public/content.json and app/src/ui/style.css
+├─ tools/story-mockup/   lesson 1 in the earlier and current story layout, in every colour theme; build.mjs writes index.html from app/public/content.json and app/src/ui/style.css
 ├─ tools/speech-test/    one-off phone capability test; kept for when speech recognition returns
 └─ .claude/              agents/ (the panel and personas), skills/lesson-loop/
 ```
