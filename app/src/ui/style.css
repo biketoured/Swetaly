@@ -38,10 +38,10 @@ html[data-theme="ink"] {
   --stone: #c5c7cb; --sky-deep: #2750c7; --sky-pale: #cadcf9; --it-blue: #193ba1;
   --story-sv: #4b4d52; --story-cl: #625245; --prev: #595b5e; --gram: #6c329f;
 }
-/* Venezia: deep wine red, lagoon blues and gold frames; a light-blue page with ivory cards (Edvard swapped them, 2026-12-12);
+/* Venezia: deep wine red, lagoon blues and gold frames; an ivory page with light-blue cards and buttons;
    very light wine text on wine buttons */
 html[data-theme="venezia"] {
-  --bg: #e1f3fe; --paper: #fcf6ed; --main: #63162d; --on-main: #ffeaed; --text: #211516; --muted: #56626e;
+  --bg: #fcf6ed; --paper: #e1f3fe; --main: #63162d; --on-main: #ffeaed; --text: #211516; --muted: #56626e;
   --accent: #ca9d42; --on-accent: #211516; /* 7.1:1 */
   --ok: #006d64; --almost: #8a5600; --wrong: #ac172b; --ok-bg: #cdf3ed; --almost-bg: #fce6c9; --wrong-bg: #ffe2e0;
   --slip: #3f9086; --slip-bg: #e7faf7;
@@ -56,6 +56,38 @@ html[data-theme="toscana"] {
   --slip: #5c947c; --slip-bg: #e5f5ed;
   --stone: #cdbba2; --sky-deep: #386a86; --sky-pale: #b7d7e7; --it-blue: #1e4665;
   --story-sv: #4f463c; --story-cl: #634632; --prev: #5b544c; --gram: #633481;
+}
+/* Three dark themes (Edvard, 2026-12-14): light text on a dark page; every text pair ≥ 4.5:1 (lowest 5.9:1, grey on cards in Italia notte).
+   Feedback keeps its meaning: teal right, amber almost, red wrong, on dark tints. */
+/* Italia notte: Italia at night: a deep green page, mint buttons, coral accent */
+html[data-theme="italia-notte"] {
+  color-scheme: dark;
+  --bg: #14201a; --paper: #1c2b23; --main: #9fd4b0; --on-main: #10201a; --text: #efe8da; --muted: #aaa395;
+  --accent: #ef8f7b; --on-accent: #1b1310;
+  --ok: #6fd3bd; --almost: #f0bf5e; --wrong: #ff9583; --ok-bg: #173b33; --almost-bg: #3d3014; --wrong-bg: #43201a;
+  --slip: #8fd6c6; --slip-bg: #183a34;
+  --stone: #3d4d44; --sky-deep: #80b6d6; --sky-pale: #233a4b; --it-blue: #a3c9ee;
+  --story-sv: #cdc6b8; --story-cl: #dcbb92; --prev: #a39c8f; --gram: #cfa9f5;
+}
+/* Venezia notte: a night-blue page, lagoon-blue buttons and tiles, rose word underlines, gold accent */
+html[data-theme="venezia-notte"] {
+  color-scheme: dark;
+  --bg: #0f1a2a; --paper: #172539; --main: #8cc0ea; --on-main: #0c1828; --text: #f3ece0; --muted: #a6aebb;
+  --accent: #dbb264; --on-accent: #1c1408;
+  --ok: #66d1c4; --almost: #efc36c; --wrong: #ff8f96; --ok-bg: #123838; --almost-bg: #3d3015; --wrong-bg: #43182a;
+  --slip: #88d6cc; --slip-bg: #143a3a;
+  --stone: #33425b; --sky-deep: #eab0c0; --sky-pale: #3e2232; --it-blue: #add0f6;
+  --story-sv: #cbd0d9; --story-cl: #e3bdad; --prev: #9ea6b2; --gram: #cbabf4;
+}
+/* Toscana notte: a deep wine page, light-blue buttons and tiles, gold accent */
+html[data-theme="toscana-notte"] {
+  color-scheme: dark;
+  --bg: #2a1019; --paper: #3a1a25; --main: #9cc8f0; --on-main: #1c0b12; --text: #f5ebdc; --muted: #bfaab0;
+  --accent: #dbb264; --on-accent: #1f1408;
+  --ok: #6fd3bd; --almost: #f0bf5e; --wrong: #ff9a8f; --ok-bg: #173a33; --almost-bg: #3f2f13; --wrong-bg: #561c22;
+  --slip: #88d6cc; --slip-bg: #183a36;
+  --stone: #5a3a46; --sky-deep: #8fc4ea; --sky-pale: #1f2f45; --it-blue: #add0f6;
+  --story-sv: #d8cacd; --story-cl: #e6c3a6; --prev: #ad9da2; --gram: #d6b3f7;
 }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
@@ -112,7 +144,7 @@ button:disabled { opacity: .55; cursor: default; }
 .icon { width: 22px; height: 22px; vertical-align: middle; }
 
 /* Today and the lesson list */
-.card, .scene { background: var(--paper); border: 1px solid var(--stone); border-radius: var(--radius); padding: 0.75rem 0.9rem; margin: 0.6rem 0; }
+.card { background: var(--paper); border: 1px solid var(--stone); border-radius: var(--radius); padding: 0.75rem 0.9rem; margin: 0.6rem 0; }
 .today-title { font-size: 1.2rem; font-weight: 700; }
 .dojo-link { width: 100%; margin-top: 0.6rem; }
 .lesson { display: flex; width: 100%; text-align: left; align-items: center; gap: 0.75rem; padding: 0.75rem; margin: 0.5rem 0; border: 1px solid var(--stone); border-radius: var(--radius); background: var(--paper); color: var(--text); min-height: 64px; }
@@ -122,10 +154,32 @@ button:disabled { opacity: .55; cursor: default; }
 .tag { font-size: 0.875rem; border: 1px solid var(--stone); border-radius: var(--radius); padding: 0 0.5rem; color: var(--muted); white-space: nowrap; }
 .tag.done { border-color: var(--ok); color: var(--ok); }
 
-/* story */
-.line { margin: 0.9rem 0; padding: 0.25rem 0; border-radius: 6px; }
-.who { font-weight: 700; font-size: 1rem; }
+/* story (Edvard, 2026-12-14; tools/story-mockup): one grid, so the names column is as wide as the longest name; names bold and
+   right-aligned, the Italian starts on the other side of the same line; buttons on the right; narration across the whole width */
+.storywrap { container-type: inline-size; }
+.story { display: grid; grid-template-columns: max-content minmax(0, 1fr) auto; column-gap: 0.6rem; row-gap: 0.75rem; align-items: start; margin: 0.9rem 0; }
+.story .line { display: contents; }
+.story .who { grid-column: 1; text-align: right; font-weight: 700; font-size: 1.1rem; padding-top: 0.1rem; }
+.story .txt { grid-column: 2; }
+.story .btns { grid-column: 3; display: flex; gap: 4px; }
+.story .action { grid-column: 1 / -1; margin: 0.1rem 0; color: var(--story-sv); }
+/* a narrow column (large text in Settings, a small phone): name above the line, as before, so the Italian keeps its width */
+@container (max-width: 20rem) {
+  .story { display: block; }
+  .story .line { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 0.4rem; align-items: center; margin: 0.9rem 0; }
+  .story .who { grid-column: 1; grid-row: 1; text-align: left; padding-top: 0; }
+  .story .btns { grid-column: 2; grid-row: 1; }
+  .story .txt { grid-column: 1 / -1; grid-row: 2; }
+  .story .action { margin: 0.9rem 0; }
+}
 .it { font-size: 1.25rem; }
+/* the book feel: the scene as plain text with a large initial, an ornament and "Capitolo n" before each chapter */
+.scene { font-size: 1.12rem; margin: 0.6rem 0 1rem; }
+.scene::first-letter { float: left; font-size: 3.6rem; line-height: 0.85; padding: 0.4rem 0.5rem 0 0; color: var(--accent); font-weight: 600; }
+.ornament { display: flex; align-items: center; gap: 0.75rem; color: var(--accent); margin: 1.4rem 0 0.25rem; }
+.ornament::before, .ornament::after { content: ''; flex: 1; border-top: 1px solid var(--stone); }
+.chapno { text-align: center; font-variant: small-caps; letter-spacing: 0.08em; color: var(--muted); font-size: 1rem; }
+h2.chaptitle { text-align: center; margin-top: 0; }
 .w { border-bottom: 2px dashed var(--sky-deep); cursor: pointer; }
 .w:focus-visible { outline: 2px solid var(--sky-deep); }
 /* only the lesson's new, side and known words are underlined; the others can still be tapped (Edvard, 2026-12-12) */
@@ -134,15 +188,13 @@ button:disabled { opacity: .55; cursor: default; }
 html[data-wordline="accent"] .w:not(.plain) { border-bottom-color: var(--accent); }
 .previously .who, .previously .it, .previously .action { color: var(--prev); }
 .gm { color: var(--gram); text-decoration: underline 2px var(--gram); text-underline-offset: 3px; }
-.line .head { display: flex; align-items: center; gap: 0.4rem; }
-.line .head .who { flex: 1; }
 /* Swedish in the story (translations and narration) is dark grey, the Italian lines stay in the normal text colour
    (Edvard, 2026-12-10). #55534c is 6.7:1 on the beige page and 7.4:1 on cards. */
 .sv { margin-top: 0.25rem; font-size: 1.125rem; color: var(--story-sv); }
 .cl { margin-top: 0.15rem; font-size: 1.0625rem; font-style: italic; color: var(--story-cl); }
 .chaphead { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
+.chaphead p { margin: 0.4rem 0; }
 .chaphead button[aria-pressed="true"] { background: var(--sky-pale); border-color: var(--sky-deep); }
-.action { margin: 0.9rem 0; padding: 0.1rem 0 0.1rem 0.6rem; border-left: 4px solid var(--stone); color: var(--story-sv); }
 .note { background: var(--paper); border-left: 4px solid var(--stone); padding: 0.5rem 0.75rem; margin: 0.6rem 0; font-size: 1.06rem; white-space: pre-line; }
 .note i { font-style: normal; font-weight: 600; }
 details summary { cursor: pointer; color: var(--main); min-height: 32px; }

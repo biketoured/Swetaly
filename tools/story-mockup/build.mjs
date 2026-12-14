@@ -1,7 +1,8 @@
 // Builds index.html: lesson 1 as the app shows it now and with the new story layout (Edvard, 2026-12-14):
 // bold speaker names in their own column, right-aligned so they end on one vertical line, the Italian starting on
 // the other side; narration across the whole width; a book feel (a large initial on the scene, an ornament between
-// chapters); light and the two draft dark themes. Reads the real app/public/content.json; the font is embedded so
+// chapters). Built into the app on 2026-12-14; this page now compares the old and new layout in every colour theme.
+// Reads the real app/public/content.json and the theme colours from app/src/ui/style.css; the font is embedded so
 // the page works when opened as a local file. Run: node tools/story-mockup/build.mjs
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
@@ -9,7 +10,13 @@ import { fileURLToPath } from 'node:url';
 const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, '..', '..');
 const content = JSON.parse(readFileSync(join(root, 'app/public/content.json'), 'utf8'));
-const dark = JSON.parse(readFileSync(join(here, 'dark-themes.json'), 'utf8'));
+// the colour themes, read from the app's stylesheet (:root is Italia), so the mockup always shows the app's colours
+const css = readFileSync(join(root, 'app/src/ui/style.css'), 'utf8');
+const themes = {};
+for (const m of css.matchAll(/(?:^|\n)(:root|html\[data-theme="([a-z-]+)"\]) \{([^}]*)\}/g)) {
+  themes[m[2] ?? 'italia'] = Object.fromEntries([...m[3].matchAll(/--([a-z-]+):\s*(#[0-9a-fA-F]{3,6})/g)].map(x => [x[1], x[2]]));
+}
+const NAMES = { italia: 'Italia', ink: 'Bläck', venezia: 'Venezia', toscana: 'Toscana', 'italia-notte': 'Italia notte', 'venezia-notte': 'Venezia notte', 'toscana-notte': 'Toscana notte' };
 const font = f => 'data:font/woff2;base64,' + readFileSync(join(root, 'app/src/ui/fonts', f)).toString('base64');
 const L = content.lessons.find(l => l.id === (process.argv[2] ?? 'L001'));
 const focus = new Set([...L.newWords, ...L.hiddenWords]);
@@ -35,11 +42,7 @@ const lesson = layout => {
     ${chapters}
   </div></div>`;
 };
-const light = {
-  italia: { bg: '#f7efe0', paper: '#fdfaf4', main: '#1e4731', 'on-main': '#fdfaf4', text: '#1d1a15', muted: '#716b5f', accent: '#e37e6a', stone: '#d4c5ac', 'sky-deep': '#4A7A96', 'sky-pale': '#B8D4E0', 'story-sv': '#55534c', 'story-cl': '#6b5235' },
-  venezia: { bg: '#e1f3fe', paper: '#fcf6ed', main: '#63162d', 'on-main': '#ffeaed', text: '#211516', muted: '#56626e', accent: '#ca9d42', stone: '#d8ba79', 'sky-deep': '#296898', 'sky-pale': '#bad8f4', 'story-sv': '#434e5b', 'story-cl': '#704545' },
-};
-const themeCss = Object.entries({ ...light, ...dark }).map(([n, t]) => `.t-${n} .phone { ${Object.entries(t).map(([k, v]) => `--${k}: ${v};`).join(' ')} }`).join('\n');
+const themeCss = Object.entries(themes).map(([n, t]) => `.t-${n} .phone { ${Object.entries(t).map(([k, v]) => `--${k}: ${v};`).join(' ')} }`).join('\n');
 const html = `<!DOCTYPE html>
 <html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hippolangus – ${L.id} med nya berättelselayouten (mockup)</title>
@@ -89,13 +92,12 @@ button.small[aria-pressed="true"] { background: var(--sky-pale); }
 <body class="t-italia">
 <header class="ctl"><h1>${L.id}: ny berättelselayout (mockup)</h1>
   <label>Tema <select id="theme">
-    <option value="t-italia">Italia</option><option value="t-venezia">Venezia</option>
-    <option value="t-notte">Italia notte (mörkt, utkast)</option><option value="t-laguna">Venezia notte (mörkt, utkast)</option></select></label>
+    ${Object.keys(themes).map(n => `<option value="t-${n}">${NAMES[n] ?? n}</option>`).join('')}</select></label>
   <label><input type="checkbox" id="cl"> Ordagrant</label>
 </header>
 <div class="frames">
-  <figure><figcaption>Nu <small>How lesson 1 looks in the app today (with Garamond).</small></figcaption>${lesson('now')}</figure>
-  <figure><figcaption>Ny <small>Bold names right-aligned in one column; the Italian starts on the other side; narration across the full width. A large initial on the scene, an ornament and "Capitolo n" before each chapter. The second line has its Swedish open.</small></figcaption>${lesson('new')}</figure>
+  <figure><figcaption>Förut <small>The old layout, before 2026-12-14.</small></figcaption>${lesson('now')}</figure>
+  <figure><figcaption>Nu, i appen <small>Bold names right-aligned in one column; the Italian starts on the other side; narration across the full width. A large initial on the scene, an ornament and "Capitolo n" before each chapter. The second line has its Swedish open.</small></figcaption>${lesson('new')}</figure>
 </div>
 <script>
   const t = document.getElementById('theme'), cl = document.getElementById('cl');

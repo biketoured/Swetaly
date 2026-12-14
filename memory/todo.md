@@ -8,7 +8,7 @@ Open items only. Format: `- [ ] (date added) task — context`. When done, delet
 - [ ] (2026-12-13) **Quiet backup reminder:** one line on the lesson-done screen when the last backup is older than ~14 days, with a "Spara backup" button; no guilt tone. Covers lost or replaced phones.
 
 ## Waiting for Edvard
-- [ ] (2026-12-14) **Story layout and dark themes (mockups):** tools/story-mockup/index.html (L001 now vs new: bold names in a right-aligned column, narration full width, large initial on the scene, ornament + "Capitolo n" per chapter) and two dark drafts, Italia notte and Venezia notte (all text pairs ≥ 5.9:1; also in tools/home-mockup). Build into the app when he approves.
+- [ ] (2026-12-14) **See the new story layout and the three dark themes on the phone** (built 2026-12-14, not seen in a browser; no test-site build until the content build passes). Compare all seven themes in tools/story-mockup/index.html and tools/home-mockup/index.html. Also: tools/story-mockup/dark-themes.json is no longer read by anything (the mockup reads style.css); delete it?
 - [ ] (2026-12-14) **Place names for the main page paintings:** only Matera and Sorrento are known; lago, vento, colline, muro and confetti show no name until Edvard says where they are (`PAINTINGS` in app/src/ui/painting.ts).
 - [ ] (2026-12-14) **Lesson-end screen with a portrait painting** (mockup D in tools/home-mockup: the confetti flowers, room for stats below). Not built; ask before building.
 - [ ] (2026-12-12) Push the test site (build 9a9bcbe on branch `site`, content 2026-12-12 21:46: Venezia with a light-blue page; command in long memory). On the phone: tap "Uppdatera nu" between lessons, or reload.
@@ -58,6 +58,7 @@ Open items only. Format: `- [ ] (date added) task — context`. When done, delet
 - [ ] (2026-12-12) Italian names for word stages (Swedish for now): *Seme · Germoglio · Pianta · Albero*; *Nuovo · In corso · Quasi · Saputo*; *Nuovo · Visto · Quasi · Mio*.
 
 ## Long term
+- [ ] (2026-12-14) **Chapter emblem per region** (Edvard): the ornament above each chapter (❦ today, `CHAPTER_EMBLEM` in app/src/ui/LessonRunner.tsx; `ChapterHead` takes an `emblem`) changes with the region the lesson is set in; an easter egg tied to the map of Italy. Needs a region per lesson in the content.
 - [ ] (2026-12-14) **Map of Italy (Edvard designs it; his geography):** a painted map where learners learn the top 20 cities, top 20 tourist sights, the wine regions and where foods come from (Parma, Modena, 'nduja …). Another reason to open the app. Also a candidate for the lesson list as a journey (one stop per lesson; progress without numbers).
 - [ ] (2026-12-12) **Lesson-completed summary** (Edvard): a screen at the end of a lesson that sums it up. Related ideas under "App ideas" (a can-do line, a progress count, the promised dessert). Mind the rule in long memory: learners never see accuracy %, graphs or counts of Vet inte/undo. Design it with Edvard before building.
 - [ ] (2026-12-11) C7 level adaptation: above 85% right, gaps are typed; below 70%, multiple choice.

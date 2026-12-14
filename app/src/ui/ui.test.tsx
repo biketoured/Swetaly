@@ -434,10 +434,10 @@ test('Italian words marked *…* in notes render as styled Italian; the style fo
   await act(async () => { fireEvent.change(screen.getByLabelText(/Understrykning av lektionens ord/), { target: { value: 'accent' } }); });
   expect(document.documentElement.dataset.wordline).toBe('accent');
   expect(await store.get('settings')).toMatchObject({ wordLine: 'accent' });
-  // the colour theme: Italia by default, four to choose from (Edvard, 2026-12-12)
+  // the colour theme: Italia by default, four light and three dark to choose from (Edvard, 2026-12-12 and 2026-12-14)
   expect(document.documentElement.dataset.theme).toBe('italia');
   const themeSelect = screen.getByLabelText('Färgtema') as HTMLSelectElement;
-  expect([...themeSelect.options].map(o => o.value)).toEqual(['italia', 'ink', 'venezia', 'toscana']);
+  expect([...themeSelect.options].map(o => o.value)).toEqual(['italia', 'ink', 'venezia', 'toscana', 'italia-notte', 'venezia-notte', 'toscana-notte']);
   await act(async () => { fireEvent.change(themeSelect, { target: { value: 'venezia' } }); });
   expect(document.documentElement.dataset.theme).toBe('venezia');
   expect(await store.get('settings')).toMatchObject({ theme: 'venezia' });
@@ -589,6 +589,20 @@ test('a lesson has no read-all button; each line has its own', async () => {
   await click(byName(/^Börja$/)!);
   expect(byName(/Läs upp hela/)).toBeUndefined();
   expect(document.querySelectorAll('.line .play').length).toBe(content.lessons[0].chapters[0].lines.filter(l => l.it).length);
+});
+
+test('story layout (2026-12-14): ornament, "Capitolo 1" and the title; each line reads name, Italian, then its buttons', async () => {
+  await start(memoryStore(), '#/lesson/L001');
+  await click(byName(/^Börja$/)!);
+  const ch = content.lessons[0].chapters[0];
+  expect(document.querySelector('.ornament')!.textContent).toBe('❦');
+  expect(document.querySelector('.chapno')!.textContent).toBe('Capitolo 1');
+  expect(document.querySelector('h2.chaptitle')!.textContent).toBe(ch.title);
+  const first = ch.lines.find(l => l.it)!;
+  const parts = [...document.querySelector(`#line-${first.id}`)!.children].map(e => e.className);
+  expect(parts).toEqual(['who', 'txt', 'btns']);
+  // narration sits in the same grid, across the whole width (style.css), not inside a line
+  expect(document.querySelectorAll('.story > .action')).toHaveLength(ch.lines.filter(l => l.action).length);
 });
 
 // ---------- the clue (C6, 2026-12-11) ----------

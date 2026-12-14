@@ -26,7 +26,7 @@ import { scrollTop } from './designMode';
 type Step =
   | { k: 'scene'; seg: number }
   | { k: 'previously'; seg: number }
-  | { k: 'chapter'; ch: Chapter; seg: number }
+  | { k: 'chapter'; ch: Chapter; n: number; seg: number }
   | { k: 'grammar'; part: number; skip: Set<string>; seg: number }
   | { k: 'ex'; e: Exercise; attempt: number; seg: number }
   | { k: 'review-intro'; seg: number }
@@ -47,7 +47,7 @@ export function buildSteps(L: Lesson, reviews: ReviewItem[], drills: Drill[] = [
   if (L.previously?.length) steps.push({ k: 'previously', seg: seg++ });
   const chIds = new Set(L.chapters.map(c => c.id));
   L.chapters.forEach((ch, i) => {
-    steps.push({ k: 'chapter', ch, seg });
+    steps.push({ k: 'chapter', ch, n: i + 1, seg });
     // grammar part i+1 after chapter i; specials go with part 1; notes shown with the chapter are skipped
     const skip = new Set(ch.notes.map(n => n.id));
     const hasPart = L.grammar.some(g => g.blocks.some(b => (b.part ?? 1) === i + 1 && !(b.type === 'note' && b.id && skip.has(b.id))));
@@ -154,7 +154,7 @@ export function LessonRunner({ lesson: L, onLeave, onRetry, startAt }: { lesson:
       body = <PreviouslyView lines={L.previously ?? []} onTap={x => tapApi?.tap(x)} onNext={next} />;
       break;
     case 'chapter':
-      body = <ChapterView ch={step.ch} lessonId={L.id} focus={focus} onTap={x => tapApi?.tap(x)} onNext={next} />;
+      body = <ChapterView ch={step.ch} n={step.n} lessonId={L.id} focus={focus} onTap={x => tapApi?.tap(x)} onNext={next} />;
       break;
     case 'grammar':
       body = (
@@ -303,58 +303,78 @@ function withGrammar(text: string, off: number, gm?: [number, number][]): React.
   return out;
 }
 
-/** Story lines: speaker, audio, tappable words, today's grammar marked, Ordagrant and the Swedish on demand. Also used by Arkiv. */
+/** Story lines: speaker, audio, tappable words, today's grammar marked, Ordagrant and the Swedish on demand. Also used by Arkiv.
+ *  Layout (Edvard, 2026-12-14; tools/story-mockup): one grid, names bold and right-aligned in the first column, the Italian
+ *  in the second, the buttons in the third; narration across the whole width. Stacked when the column is narrow (style.css). */
 export function StoryLines({ lines, lessonId, focus, onTap }: { lines: Line[]; lessonId: string; focus: Set<string>; onTap: (t: Tapped) => void }) {
   const { t } = useTranslation();
   const { content, settings } = useApp();
   const marked = (g: string) => (content.glossary[g]?.ids ?? []).some(id => focus.has(id));
   const [showSv, setShowSv] = useState<Set<string>>(new Set());
   return (
-    <>
+    <div className="storywrap"><div className="story">
       {lines.map(l => l.action ? <p key={l.id} className="action">{l.action}</p> : (
         <div key={l.id} id={`line-${l.id}`} className="line">
-          <div className="head">
-            <span className="who">{l.who}</span>
+          <span className="who">{l.who}</span>
+          <div className="txt">
+            <div className="it" lang="it">
+              {(() => {
+                let off = 0;
+                return (l.parts ?? [{ t: l.it! }]).map((p, i) => {
+                  const at = off; off += p.t.length;
+                  const text = withGrammar(p.t, at, l.gm);
+                  return p.g
+                    ? <span key={i} className={marked(p.g) ? 'w' : 'w plain'} role="button" tabIndex={0} onClick={() => onTap({ key: p.g!, text: p.t, lessonId })}
+                        onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onTap({ key: p.g!, text: p.t, lessonId }); } }}>{text}</span>
+                    : <span key={i}>{text}</span>;
+                });
+              })()}
+            </div>
+            {settings.showCl && l.cl && <div className="cl">{l.cl}</div>}
+            {showSv.has(l.id) && <div className="sv">{l.sv}</div>}
+          </div>
+          <span className="btns">
             <PlayButton text={l.it!} />
             <button type="button" className="small" aria-pressed={showSv.has(l.id)} aria-label={t('lesson.showSv')}
               onClick={() => setShowSv(s => { const n = new Set(s); if (n.has(l.id)) n.delete(l.id); else n.add(l.id); return n; })}>sv</button>
-          </div>
-          <div className="it" lang="it">
-            {(() => {
-              let off = 0;
-              return (l.parts ?? [{ t: l.it! }]).map((p, i) => {
-                const at = off; off += p.t.length;
-                const text = withGrammar(p.t, at, l.gm);
-                return p.g
-                  ? <span key={i} className={marked(p.g) ? 'w' : 'w plain'} role="button" tabIndex={0} onClick={() => onTap({ key: p.g!, text: p.t, lessonId })}
-                      onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onTap({ key: p.g!, text: p.t, lessonId }); } }}>{text}</span>
-                  : <span key={i}>{text}</span>;
-              });
-            })()}
-          </div>
-          {settings.showCl && l.cl && <div className="cl">{l.cl}</div>}
-          {showSv.has(l.id) && <div className="sv">{l.sv}</div>}
+          </span>
         </div>
       ))}
+    </div></div>
+  );
+}
+
+/** The emblem in the ornament above each chapter. One for all lessons for now; later perhaps one per region,
+ *  an easter egg for the map of Italy (Edvard, 2026-12-14; memory/todo.md). */
+export const CHAPTER_EMBLEM = '❦';
+
+/** A chapter's heading in the book style (Edvard, 2026-12-14): an ornament, "Capitolo n" and the title, centred. Also used by Arkiv. */
+export function ChapterHead({ n, title, emblem = CHAPTER_EMBLEM }: { n: number; title: string; emblem?: string }) {
+  const { t } = useTranslation();
+  return (
+    <>
+      <div className="ornament" aria-hidden="true"><span>{emblem}</span></div>
+      <div className="chapno" lang="it">{t('lesson.chapterNo', { n })}</div>
+      <h2 className="chaptitle">{title}</h2>
     </>
   );
 }
 
-function ChapterView({ ch, lessonId, focus, onTap, onNext }: { ch: Chapter; lessonId: string; focus: Set<string>; onTap: (t: Tapped) => void; onNext: () => void }) {
+function ChapterView({ ch, n, lessonId, focus, onTap, onNext }: { ch: Chapter; n: number; lessonId: string; focus: Set<string>; onTap: (t: Tapped) => void; onNext: () => void }) {
   const { t } = useTranslation();
   const { settings, setSettings } = useApp();
   return (
     <>
+      <ChapterHead n={n} title={ch.title} />
       <div className="chaphead">
-        <h2>{ch.title}</h2>
+        <p className="muted">{t('lesson.tapHint')}</p>
         {ch.lines.some(l => l.cl) && (
           <button type="button" className="small" aria-pressed={settings.showCl} onClick={() => void setSettings({ showCl: !settings.showCl })}>{t('lesson.cl')}</button>
         )}
       </div>
-      <p className="muted">{t('lesson.tapHint')}</p>
       {ch.lines.some(l => l.gm?.length) && <p className="muted">{t('lesson.gmHint')}</p>}
       <StoryLines lines={ch.lines} lessonId={lessonId} focus={focus} onTap={onTap} />
-      {ch.notes.length > 0 && <><h3>{t('lesson.goodToKnow')}</h3>{ch.notes.map(n => <NoteBox key={n.id} n={n} />)}</>}
+      {ch.notes.length > 0 && <><h3>{t('lesson.goodToKnow')}</h3>{ch.notes.map(note => <NoteBox key={note.id} n={note} />)}</>}
       <button type="button" className="primary" onClick={onNext}>{t('common.continue')}</button>
     </>
   );

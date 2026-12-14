@@ -30,7 +30,7 @@ export interface Settings {
   font: 'garamond' | 'plain';
 }
 
-export const THEMES = ['italia', 'ink', 'venezia', 'toscana'] as const;
+export const THEMES = ['italia', 'ink', 'venezia', 'toscana', 'italia-notte', 'venezia-notte', 'toscana-notte'] as const;
 export type Theme = typeof THEMES[number];
 
 export const DEFAULT_SETTINGS: Settings = { uiLang: 'sv', fontScale: 1, speechRate: 1, backlogCounter: false, itStyle: 'italic', showCl: false, wordLine: 'blue', theme: 'italia', picture: 'dots', font: 'garamond' };

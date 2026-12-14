@@ -60,7 +60,7 @@ export const FONTS: [string, string][] = [
   ['"Segoe UI", Roboto, sans-serif', 'Segoe UI / Roboto'],
 ];
 
-export const THEME_NAMES: Record<Theme, string> = { italia: 'Italia', ink: 'Bläck', venezia: 'Venezia', toscana: 'Toscana' };
+export const THEME_NAMES: Record<Theme, string> = { italia: 'Italia', ink: 'Bläck', venezia: 'Venezia', toscana: 'Toscana', 'italia-notte': 'Italia notte', 'venezia-notte': 'Venezia notte', 'toscana-notte': 'Toscana notte' };
 
 export interface Draft { vars: Record<string, string>; fontScale: number; itStyle: 'italic' | 'green' | 'blue'; width: number; theme: Theme }
 const EMPTY: Draft = { vars: {}, fontScale: 1, itStyle: 'italic', width: 390, theme: 'italia' };

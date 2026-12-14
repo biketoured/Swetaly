@@ -6,7 +6,7 @@ import { useTranslation } from 'react-i18next';
 import type { Lesson } from '../content/types';
 import { useApp } from './AppContext';
 import { openLessons } from '../engine/queues';
-import { StoryLines } from './LessonRunner';
+import { ChapterHead, StoryLines } from './LessonRunner';
 import { TapScope } from './TapBar';
 import { useTap } from './tapContext';
 import { TopBar } from './parts';
@@ -67,9 +67,9 @@ export function ArkivReader({ lesson: L, go, onBack }: { lesson: Lesson; go: (ha
         </div>
         {L.scene && <div className="scene">{L.scene}</div>}
         <p className="muted">{t('lesson.tapHint')}</p>
-        {L.chapters.map(ch => (
+        {L.chapters.map((ch, i) => (
           <section key={ch.title}>
-            <h2>{ch.title}</h2>
+            <ChapterHead n={i + 1} title={ch.title} />
             <StoryLines lines={ch.lines} lessonId={L.id} focus={focus} onTap={onTap} />
           </section>
         ))}
