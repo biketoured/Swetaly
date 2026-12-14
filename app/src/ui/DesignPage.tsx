@@ -137,7 +137,8 @@ export function frameList(content: Content, events: AppEvent[]): FrameDef[] {
   const lessons = content.lessons.filter(l => open.has(l.id));
   const first = lessons[0] ?? content.lessons[0];
   const lessonWith = (ok: (l: Content['lessons'][number]) => boolean) => lessons.find(ok);
-  const out: FrameDef[] = [{ title: 'Lektioner (startsidan)', hash: '#/' }];
+  const out: FrameDef[] = [{ title: 'Startsidan', hash: '#/' }, { title: 'Arkiv', hash: '#/arkiv' }];
+  if (first && state.lessons.get(first.id)?.finished) out.push({ title: `Arkiv: läsa (${first.id})`, hash: `#/arkiv/${first.id}` });
   if (first) out.push({ title: `Lektion: början (${first.id})`, hash: `#/lesson/${first.id}` });
   const steps: [string, string, (l: Content['lessons'][number]) => boolean][] = [
     ['chapter', 'Lektion: berättelse', l => l.chapters.length > 0],
@@ -158,6 +159,7 @@ export function frameList(content: Content, events: AppEvent[]): FrameDef[] {
   out.push({ title: 'Ordlista', hash: '#/ordlista' });
   if (word) out.push({ title: 'Ordsida', hash: `#/word/${word}` });
   out.push(
+    { title: 'Dojo', hash: '#/dojos' },
     { title: 'Ordträning (dojo)', hash: '#/dojo' },
     { title: 'Grammatikträning', hash: '#/grammar' },
     { title: 'Skrivträning', hash: '#/write' },

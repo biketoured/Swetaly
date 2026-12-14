@@ -26,7 +26,7 @@ test('the sample learner has passed three lessons, so the fourth is open; one fr
   expect(content.lessons.slice(0, 3).every(l => state.lessons.get(l.id)?.passed)).toBe(true);
   expect(openLessons(content, state).has(content.lessons[3].id)).toBe(true);
   const titles = frameList(content, evs).map(f => f.title);
-  for (const t of ['Lektioner (startsidan)', 'Ordlista', 'Ordsida', 'Ordträning (dojo)', 'Inställningar', 'Svar: de fyra färgnivåerna']) expect(titles).toContain(t);
+  for (const t of ['Startsidan', 'Arkiv', 'Dojo', 'Ordlista', 'Ordsida', 'Ordträning (dojo)', 'Inställningar', 'Svar: de fyra färgnivåerna']) expect(titles).toContain(t);
   expect(titles.some(t => t.startsWith('Lektion: efterrätt'))).toBe(true);
 });
 
@@ -44,7 +44,7 @@ test('#/design shows every screen in a frame, without opening the real database'
   expect(frame(/^Svar: de fyra/).querySelectorAll('.fb').length).toBe(4);
   expect(frame(/^Svar: de fyra/).querySelector('.fb.ok.slip')).not.toBeNull();
   // navigation inside a frame stays in the frame
-  await act(async () => { fireEvent.click(within(frame(/^Ordlista$/)).getByRole('button', { name: 'Lektioner' })); });
+  await act(async () => { fireEvent.click(within(frame(/^Ordlista$/)).getByRole('button', { name: /Tillbaka/ })); });
   expect(location.hash).toBe('#/design');
   expect(open).not.toHaveBeenCalled();
 });

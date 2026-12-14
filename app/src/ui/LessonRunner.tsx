@@ -303,8 +303,8 @@ function withGrammar(text: string, off: number, gm?: [number, number][]): React.
   return out;
 }
 
-/** Story lines: speaker, audio, tappable words, today's grammar marked, Ordagrant and the Swedish on demand. */
-function StoryLines({ lines, lessonId, focus, onTap }: { lines: Line[]; lessonId: string; focus: Set<string>; onTap: (t: Tapped) => void }) {
+/** Story lines: speaker, audio, tappable words, today's grammar marked, Ordagrant and the Swedish on demand. Also used by Arkiv. */
+export function StoryLines({ lines, lessonId, focus, onTap }: { lines: Line[]; lessonId: string; focus: Set<string>; onTap: (t: Tapped) => void }) {
   const { t } = useTranslation();
   const { content, settings } = useApp();
   const marked = (g: string) => (content.glossary[g]?.ids ?? []).some(id => focus.has(id));

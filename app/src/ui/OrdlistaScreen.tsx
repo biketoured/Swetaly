@@ -6,11 +6,11 @@ import { useTranslation } from 'react-i18next';
 import { useApp } from './AppContext';
 import { recognitionLevel, productionLevel, LEVEL_ICON, type Level } from '../engine/levels';
 import { dojoQueue } from '../engine/queues';
-import { Rich } from './parts';
+import { Rich, TopBar } from './parts';
 
 const sortKey = (it: string) => it.toLowerCase().replace(/^(il|lo|la|l'|i|gli|le|un|una|uno|un')\s+/, '').replace(/^l'/, '');
 
-export function OrdlistaScreen({ go }: { go: (hash: string) => void }) {
+export function OrdlistaScreen({ go, onBack }: { go: (hash: string) => void; onBack: () => void }) {
   const { t } = useTranslation();
   const { content, state, now, settings } = useApp();
   const [tab, setTab] = useState<'known' | 'mastered'>('known');
@@ -25,6 +25,7 @@ export function OrdlistaScreen({ go }: { go: (hash: string) => void }) {
   })).filter(g => g.words.length);
   return (
     <main>
+      <TopBar title={t('nav.words')} onLeave={onBack} />
       <h1>{t('nav.words')}</h1>
       <button type="button" className="primary" onClick={() => go('#/dojo')}>
         {t('dojo.name')}{settings.backlogCounter ? ` · ${t('dojo.dueCount', { n: due })}` : due === 0 ? ` · ${t('dojo.nothingDue')}` : ''}

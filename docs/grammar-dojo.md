@@ -7,7 +7,7 @@ The grammar dojo asks about grammar the learner has met, when it is time to repe
 - **Prepositions** (*di/a/in/per*): pick from buttons. Opens after L012.
 - **Verbs:** type the form. The Swedish sentence, the infinitive, the tense and the person are shown, so only one answer fits.
 
-It opens from Lektioner ("Öppna grammatikdojon"), and only when something is due.
+It opens from the Dojo page (main page → Dojo → Grammatik), which says whether something is due.
 
 ## What Edvard does
 

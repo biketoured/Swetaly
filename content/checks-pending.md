@@ -13,6 +13,7 @@ Input for the native-speaker check (planned at about L020) and for fact checks b
 - **L011:** "Il motore… mamma mia!"; "In tutto costano centootto euro"; "Mi scusi, non ho più soldi."; "Julian, hai qualche euro?"; "Va bene così, Giacomo!"; "Non c'è tempo, andiamo!".
 - **L014:** "Che strano…"; stress of *comunico* in the audio.
 - **g-prep-di-a-in, n-di-per (draft):** *di* as Swedish -s and "full av" (*un'isola di pecore*); *per Lei* = "till dig"; the tip "-s or av → di, för → per".
+- **App greeting by the hour:** 04–13 *Buongiorno*, 13–17 *Salve*, 17–04 *Buona sera* (or *Buonasera*?). Is *Buon pomeriggio* better than *Salve* in the afternoon?
 - **Notes:** p-ci-chi's Swedish analogy (kran/köra, gran/göra), since Swedish soft k is tj, not tsch; verb example sentences in content/words/verb-examples.yaml (e.g. "cantare sempre"?).
 
 ## Fact checks for desserts and notes

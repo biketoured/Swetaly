@@ -15,8 +15,6 @@
     "saved": "Saved."
   },
   "nav": {
-    "main": "Main menu",
-    "lessons": "Lessons",
     "words": "Word list",
     "settings": "Settings"
   },
@@ -25,16 +23,9 @@
     "start": "Start",
     "retry": "Redo",
     "minutes": "{{n}} min",
-    "allDone": "You have passed every lesson there is right now. More are coming.",
-    "dojo": "Open the dojo: words are waiting for review",
-    "dojoCount": "Open the dojo: {{n}} words to review",
-    "write": "Open the writing dojo",
-    "writeCount": "Open the writing dojo: {{n}} words to write",
-    "grammar": "Open the grammar dojo",
-    "grammarCount": "Open the grammar dojo: {{n}} to review"
+    "allDone": "You have passed every lesson there is right now. More are coming."
   },
   "lessons": {
-    "all": "All lessons",
     "locked": "Locked",
     "passed": "Passed, {{pct}} %",
     "notPassed": "Not passed yet, {{pct}} %",
@@ -67,7 +58,7 @@
     "notPassed": "Not passed yet: you need {{pct}} % right at the first try. Redo the lesson whenever you like.",
     "practiceDone": "Good practice! It didn't count toward your reviews.",
     "retry": "Redo the lesson",
-    "toLessons": "To the lessons"
+    "toLessons": "To the main page"
   },
   "ex": {
     "kind": {
@@ -194,7 +185,28 @@
     "android1": "Tap the ⋮ menu at the top right.",
     "android2": "Choose “Add to Home screen” or “Install app”.",
     "android3": "Open the app from the icon. Your progress comes along.",
-    "close": "Close"
+    "close": "Close",
+    "soon": "coming soon",
+    "grammarBook": "Grammar book",
+    "dojo": "Dojo",
+    "archive": "Archive",
+    "games": "Games",
+    "waiting": "something is waiting",
+    "waitingCount": "{{n}} waiting"
+  },
+  "dojos": {
+    "words": "Words",
+    "wordsHelp": "Review the words you have met.",
+    "write": "Writing",
+    "writeHelp": "Write the words in Italian.",
+    "grammar": "Grammar",
+    "grammarHelp": "Practise the grammar from your lessons.",
+    "nothing": "Nothing waiting right now"
+  },
+  "archive": {
+    "help": "All lessons in order. Tap a lesson you have done to read the story again.",
+    "read": "read again",
+    "redo": "Do the lesson again"
   },
   "settings": {
     "memoryOnly": "The phone doesn't let the app store data. What you do now is lost when you close the page. Make a backup before you close it.",

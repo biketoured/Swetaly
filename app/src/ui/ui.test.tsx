@@ -37,14 +37,41 @@ async function start(store: Store = memoryStore(), hash = '#/') {
 
 beforeEach(() => { location.hash = '#/'; });
 
-test('Lektioner shows the next lesson and locks the ones after it', async () => {
+test('the main page: a greeting, the next lesson, the tiles; Grammatikbok and Spel are not there yet', async () => {
   await start();
-  expect(screen.getByText(/Nästa lektion/)).toBeTruthy();
-  const buttons = screen.getAllByRole('button').filter(b => b.classList.contains('lesson'));
-  expect(buttons[0].textContent).toContain('L001');
-  expect((buttons[0] as HTMLButtonElement).disabled).toBe(false);
-  expect((buttons[1] as HTMLButtonElement).disabled).toBe(true);
-  expect(buttons[1].textContent).toContain('Låst');
+  expect(screen.getByRole('heading', { level: 1 }).textContent).toMatch(/^(Buongiorno|Salve|Buona sera)$/);
+  expect(document.querySelector('.nextlesson')!.textContent).toContain('L001');
+  const tiles = [...document.querySelectorAll('.tile')] as HTMLButtonElement[];
+  expect(tiles.map(b => b.querySelector('.tile-label')!.textContent)).toEqual(['Ordlista', 'Grammatikbok', 'Dojo', 'Arkiv', 'Spel']);
+  expect(tiles.filter(b => b.disabled).map(b => b.querySelector('.tile-label')!.textContent)).toEqual(['Grammatikbok', 'Spel']);
+  expect(document.querySelector('.mainnav')).toBeNull();
+});
+
+test('the greeting follows the hour', async () => {
+  const { greeting } = await import('./HomeScreen');
+  expect([3, 4, 12, 13, 16, 17, 23].map(greeting)).toEqual(['Buona sera', 'Buongiorno', 'Buongiorno', 'Salve', 'Salve', 'Buona sera', 'Buona sera']);
+});
+
+test('Arkiv lists every lesson by number, E between L; a taken lesson opens its story, the rest is locked', async () => {
+  const { byNumber } = await import('./ArkivScreen');
+  const ids = ['L005', 'E004', 'L003', 'E007', 'L006'].map(id => ({ id }) as Parameters<typeof byNumber>[0]);
+  expect(ids.sort(byNumber).map(l => l.id)).toEqual(['L003', 'E004', 'L005', 'L006', 'E007']);
+  const store = memoryStore();
+  await pass(store, 'L001');
+  await start(store, '#/arkiv');
+  const buttons = screen.getAllByRole('button').filter(b => b.classList.contains('lesson')) as HTMLButtonElement[];
+  expect(buttons.map(b => b.querySelector('.id')!.textContent)).toEqual(content.lessons.map(l => l.id));
+  expect(buttons[0].textContent).toContain('läs igen');
+  expect(buttons[1].disabled).toBe(false);                 // L002: open, not taken
+  expect(buttons[2].disabled).toBe(true);                  // L003: locked
+  await click(buttons[0]);
+  const L = content.lessons[0];
+  expect(location.hash).toBe('#/arkiv/L001');
+  expect(screen.getByText(L.chapters[0].title)).toBeTruthy();
+  const itLines = [...L.chapters.flatMap(c => c.lines), ...(L.ending ?? [])].filter(l => l.it);
+  expect(document.querySelectorAll('.line').length).toBe(itLines.length);
+  expect(byName(/^Gör om lektionen$/)).toBeTruthy();
+  expect((await store.all()).length).toBe(1);              // reading logs nothing
 });
 
 test('a whole lesson can be done by clicking; a pass opens the next lesson and fills Ordlista', async () => {
@@ -79,10 +106,9 @@ test('a whole lesson can be done by clicking; a pass opens the next lesson and f
   expect(fin).toMatchObject({ lessonId: 'L001', practice: false });
   expect(evs.filter(e => e.type === 'answer').length).toBeGreaterThan(5);
   expect(screen.getByText(/Godkänd/)).toBeTruthy();
-  // back to Lektioner: L002 is open now
-  await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Till lektionerna' })); });
-  const lessonButtons = (await screen.findAllByRole('button')).filter(b => b.classList.contains('lesson'));
-  expect((lessonButtons[1] as HTMLButtonElement).disabled).toBe(false);
+  // back to the main page: L002 is next now
+  await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Till startsidan' })); });
+  await waitFor(() => expect(document.querySelector('.nextlesson')!.textContent).toContain('L002'));
   // Ordlista lists the lesson's words
   await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Ordlista' })); });
   expect(await screen.findByText('Kända ord')).toBeTruthy();
@@ -443,7 +469,7 @@ async function answerDrill(right: boolean) {
   return d;
 }
 
-test('the grammar dojo stays closed until lessons are passed, and Lektioner links to it once something is due', async () => {
+test('the grammar dojo stays closed until lessons are passed', async () => {
   await start(memoryStore(), '#/grammar');
   expect(screen.getByText(/öppnar när du har klarat/)).toBeTruthy();
 });
@@ -452,7 +478,9 @@ test('the grammar dojo: a whole round with one miss is logged, ends, and comes b
   const store = memoryStore();
   await upTo(store, 'L008');
   await start(store);
-  await click(byName(/Öppna grammatikdojon/)!);
+  await click(byName(/^Dojo/)!);
+  expect(document.querySelector('.tile') ?? null).toBeNull();
+  await click(byName(/^Grammatik/)!);
   await screen.findByText(/Skriv rätt form av verbet|Välj rätt artikel/);
   let asked = 0;
   const first = await answerDrill(false);
@@ -516,7 +544,8 @@ test('the writing dojo: the Swedish never shows the answer; a wrong word comes b
   const store = memoryStore();
   await recognised(store, 'w-basta');
   await start(store);
-  await click(byName(/Öppna skrivdojon/)!);
+  await click(byName(/^Dojo/)!);
+  await click(byName(/^Skriva/)!);
   expect(document.querySelector('.prompt')!.textContent).toBe('nog!, det räcker!');
   const type = async (text: string) => {
     fireEvent.change(screen.getByLabelText('Ditt svar'), { target: { value: text } });

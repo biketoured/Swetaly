@@ -15,8 +15,6 @@
     "saved": "Sparat."
   },
   "nav": {
-    "main": "Huvudmeny",
-    "lessons": "Lektioner",
     "words": "Ordlista",
     "settings": "Inställningar"
   },
@@ -25,16 +23,9 @@
     "start": "Starta",
     "retry": "Gör om",
     "minutes": "{{n}} min",
-    "allDone": "Du har klarat alla lektioner som finns just nu. Nya kommer.",
-    "dojo": "Öppna dojon: ord väntar på repetition",
-    "dojoCount": "Öppna dojon: {{n}} ord att repetera",
-    "write": "Öppna skrivdojon",
-    "writeCount": "Öppna skrivdojon: {{n}} ord att skriva",
-    "grammar": "Öppna grammatikdojon",
-    "grammarCount": "Öppna grammatikdojon: {{n}} att repetera"
+    "allDone": "Du har klarat alla lektioner som finns just nu. Nya kommer."
   },
   "lessons": {
-    "all": "Alla lektioner",
     "locked": "Låst",
     "passed": "Klar, {{pct}} %",
     "notPassed": "Inte godkänd än, {{pct}} %",
@@ -67,7 +58,7 @@
     "notPassed": "Inte godkänd än: det behövs {{pct}} % rätt på första försöket. Gör om lektionen när du vill.",
     "practiceDone": "Bra övning! Den räknades inte in i dina repetitioner.",
     "retry": "Gör om lektionen",
-    "toLessons": "Till lektionerna"
+    "toLessons": "Till startsidan"
   },
   "ex": {
     "kind": {
@@ -194,7 +185,28 @@
     "android1": "Tryck på menyn ⋮ uppe till höger.",
     "android2": "Välj ”Lägg till på startskärmen” eller ”Installera app”.",
     "android3": "Öppna appen från ikonen. Dina framsteg följer med.",
-    "close": "Stäng"
+    "close": "Stäng",
+    "soon": "kommer snart",
+    "grammarBook": "Grammatikbok",
+    "dojo": "Dojo",
+    "archive": "Arkiv",
+    "games": "Spel",
+    "waiting": "något väntar",
+    "waitingCount": "{{n}} väntar"
+  },
+  "dojos": {
+    "words": "Ord",
+    "wordsHelp": "Repetera orden du har mött.",
+    "write": "Skriva",
+    "writeHelp": "Skriv orden på italienska.",
+    "grammar": "Grammatik",
+    "grammarHelp": "Öva grammatiken från dina lektioner.",
+    "nothing": "Inget väntar just nu"
+  },
+  "archive": {
+    "help": "Alla lektioner i ordning. Tryck på en lektion du har gjort för att läsa berättelsen igen.",
+    "read": "läs igen",
+    "redo": "Gör om lektionen"
   },
   "settings": {
     "memoryOnly": "Telefonen tillåter inte att appen sparar data. Det du gör nu försvinner när du stänger sidan. Gör en backup innan du stänger.",

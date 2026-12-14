@@ -1,13 +1,16 @@
 // Routing by URL hash (works offline and from a file host, no server rules needed):
-//   #/            Lektioner          #/lesson/L001   a lesson
+//   #/            the main page      #/lesson/L001   a lesson
 //   #/ordlista    Ordlista           #/word/w-caffe  a word
-//   #/dojo        the dojo           #/settings      Inställningar
+//   #/dojos       the Dojo page      #/dojo          the word dojo
 //   #/grammar     the grammar dojo   #/write         the writing dojo
-// Main menu (merged 2026-12-09): Lektioner, Ordlista; Inställningar behind a gear. Later: Ordspel, Grammatik, Uttal.
+//   #/arkiv       Arkiv              #/arkiv/L001    a lesson's story to re-read
+//   #/settings    Inställningar
+// The main page (Edvard, 2026-12-14) replaced the bottom menu: every other screen has a back arrow.
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { AppProvider, useApp } from './AppContext';
-import { LessonsScreen } from './LessonsScreen';
+import { HomeScreen, DojosScreen } from './HomeScreen';
+import { ArkivScreen, ArkivReader } from './ArkivScreen';
 import { LessonRunner } from './LessonRunner';
 import { OrdlistaScreen } from './OrdlistaScreen';
 import { WordScreen } from './WordScreen';
@@ -57,40 +60,31 @@ export function Screens({ startHash }: { startHash?: string } = {}) {
   const [, route, arg, sub] = hash.split('/');
 
   let screen;
-  let nav = true;
-  let lessonsScreen = false;
+  let home = false;
   if (route === 'lesson' && arg) {
     const L = content.lessons.find(l => l.id === arg);
     if (L && openLessons(content, state).has(L.id)) {
-      nav = false;
       screen = <LessonRunner key={`${L.id}-${runKey}`} lesson={L} startAt={sub} onLeave={() => go('#/')} onRetry={() => setRunKey(k => k + 1)} />;
     } else screen = <main><p>{t('lessons.notOpen')}</p><button type="button" onClick={() => go('#/')}>{t('lesson.toLessons')}</button></main>;
-  } else if (route === 'ordlista') screen = <OrdlistaScreen go={go} />;
-  else if (route === 'word' && arg) { nav = false; screen = <WordScreen key={arg} wordId={arg} onBack={() => go('#/ordlista')} />; }
-  else if (route === 'dojo') { nav = false; screen = <DojoScreen onBack={() => back('#/ordlista')} />; }
-  else if (route === 'grammar') { nav = false; screen = <GrammarDojoScreen onBack={() => back('#/')} />; }
-  else if (route === 'write') { nav = false; screen = <WriteDojoScreen onBack={() => back('#/')} />; }
-  else if (route === 'settings') { nav = false; screen = <SettingsScreen onBack={() => go('#/')} />; }
-  else { lessonsScreen = true; screen = <LessonsScreen go={go} />; }
+  } else if (route === 'arkiv' && arg) {
+    const L = content.lessons.find(l => l.id === arg);
+    if (L && state.lessons.get(L.id)?.finished) screen = <ArkivReader key={L.id} lesson={L} go={go} onBack={() => go('#/arkiv')} />;
+    else screen = <main><p>{t('lessons.notOpen')}</p><button type="button" onClick={() => go('#/arkiv')}>{t('common.back')}</button></main>;
+  } else if (route === 'arkiv') screen = <ArkivScreen go={go} onBack={() => go('#/')} />;
+  else if (route === 'ordlista') screen = <OrdlistaScreen go={go} onBack={() => go('#/')} />;
+  else if (route === 'word' && arg) screen = <WordScreen key={arg} wordId={arg} onBack={() => go('#/ordlista')} />;
+  else if (route === 'dojos') screen = <DojosScreen go={go} onBack={() => go('#/')} />;
+  else if (route === 'dojo') screen = <DojoScreen onBack={() => back('#/dojos')} />;
+  else if (route === 'grammar') screen = <GrammarDojoScreen onBack={() => back('#/dojos')} />;
+  else if (route === 'write') screen = <WriteDojoScreen onBack={() => back('#/dojos')} />;
+  else if (route === 'settings') screen = <SettingsScreen onBack={() => go('#/')} />;
+  else { home = true; screen = <HomeScreen go={go} />; }
 
-  const tab = route === 'ordlista' ? 'words' : 'lessons';
   return (
     <TapProvider resetKey={hash}>
       <SaveBanner />
-      {nav && (
-        <header className="apphead">
-          <span className="brand">Hippolangus</span>
-          <button type="button" className="small gear" aria-label={t('nav.settings')} onClick={() => go('#/settings')}>⚙</button>
-        </header>
-      )}
       {screen}
-      {lessonsScreen && startHash === undefined && <HomeScreenHint />}
-      {nav && (
-        <nav className="mainnav" aria-label={t('nav.main')}>
-          <button type="button" className={tab === 'lessons' ? 'on' : ''} aria-current={tab === 'lessons' ? 'page' : undefined} onClick={() => go('#/')}>{t('nav.lessons')}</button>
-          <button type="button" className={tab === 'words' ? 'on' : ''} aria-current={tab === 'words' ? 'page' : undefined} onClick={() => go('#/ordlista')}>{t('nav.words')}</button>
-        </nav>
-      )}
+      {home && startHash === undefined && <HomeScreenHint />}
     </TapProvider>
   );
 }
