@@ -10,4 +10,4 @@ Keep this to a few lines. Delete lines when they are finished; move anything las
 - **Built 2026-12-13/14:** home-screen notice after L001 (`ui/HomeScreenHint.tsx`); the main page, Dojo page and Arkiv replacing Lektioner and the bottom menu (`ui/HomeScreen.tsx`, `ui/ArkivScreen.tsx`); 105 app tests. Not seen on a phone yet; not in a test-site build (the content build stops on Edvard's unfinished verb-examples.yaml line).
 - **Built 2026-12-14:** the main page painting (Prickad / Mosaik / Blurrad in Settings), EB Garamond for the whole app (Enkelt as fallback), tile icons; 108 app tests. Not seen on a phone or in a browser yet; not in a test-site build (the content build stops on Edvard's verb-examples.yaml line).
 - **Built 2026-12-14 (later):** the approved story layout (the name is the play button, sv on the right, book feel, "Capitolo n") in lessons and Arkiv; the three dark themes (Toscana notte browner, variant A); 109 app tests. Not seen in a browser or on a phone yet.
-- **Git:** main is ahead of origin; Edvard pushes.
+- **Git:** main pushed to origin 2026-12-15 (98ba800); the test site (branch `site`) is not rebuilt.
