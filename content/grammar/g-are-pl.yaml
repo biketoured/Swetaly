@@ -1,0 +1,36 @@
+# DRAFT 2026-12-16, written by Claude for L017 (slot grammar), from the plural part of g-are-present (2026-12-05).
+# Builds on g-are-sg (L014) and Edvard's -amo note n-noi-amo (L015). Needs native review.
+id: g-are-pl
+level: A1
+# What the grammar dojo drills for this point (docs/grammar-dojo.md). skip = story lines to leave out.
+covers:
+  conj: are
+  tense: presente
+  persons: [noi, voi, loro]
+  skip: []
+title:
+  sv: "Verb på *-are*: vi, ni, de"
+  en: ""
+
+blocks:
+  - id: g-are-pl-rule
+    type: rule
+    sv: "Samma sätt som i singular: ta bort *-are* och sätt på en ändelse. *-iamo* för vi, *-ate* för ni, *-ano* för de. *Parliamo*, *parlate*, *parlano*."
+    en: ""
+
+  - id: g-are-pl-table
+    type: table
+    verb: parlare
+    persons: ["io", "tu", "lui / lei", "noi", "voi", "loro"]
+    endings: ["-o", "-i", "-a", "-iamo", "-ate", "-ano"]
+    forms: ["parlo", "parli", "parla", "parliamo", "parlate", "parlano"]
+    sv_persons: ["jag", "du", "han / hon", "vi", "ni", "de"]
+
+  - id: n-are-pl-ano
+    type: contrast
+    misleads: [sv]
+    sv: "*Parlano* betonas på första stavelsen: PAR-la-no, inte par-LA-no. Ändelsen *-ano* är alltid obetonad. Tips: *-ano* är *-a* (han, hon) plus *-no*, alltså flera av dem."
+    en: ""
+    more:
+      sv: "Verb som slutar på *-iare* tappar ett i: *mangiare* → *mangiamo* (inte *mangiiamo*). Och *-care*, *-gare* behåller sitt h: *giochiamo*, *paghiamo*."
+      examples: []

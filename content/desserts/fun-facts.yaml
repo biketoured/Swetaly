@@ -119,3 +119,12 @@ facts:
     licenseStatus: own-text
     sv: "Luca förstår inte: varför firar man studenten när man slutar plugga? På italienska är *uno studente* någon som pluggar just nu. Svenskans student och italienskans *studente* kommer båda från latinets studens, den som studerar. Samma *-ente* finns i *potente*, mäktig. Det hör ihop med *potere*, att kunna: den som kan, har makt."
     en: ""
+
+  - id: d-hawaii
+    lesson: L017
+    status: draft
+    title: {sv: "Pizza Hawaii är från Kanada", en: ""}
+    source: "The Canadian Encyclopedia, 'Hawaiian Pizza' and 'Sam Panopolous' (https://thecanadianencyclopedia.ca/en/article/hawaiian-pizza); CBC 2017 (https://www.cbc.ca/1.4155044). Read via search by Claude, 2026-12-16. The credit rests on Panopoulos's own account."
+    licenseStatus: own-text
+    sv: "Italienarna i Visby blir förskräckta, men pizza Hawaii kommer inte från Italien. Den kommer inte heller från Hawaii. Sam Panopoulos, en grekisk invandrare i Chatham i Kanada, lade konserverad ananas på en pizza 1962. Namnet tog han från burken."
+    en: ""
