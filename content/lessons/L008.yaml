@@ -75,7 +75,7 @@ chapters:
       - {id: L008-c2-11, who: jacob,   it: "Un po' di latte… va bene. Grazie.", sv: "Lite mjölk… okej. Tack.", cl: "En bit av mjölk… går bra. Tack."}
       - {id: L008-c2-12, action: {sv: "Han dricker upp hela glaset. Gubben höjer sin kopp.", en: ""}}
       - {id: L008-c2-13, who: vecchio, it: "Ciao, americano!",                 sv: "Hej då, amerikan!", cl: "Hej, amerikan!"}
-      - {id: L008-c2-14, action: {sv: "Jacob tar sig via autostradan (motorvägen) norrut genom det flacka landskapet mot kullarna som kallas Prealpi (för-Alperna). Samtidigt, öster om Verona, vandrar en tysk i ullstrumpor och en svensk i vita tennissockor.", en: ""}}
+      - {id: L008-c2-14, action: {sv: "Jacob tar sig via autostradan (motorvägen) norrut genom det flacka landskapet mot kullarna som kallas Prealpi (för-Alperna).", en: ""}}
     shows_notes: [n-mio-family, n-basta]
 
 exercises:

@@ -22,18 +22,18 @@
 verb_examples:
   w-volere:
     condizionale:
-      - it: "[verb] sempre cantare."
-        sv: "[jag] skulle alltid vilja sjunga."
+      - it: "[verb] tutto."
+        sv: "[jag] skulle vilja ha allt."
       - it: "Che cosa [verb]?"
         sv: "Vad skulle [jag] vilja ha?"
       - it: "Non [verb] andare."
         sv: "[jag] skulle inte vilja gå."
       - it: "[verb] andare in montagna."
         sv: "[jag] skulle vilja åka till fjällen."
-      - it: "[verb] ballare tutto il giorno."
-        sv: "[jag] skulle vilja dansa hela dagen."
-      - it: ""
-        sv: ""
+      - it: "[verb] prenotare un tavolo per due."
+        sv: "[jag] skulle vilja boka ett bord för två."
+      - it: "[verb] avere un cane?"
+        sv: "Skulle [jag] vilja ha en hund?"
   w-avere:
     presente:
       - it: "[verb] un cane."
@@ -44,12 +44,12 @@ verb_examples:
         sv: "[jag] har haft den."
       - it: "[verb] provato a chiamare."
         sv: "[jag] har försökt ringa."
-      - it: "[verb] ragione, il cane vuole mangiare."
-        sv: "[jag] har rätt, hunden vill äta."
+      - it: "[verb] ragione, il cane ha sete."
+        sv: "[jag] har rätt, hunden är törstig."
       - it: "[verb] la sensazione che pioverà."
         sv: "[jag] har en känsla av att det ska regna."
-      - it: "[verb] sete ma c'è dell'acqua per spegnerla."
-        sv: "[jag] har törst, men det finns vatten för att släcka den."
+      - it: "Essenzialmente, non ce l'[verb]."
+        sv: "[jag] har den helt enkelt inte."
   w-essere:
     presente:
       - it: "[verb] qui per la festa."
@@ -60,6 +60,10 @@ verb_examples:
         sv: "Men vem är [jag]?"
       - it: "Quando [verb] là?"
         sv: "När är [jag] där?"
+      - it: "[verb] in spiaggia."
+        sv: "[Jag] är på stranden."
+      - it: "Non [verb] pronto ancora."
+        sv: "[jag] är inte redo ännu."
   w-abitare:
     presente:
       - it: "Non [verb] a Monaco di Baviera."
