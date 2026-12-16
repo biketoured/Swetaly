@@ -120,11 +120,11 @@ facts:
     sv: "Luca förstår inte: varför firar man studenten när man slutar plugga? På italienska är *uno studente* någon som pluggar just nu. Svenskans student och italienskans *studente* kommer båda från latinets studens, den som studerar. Samma *-ente* finns i *potente*, mäktig. Det hör ihop med *potere*, att kunna: den som kan, har makt."
     en: ""
 
-  - id: d-hawaii
+  - id: d-portafoglio
     lesson: L017
     status: draft
-    title: {sv: "Pizza Hawaii är från Kanada", en: ""}
-    source: "The Canadian Encyclopedia, 'Hawaiian Pizza' and 'Sam Panopolous' (https://thecanadianencyclopedia.ca/en/article/hawaiian-pizza); CBC 2017 (https://www.cbc.ca/1.4155044). Read via search by Claude, 2026-12-16. The credit rests on Panopoulos's own account."
+    title: {sv: "Pizza i plånboken", en: ""}
+    source: "Gambero Rosso, 'Pizza a portafoglio: storia, curiosità e come si mangia' (https://www.gamberorosso.it/notizie/pizza-a-portafoglio-storia-curiosita-e-come-si-mangia); read via search by Claude, 2026-12-16 (Edvard q6 B). The hand-eaten street pizza was also raised by the story editor. Replaces d-hawaii."
     licenseStatus: own-text
-    sv: "Italienarna i Visby blir förskräckta, men pizza Hawaii kommer inte från Italien. Den kommer inte heller från Hawaii. Enligt Sam Panopoulos själv, en grekisk invandrare i Chatham i Kanada, var det han som lade konserverad ananas på en pizza 1962. Namnet tog han från burken."
+    sv: "Marta äter pizza med kniv och gaffel, men i hennes egen stad äter man den också med händerna. I Neapel säljs *pizza a portafoglio* på gatan: en mindre pizza som viks ihop som en plånbok (*il portafoglio*) och äts medan man går. Alice och Felix hade alltså Neapel på sin sida."
     en: ""

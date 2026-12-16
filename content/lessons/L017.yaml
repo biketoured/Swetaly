@@ -1,8 +1,9 @@
 # L017: Le rose di Visby. DRAFT by Claude (2026-12-16), lesson loop step 3.
-# Work file: content/drafts/L017.md. Edvard's brief (2026-12-16): they arrive on Gotland and meet Marco, Marta's friend who
+# Work file: content/drafts/L017.md. Edvard's brief (2026-12-16): they arrive on Gotland and meet Gianni, Marta's friend who
 # studies in Visby; a walk where Luca and Alice talk about the other three; the roses and the wall; a gatukök where the
 # Italians are horrified by the pizzas (Dio cane!, ananas); Alice and Felix eat with their hands (usare, le mani, è tedesco!);
 # volleyball (giocare, professionalmente). q1: keep volere in several forms, otherwise -are verbs. Cathedral cut (§6).
+# Step 5 (2026-12-16): Edvard's answers q3 B (Porca miseria), q4 (Inger, the cliffhanger), q5 A + Marco renamed Gianni, q6 B (dessert).
 # All Italian needs a native check.
 
 id: L017
@@ -23,32 +24,33 @@ specials: []
 pronunciation: []
 previously: [L015-c2-20, L015-c2-28, L015-c2-26]   # D3 "Tidigare…": the invitation, Felix's "E io?!", Alice books the tickets
 
-new_words:     # 10 items (aim 10, cap 15). da: needed by circondata da mura. Edvard's: usare, le mani, giocare, rosa, sempre, inverno (d'inverno); facile (his line);
+new_words:     # 12 items (aim 10, cap 15). da: circondata da mura, andiamo da Inger; allora and ciao a tutti: Edvard's lines (step 5). Edvard's: usare, le mani, giocare, rosa, sempre, inverno (d'inverno); facile (his line);
                # camminare, veloce (q1: camminano veloce for vanno veloce)
-  [w-usare, w-mano, w-giocare, w-rosa, w-facile, w-camminare, w-veloce, w-sempre, w-inverno, w-da]
-known_words: [w-pizza, w-ananas, w-banana, w-muro, w-perfettamente, w-logico]   # pizza, ananas, banan, mur, perfekt, logisk (known roots)
-side_words: [w-circondato, w-pallavolo, w-dio-cane]             # Edvard: circondato and pallavolo side words; Dio cane as one phrase (so it is not a use of cane)
-names: [Alice, Luca, Marta, Felix, Marco, Visby, Gotland, Napoli]
+  [w-usare, w-mano, w-giocare, w-rosa, w-facile, w-camminare, w-veloce, w-sempre, w-inverno, w-da, w-allora, w-ciao-a-tutti]
+known_words: [w-pizza, w-ananas, w-banana, w-kebab, w-muro, w-perfettamente, w-logico]   # pizza, ananas, banan, mur, perfekt, logisk (known roots)
+side_words: [w-circondato, w-pallavolo, w-porca-miseria]        # Edvard: circondato and pallavolo side words; porca miseria (q3 B)
+names: [Alice, Luca, Marta, Felix, Gianni, Inger, Visby, Gotland, Napoli]
+ending: [L017-c2-27, L017-c2-28, L017-c2-29, L017-c2-30]   # D1: the cliffhanger on the last screen (q4)
 
 chapters:
   - id: L017-c1
     title: {sv: "Le rose di Visby", en: ""}
     et: 110
     lines:
-      - {id: L017-c1-01, action: {sv: "På kajen väntar Marco, Martas kompis från Neapel. Han pluggar i Visby.", en: ""}}
-      - {id: L017-c1-02, who: marta, it: "Marco! Ciao!",                            sv: "Marco! Hej!", cl: "Marco! Hej!"}
+      - {id: L017-c1-01, action: {sv: "På kajen väntar Gianni, Martas kompis från Neapel. Han pluggar i Visby.", en: ""}}
+      - {id: L017-c1-02, who: marta, it: "Gianni! Ciao!",                            sv: "Gianni! Hej!", cl: "Gianni! Hej!"}
       - {id: L017-c1-03, who: marta, it: "Ecco Alice, Luca e Felix!",               sv: "Här är Alice, Luca och Felix!", cl: "Här-är Alice, Luca och Felix!"}   # introduce others (slot function)
-      - {id: L017-c1-18, who: marta, it: "Lui è Marco, un amico di Napoli!",        sv: "Det här är Marco, en vän från Neapel!", cl: "Han är Marco, en vän av Neapel!"}   # both ways; e01's answer is now in the story (devil's advocate)
-      - {id: L017-c1-04, who: marco, it: "Ciao! Volete vedere la città vecchia?",   sv: "Hej! Vill ni se gamla stan?", cl: "Hej! Ni-vill se staden gamla?"}   # volere (Edvard, q1)
-      - {id: L017-c1-05, who: luca,  it: "Sì! E poi le pecore!",                    sv: "Ja! Och sedan fåren!", cl: "Ja! Och sedan fåren!"}
-      - {id: L017-c1-06, action: {sv: "De går in genom en port i den gamla stadsmuren. Marco pekar.", en: ""}}
-      - {id: L017-c1-07, who: marco, it: "Visby è circondata da mura.",             sv: "Visby är omgivet av murar.", cl: "Visby är omringad av murar."}   # Edvard; città → feminine, city walls = le mura
-      - {id: L017-c1-08, who: marta, it: "Una rosa! E qui… tre rose!",              sv: "En ros! Och här… tre rosor!", cl: "En ros! Och här… tre rosor!"}   # Edvard: una rosa, le rose
-      - {id: L017-c1-09, action: {sv: "Marta, Marco och Felix går först. Alice och Luca kommer efter.", en: ""}}
-      - {id: L017-c1-10, who: luca,  it: "Marta e Marco parlano sempre!",           sv: "Marta och Marco pratar hela tiden!", cl: "Marta och Marco pratar alltid!"}
+      - {id: L017-c1-18, who: marta, it: "Lui è Gianni, un amico di Napoli!",       sv: "Det här är Gianni, en vän från Neapel!", cl: "Han är Gianni, en vän av Neapel!"}   # both ways; e01's answer is now in the story (devil's advocate)
+      - {id: L017-c1-04, who: gianni, it: "Ciao a tutti! Volete vedere la città vecchia?", sv: "Hej allihop! Vill ni se gamla stan?", cl: "Hej till alla! Ni-vill se staden gamla?"}   # Edvard's "Ciao tutti" (needs the a)   # volere (Edvard, q1)
+      - {id: L017-c1-05, who: luca,  it: "Sì! Con piacere!",                        sv: "Ja! Med glädje!", cl: "Ja! Med nöje!"}   # Edvard 2026-12-16
+      - {id: L017-c1-06, action: {sv: "De går in genom en port i den gamla stadsmuren. Gianni är guide.", en: ""}}
+      - {id: L017-c1-07, who: gianni, it: "Visby è circondata da mura.",             sv: "Visby är omgivet av murar.", cl: "Visby är omringad av murar."}   # Edvard; città → feminine, city walls = le mura
+      - {id: L017-c1-08, who: marta, it: "Guarda, una rosa! E qui… tre rose!",      sv: "Titta, en ros! Och här… tre rosor!", cl: "Titta, en ros! Och här… tre rosor!"}   # Edvard; Guarda! is a command (skip in g-are-sg)   # Edvard: una rosa, le rose
+      - {id: L017-c1-09, action: {sv: "Marta, Gianni och Felix går först. Alice och Luca kommer efter.", en: ""}}
+      - {id: L017-c1-10, who: luca,  it: "Marta e Gianni parlano sempre!",           sv: "Marta och Gianni pratar hela tiden!", cl: "Marta och Gianni pratar alltid!"}
       - {id: L017-c1-11, who: alice, it: "E camminano veloce!",                     sv: "Och de går fort!", cl: "Och de-går snabbt!"}   # Edvard's "Vanno veloce" (q1)
       - {id: L017-c1-12, who: luca,  it: "E Felix guarda le rose.",                 sv: "Och Felix tittar på rosorna.", cl: "Och Felix tittar rosorna."}
-      - {id: L017-c1-13, action: {sv: "Vid en ruin stannar de tre och pratar med en äldre dam.", en: ""}}
+      - {id: L017-c1-13, action: {sv: "Utanför ett litet hus med garn och fårskinn i fönstret stannar de tre och pratar med en äldre dam. Marta skriver något i telefonen.", en: ""}}
       - {id: L017-c1-14, who: alice, it: "Parlano con una signora.",                sv: "De pratar med en dam.", cl: "De-pratar med en dam."}   # Edvard's "una donna"; signora for an older stranger
       - {id: L017-c1-15, who: luca,  it: "Vogliono vedere ogni rosa di Visby!",     sv: "De vill se varenda ros i Visby!", cl: "De-vill se varje ros av Visby!"}   # Edvard's "Vogliono … vedere le rose"
       - {id: L017-c1-16, action: {sv: "Alice skrattar. Sedan går hon och Luca tysta en stund. Marta vänder sig om, ser dem och ler.", en: ""}}   # show, not tell; Marta sees the spark first (story editor); c1 ends on it (devil's advocate)
@@ -59,52 +61,56 @@ chapters:
     et: 130
     lines:
       - {id: L017-c2-19, who: marta, it: "Alice! Luca! Mangiamo?",                  sv: "Alice! Luca! Ska vi äta?", cl: "Alice! Luca! Vi-äter?"}   # moved from the end of c1
-      - {id: L017-c2-01, action: {sv: "Vid Stora torget ligger ett gatukök som också säljer pizza. På menyn: kebabpizza, Hawaii med ananas och Africana med banan och curry.", en: ""}}
+      - {id: L017-c2-01, action: {sv: "Vid Stora torget ligger ett klassiskt gatukök som också säljer pizza. På menyn: kebabpizza, Hawaii med ananas och Africana med banan och curry.", en: ""}}
       - {id: L017-c2-02, who: marta, it: "Pizza con ananas?! E banana?!",          sv: "Pizza med ananas?! Och banan?!", cl: "Pizza med ananas?! Och banan?!"}   # the outrage builds (story editor)   # Edvard's "Ananas sulla pizza!?" (sulla: articulated preposition, L045)
-      - {id: L017-c2-03, who: luca,  it: "Dio cane!",                               sv: "Fy fan!", cl: "Gud hund!"}   # Edvard: swearing allowed. A bestemmia, said in Trento more than in Naples
-      - {id: L017-c2-04, who: marta, it: "Luca!",                                   sv: "Luca!", cl: "Luca!"}   # Marta shows how strong it is
+      - {id: L017-c2-03, who: luca,  it: "Porca miseria!",                          sv: "Fan också!", cl: "Svin-elände!"}   # q3 B (Edvard): not the bestemmia Dio cane
       - {id: L017-c2-05, who: marta, it: "Per favore, Alice, non mangiamo qui!",    sv: "Snälla Alice, vi äter inte här!", cl: "För favör, Alice, inte vi-äter här!"}   # Edvard
-      - {id: L017-c2-06, action: {sv: "Men Alice och Felix är hungriga. De delar en Hawaii och äter med händerna. Italienarna tar varsin margherita och äter med kniv och gaffel.", en: ""}}
-      - {id: L017-c2-07, who: marta, it: "Perché non usate la forchetta e il coltello?", sv: "Varför använder ni inte gaffel och kniv?", cl: "Varför inte ni-använder gaffeln och kniven?"}   # Edvard
+      - {id: L017-c2-06, action: {sv: "Men Alice och Felix är hungriga. De delar en Hawaii och äter med händerna. Marta och Luca tar varsin margherita och äter med kniv och gaffel. Gianni beställer en kebabpizza.", en: ""}}
+      - {id: L017-c2-25, who: marta, it: "Gianni?!",                                sv: "Gianni?!", cl: "Gianni?!"}   # q5 A (story editor's trait)
+      - {id: L017-c2-26, who: gianni, it: "Amo la pizza kebab!",                    sv: "Jag älskar kebabpizza!", cl: "Jag-älskar pizzan kebab!"}
+      - {id: L017-c2-07, who: marta, it: "Allora, perché non usate la forchetta e il coltello?", sv: "Nå, varför använder ni inte gaffel och kniv?", cl: "Alltså, varför inte ni-använder gaffeln och kniven?"}   # Edvard (allora)   # Edvard
       - {id: L017-c2-08, who: alice, it: "Uso le mani perché è più facile.",        sv: "Jag använder händerna för att det är lättare.", cl: "Jag-använder händerna för-att är mer lätt."}   # Edvard
       - {id: L017-c2-09, who: alice, it: "E Felix usa le mani perché…",             sv: "Och Felix använder händerna för att…", cl: "Och Felix använder händerna för-att…"}   # Edvard (probabilmente cut for length)
       - {id: L017-c2-10, who: luca,  it: "…è tedesco!",                             sv: "…han är tysk!", cl: "…är tysk!"}   # Edvard; running joke since L012
       - {id: L017-c2-11, action: {sv: "Alla skrattar. Felix protesterar. I Linköping åt han ju räksmörgås med kniv och gaffel.", en: ""}}   # callback to L014-c2-01
-      - {id: L017-c2-22, who: felix, it: "Il pane con forchetta e coltello…",       sv: "Bröd med gaffel och kniv…", cl: "Brödet med gaffel och kniv…"}   # Felix gets a voice; the gag grows (story editor, Johan)
-      - {id: L017-c2-23, who: felix, it: "…la pizza con le mani. Logico!",          sv: "…pizza med händerna. Logiskt!", cl: "…pizzan med händerna. Logiskt!"}
+      - {id: L017-c2-22, who: felix, it: "Mangio il pane con forchetta e coltello…", sv: "Jag äter bröd med gaffel och kniv…", cl: "Jag-äter brödet med gaffel och kniv…"}   # Edvard   # Felix gets a voice; the gag grows (story editor, Johan)
+      - {id: L017-c2-23, who: felix, it: "…e la pizza con le mani. Logico!",        sv: "…och pizza med händerna. Logiskt!", cl: "…och pizzan med händerna. Logiskt!"}   # Edvard
       - {id: L017-c2-24, action: {sv: "Efteråt går de ner till stranden nedanför muren. Där spelar några studenter beachvolley.", en: ""}}
       - {id: L017-c2-12, who: alice, it: "Giocano a pallavolo!",                    sv: "De spelar volleyboll!", cl: "De-spelar till volleyboll!"}
       - {id: L017-c2-13, who: marta, it: "Voglio giocare anche io!",                sv: "Jag vill också spela!", cl: "Jag-vill spela också jag!"}   # Edvard
-      - {id: L017-c2-14, action: {sv: "Marta och Marco springer ut på planen och slår bollen hårt, med båda händerna.", en: ""}}
-      - {id: L017-c2-15, who: alice, it: "Marta e Marco usano le mani… perfettamente!", sv: "Marta och Marco använder händerna… perfekt!", cl: "Marta och Marco de-använder händerna… perfekt!"}   # Edvard's -mente; professionalmente = "as a profession" (teacher); the two who mocked hands (story editor)
-      - {id: L017-c2-20, who: marco, it: "Alice, Luca! Giocate con noi?",           sv: "Alice, Luca! Spelar ni med oss?", cl: "Alice, Luca! Ni-spelar med oss?"}   # a second voi form (SLA; q1 A)
+      - {id: L017-c2-14, action: {sv: "Marta och Gianni springer ut på planen och slår bollen hårt, med båda händerna.", en: ""}}
+      - {id: L017-c2-15, who: alice, it: "Marta e Gianni usano le mani… perfettamente!", sv: "Marta och Gianni använder händerna… perfekt!", cl: "Marta och Gianni de-använder händerna… perfekt!"}   # Edvard's -mente; professionalmente = "as a profession" (teacher); the two who mocked hands (story editor)
+      - {id: L017-c2-20, who: gianni, it: "Alice, Luca! Giocate con noi?",           sv: "Alice, Luca! Spelar ni med oss?", cl: "Alice, Luca! Ni-spelar med oss?"}   # a second voi form (SLA; q1 A)
       - {id: L017-c2-21, who: alice, it: "No, guardiamo!",                          sv: "Nej, vi tittar!", cl: "Nej, vi-tittar!"}
       - {id: L017-c2-16, who: luca,  it: "Giochi bene, Marta!",                     sv: "Du spelar bra, Marta!", cl: "Du-spelar bra, Marta!"}   # Edvard
       - {id: L017-c2-17, who: marta, it: "Gioco sempre a Napoli, anche d'inverno!", sv: "Jag spelar alltid i Neapel, även på vintern!", cl: "Jag-spelar alltid i Neapel, också av-vinter!"}   # Edvard (in Napoli → a Napoli; nell'inverno → d'inverno)
-      - {id: L017-c2-18, who: luca,  it: "Bene. E poi… le pecore!",                 sv: "Bra. Och sedan… fåren!", cl: "Bra. Och sedan… fåren!"}   # Luca still hasn't seen the sheep
-    shows_notes: [n-mano-f, n-giocare-h, n-dio-cane]
+      - {id: L017-c2-27, action: {sv: "Efter matchen kommer Marta och Gianni tillbaka, andfådda. De ser på varandra och ler.", en: ""}}
+      - {id: L017-c2-28, who: gianni, it: "Allora…",                                sv: "Nå…", cl: "Alltså…"}   # q4 (Edvard): Marta, Gianni and Felix arranged it with Inger in c1
+      - {id: L017-c2-29, who: marta, it: "…andiamo da Inger?",                      sv: "…ska vi åka till Inger?", cl: "…vi-går hos Inger?"}   # da = to someone's place (Edvard: "con Inger")
+      - {id: L017-c2-30, who: luca,  it: "Chi è Inger?",                            sv: "Vem är Inger?", cl: "Vem är Inger?"}
+    shows_notes: [n-mano-f, n-giocare-h, n-porca-miseria]
 
 exercises:
   - id: L017-e01
     after: L017-c1
     type: choice
     et: 15
-    prompt: {sv: "Vem är Marco?", en: ""}
+    prompt: {sv: "Vem är Gianni?", en: ""}
     options:
       - {it: "Un amico di Napoli.", correct: true}
-      - {it: "Il fratello di Alice.", approved: false, feedback: {sv: "Nej, Alices lillebror är kvar hemma. Marta säger: *Lui è Marco, un amico di Napoli*.", en: ""}}
-      - {it: "Un amico di Berlino.", approved: false, feedback: {sv: "Felix är från Berlin. Marco är *un amico di Napoli*, en vän från Neapel.", en: ""}}
+      - {it: "Il fratello di Alice.", approved: false, feedback: {sv: "Nej, Alices lillebror är kvar hemma. Marta säger: *Lui è Gianni, un amico di Napoli*.", en: ""}}
+      - {it: "Un amico di Berlino.", approved: false, feedback: {sv: "Felix är från Berlin. Gianni är *un amico di Napoli*, en vän från Neapel.", en: ""}}
 
   - id: L017-e02
     after: L017-c1
     type: gap
     et: 15
-    it: "Marta e Marco ___ sempre!"
-    context: {sv: "Marta och Marco pratar hela tiden!", en: ""}
+    it: "Marta e Gianni ___ sempre!"
+    context: {sv: "Marta och Gianni pratar hela tiden!", en: ""}
     options:
       - {it: "parlano", correct: true}
       - {it: "parla", approved: false, feedback: {sv: "*Parla* = han eller hon pratar. Två personer = de: *parlano*.", en: ""}}
-      - {it: "parliamo", approved: false, feedback: {sv: "*Parliamo* = vi pratar. Marta och Marco = de: *parlano*.", en: ""}}
+      - {it: "parliamo", approved: false, feedback: {sv: "*Parliamo* = vi pratar. Marta och Gianni = de: *parlano*.", en: ""}}
 
   - id: L017-e03
     after: L017-c1
@@ -212,4 +218,4 @@ exercises:
     it: "Voglio giocare anche io!"
     accept: ["Anch'io voglio giocare!", "Voglio giocare anch'io!", "Anche io voglio giocare!"]   # SLA
 
-dessert: d-hawaii
+dessert: d-portafoglio

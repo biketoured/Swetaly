@@ -901,7 +901,10 @@ words:
   - {id: w-veloce,       it: "veloce",         pos: adj,    forms: ["veloce", "veloci"], sv: "snabb; fort (*camminano veloce* = de går fort)", en: ""}   # veloci and velocemente accepted in L017-e04 (teacher)   # Edvard
   - {id: w-sempre,       it: "sempre",         pos: adverb, forms: ["sempre"], sv: "alltid; hela tiden", en: ""}   # Edvard
   - {id: w-inverno,      it: "l'inverno",      pos: noun, gender: m, forms: ["inverno"], sv: "vintern (*d'inverno* = på vintern)", en: ""}   # Edvard
-  - {id: w-da,           it: "da",             pos: prep,   forms: ["da"], sv: "från; av (*da Napoli* = från Neapel; *circondata da mura* = omgiven av murar)", en: ""}   # needed by Edvard’s line c1-07
+  - {id: w-da,           it: "da",             pos: prep,   forms: ["da"], sv: "från; av; hos, till någon (*da Inger* = till Inger; *circondata da mura* = omgiven av murar)", en: ""}   # needed by Edvard’s line c1-07
+  - {id: w-allora,       it: "allora",         pos: adverb, forms: ["allora"], sv: "nå, alltså, då (*allora, andiamo?* = nå, ska vi gå?)", en: ""}   # Edvard's lines (L017)
+  - {id: w-ciao-a-tutti, it: "ciao a tutti!",  pos: phrase, forms: ["ciao a tutti"], sv: "hej allihop!", en: ""}   # Edvard's "Ciao tutti" (L017)
+  - {id: w-kebab,        it: "il kebab",       pos: noun, gender: m, forms: ["kebab"], sv: "kebab", en: ""}   # cognate
   - {id: w-pizza,        it: "la pizza",       pos: noun, gender: f, forms: ["pizza"], sv: "pizzan", en: ""}   # cognate
   - {id: w-ananas,       it: "l'ananas",       pos: noun, gender: m, forms: ["ananas"], sv: "ananasen", en: ""}   # cognate
   - {id: w-muro,         it: "il muro",        pos: noun, gender: m, forms: ["muro", "mura"], sv: "muren, väggen; *le mura* (feminin plural) = stadsmurarna", en: ""}   # cognate (Edvard: mur)
@@ -910,15 +913,15 @@ words:
   - {id: w-logico,       it: "logico",         pos: adj,    forms: ["logico", "logica"], sv: "logisk", en: ""}   # cognate
   - {id: w-circondato,   it: "circondato",     pos: adj,    forms: ["circondato", "circondata"], sv: "omgiven (*circondata* med -a, för en stad är feminin: *Visby è circondata da mura*)", en: ""}   # side word (Edvard)
   - {id: w-pallavolo,    it: "la pallavolo",   pos: noun, gender: f, forms: ["pallavolo"], sv: "volleybollen (*giocare a pallavolo* = spela volleyboll)", en: ""}   # side word (Edvard)
-  - id: w-dio-cane
-    it: "Dio cane!"
+  - id: w-porca-miseria
+    it: "porca miseria!"
     pos: phrase
-    forms: ["Dio cane"]
-    sv: "(grov svordom, en hädelse; ordagrant: Gud hund)"
+    forms: ["porca miseria"]
+    sv: "fan också!; jösses! (ordagrant: svinaktigt elände)"
     en: ""
     notes:
-      - id: n-dio-cane
+      - id: n-porca-miseria
         type: culture
         misleads: []
-        sv: "*Dio cane* (ordagrant Gud hund) är en hädelse, en *bestemmia*. Det är bland det grövsta man kan säga på italienska, mycket grövre än fy fan. Därför ropar Marta *Luca!* Förstå det när du hör det, men säg det inte själv."
+        sv: "*Porca miseria!* är en vanlig och ganska mild svordom, ungefär fan också. Grövre svordomar med *Dio* (Gud) i, så kallade *bestemmie*, tar många italienare illa upp. Dem kan man till och med få böter för om man säger dem offentligt."
         en: ""
