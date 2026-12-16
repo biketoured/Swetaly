@@ -8,10 +8,9 @@ Open items only. Format: `- [ ] (date added) task — context`. When done, delet
 - [ ] (2026-12-13) **Quiet backup reminder:** one line on the lesson-done screen when the last backup is older than ~14 days, with a "Spara backup" button; no guilt tone. Covers lost or replaced phones.
 
 ## Waiting for Edvard
-- [ ] (2026-12-14) **See the new story layout (the name is the play button) and the three dark themes on the phone** (built 2026-12-14, not seen in a browser; no test-site build until the content build passes). Compare all seven themes in tools/story-mockup/index.html and tools/home-mockup/index.html. Also: tools/story-mockup/dark-themes.json is no longer read by anything (the mockup reads style.css); delete it?
+- [ ] (2026-12-14) **See the new story layout (the name is the play button) and the three dark themes on the phone** (on the test site since 2026-12-16, build 7e72700). Compare all seven themes in tools/story-mockup/index.html and tools/home-mockup/index.html. Also: tools/story-mockup/dark-themes.json is no longer read by anything (the mockup reads style.css); delete it?
 - [ ] (2026-12-14) **Place names for the main page paintings:** only Matera and Sorrento are known; lago, vento, colline, muro and confetti show no name until Edvard says where they are (`PAINTINGS` in app/src/ui/painting.ts).
 - [ ] (2026-12-14) **Lesson-end screen with a portrait painting** (mockup D in tools/home-mockup: the confetti flowers, room for stats below). Not built; ask before building.
-- [ ] (2026-12-12) Push the test site (build 9a9bcbe on branch `site`, content 2026-12-12 21:46: Venezia with a light-blue page; command in long memory). On the phone: tap "Uppdatera nu" between lessons, or reload.
 - [ ] (2026-12-11) L015 step 6: feedback on the refined draft (content/drafts/L015.md §6); then done.
 - [ ] (2026-12-12) Edit the CL lines (`cl:` on L001–L015 story lines); check them in the app with "Ordagrant".
 - [ ] (2026-12-11) Try the design page `#/design` on the phone; send "Kopiera ändringar" text or layout wishes. Then Claude makes them permanent in style.css.
