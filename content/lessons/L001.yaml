@@ -29,6 +29,7 @@ chapters:
     title: {sv: "Ciao!", en: ""}
     et: 90
     lines:
+      - {id: L001-c1-16, action: {sv: "Axel, 19 år, är nybliven student ute på en efterlängtad tågluff i Centraleuropa. Efter två veckor i Tyskland och Österrike är han nu inne i Italien, halvvägs in på resans lista. Han har redan besökt Venedig, men vårt följeslag med Axel tar vid på perrongen under ett tågbyte i Vicenza. Han ställer sig vid en äldre dam för att kolla på tågtabellen.", en: ""}}   # Edvard's narration (2026-12-16)
       - {id: L001-c1-01, who: axel,   it: "Ciao!",                    sv: "Hej!", cl: "Hej!"}
       - {id: L001-c1-02, who: teresa, it: "…Buongiorno.",             sv: "…God morgon.", cl: "…Goddag."}
       - {id: L001-c1-03, who: axel,   it: "Ciao! Come stai?",         sv: "Hej! Hur mår du?", cl: "Hej! Hur står-du?"}

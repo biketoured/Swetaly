@@ -84,7 +84,7 @@ chapters:
       - {id: L015-c2-23, who: marta, it: "…e la natura di Gotland. Vieni con noi?",   sv: "…och Gotlands natur. Följer du med oss?", cl: "…och naturen av Gotland. Du-kommer med oss?"}   # Edvard (Vorresti andare anche tu?)
       - {id: L015-c2-25, who: alice, it: "Con piacere! Vorrei davvero viaggiare con te e Luca!", sv: "Gärna! Jag skulle verkligen vilja resa med dig och Luca!", cl: "Med nöje! Jag-skulle-vilja av-sant resa med dig och Luca!"}   # Edvard (Sarebbe un piacere! … andare con te e Luca)
       - {id: L015-c2-28, who: felix, it: "E io?!",                                    sv: "Och jag då?!", cl: "Och jag?!"}
-      - {id: L015-c2-26, action: {sv: "Alice skrattar och håller upp telefonen: fyra färjebiljetter till Visby. Det var ju hon som bokade dem. Luca har ätit upp sin sfogliatella. Han höjer kaffekoppen.", en: ""}}   # ties to L014 (seven reviewers)
+      - {id: L015-c2-26, action: {sv: "Alice skrattar och tar upp telefonen. En stund senare har hon bokat fyra färjebiljetter till Visby. Luca har ätit upp sin sfogliatella. Han höjer kaffekoppen.", en: ""}}   # Edvard 2026-12-16 (the booking moved here from L014)
       - {id: L015-c2-27, who: luca,  it: "Addio, re! E ciao, pecore!",                sv: "Farväl, kungen! Och hej, fåren!", cl: "Farväl, kung! Och hej, får!"}   # addio (Edvard); the republican again after the pastry
 
 exercises:

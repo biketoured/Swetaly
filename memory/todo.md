@@ -11,7 +11,8 @@ Open items only. Format: `- [ ] (date added) task — context`. When done, delet
 - [ ] (2026-12-14) **See the new story layout (the name is the play button) and the three dark themes on the phone** (on the test site since 2026-12-16, build 7e72700). Compare all seven themes in tools/story-mockup/index.html and tools/home-mockup/index.html. Also: tools/story-mockup/dark-themes.json is no longer read by anything (the mockup reads style.css); delete it?
 - [ ] (2026-12-14) **Place names for the main page paintings:** only Matera and Sorrento are known; lago, vento, colline, muro and confetti show no name until Edvard says where they are (`PAINTINGS` in app/src/ui/painting.ts).
 - [ ] (2026-12-14) **Lesson-end screen with a portrait painting** (mockup D in tools/home-mockup: the confetti flowers, room for stats below). Not built; ask before building.
-- [ ] (2026-12-11) L015 step 6: feedback on the refined draft (content/drafts/L015.md §6); then done.
+- [ ] (2026-12-11) L015 step 6: Edvard’s edits of 2026-12-16 applied; open before done: the last line *Addio, il re! E ciao, le pecore!* (no article in direct address; YAML keeps *Addio, re! E ciao, pecore!*) and whether Marta’s invitation still reads as a joke now that nobody booked in L014.
+- [ ] (2026-12-16) L001 scene card says Axel sits on a bench; Edvard’s new opening line says he stands by the lady at the timetable. Edvard picks.
 - [ ] (2026-12-12) Edit the CL lines (`cl:` on L001–L015 story lines); check them in the app with "Ordagrant".
 - [ ] (2026-12-11) Try the design page `#/design` on the phone; send "Kopiera ändringar" text or layout wishes. Then Claude makes them permanent in style.css.
 - [ ] (2026-12-11) Mockups: scroll-down lesson (answered questions stay green/red/yellow; peeking up is fine), and the TL/CL/UL layout.
