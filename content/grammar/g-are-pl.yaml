@@ -29,7 +29,7 @@ blocks:
   - id: n-are-pl-ano
     type: contrast
     misleads: [sv]
-    sv: "*Parlano* betonas på första stavelsen: PAR-la-no, inte par-LA-no. Ändelsen *-ano* är alltid obetonad. Tips: *-ano* är *-a* (han, hon) plus *-no*, alltså flera av dem."
+    sv: "*-ano* betonas aldrig. De-formen behåller betoningen från han/hon-formen: PAR-la → PAR-la-no, cam-MI-na → cam-MI-na-no, GIO-ca → GIO-ca-no. Tips: *-ano* är *-a* (han, hon) plus *-no*, alltså flera av dem."
     en: ""
     more:
       sv: "Verb som slutar på *-iare* tappar ett i: *mangiare* → *mangiamo* (inte *mangiiamo*). Och *-care*, *-gare* behåller sitt h: *giochiamo*, *paghiamo*."

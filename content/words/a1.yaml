@@ -854,7 +854,7 @@ words:
   - {id: w-fratello,     it: "il fratello",    pos: noun, gender: m, forms: ["fratello"], sv: "brodern (*mio fratello* = min bror)", en: ""}
   - {id: w-citta,        it: "la città",       pos: noun, gender: f, forms: ["città"], sv: "staden", en: ""}
   - {id: w-vecchio,      it: "vecchio",        pos: adj,    forms: ["vecchio", "vecchia"], sv: "gammal (*la città vecchia* = gamla stan)", en: ""}
-  - {id: w-volere,       it: "volere",         pos: verb,   forms: ["voglio", "vuoi", "vuole", "volete", "vogliono"], tables: {condizionale: ["vorrei", "vorresti", "vorrebbe", "vorremmo", "vorreste", "vorrebbero"]}, sv: "att vilja (*vuoi* = du vill, *vuole* = han/hon vill)", en: ""}   # irregular; the grammar point is g-volere-potere
+  - {id: w-volere,       it: "volere",         pos: verb,   forms: ["voglio", "vuoi", "vuole", "volete", "vogliono"], tables: {condizionale: ["vorrei", "vorresti", "vorrebbe", "vorremmo", "vorreste", "vorrebbero"]}, sv: "att vilja (*vuoi* = du vill, *vuole* = han/hon vill)", en: "", notes: [{id: n-volere-forms, type: trap, misleads: [it], sv: "*Volere* följer inte reglerna: *voglio*, *vuoi*, *vuole*, *vogliamo*, *volete*, *vogliono*. Lär dig dem som de är; hela verbet kommer i L027. Lägg märke till *vogliono*: de-formen slutar på *-ono*, inte *-ano*, eftersom *volere* inte är ett *-are*-verb.", en: ""}]}   # irregular; the grammar point is g-volere-potere
   - {id: w-te,           it: "te",             pos: pronoun, forms: ["te"], sv: "dig (efter preposition: *con te* = med dig)", en: "", prompt: "dig (efter preposition)"}
   - {id: w-davvero,      it: "davvero",        pos: adverb, forms: ["davvero"], sv: "verkligen; på riktigt? (*davvero*?)", en: ""}
   - {id: w-festa,        it: "la festa",       pos: noun, gender: f, forms: ["festa"], sv: "festen", en: ""}   # cognate
@@ -893,27 +893,28 @@ words:
       - id: n-giocare-h
         type: trap
         misleads: [sv]
-        sv: "*Gioco*, men *giochi*: före *i* och *e* uttalas *c* som tj. H:et behåller det hårda k-ljudet. Så gör alla verb på *-care* och *-gare*: *giochi*, *paghi*."
+        sv: "*Gioco*, men *giochi*: före *i* och *e* blir *c* ett tch-ljud, som i *ciao*. H:et behåller det hårda k- eller g-ljudet. Så gör alla verb på *-care* och *-gare*: *giochi*, *paghi*."
         en: ""
   - {id: w-rosa,         it: "la rosa",        pos: noun, gender: f, forms: ["rosa", "rose"], sv: "rosen (*tre rose* = tre rosor)", en: ""}   # Edvard
   - {id: w-facile,       it: "facile",         pos: adj,    forms: ["facile"], sv: "lätt, enkel (*è più facile* = det är lättare)", en: ""}   # Edvard's line
   - {id: w-camminare,    it: "camminare",      pos: verb,   conj: are, sv: "att gå (till fots), att promenera", en: ""}   # for Edvard's "vanno" (q1)
-  - {id: w-veloce,       it: "veloce",         pos: adj,    forms: ["veloce"], sv: "snabb; fort (*camminano veloce* = de går fort)", en: ""}   # Edvard
+  - {id: w-veloce,       it: "veloce",         pos: adj,    forms: ["veloce", "veloci"], sv: "snabb; fort (*camminano veloce* = de går fort)", en: ""}   # veloci and velocemente accepted in L017-e04 (teacher)   # Edvard
   - {id: w-sempre,       it: "sempre",         pos: adverb, forms: ["sempre"], sv: "alltid; hela tiden", en: ""}   # Edvard
   - {id: w-inverno,      it: "l'inverno",      pos: noun, gender: m, forms: ["inverno"], sv: "vintern (*d'inverno* = på vintern)", en: ""}   # Edvard
-  - {id: w-da,           it: "da",             pos: prep,   forms: ["da"], sv: "av, från (*circondata da mura* = omgiven av murar)", en: ""}   # needed by Edvard’s line c1-07
+  - {id: w-da,           it: "da",             pos: prep,   forms: ["da"], sv: "från; av (*da Napoli* = från Neapel; *circondata da mura* = omgiven av murar)", en: ""}   # needed by Edvard’s line c1-07
   - {id: w-pizza,        it: "la pizza",       pos: noun, gender: f, forms: ["pizza"], sv: "pizzan", en: ""}   # cognate
   - {id: w-ananas,       it: "l'ananas",       pos: noun, gender: m, forms: ["ananas"], sv: "ananasen", en: ""}   # cognate
-  - {id: w-muro,         it: "il muro",        pos: noun, gender: m, forms: ["muro", "mura"], sv: "muren, väggen (*le mura* = stadsmurarna)", en: ""}   # cognate (Edvard: mur)
-  - {id: w-professionalmente, it: "professionalmente", pos: adverb, forms: ["professionalmente"], sv: "professionellt, som ett proffs (*-mente* = engelskans -ly)", en: ""}   # known root (Edvard)
-  - {id: w-circondato,   it: "circondato",     pos: adj,    forms: ["circondato", "circondata"], sv: "omgiven (*circondata da mura* = omgiven av murar)", en: ""}   # side word (Edvard)
+  - {id: w-muro,         it: "il muro",        pos: noun, gender: m, forms: ["muro", "mura"], sv: "muren, väggen; *le mura* (feminin plural) = stadsmurarna", en: ""}   # cognate (Edvard: mur)
+  - {id: w-perfettamente, it: "perfettamente", pos: adverb, forms: ["perfettamente"], sv: "perfekt (*-mente* = engelskans -ly: perfectly)", en: ""}   # known root; for Edvard's professionalmente (teacher: that means "as a profession")
+  - {id: w-banana,       it: "la banana",      pos: noun, gender: f, forms: ["banana"], sv: "bananen", en: ""}   # cognate
+  - {id: w-logico,       it: "logico",         pos: adj,    forms: ["logico", "logica"], sv: "logisk", en: ""}   # cognate
+  - {id: w-circondato,   it: "circondato",     pos: adj,    forms: ["circondato", "circondata"], sv: "omgiven (*circondata* med -a, för en stad är feminin: *Visby è circondata da mura*)", en: ""}   # side word (Edvard)
   - {id: w-pallavolo,    it: "la pallavolo",   pos: noun, gender: f, forms: ["pallavolo"], sv: "volleybollen (*giocare a pallavolo* = spela volleyboll)", en: ""}   # side word (Edvard)
-  - id: w-dio
-    it: "Dio"
-    pos: noun
-    gender: m
-    forms: ["Dio", "dio"]
-    sv: "Gud"
+  - id: w-dio-cane
+    it: "Dio cane!"
+    pos: phrase
+    forms: ["Dio cane"]
+    sv: "(grov svordom, en hädelse; ordagrant: Gud hund)"
     en: ""
     notes:
       - id: n-dio-cane

@@ -34,7 +34,7 @@ Open items only. Format: `- [ ] (date added) task — context`. When done, delet
 - [ ] (2026-12-10) Verb grid `then:` follow-up sentence: not shown by the app yet (the build warns).
 - [ ] (2026-12-08) Place: the numbers 0 and 9–20 (L011 teaches 1–8, one card each); "listen and pick the price" later; *mi piace / ti piace?* (the system comes in L033); a typed article gap on a feminine *-e* noun when one is taught (*la notte*).
 - [ ] (2026-12-10) When the first E lesson is written: does it count toward the 7-lesson reuse window? (Claude: no, core only.) Ask Edvard.
-- [ ] (2026-12-09) L017: the students on Gotland, at step 2 (content/drafts/L017.md; q1 which verbs, q2 knife and fork). Older ideas: "Beee!" (Luca's headphones come unplugged), Felix more Swedish than the Swede, football, a di/a/in item.
+- [ ] (2026-12-09) L017 "Le rose di Visby": step 4, q3–q6 wait for Edvard (Dio cane, the sheep ending, Marco, the dessert). Older ideas not used yet: "Beee!" (Luca's headphones come unplugged), Felix more Swedish than the Swede, football, a di/a/in item.
 - [ ] (2026-12-06) Open story questions: when Roger's arc starts; how the six stories share slots after L017; which lesson ends Axel's thread; the world files' `open:` lists (Roger's age/job/village, Jacob's US home and relatives, the zio's name).
 - [ ] (2026-12-06) Later reading texts and ideas: a wine label or menu as a reading text; *non fare complimenti*; *che cosa* as "vilken sak".
 - [ ] (2026-12-08) Step 1's frequency input: make the derived lists in `.scratch/wordlists/` reproducible for a colleague.
@@ -87,3 +87,4 @@ Open items only. Format: `- [ ] (date added) task — context`. When done, delet
 - [ ] (2026-12-05) Free/paid line, pricing (monthly and 6-month options), newsletter demand test, market size, payment channel and refunds, spending caps on cloud services, paywall/accounts/sync design.
 - [ ] (2026-12-05) Public-release gate: licence inventory on every build, THIRD-PARTY-NOTICES + in-app licences screen, privacy policy and Play Data safety form, in-app "delete all data", Swedish terms of sale with 14-day cancellation, accessibility-law check, copyright check of excerpts and lyrics; a lawyer reviews terms and excerpts.
 - [ ] (2026-12-06) Legal panel: confirm that Kelly and De Mauro as internal-only references is fine.
+- [ ] (2026-12-16) App ideas from the L017 review (persona role-play, not evidence): a heads-up before swear lines, since TTS reads them aloud near children (Johan); a one-tap "who is who" with the students and a face each (Linnea); after a lesson, one line on what you can now do and where you are on the A1 path (Elias); check that the app resumes at chapter 2 (Johan).

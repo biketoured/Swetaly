@@ -2,7 +2,7 @@
 
 Keep this to a few lines. Delete lines when they are finished; move anything lasting to long-memory.md first.
 
-- **Lessons written:** L001, L002, L003, L005, L006, L008, L009, L011, L012, L014 done; L015 at step 6: all Edvard’s edits applied (2026-12-16); only open: L001’s scene card (todo). L017 (Gotland) at step 2: his wishes in content/drafts/L017.md, q1 (which verbs) and q2 (knife and fork) before the draft. All YAMLs stay `status: draft` until the native check. Next core slot: L017 (students on Gotland).
+- **Lessons written:** L001, L002, L003, L005, L006, L008, L009, L011, L012, L014 done; L015 at step 6: all Edvard’s edits applied (2026-12-16); only open: L001’s scene card (todo). L017 "Le rose di Visby" at step 4: 7 reviews merged, questions q3–q6 open in content/drafts/L017.md §5 (q3 Dio cane is a bestemmia); 0 block, 12 warn, 145 words. All YAMLs stay `status: draft` until the native check. Next core slot: L017 (students on Gotland).
 - **App v1** is on main: lessons, tap bar, Ordlista, word/writing/grammar dojos, design page, CL lines ("Ordagrant"), three-card rule.
 - **Phone test** (2026-12-12): Edvard tested on the test site and his backup was analysed; decisions are in long memory.
 - **Built 2026-12-12:** numbers 1–8 as eight cards; D1 `ending:` (L014), F3 grammar marks (placeholder colour), D3 "Tidigare…" (`previously:`, picked in the lesson loop). 99 app + 41 tool tests; checker 0 block, 75 warn. Not seen in a real browser yet.
