@@ -1,6 +1,6 @@
 # Italian sounds compared with English (and Swedish)
 
-**Status:** draft by Claude, 2026-12-16, for the Uttalsdojo (memory/todo.md, Long term). Not decided. Needs a native/teacher check.
+**Status:** grouping (sections 1–3) and the 19-lesson plan (section 5) approved by Edvard, 2026-12-16. Group 1 gets no lessons: the differences there are too small to need attention. Needs a native/teacher check.
 
 **Sources:**
 - Checked against en.wikipedia "Italian phonology" and "Swedish phonology" (2026-12-16): the 7 and 5 vowels; t and d dental, n and l alveolar; ɲ ʎ ʃ ts dz always long between vowels; the r trill or tap; s voicing; [ŋ]; long consonants; Swedish aspiration, dental t d n l and missing sounds.
@@ -10,7 +10,7 @@
 
 Notation: [ ] is the phonetic letter (IPA). ː means long.
 
-## 1. Same as English (an English anchor works)
+## 1. Native for Swedes
 
 | Sound | Spelling | Italian examples | English anchor | Swedish |
 |---|---|---|---|---|
@@ -20,41 +20,41 @@ Notation: [ ] is the phonetic letter (IPA). ː means long.
 | [n] | n | *no, nonno* | **n**o | same |
 | [ŋ] | n before hard c/g | *banca, lungo* | ba**n**k | same (*bank*) |
 | [s] | s | *sole, pasta* | **s**un | same |
-| [z] | s before b d g l m n r v; often s between vowels in the north | *sbaglio, svelto, rosa* (north) | **z**oo | **missing:** Swedes say *zoo* with an s |
-| [ʃ] | sc + e/i, sci + a/o/u | *pesce, sciarpa, uscita* | **sh**oe | **missing:** sj [ɧ] and tj [ɕ] are other sounds |
-| [tʃ] | c + e/i, ci + a/o/u | *ciao, cena, dieci* | **ch**urch | **missing:** Swedes say tj, as in "tjao" |
-| [dʒ] | g + e/i, gi + a/o/u | *gelato, giorno, oggi* | **j**udge | **missing** (only in English loans such as *jeans*) |
 | [j] | i before a vowel | *ieri, piano, aiuto* | **y**es | same (**j**a) |
-| [w] | u before a vowel | *uomo, buono, quando, acqua* | **w**e | **missing:** Swedes say v, as in "kvando" |
 | [b] [g] | b; hard g, gh | *bar, gatto, ghiaccio* | **b**ar, **g**ot | same |
 | [ɛ] open e | stressed e, è | *bello, è, caffè* | b**e**d | near ä in *lä* |
+| [i] | i | *vino, sì* | As in s**ee**, but short and without a glide | same |
+| [a] | a | *casa, pasta* | As in f**a**ther, but shorter and further forward | Short a in *katt*, never the long a in *av* |
+| [l] | l | *latte, sole, il* | Always the clear l of **l**eaf, never the dark l of ba**ll**, mi**l**k | same (clear l) |
+| [t] [d] | t, d | *tutto, dove* | Tongue against the upper teeth, not on the ridge behind them | same (dental) |
+| [p] [t] [k] | p, t, c/ch/q | *pane, tavolo, casa* | English adds a puff of air at the start of a stressed syllable (**p**in). Italian has no puff, like the p in s**p**in. | Swedes add the same puff; too small to teach |
+| [ɔ] open o | stressed o | *notte, oggi, però* | As in British l**o**t / th**ou**ght, short | Like å in *åtta* |
+| [o] closed o | stressed o | *sono, nome* | No pure o: *go* glides o→u | Like å in *så* |
+| [r] | r, rr | *Roma, caro, terra* | English r has no tongue-tip contact. Italian taps (r) or rolls (rr) the tip. | Varies by region (uvular in the south); too small to teach |
 
-## 2. Nearly the same (sounds foreign, rarely misunderstood)
+## 2. Needs light learning
 
 | Sound | Spelling | Italian examples | Difference from English | Swedish |
 |---|---|---|---|---|
-| [p] [t] [k] | p, t, c/ch/q | *pane, tavolo, casa* | English adds a puff of air at the start of a stressed syllable (**p**in). Italian has no puff, like the p in s**p**in. | Same puff as English, so Swedes need this too |
-| [t] [d] | t, d | *tutto, dove* | Tongue against the upper teeth, not on the ridge behind them | same (dental) |
-| [l] | l | *latte, sole, il* | Always the clear l of **l**eaf, never the dark l of ba**ll**, mi**l**k | same (clear l) |
-| [i] | i | *vino, sì* | As in s**ee**, but short and without a glide | same |
-| [a] | a | *casa, pasta* | As in f**a**ther, but shorter and further forward | Short a in *katt*, never the long a in *av* |
+| [w] | u before a vowel | *uomo, buono, quando, acqua* | **w**e | **missing:** Swedes say v, as in "kvando" |
+| [z] | s before b d g l m n r v; often s between vowels in the north | *sbaglio, svelto, rosa* (north) | **z**oo | **missing:** Swedes say *zoo* with an s |
+| [ʃ] | sc + e/i, sci + a/o/u | *pesce, sciarpa, uscita* | **sh**oe | **missing:** sj [ɧ] and tj [ɕ] are other sounds |
 | [u] | u | *uno, tu, cubo* | As in f**oo**d, with rounder lips | **Trap:** said like Swedish o in *bo*, never Swedish u |
-| [ɔ] open o | stressed o | *notte, oggi, però* | As in British l**o**t / th**ou**ght, short | Like å in *åtta* |
-
-## 3. Different from English (a new sound or a new rule)
-
-| Sound | Spelling | Italian examples | English | Swedish |
-|---|---|---|---|---|
 | [e] closed e | stressed e | *che, sera, verde* | No pure e: *say* glides e→i. Italian holds one sound. | Between *le* and *lä* |
-| [o] closed o | stressed o | *sono, nome* | No pure o: *go* glides o→u | Like å in *så* |
-| Full unstressed vowels | all vowels | *pizza, cane, telefono* | English blurs unstressed vowels to "uh" (sof**a**, b**a**n**a**na). Italian says every vowel fully. | Mostly full vowels: close |
-| [r] | r, rr | *Roma, caro, terra* | English r has no tongue-tip contact. Italian taps (r) or rolls (rr) the tip. | Varies by region. Hardest for southern Swedes (uvular r). |
 | [ts] [dz] | z, zz | *pizza, grazie, zio; zero, mezzo* | ts and dz occur only at word ends (ca**ts**, be**ds**), never at the start | ts only at word ends (*plats*); no dz |
-| [ɲ] | gn | *bagno, signora, gnocchi* | Missing. Closest: ca**ny**on, but that is two sounds. | Missing. Closest: *nj*, also two sounds. |
-| [ʎ] | gli | *figlio, aglio, foglio, famiglia, pagliaccio* | Missing. Closest: mi**lli**on, but that is two sounds. | Missing. Swedish *lj* at a word start is just j (*ljus*). |
 | Long consonants [ː] | double letters | *casa/cassa, papa/pappa, note/notte* | Only across word boundaries (blac**k c**at) | Swedish has long consonants after short vowels (*vass*). Italian holds them a bit longer. |
 
 **Always long between vowels:** [ɲ], [ʎ], [ʃ], [ts] and [dz], even with a single letter and even across words. So *bagno* is [ˈbaɲɲo], *aglio* is [ˈaʎʎo] and *pesce* is [ˈpeʃʃe]. *Pagliaccio* also trains [ttʃ].
+
+
+## 3. Needs heavy repetition
+
+| Sound | Spelling | Italian examples | Difference from English | Swedish |
+|---|---|---|---|---|
+| [ɲ] | gn | *bagno, signora, gnocchi* | Missing. Closest: ca**ny**on, but that is two sounds. | Missing. Closest: *nj*, also two sounds. |
+| [ʎ] | gli | *figlio, aglio, foglio, famiglia, pagliaccio* | Missing. Closest: mi**lli**on, but that is two sounds. | Missing. Swedish *lj* at a word start is just j (*ljus*). |
+| [tʃ] | c + e/i, ci + a/o/u | *ciao, cena, dieci* | **ch**urch | **missing:** Swedes say tj, as in "tjao" |
+| [dʒ] | g + e/i, gi + a/o/u | *gelato, giorno, oggi* | **j**udge | **missing** (only in English loans such as *jeans*) |
 
 ## 4. Spelling rules (not sounds, but they cause the errors)
 
@@ -66,21 +66,28 @@ Notation: [ ] is the phonetic letter (IPA). ː means long.
 
 ## 5. Suggested dojo order (Claude's suggestion, not decided)
 
-One phonetic letter per two-minute lesson, ordered by how common the sound is and how often Swedes get it wrong:
+One phonetic letter per two-minute lesson. Only the sounds in groups 2 and 3 get lessons: group 1 is native for Swedes. Each light sound (group 2) gets one lesson. Each heavy sound (group 3) gets three: introduce it, contrast it, then use it in short phrases. The repeats are spread out, so each heavy sound comes back after a few other lessons, and the most frequent sounds come first. That makes 19 lessons, 40–60 minutes in all (Edvard: "great").
 
-1. [tʃ] vs [k]: *ciao, cena / che, chi*
-2. [w]: *quando, uomo*
-3. Long consonants [ː]: *nonno/nono, sette*
-4. [ʎ]: *aglio, foglio, pagliaccio*
-5. [ɲ]: *bagno, signora*
-6. [ts] [dz]: *pizza, zio, zero*
-7. [r]: *caro, terra*
-8. [dʒ] vs [g]: *gelato, giorno / ghiaccio*
-9. [u]: *uno, tu* (not Swedish u)
-10. [ʃ]: *pesce, sciarpa*
-11. [e] vs [ɛ]
-12. [o] vs [ɔ]
-13. [p t k] without the puff
-14. [z]: *sbaglio, rosa*
+| # | Group | Sound | Lesson | Words |
+|---|---|---|---|---|
+| 1 | heavy | [tʃ] | Introduce | *ciao, cena, dieci* |
+| 2 | light | [ː] | Long consonants | *nonno/nono, sette, casa/cassa* |
+| 3 | heavy | [dʒ] | Introduce | *gelato, giorno, oggi* |
+| 4 | heavy | [ʎ] | Introduce | *aglio, foglio, pagliaccio* |
+| 5 | light | [w] | | *quando, buono, uomo* |
+| 6 | heavy | [tʃ] | Contrast with [k] | *ci/chi, cena/che, dieci/chiave* |
+| 7 | heavy | [ɲ] | Introduce | *bagno, signora, gnocchi* |
+| 8 | light | [ts] [dz] | | *grazie, pizza, zio, zero* |
+| 9 | heavy | [dʒ] | Contrast with [g] | *giro/ghiro, gelato/ghiaccio, giorno/gonna* |
+| 10 | light | [u] | Not Swedish u | *uno, tu, cubo* |
+| 11 | heavy | [ʎ] | Contrast with [l] | *figli/fili, gli/li* |
+| 12 | light | [ʃ] | | *pesce, sciarpa, uscita* |
+| 13 | heavy | [ɲ] | Contrast with [n] + [j] | *campagna/Campania, ragno, sogno* |
+| 14 | heavy | [tʃ] | In phrases | *c'è, mi piace, cinque cene* |
+| 15 | light | [e] closed | Against [ɛ] from group 1 | *sera, verde / bello, è* |
+| 16 | heavy | [dʒ] | In phrases | *oggi giro, mangio un gelato* |
+| 17 | light | [z] | | *sbaglio, svelto, rosa* |
+| 18 | heavy | [ʎ] | In phrases | *la mia famiglia, gli amici* |
+| 19 | heavy | [ɲ] | In phrases | *la signora sogna, il bagno* |
 
-Lessons 11 and 12 are the hardest to hear, and regional speech varies most there. They could wait until a native check.
+All words are from Claude's knowledge and need a dictionary check. *ghiro* is a dormouse; *Campania* [kamˈpaːnja] is the region round Naples, the classic contrast with *campagna* [kamˈpaɲɲa].
