@@ -69,9 +69,10 @@ chapters:
       - {id: L014-c2-06, who: luca,  it: "No! A Gotland! Per vedere le pecore!", sv: "Nej! Till Gotland! För att se fåren!", cl: "Nej! Till Gotland! För att-se fåren!"}   # Edvard's edit; teacher: natural (per + infinitive = för att)
       - {id: L014-c2-07, who: marta, it: "Luca e le pecore… mamma mia!",        sv: "Luca och fåren… herregud!", cl: "Luca och fåren… mamma min!"}
       - {id: L014-c2-08, who: felix, it: "Va bene. Andiamo a Gotland!",         sv: "Okej. Vi åker till Gotland!", cl: "Går bra. Vi-går till Gotland!"}
-      - {id: L014-c2-09, who: alice, it: "Quando? Tra due settimane?",          sv: "När? Om två veckor?", cl: "När? Mellan två veckor?"}
+      - {id: L014-c2-09, who: alice, it: "Quando?",                             sv: "När?", cl: "När?"}   # Edvard 2026-12-16
       - {id: L014-c2-10, who: luca,  it: "Sì! Tra due settimane!",              sv: "Ja! Om två veckor!", cl: "Ja! Mellan två veckor!"}
-      - {id: L014-c2-11, action: {sv: "Samma kväll skickar Luca bilden på flaggan till sin nonna. Svaret kommer direkt: ett foto av en förlovningsring. Lucas storasyster har förlovat sig!", en: ""}}
+      - {id: L014-c2-17, who: marta, it: "Sì! Andiamo tra due settimane!",      sv: "Ja! Vi åker om två veckor!", cl: "Ja! Vi-går mellan två veckor!"}   # Edvard 2026-12-16
+      - {id: L014-c2-11, action: {sv: "Alice är inte van vid förhastade beslut, så hon tar det lite som ett skämt, även om hon gärna velat se Gotland. Samma kväll skickar Luca bilden på flaggan till sin nonna. Svaret kommer direkt: ett foto av en förlovningsring. Lucas storasyster har förlovat sig!", en: ""}}
       - {id: L014-c2-14, action: {sv: "Samma vecka kommer Alice hem trött efter en tenta. Hon sneglar i brevfacket och ser för ovanlighetens skull ett brev. Hon hör sig själv tänka:", en: ""}}   # Edvard's cliffhanger (2026-12-10); split so Che strano is an Italian line
       - {id: L014-c2-15, who: alice, it: "Che strano…", sv: "Vad konstigt…", cl: "Vad konstigt…"}   # Edvard's cliffhanger
       - {id: L014-c2-16, action: {sv: "Vem kan det vara?", en: ""}}   # Edvard's cliffhanger; who sent the letter: open (L015)

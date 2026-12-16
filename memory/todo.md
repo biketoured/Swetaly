@@ -11,7 +11,7 @@ Open items only. Format: `- [ ] (date added) task — context`. When done, delet
 - [ ] (2026-12-14) **See the new story layout (the name is the play button) and the three dark themes on the phone** (on the test site since 2026-12-16, build 7e72700). Compare all seven themes in tools/story-mockup/index.html and tools/home-mockup/index.html. Also: tools/story-mockup/dark-themes.json is no longer read by anything (the mockup reads style.css); delete it?
 - [ ] (2026-12-14) **Place names for the main page paintings:** only Matera and Sorrento are known; lago, vento, colline, muro and confetti show no name until Edvard says where they are (`PAINTINGS` in app/src/ui/painting.ts).
 - [ ] (2026-12-14) **Lesson-end screen with a portrait painting** (mockup D in tools/home-mockup: the confetti flowers, room for stats below). Not built; ask before building.
-- [ ] (2026-12-11) L015 step 6: Edvard’s edits of 2026-12-16 applied; open before done: the last line *Addio, il re! E ciao, le pecore!* (no article in direct address; YAML keeps *Addio, re! E ciao, pecore!*) and whether Marta’s invitation still reads as a joke now that nobody booked in L014.
+- [ ] (2026-12-11) L015 step 6: all of Edvard’s feedback applied 2026-12-16 (last line without articles; L014 now has Alice take the plan as a joke). Ask Edvard whether L015 is done.
 - [ ] (2026-12-16) L001 scene card says Axel sits on a bench; Edvard’s new opening line says he stands by the lady at the timetable. Edvard picks.
 - [ ] (2026-12-12) Edit the CL lines (`cl:` on L001–L015 story lines); check them in the app with "Ordagrant".
 - [ ] (2026-12-11) Try the design page `#/design` on the phone; send "Kopiera ändringar" text or layout wishes. Then Claude makes them permanent in style.css.
@@ -34,7 +34,7 @@ Open items only. Format: `- [ ] (date added) task — context`. When done, delet
 - [ ] (2026-12-10) Verb grid `then:` follow-up sentence: not shown by the app yet (the build warns).
 - [ ] (2026-12-08) Place: the numbers 0 and 9–20 (L011 teaches 1–8, one card each); "listen and pick the price" later; *mi piace / ti piace?* (the system comes in L033); a typed article gap on a feminine *-e* noun when one is taught (*la notte*).
 - [ ] (2026-12-10) When the first E lesson is written: does it count toward the 7-lesson reuse window? (Claude: no, core only.) Ask Edvard.
-- [ ] (2026-12-09) L017: the students on Gotland. Ideas: "Beee!" (Luca's headphones come unplugged), Felix more Swedish than the Swede, football, a di/a/in item.
+- [ ] (2026-12-09) L017: the students on Gotland, at step 2 (content/drafts/L017.md; q1 which verbs, q2 knife and fork). Older ideas: "Beee!" (Luca's headphones come unplugged), Felix more Swedish than the Swede, football, a di/a/in item.
 - [ ] (2026-12-06) Open story questions: when Roger's arc starts; how the six stories share slots after L017; which lesson ends Axel's thread; the world files' `open:` lists (Roger's age/job/village, Jacob's US home and relatives, the zio's name).
 - [ ] (2026-12-06) Later reading texts and ideas: a wine label or menu as a reading text; *non fare complimenti*; *che cosa* as "vilken sak".
 - [ ] (2026-12-08) Step 1's frequency input: make the derived lists in `.scratch/wordlists/` reproducible for a colleague.
