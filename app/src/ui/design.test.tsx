@@ -96,3 +96,18 @@ test('draftText lists only the changes', () => {
   expect(draftText({ vars: {}, fontScale: 1, itStyle: 'italic', width: 390, theme: 'italia' })).toBe('Inga ändringar.');
   expect(draftText({ vars: { '--radius': '4px' }, fontScale: 1, itStyle: 'blue', width: 360, theme: 'italia' })).toBe(':root {\n  --radius: 4px;\n}\nItalienska ord: blue');
 });
+
+test('the animation samples: hand-drawn marks on the four tiers, and task cards that change', async () => {
+  location.hash = '#/design';
+  render(<Root />);
+  await waitFor(() => expect(document.querySelectorAll('.dframe').length).toBeGreaterThan(10), { timeout: 5000 });
+  const hand = frame(/^Prov: handritade svar/);
+  await waitFor(() => expect(hand.querySelectorAll('.fb.hd-box').length).toBe(4), { timeout: 5000 });
+  expect(hand.querySelectorAll('.hd path').length).toBeGreaterThanOrEqual(6);
+  const paper = within(frame(/^Prov: papperskänsla/));
+  expect(paper.getByText('Jag är svensk.')).toBeTruthy();
+  fireEvent.click(paper.getByRole('button', { name: 'Nästa kort' }));
+  expect(paper.getByText(/Il gatto/).closest('.anim-sheet')?.classList.contains('in')).toBe(true);
+  fireEvent.click(paper.getByLabelText(/Lugn version/));
+  expect(frame(/^Prov: papperskänsla/).querySelector('main.anim-calm')).not.toBeNull();
+});

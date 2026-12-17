@@ -8,6 +8,7 @@
 // - Speech is off here (many screens would talk at once). Labels are Swedish only: this is an authoring tool.
 // - A theme choice shows the whole page in that colour theme; #/design/venezia opens it directly (for screenshots).
 //   Colour changes belong to one theme, so switching theme drops them.
+// - Two animation samples (2026-12-17, AnimSamples.tsx) follow the answer tiers; they are not in the app yet.
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import type { Content } from '../content/types';
 import type { AppEvent, NewEvent } from '../engine/events';
@@ -18,6 +19,7 @@ import { memoryStore, stamp } from '../storage/db';
 import { AppProvider, loadContent, THEMES, type Theme } from './AppContext';
 import { Screens } from './App';
 import { Feedback } from './answering';
+import { HandDrawnSample, PaperSample } from './AnimSamples';
 import { designMode } from './designMode';
 import { setSpeechMuted } from './speech';
 
@@ -128,7 +130,7 @@ export function sampleEvents(content: Content, now: number): AppEvent[] {
   return evs;
 }
 
-interface FrameDef { title: string; hash?: string; special?: 'feedback' }
+interface FrameDef { title: string; hash?: string; special?: 'feedback' | 'anim-hand' | 'anim-paper' }
 
 /** One frame per screen; lesson frames use the first open lesson that has that kind of step. */
 export function frameList(content: Content, events: AppEvent[]): FrameDef[] {
@@ -155,6 +157,7 @@ export function frameList(content: Content, events: AppEvent[]): FrameDef[] {
     if (L) out.push({ title: `${title} (${L.id})`, hash: `#/lesson/${L.id}/${step}` });
   }
   out.push({ title: 'Svar: de fyra färgnivåerna', special: 'feedback' });
+  out.push({ title: 'Prov: handritade svar', special: 'anim-hand' }, { title: 'Prov: papperskänsla', special: 'anim-paper' });
   const word = [...state.words.values()].find(w => w.metAt !== null && content.words[w.wordId])?.wordId;
   out.push({ title: 'Ordlista', hash: '#/ordlista' });
   if (word) out.push({ title: 'Ordsida', hash: `#/word/${word}` });
@@ -186,6 +189,8 @@ function Frame({ def, content, events, width }: { def: FrameDef; content: Conten
   const [run, setRun] = useState(0);
   let inner: ReactNode = <Screens startHash={def.hash} />;
   if (def.special === 'feedback') inner = <FeedbackTiers />;
+  if (def.special === 'anim-hand') inner = <HandDrawnSample />;
+  if (def.special === 'anim-paper') inner = <PaperSample />;
   return (
     <figure>
       <figcaption>{def.title} <button type="button" className="link" onClick={() => setRun(r => r + 1)}>börja om</button></figcaption>

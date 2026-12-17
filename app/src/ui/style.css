@@ -375,3 +375,47 @@ h2.center { text-align: center; }
 @keyframes fb-shake { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-5px); } 40% { transform: translateX(4px); } 60% { transform: translateX(-3px); } 80% { transform: translateX(2px); } }
 .fb.wrong { animation: fb-shake 0.35s ease-in-out 1; }
 @media (prefers-reduced-motion: reduce) { .fb.ok.exact, .fb.wrong { animation: none; } }
+
+/* ---- Animation samples (design page only, Edvard 2026-12-17; AnimSamples.tsx): not used by the app yet ---- */
+/* hand-drawn strokes: pathLength 1 on every path, so the dash offset draws any stroke from start to end */
+.hd { overflow: visible; }
+.hd path { fill: none; stroke: currentColor; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round;
+  stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; animation: hd-draw 0.42s cubic-bezier(.45,.05,.3,1) both; }
+.hd path.d1 { animation-delay: 0.3s; } .hd path.d2 { animation-delay: 0.45s; } .hd path.slow { animation-duration: 0.6s; }
+.hd-mark.d1 path { animation-delay: 0.3s; }
+@keyframes hd-draw { 0% { stroke-dashoffset: 1; opacity: 0; } 1% { opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 1; } }
+.hd-mark { width: 1.35em; height: 1.08em; vertical-align: -0.18em; margin-right: 0.15em; }
+.hd-under { position: relative; display: inline-block; }
+.hd-under svg { position: absolute; left: -2%; bottom: -0.32em; width: 104%; height: 0.42em; }
+.hd-under path { stroke-width: 2.6; }
+.hd-circle { position: relative; display: inline-block; }
+.hd-circle svg { position: absolute; left: -0.42em; top: -0.22em; width: calc(100% + 0.84em); height: calc(100% + 0.44em); }
+.hd-circle path { stroke-width: 2.4; }
+.fb.ok .hd { color: var(--ok); } .fb.ok.slip .hd-circle .hd { color: var(--slip); }
+.fb.almost .hd { color: var(--almost); } .fb.wrong .hd { color: var(--wrong); }
+/* the box itself settles like a slip of paper, instead of the ring or the shake */
+.fb.hd-box { animation: hd-box 0.25s ease-out both; }
+@keyframes hd-box { from { opacity: 0.4; transform: translateY(5px); } to { opacity: 1; transform: none; } }
+/* paper: a pile of task cards; the card you leave and the one you get */
+.anim-turns { border: 1px solid var(--stone); border-radius: var(--radius); margin: 0.5rem 0; }
+.anim-turns label { display: block; min-height: 44px; }
+.anim-calmtoggle { display: block; margin: 0.4rem 0; min-height: 44px; }
+.anim-pile { position: relative; height: 12rem; margin: 1rem 0; perspective: 1100px; }
+.anim-sheet { position: absolute; inset: 0; background: var(--paper); border: 1px solid var(--stone); border-radius: var(--radius);
+  padding: 0.75rem 0.9rem; box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+.anim-sheet.under { transform: rotate(1.2deg) translate(3px, 4px); box-shadow: none; }
+.turn-lagg .anim-sheet.in { z-index: 2; animation: sheet-lay 0.42s cubic-bezier(.2,.7,.3,1) both; }
+.turn-lagg .anim-sheet.out { z-index: 1; animation: sheet-sink 0.42s ease-in both; }
+@keyframes sheet-lay { 0% { opacity: 0; transform: translate(8px, -22px) rotate(-2.5deg); box-shadow: 0 16px 24px rgba(0,0,0,.2); }
+  30% { opacity: 1; } 100% { transform: none; box-shadow: 0 1px 3px rgba(0,0,0,.12); } }
+@keyframes sheet-sink { to { opacity: 0; transform: rotate(1.2deg) translate(3px, 4px); } }
+.turn-vand .anim-sheet.out { z-index: 2; transform-origin: left center; backface-visibility: hidden; animation: sheet-turn 0.48s cubic-bezier(.5,0,.6,1) both; }
+.turn-vand .anim-sheet.in { z-index: 1; animation: sheet-shade 0.48s ease-out both; }
+@keyframes sheet-turn { 0% { transform: rotateY(0); box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+  100% { transform: rotateY(-100deg); box-shadow: 12px 0 24px rgba(0,0,0,.25); } }
+@keyframes sheet-shade { from { filter: brightness(0.92); } to { filter: none; } }
+/* the calm version (reduce motion): strokes and cards only fade in, nothing moves */
+.anim-calm .hd path { stroke-dashoffset: 0; animation-name: hd-fade; }
+.anim-calm .fb.hd-box, .anim-calm .anim-sheet.in, .anim-calm .anim-sheet.out { animation-name: hd-fade; }
+.anim-calm .anim-sheet.out { animation-direction: reverse; }
+@keyframes hd-fade { from { opacity: 0; } to { opacity: 1; } }
