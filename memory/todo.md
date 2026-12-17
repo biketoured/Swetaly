@@ -8,7 +8,7 @@ Open items only. Format: `- [ ] (date added) task — context`. When done, delet
 - [ ] (2026-12-13) **Quiet backup reminder:** one line on the lesson-done screen when the last backup is older than ~14 days, with a "Spara backup" button; no guilt tone. Covers lost or replaced phones.
 
 ## Waiting for Edvard
-- [ ] (2026-12-17) **Pick the animation samples** on the design page (`#/design`, frames "Prov: handritade svar" and "Prov: papperskänsla"; both after "Svar: de fyra färgnivåerna"). Also: copy 5–10 photos into one folder and name it, for a living-picture sample.
+- [ ] (2026-12-17) **Pick the animation samples:** double-click tools/anim-mockup/index.html (no server; theme selector at the top). Same samples as the design page frames "Prov: handritade svar" and "Prov: papperskänsla". Also: copy 5–10 photos into one folder and name it, for a living-picture sample.
 - [ ] (2026-12-14) **See the new story layout (the name is the play button) and the three dark themes on the phone** (on the test site since 2026-12-16, build 7e72700). Compare all seven themes in tools/story-mockup/index.html and tools/home-mockup/index.html. Also: tools/story-mockup/dark-themes.json is no longer read by anything (the mockup reads style.css); delete it?
 - [ ] (2026-12-14) **Place names for the main page paintings:** only Matera and Sorrento are known; lago, vento, colline, muro and confetti show no name until Edvard says where they are (`PAINTINGS` in app/src/ui/painting.ts).
 - [ ] (2026-12-14) **Lesson-end screen with a portrait painting** (mockup D in tools/home-mockup: the confetti flowers, room for stats below). Not built; ask before building.
