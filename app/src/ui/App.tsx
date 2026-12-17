@@ -8,6 +8,7 @@
 //   #/settings    Inställningar
 // The main page (Edvard, 2026-12-14) replaced the bottom menu: every other screen has a back arrow.
 import { useEffect, useState } from 'react';
+import { flushSync } from 'react-dom';
 import { useTranslation } from 'react-i18next';
 import { AppProvider, useApp } from './AppContext';
 import { HomeScreen, DojosScreen } from './HomeScreen';
@@ -26,12 +27,33 @@ import { HomeScreenHint } from './HomeScreenHint';
 import { openLessons } from '../engine/queues';
 import { setSpeechRate, stopSpeech } from './speech';
 
+/** How deep a screen sits: going deeper slides the new screen in from the right, going back from the left. */
+export function depth(hash: string): number {
+  const [, route = '', arg] = hash.split('/');
+  if (!route) return 0;
+  if (route === 'dojo' || route === 'grammar' || route === 'write' || route === 'word') return 2;
+  if (route === 'uttal') return arg ? 3 : 2;
+  return arg ? 2 : 1;
+}
+
+/** A screen change slides softly (0.25 s; Edvard, 2026-12-17) where the browser has view transitions (Chrome and
+ *  Android since 2023, Safari 18); elsewhere it is a cut, as before. Opening or leaving a lesson stays a cut until the
+ *  book animation is built (tools/anim-mockup). The look is in style.css under "Screen changes". */
+function changeScreen(from: string, to: string, set: () => void): void {
+  const doc = document as Document & { startViewTransition?: (f: () => void) => unknown };
+  const lesson = (h: string) => h.startsWith('#/lesson/');
+  if (!doc.startViewTransition || lesson(from) || lesson(to)) { set(); return; }
+  document.documentElement.dataset.nav = depth(to) < depth(from) ? 'back' : 'forward';
+  doc.startViewTransition(() => flushSync(set));
+}
+
 /** The address bar's hash; or, inside a design-page frame (`local`), a hash of its own that never touches the page. */
 function useHash(local?: string): [string, (h: string) => void] {
   const [hash, setHash] = useState(() => local ?? (location.hash || '#/'));
   useEffect(() => {
     if (local !== undefined) return;
-    const on = () => setHash(location.hash || '#/');
+    let shown = location.hash || '#/';
+    const on = () => { const to = location.hash || '#/'; changeScreen(shown, to, () => setHash(to)); shown = to; };
     window.addEventListener('hashchange', on);
     return () => window.removeEventListener('hashchange', on);
   }, [local]);

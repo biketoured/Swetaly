@@ -13,7 +13,8 @@ const font = f => 'data:font/woff2;base64,' + readFileSync(join(root, 'app/src/u
 let css = readFileSync(join(root, 'app/src/ui/style.css'), 'utf8')
   .replace(/url\(\.\/fonts\/([\w-]+\.woff2)\)/g, (_, f) => `url(${font(f)})`);
 if (css.includes('url(./fonts/')) throw new Error('a font was not embedded');
-const painting = 'data:image/jpeg;base64,' + readFileSync(join(root, 'app/public/paintings/matera.jpg')).toString('base64');
+const jpeg = id => 'data:image/jpeg;base64,' + readFileSync(join(root, 'app/public/paintings', id + '.jpg')).toString('base64');
+const painting = jpeg('matera'), coverPainting = jpeg('sorrento');
 if (!css.includes('.hd-circle')) throw new Error('style.css has no animation-sample CSS');
 const themes = [...css.matchAll(/html\[data-theme="([a-z-]+)"\]/g)].map(m => m[1]).filter((t, i, a) => a.indexOf(t) === i);
 
@@ -102,7 +103,7 @@ const draw = (leaving, entering) => {
 draw(null, '');
 $('#next').onclick = () => { const was = at; at = (at + 1) % SHEETS.length; draw(turn === 'nu' ? null : was, turn === 'nu' ? '' : 'in'); };
 document.querySelectorAll('input[name=turn]').forEach(r => { r.onchange = () => { turn = r.value; draw(null, ''); }; });
-${flow.js(painting)}
+${flow.js(painting, coverPainting)}
 </script>
 </body></html>
 `;

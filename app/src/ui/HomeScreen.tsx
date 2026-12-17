@@ -41,19 +41,20 @@ function Painting({ id, style, theme }: { id: string; style: PaintStyle; theme: 
     const css = getComputedStyle(document.documentElement);
     const bg = css.getPropertyValue('--bg').trim(), grout = css.getPropertyValue('--stone').trim();
     const key = [id, style, bg, grout, canvas.clientWidth, canvas.clientHeight].join('|');
-    const show = (from: HTMLCanvasElement) => {
+    const show = (from: HTMLCanvasElement, fade: boolean) => {
       canvas.width = from.width; canvas.height = from.height;
       canvas.getContext('2d')!.drawImage(from, 0, 0);
+      canvas.classList.toggle('instant', !fade); canvas.classList.add('shown');
     };
     const done = painted.get(key);
-    if (done) { show(done); return; }
+    if (done) { show(done, false); return; }
     let alive = true;
     const img = new Image();
     img.onload = () => {
       if (!alive) return;
       // paint off screen at the visible canvas's size, keep it, then copy it in
       const off = document.createElement('canvas');
-      if (paint(off, img, { style, bg, grout, width: canvas.clientWidth, height: canvas.clientHeight })) { painted.set(key, off); show(off); }
+      if (paint(off, img, { style, bg, grout, width: canvas.clientWidth, height: canvas.clientHeight })) { painted.set(key, off); show(off, true); }
     };
     img.src = `${import.meta.env.BASE_URL}paintings/${id}.jpg`;
     return () => { alive = false; };

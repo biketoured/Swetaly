@@ -3,7 +3,11 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#1E3D2F" />
+    <!-- the status bar: Italia's page colour until the app sets the learner's theme (statusBarColour in AppContext.tsx) -->
+    <meta name="theme-color" content="#f7efe0" />
+    <!-- the font, fetched at once rather than after the stylesheet, so the text doesn't jump from a fallback font -->
+    <link rel="preload" href="/src/ui/fonts/eb-garamond-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/src/ui/fonts/eb-garamond-latin-wght-italic.woff2" as="font" type="font/woff2" crossorigin />
     <!-- Test site on GitHub Pages: keep it out of search engines. -->
     <meta name="robots" content="noindex, nofollow" />
     <link rel="icon" href="./icon.svg" type="image/svg+xml" />

@@ -77,7 +77,14 @@ export function applySettings(s: Settings): void {
   document.documentElement.dataset.wordline = s.wordLine;
   document.documentElement.dataset.theme = s.theme;
   document.documentElement.dataset.font = s.font;
+  statusBarColour();
   void i18n.changeLanguage(s.uiLang);
+}
+
+/** The phone's status bar (Android, and the tab bar in Safari) takes the theme's page colour (Edvard, 2026-12-17). */
+export function statusBarColour(): void {
+  const bg = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
+  if (bg) document.querySelector('meta[name="theme-color"]')?.setAttribute('content', bg);
 }
 
 interface ProviderProps {

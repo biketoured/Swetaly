@@ -91,6 +91,8 @@ html[data-theme="toscana-notte"] {
 }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
+/* no lone word on a paragraph's last line (browsers without it ignore the line) */
+p { text-wrap: pretty; }
 body { margin: 0; background: var(--bg); color: var(--text); font: 1.125rem/var(--lh) var(--font); }
 /* Garamond's small letters are about 15% smaller than the plain font's at the same size: font-size-adjust evens that out */
 html[data-font="garamond"] body { font-size-adjust: 0.46; }
@@ -105,6 +107,8 @@ a { color: var(--main); }
    bottom right, the greeting, the next lesson in the accent colour, tiles in the main colour with icons, two per row */
 main.home { padding-top: 0; }
 .homehero { position: relative; height: 270px; margin: 0 -1rem; }
+/* the painting fades in when it is first painted (Edvard, 2026-12-17); an already painted one shows at once */
+canvas.painting { opacity: 0; transition: opacity 0.4s ease-out; } canvas.painting.shown { opacity: 1; } canvas.painting.instant { transition: none; }
 canvas.painting { display: block; width: 100%; height: 100%; -webkit-mask-image: linear-gradient(#000 62%, transparent); mask-image: linear-gradient(#000 62%, transparent); }
 .homehero .gear { position: absolute; top: calc(0.75rem + env(safe-area-inset-top)); right: 0.9rem; background: color-mix(in srgb, var(--paper) 88%, transparent); }
 .homehead { position: relative; margin-top: -74px; }
@@ -140,7 +144,8 @@ canvas.painting { display: block; width: 100%; height: 100%; -webkit-mask-image:
 .bar > div { height: 100%; background: var(--main); }
 
 /* buttons: touch targets ≥ 44 px (§9) */
-button { font: inherit; min-height: 48px; padding: 0.5rem 1rem; border-radius: var(--radius); border: 2px solid var(--main); background: var(--paper); color: var(--main); cursor: pointer; }
+/* buttons: a 1.5 px border, softer than the old 2 px (Edvard, 2026-12-17) */
+button { font: inherit; min-height: 48px; padding: 0.5rem 1rem; border-radius: var(--radius); border: 1.5px solid var(--main); background: var(--paper); color: var(--main); cursor: pointer; }
 button.primary { background: var(--main); color: var(--on-main); width: 100%; margin-top: 1rem; }
 button.solid { background: var(--main); color: var(--on-main); }
 button.small { min-height: 44px; min-width: 44px; padding: 0.25rem 0.6rem; font-size: 1rem; }
@@ -419,3 +424,19 @@ h2.center { text-align: center; }
 .anim-calm .fb.hd-box, .anim-calm .anim-sheet.in, .anim-calm .anim-sheet.out { animation-name: hd-fade; }
 .anim-calm .anim-sheet.out { animation-direction: reverse; }
 @keyframes hd-fade { from { opacity: 0; } to { opacity: 1; } }
+
+/* ---- Screen changes (Edvard, 2026-12-17): a soft slide of 0.25 s (App.tsx changeScreen; view transitions).
+   Forward: the old screen drifts a little left and fades, the new one comes in from the right; back: mirrored. ---- */
+::view-transition-old(root) { animation: scr-out 0.2s ease-in both; }
+::view-transition-new(root) { animation: scr-in 0.26s cubic-bezier(.2,.7,.3,1) both; }
+html[data-nav="back"]::view-transition-old(root) { animation-name: scr-out-back; }
+html[data-nav="back"]::view-transition-new(root) { animation-name: scr-in-back; }
+@keyframes scr-in { from { opacity: 0; transform: translateX(28px); } to { opacity: 1; transform: none; } }
+@keyframes scr-out { to { opacity: 0; transform: translateX(-16px); } }
+@keyframes scr-in-back { from { opacity: 0; transform: translateX(-28px); } to { opacity: 1; transform: none; } }
+@keyframes scr-out-back { to { opacity: 0; transform: translateX(16px); } }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root) { animation: screen-fade 0.15s reverse both; }
+  ::view-transition-new(root) { animation: screen-fade 0.15s both; }
+}
+@keyframes screen-fade { from { opacity: 0; } to { opacity: 1; } }
