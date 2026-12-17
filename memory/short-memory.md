@@ -4,7 +4,7 @@ Keep this to a few lines. Delete lines when they are finished; move anything las
 
 - **Lessons written:** L001, L002, L003, L005, L006, L008, L009, L011, L012, L014, L015, L017 done. L018 "Da Inger" at step 6 (2026-12-17): Edvard’s edits, husband Efisio (Sardinian), new ending (casu marzu, his pick) written; waiting for him to read it, then done. 0 block, 142 words. Main: all 46 tool tests pass (2026-12-17). All YAMLs stay `status: draft` until the native check. Next core slot after L018: E019 (filler), L020 (fare/stare).
 - **Uttalsdojo** (2026-12-17): built (Dojo → Uttal) with one sample lesson, U01 [tʃ]; 115 app tests. On the test site build 13c7402 (not pushed yet); waiting for Edvard to try it on his phone and edit U01.
-- **Animation samples** (2026-12-17): two frames on the design page, hand-drawn answer marks and paper card motion; 116 app tests. Seen in headless Chrome, not on a phone; Edvard picks.
+- **Animation samples** (2026-12-17): two frames on the design page (hand-drawn answer marks, paper card motion); all five samples in tools/anim-mockup/index.html (plus the book, screen changes, small polish). Clicked through in headless Chrome; not on a phone; Edvard picks.
 - **App v1** is on main: lessons, tap bar, Ordlista, word/writing/grammar dojos, design page, CL lines ("Ordagrant"), three-card rule.
 - **Phone test** (2026-12-12): Edvard tested on the test site and his backup was analysed; decisions are in long memory.
 - **Built 2026-12-12:** numbers 1–8 as eight cards; D1 `ending:` (L014), F3 grammar marks (placeholder colour), D3 "Tidigare…" (`previously:`, picked in the lesson loop). 99 app + 41 tool tests; checker 0 block, 75 warn. Not seen in a real browser yet.

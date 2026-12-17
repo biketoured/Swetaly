@@ -1,16 +1,19 @@
-// Animation mockup (Edvard, 2026-12-17): the two samples of the design page (app/src/ui/AnimSamples.tsx) as one HTML file
-// to double-click, with no server. Embeds the app's whole stylesheet (all colour themes and the "Animation samples"
-// CSS) and the font, so it looks like the app. The markup copies AnimSamples.tsx by hand: if the samples change there,
+// Animation mockup (Edvard, 2026-12-17): one HTML file to double-click, with no server. The two samples of the design
+// page (app/src/ui/AnimSamples.tsx), plus a book around the lesson and screen changes (flow.mjs; not on the design
+// page). Embeds the app's whole stylesheet (all colour themes and the "Animation samples" CSS), the font and one
+// painting sample, so it looks like the app. The markup copies AnimSamples.tsx by hand: if the samples change there,
 // change them here too. Run: node tools/anim-mockup/build.mjs → tools/anim-mockup/index.html
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import * as flow from './flow.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '../..');
 const font = f => 'data:font/woff2;base64,' + readFileSync(join(root, 'app/src/ui/fonts', f)).toString('base64');
 let css = readFileSync(join(root, 'app/src/ui/style.css'), 'utf8')
   .replace(/url\(\.\/fonts\/([\w-]+\.woff2)\)/g, (_, f) => `url(${font(f)})`);
 if (css.includes('url(./fonts/')) throw new Error('a font was not embedded');
+const painting = 'data:image/jpeg;base64,' + readFileSync(join(root, 'app/public/paintings/matera.jpg')).toString('base64');
 if (!css.includes('.hd-circle')) throw new Error('style.css has no animation-sample CSS');
 const themes = [...css.matchAll(/html\[data-theme="([a-z-]+)"\]/g)].map(m => m[1]).filter((t, i, a) => a.indexOf(t) === i);
 
@@ -45,6 +48,7 @@ body.mock { margin: 0; }
 .phone { width: 390px; min-height: 780px; border: 1px solid var(--stone); border-radius: 18px; background: var(--bg); box-shadow: 0 2px 10px rgba(0,0,0,.08); overflow: hidden; }
 .phone main { padding-bottom: 2rem; }
 .mocknote { max-width: 50rem; margin: 0 auto 2rem; padding: 0 1rem; }
+${flow.css}
 </style></head>
 <body class="mock">
 <div class="mockhead"><h1>Animationer: prov</h1>
@@ -68,6 +72,7 @@ body.mock { margin: 0; }
     <div class="anim-pile turn-lagg" id="pile"></div>
     <div class="row"><button type="button" class="primary" id="next">Nästa kort</button></div>
   </main></div>
+${flow.html}
 </div>
 <p class="muted mocknote">Samma prov som på designsidan (#/design), byggt ${new Date().toISOString().slice(0, 10)} från appens style.css. Inget av det här finns i appen ännu.</p>
 <script>
@@ -75,7 +80,7 @@ const SHEETS = [['Översätt', 'Jag är svensk.'], ['Välj rätt ord', 'Il gatto
 const $ = s => document.querySelector(s);
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 document.querySelectorAll('.calm').forEach(box => {
-  const main = box.closest('main');
+  const main = box.closest('.flow') ?? box.closest('main');
   box.checked = reduce; main.classList.toggle('anim-calm', reduce);
   box.onchange = () => main.classList.toggle('anim-calm', box.checked);
 });
@@ -97,6 +102,7 @@ const draw = (leaving, entering) => {
 draw(null, '');
 $('#next').onclick = () => { const was = at; at = (at + 1) % SHEETS.length; draw(turn === 'nu' ? null : was, turn === 'nu' ? '' : 'in'); };
 document.querySelectorAll('input[name=turn]').forEach(r => { r.onchange = () => { turn = r.value; draw(null, ''); }; });
+${flow.js(painting)}
 </script>
 </body></html>
 `;
