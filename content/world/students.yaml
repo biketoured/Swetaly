@@ -21,7 +21,7 @@ characters:
   - {id: marta, name: "Marta", first: L012, about: {sv: "Från Neapel, Erasmusstudent i Linköping. Är den som först ser gnistan mellan Alice och Luca (Edvard, L012 q3). (Namnet: Claude, L012-utkast.)"}}
   - {id: gianni, name: "Gianni", first: L017, about: {sv: "Martas kompis från Neapel. Pluggar i Visby, på Uppsala universitets Campus Gotland. Har blivit lite svensk: älskar kebabpizza (Edvard, L017; hette Marco i utkastet)."}}
   - {id: inger, name: "Inger", first: L017, about: {sv: "Äldre dam i Visby. Säljer ull och garn i ett litet hus och har en gård med hundra får utanför stan, där hon gör ost. Bodde som ung på Sardinien och träffade sin man, en gotlänning, på en fåravelstävling. Talar långsam italienska. Hörde studenterna prata italienska i sin butik och bjöd in dem (Edvard, L017–L018)."}}
-  - {id: ingers-man, name: "Ingers make", first: L018, about: {sv: "Ingers make. Träffade Inger på en fåravelstävling på Sardinien; sköter fåren på gården. Namnet är öppet (Edvard skrev Gianni i L018, men Gianni är studenten från L017)."}}
+  - {id: efisio, name: "Efisio", first: L018, about: {sv: "Ingers make, från Sardinien. De träffades på en fåravelstävling där och flyttade till Gotland. Sköter fåren på gården (Edvard, L018 q3)."}}
   - {id: brevet, name: "Brevet", first: L015, about: {sv: "Avsändaren av ett brev innan man vet vem det är (L015: Marta och Luca)."}}   # speaker label, not a person
   - {id: alice-lillebror, name: "Alices lillebror", first: L015, about: {sv: "Tar studenten i juni (Edvard, L015, 2026-12-10). Inget namn ännu."}}
   - {id: matteo, name: "Matteo", about: {sv: "Student (från Edvards utkast)."}}

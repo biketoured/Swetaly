@@ -43,7 +43,7 @@ chapters:
       - {id: L018-c1-03, who: marta, it: "Inger, loro sono Alice e Luca.",        sv: "Inger, det här är Alice och Luca.", cl: "Inger, de är Alice och Luca."}   # introduce others with loro sono
       - {id: L018-c1-04, who: inger, it: "E voi? Siete studenti?",                sv: "Och ni? Är ni studenter?", cl: "Och ni? Ni-är studenter?"}
       - {id: L018-c1-05, who: alice, it: "Sì, siamo studenti.",                   sv: "Ja, vi är studenter.", cl: "Ja, vi-är studenter."}   # Edvard
-      - {id: L018-c1-06, action: {sv: "Inger berättar, på långsam italienska. Som ung bodde hon på Sardinien. Där träffade hon sin man, en gotlänning, på en fåravelstävling. När hon i går hörde italienska utanför sin butik kunde hon inte låta bli att avbryta.", en: ""}}   # Edvard's backstory
+      - {id: L018-c1-06, action: {sv: "Inger berättar, på långsam italienska. Som ung bodde hon på Sardinien. Där träffade hon sin man Efisio på en fåravelstävling, och de flyttade till Gotland. När hon i går hörde italienska utanför sin butik kunde hon inte låta bli att avbryta.", en: ""}}   # Edvard's backstory
       - {id: L018-c1-07, who: luca,  it: "Un concorso di pecore?! Davvero?!",     sv: "En fåravelstävling?! På riktigt?!", cl: "En tävling av får?! Av-sant?!"}   # Edvard: side word
       - {id: L018-c1-08, who: inger, it: "Sì! E oggi produco formaggio e lana.",  sv: "Ja! Och i dag gör jag ost och ull.", cl: "Ja! Och i-dag jag-producerar ost och ull."}   # Edvard (Dal lana produco prodotte)
       - {id: L018-c1-09, who: inger, it: "Ecco il mio formaggio!",                sv: "Här är min ost!", cl: "Här-är den min ost!"}   # not herself in the third person (teacher, story editor, Jonas)
@@ -55,9 +55,9 @@ chapters:
       - {id: L018-c1-15, who: inger, it: "Le pecore hanno molta lana.",           sv: "Fåren har mycket ull.", cl: "Fåren de-har mycket ull."}   # Edvard (Hanno dato molto lana)
       - {id: L018-c1-16, who: inger, it: "Cento per cento lana di Gotland! Ecco, senti!", sv: "Hundra procent gotländsk ull! Här, känn!", cl: "Hundra för hundra ull av Gotland! Här, känn!"}   # Edvard
       - {id: L018-c1-17, who: luca,  it: "Vogliamo dare da mangiare alle pecore!", sv: "Vi vill ge fåren mat!", cl: "Vi-vill ge att äta till-de fåren!"}   # Edvard (dare a mangiare)
-      - {id: L018-c1-27, action: {sv: "Inger förklarar att det inte behövs eftersom de betar fritt fram till november då gräset börjar växa sämre. Ute vid trågen står Ingers make.", en: ""}}   # Edvard, step 6 (he wrote "Ingers make Gianni": the name is open)
-      - {id: L018-c1-28, who: ingers-man, it: "Inger ha detto che siete italiani. Piacere!", sv: "Goddag, Inger har sagt att ni är italienare. Trevligt!", cl: "Inger har sagt att ni-är italienare. Nöje!"}   # Edvard, step 6
-      - {id: L018-c1-29, action: {sv: "De kollar på när Ingers make vallar fåren till en ny hage. Luca räknar fåren högt.", en: ""}}   # Edvard, step 6
+      - {id: L018-c1-27, action: {sv: "Inger förklarar att det inte behövs eftersom de betar fritt fram till november då gräset börjar växa sämre. Ute vid trågen står Ingers make Efisio.", en: ""}}   # Edvard, step 6; the name Efisio (q3)
+      - {id: L018-c1-28, who: efisio, it: "Siete italiani? Piacere!",           sv: "Är ni italienare? Trevligt att träffas!", cl: "Ni-är italienare? Nöje!"}   # Edvard, step 6 and q4 A (not "ha detto": perfect tense)
+      - {id: L018-c1-29, action: {sv: "De kollar på när Efisio vallar fåren till en ny hage. Luca räknar fåren högt.", en: ""}}   # Edvard, step 6
       - {id: L018-c1-22, who: luca,  it: "Mio nonno ha cinquanta pecore. E voi?",  sv: "Min farfar har femtio får. Och ni?", cl: "Min farfar har femtio får. Och ni?"}   # farfar's 50 sheep above Trento (story bible)
       - {id: L018-c1-30, action: {sv: "Alice räknar tyst för sig själv.", en: ""}}   # Edvard, step 6
       - {id: L018-c1-21, who: alice, it: "Uno, due, tre, quattro, cinque, sei, sette, otto…", sv: "Ett, två, tre, fyra, fem, sex, sju, åtta…", cl: "Ett, två, tre, fyra, fem, sex, sju, åtta…"}   # Edvard: the numbers; Alice counts (step 6)
@@ -76,13 +76,13 @@ chapters:
       - {id: L018-c2-06, who: marta, it: "Mamma mia!",                            sv: "Herregud!", cl: "Mamma min!"}
       - {id: L018-c2-07, action: {sv: "Efter maten diskar Alice och Felix.", en: ""}}
       - {id: L018-c2-08, who: inger, it: "Siete molto gentili!",                  sv: "Ni är väldigt snälla!", cl: "Ni-är mycket vänliga!"}   # Edvard
-      - {id: L018-c2-09, who: ingers-man, it: "Avete tempo per un cappuccino?",        sv: "Har ni tid för en cappuccino?", cl: "Ni-har tid för en cappuccino?"}   # Edvard (Avete tempo per…?)
+      - {id: L018-c2-09, who: efisio, it: "Avete tempo per un cappuccino?",        sv: "Har ni tid för en cappuccino?", cl: "Ni-har tid för en cappuccino?"}   # Edvard (Avete tempo per…?)
       - {id: L018-c2-10, who: alice, it: "Certo!",                                sv: "Visst!", cl: "Säkert!"}   # Edvard; Alice, the Swede, says yes
       - {id: L018-c2-17, action: {sv: "Marta ser förskräckt ut. Cappuccino efter maten dricker italienare nästan aldrig.", en: ""}}   # the coffee rule (Karin, story editor, devil's advocate, teacher); Marta the food purist from L017
       - {id: L018-c2-18, who: marta, it: "No, no! Un caffè!",                     sv: "Nej, nej! En kaffe!", cl: "Nej, nej! En kaffe!"}
-      - {id: L018-c2-11, who: ingers-man, it: "Con latte di pecora!",                  sv: "Med fårmjölk!", cl: "Med mjölk av får!"}
+      - {id: L018-c2-11, who: efisio, it: "Con latte di pecora!",                  sv: "Med fårmjölk!", cl: "Med mjölk av får!"}
       - {id: L018-c2-12, who: inger, it: "Perfetto! È mio!",                      sv: "Perfekt! Den är min!", cl: "Perfekt! Är min!"}   # Edvard, step 6: Inger takes the cappuccino Marta refused
-      - {id: L018-c2-13, action: {sv: "Ingers make tittar ut genom fönstret, mot hagen. Han behöver någon som leder ett lamm i ringen. Han tittar på Luca.", en: ""}}   # Edvard, step 6: the husband (Edvard wrote "Gianni … Hon": pronoun fixed)
+      - {id: L018-c2-13, action: {sv: "Efisio tittar ut genom fönstret, mot hagen. Han behöver någon som leder ett lamm i ringen. Han tittar på Luca.", en: ""}}   # Edvard, step 6: the husband (Edvard wrote "Gianni … Hon": pronoun fixed)
       - {id: L018-c2-14, who: inger, it: "Il concorso di pecore è oggi…",         sv: "Fåravelstävlingen är i dag…", cl: "Tävlingen av får är i-dag…"}   # not "Oggi è il concorso" (teacher: c'è, L029)
       - {id: L018-c2-15, who: inger, it: "Vorreste vedere il concorso?",          sv: "Skulle ni vilja se tävlingen?", cl: "Skulle-ni-vilja se tävlingen?"}   # Edvard, step 6   # Edvard (Vorreste vedere…?)
       - {id: L018-c2-16, who: luca,  it: "Certo!!!",                              sv: "Visst!!!", cl: "Säkert!!!"}
