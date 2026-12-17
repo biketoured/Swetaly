@@ -2,7 +2,8 @@
 
 Keep this to a few lines. Delete lines when they are finished; move anything lasting to long-memory.md first.
 
-- **Lessons written:** L001, L002, L003, L005, L006, L008, L009, L011, L012, L014 done; L015 at step 6: all Edvard’s edits applied (2026-12-16); only open: L001’s scene card (todo). L017 done (2026-12-16; 153 words kept). L018 "Da Inger" at step 2: idea and q0 (what language Inger speaks) in content/drafts/L018.md. All YAMLs stay `status: draft` until the native check. Next core slot: L018 (Inger's sheep, Gotland).
+- **Lessons written:** L001, L002, L003, L005, L006, L008, L009, L011, L012, L014 done; L015 at step 6: all Edvard’s edits applied (2026-12-16); only open: L001’s scene card (todo). L017 done (2026-12-16; 153 words kept). L018 "Da Inger" at step 4: 7 reviews merged; q1 (gentilmente) and q2 (after the sheep show) in content/drafts/L018.md §5; 0 block, 135 words, 14 new. Main fails 3 tests from verb-examples.yaml (5e952d5), not from lessons. All YAMLs stay `status: draft` until the native check. Next core slot: L018 (Inger's sheep, Gotland).
+- **Uttalsdojo** (2026-12-17): built (Dojo → Uttal) with one sample lesson, U01 [tʃ]; 115 app + 46 tool tests (the tool tests with the older verb-examples.yaml). Not seen in a browser or on a phone yet; waiting for Edvard to try it and edit U01.
 - **App v1** is on main: lessons, tap bar, Ordlista, word/writing/grammar dojos, design page, CL lines ("Ordagrant"), three-card rule.
 - **Phone test** (2026-12-12): Edvard tested on the test site and his backup was analysed; decisions are in long memory.
 - **Built 2026-12-12:** numbers 1–8 as eight cards; D1 `ending:` (L014), F3 grammar marks (placeholder colour), D3 "Tidigare…" (`previously:`, picked in the lesson loop). 99 app + 41 tool tests; checker 0 block, 75 warn. Not seen in a real browser yet.

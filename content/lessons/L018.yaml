@@ -29,35 +29,39 @@ new_words:     # 14 items (aim 10, cap 15). molto and tempo were in the dictiona
 known_words: [w-pecorino, w-gentilmente, w-perfetto]   # pecorino < pecora; gentilmente ≈ gentil + -mente (Edvard); perfetto ≈ perfekt
 side_words: [w-concorso, w-seadas]          # Edvard: the sheep competition; the Sardinian dish
 names: [Alice, Luca, Marta, Felix, Gianni, Inger, Visby, Gotland, Sardegna]
+ending: [L018-c2-13, L018-c2-14, L018-c2-15, L018-c2-16]   # D1: the hook on the last screen (Jonas, story editor, devil's advocate)
 
 chapters:
   - id: L018-c1
     title: {sv: "Il formaggio di Inger", en: ""}
     et: 120
     lines:
-      - {id: L018-c1-01, action: {sv: "Inger hämtar dem i Visby och kör ut till sin gård. I hagen betar grå får. Luca står helt still.", en: ""}}
+      - {id: L018-c1-01, action: {sv: "Inger hämtar dem i Visby och kör ut till sin gård. I hagen betar grå får, och Ingers man vinkar från grinden. Luca står helt still.", en: ""}}   # the husband on stage, so voi is plural (devil's advocate)
+      - {id: L018-c1-24, who: luca,  it: "Le pecore… Ciao, pecore!",              sv: "Fåren… Hej, fåren!", cl: "Fåren… Hej, får!"}   # Luca's first sight, spoken (story editor); callback to L015's last line
+      - {id: L018-c1-25, who: marta, it: "È per te, Luca!",                       sv: "Det är för dig, Luca!", cl: "Är för dig, Luca!"}   # the secret visit was for him (story editor)
       - {id: L018-c1-02, who: inger, it: "Ciao a tutti! Ecco la mia casa!",       sv: "Hej allihop! Här är mitt hus!", cl: "Hej till alla! Här-är det mitt hus!"}
       - {id: L018-c1-03, who: marta, it: "Inger, loro sono Alice e Luca.",        sv: "Inger, det här är Alice och Luca.", cl: "Inger, de är Alice och Luca."}   # introduce others with loro sono
       - {id: L018-c1-04, who: inger, it: "E voi? Siete studenti?",                sv: "Och ni? Är ni studenter?", cl: "Och ni? Ni-är studenter?"}
       - {id: L018-c1-05, who: alice, it: "Sì, siamo studenti.",                   sv: "Ja, vi är studenter.", cl: "Ja, vi-är studenter."}   # Edvard
-      - {id: L018-c1-06, action: {sv: "Inger berättar, på långsam italienska. Som ung bodde hon på Sardinien. Där träffade hon sin man, en gotlänning, på en fåravelstävling. När hon i går hörde italienska i sin butik kunde hon inte låta bli att avbryta.", en: ""}}   # Edvard's backstory
+      - {id: L018-c1-06, action: {sv: "Inger berättar, på långsam italienska. Som ung bodde hon på Sardinien. Där träffade hon sin man, en gotlänning, på en fåravelstävling. När hon i går hörde italienska utanför sin butik kunde hon inte låta bli att avbryta.", en: ""}}   # Edvard's backstory
       - {id: L018-c1-07, who: luca,  it: "Un concorso di pecore?! Davvero?!",     sv: "En fåravelstävling?! På riktigt?!", cl: "En tävling av får?! Av-sant?!"}   # Edvard: side word
-      - {id: L018-c1-08, who: inger, it: "Sì! E oggi produco formaggio e lana.",  sv: "Ja! Och nu gör jag ost och ull.", cl: "Ja! Och i-dag jag-producerar ost och ull."}   # Edvard (Dal lana produco prodotte)
-      - {id: L018-c1-09, who: inger, it: "Ecco il formaggio di Inger!",           sv: "Här är Ingers ost!", cl: "Här-är osten av Inger!"}
-      - {id: L018-c1-10, who: felix, it: "Siamo studenti: vogliamo provare!",     sv: "Vi är studenter: vi vill smaka!", cl: "Vi-är studenter: vi-vill prova!"}   # Edvard (Siamo studenti, lo vogliamo provare)
+      - {id: L018-c1-08, who: inger, it: "Sì! E oggi produco formaggio e lana.",  sv: "Ja! Och i dag gör jag ost och ull.", cl: "Ja! Och i-dag jag-producerar ost och ull."}   # Edvard (Dal lana produco prodotte)
+      - {id: L018-c1-09, who: inger, it: "Ecco il mio formaggio!",                sv: "Här är min ost!", cl: "Här-är den min ost!"}   # not herself in the third person (teacher, story editor, Jonas)
+      - {id: L018-c1-10, who: felix, it: "Vogliamo provare!",                     sv: "Vi vill smaka!", cl: "Vi-vill prova!"}   # Edvard's "lo vogliamo provare"; "Siamo studenti" is kept for c2-03's joke (Karin, devil's advocate)   # Edvard (Siamo studenti, lo vogliamo provare)
       - {id: L018-c1-11, action: {sv: "Alla smakar. Osten är salt och lite kryddig.", en: ""}}
       - {id: L018-c1-12, who: inger, it: "È un pecorino, come in Sardegna.",      sv: "Det är en pecorino, som på Sardinien.", cl: "Är en pecorino, som i Sardinien."}   # Edvard (Questo formaggio è inspirato da…)
-      - {id: L018-c1-13, who: luca,  it: "Pecorino… da pecora!",                  sv: "Pecorino… från får!", cl: "Pecorino… från får!"}   # da = från (L017's da, second meaning)
+      - {id: L018-c1-13, who: luca,  it: "Pecorino… di pecora!",                  sv: "Pecorino… av får!", cl: "Pecorino… av får!"}   # di for what it is made of, like latte di pecora (teacher)
       - {id: L018-c1-14, action: {sv: "Inger tar fram ett nystan grått garn.", en: ""}}
       - {id: L018-c1-15, who: inger, it: "Le pecore hanno molta lana.",           sv: "Fåren har mycket ull.", cl: "Fåren de-har mycket ull."}   # Edvard (Hanno dato molto lana)
       - {id: L018-c1-16, who: inger, it: "Cento per cento lana di Gotland! Ecco, senti!", sv: "Hundra procent gotländsk ull! Här, känn!", cl: "Hundra för hundra ull av Gotland! Här, känn!"}   # Edvard
       - {id: L018-c1-17, who: luca,  it: "Vogliamo dare da mangiare alle pecore!", sv: "Vi vill ge fåren mat!", cl: "Vi-vill ge att äta till-de fåren!"}   # Edvard (dare a mangiare)
       - {id: L018-c1-18, action: {sv: "Ute i hagen klappar Luca ett lamm lite för hårt.", en: ""}}
       - {id: L018-c1-19, who: inger, it: "Usa le mani… gentilmente!",             sv: "Använd händerna… försiktigt!", cl: "Använd händerna… vänligt!"}   # Edvard: usare, gentilmente
-      - {id: L018-c1-20, action: {sv: "Luca räknar fåren högt. Han kommer av sig.", en: ""}}
+      - {id: L018-c1-20, action: {sv: "Luca räknar fåren högt.", en: ""}}
       - {id: L018-c1-21, who: luca,  it: "Uno, due, tre, quattro, cinque, sei, sette, otto…", sv: "Ett, två, tre, fyra, fem, sex, sju, åtta…", cl: "Ett, två, tre, fyra, fem, sex, sju, åtta…"}   # Edvard: the numbers when counting
+      - {id: L018-c1-26, action: {sv: "Då bräker det i hans ficka. Alla tittar på fåren, men det är Lucas telefon: ringsignalen är ett får. Han tappar räkningen.", en: ""}}   # the "Beee!" from the idea (Karin, Linnea, story editor, devil's advocate); why he loses count
       - {id: L018-c1-22, who: luca,  it: "Mio nonno ha cinquanta pecore. E voi?",  sv: "Min farfar har femtio får. Och ni?", cl: "Min farfar har femtio får. Och ni?"}   # farfar's 50 sheep above Trento (story bible)
-      - {id: L018-c1-23, who: inger, it: "Noi? Abbiamo cento pecore!",            sv: "Vi? Vi har hundra får!", cl: "Vi? Vi-har hundra får!"}
+      - {id: L018-c1-23, who: inger, it: "Noi? Qui abbiamo cento pecore!",        sv: "Vi? Här har vi hundra får!", cl: "Vi? Här vi-har hundra får!"}   # qui: Edvard's word (Jonas)
     shows_notes: [n-sono-two]
 
   - id: L018-c2
@@ -73,14 +77,16 @@ chapters:
       - {id: L018-c2-07, action: {sv: "Efter maten diskar Alice och Felix.", en: ""}}
       - {id: L018-c2-08, who: inger, it: "Siete molto gentili!",                  sv: "Ni är väldigt snälla!", cl: "Ni-är mycket vänliga!"}   # Edvard
       - {id: L018-c2-09, who: inger, it: "Avete tempo per un cappuccino?",        sv: "Har ni tid för en cappuccino?", cl: "Ni-har tid för en cappuccino?"}   # Edvard (Avete tempo per…?)
-      - {id: L018-c2-10, who: marta, it: "Certo!",                                sv: "Visst!", cl: "Säkert!"}   # Edvard
+      - {id: L018-c2-10, who: alice, it: "Certo!",                                sv: "Visst!", cl: "Säkert!"}   # Edvard; Alice, the Swede, says yes
+      - {id: L018-c2-17, action: {sv: "Marta ser förskräckt ut. Cappuccino efter maten dricker italienare nästan aldrig.", en: ""}}   # the coffee rule (Karin, story editor, devil's advocate, teacher); Marta the food purist from L017
+      - {id: L018-c2-18, who: marta, it: "No, no! Un caffè!",                     sv: "Nej, nej! En kaffe!", cl: "Nej, nej! En kaffe!"}
       - {id: L018-c2-11, who: inger, it: "Con latte di pecora!",                  sv: "Med fårmjölk!", cl: "Med mjölk av får!"}
-      - {id: L018-c2-12, who: gianni, it: "Perfetto! Amo il latte di pecora!",    sv: "Perfekt! Jag älskar fårmjölk!", cl: "Perfekt! Jag-älskar mjölken av får!"}   # Gianni likes odd combinations (L017)
-      - {id: L018-c2-13, action: {sv: "Inger tittar ut genom fönstret, mot hagen.", en: ""}}
-      - {id: L018-c2-14, who: inger, it: "Oggi è il concorso di pecore…",         sv: "I dag är det fåravelstävling…", cl: "I-dag är tävlingen av får…"}
+      - {id: L018-c2-12, who: gianni, it: "Perfetto! È mio!",                     sv: "Perfekt! Den är min!", cl: "Perfekt! Är min!"}   # Gianni likes odd combinations; no copy of L017's "Amo…" (story editor, devil's advocate)
+      - {id: L018-c2-13, action: {sv: "Inger tittar ut genom fönstret, mot hagen. Hon behöver någon som leder ett lamm i ringen. Hon tittar på Luca.", en: ""}}   # stakes for the hook (story editor)
+      - {id: L018-c2-14, who: inger, it: "Il concorso di pecore è oggi…",         sv: "Fåravelstävlingen är i dag…", cl: "Tävlingen av får är i-dag…"}   # not "Oggi è il concorso" (teacher: c'è, L029)
       - {id: L018-c2-15, who: inger, it: "Vorreste vedere?",                      sv: "Skulle ni vilja se?", cl: "Skulle-ni-vilja se?"}   # Edvard (Vorreste vedere…?)
       - {id: L018-c2-16, who: luca,  it: "Certo!!!",                              sv: "Visst!!!", cl: "Säkert!!!"}
-    shows_notes: [n-avere-fame-pl]
+    shows_notes: [n-avere-fame-pl, n-molto-molta]
 
 exercises:
   - id: L018-e01
@@ -109,11 +115,11 @@ exercises:
     after: L018-c1
     type: choice
     et: 15
-    prompt: {sv: "Vad gör Inger på sin gård?", en: ""}
+    prompt: {sv: "Vad säger Inger om sin gård?", en: ""}   # the answer as said in the story (teacher, story editor, devil's advocate, Linnea)
     options:
-      - {it: "Produce formaggio e lana.", correct: true}
-      - {it: "Produce vino.", approved: false, feedback: {sv: "Vin gjorde de i L003. Inger gör ost och ull: *produce formaggio e lana*.", en: ""}}
-      - {it: "Gioca a pallavolo.", approved: false, feedback: {sv: "Det var Marta och Gianni. Inger gör ost och ull: *produce formaggio e lana*.", en: ""}}
+      - {it: "Produco formaggio e lana.", correct: true}
+      - {it: "Produco vino.", approved: false, feedback: {sv: "Vin gjorde de i L003. Inger gör ost och ull: *produco formaggio e lana*.", en: ""}}
+      - {it: "Gioco a pallavolo.", approved: false, feedback: {sv: "Det var Marta och Gianni. Inger gör ost och ull: *produco formaggio e lana*.", en: ""}}
 
   - id: L018-e04
     after: L018-c1
@@ -123,7 +129,7 @@ exercises:
     it: "Le pecore hanno molta lana."
     common_errors:
       - {it: "Le pecore ha molta lana.", feedback: {sv: "*Ha* = han eller hon har. Fåren = de: *hanno*.", en: ""}}
-      - {it: "Le pecore hanno molto lana.", result: hard, feedback: {sv: "*Lana* är feminin: *molta lana*.", en: ""}}
+      - {it: "Le pecore hanno molto lana.", feedback: {sv: "Före ett substantiv böjs *molto*: *lana* är feminin, så *molta lana*.", en: ""}, notes: [n-molto-molta]}   # a real agreement error, not "almost" (teacher)
 
   - id: L018-e05
     after: L018-c1
@@ -135,6 +141,17 @@ exercises:
       - {it: "abbiamo", correct: true}
       - {it: "avete", approved: false, feedback: {sv: "*Avete* = ni har. Vi har = *abbiamo*.", en: ""}}
       - {it: "hanno", approved: false, feedback: {sv: "*Hanno* = de har. Vi har = *abbiamo*.", en: ""}}
+
+  - id: L018-e13              # singular against plural (SLA)
+    after: L018-c1
+    type: gap
+    et: 15
+    it: "Mio nonno ___ cinquanta pecore."
+    context: {sv: "Min farfar har femtio får.", en: ""}
+    options:
+      - {it: "ha", correct: true}
+      - {it: "hanno", approved: false, feedback: {sv: "*Hanno* = de har. Farfar är en person: *ha*.", en: ""}}
+      - {it: "abbiamo", approved: false, feedback: {sv: "*Abbiamo* = vi har. Farfar = han: *ha*.", en: ""}}
 
   - id: L018-e06
     after: L018-c1
@@ -193,7 +210,7 @@ exercises:
     after: L018-c2
     type: speak
     et: 20
-    sv: "Presentera Alice och Luca för någon: säg att det här är de."
+    sv: "Presentera dem: Det här är Alice och Luca."   # Linnea
     it: "Loro sono Alice e Luca."
     accept: ["Sono Alice e Luca."]
 
