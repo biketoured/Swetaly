@@ -158,8 +158,18 @@
     "masteredHelp": "Hur väl du kan säga och skriva orden själv. Aldrig högre än hur väl du känner igen dem.",
     "empty": "Inga ord än. De dyker upp här när du har gjort din första lektion.",
     "level": {
-      "known": { "0": "Nya", "1": "Växer", "2": "Nästan kända", "3": "Kända" },
-      "mastered": { "0": "Inte börjat", "1": "Växer", "2": "Nästan bemästrade", "3": "Bemästrade" }
+      "known": {
+        "0": "Nya",
+        "1": "Växer",
+        "2": "Nästan kända",
+        "3": "Kända"
+      },
+      "mastered": {
+        "0": "Inte börjat",
+        "1": "Växer",
+        "2": "Nästan bemästrade",
+        "3": "Bemästrade"
+      }
     },
     "toCome": "{{n}} ord till kommer i senare lektioner.",
     "notFound": "Ordet finns inte längre i kursen.",
@@ -202,7 +212,9 @@
     "writeHelp": "Skriv orden på italienska.",
     "grammar": "Grammatik",
     "grammarHelp": "Öva grammatiken från dina lektioner.",
-    "nothing": "Inget väntar just nu"
+    "nothing": "Inget väntar just nu",
+    "uttal": "Uttal",
+    "uttalHelp": "Ett ljud i taget: lyssna, säg efter och bli bedömd."
   },
   "archive": {
     "help": "Alla lektioner i ordning. Tryck på en lektion du har gjort för att läsa berättelsen igen.",
@@ -266,6 +278,51 @@
     "lapses": "glömt {{n}} gånger",
     "about": "Om appen",
     "contentVersion": "Innehållsversion {{v}}",
-    "licences": "Licenser"
+    "licences": "Licenser",
+    "uttalVoice": "Röstbedömning i Uttal",
+    "uttalAsk": "Fråga först",
+    "uttalOn": "På",
+    "uttalOff": "Av, jag bedömer själv",
+    "noRecognition": "Den här webbläsaren kan inte lyssna, så i Uttal bedömer du dig själv."
+  },
+  "uttal": {
+    "name": "Uttal",
+    "intro": "Korta lektioner om ett ljud i taget. Först hur ljudet görs, sedan var det finns i andra språk, sedan orden. Till sist säger du orden och blir bedömd.",
+    "none": "Inga uttalslektioner än.",
+    "locked": "Öppnas när du har gjort lektionen före",
+    "status": {
+      "new": "Ny",
+      "again": "Öva igen",
+      "done": "Klar"
+    },
+    "mouth": "Så gör du",
+    "spelling": "Så skrivs det",
+    "othersTitle": "Finns ljudet i andra språk?",
+    "wordsTitle": "Orden",
+    "wordsHelp": "Lyssna och säg efter, så många gånger du vill. Sedan testar du dig själv.",
+    "known": "Du har mött ordet",
+    "consentTitle": "Ska appen lyssna?",
+    "consentText": "Appen kan lyssna när du säger orden och kontrollera att telefonen förstår dig. Du bedömer dig också själv. Svarar du nej bedömer du dig bara själv.",
+    "privacy": "Telefonens taligenkänning kan skicka ljudet till Google för att tolka det. Inget annat skickas. Du kan ändra valet under Inställningar.",
+    "consentYes": "Ja, lyssna",
+    "consentNo": "Nej, jag bedömer själv",
+    "testOf": "Ord {{n}} av {{total}}",
+    "sayAloud": "Säg ordet högt och bedöm sedan hur det lät.",
+    "speak": "🎤 Säg ordet",
+    "listening": "Lyssnar …",
+    "tryAgain": "🎤 Försök igen",
+    "skipMic": "Bedöm utan mikrofonen",
+    "heard": "Jag hörde: {{text}}",
+    "heardNothing": "Jag hörde inget. Försök igen.",
+    "micDenied": "Mikrofonen är inte tillåten, så du bedömer dig själv. Du kan tillåta den i webbläsarens inställningar för sidan.",
+    "micBroken": "Taligenkänningen fungerar inte just nu, så du bedömer dig själv.",
+    "how": "Hur lät det, tycker du?",
+    "done": "Klart!",
+    "score": "Poäng: {{score}} av 100.",
+    "passed": "Bra! Det här ljudet behöver du inte öva igen.",
+    "notPassed": "Det behövs {{pass}} poäng för att bli klar. Öva igen en annan dag, eller nu om du vill.",
+    "practise": "Öva mer på:",
+    "retry": "Gör om",
+    "toList": "Till Uttal"
   }
 }

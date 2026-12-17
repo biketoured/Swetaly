@@ -9,6 +9,7 @@ import { useTranslation } from 'react-i18next';
 import { useApp } from './AppContext';
 import { nextLesson, dojoQueue, writeQueue } from '../engine/queues';
 import { duePoints } from '../engine/grammar';
+import { uttalWaiting } from '../engine/uttal';
 import { lessonMinutes } from './LessonRunner';
 import { UpdateBanner } from './UpdateBanner';
 import { TopBar } from './parts';
@@ -120,6 +121,7 @@ export function DojosScreen({ go, onBack }: { go: (hash: string) => void; onBack
     ['#/dojo', t('dojos.words'), t('dojos.wordsHelp'), dojoQueue(content, state, t0).length],
     ['#/write', t('dojos.write'), t('dojos.writeHelp'), writeQueue(content, state, t0).queue.length],
     ['#/grammar', t('dojos.grammar'), t('dojos.grammarHelp'), duePoints(content, state, t0).length],
+    ['#/uttal', t('dojos.uttal'), t('dojos.uttalHelp'), uttalWaiting(content, state)],
   ];
   return (
     <main>

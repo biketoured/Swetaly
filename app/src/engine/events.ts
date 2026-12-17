@@ -77,9 +77,17 @@ export interface NoteEvent extends Base { type: 'note'; wordId: string; text: st
 /** A tap on a word in a story: free and neutral (no FSRS effect). */
 export interface LookupEvent extends Base { type: 'lookup'; key: string; lessonId?: string }
 
+/** One finished Uttalsdojo lesson (Edvard, 2026-12-17): its score 0–100 and each word's parts, for later checks
+ *  of how strict the voice rating is. `voice` is null when the microphone wasn't used; `heard` is what the phone's
+ *  speech recognition returned last (it stays on the phone, like everything in the log). */
+export interface UttalEvent extends Base {
+  type: 'uttal'; lessonId: string; score: number;
+  words: { it: string; voice: number | null; self: 2 | 3 | 4; heard?: string }[];
+}
+
 export type AppEvent =
   | AnswerEvent | DontKnowEvent | KnownEvent | UnknownEvent | AddEvent | UndoEvent | OverrideEvent
-  | ExerciseEvent | GrammarEvent | LessonStartEvent | LessonFinishEvent | NoteEvent | LookupEvent;
+  | ExerciseEvent | GrammarEvent | LessonStartEvent | LessonFinishEvent | NoteEvent | LookupEvent | UttalEvent;
 
 /** Distributes Omit over the union, so each event type keeps its own fields. */
 export type NewEvent = AppEvent extends infer E ? E extends AppEvent ? Omit<E, 'id' | 'ts'> : never : never;

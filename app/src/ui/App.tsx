@@ -4,6 +4,7 @@
 //   #/dojos       the Dojo page      #/dojo          the word dojo
 //   #/grammar     the grammar dojo   #/write         the writing dojo
 //   #/arkiv       Arkiv              #/arkiv/L001    a lesson's story to re-read
+//   #/uttal       the Uttalsdojo     #/uttal/U01     a sound lesson
 //   #/settings    Inställningar
 // The main page (Edvard, 2026-12-14) replaced the bottom menu: every other screen has a back arrow.
 import { useEffect, useState } from 'react';
@@ -18,6 +19,8 @@ import { DojoScreen } from './DojoScreen';
 import { GrammarDojoScreen } from './GrammarDojoScreen';
 import { WriteDojoScreen } from './WriteDojoScreen';
 import { SettingsScreen } from './SettingsScreen';
+import { UttalRunner, UttalScreen } from './UttalScreen';
+import { openUttal } from '../engine/uttal';
 import { TapProvider } from './TapBar';
 import { HomeScreenHint } from './HomeScreenHint';
 import { openLessons } from '../engine/queues';
@@ -77,6 +80,11 @@ export function Screens({ startHash }: { startHash?: string } = {}) {
   else if (route === 'dojo') screen = <DojoScreen onBack={() => back('#/dojos')} />;
   else if (route === 'grammar') screen = <GrammarDojoScreen onBack={() => back('#/dojos')} />;
   else if (route === 'write') screen = <WriteDojoScreen onBack={() => back('#/dojos')} />;
+  else if (route === 'uttal' && arg) {
+    const U = openUttal(content, state).find(u => u.id === arg);
+    if (U) screen = <UttalRunner key={`${U.id}-${runKey}`} lesson={U} onLeave={() => go('#/uttal')} onRetry={() => setRunKey(k => k + 1)} />;
+    else screen = <main><p>{t('lessons.notOpen')}</p><button type="button" onClick={() => go('#/uttal')}>{t('common.back')}</button></main>;
+  } else if (route === 'uttal') screen = <UttalScreen go={go} onBack={() => go('#/dojos')} />;
   else if (route === 'settings') screen = <SettingsScreen onBack={() => go('#/')} />;
   else { home = true; screen = <HomeScreen go={go} />; }
 

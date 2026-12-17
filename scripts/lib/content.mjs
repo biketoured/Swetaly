@@ -112,6 +112,17 @@ export function loadContent(root) {
     for (const p of doc.places ?? []) { claim(p.id, rel); places.set(p.id, { ...p, arc: doc.arc, file: rel }); }
   }
 
+  // the Uttalsdojo (Edvard, 2026-12-17): one sound lesson per file, in id order (U01, U02 …)
+  const uttal = [];
+  for (const f of yamlFiles(join(c, 'content', 'uttal'))) {
+    const rel = relative(root, f); files.push(rel);
+    const doc = readYaml(root, f);
+    if (!doc.id) { problems.push({ file: rel, msg: 'sound lesson without id' }); continue; }
+    claim(doc.id, rel);
+    uttal.push({ ...doc, file: rel });
+  }
+  uttal.sort((a, b) => String(a.id).localeCompare(String(b.id)));
+
   // curriculum (optional)
   let curriculum = null;
   const curFile = join(c, 'content', 'curriculum.yaml');
@@ -131,7 +142,7 @@ export function loadContent(root) {
   lessons.sort((a, b) => Number(String(a.id).slice(1)) - Number(String(b.id).slice(1)));
 
   const index = buildIndex(words, characters, places);
-  return { root, files, ids, problems, words, verbExamples, notes, grammar, specials, pronunciation, desserts, characters, places, arcs, curriculum, lessons, index };
+  return { root, files, ids, problems, words, verbExamples, notes, grammar, specials, pronunciation, desserts, characters, places, arcs, curriculum, lessons, uttal, index };
 }
 
 // ---------- word index ----------

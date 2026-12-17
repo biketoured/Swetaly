@@ -34,6 +34,14 @@ export const CONFIG = {
   writeDojo: { perDay: 15, fromStability: 10 },
   /** Pass mark: share right at the first try on checked exercises (Edvard, 2026-12-10). */
   passMark: 0.6,
+  /**
+   * The Uttalsdojo (Edvard, 2026-12-17; proposals/italian-sounds.md). A word's score is the average of the voice
+   * score and the self-rating (self only when the voice isn't used); the lesson's score is the average over its words.
+   *   pass    a lesson at or above this is done for good (0–100); below it shows "Öva igen"
+   *   voice   heard right at try 1, at try 2, not heard after the last try (Claude's numbers, Edvard approved)
+   *   self    Svårt / Bra / Lätt (rating 2 / 3 / 4)
+   */
+  uttal: { pass: 80, voice: [100, 70, 30] as const, self: { 2: 40, 3: 80, 4: 100 } as const },
   /** A wrong exercise or an "Igen" word comes back at most once more in the same lesson. */
   maxAttempts: 2,
   /** "Vet inte": no FSRS change, but the word is due again within this many days (decided 2026-12-05: 1–3). */

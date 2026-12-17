@@ -60,12 +60,12 @@ Results: `exact`, `accepted-variant`, `accent-mild`, `accent-meaning`, `typo`, `
 - No timer; response time isn't used.
 
 ## 6. Data: the event log is the master record
-- **Events** (append-only, in IndexedDB): `answer`, `dont-know`, `exercise`, `grammar`, `lesson-start`, `lesson-finish`, `known`, `unknown`, `add`, `undo`, `override`, `note`, `lookup` (types in `app/src/engine/events.ts`). New event types or fields are safe: the engine ignores what it doesn't know.
+- **Events** (append-only, in IndexedDB): `answer`, `dont-know`, `exercise`, `grammar`, `lesson-start`, `lesson-finish`, `known`, `unknown`, `add`, `undo`, `override`, `note`, `lookup`, `uttal` (one finished Uttalsdojo lesson: score and each word's voice and self parts) (types in `app/src/engine/events.ts`). New event types or fields are safe: the engine ignores what it doesn't know.
 - **State** is rebuilt from the log by `replay()`; it is a cache. Any rule change can be replayed over the full history.
 - **Levels** (`app/src/engine/levels.ts`): bands at 3 / 10 / 21 days of stability for recognition (Kända ord) and production (Bemästrade ord); ◯ ◔ ◑ ●, with text labels so colour is never the only signal.
 - **Backups:** a snapshot of the log before every schema migration (last 5 kept); "Gör backup nu" shares a `.txt` file of JSON (Chrome on Android refuses `.json`); import accepts both and refuses foreign files.
 - **Home screen:** once, on the main page after L001 is finished, and only in a browser tab (not `display-mode: standalone`), a notice slides down for 8 s: "Spara webbsidan på hemskärmen så sparas dina framsteg säkrare." Its "Så gör du" button opens a pop-up with the steps for the phone (`ui/HomeScreenHint.tsx`; kv `homeHintShown`). Reason: iPhone Safari deletes a site's data after about 7 days without a visit unless the app is on the home screen. On iPhone the home-screen app has its own storage, separate from Safari, so the steps start with a backup and end with reading it in; on Android the installed app shares Chrome's storage.
-- **Settings:** UI language, text size, speech speed, Italian-word style, Ordagrant, backlog counter.
+- **Settings:** UI language, text size, speech speed, Italian-word style, Ordagrant, backlog counter, Uttal's voice rating (ask / on / off).
 
 ## 7. Testing
 - `npm run check` in `app/`: content build, `tsc`, Oxlint, Vitest (engine, storage, screens, FSRS over weeks and a break), licences. Root `npm test`: content-tool tests. `npm run check:content`: the checker.
@@ -73,7 +73,7 @@ Results: `exact`, `accepted-variant`, `accent-mild`, `accent-meaning`, `typo`, `
 
 ## 8. Privacy
 - The event log stays on the phone. No analytics, no backend.
-- Before speech recognition is used: a notice that audio may go to Google, with consent stored in settings.
+- Before speech recognition is used: a notice that audio may go to Google, with consent stored in settings (`uttalVoice`: asked before the Uttalsdojo's first test; off = self-rating only). Only the Uttalsdojo listens; transcripts stay in the log on the phone.
 - Data rules for any future sync are in `memory/long-memory.md`.
 
 ## 9. Visual rules

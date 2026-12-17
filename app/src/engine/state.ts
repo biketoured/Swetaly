@@ -38,6 +38,9 @@ export interface LessonState {
   /** current (unfinished) attempt's first-try answers, for the pass mark */
 }
 
+/** An Uttalsdojo lesson: done at least once, passed (a score at or above CONFIG.uttal.pass, ever), best and last score. */
+export interface UttalState { lessonId: string; passed: boolean; best: number; last: number }
+
 export interface LearnerState {
   words: Map<string, WordState>;
   lessons: Map<string, LessonState>;
@@ -45,6 +48,8 @@ export interface LearnerState {
   grammar: Map<string, GrammarState>;
   /** ids of events that were undone */
   undone: Set<string>;
+  /** Uttalsdojo lessons done at least once */
+  uttal: Map<string, UttalState>;
 }
 
 const emptyWord = (wordId: string): WordState => ({
@@ -62,6 +67,7 @@ export function replay(events: AppEvent[], content: Content | null = null): Lear
   const words = new Map<string, WordState>();
   const lessons = new Map<string, LessonState>();
   const grammar = new Map<string, GrammarState>();
+  const uttal = new Map<string, UttalState>();
   const point = (id: string) => { let g = grammar.get(id); if (!g) { g = emptyGrammar(id, growthShare(content?.grammar?.[id]?.growth)); grammar.set(id, g); } return g; };
   const exercises = new Map((content?.lessons ?? []).flatMap(l => l.exercises).map(x => [x.id, x]));
   const word = (id: string) => { let w = words.get(id); if (!w) { w = emptyWord(id); words.set(id, w); } return w; };
@@ -142,10 +148,17 @@ export function replay(events: AppEvent[], content: Content | null = null): Lear
         else blamedPoints(ex, e.given, content).forEach(id => addEvidence(point(id), e.ts, 0));
         break;
       }
+      case 'uttal': {
+        const u = uttal.get(e.lessonId) ?? { lessonId: e.lessonId, passed: false, best: 0, last: 0 };
+        u.last = e.score; u.best = Math.max(u.best, e.score);
+        if (e.score >= CONFIG.uttal.pass) u.passed = true;
+        uttal.set(e.lessonId, u);
+        break;
+      }
       default: break;
     }
   }
-  return { words, lessons, grammar, undone };
+  return { words, lessons, grammar, undone, uttal };
 }
 
 /** Answer events that can still be undone or overridden (not already undone). */

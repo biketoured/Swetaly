@@ -125,6 +125,13 @@ canvas.painting { display: block; width: 100%; height: 100%; -webkit-mask-image:
 /* the Dojo page */
 .dojorow { display: flex; flex-direction: column; align-items: flex-start; gap: 0.15rem; width: 100%; margin: 0.6rem 0; text-align: left; }
 .dojorow .waiting { color: var(--main); font-weight: 700; }
+/* The Uttalsdojo (2026-12-17): the phonetic letter, and the word list (word, ▶, Långsamt, Swedish, "met" tag) */
+.ipa { font-family: system-ui, sans-serif; font-weight: 700; color: var(--main); }
+.ipa.big { font-size: 2.6rem; text-align: center; margin: 0.4rem 0; }
+.uttalwords { list-style: none; padding: 0; }
+.uttalwords li { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.6rem; padding: 0.4rem 0; border-bottom: 1px solid var(--stone); }
+.uttalwords .itw { font-size: 1.2rem; min-width: 6rem; }
+.uttalwords .sv { flex: 1 1 8rem; color: var(--muted); }
 
 /* top bar with progress */
 .top { position: sticky; top: 0; background: var(--bg); padding: 0.5rem 0 0.4rem; z-index: 5; display: flex; align-items: center; gap: 0.5rem; }

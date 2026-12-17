@@ -36,3 +36,49 @@ export function say(text: string, opts: { slow?: boolean; lang?: 'it' | 'sv'; on
 export function stopSpeech(): void {
   if (typeof speechSynthesis !== 'undefined') speechSynthesis.cancel();
 }
+
+// ---------- speech recognition (the Uttalsdojo, Edvard 2026-12-17) ----------
+// Chrome's recognition may send the audio to Google (architecture §8), so it is only used after the learner said
+// yes (Settings → uttalVoice). It returns words, not sounds; engine/uttal.ts compares them with some leeway.
+interface Recogniser {
+  lang: string; interimResults: boolean; maxAlternatives: number; continuous: boolean;
+  onresult: ((e: { results: ArrayLike<ArrayLike<{ transcript: string }>> }) => void) | null;
+  onerror: ((e: { error: string }) => void) | null;
+  onend: (() => void) | null;
+  start: () => void; abort: () => void;
+}
+type RecogniserClass = new () => Recogniser;
+
+function recogniserClass(): RecogniserClass | null {
+  if (typeof window === 'undefined') return null;
+  const w = window as unknown as { SpeechRecognition?: RecogniserClass; webkitSpeechRecognition?: RecogniserClass };
+  return w.SpeechRecognition ?? w.webkitSpeechRecognition ?? null;
+}
+
+export function recognitionAvailable(): boolean { return recogniserClass() !== null; }
+
+/** What listen() gives back: the alternatives heard, or why nothing was heard. */
+export type Heard = { alts: string[] } | { error: 'no-speech' | 'not-allowed' | 'unavailable' | 'other' };
+
+/** Listens once for Italian and resolves with up to five alternatives. Never rejects; gives up after `timeoutMs`. */
+export function listen(timeoutMs = 8000): Promise<Heard> {
+  const R = recogniserClass();
+  if (!R) return Promise.resolve({ error: 'unavailable' });
+  stopSpeech();   // the phone's own voice must not be what it hears
+  return new Promise(resolve => {
+    let done = false;
+    const finish = (h: Heard) => { if (done) return; done = true; clearTimeout(timer); resolve(h); };
+    const rec = new R();
+    rec.lang = 'it-IT'; rec.interimResults = false; rec.maxAlternatives = 5; rec.continuous = false;
+    rec.onresult = e => {
+      const first = e.results[0];
+      const alts = first ? Array.from(first, a => a.transcript).filter(Boolean) : [];
+      finish(alts.length ? { alts } : { error: 'no-speech' });
+    };
+    rec.onerror = e => finish({ error: e.error === 'no-speech' || e.error === 'aborted' ? 'no-speech'
+      : e.error === 'not-allowed' || e.error === 'service-not-allowed' ? 'not-allowed' : 'other' });
+    rec.onend = () => finish({ error: 'no-speech' });
+    const timer = setTimeout(() => { try { rec.abort(); } catch { /* already stopped */ } finish({ error: 'no-speech' }); }, timeoutMs);
+    try { rec.start(); } catch { finish({ error: 'other' }); }
+  });
+}

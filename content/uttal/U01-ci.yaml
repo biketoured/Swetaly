@@ -1,0 +1,43 @@
+# Uttalsdojo lesson 1 of 19 (plan: proposals/italian-sounds.md §5). One phonetic letter per lesson, about two minutes.
+# Fields: sound (IPA, no brackets), title, theory (what the sound is), mouth (how mouth and tongue make it), spelling,
+# others (the sound in Swedish, English and other languages; foreign words in ”…”, never *…*, which marks Italian
+# and plays it with the Italian voice), words (it, sv, and word: the course word's ID, so the app can mark words
+# the learner has met). Words without a word: ID are practice words only; they never get a card.
+id: U01
+status: draft
+source: "Claude, 2026-12-17, sample for Edvard to edit. Facts from en.wikipedia 'Italian phonology' and 'Swedish phonology' (checked 2026-12-16) and Claude's knowledge."
+sound: "tʃ"
+title: {sv: "Ljudet i *ciao*", en: ""}
+theory:
+  sv: "[tʃ] är ett t och ett sch i ett enda ljud. Det är ett av de vanligaste ljuden i italienskan: *ciao*, *cinque*, *piacere*, *città*."
+  en: ""
+mouth:
+  sv: "Lägg tungans framkant mot tandvallen, kanten bakom de övre framtänderna, lite längre bak än för ett vanligt t. Skjut fram läpparna lite. Släpp sedan luften så att t:et glider över i ett sch, utan paus emellan: t-sch."
+  en: ""
+spelling:
+  sv: "*c* före *e* och *i*: *cena*, *cinque*. Före *a*, *o* och *u* skrivs *ci*, och då hörs inget i: *ciao* låter [tʃao]. Med *h* emellan blir det ett k: *che*, *chi* (det övar du i en senare lektion)."
+  en: ""
+others:
+  - lang: {sv: "Svenska", en: "Swedish"}
+    sv: "Finns inte. Vårt tj-ljud i ”tjugo” och ”kjol” är ett annat, mjukare ljud utan t i början. Därför låter *ciao* ofta som ”tjao” när svenskar säger det. Börja med ett tydligt t."
+    en: ""
+  - lang: {sv: "Engelska", en: "English"}
+    sv: "Samma ljud som ch i ”church”, ”cheese” och ”chocolate”."
+    en: ""
+  - lang: {sv: "Spanska", en: "Spanish"}
+    sv: "Samma som ch i ”chocolate” och ”mucho”."
+    en: ""
+  - lang: {sv: "Tyska", en: "German"}
+    sv: "Samma som tsch i ”Deutsch” och ”tschüss”."
+    en: ""
+  - lang: {sv: "Turkiska", en: "Turkish"}
+    sv: "Samma som ç i ”çay” (te)."
+    en: ""
+words:
+  - {it: "ciao", sv: "hej; hej då", word: w-ciao}
+  - {it: "cinque", sv: "fem", word: w-cinque}
+  - {it: "piacere", sv: "trevligt att träffas", word: w-piacere}
+  - {it: "città", sv: "staden", word: w-citta}
+  - {it: "cena", sv: "middagen"}
+  - {it: "dolce", sv: "söt; efterrätten"}
+check: "Teacher/native: (1) Is the mouth description right for Italian [tʃ] (postalveolar, lips slightly rounded)? (2) The Swedish contrast: Central Swedish tj [ɕ] vs [tʃ]. (3) Spanish, German and Turkish examples are Claude's knowledge. (4) cena and dolce: are they good practice words for the voice rating (does the phone's recognition return them as single words)?"

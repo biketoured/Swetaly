@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useApp, THEMES, type Theme, type Settings } from './AppContext';
 import { backupNow, importBackup, BackupError } from '../storage/backup';
-import { italianVoiceName, setSpeechRate, speechAvailable } from './speech';
+import { italianVoiceName, setSpeechRate, speechAvailable, recognitionAvailable } from './speech';
 import { Rich, TopBar } from './parts';
 import { isLeech, lapses } from '../engine/levels';
 
@@ -90,6 +90,12 @@ export function SettingsScreen({ onBack }: { onBack: () => void }) {
         </select>
       </label>
       <p className="muted">{!speechAvailable() ? t('settings.noSpeech') : italianVoiceName() ? t('settings.voice', { name: italianVoiceName() }) : t('settings.noItalianVoice')}</p>
+      <label className="field">{t('settings.uttalVoice')}
+        <select value={settings.uttalVoice} onChange={e => void setSettings({ uttalVoice: e.target.value as Settings['uttalVoice'] })}>
+          <option value="ask">{t('settings.uttalAsk')}</option><option value="on">{t('settings.uttalOn')}</option><option value="off">{t('settings.uttalOff')}</option>
+        </select>
+      </label>
+      <p className="muted">{recognitionAvailable() ? t('uttal.privacy') : t('settings.noRecognition')}</p>
       <label className="field check">
         <input type="checkbox" checked={settings.backlogCounter} onChange={e => void setSettings({ backlogCounter: e.target.checked })} />
         {t('settings.backlogCounter')}

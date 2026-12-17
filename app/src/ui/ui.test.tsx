@@ -855,3 +855,98 @@ test('the main page: a painting at the top and an icon on every tile', async () 
   expect(document.querySelectorAll('.tile svg').length).toBe(5);
   expect(document.querySelector('.homehead .play')).toBeNull();   // no play button by the greeting (Edvard)
 });
+
+// ---------- the Uttalsdojo (Edvard, 2026-12-17) ----------
+const U01 = () => content.uttal!.find(u => u.id === 'U01')!;
+const press = (name: string | RegExp) => act(async () => { fireEvent.click(screen.getByRole('button', { name })); });
+async function throughIntro() {
+  expect(screen.getByText(`[${U01().sound}]`)).toBeTruthy();      // the sound, then how to make it
+  expect(screen.getByText('Så gör du')).toBeTruthy();
+  await press('Fortsätt');
+  expect(screen.getByText('Finns ljudet i andra språk?')).toBeTruthy();
+  expect(screen.getByText(/Engelska:/)).toBeTruthy();
+  await press('Fortsätt');
+  expect(screen.getByText('Orden')).toBeTruthy();
+  expect(document.querySelectorAll('.uttalwords li').length).toBe(U01().words.length);
+  await press('Fortsätt');
+}
+
+test('Uttal: the Dojo page lists it; without speech recognition the learner rates each word alone; Bra on all = 80 = done', async () => {
+  const store = memoryStore();
+  await start(store, '#/dojos');
+  expect(screen.getByRole('button', { name: /Uttal/ })).toBeTruthy();
+  await press(/Uttal/);
+  expect(screen.getByRole('button', { name: /Ny/ })).toBeTruthy();
+  await press(/Ny/);
+  await throughIntro();
+  // no recogniser in jsdom: no consent question, no microphone, straight to self-rating
+  expect(screen.queryByText('Ska appen lyssna?')).toBeNull();
+  for (let i = 0; i < U01().words.length; i++) {
+    expect(screen.getByText(`Ord ${i + 1} av ${U01().words.length}`)).toBeTruthy();
+    expect(screen.queryByRole('button', { name: /Säg ordet/ })).toBeNull();
+    await press('Bra');
+  }
+  expect(screen.getByText('Poäng: 80 av 100.')).toBeTruthy();
+  expect(screen.getByText(/behöver du inte öva igen/)).toBeTruthy();
+  await waitFor(async () => expect((await store.all()).filter(e => e.type === 'uttal').length).toBe(1));
+  const ev = (await store.all()).find(e => e.type === 'uttal')!;
+  expect(ev).toMatchObject({ lessonId: 'U01', score: 80 });
+  expect(ev.type === 'uttal' && ev.words.every(w => w.voice === null && w.self === 3)).toBe(true);
+  await press('Till Uttal');
+  expect(screen.getByRole('button', { name: /Klar/ })).toBeTruthy();
+});
+
+test('Uttal with the microphone: asks first; right at try 1 = 100, at try 2 = 70, missed twice = 30; below 80 = Öva igen', async () => {
+  // A fake recogniser that answers with the next scripted transcripts.
+  const script: string[][] = [];
+  class FakeRec {
+    lang = ''; interimResults = false; maxAlternatives = 1; continuous = false;
+    onresult: ((e: { results: string[][][] }) => void) | null = null;
+    onerror: ((e: { error: string }) => void) | null = null;
+    onend: (() => void) | null = null;
+    start() { const alts = script.shift()!; setTimeout(() => this.onresult?.({ results: [alts.map(transcript => ({ transcript }))] as never }), 0); }
+    abort() { /* nothing */ }
+  }
+  (window as unknown as { webkitSpeechRecognition?: unknown }).webkitSpeechRecognition = FakeRec;
+  try {
+    const store = memoryStore();
+    await start(store, '#/uttal/U01');
+    await throughIntro();
+    expect(screen.getByText('Ska appen lyssna?')).toBeTruthy();
+    expect(screen.getByText(/skicka ljudet till Google/)).toBeTruthy();
+    await press('Ja, lyssna');
+    expect(await store.get('settings')).toMatchObject({ uttalVoice: 'on' });
+    const words = U01().words;
+    // word 1: right at once; word 2: a miss, then right ("5" counts as cinque when the word is cinque)
+    script.push(['Ciao']);
+    await press(/Säg ordet/);
+    await waitFor(() => expect(screen.getByText('✓ Jag hörde: Ciao')).toBeTruthy());
+    expect(screen.queryByRole('button', { name: /Försök igen/ })).toBeNull();
+    await press('Lätt');
+    script.push(['chinque'], ['5']);
+    await press(/Säg ordet/);
+    await waitFor(() => expect(screen.getByText('Jag hörde: chinque')).toBeTruthy());
+    await press(/Försök igen/);
+    await waitFor(() => expect(screen.getByText('✓ Jag hörde: 5')).toBeTruthy());
+    await press('Bra');
+    // the rest: missed twice, rated Svårt
+    for (let i = 2; i < words.length; i++) {
+      script.push(['niente'], ['niente']);
+      await press(/Säg ordet/);
+      await waitFor(() => expect(screen.getByRole('button', { name: /Försök igen/ })).toBeTruthy());
+      await press(/Försök igen/);
+      await waitFor(() => expect(screen.getByRole('button', { name: 'Svårt' })).toBeTruthy());
+      await press('Svårt');
+    }
+    // (100+100)/2 = 100, (70+80)/2 = 75, and four of (30+40)/2 = 35 → (100 + 75 + 140) / 6 = 52.5 → 53
+    expect(screen.getByText('Poäng: 53 av 100.')).toBeTruthy();
+    expect(screen.getByText(/Det behövs 80 poäng/)).toBeTruthy();
+    const ev = await waitFor(async () => { const e = (await store.all()).find(x => x.type === 'uttal'); expect(e).toBeTruthy(); return e!; });
+    expect(ev.type === 'uttal' && ev.words.map(w => w.voice)).toEqual([100, 70, 30, 30, 30, 30]);
+    expect(ev.type === 'uttal' && ev.words[1].heard).toBe('5');
+    await press('Till Uttal');
+    expect(screen.getByRole('button', { name: /Öva igen/ })).toBeTruthy();
+  } finally {
+    delete (window as unknown as { webkitSpeechRecognition?: unknown }).webkitSpeechRecognition;
+  }
+});

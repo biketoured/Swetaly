@@ -158,8 +158,18 @@
     "masteredHelp": "How well you can say and write the words yourself. Never higher than how well you recognise them.",
     "empty": "No words yet. They appear here after your first lesson.",
     "level": {
-      "known": { "0": "New", "1": "Growing", "2": "Almost known", "3": "Known" },
-      "mastered": { "0": "Not started", "1": "Growing", "2": "Almost mastered", "3": "Mastered" }
+      "known": {
+        "0": "New",
+        "1": "Growing",
+        "2": "Almost known",
+        "3": "Known"
+      },
+      "mastered": {
+        "0": "Not started",
+        "1": "Growing",
+        "2": "Almost mastered",
+        "3": "Mastered"
+      }
     },
     "toCome": "{{n}} more words come in later lessons.",
     "notFound": "This word is no longer in the course.",
@@ -202,7 +212,9 @@
     "writeHelp": "Write the words in Italian.",
     "grammar": "Grammar",
     "grammarHelp": "Practise the grammar from your lessons.",
-    "nothing": "Nothing waiting right now"
+    "nothing": "Nothing waiting right now",
+    "uttal": "Pronunciation",
+    "uttalHelp": "One sound at a time: listen, repeat and get rated."
   },
   "archive": {
     "help": "All lessons in order. Tap a lesson you have done to read the story again.",
@@ -266,6 +278,51 @@
     "lapses": "forgotten {{n}} times",
     "about": "About the app",
     "contentVersion": "Content version {{v}}",
-    "licences": "Licences"
+    "licences": "Licences",
+    "uttalVoice": "Voice rating in Pronunciation",
+    "uttalAsk": "Ask first",
+    "uttalOn": "On",
+    "uttalOff": "Off, I rate myself",
+    "noRecognition": "This browser cannot listen, so in Pronunciation you rate yourself."
+  },
+  "uttal": {
+    "name": "Pronunciation",
+    "intro": "Short lessons on one sound at a time: how the sound is made, where else it occurs, then the words. Last, you say the words and get rated.",
+    "none": "No pronunciation lessons yet.",
+    "locked": "Opens when you have done the lesson before",
+    "status": {
+      "new": "New",
+      "again": "Practise again",
+      "done": "Done"
+    },
+    "mouth": "How to make it",
+    "spelling": "How it is spelled",
+    "othersTitle": "Is the sound in other languages?",
+    "wordsTitle": "The words",
+    "wordsHelp": "Listen and repeat as often as you like. Then test yourself.",
+    "known": "You have met this word",
+    "consentTitle": "Should the app listen?",
+    "consentText": "The app can listen when you say the words and check that the phone understands you. You also rate yourself. If you say no, you only rate yourself.",
+    "privacy": "The phone's speech recognition may send the audio to Google to interpret it. Nothing else is sent. You can change this in Settings.",
+    "consentYes": "Yes, listen",
+    "consentNo": "No, I'll rate myself",
+    "testOf": "Word {{n}} of {{total}}",
+    "sayAloud": "Say the word aloud, then rate how it sounded.",
+    "speak": "🎤 Say the word",
+    "listening": "Listening …",
+    "tryAgain": "🎤 Try again",
+    "skipMic": "Rate without the microphone",
+    "heard": "I heard: {{text}}",
+    "heardNothing": "I heard nothing. Try again.",
+    "micDenied": "The microphone is not allowed, so you rate yourself. You can allow it in the browser's site settings.",
+    "micBroken": "Speech recognition is not working right now, so you rate yourself.",
+    "how": "How did it sound, do you think?",
+    "done": "Done!",
+    "score": "Score: {{score}} of 100.",
+    "passed": "Well done! You don't need to practise this sound again.",
+    "notPassed": "You need {{pass}} points to be done. Practise again another day, or now if you like.",
+    "practise": "Practise more:",
+    "retry": "Try again",
+    "toList": "To Pronunciation"
   }
 }

@@ -35,6 +35,7 @@ Hippolangus/
 │   ├─ words/            a1.yaml (every word: id, article, Swedish gloss, prompt), verb-examples.yaml
 │   ├─ grammar/          one file per grammar point; `covers:` feeds the grammar dojo
 │   ├─ lessons/          L001.yaml …: chapters, exercises, new words, dessert
+│   ├─ uttal/            the Uttalsdojo: one sound lesson per file (U01-ci.yaml …; plan in proposals/italian-sounds.md)
 │   ├─ drafts/           one work file per lesson (the lesson loop's steps, questions, native-check list)
 │   ├─ world/            characters and story arcs
 │   ├─ desserts/         fun facts, with sources
@@ -52,7 +53,7 @@ Hippolangus/
 │
 ├─ app/                  the phone app: React + Vite + TypeScript PWA (app/README.md: install, run, test)
 │   ├─ src/engine/       pure learning logic, no React, no browser: answer checking, FSRS, replay of the
-│   │                    event log, queues, grammar pools, clues; every tunable number in config.ts
+│   │                    event log, queues, grammar pools, clues, Uttal scores; every tunable number in config.ts
 │   ├─ src/storage/      IndexedDB event log (db.ts) and backup/import
 │   ├─ src/ui/           screens and shared widgets; style.css; painting.ts (the main page painting); fonts/ (EB Garamond, latin)
 │   ├─ public/paintings/ 480×270 samples of Edvard's photos for the main page; public/fonts/ = the font's OFL licence text

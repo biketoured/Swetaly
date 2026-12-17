@@ -28,12 +28,15 @@ export interface Settings {
   picture: PaintStyle;
   /** the app's font (Edvard, 2026-12-14): EB Garamond (default) or the phone's plain font, easier for some readers */
   font: 'garamond' | 'plain';
+  /** the Uttalsdojo's voice rating (Edvard, 2026-12-17): ask before the first test, then on or off. Chrome's speech
+   *  recognition may send the audio to Google, so it is never on without a yes (architecture §8). */
+  uttalVoice: 'ask' | 'on' | 'off';
 }
 
 export const THEMES = ['italia', 'ink', 'venezia', 'toscana', 'italia-notte', 'venezia-notte', 'toscana-notte'] as const;
 export type Theme = typeof THEMES[number];
 
-export const DEFAULT_SETTINGS: Settings = { uiLang: 'sv', fontScale: 1, speechRate: 1, backlogCounter: false, itStyle: 'italic', showCl: false, wordLine: 'blue', theme: 'italia', picture: 'dots', font: 'garamond' };
+export const DEFAULT_SETTINGS: Settings = { uiLang: 'sv', fontScale: 1, speechRate: 1, backlogCounter: false, itStyle: 'italic', showCl: false, wordLine: 'blue', theme: 'italia', picture: 'dots', font: 'garamond', uttalVoice: 'ask' };
 
 /** A save that takes longer than this counts as failed (it is retried, and repeating a save is harmless). */
 const SAVE_TIMEOUT_MS = 4000;

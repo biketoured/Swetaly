@@ -107,3 +107,20 @@ test('app content: ending lines (D1) leave their chapter and come last', () => {
   assert.deepEqual(L014.ending.map(l => l.id), ['L014-c2-14', 'L014-c2-15', 'L014-c2-16']);
   assert.equal(L014.chapters.flatMap(ch => ch.lines).some(l => l.id === 'L014-c2-15'), false);
 });
+
+test('app content: the Uttalsdojo (2026-12-17) has its lessons in order, all text filled, word links real', () => {
+  const ids = data.uttal.map(u => u.id);
+  assert.ok(ids.includes('U01'));
+  assert.deepEqual(ids, [...ids].sort());
+  for (const u of data.uttal) {
+    for (const k of ['sound', 'title', 'theory', 'mouth', 'spelling']) assert.ok(u[k], `${u.id}: ${k}`);
+    assert.ok(u.words.length > 0, `${u.id}: words`);
+    for (const w of u.words) {
+      assert.ok(w.it && w.sv, `${u.id}: ${JSON.stringify(w)}`);
+      if (w.word) assert.ok(data.words[w.word], `${u.id}: ${w.word} is a real word`);
+      assert.ok(!/[*]/.test(w.it), `${u.id}: ${w.it} has no marks`);
+    }
+    for (const o of u.others) assert.ok(o.lang && o.text, `${u.id}: others`);
+  }
+  assert.ok(!warnings.some(w => w.startsWith('U')), warnings.filter(w => w.startsWith('U')).join('\n'));
+});

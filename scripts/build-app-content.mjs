@@ -3,6 +3,7 @@
 //   - per exercise: `links` (taught words found in the correct answer), `card` (which memory it trains), `checked`
 //   - per lesson: `kind` (core / filler), `number` (place in the course), `newWords` (word ids)
 //   - grammar: the points, and the dojo drills found in the story lines (scripts/lib/drills.mjs)
+//   - uttal: the Uttalsdojo's sound lessons (content/uttal/), Swedish text, word links checked
 //   - per word: dictionary data, verb tables (generated for regular verbs, or from an optional `tables` field)
 //     and a form index (form → tense + person) for the tap bar's grammar line and verb tree.
 // Usage: node scripts/build-app-content.mjs [--root <dir>] [--out <file>]
@@ -211,6 +212,20 @@ function build() {
     for (const e of out.exercises) e.grammar = exercisePoints(e, src.get(e.id), content, grammar.noteGrammar);
   }
 
+  // ---------- the Uttalsdojo: Swedish text, word links checked ----------
+  const uttal = (content.uttal ?? []).map(U => {
+    for (const k of ['sound', 'title', 'theory', 'mouth', 'spelling']) if (!sv(U[k])) warnings.push(`${U.id}: ${k} is empty`);
+    if (!(U.words ?? []).length) warnings.push(`${U.id}: no words to test`);
+    return {
+      id: U.id, sound: String(U.sound ?? ''), title: sv(U.title), theory: sv(U.theory), mouth: sv(U.mouth), spelling: sv(U.spelling),
+      others: (U.others ?? []).map(o => ({ lang: sv(o.lang), text: sv(o) })),
+      words: (U.words ?? []).map(w => {
+        if (w.word && !words[w.word]) warnings.push(`${U.id}: word "${w.word}" is not in the word lists (link dropped)`);
+        return { it: w.it, sv: sv(w.sv), ...(w.word && words[w.word] ? { word: w.word } : {}) };
+      }),
+    };
+  });
+
   // every Italian form the app knows, incl. the verb tables (so "parlate" for "parlato" is never taken for a typo)
   const forms = [...new Set(Object.values(words).flatMap(w => [...w.forms, ...Object.values(w.tables ?? {}).flat()].flatMap(f => tokenize(f))))].sort();
   const b = new Date(), p2 = x => String(x).padStart(2, '0');
@@ -220,6 +235,7 @@ function build() {
     persons: PERSONS, personsSv: PERSONS_SV, tenses: TENSES,
     lessons, words, glossary, forms,
     grammar: grammar.points, drills: grammar.drills, noteGrammar: grammar.noteGrammar,
+    uttal,
   };
   data.marks = markParts(data, t => glossLine(t, content, glossary));
   return { data, warnings: [...new Set(warnings)], wanted: grammar.wanted };
@@ -248,6 +264,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   const nLinked = lessons.reduce((s, l) => s + l.exercises.filter(e => e.links.length).length, 0);
   console.log(`✓ App content built: ${lessons.length} lessons, ${nEx} exercises (${nLinked} linked to words), ${Object.keys(words).length} words, version ${result.data.version}.`);
   const perPoint = Object.values(result.data.grammar).filter(g => g.drill).map(g => `${g.id} ${result.data.drills.filter(d => d.point === g.id).length}`);
+  console.log(`  Uttalsdojo: ${result.data.uttal.length} sound lessons.`);
   console.log(`  Grammar dojo: ${result.data.drills.length} sentences (${perPoint.join(', ')}).`);
   console.log(`  Output: ${outFile}`);
 }

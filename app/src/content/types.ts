@@ -159,6 +159,20 @@ export interface Drill {
 
 export interface Gloss { ids: string[]; it: string; sv: string }
 
+/** An Uttalsdojo lesson (content/uttal/*.yaml; Edvard, 2026-12-17): one phonetic letter, how it is made, where else
+ *  it occurs, then words to hear, repeat and be rated on. A word with `word` is one of the course's words. */
+export interface UttalLesson {
+  id: string;
+  title: string;
+  /** the phonetic letter, without brackets, e.g. "tʃ" */
+  sound: string;
+  spelling: string;
+  theory: string;
+  mouth: string;
+  others: { lang: string; text: string }[];
+  words: { it: string; sv: string; word?: string }[];
+}
+
 export interface Content {
   schema: number;
   version: string;
@@ -175,4 +189,6 @@ export interface Content {
   noteGrammar?: Record<string, string>;
   /** every *…* text and note example line → its words, glossed (absent in content built before 2026-12-12) */
   marks?: Record<string, GlossPart[]>;
+  /** the Uttalsdojo, in order (absent in content built before 2026-12-17) */
+  uttal?: UttalLesson[];
 }
