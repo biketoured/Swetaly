@@ -26,10 +26,10 @@ previously: [L017-c2-28, L017-c2-29, L017-c2-30]   # D3 "Tidigare…": Allora…
 new_words:     # 14 items (aim 10, cap 15). molto and tempo were in the dictionary but never taught (checker). Edvard's: casa, oggi, loro, voi, formaggio, produrre (was known in L003, now drilled);
                # his lines: provare, lana, sentire (senti), dare da mangiare, certo, gentile
   [w-casa, w-oggi, w-loro, w-voi, w-formaggio, w-produrre, w-provare, w-lana, w-sentire, w-dare-da-mangiare, w-certo, w-gentile, w-molto, w-tempo]
-known_words: [w-pecorino, w-finalmente, w-perfetto]   # pecorino < pecora; finalmente ≈ final + -mente (Edvard, step 6); perfetto ≈ perfekt
-side_words: [w-concorso, w-seadas]          # Edvard: the sheep competition; the Sardinian dish
+known_words: [w-pecorino, w-finalmente, w-perfetto, w-speciale]   # pecorino < pecora; finalmente ≈ final + -mente (Edvard, step 6); perfetto ≈ perfekt
+side_words: [w-concorso, w-seadas, w-verme]  # Edvard: the sheep competition; the Sardinian dish; the worms in casu marzu
 names: [Alice, Luca, Marta, Felix, Gianni, Inger, Visby, Gotland, Sardegna]
-ending: [L018-c2-13, L018-c2-14, L018-c2-15, L018-c2-16]   # D1: the hook on the last screen (Jonas, story editor, devil's advocate)
+ending: [L018-c2-21, L018-c2-22, L018-c2-23, L018-c2-24, L018-c2-25, L018-c2-26]   # D1: the reveal after the dessert (Edvard, 2026-12-17: Efisio's odd cheese, not the sheep show)
 
 chapters:
   - id: L018-c1
@@ -82,10 +82,14 @@ chapters:
       - {id: L018-c2-18, who: marta, it: "No, no! Un caffè!",                     sv: "Nej, nej! En kaffe!", cl: "Nej, nej! En kaffe!"}
       - {id: L018-c2-11, who: efisio, it: "Con latte di pecora!",                  sv: "Med fårmjölk!", cl: "Med mjölk av får!"}
       - {id: L018-c2-12, who: inger, it: "Perfetto! È mio!",                      sv: "Perfekt! Den är min!", cl: "Perfekt! Är min!"}   # Edvard, step 6: Inger takes the cappuccino Marta refused
-      - {id: L018-c2-13, action: {sv: "Efisio tittar ut genom fönstret, mot hagen. Han behöver någon som leder ett lamm i ringen. Han tittar på Luca.", en: ""}}   # Edvard, step 6: the husband (Edvard wrote "Gianni … Hon": pronoun fixed)
-      - {id: L018-c2-14, who: inger, it: "Il concorso di pecore è oggi…",         sv: "Fåravelstävlingen är i dag…", cl: "Tävlingen av får är i-dag…"}   # not "Oggi è il concorso" (teacher: c'è, L029)
-      - {id: L018-c2-15, who: inger, it: "Vorreste vedere il concorso?",          sv: "Skulle ni vilja se tävlingen?", cl: "Skulle-ni-vilja se tävlingen?"}   # Edvard, step 6   # Edvard (Vorreste vedere…?)
-      - {id: L018-c2-16, who: luca,  it: "Certo!!!",                              sv: "Visst!!!", cl: "Säkert!!!"}
+      - {id: L018-c2-19, action: {sv: "Efisio hämtar en ost från skafferiet och ställer den på bordet. Osten rör lite på sig.", en: ""}}   # Edvard's new ending (2026-12-17): Efisio's odd cheese
+      - {id: L018-c2-20, who: efisio, it: "Ecco un formaggio molto speciale!",    sv: "Här är en väldigt speciell ost!", cl: "Här-är en ost mycket speciell!"}   # molto + adjective (n-molto-molta)
+      - {id: L018-c2-21, who: inger, it: "Con i vermi!",                          sv: "Med maskar i!", cl: "Med de maskar!"}
+      - {id: L018-c2-22, action: {sv: "Det är casu marzu: sardinsk fårost med levande fluglarver i.", en: ""}}   # Il Post 2025-06-12; Wikipedia "Casu martzu". No claim on whether it may be sold (sources disagree)
+      - {id: L018-c2-23, who: luca,  it: "Che cosa?!",                            sv: "Vadå?!", cl: "Vilken sak?!"}
+      - {id: L018-c2-24, who: efisio, it: "Vorreste provare?",                     sv: "Skulle ni vilja smaka?", cl: "Skulle-ni-vilja prova?"}   # Edvard's frame "Vorreste…? Certo!", now with provare
+      - {id: L018-c2-25, who: felix, it: "Certo!",                                sv: "Visst!", cl: "Säkert!"}   # the student who is always hungry (c2-03)
+      - {id: L018-c2-26, who: luca,  it: "No, grazie!!!",                         sv: "Nej tack!!!", cl: "Nej, tack!!!"}
     shows_notes: [n-avere-fame-pl, n-molto-molta]
 
 exercises:

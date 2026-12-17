@@ -13,7 +13,7 @@ theme:
   sv: "Ciao eller buongiorno?"
   en: ""
 scene:
-  sv: "Tidig morgon på järnvägsstationen i Vicenza. Axel är 19 och tågluffar genom Europa. Han kan några enstaka fraser på italienska, mest från filmer han sett. Han sitter på en bänk och väntar på tåget till Verona. Bredvid honom sitter en äldre dam med en stor resväska."
+  sv: "Tidig morgon på järnvägsstationen i Vicenza. Axel är 19 och tågluffar genom Europa. Han kan några enstaka fraser på italienska, mest från filmer han sett. Han står vid tidtabellen på perrongen och väntar på tåget till Verona. Bredvid honom står en äldre dam med en stor resväska."
   en: ""
 grammar: []                       # slot L001: no grammar point; every new item is a fixed phrase
 specials: []

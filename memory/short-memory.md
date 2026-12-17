@@ -2,7 +2,7 @@
 
 Keep this to a few lines. Delete lines when they are finished; move anything lasting to long-memory.md first.
 
-- **Lessons written:** L001, L002, L003, L005, L006, L008, L009, L011, L012, L014 done; L015 at step 6: all Edvard’s edits applied (2026-12-16); only open: L001’s scene card (todo). L017 done (2026-12-16; 153 words kept). L018 "Da Inger" at step 6: Edvard’s table edits applied (2026-12-17); 0 block; husband is Efisio (Sardinian); only q2 (after the show) open in content/drafts/L018.md §5. Main: the app check passes again (2026-12-17: [Jag] → [jag] in verb-examples.yaml); one tool test still fails on an avere give-away (todo, Edvard rewords). All YAMLs stay `status: draft` until the native check. Next core slot: L018 (Inger's sheep, Gotland).
+- **Lessons written:** L001, L002, L003, L005, L006, L008, L009, L011, L012, L014, L015, L017 done. L018 "Da Inger" at step 6 (2026-12-17): Edvard’s edits, husband Efisio (Sardinian), new ending (casu marzu, his pick) written; waiting for him to read it, then done. 0 block, 142 words. Main: all 46 tool tests pass (2026-12-17). All YAMLs stay `status: draft` until the native check. Next core slot after L018: E019 (filler), L020 (fare/stare).
 - **Uttalsdojo** (2026-12-17): built (Dojo → Uttal) with one sample lesson, U01 [tʃ]; 115 app tests. On the test site build 13c7402 (not pushed yet); waiting for Edvard to try it on his phone and edit U01.
 - **Animation samples** (2026-12-17): two frames on the design page, hand-drawn answer marks and paper card motion; 116 app tests. Seen in headless Chrome, not on a phone; Edvard picks.
 - **App v1** is on main: lessons, tap bar, Ordlista, word/writing/grammar dojos, design page, CL lines ("Ordagrant"), three-card rule.

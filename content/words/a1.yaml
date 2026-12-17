@@ -967,6 +967,8 @@ words:
   - {id: w-dare-da-mangiare, it: "dare da mangiare", pos: phrase, forms: ["dare da mangiare"], sv: "ge mat åt, mata (*dare da mangiare alle pecore* = mata fåren)", en: ""}   # Edvard's line
   - {id: w-certo,        it: "certo",          pos: adverb, forms: ["certo"], sv: "visst!, självklart!", en: ""}   # Edvard
   - {id: w-gentile,      it: "gentile",        pos: adj,    forms: ["gentile", "gentili"], sv: "snäll, vänlig (*siete gentili* = ni är snälla)", en: ""}   # Edvard
+  - {id: w-speciale,     it: "speciale",       pos: adj,    forms: ["speciale"], sv: "speciell, särskild", en: ""}   # known word in L018 (cognate)
+  - {id: w-verme,        it: "verme",          pos: noun, gender: m, forms: ["verme", "vermi"], sv: "mask; larv (*con i vermi* = med maskar i)", en: ""}   # side word in L018 (casu marzu)
   - {id: w-finalmente,   it: "finalmente",     pos: adverb, forms: ["finalmente"], sv: "äntligen (jfr engelska *finally*)", en: ""}   # known word in L018 (Edvard)
   - {id: w-gentilmente,  it: "gentilmente",    pos: adverb, forms: ["gentilmente"], sv: "vänligt, försiktigt (*gentile* + *-mente*)", en: ""}   # known root (Edvard)
   - {id: w-pecorino,     it: "il pecorino",    pos: noun, gender: m, forms: ["pecorino"], sv: "pecorino, fårost (från *pecora*)", en: ""}   # known: pecora + cognate
