@@ -1,0 +1,35 @@
+# DRAFT 2026-12-16, written by Claude for L018 (slot grammar). Builds on g-essere-sg (L002) and g-avere-sg. Needs native review.
+id: g-essere-avere-pl
+level: A1
+# What the grammar dojo drills for this point (docs/grammar-dojo.md). skip = story lines to leave out.
+covers:
+  verbs: [w-essere, w-avere]
+  tense: presente
+  persons: [noi, voi, loro]
+  skip: []
+title:
+  sv: "*Essere* och *avere* i plural: *siamo*, *siete*, *sono*; *abbiamo*, *avete*, *hanno*"
+  en: ""
+
+blocks:
+  - id: g-essere-avere-pl-rule
+    type: rule
+    sv: "De två viktigaste verben har egna former, även i plural. Lär dig dem som de är. *Essere* (att vara): *siamo* = vi är, *siete* = ni är, *sono* = de är. *Avere* (att ha): *abbiamo* = vi har, *avete* = ni har, *hanno* = de har. H:et i *hanno* hörs inte: AN-no."
+    en: ""
+
+  - id: g-essere-pl-table
+    type: table
+    verb: essere
+    persons: ["io", "tu", "lui / lei", "noi", "voi", "loro"]
+    forms: ["sono", "sei", "è", "siamo", "siete", "sono"]
+    sv_persons: ["jag", "du", "han / hon", "vi", "ni", "de"]
+
+  - id: g-avere-pl-table
+    type: table
+    verb: avere
+    persons: ["io", "tu", "lui / lei", "noi", "voi", "loro"]
+    forms: ["ho", "hai", "ha", "abbiamo", "avete", "hanno"]
+    sv_persons: ["jag", "du", "han / hon", "vi", "ni", "de"]
+    more:
+      sv: "Jämför med *-are*-verben från L017: vi-formen slutar på *-iamo* även här (*abb-iamo*, *s-iamo*), och ni-formen på *-ete* eller *-ete*/*-ate*. Det är samma mönster, bara med egna stammar."
+      examples: []

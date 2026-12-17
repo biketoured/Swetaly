@@ -241,8 +241,8 @@ words:
   - {id: w-piacere,   it: "piacere",   pos: phrase,  forms: ["piacere"],   sv: "trevligt (att träffas); *con piacere* = gärna",  en: ""}
   - {id: w-io,        it: "io",        pos: pronoun, forms: ["io"],        sv: "jag",                     en: ""}
   - {id: w-qui,       it: "qui",       pos: adverb,  forms: ["qui"],       sv: "här",                     en: ""}
-  - {id: w-a,         it: "a",         pos: prep,    forms: ["a"],         sv: "i, till (*a* + stad: *a Roma*)", en: "", prompt: "i, till (en stad)"}
-  - {id: w-molto,     it: "molto",     pos: adverb,  forms: ["molto"],     sv: "mycket",                  en: ""}
+  - {id: w-a,         it: "a",         pos: prep,    forms: ["a", "alle"],         sv: "i, till (*a* + stad: *a Roma*; *alle* = *a* + *le*: *alle pecore* = till fåren)", en: "", prompt: "i, till (en stad)"}
+  - {id: w-molto,     it: "molto",     pos: adverb,  forms: ["molto", "molta"],     sv: "mycket (*molta lana* = mycket ull)",                  en: ""}
   - {id: w-bene,      it: "bene",      pos: adverb,  forms: ["bene"],      sv: "bra",                     en: ""}
   - {id: w-male,      it: "male",      pos: adverb,  forms: ["male"],      sv: "dåligt",                  en: ""}
   - {id: w-benvenuto, it: "benvenuto", pos: adj,     forms: ["benvenuto"], sv: "välkommen",               en: ""}
@@ -344,8 +344,8 @@ words:
   - id: w-produrre
     it: "produrre"
     pos: verb
-    forms: ["produce"]
-    sv: "att producera, att tillverka (*produce* = producerar)"
+    forms: ["produce", "produco"]
+    sv: "att producera, att tillverka, att göra (*produco formaggio* = jag gör ost)"   # known in L003, drilled in L018 (Edvard)
     en: ""
 
   - id: w-papa
@@ -409,8 +409,14 @@ words:
     pos: noun
     gender: f
     forms: ["fame"]
-    sv: "hungern (*ho fame* = jag är hungrig)"
+    sv: "hungern (*ho fame* = jag är hungrig; *avete fame?* = är ni hungriga?)"
     en: ""
+    notes:
+      - id: n-avere-fame-pl
+        type: contrast
+        misleads: [sv]
+        sv: "På svenska *är* man hungrig, på italienska *har* man hunger: *ho fame*, *abbiamo fame*, *avete fame?* Samma med törst och ålder: *ho sete*, *ho vent'anni*. Därför *avere*, aldrig *essere*."
+        en: ""
 
   - id: w-sete
     it: "la sete"
@@ -854,13 +860,13 @@ words:
   - {id: w-fratello,     it: "il fratello",    pos: noun, gender: m, forms: ["fratello"], sv: "brodern (*mio fratello* = min bror)", en: ""}
   - {id: w-citta,        it: "la città",       pos: noun, gender: f, forms: ["città"], sv: "staden", en: ""}
   - {id: w-vecchio,      it: "vecchio",        pos: adj,    forms: ["vecchio", "vecchia"], sv: "gammal (*la città vecchia* = gamla stan)", en: ""}
-  - {id: w-volere,       it: "volere",         pos: verb,   forms: ["voglio", "vuoi", "vuole", "volete", "vogliono"], tables: {condizionale: ["vorrei", "vorresti", "vorrebbe", "vorremmo", "vorreste", "vorrebbero"]}, sv: "att vilja (*vuoi* = du vill, *vuole* = han/hon vill)", en: "", notes: [{id: n-volere-forms, type: trap, misleads: [it], sv: "*Volere* följer inte reglerna: *voglio*, *vuoi*, *vuole*, *vogliamo*, *volete*, *vogliono*. Lär dig dem som de är; hela verbet kommer i L027. Lägg märke till *vogliono*: de-formen slutar på *-ono*, inte *-ano*, eftersom *volere* inte är ett *-are*-verb.", en: ""}]}   # irregular; the grammar point is g-volere-potere
+  - {id: w-volere,       it: "volere",         pos: verb,   forms: ["voglio", "vuoi", "vuole", "vogliamo", "volete", "vogliono", "vorreste"], tables: {condizionale: ["vorrei", "vorresti", "vorrebbe", "vorremmo", "vorreste", "vorrebbero"]}, sv: "att vilja (*vuoi* = du vill, *vuole* = han/hon vill)", en: "", notes: [{id: n-volere-forms, type: trap, misleads: [it], sv: "*Volere* följer inte reglerna: *voglio*, *vuoi*, *vuole*, *vogliamo*, *volete*, *vogliono*. Lär dig dem som de är; hela verbet kommer i L027. Lägg märke till *vogliono*: de-formen slutar på *-ono*, inte *-ano*, eftersom *volere* inte är ett *-are*-verb.", en: ""}]}   # irregular; the grammar point is g-volere-potere
   - {id: w-te,           it: "te",             pos: pronoun, forms: ["te"], sv: "dig (efter preposition: *con te* = med dig)", en: "", prompt: "dig (efter preposition)"}
   - {id: w-davvero,      it: "davvero",        pos: adverb, forms: ["davvero"], sv: "verkligen; på riktigt? (*davvero*?)", en: ""}
   - {id: w-festa,        it: "la festa",       pos: noun, gender: f, forms: ["festa"], sv: "festen", en: ""}   # cognate
   - {id: w-natura,       it: "la natura",      pos: noun, gender: f, forms: ["natura"], sv: "naturen", en: ""}   # cognate
   - {id: w-repubblica,   it: "la repubblica",  pos: noun, gender: f, forms: ["repubblica"], sv: "republiken", en: ""}   # cognate
-  - {id: w-studente,     it: "lo studente",    pos: noun, gender: m, forms: ["studente", "studentessa"], sv: "studenten, den som pluggar (*una studentessa* om det är en kvinna)", en: ""}   # cognate
+  - {id: w-studente,     it: "lo studente",    pos: noun, gender: m, forms: ["studente", "studentessa", "studenti"], sv: "studenten, den som pluggar (*una studentessa* om det är en kvinna)", en: ""}   # cognate
   - {id: w-film,         it: "il film",        pos: noun, gender: m, forms: ["film"], sv: "filmen", en: ""}   # cognate
   - {id: w-re,           it: "il re",          pos: noun, gender: m, forms: ["re"], sv: "kungen (*un re* = en kung)", en: ""}   # L015 new word (q5: drilled, was a side word)
   - {id: w-addio,        it: "addio!",         pos: interj, forms: ["addio"], sv: "farväl! (för alltid; *ciao* = hej och hej då)", en: ""}   # L015 side word (Edvard 2026-12-11)
@@ -925,3 +931,32 @@ words:
         misleads: []
         sv: "*Porca miseria!* är en vanlig och ganska mild svordom, ungefär fan också. Grövre svordomar med *Dio* (Gud) i, så kallade *bestemmie*, tar många italienare illa upp. Dem kan man till och med få böter för om man säger dem offentligt."
         en: ""
+
+  # L018 (2026-12-16, Claude, from Edvard's brief: Inger's farm, the cheese, the wool, the seadas)
+  - {id: w-casa,         it: "la casa",        pos: noun, gender: f, forms: ["casa"], sv: "huset, hemmet (*la mia casa* = mitt hus)", en: ""}   # Edvard
+  - {id: w-oggi,         it: "oggi",           pos: adverb, forms: ["oggi"], sv: "i dag; nu för tiden", en: ""}   # Edvard
+  - id: w-loro
+    it: "loro"
+    pos: pronoun
+    forms: ["loro"]
+    sv: "de; dem (*loro sono Alice e Luca* = det här är Alice och Luca)"
+    en: ""
+    notes:
+      - id: n-sono-two
+        type: trap
+        misleads: [it]
+        sv: "*Sono* betyder både jag är och de är: *io sono*, *loro sono*. Oftast visar sammanhanget vem det är: *sono studente* (jag, en), *sono studenti* (de, flera). Är det oklart, säg *io* eller *loro*."
+        en: ""
+  - {id: w-voi,          it: "voi",            pos: pronoun, forms: ["voi"], sv: "ni (till flera; *e voi?* = och ni?)", en: ""}   # Edvard
+  - {id: w-formaggio,    it: "il formaggio",   pos: noun, gender: m, forms: ["formaggio"], sv: "osten", en: ""}   # Edvard
+  - {id: w-provare,      it: "provare",        pos: verb,   conj: are, sv: "att prova, att smaka (*vogliamo provare* = vi vill smaka)", en: ""}   # Edvard's line
+  - {id: w-lana,         it: "la lana",        pos: noun, gender: f, forms: ["lana"], sv: "ullen", en: ""}   # Edvard's line
+  - {id: w-sentire,      it: "sentire",        pos: verb,   forms: ["senti"], sv: "att känna, att höra (*senti!* = känn!, hör!)", en: ""}   # Edvard's "Ecco, senti!"; -ire verbs come in L030
+  - {id: w-dare-da-mangiare, it: "dare da mangiare", pos: phrase, forms: ["dare da mangiare"], sv: "ge mat åt, mata (*dare da mangiare alle pecore* = mata fåren)", en: ""}   # Edvard's line
+  - {id: w-certo,        it: "certo",          pos: adverb, forms: ["certo"], sv: "visst!, självklart!", en: ""}   # Edvard
+  - {id: w-gentile,      it: "gentile",        pos: adj,    forms: ["gentile", "gentili"], sv: "snäll, vänlig (*siete gentili* = ni är snälla)", en: ""}   # Edvard
+  - {id: w-gentilmente,  it: "gentilmente",    pos: adverb, forms: ["gentilmente"], sv: "vänligt, försiktigt (*gentile* + *-mente*)", en: ""}   # known root (Edvard)
+  - {id: w-pecorino,     it: "il pecorino",    pos: noun, gender: m, forms: ["pecorino"], sv: "pecorino, fårost (från *pecora*)", en: ""}   # known: pecora + cognate
+  - {id: w-perfetto,     it: "perfetto",       pos: adj,    forms: ["perfetto", "perfetta"], sv: "perfekt", en: ""}   # cognate
+  - {id: w-concorso,     it: "il concorso",    pos: noun, gender: m, forms: ["concorso"], sv: "tävlingen (*un concorso di pecore* = en fåravelstävling)", en: ""}   # side word (Edvard)
+  - {id: w-seadas,       it: "le seadas",      pos: noun, gender: f, forms: ["seadas"], sv: "seadas: sardiska friterade bakverk med färsk fårost och honung", en: ""}   # side word
