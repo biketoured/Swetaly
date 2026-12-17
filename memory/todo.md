@@ -36,7 +36,7 @@ Open items only. Format: `- [ ] (date added) task — context`. When done, delet
 - [ ] (2026-12-10) Verb grid `then:` follow-up sentence: not shown by the app yet (the build warns).
 - [ ] (2026-12-08) Place: the numbers 0 and 9–20 (L011 teaches 1–8, one card each); "listen and pick the price" later; *mi piace / ti piace?* (the system comes in L033); a typed article gap on a feminine *-e* noun when one is taught (*la notte*).
 - [ ] (2026-12-10) When the first E lesson is written: does it count toward the 7-lesson reuse window? (Claude: no, core only.) Ask Edvard.
-- [ ] (2026-12-16) L018 "Da Inger": step 4, q1 (gentilmente) and q2 (does Gotland end at the sheep show in L020?) wait for Edvard. Older ideas not used yet: "Beee!" (Luca's headphones come unplugged), Felix more Swedish than the Swede, football, a di/a/in item.
+- [ ] (2026-12-16) L018 "Da Inger": step 6, waiting for q2 (show in L020 with fare/stare?), q3 (husband: Edvard wrote "Gianni", clashes with the student) and q4 (*ha detto* blocks). Then status done. Older ideas not used yet: "Beee!" (Luca's headphones come unplugged), Felix more Swedish than the Swede, football, a di/a/in item.
 - [ ] (2026-12-06) Open story questions: when Roger's arc starts; how the six stories share slots after L017; which lesson ends Axel's thread; the world files' `open:` lists (Roger's age/job/village, Jacob's US home and relatives, the zio's name).
 - [ ] (2026-12-06) Later reading texts and ideas: a wine label or menu as a reading text; *non fare complimenti*; *che cosa* as "vilken sak".
 - [ ] (2026-12-08) Step 1's frequency input: make the derived lists in `.scratch/wordlists/` reproducible for a colleague.

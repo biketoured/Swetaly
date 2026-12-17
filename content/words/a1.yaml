@@ -235,7 +235,7 @@ words:
   - {id: w-con,       it: "con",       pos: prep,    forms: ["con"],       sv: "med",                     en: ""}
   - {id: w-lei,       it: "Lei",       pos: pronoun, forms: ["Lei"],       sv: "du, ni (artigt); *lei* = hon", en: ""}   # one form, two uses: Lei (polite you, L002) and lei (she, L005)
   - {id: w-non,       it: "non",       pos: adverb,  forms: ["non"],       sv: "inte",                    en: ""}
-  - {id: w-italiano,  it: "italiano",  pos: adj,     forms: ["italiano", "italiana"], sv: "italiensk; italienare; italienska (språket)", en: ""}
+  - {id: w-italiano,  it: "italiano",  pos: adj,     forms: ["italiano", "italiana", "italiani"], sv: "italiensk; italienare; italienska (språket)", en: ""}
   - {id: w-vero,      it: "vero",      pos: adj,     forms: ["vero"],      sv: "sann; …, eller hur?",     en: ""}
   - {id: w-svedese,   it: "svedese",   pos: adj,     forms: ["svedese", "svedesi"],   sv: "svensk",                  en: ""}
   - {id: w-piacere,   it: "piacere",   pos: phrase,  forms: ["piacere"],   sv: "trevligt (att träffas); *con piacere* = gärna",  en: ""}
@@ -311,7 +311,8 @@ words:
     it: "capire"
     pos: verb
     conj: isc
-    sv: "att förstå (*capisco* = jag förstår)"
+    forms: ["capire", "capisco", "capisci"]
+    sv: "att förstå (*capisco* = jag förstår; *capisci?* = förstår du?)"
     en: ""
     # L003 teaches the form capisco (non capisco); the -isc pattern comes later.
 
@@ -966,6 +967,7 @@ words:
   - {id: w-dare-da-mangiare, it: "dare da mangiare", pos: phrase, forms: ["dare da mangiare"], sv: "ge mat åt, mata (*dare da mangiare alle pecore* = mata fåren)", en: ""}   # Edvard's line
   - {id: w-certo,        it: "certo",          pos: adverb, forms: ["certo"], sv: "visst!, självklart!", en: ""}   # Edvard
   - {id: w-gentile,      it: "gentile",        pos: adj,    forms: ["gentile", "gentili"], sv: "snäll, vänlig (*siete gentili* = ni är snälla)", en: ""}   # Edvard
+  - {id: w-finalmente,   it: "finalmente",     pos: adverb, forms: ["finalmente"], sv: "äntligen (jfr engelska *finally*)", en: ""}   # known word in L018 (Edvard)
   - {id: w-gentilmente,  it: "gentilmente",    pos: adverb, forms: ["gentilmente"], sv: "vänligt, försiktigt (*gentile* + *-mente*)", en: ""}   # known root (Edvard)
   - {id: w-pecorino,     it: "il pecorino",    pos: noun, gender: m, forms: ["pecorino"], sv: "pecorino, fårost (från *pecora*)", en: ""}   # known: pecora + cognate
   - {id: w-perfetto,     it: "perfetto",       pos: adj,    forms: ["perfetto", "perfetta"], sv: "perfekt", en: ""}   # cognate
