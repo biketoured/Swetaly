@@ -23,9 +23,9 @@ specials: []
 pronunciation: []
 previously: []                     # first lesson of a new story: no "Tidigare…"
 
-new_words:     # 12 items (aim 10, cap 15). The grammar verbs: fare, stare. Edvard's lines: tutto (tutti), non preoccuparti, attento (state attenti),
+new_words:     # 14 items (aim 10, cap 15). The grammar verbs: fare, stare. Edvard's lines: tutto (tutti), non preoccuparti, attento (state attenti),
                # giorno, ospite, nuovo, adesso. For the plan and the jokes: camera (false friend), bagno (fare il bagno), benvenuto (in the dictionary, never taught)
-  [w-fare, w-stare, w-tutto, w-non-preoccuparti, w-attento, w-giorno, w-ospite, w-nuovo, w-adesso, w-camera, w-bagno, w-benvenuto]
+  [w-fare, w-stare, w-tutto, w-non-preoccuparti, w-attento, w-giorno, w-ospite, w-nuovo, w-adesso, w-camera, w-bagno, w-benvenuto, w-beh, w-quanto]   # beh, quanto: Edvard's step-5 lines
 known_words: [w-taxi, w-hotel, w-facciata, w-arrivare]   # taxi, hotell, fasad; arrivo ≈ arrivera (English arrive)
 side_words: [w-sindaco]             # Edvard: the mayor of Rome
 names: [Arianna, Raul, Ottavio, Roma, Amor]
@@ -44,9 +44,9 @@ chapters:
       - {id: L020-c1-06, who: raul,    it: "Perfetto! Siamo tutti qui per te.",   sv: "Perfekt! Vi är här allihop, för din skull.", cl: "Perfekt! Vi-är alla här för dig."}   # Edvard: "Stiamo tutti qui per te" (siamo: being here is essere)
       - {id: L020-c1-07, who: arianna, it: "E l'hotel? Come sta?",                sv: "Och hotellet? Hur mår det?", cl: "Och hotellet? Hur mår?"}
       - {id: L020-c1-08, who: raul,    it: "L'hotel sta… bene.",                  sv: "Hotellet mår… bra.", cl: "Hotellet mår… bra."}
-      - {id: L020-c1-09, action: {sv: "Bakom Raul hörs en smäll. Sedan forsande vatten.", en: ""}}   # Edvard: things go as planned, but the wrong way
-      - {id: L020-c1-10, who: raul,    it: "Non preoccuparti!",                   sv: "Oroa dig inte!", cl: "Inte oroa-dig!"}   # Edvard; Raul's running line
-      - {id: L020-c1-11, who: arianna, it: "Raul… cosa fai?",                     sv: "Raul… vad gör du?", cl: "Raul… vad du-gör?"}
+      - {id: L020-c1-09, action: {sv: "Arianna hör metalliska ljud. Raul verkar ta ett krafttag, en smäll hörs. Sedan forsande vatten.", en: ""}}   # Edvard, step 5   # Edvard: things go as planned, but the wrong way
+      - {id: L020-c1-10, who: raul,    it: "Beh… Non preoccuparti!",              sv: "Så… Oroa dig inte!", cl: "Tja… Inte oroa-dig!"}   # Edvard, step 5; Raul's running line
+      - {id: L020-c1-11, who: arianna, it: "Raul… cosa stai facendo?",            sv: "Raul… vad gör du?", cl: "Raul… vad du-står görande?"}   # Edvard, step 5: stare + gerund as a chunk (the grammar point comes later)
       - {id: L020-c1-12, who: raul,    it: "Io? Faccio… il bagno!",               sv: "Jag? Jag… badar!", cl: "Jag? Jag-gör… badet!"}   # fare il bagno = bada (n-fare-wide)
       - {id: L020-c1-13, action: {sv: "Taxichauffören skrattar. Arianna lägger handen över ögonen.", en: ""}}
       - {id: L020-c1-14, who: arianna, it: "Mamma mia…",                          sv: "Herregud…", cl: "Mamma min…"}
@@ -56,7 +56,7 @@ chapters:
     title: {sv: "Buongiorno a tutti!", en: ""}
     et: 120
     lines:
-      - {id: L020-c2-01, action: {sv: "Hotel Amor ligger på en av Roms vackraste gator. Fasaden flagnar, men i lobbyn hänger foton på filmstjärnor som bott här.", en: ""}}   # Edvard: great location, a brilliant past; split for length (Peter, Saga)
+      - {id: L020-c2-01, action: {sv: "Hotel Amor ligger på en av Roms vackraste gator. Den solblekta, ornamenterade stenfasaden flagnar, men i lobbyn hänger foton på kändisar som bott här genom åren.", en: ""}}   # Edvard, step 5   # Edvard: great location, a brilliant past; split for length (Peter, Saga)
       - {id: L020-c2-20, action: {sv: "Personalen väntar: Raul, blöt till knäna, och receptionisten Ottavio, i frack och med en ros i knapphålet. Ottavio bugar djupt, först för Arianna, sedan för ett foto av en filmstjärna.", en: ""}}   # eccentric by what he does (story editor); Pina cut until she has a line (story editor, devil's advocate)
       - {id: L020-c2-02, who: ottavio, it: "Benvenuta, signora!",                 sv: "Välkommen, signora!", cl: "Välkommen, fru!"}   # Ottavio says signora (Lei); Raul says tu
       - {id: L020-c2-03, who: arianna, it: "Grazie! Buongiorno a tutti! Come state?", sv: "Tack! God morgon allihop! Hur mår ni?", cl: "Tack! God-morgon till alla! Hur ni-mår?"}   # Edvard: she greets everyone collectively
@@ -71,6 +71,7 @@ chapters:
       - {id: L020-c2-23, who: ottavio, it: "Io?!",                                sv: "Jag?!", cl: "Jag?!"}   # the receptionist in a tailcoat
       - {id: L020-c2-10, who: arianna, it: "Sì! E tra un mese…",                  sv: "Ja! Och om en månad…", cl: "Ja! Och om en månad…"}   # Edvard: "Tra un mese…"
       - {id: L020-c2-11, who: arianna, it: "…il sindaco di Roma è qui!",          sv: "…är Roms borgmästare här!", cl: "…borgmästaren av Rom är här!"}   # Edvard: her ambition, to host the mayor
+      - {id: L020-c2-25, action: {sv: "Arianna har hållit ett lysande säljsnack för borgmästarens kansli, och Hotel Amor har fortfarande sitt glänsande rykte.", en: ""}}   # q2, Edvard: her marketing talk and the hotel's rumour
       - {id: L020-c2-12, action: {sv: "Tystnad. Ottavios ros faller till golvet. Raul tittar upp mot taket, där det droppar.", en: ""}}
       - {id: L020-c2-13, who: ottavio, it: "Il sindaco? Qui?!",                   sv: "Borgmästaren? Här?!", cl: "Borgmästaren? Här?!"}
       - {id: L020-c2-14, who: arianna, it: "Sì! Adesso facciamo tutto.",          sv: "Ja! Nu gör vi allt.", cl: "Ja! Nu vi-gör allt."}   # Edvard: "dobbiamo fare tutto quello che…" (dovere comes later)
@@ -78,8 +79,8 @@ chapters:
       - {id: L020-c2-16, action: {sv: "Då hörs steg i trappan. En gammal dam i pälsboa och solglasögon kommer ner, mycket långsamt.", en: ""}}   # Edvard: mystic or expressive long-term guests
       - {id: L020-c2-17, who: dama,    it: "Buongiorno. Io sto qui… da sempre.", sv: "God morgon. Jag har alltid bott här.", cl: "God-morgon. Jag är-kvar här… sedan alltid."}   # n-da-sempre (Linnea, devil's advocate, teacher)   # stare = stay, live (n-fare-wide)
       - {id: L020-c2-18, who: arianna, it: "Raul… abbiamo ospiti?!",              sv: "Raul… har vi gäster?!", cl: "Raul… vi-har gäster?!"}   # Edvard: "È possibile che ci sono ospiti"
-      - {id: L020-c2-19, who: raul,    it: "Non preoccuparti! Stanno tutti bene.", sv: "Oroa dig inte! Alla mår bra.", cl: "Inte oroa-dig! De-mår alla bra."}   # the running line again; stanno (SLA)
-      - {id: L020-c2-24, who: arianna, it: "Tutti?!",                             sv: "Alla?!", cl: "Alla?!"}   # a sharper hook: more guests than one (story editor)
+      - {id: L020-c2-19, who: raul,    it: "Non preoccuparti! Gli ospiti stanno tutti bene.", sv: "Oroa dig inte! Alla gäster mår bra.", cl: "Inte oroa-dig! Gästerna de-mår alla bra."}   # Edvard, step 5   # the running line again; stanno (SLA)
+      - {id: L020-c2-24, who: arianna, it: "Tutti?! Quanti sono?!",                sv: "Alla?! Hur många är de?!", cl: "Alla?! Hur-många de-är?!"}   # Edvard, step 5: "Quanti ne sono!?" (ne needs ci: "Quanti ce ne sono?", L083)   # a sharper hook: more guests than one (story editor)
     shows_notes: [n-camera, n-da-sempre]
 
 exercises:

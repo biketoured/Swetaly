@@ -34,7 +34,7 @@ Open items only. Format: `- [ ] (date added) task — context`. When done, delet
 - [ ] (2026-12-10) Verb grid `then:` follow-up sentence: not shown by the app yet (the build warns).
 - [ ] (2026-12-08) Place: the numbers 0 and 9–20 (L011 teaches 1–8, one card each); "listen and pick the price" later; *mi piace / ti piace?* (the system comes in L033); a typed article gap on a feminine *-e* noun when one is taught (*la notte*).
 - [ ] (2026-12-10) When the first E lesson is written: does it count toward the 7-lesson reuse window? (Claude: no, core only.) Ask Edvard.
-- [ ] (2026-12-20) L020 "Hotel Amor" (first hotel lesson; work file content/drafts/L020.md): step 4, q1 (deadlines vs the next hotel slot) and q2 (why the mayor) wait for Edvard. E019 (filler) is skipped for now: core first.
+- [ ] (2026-12-20) L020 "Hotel Amor" (first hotel lesson; work file content/drafts/L020.md): step 6, waiting for Edvard’s feedback or “done”. The next hotel lesson must pick up L020’s countdown: new guests in two weeks, the mayor in a month (Edvard, q1: no story schedule yet). E019 (filler) is skipped for now: core first.
 - [ ] (2026-12-16) Story ideas from the L017/L018 reviews, not used yet: "Beee!" (Luca's headphones come unplugged), Felix more Swedish than the Swede, football, a di/a/in item.
 - [ ] (2026-12-06) Open story questions: when Roger's arc starts; how the six stories share slots after L017; which lesson ends Axel's thread; the world files' `open:` lists (Roger's age/job/village, Jacob's US home and relatives, the zio's name).
 - [ ] (2026-12-06) Later reading texts and ideas: a wine label or menu as a reading text; *non fare complimenti*; *che cosa* as "vilken sak".

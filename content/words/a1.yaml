@@ -217,7 +217,7 @@ words:
 
   # ---- small words (pos tells the validator they are grammar words) ----
   - {id: w-un,        it: "un, una, uno, un'", pos: article, forms: ["un", "una", "uno", "un'"], sv: "obestämd artikel: *un caffè* = en kaffe, *una grappa* = en grappa", en: "", prompt: false}   # one item, four forms (L008); known on Edvard's word (checker-config knownGrammarWords)
-  - {id: w-il,        it: "il, la, l'",  pos: article, forms: ["il", "la", "l'", "lo", "i", "le"], sv: "bestämd artikel: *il vino* = vinet, *la pasta* = pastan, *l'acqua* = vattnet, *lo zio* = farbrodern, *i panini* = frallorna, *le pecore* = fåren", en: "", prompt: false}   # one item (L006: il, la, l'; lo added in L008 with Edvard's note n-lo-uno), as ho/hai/ha; plural i added in L011 without a grammar point (Edvard, 2026-12-08: "Plural is not a hard grammar, let it slide"); g-def-article-pl teaches it later
+  - {id: w-il,        it: "il, la, l'",  pos: article, forms: ["il", "la", "l'", "lo", "i", "le", "gli"], sv: "bestämd artikel: *il vino* = vinet, *la pasta* = pastan, *l'acqua* = vattnet, *lo zio* = farbrodern, *i panini* = frallorna, *le pecore* = fåren", en: "", prompt: false}   # one item (L006: il, la, l'; lo added in L008 with Edvard's note n-lo-uno), as ho/hai/ha; plural i added in L011 without a grammar point (Edvard, 2026-12-08: "Plural is not a hard grammar, let it slide"); g-def-article-pl teaches it later
   - {id: w-cosa,      it: "cosa",      pos: pronoun, forms: ["cosa"],      sv: "vad (*cosa studi*? = vad pluggar du?); *la cosa* = saken", en: "", prompt: "vad (ett ord); sak"}
   - {id: w-prendere,  it: "prendere",  pos: verb,    forms: ["prende"],    sv: "att ta; beställa (på bar)", en: ""}
   - {id: w-ecco,      it: "ecco!",     pos: phrase,  forms: ["ecco"],      sv: "här är, varsågod (*ecco il coltello*! = här är kniven!)", en: ""}
@@ -982,9 +982,9 @@ words:
   - id: w-fare
     it: "fare"
     pos: verb
-    forms: ["fare", "faccio", "fai", "fa", "facciamo", "fate", "fanno"]
+    forms: ["fare", "faccio", "fai", "fa", "facciamo", "fate", "fanno", "facendo"]
     tables: {presente: ["faccio", "fai", "fa", "facciamo", "fate", "fanno"]}
-    sv: "att göra (*fare il bagno* = bada; *tre più quattro fa sette* = tre plus fyra blir sju)"
+    sv: "att göra (*fare il bagno* = bada; *tre più quattro fa sette* = tre plus fyra blir sju; *cosa stai facendo?* = vad håller du på med?)"
     en: ""
     notes:
       - id: n-fare-wide
@@ -1030,4 +1030,6 @@ words:
   - {id: w-hotel,        it: "l'hotel",        pos: noun, gender: m, forms: ["hotel"], sv: "hotellet (också *l'albergo*)", en: ""}   # known word in L020 (cognate)
   - {id: w-facciata,     it: "la facciata",    pos: noun, gender: f, forms: ["facciata"], sv: "fasaden", en: ""}   # known word in L020 (cognate)
   - {id: w-arrivare,     it: "arrivare",       pos: verb,   forms: ["arrivare", "arrivo"], sv: "att komma fram, anlända (*arrivo subito* = jag är där strax)", en: ""}   # known word in L020 (≈ arrivera, English arrive)
+  - {id: w-beh,          it: "beh",            pos: interj, forms: ["beh"], sv: "tja, nåja, så (när man tvekar)", en: ""}   # new in L020 (Edvard's line)
+  - {id: w-quanto,       it: "quanto",         pos: adj,    forms: ["quanto", "quanta", "quanti", "quante"], sv: "hur mycket; hur många (*quanti sono?* = hur många är de?)", en: ""}   # new in L020 (Edvard's line)
   - {id: w-sindaco,      it: "il sindaco",     pos: noun, gender: m, forms: ["sindaco"], sv: "borgmästaren; uttal SÌN-da-co", en: ""}   # side word in L020 (Edvard)
