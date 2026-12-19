@@ -22,6 +22,7 @@ import { TapScope, type Tapped } from './TapBar';
 import { useTap } from './tapContext';
 import { say, stopSpeech } from './speech';
 import { scrollTop } from './designMode';
+import { Check, Cross } from './marks';
 
 type Step =
   | { k: 'scene'; seg: number }
@@ -39,6 +40,27 @@ type Step =
   | { k: 'end'; seg: number };
 
 const SUPPORTED = new Set(['choice', 'gap', 'translate', 'dictation', 'speak', 'verb-grid']);
+
+/** The task steps, shown as paper sheets on a pile ("lägg ett blad", Edvard: picked 2026-12-19, built 2026-12-20):
+ *  a new sheet is laid on top, the old one sinks into the pile. Only between tasks, never on the reading steps. */
+const SHEET_STEPS = new Set<Step['k']>(['ex', 'review', 'drill', 'vocab']);
+
+/** The sheet being left sinks into the pile: a copy of it, fixed where it was on screen, behind the page's content,
+ *  fades and settles while the next sheet is laid on top. Nothing happens without the Web Animations API (tests, very
+ *  old browsers) or with "reduce motion". */
+function layAside(): void {
+  const old = document.querySelector<HTMLElement>('.pile > .sheet');
+  if (!old || typeof old.animate !== 'function' || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+  const r = old.getBoundingClientRect();
+  const ghost = old.cloneNode(true) as HTMLElement;
+  old.querySelectorAll('input').forEach((el, i) => { const c = ghost.querySelectorAll('input')[i]; if (c) c.value = el.value; });
+  ghost.classList.add('ghost'); ghost.setAttribute('aria-hidden', 'true'); ghost.inert = true;
+  Object.assign(ghost.style, { position: 'fixed', left: `${r.left}px`, top: `${r.top}px`, width: `${r.width}px`, height: `${r.height}px`, margin: '0' });
+  document.body.append(ghost);
+  const done = () => ghost.remove();
+  ghost.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'rotate(1.2deg) translate(3px, 4px)' }],
+    { duration: 420, easing: 'ease-in', fill: 'forwards' }).finished.then(done, done);
+}
 
 export function buildSteps(L: Lesson, reviews: ReviewItem[], drills: Drill[] = []): Step[] {
   const steps: Step[] = [];
@@ -104,7 +126,7 @@ export function LessonRunner({ lesson: L, onLeave, onRetry, startAt }: { lesson:
   const focus = useMemo(() => new Set([...L.newWords, ...L.hiddenWords]), [L]);
 
   const step = steps[pos];
-  const next = () => { stopSpeech(); tapApi?.close(); setPos(p => Math.min(p + 1, steps.length - 1)); setViewKey(k => k + 1); scrollTop(); };
+  const next = () => { if (SHEET_STEPS.has(step.k)) layAside(); stopSpeech(); tapApi?.close(); setPos(p => Math.min(p + 1, steps.length - 1)); setViewKey(k => k + 1); scrollTop(); };
   // A wrong exercise comes back at the end of its part. A word card answered "Igen" comes back after the next three
   // cards (the three-card rule, Edvard, 2026-12-12), or at the end of the part if fewer are left.
   const requeue = (s: Step & { attempt: number }, card = false) => {
@@ -253,7 +275,7 @@ export function LessonRunner({ lesson: L, onLeave, onRetry, startAt }: { lesson:
     <main>
       <TapScope lessonId={L.id}>
         {top}
-        {body}
+        {SHEET_STEPS.has(step.k) ? <div className="pile"><div key={viewKey} className="sheet">{body}</div></div> : body}
       </TapScope>
     </main>
   );
@@ -410,7 +432,7 @@ function ExerciseView({ e, attempt, knownForms, onAnswer, onOverride, onUndo, on
   const label = (a: Answered) => a.grade === 'dont-know' ? t('ex.hereIsAnswer') : (LABELS[a.result as Result] ?? (a.grade === 'ok' ? LABELS.exact : LABELS.wrong));
   const fb = answered && (
     <Feedback grade={answered.grade} result={answered.result} label={label(answered)} overridden={overridden}
-      answer={answered.grade === 'ok' && answered.result === 'exact' && e.type !== 'gap' ? null : e.correct}
+      answer={answered.grade === 'ok' && answered.result === 'exact' && e.type !== 'gap' ? null : e.correct} given={answered.given}
       feedback={answered.feedback}
       onOverride={async () => { setOverridden(true); await onOverride(answered.evs); }}
       onUndo={() => void onUndo(answered.evs)}
@@ -437,7 +459,7 @@ function ExerciseView({ e, attempt, knownForms, onAnswer, onOverride, onUndo, on
             <button type="button" key={o.i} lang="it" disabled={!!answered} className={`opt${isRight ? ' right' : ''}${isWrong ? ' chosen-wrong' : ''}`}
               aria-label={isRight ? `${o.it} – ${t('ex.rightAnswer')}` : isWrong ? `${o.it} – ${t('ex.yourWrong')}` : undefined}
               onClick={() => { setChosen(o.i); void answer(o.correct ? 'ok' : 'wrong', o.correct ? 'exact' : 'wrong', o.it, o.feedback, [...o.notes, ...e.notes]); }}>
-              {isRight && <span className="mark" aria-hidden="true">✓ </span>}{isWrong && <span className="mark" aria-hidden="true">✗ </span>}{o.it}
+              {isRight && <Check />}{isWrong && <Cross />}{o.it}
             </button>
           );
         })}

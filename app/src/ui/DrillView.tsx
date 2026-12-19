@@ -9,6 +9,7 @@ import { verbHints } from '../engine/hint';
 import { useApp } from './AppContext';
 import { Feedback, TypedAnswer, type FbGrade } from './answering';
 import { GrammarView } from './parts';
+import { Check, Cross } from './marks';
 
 export function DrillView({ drill: d, where, lessonId, practice = false, onNext, onUndone }: {
   drill: Drill; where: 'dojo' | 'review'; lessonId?: string; practice?: boolean;
@@ -18,7 +19,7 @@ export function DrillView({ drill: d, where, lessonId, practice = false, onNext,
 }) {
   const { t } = useTranslation();
   const { content, log } = useApp();
-  const [res, setRes] = useState<{ grade: FbGrade; result: string; evs: AppEvent[] } | null>(null);
+  const [res, setRes] = useState<{ grade: FbGrade; result: string; evs: AppEvent[]; given?: string } | null>(null);
   const [chosen, setChosen] = useState<string | null>(null);
   const [overridden, setOverridden] = useState(false);
   const busy = useRef(false);
@@ -30,7 +31,7 @@ export function DrillView({ drill: d, where, lessonId, practice = false, onNext,
   const answer = async (grade: FbGrade, result: string, given?: string, hint = 0) => {
     if (busy.current) return; busy.current = true;
     const evs = await log([{ type: 'grammar', pointId: d.point, drillId: d.id, grade, where, lessonId, practice, result, given, hint: hint || undefined }]);
-    setRes({ grade, result, evs });
+    setRes({ grade, result, evs, given });
   };
   const typed = (text: string, hint: number): boolean => {
     // "io parlo" is as right as "parlo"
@@ -58,7 +59,7 @@ export function DrillView({ drill: d, where, lessonId, practice = false, onNext,
               <button type="button" key={o} lang="it" disabled={!!res} className={`opt${isRight ? ' right' : ''}${isWrong ? ' chosen-wrong' : ''}`}
                 aria-label={isRight ? `${o} – ${t('ex.rightAnswer')}` : isWrong ? `${o} – ${t('ex.yourWrong')}` : undefined}
                 onClick={() => { setChosen(o); const ok = norm(o) === norm(d.answer); void answer(ok ? 'ok' : 'wrong', ok ? 'exact' : 'wrong', o); }}>
-                {isRight && <span className="mark" aria-hidden="true">✓ </span>}{isWrong && <span className="mark" aria-hidden="true">✗ </span>}{o}
+                {isRight && <Check />}{isWrong && <Cross />}{o}
               </button>
             );
           })}
@@ -68,7 +69,7 @@ export function DrillView({ drill: d, where, lessonId, practice = false, onNext,
         <TypedAnswer disabled={!!res} emptyMessage={LABELS.empty} hints={verbHints(d.answer, w?.it ?? '', d.tense, d.person)} onSubmit={typed} onDontKnow={text => void answer('dont-know', 'dont-know', text)} />
       )}
       {res && (
-        <Feedback grade={res.grade} result={res.result} overridden={overridden} answer={d.full}
+        <Feedback grade={res.grade} result={res.result} overridden={overridden} answer={d.full} given={res.given}
           label={res.grade === 'dont-know' ? t('ex.hereIsAnswer') : LABELS[res.result as Result] ?? ''}
           feedback={res.grade === 'wrong' ? t('grammarDojo.missed') : undefined}
           onOverride={async () => { setOverridden(true); await log(res.evs.map(e => ({ type: 'override' as const, target: e.id }))); }}

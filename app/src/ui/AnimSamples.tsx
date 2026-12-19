@@ -1,40 +1,12 @@
 // Animation samples on the design page (Edvard, 2026-12-17): two picture-free styles to choose from before anything
-// goes into the app. (1) Hand-drawn marks on the four answer tiers: a pen-stroke check or cross, an ink underline, a
+// went into the app (both are built in since 2026-12-20: marks.tsx, and the sheets in LessonRunner). (1) Hand-drawn marks on the four answer tiers: a pen-stroke check or cross, an ink underline, a
 // circle around the letters that matter. (2) Paper-like motion between task cards: a new sheet laid on the pile, or a
-// page turned. Nothing here is used by the app itself yet; the CSS is under "Animation samples" in style.css.
+// page turned. Kept to compare with "Som nu"; the CSS is under "Hand-drawn marks" and "Animation samples" in style.css.
 // "Lugn version" shows what someone with the phone's reduce-motion setting would get (on by default when it is set).
-import { useState, type ReactNode } from 'react';
+import { useState } from 'react';
+import { Check, Circled, Cross, Under } from './marks';
 
 const calmByDefault = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches === true;
-
-/** Hand-drawn strokes: each path has pathLength 1, so one CSS animation draws any of them from start to end. */
-function Check({ late }: { late?: boolean }) {
-  return <svg className={`hd hd-mark${late ? ' d1' : ''}`} viewBox="0 0 40 32" aria-hidden="true"><path pathLength={1} d="M5 17 C8 19 11 22 14 27 C19 17 26 9 36 4" /></svg>;
-}
-function Cross() {
-  return (
-    <svg className="hd hd-mark" viewBox="0 0 40 32" aria-hidden="true">
-      <path pathLength={1} d="M9 6 C15 12 22 20 30 27" />
-      <path className="d1" pathLength={1} d="M31 5 C24 12 16 20 10 27" />
-    </svg>
-  );
-}
-function Under({ children, delay = 'd1' }: { children: ReactNode; delay?: string }) {
-  return (
-    <span className="hd-under">{children}
-      <svg className="hd" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path className={delay} pathLength={1} d="M2 6 C25 3 55 8 98 4" /></svg>
-    </span>
-  );
-}
-function Circled({ children }: { children: ReactNode }) {
-  return (
-    <span className="hd-circle">{children}
-      <svg className="hd" viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true">
-        <path className="d1 slow" pathLength={1} d="M62 7 C30 2 4 14 6 32 C8 52 50 60 82 48 C102 38 98 12 70 6 C58 4 46 6 38 10" />
-      </svg>
-    </span>
-  );
-}
 
 function Calm({ calm, setCalm }: { calm: boolean; setCalm: (c: boolean) => void }) {
   return <label className="anim-calmtoggle"><input type="checkbox" checked={calm} onChange={e => setCalm(e.target.checked)} /> Lugn version (som med "minska rörelse")</label>;

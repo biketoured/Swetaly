@@ -145,7 +145,7 @@ canvas.painting { display: block; width: 100%; height: 100%; -webkit-mask-image:
 .top { position: sticky; top: 0; background: var(--bg); padding: 0.5rem 0 0.4rem; z-index: 5; display: flex; align-items: center; gap: 0.5rem; }
 .top .title { flex: 1; font-size: 0.95rem; color: var(--muted); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .bar { height: 6px; background: var(--stone); border-radius: 3px; overflow: hidden; margin-bottom: 0.5rem; }
-.bar > div { height: 100%; background: var(--main); }
+.bar > div { height: 100%; background: var(--main); transition: width 0.35s cubic-bezier(.3,.7,.3,1); }   /* glides (Edvard, 2026-12-20) */
 
 /* buttons: touch targets ≥ 44 px (§9) */
 /* buttons: a 1.5 px border, softer than the old 2 px (Edvard, 2026-12-17) */
@@ -155,6 +155,12 @@ button.solid { background: var(--main); color: var(--on-main); }
 button.small { min-height: 44px; min-width: 44px; padding: 0.25rem 0.6rem; font-size: 1rem; }
 button.link { border: none; background: none; color: var(--main); text-decoration: underline; min-height: 44px; padding: 0.25rem 0.5rem; }
 button:disabled { opacity: .55; cursor: default; }
+/* small polish (Edvard, 2026-12-20; "Små detaljer" in tools/anim-mockup): a button gives a little when pressed, and
+   Android's grey tap flash is gone (the press shows the tap instead) */
+html { -webkit-tap-highlight-color: transparent; }
+button { transition: transform 0.08s ease-out, filter 0.08s; }
+button:active:not(:disabled) { transform: scale(0.97); filter: brightness(0.94); }
+@media (prefers-reduced-motion: reduce) { button:active:not(:disabled) { transform: none; } .bar > div { transition: none; } }
 .row { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.75rem; }
 .row > button { flex: 1; }
 .icon { width: 22px; height: 22px; vertical-align: middle; }
@@ -373,38 +379,68 @@ h2.center { text-align: center; }
 .rate button.r2:active { background: var(--almost-bg); }
 .rate button.r3:active { background: var(--ok-bg); }
 .rate button.r4:active { background: var(--sky-pale); }
-/* a completely right answer (the exact tier) sends out a ring in the correct colour */
-@keyframes fb-burst {
-  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--ok) 60%, transparent); transform: scale(0.98); }
-  35% { transform: scale(1.015); }
-  100% { box-shadow: 0 0 0 22px color-mix(in srgb, var(--ok) 0%, transparent); transform: scale(1); }
-}
-.fb.ok.exact { animation: fb-burst 0.75s ease-out 1; }
-/* a wrong answer gives the box a short shake (Edvard, 2026-12-14): small and quick, once */
-@keyframes fb-shake { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-5px); } 40% { transform: translateX(4px); } 60% { transform: translateX(-3px); } 80% { transform: translateX(2px); } }
-.fb.wrong { animation: fb-shake 0.35s ease-in-out 1; }
-@media (prefers-reduced-motion: reduce) { .fb.ok.exact, .fb.wrong { animation: none; } }
-
-/* ---- Animation samples (design page only, Edvard 2026-12-17; AnimSamples.tsx): not used by the app yet ---- */
-/* hand-drawn strokes: pathLength 1 on every path, so the dash offset draws any stroke from start to end */
+/* ---- Hand-drawn marks (Edvard: picked 2026-12-19, built 2026-12-20; marks.tsx). They replace the ring (exact) and the
+   shake (wrong): a pen-stroke check or cross, an ink underline, a circle round the letters that matter, drawn once.
+   Every path has pathLength 1, so the dash offset draws any stroke from start to end. ---- */
 .hd { overflow: visible; }
 .hd path { fill: none; stroke: currentColor; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round;
   stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; animation: hd-draw 0.42s cubic-bezier(.45,.05,.3,1) both; }
 .hd path.d1 { animation-delay: 0.3s; } .hd path.d2 { animation-delay: 0.45s; } .hd path.slow { animation-duration: 0.6s; }
 .hd-mark.d1 path { animation-delay: 0.3s; }
 @keyframes hd-draw { 0% { stroke-dashoffset: 1; opacity: 0; } 1% { opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 1; } }
-.hd-mark { width: 1.35em; height: 1.08em; vertical-align: -0.18em; margin-right: 0.15em; }
+.hd-mark { width: 1.35em; height: 1.08em; vertical-align: -0.18em; margin-right: 0.15em; flex: none; }
+.hd-check { color: var(--ok); } .hd-cross { color: var(--wrong); }
 .hd-under { position: relative; display: inline-block; }
 .hd-under svg { position: absolute; left: -2%; bottom: -0.32em; width: 104%; height: 0.42em; }
 .hd-under path { stroke-width: 2.6; }
 .hd-circle { position: relative; display: inline-block; }
 .hd-circle svg { position: absolute; left: -0.42em; top: -0.22em; width: calc(100% + 0.84em); height: calc(100% + 0.44em); }
 .hd-circle path { stroke-width: 2.4; }
-.fb.ok .hd { color: var(--ok); } .fb.ok.slip .hd-circle .hd { color: var(--slip); }
-.fb.almost .hd { color: var(--almost); } .fb.wrong .hd { color: var(--wrong); }
-/* the box itself settles like a slip of paper, instead of the ring or the shake */
-.fb.hd-box { animation: hd-box 0.25s ease-out both; }
+.fb.ok .hd-under, .fb.ok .hd-circle { color: var(--ok); } .fb.ok.slip .hd-circle { color: var(--slip); }
+.fb.almost .hd-under, .fb.almost .hd-circle { color: var(--almost); } .fb.wrong .hd-under, .fb.wrong .hd-circle { color: var(--wrong); }
+/* the feedback box settles like a slip of paper */
+.fb { animation: hd-box 0.25s ease-out both; }
 @keyframes hd-box { from { opacity: 0.4; transform: translateY(5px); } to { opacity: 1; transform: none; } }
+@keyframes hd-fade { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .hd path { stroke-dashoffset: 0; animation-name: hd-fade; }
+  .fb { animation-name: hd-fade; }
+}
+
+/* ---- The lesson as a book (Edvard: v2 approved 2026-12-19, built 2026-12-20; book.ts): a cloth-bound cover in the main
+   colour with a double gold rule, the lesson's number, its picture in mosaic in a thin gold frame and its title.
+   The motion itself is in book.ts (Web Animations), the look here. ---- */
+.book-cover { position: fixed; z-index: 60; box-sizing: border-box; border-radius: 4px 12px 12px 4px; background: var(--main); color: var(--on-main);
+  overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.9rem; text-align: center;
+  touch-action: pan-y; user-select: none; -webkit-user-select: none; transform-origin: left center; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  box-shadow: inset 10px 0 14px -8px rgba(0,0,0,.45), 0 10px 30px rgba(0,0,0,.25); cursor: grab; }
+.book-cover[hidden] { display: none; }
+.book-cover:focus { outline: none; } .book-cover:focus-visible { outline: 3px solid var(--accent); outline-offset: -8px; }
+.book-cover::before { content: ''; position: absolute; inset: 14px 14px 14px 22px; border: 1.5px solid color-mix(in srgb, var(--accent) 85%, transparent); border-radius: 6px; pointer-events: none; }
+.book-cover::after { content: ''; position: absolute; inset: 20px 20px 20px 28px; border: 0.75px solid color-mix(in srgb, var(--accent) 70%, transparent); border-radius: 4px; pointer-events: none; }
+.book-cover .num { font-variant: small-caps; letter-spacing: 0.15em; font-size: 1rem; }
+.book-cover .ttl { font-size: 2.1rem; font-weight: 700; padding: 0 2.2rem; line-height: 1.1; text-wrap: balance; }
+.book-cover canvas.coverpic { width: min(56%, 210px); aspect-ratio: 1; display: block; border-radius: 2px;
+  box-shadow: 0 0 0 4px var(--main), 0 0 0 5px color-mix(in srgb, var(--accent) 85%, transparent), 0 3px 8px 5px rgba(0,0,0,.25); }
+.book-cover .hint { position: absolute; bottom: calc(48px + env(safe-area-inset-bottom)); left: 0; right: 0; font-size: 0.95rem; opacity: 0.85; }
+.book-cover .cback { position: absolute; top: calc(26px + env(safe-area-inset-top)); left: 34px; z-index: 1; color: var(--on-main); }
+
+/* ---- Task cards as paper ("lägg ett blad", Edvard: picked 2026-12-19, built 2026-12-20; LessonRunner.tsx): each task
+   is a sheet on a small pile; the next one is laid on top, the one left sinks under it (a copy, .ghost) ---- */
+.pile { position: relative; margin-top: 0.4rem; }
+.pile::before { content: ''; position: absolute; inset: 0; background: var(--paper); border: 1px solid var(--stone); border-radius: var(--radius);
+  transform: rotate(0.8deg) translate(3px, 4px); }
+.sheet { position: relative; background: var(--paper); border: 1px solid var(--stone); border-radius: var(--radius); padding: 0.1rem 0.9rem 0.9rem;
+  box-shadow: 0 1px 3px rgba(0,0,0,.12); animation: task-lay 0.42s cubic-bezier(.2,.7,.3,1) both; }
+@keyframes task-lay { 0% { opacity: 0; transform: translate(8px, -22px) rotate(-1.5deg); box-shadow: 0 16px 24px rgba(0,0,0,.2); }
+  30% { opacity: 1; } 100% { transform: none; box-shadow: 0 1px 3px rgba(0,0,0,.12); } }
+.sheet.ghost { z-index: -1; pointer-events: none; overflow: hidden; }
+.sheet.ghost, .sheet.ghost * { animation: none !important; }
+.sheet.ghost .hd path { stroke-dashoffset: 0; opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .sheet { animation-name: hd-fade; animation-duration: 0.2s; } }
+
+/* ---- Animation samples (design page only, Edvard 2026-12-17; AnimSamples.tsx); the marks above and the task sheets
+   below are the app's own ---- */
 /* paper: a pile of task cards; the card you leave and the one you get */
 .anim-turns { border: 1px solid var(--stone); border-radius: var(--radius); margin: 0.5rem 0; }
 .anim-turns label { display: block; min-height: 44px; }
@@ -425,9 +461,8 @@ h2.center { text-align: center; }
 @keyframes sheet-shade { from { filter: brightness(0.92); } to { filter: none; } }
 /* the calm version (reduce motion): strokes and cards only fade in, nothing moves */
 .anim-calm .hd path { stroke-dashoffset: 0; animation-name: hd-fade; }
-.anim-calm .fb.hd-box, .anim-calm .anim-sheet.in, .anim-calm .anim-sheet.out { animation-name: hd-fade; }
+.anim-calm .fb, .anim-calm .anim-sheet.in, .anim-calm .anim-sheet.out { animation-name: hd-fade; }
 .anim-calm .anim-sheet.out { animation-direction: reverse; }
-@keyframes hd-fade { from { opacity: 0; } to { opacity: 1; } }
 
 /* ---- Screen changes (Edvard, 2026-12-17): a soft slide of 0.25 s (App.tsx changeScreen; view transitions).
    Forward: the old screen drifts a little left and fades, the new one comes in from the right; back: mirrored. ---- */

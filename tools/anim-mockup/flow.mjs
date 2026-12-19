@@ -3,7 +3,8 @@
 //   3. Bok: the next-lesson card grows into a closed book (the lesson's picture in mosaic on the cover, a double rule
 //      round the edges); a swipe to the left (or a tap) opens it onto the lesson; at the end the book closes and the
 //      main page's picture paints itself in, dot by dot (or tile by tile). Half the speed of the first try.
-//   4. Byte av skärm: three ways to go from one screen to another: as now (a cut), a soft slide, a dot curtain.
+//   4. Byte av skärm: two ways to go from one screen to another: as now (a cut), a soft slide (the dot curtain was
+//      scrapped by Edvard, 2026-12-20).
 //   5. Små detaljer: before/after for small polish: button press, a progress bar that glides, no grey tap flash.
 // The painting code is a copy of app/src/ui/painting.ts (dots and mosaic), drawn in batches so it can be watched.
 
@@ -55,12 +56,6 @@ export const css = `
 .polish button:active { transform: scale(0.97); filter: brightness(0.94); }
 .polish .bar > div { transition: width .35s cubic-bezier(.3,.7,.3,1); }
 .anim-calm.polish button:active { transform: none; }
-@property --dot { syntax: '<length>'; inherits: false; initial-value: 0px; }
-.curtain { position: absolute; inset: 0; z-index: 15; pointer-events: none; --dot: 0px;
-  background: radial-gradient(circle, var(--main) var(--dot), transparent calc(var(--dot) + 0.6px)) 0 0 / 22px 22px; }
-.curtain.cover-on { animation: dot-on .24s ease-in both; } .curtain.cover-off { animation: dot-on .26s ease-out reverse both; }
-@keyframes dot-on { from { --dot: 0px; } to { --dot: 16.5px; } }
-.anim-calm .curtain { display: none; }
 `;
 
 export const html = `
@@ -88,11 +83,10 @@ export const html = `
   <div class="phone flow" id="swap">
     <div class="scr scrA"><main>
       <h2>Byte av skärm</h2>
-      <p class="muted">I dag byts skärmen på ett ögonblick, utan övergång. Prova tre sätt mellan två skärmar.</p>
+      <p class="muted">I dag byts skärmen på ett ögonblick, utan övergång. Prova två sätt mellan två skärmar.</p>
       <fieldset class="anim-turns"><legend>Övergång</legend>
         <label><input type="radio" name="swap" value="cut"> Som nu <span class="muted">(direkt)</span></label>
         <label><input type="radio" name="swap" value="slide" checked> Mjuk glidning <span class="muted">(0,25 s)</span></label>
-        <label><input type="radio" name="swap" value="dots"> Prickridå <span class="muted">(0,5 s, prickarna från bilderna)</span></label>
       </fieldset>
       <button type="button" class="primary" data-go="B">Till Ordlista →</button>
     </main></div>
@@ -101,7 +95,6 @@ export const html = `
       <h1>Ordlista</h1>
       <div class="card"><b><i>ciao</i></b> · hej; hej då</div><div class="card"><b><i>essere</i></b> · att vara</div><div class="card"><b><i>la fame</i></b> · hungern</div>
     </main></div>
-    <div class="curtain" hidden></div>
     <div class="ctl"><label><input type="checkbox" class="calm"> Lugn version</label></div>
   </div>
   <div class="phone flow polish" id="small">
@@ -252,15 +245,10 @@ document.querySelector('#paintstyle').onchange = bookPaint;
 setTimeout(bookPaint, 50);
 
 // ---- 4. screen changes ----
-const swap = document.querySelector('#swap'), curtain = swap.querySelector('.curtain');
+const swap = document.querySelector('#swap');
 swap.querySelectorAll('[data-go]').forEach(b => b.onclick = async () => {
   const to = swap.querySelector('.scr' + b.dataset.go), from = swap.querySelector('.scr:not([hidden])');
   const how = swap.querySelector('input[name=swap]:checked').value;
-  if (how === 'dots' && !calmIn(swap)) {
-    curtain.hidden = false; curtain.className = 'curtain cover-on'; await wait(250);
-    from.hidden = true; to.hidden = false; curtain.className = 'curtain'; void curtain.offsetWidth; curtain.className = 'curtain cover-off';
-    await wait(270); curtain.hidden = true; return;
-  }
   if (how === 'cut') { from.hidden = true; to.hidden = false; return; }
   from.classList.add('slide-out'); await wait(150);
   from.hidden = true; from.classList.remove('slide-out'); to.hidden = false; to.classList.remove('slide-in'); void to.offsetWidth; to.classList.add('slide-in');

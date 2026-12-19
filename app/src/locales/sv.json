@@ -324,5 +324,10 @@
     "practise": "Öva mer på:",
     "retry": "Gör om",
     "toList": "Till Uttal"
+  },
+  "book": {
+    "open": "Öppna boken",
+    "swipe": "Svep åt vänster för att öppna ←",
+    "lesson": "Lezione {{n}}"
   }
 }

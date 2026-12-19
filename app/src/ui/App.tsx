@@ -26,6 +26,7 @@ import { TapProvider } from './TapBar';
 import { HomeScreenHint } from './HomeScreenHint';
 import { openLessons } from '../engine/queues';
 import { setSpeechRate, stopSpeech } from './speech';
+import { closeBook, openBook, setBookInfo, standInPicture } from './book';
 
 /** How deep a screen sits: going deeper slides the new screen in from the right, going back from the left. */
 export function depth(hash: string): number {
@@ -37,12 +38,14 @@ export function depth(hash: string): number {
 }
 
 /** A screen change slides softly (0.25 s; Edvard, 2026-12-17) where the browser has view transitions (Chrome and
- *  Android since 2023, Safari 18); elsewhere it is a cut, as before. Opening or leaving a lesson stays a cut until the
- *  book animation is built (tools/anim-mockup). The look is in style.css under "Screen changes". */
+ *  Android since 2023, Safari 18); elsewhere it is a cut, as before. The look is in style.css under "Screen changes".
+ *  Opening or leaving a lesson goes through the book instead (book.ts, 2026-12-20). */
 function changeScreen(from: string, to: string, set: () => void): void {
   const doc = document as Document & { startViewTransition?: (f: () => void) => unknown };
   const lesson = (h: string) => h.startsWith('#/lesson/');
-  if (!doc.startViewTransition || lesson(from) || lesson(to)) { set(); return; }
+  if (lesson(to) && !lesson(from)) { void openBook(to.split('/')[2] ?? '', from, set); return; }
+  if (lesson(from) && !lesson(to)) { void closeBook(set); return; }
+  if (!doc.startViewTransition || lesson(from)) { set(); return; }
   document.documentElement.dataset.nav = depth(to) < depth(from) ? 'back' : 'forward';
   doc.startViewTransition(() => flushSync(set));
 }
@@ -79,6 +82,13 @@ export function Screens({ startHash }: { startHash?: string } = {}) {
   const back = (fallback: string) => startHash === undefined && history.length > 1 ? history.back() : go(fallback);
   const [runKey, setRunKey] = useState(0);
   useEffect(() => { setSpeechRate(settings.speechRate); }, [settings.speechRate]);
+  // the book's cover: the lesson's number, title and picture (a stand-in picture until lessons have their own)
+  useEffect(() => setBookInfo(id => {
+    const L = content.lessons.find(l => l.id === id);
+    if (!L || !openLessons(content, state).has(L.id)) return null;
+    const n = Number(/^L(\d+)$/.exec(L.id)?.[1] ?? 0);
+    return { label: n ? t('book.lesson', { n }) : L.id, title: L.theme, picture: standInPicture(n || 1) };
+  }), [content, state, t]);
   // Stop speech on every route change: hash is the trigger, not an input.
   // eslint-disable-next-line react-hooks/exhaustive-deps
   useEffect(() => { stopSpeech(); }, [hash]);

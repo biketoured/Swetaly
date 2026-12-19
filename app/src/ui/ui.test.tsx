@@ -320,7 +320,7 @@ test('a known word comes back in the next lesson as a checked production review'
   expect(screen.getByText(w.sv)).toBeTruthy();
   fireEvent.change(screen.getByLabelText('Ditt svar'), { target: { value: w.it } });
   await click(byName(/^Kontrollera$/)!);
-  expect(screen.getByText(/^✓ Rätt/)).toBeTruthy();
+  expect(screen.getByText(/^Rätt/).closest('.label')?.querySelector('.hd-check')).toBeTruthy();   // the hand-drawn check (2026-12-20)
   const a = (await store.all()).find(e => e.type === 'answer' && e.wordId === wid && e.card === 'produce')!;
   expect(a).toMatchObject({ source: 'auto', where: 'review', rating: 3, practice: false });
   // "Ångra" (Edvard, 2026-12-12): the answer is undone and the same word is asked again
@@ -399,7 +399,8 @@ test('a verb grid blanks 2–3 persons; each typed blank is its own FSRS answer;
   expect(answers.map(e => e.type === 'answer' && [e.wordId, e.card, e.rating])).toEqual(
     inputs.map((_, i) => ['w-capire', 'produce', i < inputs.length - 1 ? 3 : 1]));
   expect(evs.find(e => e.type === 'exercise' && e.exerciseId === 'L003-grid')).toMatchObject({ grade: 'wrong', attempt: 1 });
-  expect(screen.getAllByText('✓').length).toBe(inputs.length - 1);
+  expect(document.querySelectorAll('.vt.grid .hd-check').length).toBe(inputs.length - 1);
+  expect(document.querySelectorAll('.vt.grid .hd-cross').length).toBe(1);
 });
 
 test('feedback has four colour tiers: exact, forgiven slip, almost, wrong', async () => {

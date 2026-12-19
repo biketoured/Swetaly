@@ -32,6 +32,8 @@ function dayNumber(ts: number): number {
 
 /** Painted canvases, so returning to the main page doesn't paint again: key = picture, style, colours and size. */
 const painted = new Map<string, HTMLCanvasElement>();
+/** Forgets the painted pictures, so the next main page paints itself in again (when the book closes after a lesson). */
+export function forgetPainted(): void { painted.clear(); }
 
 function Painting({ id, style, theme }: { id: string; style: PaintStyle; theme: string }) {
   const ref = useRef<HTMLCanvasElement>(null);

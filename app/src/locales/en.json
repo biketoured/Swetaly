@@ -324,5 +324,10 @@
     "practise": "Practise more:",
     "retry": "Try again",
     "toList": "To Pronunciation"
+  },
+  "book": {
+    "open": "Open the book",
+    "swipe": "Swipe left to open ←",
+    "lesson": "Lezione {{n}}"
   }
 }

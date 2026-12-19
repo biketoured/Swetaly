@@ -19,7 +19,7 @@ export function ProduceCard({ wordId, where, lessonId, practice, onNext, onUndon
   const { content, log } = useApp();
   const w = content.words[wordId];
   const knownForms = useMemo(() => new Set(content.forms), [content]);
-  const [res, setRes] = useState<{ grade: FbGrade; result: string; evs: AppEvent[] } | null>(null);
+  const [res, setRes] = useState<{ grade: FbGrade; result: string; evs: AppEvent[]; given?: string } | null>(null);
   const [overridden, setOverridden] = useState(false);
   const submit = async (text: string, dontKnow: boolean, hint = 0) => {
     if (dontKnow) {
@@ -30,7 +30,7 @@ export function ProduceCard({ wordId, where, lessonId, practice, onNext, onUndon
     const r = withHint(checkTyped(text, { it: w.it, accept: w.forms }, knownForms), hint);
     const rating: Rating = r.grade === 'ok' ? 3 : r.grade === 'almost' ? 2 : 1;
     const evs = await log([{ type: 'answer', wordId, card: 'produce', rating, source: 'auto', where, lessonId, practice, result: r.result, given: text, hint: hint || undefined }]);
-    setRes({ grade: r.grade as FbGrade, result: r.result, evs });
+    setRes({ grade: r.grade as FbGrade, result: r.result, evs, given: text });
   };
   return (
     <>
@@ -40,7 +40,7 @@ export function ProduceCard({ wordId, where, lessonId, practice, onNext, onUndon
         onSubmit={(text, hint) => { if (!text.trim()) return false; void submit(text, false, hint); return true; }}
         onDontKnow={text => void submit(text, true)} />
       {res && (
-        <Feedback grade={res.grade} result={res.result} label={res.grade === 'dont-know' ? t('ex.hereIsAnswer') : LABELS[res.result as Result] ?? ''} answer={w.it}
+        <Feedback grade={res.grade} result={res.result} label={res.grade === 'dont-know' ? t('ex.hereIsAnswer') : LABELS[res.result as Result] ?? ''} answer={w.it} given={res.given}
           overridden={overridden}
           onOverride={async () => { setOverridden(true); await log(res.evs.map(e => ({ type: 'override' as const, target: e.id }))); }}
           onUndo={onUndone && (async () => { await log(res.evs.map(e => ({ type: 'undo' as const, target: e.id }))); onUndone(); })}

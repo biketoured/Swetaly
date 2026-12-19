@@ -88,7 +88,7 @@ export function boxBlur(px: Uint8ClampedArray, w: number, h: number, radius: num
   finish(blurSteps(px, w, h, radius, passes));
 }
 
-export interface PaintOptions { style: PaintStyle; bg: string; grout: string; seed?: number; /** CSS size; default: the canvas's own */ width?: number; height?: number }
+export interface PaintOptions { style: PaintStyle; bg: string; grout: string; seed?: number; /** CSS size; default: the canvas's own */ width?: number; height?: number; /** mosaic tile size, px (default 3) */ tile?: number }
 
 /** Paints `img` into `canvas` at once, filling it like CSS object-fit: cover. Returns the number of dabs or tiles (0 = nothing). */
 export function paint(canvas: HTMLCanvasElement, img: HTMLImageElement, o: PaintOptions): number {
@@ -168,7 +168,7 @@ export function* painter(canvas: HTMLCanvasElement, img: HTMLImageElement, o: Pa
   const grid = (from: number, to: number, step: number) => { const at: number[] = []; for (let v = from; v < to; v += step) at.push(v); return at; };
 
   if (o.style === 'mosaic') {
-    const t = 3, rows = grid(0, H + t, t), cols = grid(-t, W + t, t), shift = rows.map(() => (R() - 0.5) * t * 0.5);
+    const t = o.tile ?? 3, rows = grid(0, H + t, t), cols = grid(-t, W + t, t), shift = rows.map(() => (R() - 0.5) * t * 0.5);
     layers.push({ n: rows.length * cols.length, draw: i => {
       const r = Math.floor(i / cols.length), cx = cols[i % cols.length] + shift[r] + t / 2, cy = rows[r] + t / 2;
       const size = t * (0.84 + R() * 0.1), a = (R() - 0.5) * 0.16, cos = Math.cos(a), sin = Math.sin(a);

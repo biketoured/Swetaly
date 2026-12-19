@@ -11,6 +11,7 @@ import { PlayButton, Rich } from './parts';
 import { isSlip } from '../engine/answer';
 import { say } from './speech';
 import { designMode } from './designMode';
+import { Check, Cross, MarkedAnswer } from './marks';
 
 /** Italian word → reveal the meaning → rate yourself (Igen / Svårt / Bra / Lätt), optionally "Kan redan". */
 export function RevealCard({ word, note, onRate, onKnown, attempt = 1 }: {
@@ -57,7 +58,7 @@ export function pickBlanks(rand: () => number = Math.random): number[] {
 
 /**
  * A verb grid: the six persons of one verb in one tense, 2–3 forms blank. Each blank is checked on its own with the
- * usual answer checker (accents, double consonants, typos), and marked ✓ / ✗ beside the row.
+ * usual answer checker (accents, double consonants, typos), and marked with a hand-drawn check or cross beside the row.
  */
 export function GridAnswer({ grid, e, knownForms, disabled, onSubmit, onDontKnow }: {
   grid: Grid; e: { common_errors: { it: string; result: string | null; feedback?: string }[] }; knownForms: Set<string>;
@@ -114,7 +115,7 @@ export function GridAnswer({ grid, e, knownForms, disabled, onSubmit, onDontKnow
                     onKeyDown={ev => { if (ev.key === 'Enter') submit(); }} />
                 : <b>{f}</b>}
               </td>
-              <td aria-live="polite">{res && (res.grade === 'ok' ? '✓' : <>✗ <span lang="it">{f}</span></>)}</td>
+              <td aria-live="polite">{res && (res.grade === 'ok' ? <><Check /><span className="sronly">{t('ex.rightAnswer')}</span></> : <><Cross /><span className="sronly">{t('ex.yourWrong')}</span> <span lang="it">{f}</span></>)}</td>
             </tr>
           );
         })}
@@ -179,18 +180,21 @@ export type FbGrade = 'ok' | 'almost' | 'wrong' | 'dont-know';
 /** Feedback after a checked answer: a text label as well as the colour (never colour alone). */
 // Colours (Edvard, 2026-12-10): dark green = exact; light green = right with a forgiven slip (typo, harmless
 // accent); yellow = "almost" (double consonant, meaning-changing accent; Svårt); red = wrong.
-export function Feedback({ grade, result, label, answer, feedback, children, onNext, onOverride, onUndo, overridden }: {
-  grade: FbGrade; result?: string; label: string; answer?: string | null; feedback?: string; children?: ReactNode;
+// Marks (2026-12-20, marks.tsx): a hand-drawn check (right) or cross (wrong) by the label; the shown answer is
+// underlined, or the letters that differ from `given` are circled (slips and "almost").
+export function Feedback({ grade, result, label, answer, given, feedback, children, onNext, onOverride, onUndo, overridden }: {
+  grade: FbGrade; result?: string; label: string; answer?: string | null; given?: string; feedback?: string; children?: ReactNode;
   onNext: () => void; onOverride?: () => void; onUndo?: () => void; overridden?: boolean;
 }) {
   const { t } = useTranslation();
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => { if (!designMode.on) ref.current?.scrollIntoView?.({ block: 'nearest', behavior: 'smooth' }); }, []);
-  const mark = grade === 'ok' ? '✓ ' : grade === 'wrong' ? '✗ ' : '';
+  const mark = grade === 'ok' ? <Check /> : grade === 'wrong' ? <Cross /> : null;
+  const circle = (grade === 'ok' && isSlip(result)) || grade === 'almost';
   return (
     <div ref={ref} className={`fb ${grade === 'dont-know' ? '' : grade}${grade === 'ok' && isSlip(result) ? ' slip' : ''}${grade === 'ok' && (result === 'exact' || result === 'accepted-variant') ? ' exact' : ''}`} role="status">
       <div className="label">{mark}{label}</div>
-      {answer && <div className="answer"><span lang="it">{answer}</span> <PlayButton text={answer} /></div>}
+      {answer && <div className="answer"><span lang="it"><MarkedAnswer answer={answer} given={given} circle={circle} /></span> <PlayButton text={answer} /></div>}
       {feedback && <p><Rich text={feedback} /></p>}
       {children}
       {onOverride && result !== 'hint' && (grade === 'wrong' || grade === 'almost') && (
