@@ -384,11 +384,11 @@ lessons:
     functions: recycle owed words; no new grammar
   - id: L020
     kind: core
-    arc: students
+    arc: hotel-roma             # Edvard, 2026-12-20: the hotel story starts here (was students)
     core: 14
     new_max: 10
     grammar: [g-fare-stare]
-    theme: The new flatmate
+    theme: "Hotel Amor: Arianna arrives"
     functions: activities; how people are
   - id: L021
     kind: core

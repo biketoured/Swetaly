@@ -1,15 +1,25 @@
 arc: hotel-roma
-status: skeleton
-title: {sv: "Hotellet i Rom"}
+status: started
+title: {sv: "Hotel Amor i Rom"}
 premise:
-  sv: "Ett hotell i Rom."
+  sv: "Hotel Amor, ett gammalt och slitet hotell mitt i Rom, med ett glänsande förflutet som det fortfarande lever på. Arianna, ung och ambitiös, har just tagit över det. Hotellet har sina egenheter: dolda rum, antika dyrbarheter, mystiska eller färgstarka långtidsgäster och en excentrisk receptionist. Saker går ofta som planerat, men på fel sätt."
 decided:
-  - "Premise from Edvard, 2026-12-06"
+  - "Premise from Edvard, 2026-12-06 ('a hotel in Rome')"
+  - "Hotel Amor, Arianna, Raul the janitor, the peculiarities above, a great location (Edvard, L020 brief, 2026-12-20). The arc starts in L020 instead of L027."
+  - "Raul says tu to Arianna (Edvard's lines: per te, non preoccuparti)."
 open:
-  - "Main characters: names, ages, how they speak"
-  - "Who says tu or Lei to whom"
+  - "Who did Arianna inherit the hotel from? (L020 draft says only 'ärvt')"
+  - "Names and quirks of the receptionist (Ottavio in the draft), the cook (Pina) and the old lady on the stairs (Claude's drafts)"
+  - "Which street: the draft says only 'en av Roms vackraste gator'"
   - "Is any character Swedish or a foreigner (a stand-in for the learner)?"
-characters: []
-places: []
+characters:
+  - {id: arianna, name: "Arianna", first: L020, about: {sv: "Ung och ambitiös. Har just ärvt Hotel Amor och vill att Roms borgmästare ska komma inom en månad (Edvard, L020)."}}
+  - {id: raul, name: "Raul", first: L020, about: {sv: "Hotellets vaktmästare. Säger du till Arianna. Allt är alltid lugnt, enligt honom: *Non preoccuparti!* (Edvard, L020; repliken som återkommer: Claude)."}}
+  - {id: ottavio, name: "Ottavio", first: L020, about: {sv: "Receptionisten, excentrisk (Edvard). Frack och en ros i knapphålet; säger *signora* (Claude, L020-utkast)."}}
+  - {id: pina, name: "Pina", first: L020, about: {sv: "Kocken (Claude, L020-utkast). Ingen replik ännu."}}
+  - {id: contessa, name: "Damen i trappan", first: L020, about: {sv: "En gammal dam i pälsboa och solglasögon som har bott på hotellet 'da sempre'. En av de mystiska långtidsgästerna (Edvard); namnet är öppet (Claude, L020-utkast)."}}
+places:
+  - {id: hotel-amor, name: "Hotel Amor", about: {sv: "Mitt i Rom, på en av stadens vackraste gator. Flagnande fasad, foton på filmstjärnor som bott där i lobbyn (Claude, L020-utkast), dolda rum och antikviteter (Edvard)."}}
 address: []
-running_gags: []
+running_gags:
+  - "Raul: Non preoccuparti! (just before or after something goes wrong) (L020)"

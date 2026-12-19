@@ -137,3 +137,12 @@ facts:
     licenseStatus: own-text
     sv: "Inger valde rätt ö. På Sardinien fanns omkring 2020 runt tre miljoner får, ungefär hälften av alla får i Italien. Människorna var 1,6 miljoner. Fåren var alltså nästan dubbelt så många. Därför är Sardinien känt för sin *pecorino*, och för *seadas*."
     en: ""
+
+  - id: d-campidoglio
+    lesson: L020
+    status: draft
+    title: {sv: "Borgmästarens kulle", en: ""}
+    source: "Turismo Roma, 'Palazzo Senatorio' and 'Piazza del Campidoglio' (https://www.turismoroma.it/en/places/palazzo-senatorio): the seat of Rome's mayor and city council; Michelangelo's design for the square, commissioned by Pope Paul III in 1537. Wikipedia 'United States Capitol' and Architect of the Capitol 'Capitol Hill' (https://www.aoc.gov/history/capitol-hill): Jefferson chose the name 'Capitol' after the temple of Jupiter on Rome's Capitoline Hill. Not used: the link between 'Capitol' and the word 'capital' (etymology uncertain). Read via search by Claude, 2026-12-20."
+    licenseStatus: own-text
+    sv: "Roms borgmästare, *il sindaco*, har sitt kontor på Campidoglio, en av stadens sju kullar. Där stod i antiken romarnas viktigaste tempel, till Jupiter. Torget på kullen ritade Michelangelo på 1500-talet. Och när USA byggde sin kongress lånade Thomas Jefferson namnet: Capitolium, efter kullen i Rom. Arianna siktar alltså högt."
+    en: ""

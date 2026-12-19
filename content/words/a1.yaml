@@ -256,7 +256,7 @@ words:
         en: ""
   - {id: w-bene,      it: "bene",      pos: adverb,  forms: ["bene"],      sv: "bra",                     en: ""}
   - {id: w-male,      it: "male",      pos: adverb,  forms: ["male"],      sv: "dåligt",                  en: ""}
-  - {id: w-benvenuto, it: "benvenuto", pos: adj,     forms: ["benvenuto"], sv: "välkommen",               en: ""}
+  - {id: w-benvenuto, it: "benvenuto", pos: adj,     forms: ["benvenuto", "benvenuta", "benvenuti"], sv: "välkommen (*benvenuta* till en kvinna)", en: ""}
   - {id: w-ah,        it: "ah",        pos: interj,  forms: ["ah"],        sv: "jaha, ah",                en: "", prompt: false}
   - {id: w-eh,        it: "eh",        pos: interj,  forms: ["eh"],        sv: "eh (tvekan)",             en: "", prompt: false}
 
@@ -977,3 +977,51 @@ words:
   - {id: w-perfetto,     it: "perfetto",       pos: adj,    forms: ["perfetto", "perfetta"], sv: "perfekt", en: ""}   # cognate
   - {id: w-concorso,     it: "il concorso",    pos: noun, gender: m, forms: ["concorso"], sv: "tävlingen (*un concorso di pecore* = en fåravelstävling)", en: ""}   # side word (Edvard)
   - {id: w-seadas,       it: "le seadas",      pos: noun, gender: f, forms: ["seadas"], sv: "seadas: sardiska friterade bakverk med färsk fårost och honung", en: ""}   # side word
+
+  # L020 (2026-12-20, Claude draft, hotel arc): fare, stare (g-fare-stare), tutto, non preoccuparti, attento, giorno, ospite, nuovo, adesso, camera, bagno; known taxi, hotel, facciata, arrivare; side sindaco
+  - id: w-fare
+    it: "fare"
+    pos: verb
+    forms: ["fare", "faccio", "fai", "fa", "facciamo", "fate", "fanno"]
+    tables: {presente: ["faccio", "fai", "fa", "facciamo", "fate", "fanno"]}
+    sv: "att göra (*fare il bagno* = bada; *tre più quattro fa sette* = tre plus fyra blir sju)"
+    en: ""
+    notes:
+      - id: n-fare-wide
+        type: trap
+        misleads: [sv]
+        sv: "*Fare* används mer än svenskans göra: *fare il bagno* = bada, *tre più quattro fa sette* = tre plus fyra blir sju, *fa caldo* = det är varmt. Och *stare* betyder sällan stå: *sto bene* = jag mår bra, *sto qui* = jag är kvar här, jag bor här."
+        en: ""
+  - id: w-stare
+    it: "stare"
+    pos: verb
+    forms: ["stare", "sto", "stai", "sta", "stiamo", "state", "stanno"]
+    tables: {presente: ["sto", "stai", "sta", "stiamo", "state", "stanno"]}
+    sv: "att må; att vara kvar, bo (*sto bene* = jag mår bra; *state attenti!* = var på er vakt!)"
+    en: ""
+  - {id: w-tutto,        it: "tutto",          pos: pronoun, forms: ["tutto", "tutta", "tutti", "tutte"], sv: "allt; alla (*tutti* = alla, allihop; *buongiorno a tutti!* = god morgon allihop!)", en: ""}
+  - {id: w-non-preoccuparti, it: "non preoccuparti!", pos: phrase, forms: ["non preoccuparti"], sv: "oroa dig inte! (till en du)", en: ""}
+  - {id: w-attento,      it: "attento",        pos: adj,    forms: ["attento", "attenta", "attenti", "attente"], sv: "uppmärksam, försiktig (*state attenti!* = var på er vakt!, se upp!)", en: ""}
+  - {id: w-giorno,       it: "il giorno",      pos: noun, gender: m, forms: ["giorno", "giorni"], sv: "dagen (*tre giorni* = tre dagar)", en: ""}
+  - {id: w-ospite,       it: "l'ospite",       pos: noun, gender: m, forms: ["ospite", "ospiti"], sv: "gästen (*gli ospiti* = gästerna)", en: ""}
+  - {id: w-nuovo,        it: "nuovo",          pos: adj,    forms: ["nuovo", "nuova", "nuovi", "nuove"], sv: "ny (*nuovi ospiti* = nya gäster)", en: ""}
+  - {id: w-adesso,       it: "adesso",         pos: adverb, forms: ["adesso"], sv: "nu", en: ""}
+  - id: w-camera
+    it: "la camera"
+    pos: noun
+    gender: f
+    forms: ["camera", "camere"]
+    sv: "rummet (på hotell; *le camere* = rummen)"
+    en: ""
+    notes:
+      - id: n-camera
+        type: trap
+        misleads: [sv, en]
+        sv: "*Camera* är ett rum, inte en kamera. På hotellet bokar du *una camera*. En kamera heter *una macchina fotografica*."
+        en: ""
+  - {id: w-bagno,        it: "il bagno",       pos: noun, gender: m, forms: ["bagno"], sv: "badrummet; badet (*fare il bagno* = bada)", en: ""}
+  - {id: w-taxi,         it: "il taxi",        pos: noun, gender: m, forms: ["taxi"], sv: "taxin", en: ""}   # known word in L020 (cognate)
+  - {id: w-hotel,        it: "l'hotel",        pos: noun, gender: m, forms: ["hotel"], sv: "hotellet (också *l'albergo*)", en: ""}   # known word in L020 (cognate)
+  - {id: w-facciata,     it: "la facciata",    pos: noun, gender: f, forms: ["facciata"], sv: "fasaden", en: ""}   # known word in L020 (cognate)
+  - {id: w-arrivare,     it: "arrivare",       pos: verb,   forms: ["arrivare", "arrivo"], sv: "att komma fram, anlända (*arrivo subito* = jag är där strax)", en: ""}   # known word in L020 (≈ arrivera, English arrive)
+  - {id: w-sindaco,      it: "il sindaco",     pos: noun, gender: m, forms: ["sindaco"], sv: "borgmästaren", en: ""}   # side word in L020 (Edvard)

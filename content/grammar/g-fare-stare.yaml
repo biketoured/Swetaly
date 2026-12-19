@@ -1,0 +1,35 @@
+# DRAFT 2026-12-20, written by Claude for L020 (slot grammar). Builds on the set phrases come stai?, sto bene (L001–L005) and faccio così? (L005). Needs native review.
+id: g-fare-stare
+level: A1
+# What the grammar dojo drills for this point (docs/grammar-dojo.md). skip = story lines to leave out.
+covers:
+  verbs: [w-fare, w-stare]
+  tense: presente
+  persons: [io, tu, lei, noi, voi, loro]
+  skip: [L020-c2-15]   # State attenti! (a command)
+title:
+  sv: "*Fare* och *stare*: *faccio*, *fai*, *fa*…; *sto*, *stai*, *sta*…"
+  en: ""
+
+blocks:
+  - id: g-fare-stare-rule
+    type: rule
+    sv: "Två vanliga verb med egna former. Lär dig dem som de är. *Fare* = att göra: *faccio*, *fai*, *fa*, *facciamo*, *fate*, *fanno*. *Stare* = att må, att vara kvar: *sto*, *stai*, *sta*, *stiamo*, *state*, *stanno*. Du kan redan *Come stai?* och *Sto bene*: det är *stare*. Vi, ni och de följer reglerna från L018: *-iamo*, *-te*, *-no*."
+    en: ""
+
+  - id: g-fare-table
+    type: table
+    verb: fare
+    persons: ["io", "tu", "lui / lei", "noi", "voi", "loro"]
+    forms: ["faccio", "fai", "fa", "facciamo", "fate", "fanno"]
+    sv_persons: ["jag", "du", "han / hon", "vi", "ni", "de"]
+
+  - id: g-stare-table
+    type: table
+    verb: stare
+    persons: ["io", "tu", "lui / lei", "noi", "voi", "loro"]
+    forms: ["sto", "stai", "sta", "stiamo", "state", "stanno"]
+    sv_persons: ["jag", "du", "han / hon", "vi", "ni", "de"]
+    more:
+      sv: "*Fare* används mer än göra: *fare il bagno* = bada, *tre più quattro fa sette* = tre plus fyra blir sju. *Stare* betyder sällan stå: *come stai?* = hur mår du?, *sto qui* = jag är kvar här."
+      examples: []
