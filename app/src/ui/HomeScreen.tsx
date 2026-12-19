@@ -13,7 +13,7 @@ import { uttalWaiting } from '../engine/uttal';
 import { lessonMinutes } from './LessonRunner';
 import { UpdateBanner } from './UpdateBanner';
 import { TopBar } from './parts';
-import { paint, paintingFor, type PaintStyle } from './painting';
+import { painter, paintIn, paintingFor, type PaintStyle } from './painting';
 
 /** Line icons for the tiles (drawn for Hippolangus; the stroke takes the tile's text colour). */
 const ICONS: Record<string, ReactNode> = {
@@ -48,16 +48,27 @@ function Painting({ id, style, theme }: { id: string; style: PaintStyle; theme: 
     };
     const done = painted.get(key);
     if (done) { show(done, false); return; }
-    let alive = true;
+    let alive = true, stop = () => {};
     const img = new Image();
     img.onload = () => {
       if (!alive) return;
-      // paint off screen at the visible canvas's size, keep it, then copy it in
-      const off = document.createElement('canvas');
-      if (paint(off, img, { style, bg, grout, width: canvas.clientWidth, height: canvas.clientHeight })) { painted.set(key, off); show(off, true); }
+      // Dots and mosaic paint themselves in on the page over about a second (Edvard, 2026-12-19). The blurred picture,
+      // and every style with "reduce motion", is painted off screen and then fades in whole. Either way the work is
+      // spread over frames, so the page answers taps while it paints.
+      const onPage = style !== 'blur' && !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+      const target = onPage ? canvas : document.createElement('canvas');
+      if (onPage) { canvas.classList.remove('instant'); canvas.classList.add('shown'); }
+      const job = painter(target, img, { style, bg, grout, width: canvas.clientWidth, height: canvas.clientHeight }, onPage);
+      stop = paintIn(job, onPage ? 1100 : 0, count => {
+        if (!count) return;
+        const keep = document.createElement('canvas');   // a copy, so returning to the main page shows it at once
+        keep.width = target.width; keep.height = target.height; keep.getContext('2d')!.drawImage(target, 0, 0);
+        painted.set(key, keep);
+        if (!onPage) show(keep, true);
+      });
     };
     img.src = `${import.meta.env.BASE_URL}paintings/${id}.jpg`;
-    return () => { alive = false; };
+    return () => { alive = false; stop(); };
   }, [id, style, theme]);
   return <canvas ref={ref} className="painting" aria-hidden="true" />;
 }
