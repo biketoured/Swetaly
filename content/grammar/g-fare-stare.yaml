@@ -14,7 +14,7 @@ title:
 blocks:
   - id: g-fare-stare-rule
     type: rule
-    sv: "Två vanliga verb med egna former. Lär dig dem som de är. *Fare* = att göra: *faccio*, *fai*, *fa*, *facciamo*, *fate*, *fanno*. *Stare* = att må, att vara kvar: *sto*, *stai*, *sta*, *stiamo*, *state*, *stanno*. Du kan redan *Come stai?* och *Sto bene*: det är *stare*. Vi, ni och de följer reglerna från L018: *-iamo*, *-te*, *-no*."
+    sv: "Två vanliga verb med egna former. Lär dig dem som de är. *Fare* = att göra: *faccio*, *fai*, *fa*, *facciamo*, *fate*, *fanno*. *Stare* = att må, att vara kvar: *sto*, *stai*, *sta*, *stiamo*, *state*, *stanno*. Du kan redan *Come stai?* och *Sto bene*: det är *stare*. Och *Come sta?* från L002 är samma *sta*: han, hon, det, eller artigt du (*Lei*). Vi, ni och de följer reglerna från L018: *-iamo*, *-te*, *-no*."
     en: ""
 
   - id: g-fare-table
@@ -27,9 +27,9 @@ blocks:
   - id: g-stare-table
     type: table
     verb: stare
-    persons: ["io", "tu", "lui / lei", "noi", "voi", "loro"]
+    persons: ["io", "tu", "lui / lei / Lei", "noi", "voi", "loro"]
     forms: ["sto", "stai", "sta", "stiamo", "state", "stanno"]
-    sv_persons: ["jag", "du", "han / hon", "vi", "ni", "de"]
+    sv_persons: ["jag", "du", "han / hon / det; du (artigt)", "vi", "ni", "de"]
     more:
-      sv: "*Fare* används mer än göra: *fare il bagno* = bada, *tre più quattro fa sette* = tre plus fyra blir sju. *Stare* betyder sällan stå: *come stai?* = hur mår du?, *sto qui* = jag är kvar här."
+      sv: "*Fare* används mer än göra: *fare il bagno* = bada, *tre più quattro fa sette* (eller *fanno*) = tre plus fyra blir sju. *Stare* betyder sällan stå: *come stai?* = hur mår du?, *sto qui* = jag är kvar här."
       examples: []

@@ -16,7 +16,7 @@ theme:
   sv: "Hotel Amor"
   en: ""
 scene:
-  sv: "Rom. Hotel Amor ligger mitt i centrum. En gång var det stadens finaste hotell; nu flagnar fasaden. Arianna, 29, har just ärvt det."
+  sv: "En ny berättelse (studenterna kommer tillbaka längre fram). Rom. Hotel Amor ligger mitt i centrum. En gång var det stadens finaste hotell; nu flagnar fasaden. Arianna, 29, har just ärvt det."
   en: ""
 grammar: [g-fare-stare]
 specials: []
@@ -28,8 +28,8 @@ new_words:     # 12 items (aim 10, cap 15). The grammar verbs: fare, stare. Edva
   [w-fare, w-stare, w-tutto, w-non-preoccuparti, w-attento, w-giorno, w-ospite, w-nuovo, w-adesso, w-camera, w-bagno, w-benvenuto]
 known_words: [w-taxi, w-hotel, w-facciata, w-arrivare]   # taxi, hotell, fasad; arrivo ≈ arrivera (English arrive)
 side_words: [w-sindaco]             # Edvard: the mayor of Rome
-names: [Arianna, Raul, Ottavio, Pina, Roma, Amor]
-ending: [L020-c2-16, L020-c2-17, L020-c2-18, L020-c2-19]   # D1: the long-term guest, after the dessert
+names: [Arianna, Raul, Ottavio, Roma, Amor]
+ending: [L020-c2-16, L020-c2-17, L020-c2-18, L020-c2-19, L020-c2-24]   # D1: the long-term guest, after the dessert
 
 chapters:
   - id: L020-c1
@@ -37,7 +37,7 @@ chapters:
     et: 100
     lines:
       - {id: L020-c1-01, action: {sv: "Rom, en het morgon. En taxi kryper fram genom trafiken. I baksätet sitter Arianna med en resväska och en mapp full av planer. Hon har just ärvt Hotel Amor.", en: ""}}   # Edvard: a succession; young and ambitious
-      - {id: L020-c1-02, action: {sv: "Telefonen ringer. Det är Raul, hotellets vaktmästare.", en: ""}}
+      - {id: L020-c1-02, action: {sv: "Telefonen ringer. Det är Raul, hotellets vaktmästare. Han har känt Arianna sedan hon var liten.", en: ""}}   # why he says tu to his new boss (teacher)
       - {id: L020-c1-03, who: raul,    it: "Ciao, Arianna! Come stai?",           sv: "Hej, Arianna! Hur mår du?", cl: "Hej, Arianna! Hur du-mår?"}   # Raul says tu (Edvard: per te, preoccuparti)
       - {id: L020-c1-04, who: arianna, it: "Sto bene, grazie! Arrivo subito.",    sv: "Jag mår bra, tack! Jag är där strax.", cl: "Jag-mår bra, tack! Jag-anländer genast."}   # Edvard: "Sto arrivando subito" (stare + gerund is a later point)
       - {id: L020-c1-05, who: arianna, it: "Sono in taxi.",                       sv: "Jag sitter i taxin.", cl: "Jag-är i taxi."}   # Edvard
@@ -56,26 +56,31 @@ chapters:
     title: {sv: "Buongiorno a tutti!", en: ""}
     et: 120
     lines:
-      - {id: L020-c2-01, action: {sv: "Hotel Amor ligger på en av Roms vackraste gator. Fasaden flagnar, men i lobbyn hänger fortfarande foton på filmstjärnor som bott här. Personalen väntar: Raul, blöt till knäna, kocken Pina och receptionisten Ottavio, i frack och med en ros i knapphålet.", en: ""}}   # Edvard: great location, a brilliant past, an eccentric receptionist
+      - {id: L020-c2-01, action: {sv: "Hotel Amor ligger på en av Roms vackraste gator. Fasaden flagnar, men i lobbyn hänger foton på filmstjärnor som bott här.", en: ""}}   # Edvard: great location, a brilliant past; split for length (Peter, Saga)
+      - {id: L020-c2-20, action: {sv: "Personalen väntar: Raul, blöt till knäna, och receptionisten Ottavio, i frack och med en ros i knapphålet. Ottavio bugar djupt, först för Arianna, sedan för ett foto av en filmstjärna.", en: ""}}   # eccentric by what he does (story editor); Pina cut until she has a line (story editor, devil's advocate)
       - {id: L020-c2-02, who: ottavio, it: "Benvenuta, signora!",                 sv: "Välkommen, signora!", cl: "Välkommen, fru!"}   # Ottavio says signora (Lei); Raul says tu
       - {id: L020-c2-03, who: arianna, it: "Grazie! Buongiorno a tutti! Come state?", sv: "Tack! God morgon allihop! Hur mår ni?", cl: "Tack! God-morgon till alla! Hur ni-mår?"}   # Edvard: she greets everyone collectively
       - {id: L020-c2-04, who: ottavio, it: "Stiamo bene, signora! Molto bene!",   sv: "Vi mår bra, signora! Mycket bra!", cl: "Vi-mår bra, fru! Mycket bra!"}
-      - {id: L020-c2-05, action: {sv: "Arianna öppnar sin mapp.", en: ""}}
+      - {id: L020-c2-05, action: {sv: "Arianna öppnar sin mapp och läser högt: rummen ska renoveras och fasaden målas.", en: ""}}   # what the days are for (story editor)
       - {id: L020-c2-06, who: arianna, it: "Tra due settimane abbiamo nuovi ospiti.", sv: "Om två veckor får vi nya gäster.", cl: "Om två veckor vi-har nya gäster."}   # Edvard: "Riceviamo nuovi ospiti tra due settimane" (ricevere: -ere verbs, L026)
       - {id: L020-c2-07, who: arianna, it: "Tre giorni per le camere…",           sv: "Tre dagar för rummen…", cl: "Tre dagar för de rummen…"}   # Edvard: "Ci vuole tre giorni per cambiare…"
       - {id: L020-c2-08, who: arianna, it: "…e quattro giorni per la facciata.",  sv: "…och fyra dagar för fasaden.", cl: "…och fyra dagar för fasaden."}   # Edvard: painting the facade
+      - {id: L020-c2-21, action: {sv: "Raul räknar på fingrarna. Stolt.", en: ""}}   # story editor
       - {id: L020-c2-09, who: raul,    it: "Tre più quattro fa sette!",           sv: "Tre plus fyra blir sju!", cl: "Tre plus fyra gör sju!"}   # Edvard
+      - {id: L020-c2-22, who: arianna, it: "Perfetto! Raul e Ottavio fanno le camere.", sv: "Perfekt! Raul och Ottavio gör i ordning rummen.", cl: "Perfekt! Raul och Ottavio gör rummen."}   # fanno in the story (SLA, Linnea)
+      - {id: L020-c2-23, who: ottavio, it: "Io?!",                                sv: "Jag?!", cl: "Jag?!"}   # the receptionist in a tailcoat
       - {id: L020-c2-10, who: arianna, it: "Sì! E tra un mese…",                  sv: "Ja! Och om en månad…", cl: "Ja! Och om en månad…"}   # Edvard: "Tra un mese…"
       - {id: L020-c2-11, who: arianna, it: "…il sindaco di Roma è qui!",          sv: "…är Roms borgmästare här!", cl: "…borgmästaren av Rom är här!"}   # Edvard: her ambition, to host the mayor
       - {id: L020-c2-12, action: {sv: "Tystnad. Ottavios ros faller till golvet. Raul tittar upp mot taket, där det droppar.", en: ""}}
       - {id: L020-c2-13, who: ottavio, it: "Il sindaco? Qui?!",                   sv: "Borgmästaren? Här?!", cl: "Borgmästaren? Här?!"}
       - {id: L020-c2-14, who: arianna, it: "Sì! Adesso facciamo tutto.",          sv: "Ja! Nu gör vi allt.", cl: "Ja! Nu vi-gör allt."}   # Edvard: "dobbiamo fare tutto quello che…" (dovere comes later)
-      - {id: L020-c2-15, who: arianna, it: "State attenti!",                      sv: "Var på er vakt!", cl: "Var uppmärksamma!"}   # Edvard (chat q: State attenti)
+      - {id: L020-c2-15, who: arianna, it: "State attenti!",                      sv: "Skärp er nu!", cl: "Var uppmärksamma!"}   # Edvard (chat q: State attenti)
       - {id: L020-c2-16, action: {sv: "Då hörs steg i trappan. En gammal dam i pälsboa och solglasögon kommer ner, mycket långsamt.", en: ""}}   # Edvard: mystic or expressive long-term guests
-      - {id: L020-c2-17, who: contessa, it: "Buongiorno. Io sto qui… da sempre.", sv: "God morgon. Jag har alltid bott här.", cl: "God-morgon. Jag stannar här… från alltid."}   # stare = stay, live (n-fare-wide)
+      - {id: L020-c2-17, who: dama,    it: "Buongiorno. Io sto qui… da sempre.", sv: "God morgon. Jag har alltid bott här.", cl: "God-morgon. Jag är-kvar här… sedan alltid."}   # n-da-sempre (Linnea, devil's advocate, teacher)   # stare = stay, live (n-fare-wide)
       - {id: L020-c2-18, who: arianna, it: "Raul… abbiamo ospiti?!",              sv: "Raul… har vi gäster?!", cl: "Raul… vi-har gäster?!"}   # Edvard: "È possibile che ci sono ospiti"
-      - {id: L020-c2-19, who: raul,    it: "Non preoccuparti!",                   sv: "Oroa dig inte!", cl: "Inte oroa-dig!"}   # the running line again
-    shows_notes: [n-camera]
+      - {id: L020-c2-19, who: raul,    it: "Non preoccuparti! Stanno tutti bene.", sv: "Oroa dig inte! Alla mår bra.", cl: "Inte oroa-dig! De-mår alla bra."}   # the running line again; stanno (SLA)
+      - {id: L020-c2-24, who: arianna, it: "Tutti?!",                             sv: "Alla?!", cl: "Alla?!"}   # a sharper hook: more guests than one (story editor)
+    shows_notes: [n-camera, n-da-sempre]
 
 exercises:
   - id: L020-e01
@@ -118,24 +123,28 @@ exercises:
     prompt: {sv: "Var är Arianna när Raul ringer?", en: ""}
     options:
       - {it: "Sono in taxi.", correct: true}
-      - {it: "Faccio il bagno.", approved: false, feedback: {sv: "Det säger Raul, och han badar inte på riktigt. Arianna: *sono in taxi*.", en: ""}}
+      - {it: "Faccio il bagno.", approved: false, feedback: {sv: "Det säger Raul, medan vattnet forsar. Arianna: *sono in taxi*.", en: ""}}
       - {it: "Sto bene, grazie.", approved: false, feedback: {sv: "Det säger hon också, men frågan är var hon är: *sono in taxi*.", en: ""}}
 
   - id: L020-e05
     after: L020-c1
     type: translate
     et: 20
-    sv: "Vad gör du?"
-    it: "Cosa fai?"
-    accept: ["Che cosa fai?", "Che fai?", "Tu cosa fai?"]
+    sv: "Vad gör ni?"   # a new person, not a copy of e01 (SLA)
+    it: "Cosa fate?"
+    accept: ["Che cosa fate?", "Che fate?", "Voi cosa fate?"]
+    common_errors:
+      - {it: "Cosa fai?", feedback: {sv: "*Fai* = du gör, till en person. Till flera: *fate*.", en: ""}}
 
   - id: L020-e06
     after: L020-c1
-    type: translate
-    et: 20
-    sv: "Oroa dig inte!"
-    it: "Non preoccuparti!"
-    accept: ["Non ti preoccupare!"]
+    type: choice          # not typing yet: one long new phrase (Linnea)
+    et: 15
+    prompt: {sv: "Vad säger Raul när något går fel?", en: ""}
+    options:
+      - {it: "Non preoccuparti!", correct: true}
+      - {it: "Mamma mia!", approved: false, feedback: {sv: "Det säger Arianna. Raul säger alltid *non preoccuparti!* = oroa dig inte!", en: ""}}
+      - {it: "Sto bene, grazie!", approved: false, feedback: {sv: "Det säger Arianna i taxin. Raul: *non preoccuparti!*", en: ""}}
 
   - id: L020-e07
     after: L020-c2
@@ -156,8 +165,8 @@ exercises:
     context: {sv: "Vi mår bra, signora!", en: ""}
     options:
       - {it: "Stiamo", correct: true}
+      - {it: "Siamo", approved: false, feedback: {sv: "Hur man mår säger man med *stare*, inte *essere*: *stiamo bene*.", en: ""}, notes: [n-fare-wide]}   # essere for stare, the Swedish mistake (teacher, SLA)
       - {it: "Sto", approved: false, feedback: {sv: "*Sto* = jag mår. Ottavio talar för alla: vi mår = *stiamo*.", en: ""}}
-      - {it: "State", approved: false, feedback: {sv: "*State* = ni mår. Vi mår = *stiamo*.", en: ""}}
 
   - id: L020-e09
     after: L020-c2
@@ -168,18 +177,17 @@ exercises:
     options:
       - {it: "fa", correct: true}
       - {it: "è", approved: false, feedback: {sv: "På italienska *gör* tre plus fyra sju: *fa*.", en: ""}, notes: [n-fare-wide]}
-      - {it: "fanno", approved: false, feedback: {sv: "Räknat blir det ett tal: *fa*, inte *fanno*.", en: ""}}
+      - {it: "fai", approved: false, feedback: {sv: "*Fai* = du gör. Här: *fa* (eller *fanno*, båda går).", en: ""}}
 
   - id: L020-e10
     after: L020-c2
-    type: gap
+    type: choice          # fewer gaps in a row (Peter)
     et: 15
-    it: "Tre giorni per le ___."
-    context: {sv: "Tre dagar för rummen.", en: ""}
+    prompt: {sv: "Vad ska vara klart på tre dagar?", en: ""}
     options:
-      - {it: "camere", correct: true}
-      - {it: "ospiti", approved: false, feedback: {sv: "*Ospiti* = gäster. Rummen = *le camere*.", en: ""}}
-      - {it: "giorni", approved: false, feedback: {sv: "*Giorni* = dagar. Rummen = *le camere* (inte kamerorna!).", en: ""}, notes: [n-camera]}
+      - {it: "Le camere.", correct: true}
+      - {it: "La facciata.", approved: false, feedback: {sv: "Fasaden tar fyra dagar. Tre dagar: *le camere*, rummen (inte kamerorna!).", en: ""}, notes: [n-camera]}
+      - {it: "Il bagno.", approved: false, feedback: {sv: "Badrummet svämmade över, men tre dagar gäller *le camere*, rummen.", en: ""}}
 
   - id: L020-e11
     after: L020-c2

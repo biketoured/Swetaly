@@ -990,20 +990,26 @@ words:
       - id: n-fare-wide
         type: trap
         misleads: [sv]
-        sv: "*Fare* används mer än svenskans göra: *fare il bagno* = bada, *tre più quattro fa sette* = tre plus fyra blir sju, *fa caldo* = det är varmt. Och *stare* betyder sällan stå: *sto bene* = jag mår bra, *sto qui* = jag är kvar här, jag bor här."
+        sv: "*Fare* används mer än svenskans göra: *fare il bagno* = bada, *tre più quattro fa sette* (eller *fanno sette*) = tre plus fyra blir sju, *fa caldo* = det är varmt. *Il bagno* är också badrummet, så Rauls *faccio il bagno* kan läsas på två sätt. Och hur man mår säger man med *stare*, inte *essere*: *sto bene*, aldrig *sono bene*. *Stare* betyder sällan stå."
         en: ""
   - id: w-stare
     it: "stare"
     pos: verb
     forms: ["stare", "sto", "stai", "sta", "stiamo", "state", "stanno"]
     tables: {presente: ["sto", "stai", "sta", "stiamo", "state", "stanno"]}
-    sv: "att må; att vara kvar, bo (*sto bene* = jag mår bra; *state attenti!* = var på er vakt!)"
+    sv: "att må; att vara kvar; vardagligt också bo (*sto bene* = jag mår bra; *state attenti!* = skärp er!)"
     en: ""
+    notes:
+      - id: n-da-sempre
+        type: trap
+        misleads: [sv]
+        sv: "*Io sto qui da sempre* = jag har alltid bott här. Italienskan säger presens (*sto*) där svenskan säger *har bott*, eftersom det pågår fortfarande. *Da sempre* = sedan alltid. Samma sak: *sto qui da due settimane* = jag har varit här i två veckor."
+        en: ""
   - {id: w-tutto,        it: "tutto",          pos: pronoun, forms: ["tutto", "tutta", "tutti", "tutte"], sv: "allt; alla (*tutti* = alla, allihop; *buongiorno a tutti!* = god morgon allihop!)", en: ""}
   - {id: w-non-preoccuparti, it: "non preoccuparti!", pos: phrase, forms: ["non preoccuparti"], sv: "oroa dig inte! (till en du)", en: ""}
-  - {id: w-attento,      it: "attento",        pos: adj,    forms: ["attento", "attenta", "attenti", "attente"], sv: "uppmärksam, försiktig (*state attenti!* = var på er vakt!, se upp!)", en: ""}
+  - {id: w-attento,      it: "attento",        pos: adj,    forms: ["attento", "attenta", "attenti", "attente"], sv: "uppmärksam, försiktig (*state attenti!* = skärp er!, se upp!; *state* = var, ni-formen av *stare*)", en: ""}
   - {id: w-giorno,       it: "il giorno",      pos: noun, gender: m, forms: ["giorno", "giorni"], sv: "dagen (*tre giorni* = tre dagar)", en: ""}
-  - {id: w-ospite,       it: "l'ospite",       pos: noun, gender: m, forms: ["ospite", "ospiti"], sv: "gästen (*gli ospiti* = gästerna)", en: ""}
+  - {id: w-ospite,       it: "l'ospite",       pos: noun, gender: m, forms: ["ospite", "ospiti"], sv: "gästen; uttal ÒS-pi-te (*gli ospiti* = gästerna; *un'ospite* om en kvinna)", en: ""}
   - {id: w-nuovo,        it: "nuovo",          pos: adj,    forms: ["nuovo", "nuova", "nuovi", "nuove"], sv: "ny (*nuovi ospiti* = nya gäster)", en: ""}
   - {id: w-adesso,       it: "adesso",         pos: adverb, forms: ["adesso"], sv: "nu", en: ""}
   - id: w-camera
@@ -1011,7 +1017,7 @@ words:
     pos: noun
     gender: f
     forms: ["camera", "camere"]
-    sv: "rummet (på hotell; *le camere* = rummen)"
+    sv: "rummet (på hotell; *le camere* = rummen); uttal CÀ-me-ra"
     en: ""
     notes:
       - id: n-camera
@@ -1024,4 +1030,4 @@ words:
   - {id: w-hotel,        it: "l'hotel",        pos: noun, gender: m, forms: ["hotel"], sv: "hotellet (också *l'albergo*)", en: ""}   # known word in L020 (cognate)
   - {id: w-facciata,     it: "la facciata",    pos: noun, gender: f, forms: ["facciata"], sv: "fasaden", en: ""}   # known word in L020 (cognate)
   - {id: w-arrivare,     it: "arrivare",       pos: verb,   forms: ["arrivare", "arrivo"], sv: "att komma fram, anlända (*arrivo subito* = jag är där strax)", en: ""}   # known word in L020 (≈ arrivera, English arrive)
-  - {id: w-sindaco,      it: "il sindaco",     pos: noun, gender: m, forms: ["sindaco"], sv: "borgmästaren", en: ""}   # side word in L020 (Edvard)
+  - {id: w-sindaco,      it: "il sindaco",     pos: noun, gender: m, forms: ["sindaco"], sv: "borgmästaren; uttal SÌN-da-co", en: ""}   # side word in L020 (Edvard)
