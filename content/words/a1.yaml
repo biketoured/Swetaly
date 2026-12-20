@@ -1049,5 +1049,6 @@ words:
   - {id: w-signore,      it: "il signore",     pos: noun, gender: m, forms: ["signore"], sv: "herren, mannen; *signore* = herrn (artigt tilltal till en man, som *signora* till en kvinna)", en: ""}   # Edvard's line
   - {id: w-fontana,      it: "la fontana",     pos: noun, gender: f, forms: ["fontana"], sv: "fontänen (*la Fontana di Trevi* i Rom)", en: ""}   # known word (cognate; Edvard, L021 q2)
   - {id: w-codice,       it: "il codice",      pos: noun, gender: m, forms: ["codice"], sv: "koden; uttal CÒ-di-ce", en: ""}   # known word (≈ kod; Edvard, L021 q3)
+  - {id: w-chiave,       it: "la chiave",      pos: noun, gender: f, forms: ["chiave"], sv: "nyckeln (ett hon-ord trots *-e*)", en: ""}   # side word (Edvard, L021 step 6)
   - {id: w-mi-e-caro,    it: "mi è caro",      pos: phrase, forms: ["mi è caro", "mi è molto caro"], sv: "det är kärt för mig (ordagrant: mig är kärt); *mi è molto caro* = det betyder mycket för mig", en: "", prompt: "det är kärt för mig"}   # Edvard, L021 step 5
   - {id: w-latta,        it: "la latta",       pos: noun, gender: f, forms: ["latta"], sv: "plåten, bleckplåt (*di latta* = av plåt)", en: ""}   # side word: the joke

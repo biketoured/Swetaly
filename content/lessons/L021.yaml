@@ -27,7 +27,7 @@ new_words:     # 14 items (aim 10, cap 15). Edvard: grande, altro, stesso, fresc
                # For the story: scrigno, orologio, d'accordo (Edvard's lines), signore (Edvard's line; signora is known)
   [w-mercato, w-frutta, w-fresco, w-dolce, w-grande, w-piccolo, w-altro, w-stesso, w-orologio, w-scrigno, w-d-accordo, w-signore, w-questo, w-mi-e-caro]   # mi è caro: Edvard, step 5 ("a perfect idiom-based misunderstanding")   # questo: Edvard's line "No, questo scrigno…"
 known_words: [w-costare, w-fontana, w-codice]   # costa ≈ kostar, fontana ≈ fontän (Edvard, q2), codice ≈ kod (q3)
-side_words: [w-latta]   # latta = tin (the joke)
+side_words: [w-latta, w-chiave]   # latta = tin (the joke); chiave: Edvard, step 6 (the lost key)
 names: [Julian]
 ending: [L021-c2-19, L021-c2-20, L021-c2-21]   # D1: the code lock, after the dessert
 
@@ -72,6 +72,8 @@ chapters:
       - {id: L021-c2-11, who: escursionista, it: "Ma è piccolo… e di latta!",        sv: "Men det är ju litet… och av plåt!", cl: "Men det-är litet… och av plåt!"}   # Edvard: tin or a similar metal
       - {id: L021-c2-12, who: rigattiere,    it: "Fa lo stesso! Mi è caro.",        sv: "Det spelar ingen roll! Det är kärt för mig.", cl: "Gör det samma! Mig det-är kärt."}   # stesso (Edvard's word) in fa lo stesso
       - {id: L021-c2-13, action: {sv: "Mi è caro betyder det är kärt för mig. Men Julian hör bara caro: dyrt. Och för gubben är det som är kärt också dyrt.", en: ""}}
+      - {id: L021-c2-25, who: rigattiere,    it: "Ma non ho la chiave…",            sv: "Men jag har inte nyckeln…",       cl: "Men inte jag-har nyckeln…"}   # Edvard, step 6
+      - {id: L021-c2-26, action: {sv: "Han har aldrig sett vad som finns inuti. Nyckeln försvann för länge sedan. Hur kärt skrinet än är, måste han sälja det.", en: ""}}   # Edvard, step 6: dear to him, but he doesn't know what's inside and can't find the key
       - {id: L021-c2-14, who: escursionista, it: "Cento euro?",                     sv: "Hundra euro?",                    cl: "Hundra euro?"}   # cento: owed
       - {id: L021-c2-15, who: rigattiere,    it: "No, questo scrigno è speciale!", sv: "Nej, det här skrinet är speciellt!", cl: "Nej, detta skrin är speciellt!"}   # Edvard: "No, questo scrigno …"
       - {id: L021-c2-16, action: {sv: "Julian har en begränsad budget, men hans nyfikenhet och vetgirighet tar över. Efter många dagars vandring längtar han efter överraskningar.", en: ""}}   # Edvard
