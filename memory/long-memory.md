@@ -43,7 +43,8 @@ Current facts and rules only, grouped by topic. When a fact changes, rewrite the
 - **Hotel Amor** (Rome, from L020): Arianna, Raul (*Non preoccuparti!*), Ottavio, the lady on the stairs; the mayor in a month. Jacob's farfar is linked to it.
 - **Bikepacker:** a separate later story, always on the move; no slots yet.
 - **Story purpose:** each arc needs a want, a clock, an obstacle and an open question (what made L020 work; proposals/story-brainstorm-2026-12-20.md).
-- **Roger** (Swede moving to an Abruzzo village): start not decided. Arc tags after L017 in curriculum.yaml are the old plan, for reference only.
+- **Edvard decides each lesson's arc** (2026-12-20: "ignore the curriculum's predecided arc choice"). The arc tags in curriculum.yaml after L021 are the old plan, for reference only; at step 1, ask him which story.
+- **Roger** (Swede moving to an Abruzzo village): start not decided.
 - **A web of people:** look for one link between arcs per lesson without forcing it (Luca links Axel's L001 and the students).
 - **Dessert promises:** L006 promises tiramisù as a later dessert.
 

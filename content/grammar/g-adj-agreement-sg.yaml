@@ -1,0 +1,23 @@
+# DRAFT 2026-12-20, written by Claude for L021 (slot grammar: describing things at a market). Builds on italiano/italiana (L002),
+# bello/bella (L014), nuovo/nuova (L020) and g-gender-def-sg (L006). Needs native review.
+id: g-adj-agreement-sg
+level: A1
+# No covers: yet. The drill engine (scripts/lib/drills.mjs) blanks only verbs, articles and prepositions, so the dojo
+# has no drills for this point until it learns adjectives (todo, 2026-12-20). The planned list: fresco, piccolo, altro,
+# vecchio, caro, dolce, grande.
+title:
+  sv: "Adjektiv i singular: *fresco*, *fresca*; *grande*"
+  en: ""
+
+blocks:
+  - id: g-adj-agreement-sg-rule
+    type: rule
+    sv: "Ett adjektiv (ett ord som beskriver) får samma genus som ordet det beskriver. Adjektiv på *-o* blir *-a* med hon-ord: *il panino è piccolo*, *la frutta è fresca*. Adjektiv på *-e* ändras inte: *il mercato è grande*, *la città è grande*, *la frutta è dolce*. Du kan redan några: *italiano*, *italiana*; *bello*, *bella*; *svedese*. Adjektivet står oftast efter ordet: *frutta fresca*. Några vanliga står före: *un altro signore*, *una bella isola*."
+    en: ""
+
+  - id: g-adj-agreement-sg-table
+    type: table
+    headers: ["slutar på", "han-ord", "hon-ord"]
+    persons: ["-o / -a", "-e"]
+    forms: ["il panino è piccolo · la frutta è fresca", "il mercato è grande · la frutta è dolce"]
+    sv_persons: ["två former: piccolo, piccola", "en form: grande, dolce, svedese"]

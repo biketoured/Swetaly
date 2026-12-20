@@ -392,7 +392,7 @@ lessons:
     functions: activities; how people are
   - id: L021
     kind: core
-    arc: roger
+    arc: side          # Edvard, 2026-12-20: Julian at a market. Edvard decides every lesson's arc; the tags below are the old plan
     core: 15
     new_max: 10
     grammar: [g-adj-agreement-sg]

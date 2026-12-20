@@ -241,7 +241,7 @@ words:
   - {id: w-piacere,   it: "piacere",   pos: phrase,  forms: ["piacere"],   sv: "trevligt (att träffas); *con piacere* = gärna",  en: ""}
   - {id: w-io,        it: "io",        pos: pronoun, forms: ["io"],        sv: "jag",                     en: ""}
   - {id: w-qui,       it: "qui",       pos: adverb,  forms: ["qui"],       sv: "här",                     en: ""}
-  - {id: w-a,         it: "a",         pos: prep,    forms: ["a", "alle"],         sv: "i, till (*a* + stad: *a Roma*; *alle* = *a* + *le*: *alle pecore* = till fåren)", en: "", prompt: "i, till (en stad)"}
+  - {id: w-a,         it: "a",         pos: prep,    forms: ["a", "alle", "alla"],         sv: "i, till (*a* + stad: *a Roma*; *alle* = *a* + *le*: *alle pecore* = till fåren; *alla* = *a* + *la*: *alla fontanetta* = vid den lilla fontänen)", en: "", prompt: "i, till (en stad)"}
   - id: w-molto
     it: "molto"
     pos: adverb
@@ -755,7 +755,7 @@ words:
   - {id: w-sei, it: "sei", pos: num, forms: ["sei"], sv: "sex (betyder också du är: *sei americano?*)", en: ""}
   - {id: w-sette, it: "sette", pos: num, forms: ["sette"], sv: "sju", en: ""}
   - {id: w-otto, it: "otto", pos: num, forms: ["otto", "centootto"], sv: "åtta", en: ""}   # centootto counts as otto too (Edvard)
-  - {id: w-cento,      it: "cento",      pos: num, forms: ["cento", "centootto"], sv: "hundra (*centootto* = *cento* + *otto* = 108)", en: ""}
+  - {id: w-cento,      it: "cento",      pos: num, forms: ["cento", "centootto", "trecento", "cinquecento"], sv: "hundra (*centootto* = *cento* + *otto* = 108; *trecento* = 300, *cinquecento* = 500: talet före, i ett ord)", en: ""}
   - {id: w-in-tutto,    it: "in tutto",       pos: phrase, forms: ["in tutto"],      sv: "totalt, sammanlagt", en: ""}
   - {id: w-poi,          it: "poi",            pos: adverb, forms: ["poi"],           sv: "sedan, sen (*e poi* = och sedan)", en: ""}
   - {id: w-cinquanta,  it: "cinquanta",  pos: num, forms: ["cinquanta"],          sv: "femtio (*sei e cinquanta* = sex och femtio, 6,50)", en: ""}
@@ -851,7 +851,7 @@ words:
   - {id: w-conoscere,    it: "conoscere",      pos: verb,   conj: ere, sv: "att lära känna, att träffa för första gången (*vorrei conoscere…* = jag skulle vilja träffa…)", en: ""}   # replaced incontrare (L015 q3, Edvard 2026-12-11)
   - {id: w-ci-vediamo,   it: "ci vediamo!",    pos: phrase, forms: ["ci vediamo"], sv: "vi ses! (ordagrant: vi ser oss)", en: ""}
   - {id: w-ogni,         it: "ogni",           pos: adj,    forms: ["ogni"], sv: "varje (*ogni anno* = varje år)", en: ""}
-  - {id: w-caro,         it: "caro",           pos: adj,    forms: ["caro", "cara"], sv: "kär, i brev (*caro Luca*, *cara Alice* = kära Alice)", en: ""}
+  - {id: w-caro,         it: "caro",           pos: adj,    forms: ["caro", "cara"], sv: "kär, i brev (*caro Luca*, *cara Alice* = kära Alice); dyr (*è caro* = det är dyrt)", en: "", notes: [{id: n-caro, type: trap, misleads: [sv], sv: "*Caro* betyder både kär och dyr: *caro Luca* = käre Luca, *è troppo caro* = det är för dyrt. Sammanhanget avgör. Redan latinets *carus* hade båda betydelserna.", en: ""}]}
   - {id: w-lettera,      it: "la lettera",     pos: noun, gender: f, forms: ["lettera"], sv: "brevet", en: ""}   # side word (L015 q5)
   - id: w-noi
     it: "noi"
@@ -1033,3 +1033,19 @@ words:
   - {id: w-beh,          it: "beh",            pos: interj, forms: ["beh"], sv: "tja, nåja, så (när man tvekar)", en: ""}   # new in L020 (Edvard's line)
   - {id: w-quanto,       it: "quanto",         pos: adj,    forms: ["quanto", "quanta", "quanti", "quante"], sv: "hur mycket; hur många (*quanti sono?* = hur många är de?)", en: ""}   # new in L020 (Edvard's line)
   - {id: w-sindaco,      it: "il sindaco",     pos: noun, gender: m, forms: ["sindaco"], sv: "borgmästaren; uttal SÌN-da-co", en: ""}   # side word in L020 (Edvard)
+
+  # L021 (2026-12-20, Claude, from Edvard's brief: Julian at a village market near Verona; the box with a code lock)
+  - {id: w-mercato,      it: "il mercato",     pos: noun, gender: m, forms: ["mercato"], sv: "marknaden, torghandeln", en: ""}   # Edvard's word
+  - {id: w-frutta,       it: "la frutta",      pos: noun, gender: f, forms: ["frutta"], sv: "frukten, frukt (som helhet: *la frutta è fresca* = frukten är färsk)", en: ""}   # Edvard's word
+  - {id: w-fresco,       it: "fresco",         pos: adj,  forms: ["fresco", "fresca"], sv: "färsk; sval", en: ""}   # Edvard's word
+  - {id: w-dolce,        it: "dolce",          pos: adj,  forms: ["dolce"], sv: "söt (*il dolce* = efterrätten); samma form för han- och hon-ord", en: ""}   # Edvard's word
+  - {id: w-grande,       it: "grande",         pos: adj,  forms: ["grande"], sv: "stor; samma form för han- och hon-ord (*il mercato è grande*, *la città è grande*)", en: ""}   # Edvard's word; frequency list 104
+  - {id: w-piccolo,      it: "piccolo",        pos: adj,  forms: ["piccolo", "piccola"], sv: "liten", en: ""}   # Edvard's word
+  - {id: w-altro,        it: "altro",          pos: adj,  forms: ["altro", "altra"], sv: "annan, till (*un altro signore* = en annan herre; *un altro caffè* = en kaffe till)", en: ""}   # Edvard's word; frequency list 60
+  - {id: w-stesso,       it: "stesso",         pos: adj,  forms: ["stesso", "stessa"], sv: "samma (*fa lo stesso* = det spelar ingen roll, ordagrant det gör detsamma)", en: ""}   # Edvard's word; frequency list 118
+  - {id: w-orologio,     it: "l'orologio",     pos: noun, gender: m, forms: ["orologio"], sv: "klockan, armbandsuret", en: ""}   # Edvard: a wrist watch
+  - {id: w-scrigno,      it: "lo scrigno",     pos: noun, gender: m, forms: ["scrigno"], sv: "skrinet, den lilla kistan (*lo* före *sc-*, som *lo zio*)", en: ""}   # Edvard's word
+  - {id: w-d-accordo,    it: "d'accordo",      pos: phrase, forms: ["d'accordo"], sv: "överens; okej (*siamo d'accordo?* = är vi överens?)", en: ""}   # Edvard's line
+  - {id: w-signore,      it: "il signore",     pos: noun, gender: m, forms: ["signore"], sv: "herren, mannen; *signore* = herrn (artigt tilltal till en man, som *signora* till en kvinna)", en: ""}   # Edvard's line
+  - {id: w-fontanetta,   it: "la fontanetta",  pos: noun, gender: f, forms: ["fontanetta"], sv: "den lilla fontänen (av *la fontana* = fontänen)", en: ""}   # side word (Edvard)
+  - {id: w-latta,        it: "la latta",       pos: noun, gender: f, forms: ["latta"], sv: "plåten, bleckplåt (*di latta* = av plåt)", en: ""}   # side word: the joke

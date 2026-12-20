@@ -146,3 +146,12 @@ facts:
     licenseStatus: own-text
     sv: "Roms borgmästare, *il sindaco*, har sitt kontor på Campidoglio, en av stadens sju kullar. Där stod i antiken romarnas viktigaste tempel, till Jupiter. Torget på kullen ritade Michelangelo på 1500-talet. Och när USA byggde sin kongress i Washington D.C. lånade Thomas Jefferson, senare USA:s president, namnet efter kullen i Rom: Campidoglio blev Capitol. Arianna siktar alltså högt. Och hotellets namn? Läs ROMA baklänges: AMOR, kärlek på latin. På italienska heter det *amore*."
     en: ""
+
+  - id: d-caro
+    lesson: L021
+    status: draft
+    title: {sv: "Kärt och dyrt", en: ""}
+    source: "Wiktionary 'carus' (Latin) and 'caro' (Italian), via kaikki.org and wikiwand (https://kaikki.org/dictionary/Latin/meaning/c/ca/carus.html): Latin carus = dear, beloved; costly, expensive; Italian caro has both senses; French cher descends from carus. Wiktionary 'caritas' (https://kaikki.org/dictionary/Latin/meaning/c/ca/caritas.html): from carus + -tas, 'regard, esteem, affection, love'. French cher = dear and expensive (standard dictionaries; the search did not show the 'expensive' sense directly). English charity from Latin caritas via Old French: standard etymology, not re-read in this search. Not used: any link to Swedish kär (Germanic, not from carus). Read via search by Claude, 2026-12-20."
+    licenseStatus: own-text
+    sv: "Gubben vid fontänen använder ett ord med två betydelser. Redan på latin betydde *carus* både kär och dyr: det man håller kärt är värt mycket. Franskan ärvde ordet som *cher*: *cher ami* = kära vän, *c'est cher* = det är dyrt. Av *carus* gjorde romarna också *caritas*, kärlek och omtanke, och det blev engelskans *charity*. Så när en italienare säger *è caro*, fråga gärna: kärt eller dyrt?"
+    en: ""

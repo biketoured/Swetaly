@@ -7,6 +7,8 @@ Open items only. Format: `- [ ] (date added) task — context`. When done, delet
 
 - [ ] (2026-12-13) **Quiet backup reminder:** one line on the lesson-done screen when the last backup is older than ~14 days, with a "Spara backup" button; no guilt tone. Covers lost or replaced phones.
 
+- [ ] (2026-12-20) **Dojo drills for adjectives:** scripts/lib/drills.mjs `resolveCovers` accepts only verbs, conj, articles or prepositions, so g-adj-agreement-sg (L021) has no `covers:` and no grammar-dojo drills. Add `covers: {adjectives: [...]}` (blank the adjective in story lines; options: the other gender form, e.g. fresca/fresco; -e adjectives get the plural as distractor) and a test. App code: ask Edvard first, other sessions work in app/.
+
 ## Waiting for Edvard
 - [ ] (2026-12-20) **See the new motion on the phone** (built 2026-12-20, checked only in headless Chrome): the book (tap the next-lesson card; swipe the cover left; leave the lesson and it closes), task cards as paper sheets ("lägg ett blad"), the hand-drawn marks, the button press and gliding progress bar. On test-site build 2c8e269 (2026-12-20, content 21:43), once Edvard has pushed it; also check the audit fixes there (Ordagrant, tiles at Större, focus ring). Also: **a picture per lesson** for the book cover (now a stand-in: the main page pictures in turn, `standInPicture` in app/src/ui/book.ts); Edvard copies 5–10 photos into one folder and names it.
 - [ ] (2026-12-20) **Accessibility checks the audit could not do** (first audit and its fixes done 2026-12-20, in headless Chrome only): a screen reader on a real phone (TalkBack on Android, VoiceOver on iPhone) through the main page, a lesson with the book, a task sheet and feedback, and Settings. Edvard 2026-12-20: no axe or Lighthouse.
