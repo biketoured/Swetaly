@@ -66,10 +66,12 @@ export function loadContent(root) {
   const words = new Map();
   const notes = new Map();
   const verbExamples = [];             // content/words/verb-examples.yaml: {file, examples}
+  const adjExamples = [];              // content/words/adjective-examples.yaml: {file, examples}
   for (const f of yamlFiles(join(c, 'content', 'words'))) {
     const rel = relative(root, f); files.push(rel);
     const doc = readYaml(root, f);
     if (doc.verb_examples) verbExamples.push({ file: rel, examples: doc.verb_examples });
+    if (doc.adjective_examples) adjExamples.push({ file: rel, examples: doc.adjective_examples });
     for (const w of doc.words ?? []) {
       if (!w.id || !w.it) { problems.push({ file: rel, msg: `word without id or it: ${JSON.stringify(w).slice(0, 80)}` }); continue; }
       claim(w.id, rel);
@@ -142,7 +144,7 @@ export function loadContent(root) {
   lessons.sort((a, b) => Number(String(a.id).slice(1)) - Number(String(b.id).slice(1)));
 
   const index = buildIndex(words, characters, places);
-  return { root, files, ids, problems, words, verbExamples, notes, grammar, specials, pronunciation, desserts, characters, places, arcs, curriculum, lessons, uttal, index };
+  return { root, files, ids, problems, words, verbExamples, adjExamples, notes, grammar, specials, pronunciation, desserts, characters, places, arcs, curriculum, lessons, uttal, index };
 }
 
 // ---------- word index ----------

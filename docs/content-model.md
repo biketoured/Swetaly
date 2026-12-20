@@ -60,7 +60,7 @@ lesson ──exercises──▶ exercise ──(derived: links)──▶ word(s)
 - **Next step (proposed):** a grammar table block could say `verb: w-parlare` and `tense: presente` and get its forms from the dictionary, so the forms are written only once. The existing `forms:` lists keep working.
 
 **P2. Grammar points say which forms they teach.** Done 2026-12-11 for the grammar dojo (`docs/grammar-dojo.md`); the "Läs mer" link in the tap bar is still proposed.
-- An optional `covers:` on a grammar point, e.g. `{conj: are, tense: presente}` or `{articles: [un, una]}`.
+- An optional `covers:` on a grammar point, e.g. `{conj: are, tense: presente}`, `{articles: [un, una]}` or `{adjectives: [w-piccolo], numbers: [sg]}`.
 - The tap bar can then offer "Läs mer: Verb på -are i presens" under the grammar line, and the future grammar dojo ("put the verb in the right tense") knows which forms belong to which point.
 - Costs one line per grammar point.
 

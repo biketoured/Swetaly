@@ -1,0 +1,59 @@
+# Example sentences per adjective, for the grammar dojo (Edvard, 2026-12-20).
+#
+# How to write one: a whole sentence, with the adjective in [ ] exactly once. That form is the answer; the buttons
+# are the forms the grammar point covers (now the singular: piccolo / piccola; the plural joins with g-adj-agreement-pl).
+#   - it: "Il cielo è [colorato]."      sv: "Himlen är färgglad."
+#   - it: "La luna è [colorata]."       sv: "Månen är färgglad."
+#   - it: "I cigni sono [colorati]."    (plural: saved now, drilled once the plural point is taught)
+#   - it: "Le stelle sono [colorate]."
+# The sentence should show what the adjective agrees with (il cielo, la luna), or the learner can only guess.
+# Unseen words are fine, as in verb-examples.yaml: the Swedish shows the meaning. A row left empty ("") is skipped.
+# Adjectives must end in -o or -e in the dictionary (a1.yaml, pos: adj); plural forms go in its forms: list.
+# A mistake (no [ ], a form that isn't this adjective's) stops the build and names this file.
+
+adjective_examples:
+  w-piccolo:
+    - it: ""
+      sv: ""
+    - it: ""
+      sv: ""
+    - it: ""
+      sv: ""
+    - it: ""
+      sv: ""
+  w-fresco:
+    - it: ""
+      sv: ""
+    - it: ""
+      sv: ""
+    - it: ""
+      sv: ""
+    - it: ""
+      sv: ""
+  w-altro:
+    - it: ""
+      sv: ""
+    - it: ""
+      sv: ""
+    - it: ""
+      sv: ""
+    - it: ""
+      sv: ""
+  w-caro:
+    - it: ""
+      sv: ""
+    - it: ""
+      sv: ""
+    - it: ""
+      sv: ""
+    - it: ""
+      sv: ""
+  w-vecchio:
+    - it: ""
+      sv: ""
+    - it: ""
+      sv: ""
+    - it: ""
+      sv: ""
+    - it: ""
+      sv: ""

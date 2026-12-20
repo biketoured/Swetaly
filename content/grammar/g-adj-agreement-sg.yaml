@@ -2,9 +2,14 @@
 # bello/bella (L014), nuovo/nuova (L020) and g-gender-def-sg (L006). Needs native review.
 id: g-adj-agreement-sg
 level: A1
-# No covers: yet. The drill engine (scripts/lib/drills.mjs) blanks only verbs, articles and prepositions, so the dojo
-# has no drills for this point until it learns adjectives (todo, 2026-12-20). The planned list: fresco, piccolo, altro,
-# vecchio, caro, dolce, grande.
+# What the grammar dojo drills for this point (docs/grammar-dojo.md). skip = story lines to leave out.
+# Story lines: only where a noun in the same line shows the gender. Edvard's own sets: content/words/adjective-examples.yaml.
+# numbers: [sg] = the buttons are the two singular forms (piccolo / piccola). -e adjectives (dolce, grande) have one
+# singular form, so they get drills only once g-adj-agreement-pl adds numbers: [sg, pl].
+covers:
+  adjectives: [w-fresco, w-piccolo, w-altro, w-stesso, w-vecchio, w-caro, w-nuovo, w-italiano, w-perfetto, w-strano, w-dolce, w-grande]
+  numbers: [sg]
+  skip: []
 title:
   sv: "Adjektiv i singular: *fresco*, *fresca*; *grande*"
   en: ""

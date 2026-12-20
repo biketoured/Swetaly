@@ -133,7 +133,7 @@ export interface VerbExample { it: string[]; sv: string[]; gap: string }
 
 /** A grammar point the lessons teach; drill = null when the dojo can't drill it yet. */
 export interface GrammarInfo {
-  id: string; title: string; taughtIn: string; drill: 'verb' | 'article' | 'preposition' | null;
+  id: string; title: string; taughtIn: string; drill: 'verb' | 'article' | 'preposition' | 'adjective' | null;
   /** drills a core verb: a right review strengthens it less (CONFIG.grammar.growth; absent = normal growth) */
   growth?: 'slow' | 'medium';
 }
@@ -142,7 +142,7 @@ export interface GrammarInfo {
 export interface Drill {
   id: string;
   point: string;
-  kind: 'verb' | 'article' | 'preposition';
+  kind: 'verb' | 'article' | 'preposition' | 'adjective';
   /** the lesson that must be passed first */
   lesson: string;
   /** the sentence with ___ */
@@ -151,9 +151,9 @@ export interface Drill {
   /** the whole sentence, shown and read aloud after the answer */
   full: string;
   sv: string;
-  /** kinds 'article' and 'preposition': the buttons */
+  /** kinds 'article', 'preposition' and 'adjective': the buttons */
   options?: string[];
-  /** kind 'verb' */
+  /** kinds 'verb' and 'adjective' (the dictionary word) */
   word?: string; tense?: string; person?: number;
 }
 

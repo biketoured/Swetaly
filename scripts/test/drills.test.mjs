@@ -5,8 +5,9 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { build, TENSES } from '../build-app-content.mjs';
 import { loadContent, normalise } from '../lib/content.mjs';
-import { resolveCovers, verbExamples, growthOf, VERB_GROWTH } from '../lib/drills.mjs';
+import { resolveCovers, verbExamples, adjectiveExamples, adjForms, growthOf, VERB_GROWTH } from '../lib/drills.mjs';
 import yaml from 'js-yaml';
+import { readFileSync } from 'node:fs';
 
 const { data } = build();
 const content = loadContent(resolve(dirname(fileURLToPath(import.meta.url)), '..', '..'));
@@ -137,4 +138,41 @@ test('growth groups (2026-12-13): essere and avere points are slow, a point take
   assert.equal(growthOf(['d'], words), 'medium');
   assert.equal(growthOf(['c'], words), undefined);
   assert.equal(Object.keys(VERB_GROWTH).length, 12);
+});
+
+test('adjectives (2026-12-20): story lines only where a noun shows the gender; set phrases and clashes left out', () => {
+  const ds = data.drills.filter(d => d.kind === 'adjective');
+  const has = it => ds.some(d => d.it === it);
+  assert.ok(has('Buongiorno! Frutta ___!'), 'frutta (f) → fresca');
+  assert.ok(has('Un ___ giorno!'), 'giorno (m) → altro');
+  assert.ok(!ds.some(d => d.full.startsWith('Ma è piccolo')), 'latta (f) clashes with piccolo (m)');
+  assert.ok(!ds.some(d => /mi è molto/i.test(d.full)), 'mi è caro is a set phrase');
+  assert.ok(!ds.some(d => d.full.startsWith('Ecco: piccolo')), 'no noun in the line: only a guess');
+  for (const d of ds) assert.deepEqual(d.options.length, 2, d.id);
+  assert.equal(data.grammar['g-adj-agreement-sg'].drill, 'adjective');
+});
+
+test('adjectives: forms, covers and example sets; mistakes stop the build', () => {
+  const w = (it, forms) => ({ id: 'w-x', it, pos: 'adj', forms });
+  assert.deepEqual(adjForms(w('fresco', ['fresco', 'fresca', 'freschi', 'fresche'])).pl.map(f => f.form), ['freschi', 'fresche']);
+  assert.deepEqual(adjForms(w('grande', ['grande'])).sg.map(f => f.form), ['grande']);
+  assert.equal(adjForms(w('blu', ['blu'])), null);
+  const run = covers => () => resolveCovers({ id: 'g-x', file: 'g-x.yaml', covers }, content, data.words, TENSES);
+  assert.throws(run({ adjectives: ['w-panino'] }), /not an adjective/);
+  assert.throws(run({ adjectives: ['w-piccolo'], numbers: ['dual'] }), /unknown number/);
+  assert.throws(run({ adjectives: ['w-piccolo'], numbers: ['sg', 'pl'] }), /plural forms/);
+  assert.throws(run({ adjectives: ['w-piccolo'], articles: ['il'] }), /use one/);
+  const words = { 'w-piccolo': w('piccolo', ['piccolo', 'piccola', 'piccoli', 'piccole']) };
+  const doc = rows => [{ file: 'adjective-examples.yaml', examples: { 'w-piccolo': rows } }];
+  const out = adjectiveExamples(doc([{ it: 'La casa è [piccola].', sv: 'Huset är litet.' }, { it: '', sv: '' }]), words);
+  assert.deepEqual(out['w-piccolo'], [{ it: 'La casa è piccola.', sv: 'Huset är litet.', gap: 'La casa è ___.', answer: 'piccola', number: 'sg' }]);
+  assert.throws(() => adjectiveExamples(doc([{ it: 'La casa è piccola.', sv: 'x' }]), words), /adjective-examples\.yaml.*\[ \] exactly once/);
+  assert.throws(() => adjectiveExamples(doc([{ it: 'La casa è [grande].', sv: 'x' }]), words), /not a form of piccolo/);
+  assert.throws(() => adjectiveExamples(doc([{ it: 'La casa è [piccola].', sv: '' }]), words), /Swedish is missing/);
+});
+
+test('the adjective example file loads (empty rows are skipped)', () => {
+  const doc = yaml.load(readFileSync(resolve(dirname(fileURLToPath(import.meta.url)), '..', '..', 'content', 'words', 'adjective-examples.yaml'), 'utf8'));
+  assert.ok(doc.adjective_examples && typeof doc.adjective_examples === 'object');
+  assert.doesNotThrow(() => adjectiveExamples([{ file: 'adjective-examples.yaml', examples: doc.adjective_examples }], data.words));
 });

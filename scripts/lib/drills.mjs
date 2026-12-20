@@ -5,7 +5,9 @@
 //   covers: {verbs: [w-essere], tense: presente, persons: [io, tu, lei]}   or   {conj: are, …}   → blank a verb form
 //   covers: {articles: [il, la, "l'"]}                                                           → blank an article
 //   covers: {prepositions: [di, a, in, per]}                                                     → blank a preposition
-// Edvard's example sentences (content/words/verb-examples.yaml) give more drills: one sentence, six persons.
+//   covers: {adjectives: [w-piccolo], numbers: [sg]}                                             → blank an adjective (2026-12-20)
+// Edvard's example sentences (content/words/verb-examples.yaml) give more drills: one sentence, six persons;
+// his adjective sets (content/words/adjective-examples.yaml) give one drill per sentence.
 //
 // How it fails: a wrong id, person, tense or sentence stops the build with the file named (ContentError).
 // Something merely suspicious (a word that may change with the person) is a warning.
@@ -23,6 +25,34 @@ const PERSONAL = new Set(('mi ti si ci vi io tu lui lei noi voi loro me te sé s
 const list = x => (x == null ? [] : Array.isArray(x) ? x : [x]);
 const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
 
+/**
+ * The forms of a regular adjective with their gender and number: [{form, gender: m|f|null, number: sg|pl}].
+ * -o adjectives: -o, -a in the singular; the plural (-i, -e) is taken from the dictionary's forms, because
+ * fresco → freschi and vecchio → vecchi can't be guessed. -e adjectives: -e (both genders), plural -i. null = neither.
+ */
+export function adjForms(w) {
+  const base = normalise(w.it);
+  const forms = (w.forms ?? []).map(normalise);
+  if (/o$/.test(base)) {
+    const stem = base.slice(0, -1);
+    return { type: 'o',
+      sg: [{ form: base, gender: 'm', number: 'sg' }, { form: stem + 'a', gender: 'f', number: 'sg' }],
+      pl: [...forms.filter(f => f !== base && /i$/.test(f)).slice(0, 1).map(form => ({ form, gender: 'm', number: 'pl' })),
+           ...forms.filter(f => f !== base && /e$/.test(f)).slice(0, 1).map(form => ({ form, gender: 'f', number: 'pl' }))] };
+  }
+  if (/e$/.test(base)) {
+    return { type: 'e', sg: [{ form: base, gender: null, number: 'sg' }],
+      pl: forms.filter(f => f !== base && /i$/.test(f)).slice(0, 1).map(form => ({ form, gender: null, number: 'pl' })) };
+  }
+  return null;
+}
+
+/** A noun token's number: singular when it is the dictionary's base form (il panino → panino). */
+function nounNumber(w, tok) {
+  const base = normalise(w.it).replace(/^(il|lo|la|l'|i|gli|le)\s+/, '').replace(/^l'/, '');
+  return tok === base ? 'sg' : 'pl';
+}
+
 /** Checks one grammar point's `covers` and resolves it against the dictionary. null = the point isn't drilled. */
 export function resolveCovers(point, content, words, tenses) {
   const c = point.covers;
@@ -30,7 +60,22 @@ export function resolveCovers(point, content, words, tenses) {
   const bad = msg => { throw new ContentError(point.file ?? point.id, `${point.id}: covers: ${msg}`); };
   const skip = new Set(list(c.skip));
   for (const id of skip) if (!content.ids.has(id)) bad(`skip names the line "${id}", which does not exist`);
-  if ([c.articles, c.prepositions, c.verbs ?? c.conj].filter(Boolean).length > 1) bad('has more than one of articles, prepositions and verbs; use one');
+  if ([c.articles, c.prepositions, c.adjectives, c.verbs ?? c.conj].filter(Boolean).length > 1) bad('has more than one of articles, prepositions, adjectives and verbs; use one');
+  if (c.adjectives) {
+    const numbers = list(c.numbers ?? ['sg']);
+    for (const n of numbers) if (!['sg', 'pl'].includes(n)) bad(`unknown number "${n}" (allowed: sg, pl)`);
+    const adjectives = new Map();
+    for (const id of list(c.adjectives)) {
+      if (!words[id]) bad(`adjective "${id}" is not in the dictionary`);
+      if (words[id].pos !== 'adj') bad(`"${id}" is not an adjective in the dictionary (pos: ${words[id].pos})`);
+      const f = adjForms(words[id]);
+      if (!f) bad(`adjective "${id}" must end in -o or -e (${words[id].it})`);
+      if (numbers.includes('pl') && !f.pl.length) bad(`adjective "${id}" needs its plural forms in the dictionary (forms:)`);
+      const forms = [...(numbers.includes('sg') ? f.sg : []), ...(numbers.includes('pl') ? f.pl : [])];
+      adjectives.set(id, { forms, type: f.type });
+    }
+    return { kind: 'adjective', adjectives, numbers, skip };
+  }
   if (c.prepositions) {
     const prepositions = list(c.prepositions).map(normalise);
     for (const p of prepositions) if (![...(content.index.single.get(p) ?? [])].some(id => words[id]?.pos === 'prep')) bad(`"${p}" is not a preposition in the dictionary`);
@@ -39,7 +84,7 @@ export function resolveCovers(point, content, words, tenses) {
   if (c.articles) {
     return { kind: 'article', articles: list(c.articles).map(normalise), skip };
   }
-  if (!c.verbs && !c.conj) bad('needs verbs, conj, articles or prepositions');
+  if (!c.verbs && !c.conj) bad('needs verbs, conj, articles, prepositions or adjectives');
   const tense = c.tense ?? 'presente';
   if (!tenses[tense]) bad(`unknown tense "${tense}" (allowed: ${Object.keys(tenses).join(', ')})`);
   const persons = list(c.persons ?? PERSON_KEYS).map(p => {
@@ -100,6 +145,22 @@ function lineHits(line, point, cov, content, words, names) {
       if (t.multi || !cov.prepositions.includes(t.tok)) continue;   // a set phrase (per favore, in tutto): not a choice
       const dup = toks.some(x => x !== t && x.tok === t.tok);     // the same one elsewhere gives the answer away
       out.push({ start: t.start, end: t.end, dup, it: blanked(t.start, t.end), answer: t.tok, options: cov.prepositions });
+    }
+  } else if (cov.kind === 'adjective') {
+    // the line must show what the adjective agrees with: a noun of the answer's gender (and number), and no noun that
+    // points the other way ("Ma è piccolo… e di latta!" has latta, f: left out). Lines with no noun are left out too.
+    const nouns = toks.flatMap(t => t.multi ? [] : t.ids.filter(x => words[x]?.pos === 'noun').map(x => ({ g: words[x].gender, n: nounNumber(words[x], t.tok) })));
+    for (const t of toks) {
+      if (t.multi) continue;                                  // part of a set phrase (mi è caro): not a choice
+      const id = t.ids.find(x => cov.adjectives.has(x));
+      if (!id) continue;
+      const { forms } = cov.adjectives.get(id);
+      const f = forms.find(x => x.form === t.tok);
+      if (!f || forms.length < 2) continue;                   // an irregular form (bel), or nothing to choose (grande in sg)
+      const fits = x => (!f.gender || x.g === f.gender) && x.n === f.number;
+      if (!nouns.some(fits) || nouns.some(x => !fits(x))) continue;
+      const dup = toks.some(x => x !== t && x.tok === t.tok);
+      out.push({ start: t.start, end: t.end, dup, it: blanked(t.start, t.end), answer: line.it.slice(t.start, t.end), word: id, options: forms.map(x => x.form) });
     }
   } else {
     toks.forEach((t, i) => {
@@ -180,6 +241,33 @@ export function verbExamples(docs, content, words, tenses, warn) {
 }
 
 /**
+ * Edvard's adjective sets (2026-12-20): {w-piccolo: [{it: "Il cane è [piccolo].", sv: "Hunden är liten."}]}.
+ * The word in brackets is the answer and must be a form of that adjective. Returns wordId → [{it, sv, gap, answer}].
+ */
+export function adjectiveExamples(docs, words) {
+  const out = {};
+  for (const { file, examples } of docs) for (const [id, rows] of Object.entries(examples ?? {})) {
+    const bad = msg => { throw new ContentError(file, `${id}: ${msg}`); };
+    if (!words[id]) bad('is not in the dictionary');
+    if (words[id].pos !== 'adj') bad('is not an adjective in the dictionary');
+    const f = adjForms(words[id]);
+    if (!f) bad(`must end in -o or -e (${words[id].it})`);
+    const all = [...f.sg, ...f.pl];
+    for (const r of list(rows).filter(r => r && (String(r.it ?? '').trim() || String(r.sv ?? '').trim()))) {
+      const it = String(r.it ?? '').trim(), svText = String(r.sv ?? '').trim();
+      const m = it.match(/\[([^\]]+)\]/g) ?? [];
+      if (m.length !== 1) bad(`"${it}": mark the adjective with [ ] exactly once`);
+      if (!svText) bad(`"${it}": the Swedish is missing`);
+      const answer = m[0].slice(1, -1).trim();
+      const form = all.find(x => x.form === normalise(answer));
+      if (!form) bad(`"${it}": [${answer}] is not a form of ${words[id].it} (${all.map(x => x.form).join(', ')}${f.pl.length ? '' : '; plurals: add them to forms: in the dictionary'})`);
+      (out[id] ??= []).push({ it: it.replace(m[0], answer), sv: svText, gap: it.replace(m[0], BLANK), answer, number: form.number });
+    }
+  }
+  return out;
+}
+
+/**
  * The twelve core verbs (Edvard, 2026-12-12: the most frequent irregular verbs, from quickitalian.eu's "Italian
  * Irregular Verbs", ordered by corpus frequency) grow slower in the grammar dojo: a right review strengthens the point
  * less, so it takes more repetition. Two groups (Edvard, 2026-12-13; the choice is Claude's); the factors are in
@@ -210,6 +298,7 @@ export function buildGrammar(content, words, tenses, warn) {
   for (const n of content.notes.values()) if (n.grammar) noteGrammar[n.id] = n.grammar;
 
   const examples = verbExamples(content.verbExamples ?? [], content, words, tenses, warn);
+  const adjSets = adjectiveExamples(content.adjExamples ?? [], words);
   const points = {}, drills = [], covers = new Map();
   for (const g of content.grammar.values()) {
     const cov = resolveCovers(g, content, words, tenses);
@@ -236,6 +325,18 @@ export function buildGrammar(content, words, tenses, warn) {
       })));
     }
     if (!drilled) warn(`${wordId}: its ${tense} example sentences show in the verb tree, but no grammar point in a lesson drills them yet`);
+  }
+  // adjective sets → one drill per sentence, with the forms the point covers as buttons
+  for (const [wordId, rows] of Object.entries(adjSets)) {
+    const cov = [...covers].find(([, c]) => c.kind === 'adjective' && c.adjectives.has(wordId));
+    if (!cov) { warn(`${wordId}: adjective example sentences, but no grammar point in a lesson drills this adjective yet`); continue; }
+    const [pid, c] = cov, forms = c.adjectives.get(wordId).forms.map(x => x.form);
+    rows.forEach((r, i) => {
+      if (!c.numbers.includes(r.number)) { warn(`${wordId}: "${r.it}" waits for the plural (${pid} drills ${c.numbers.join(', ')})`); return; }
+      if (forms.length < 2) return;                          // grande in the singular: nothing to choose
+      drills.push({ id: `${wordId}:adj:${i}`, point: pid, kind: 'adjective', lesson: words[wordId].taughtIn ?? null,
+        it: r.gap, answer: r.answer, full: r.it, sv: r.sv, word: wordId, options: forms });
+    });
   }
   // the verb + tense pairs the dojo drills for verbs a lesson has taught: each gets an example block (lib/skeletons.mjs)
   const wanted = new Map();

@@ -32,7 +32,7 @@ Hippolangus/
 ├─ panel/charter.md      how the 21-member panel works
 │
 ├─ content/              ← Edvard's workspace: YAML and Markdown only
-│   ├─ words/            a1.yaml (every word: id, article, Swedish gloss, prompt), verb-examples.yaml
+│   ├─ words/            a1.yaml (every word: id, article, Swedish gloss, prompt), verb-examples.yaml, adjective-examples.yaml (Edvard's sentences for the grammar dojo)
 │   ├─ grammar/          one file per grammar point; `covers:` feeds the grammar dojo
 │   ├─ lessons/          L001.yaml …: chapters, exercises, new words, dessert
 │   ├─ uttal/            the Uttalsdojo: one sound lesson per file (U01-ci.yaml …; plan in proposals/italian-sounds.md)

@@ -45,7 +45,7 @@ export function DrillView({ drill: d, where, lessonId, practice = false, onNext,
 
   return (
     <>
-      <h2 className="kind">{t(d.kind === 'verb' ? 'grammarDojo.verb' : d.kind === 'article' ? 'grammarDojo.article' : 'grammarDojo.preposition')}</h2>
+      <h2 className="kind">{t(d.kind === 'verb' ? 'grammarDojo.verb' : d.kind === 'article' ? 'grammarDojo.article' : d.kind === 'adjective' ? 'grammarDojo.adjective' : 'grammarDojo.preposition')}</h2>
       <p className="gapline" lang="it">{before}<span className="blank" aria-label={t('ex.gap')} />{after}</p>
       <p className="muted">{d.sv}</p>
       {d.kind === 'verb' && w && (

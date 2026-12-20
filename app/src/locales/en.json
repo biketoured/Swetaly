@@ -143,6 +143,7 @@
     "verb": "Type the right form of the verb",
     "article": "Pick the right article",
     "preposition": "Pick the right preposition",
+    "adjective": "Pick the right form of the adjective",
     "missed": "This rule comes back tomorrow, with another sentence.",
     "rule": "Show the rule",
     "nothingDue": "No grammar to review right now.",
