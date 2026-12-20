@@ -2,10 +2,16 @@ arc: jacob
 status: started
 title: {sv: "Jacob och rötterna"}
 premise:
-  sv: "Jacob, 34, är italiensk-amerikan och tillbringar semestern med att utforska sina rötter. Han har varit i Italien i två månader men har inte riktigt lärt sig språket än. Han reser på motorcykel och hälsar på släktingar."
+  sv: "Jacob, 34, är italiensk-amerikan och tillbringar semestern med att utforska sina rötter. Han har varit i Italien i två månader men har inte riktigt lärt sig språket än. Han reser på motorcykel och hälsar på släktingar. Han samlar farfars papper för att kunna söka italienskt medborgarskap, och ledigheten tar slut: en kapplöpning mot kalendern."
 decided:
   - "Story #6 (Edvard, 2026-12-07). L008: Jacob at the bar in a small village in Emilia-Romagna; he orders 'un latte, per favore' and gets milk. L009: he crosses paths with Axel in Verona, where his zio lives."
+  - "Purpose (Edvard, 2026-12-20): Jacob wants Italian citizenship through his farfar and must collect farfar's papers during his leave, so he races the calendar. Seed in L008: the old man at the bar reads farfar's name on a slip and goes quiet (L008-c2-18)."
+  - "In the zio's attic in Verona: a suitcase left by farfar, with a visiting card from Hotel Amor in Rome, a date and a clue that leads Jacob onwards (Edvard, 2026-12-20). Links Jacob to the hotel arc."
+  - "Facts: Italy's 2025 reform (Decree-Law 36/2025, Law 74/2025) limits citizenship by descent; a grandparent born in Italy who held only Italian citizenship still qualifies, per consulate pages (2026-12-20). Rules are litigated: verify before any lesson states them, and keep the story vague ('farfars papper')."
 open:
+  - "Who was farfar to the village above Modena? Why does the old man go quiet? (L008 seed)"
+  - "How many days of leave are left, and when does Jacob fly home?"
+  - "The date and the clue on the Hotel Amor card."
   - "Where in the US is he from? Which relatives, and where (the village in L008 is not named)?"
   - "His zio in Verona: name, age. Father's side (Edvard, L008 §5 q1, 2026-12-07): his farfar is from Modena, the zio in Verona is his farbror, so Jacob's surname is presumably Italian."
   - "How his story shares the slots with the other five (no slots after L009 yet)."

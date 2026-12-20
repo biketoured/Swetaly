@@ -7,7 +7,9 @@ decided:
   - "Axel replaces the road trip as story #4 (Edvard, 2026-12-07: 'Replace #4 with Axel'). The road-trip premise ('someone makes a road trip through Italy') is dropped; it is in git history (content/world/road-trip.yaml)."
   - "L001–L006 are the start of this story (re-tagged from the side stories, 2026-12-07)."
   - "In L009 Axel crosses paths with Jacob in Verona, where Jacob's zio lives (Edvard, 2026-12-07)."
+  - "Purpose (Edvard, 2026-12-20): in L009 nonna's bag holds a letter with a name and an address in Monza (L009-c1-07). Axel becomes a courier, so Monza is more than the race."
 open:
+  - "Who is the letter for, and what is in it? (nonna's old love, a sister, a debt?)"
   - "How the story goes on after Verona, and when it reaches Monza."
   - "How Axel's lessons share the slots with the other five stories (the curriculum still has the road-trip runs from L056; now labelled axel)."
 characters: []   # Axel and the people of L001–L006 are listed in side.yaml

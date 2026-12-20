@@ -41,7 +41,7 @@ chapters:
       - {id: L009-c1-05, who: axel,          it: "Basta! Ho sete e ho fame.",    sv: "Nu räcker det! Jag är törstig och hungrig.", cl: "Räcker! Jag-har törst och jag-har hunger."}
       - {id: L009-c1-17, who: axel,          it: "Vorrei riposare un po'.",       sv: "Jag skulle vilja vila lite.", cl: "Jag-skulle-vilja vila en bit."}
       - {id: L009-c1-06, who: escursionista, it: "Va bene. Dov'è l'acqua?",       sv: "Okej. Var är vattnet?", cl: "Går bra. Var-är vattnet?"}
-      - {id: L009-c1-07, action: {sv: "Axel öppnar nonnans påse: bröd, en flaska vatten och en flaska vin.", en: ""}}
+      - {id: L009-c1-07, action: {sv: "Axel öppnar nonnans påse: bröd, en flaska vatten och en flaska vin. Längst ner ligger ett kuvert med ett namn och en adress i Monza.", en: ""}}   # story purpose (Edvard, 2026-12-20): Axel becomes a courier; who the letter is for stays open
       - {id: L009-c1-15, action: {sv: "Innan Axel hinner dricka tar vandraren vattenflaskan. Han dricker. Och dricker. Flaskan är tom.", en: ""}}
       - {id: L009-c1-16, who: axel,          it: "La bottiglia… è tua.",          sv: "Flaskan… är din.", cl: "Flaskan… är din."}
       - {id: L009-c1-09, who: escursionista, it: "Grazie mille! E il vino? È tuo?", sv: "Tack så mycket! Och vinet? Är det ditt?", cl: "Tack tusen! Och vinet? Det-är ditt?"}

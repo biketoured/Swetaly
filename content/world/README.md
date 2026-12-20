@@ -8,8 +8,10 @@ Names of characters and places listed here count as names in the checker (not as
 |---|---|
 | `roger.yaml` | Roger, a Swede who wants to move to Italy; over the course he moves to, and lives in, a small village in Abruzzo |
 | `students.yaml` | Two students in a university city (like Matteo and Silvia) |
-| `hotel-roma.yaml` | A hotel in Rome |
-| `road-trip.yaml` | Someone on a road trip through Italy |
+| `hotel-roma.yaml` | Hotel Amor in Rome, run-down with a glamorous past; Arianna has just inherited it (from L020) |
+| `axel.yaml` | Axel, 19, a Swede on an interrail trip (L001–L011; replaced the road trip, 2026-12-07) |
+| `jacob.yaml` | Jacob, 34, Italian-American on a motorbike, collecting his farfar's papers (from L008) |
+| `bikepacker.yaml` | A bikepacker always on the move (starts later; added 2026-12-20) |
 | `sicily.yaml` | A couple who live in Sicily |
 | `side.yaml` | Stand-alone side stories and the first, light lessons: one-off characters and places |
 
