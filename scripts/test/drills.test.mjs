@@ -8,6 +8,7 @@ import { loadContent, normalise } from '../lib/content.mjs';
 import { resolveCovers, verbExamples, adjectiveExamples, adjForms, growthOf, VERB_GROWTH } from '../lib/drills.mjs';
 import yaml from 'js-yaml';
 import { readFileSync } from 'node:fs';
+import { addAdjSkeletons, adjSkeletonsSafe } from '../lib/skeletons.mjs';
 
 const { data } = build();
 const content = loadContent(resolve(dirname(fileURLToPath(import.meta.url)), '..', '..'));
@@ -160,7 +161,7 @@ test('adjectives: forms, covers and example sets; mistakes stop the build', () =
   const run = covers => () => resolveCovers({ id: 'g-x', file: 'g-x.yaml', covers }, content, data.words, TENSES);
   assert.throws(run({ adjectives: ['w-panino'] }), /not an adjective/);
   assert.throws(run({ adjectives: ['w-piccolo'], numbers: ['dual'] }), /unknown number/);
-  assert.throws(run({ adjectives: ['w-piccolo'], numbers: ['sg', 'pl'] }), /plural forms/);
+  assert.throws(run({ adjectives: ['w-perfetto'], numbers: ['sg', 'pl'] }), /plural forms/);
   assert.throws(run({ adjectives: ['w-piccolo'], articles: ['il'] }), /use one/);
   const words = { 'w-piccolo': w('piccolo', ['piccolo', 'piccola', 'piccoli', 'piccole']) };
   const doc = rows => [{ file: 'adjective-examples.yaml', examples: { 'w-piccolo': rows } }];
@@ -175,4 +176,19 @@ test('the adjective example file loads (empty rows are skipped)', () => {
   const doc = yaml.load(readFileSync(resolve(dirname(fileURLToPath(import.meta.url)), '..', '..', 'content', 'words', 'adjective-examples.yaml'), 'utf8'));
   assert.ok(doc.adjective_examples && typeof doc.adjective_examples === 'object');
   assert.doesNotThrow(() => adjectiveExamples([{ file: 'adjective-examples.yaml', examples: doc.adjective_examples }], data.words));
+});
+
+test('adjective skeletons: a new adjective gets four empty rows; an existing block is never touched', () => {
+  const old = '# notes\nadjective_examples:\n  w-piccolo:\n    - it: "il cane è [piccolo]"\n      sv: "hunden är liten"\n';
+  const { text, added } = addAdjSkeletons(old, ['w-piccolo', 'w-dolce']);
+  assert.deepEqual(added, ['w-dolce (4)']);
+  const doc = yaml.load(text).adjective_examples;
+  assert.deepEqual(doc['w-piccolo'], [{ it: 'il cane è [piccolo]', sv: 'hunden är liten' }]);
+  assert.deepEqual(doc['w-dolce'], Array(4).fill({ it: '', sv: '' }));
+  assert.ok(text.startsWith('# notes\n'), 'comments stay');
+  assert.ok(adjSkeletonsSafe(old, text, ['w-piccolo', 'w-dolce']));
+  assert.ok(!adjSkeletonsSafe(old, text.replace('hunden', 'katten'), ['w-dolce']), 'a changed sentence is caught');
+  assert.deepEqual(addAdjSkeletons('', ['w-x']).added, ['w-x (4)']);
+  assert.ok(data.drills && build().wantedAdj.includes('w-fresco'), 'L021 teaches fresco');
+  assert.ok(!build().wantedAdj.includes('w-quanto'), 'adjectives before the first adjective point are left out');
 });

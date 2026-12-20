@@ -331,8 +331,10 @@ export function buildGrammar(content, words, tenses, warn) {
     const cov = [...covers].find(([, c]) => c.kind === 'adjective' && c.adjectives.has(wordId));
     if (!cov) { warn(`${wordId}: adjective example sentences, but no grammar point in a lesson drills this adjective yet`); continue; }
     const [pid, c] = cov, forms = c.adjectives.get(wordId).forms.map(x => x.form);
+    const waiting = rows.filter(r => !c.numbers.includes(r.number)).length;
+    if (waiting) warn(`${wordId}: ${waiting} example sentence(s) wait for the plural (${pid} drills ${c.numbers.join(', ')})`);
     rows.forEach((r, i) => {
-      if (!c.numbers.includes(r.number)) { warn(`${wordId}: "${r.it}" waits for the plural (${pid} drills ${c.numbers.join(', ')})`); return; }
+      if (!c.numbers.includes(r.number)) return;
       if (forms.length < 2) return;                          // grande in the singular: nothing to choose
       drills.push({ id: `${wordId}:adj:${i}`, point: pid, kind: 'adjective', lesson: words[wordId].taughtIn ?? null,
         it: r.gap, answer: r.answer, full: r.it, sv: r.sv, word: wordId, options: forms });
@@ -344,7 +346,15 @@ export function buildGrammar(content, words, tenses, warn) {
     if (words[v]?.taughtIn) wanted.set(`${v} ${cov.tense}`, { wordId: v, tense: cov.tense, lesson: words[v].taughtIn });
   }
   const wantedList = [...wanted.values()].sort((a, b) => a.lesson.localeCompare(b.lesson) || a.wordId.localeCompare(b.wordId));
-  return { points, drills: drills.filter(d => d.lesson), noteGrammar, examples, wanted: wantedList };
+  // adjectives a lesson teaches as new words, from the first lesson with an adjective point on (Edvard, 2026-12-20):
+  // each gets an empty block in adjective-examples.yaml. Earlier adjectives (italiano, quanto…) are added by hand.
+  const order = content.lessons.map(L => L.id);
+  const adjStarts = [...covers].filter(([, c]) => c.kind === 'adjective').map(([id]) => order.indexOf(taughtIn.get(id))).filter(i => i >= 0);
+  const wantedAdj = [];
+  if (adjStarts.length) for (const L of content.lessons.slice(Math.min(...adjStarts))) for (const id of L.new_words ?? []) {
+    if (words[id]?.pos === 'adj' && adjForms(words[id]) && !wantedAdj.includes(id)) wantedAdj.push(id);
+  }
+  return { points, drills: drills.filter(d => d.lesson), noteGrammar, examples, wanted: wantedList, wantedAdj };
 }
 
 /** The grammar points an exercise tests: those of its notes, plus an optional `grammar:` in the lesson file. */

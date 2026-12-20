@@ -25,7 +25,7 @@ The content build adds the empty rows itself (`scripts/lib/skeletons.mjs`): for 
 
 The sentences show under the verb tree at once. They become dojo questions when a grammar point in a lesson covers that verb and tense, and the lesson where the verb is taught is passed.
 
-**Write adjective sets** in `content/words/adjective-examples.yaml` (Edvard, 2026-12-20; instructions at the top): whole sentences with the adjective in `[ ]` once, e.g. `it: "La luna è [colorata]."` / `sv: "Månen är färgglad."`. The bracketed form is the answer; the buttons are the forms the point covers (now the singular, *piccolo / piccola*). Plural sentences are kept and wait (with a warning) until a point covers `numbers: [sg, pl]`. No empty rows are added automatically. A drill opens when the lesson that teaches the adjective is passed.
+**Write adjective sets** in `content/words/adjective-examples.yaml` (Edvard, 2026-12-20; instructions at the top): whole sentences with the adjective in `[ ]` once, e.g. `it: "La luna è [colorata]."` / `sv: "Månen är färgglad."`. The bracketed form is the answer; the buttons are the forms the point covers (now the singular, *piccolo / piccola*). Plural sentences are kept and wait (with a warning) until a point covers `numbers: [sg, pl]`. The content build adds four empty rows (m sg, f sg, m pl, f pl) for every adjective a lesson teaches as a new word, from the first lesson with an adjective point on (L021), when it has no block yet; same safety rules as for verbs (`writeAdjSkeletons` in scripts/lib/skeletons.mjs). Earlier adjectives (*italiano, nuovo*…) are added by hand. A drill opens when the lesson that teaches the adjective is passed.
 
 **Add a grammar point to the dojo** with `covers:` in its file, `content/grammar/g-….yaml`:
 ```yaml

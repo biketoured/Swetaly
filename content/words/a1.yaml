@@ -851,7 +851,7 @@ words:
   - {id: w-conoscere,    it: "conoscere",      pos: verb,   conj: ere, sv: "att lära känna, att träffa för första gången (*vorrei conoscere…* = jag skulle vilja träffa…)", en: ""}   # replaced incontrare (L015 q3, Edvard 2026-12-11)
   - {id: w-ci-vediamo,   it: "ci vediamo!",    pos: phrase, forms: ["ci vediamo"], sv: "vi ses! (ordagrant: vi ser oss)", en: ""}
   - {id: w-ogni,         it: "ogni",           pos: adj,    forms: ["ogni"], sv: "varje (*ogni anno* = varje år)", en: ""}
-  - {id: w-caro,         it: "caro",           pos: adj,    forms: ["caro", "cara"], sv: "kär, i brev (*caro Luca*, *cara Alice* = kära Alice); dyr (*è caro* = det är dyrt)", en: "", notes: [{id: n-caro, type: trap, misleads: [sv], sv: "*Caro* betyder både kär och dyr: *caro Luca* = käre Luca, *è troppo caro* = det är för dyrt, *mi è caro* = det är kärt för mig. Sammanhanget avgör. Redan latinets *carus* hade båda betydelserna.", en: ""}]}
+  - {id: w-caro,         it: "caro",           pos: adj,    forms: ["caro", "cara", "cari", "care"], sv: "kär, i brev (*caro Luca*, *cara Alice* = kära Alice); dyr (*è caro* = det är dyrt)", en: "", notes: [{id: n-caro, type: trap, misleads: [sv], sv: "*Caro* betyder både kär och dyr: *caro Luca* = käre Luca, *è troppo caro* = det är för dyrt, *mi è caro* = det är kärt för mig. Sammanhanget avgör. Redan latinets *carus* hade båda betydelserna.", en: ""}]}
   - {id: w-lettera,      it: "la lettera",     pos: noun, gender: f, forms: ["lettera"], sv: "brevet", en: ""}   # side word (L015 q5)
   - id: w-noi
     it: "noi"
@@ -871,7 +871,7 @@ words:
   - {id: w-giugno,       it: "giugno",         pos: noun, gender: m, forms: ["giugno"], sv: "juni (*il due giugno* = den andra juni)", en: ""}
   - {id: w-fratello,     it: "il fratello",    pos: noun, gender: m, forms: ["fratello"], sv: "brodern (*mio fratello* = min bror)", en: ""}
   - {id: w-citta,        it: "la città",       pos: noun, gender: f, forms: ["città"], sv: "staden", en: ""}
-  - {id: w-vecchio,      it: "vecchio",        pos: adj,    forms: ["vecchio", "vecchia"], sv: "gammal (*la città vecchia* = gamla stan)", en: ""}
+  - {id: w-vecchio,      it: "vecchio",        pos: adj,    forms: ["vecchio", "vecchia", "vecchi", "vecchie"], sv: "gammal (*la città vecchia* = gamla stan)", en: ""}
   - {id: w-volere,       it: "volere",         pos: verb,   forms: ["voglio", "vuoi", "vuole", "vogliamo", "volete", "vogliono", "vorreste"], tables: {condizionale: ["vorrei", "vorresti", "vorrebbe", "vorremmo", "vorreste", "vorrebbero"]}, sv: "att vilja (*vuoi* = du vill, *vuole* = han/hon vill; *vorreste?* = skulle ni vilja?)", en: "", notes: [{id: n-volere-forms, type: trap, misleads: [it], sv: "*Volere* följer inte reglerna: *voglio*, *vuoi*, *vuole*, *vogliamo*, *volete*, *vogliono*. Lär dig dem som de är; hela verbet kommer i L027. Lägg märke till *vogliono*: de-formen slutar på *-ono*, inte *-ano*, eftersom *volere* inte är ett *-are*-verb.", en: ""}]}   # irregular; the grammar point is g-volere-potere
   - {id: w-te,           it: "te",             pos: pronoun, forms: ["te"], sv: "dig (efter preposition: *con te* = med dig)", en: "", prompt: "dig (efter preposition)"}
   - {id: w-davvero,      it: "davvero",        pos: adverb, forms: ["davvero"], sv: "verkligen; på riktigt? (*davvero*?)", en: ""}
@@ -1037,11 +1037,11 @@ words:
   # L021 (2026-12-20, Claude, from Edvard's brief: Julian at a village market near Verona; the box with a code lock)
   - {id: w-mercato,      it: "il mercato",     pos: noun, gender: m, forms: ["mercato"], sv: "marknaden, torghandeln", en: ""}   # Edvard's word
   - {id: w-frutta,       it: "la frutta",      pos: noun, gender: f, forms: ["frutta"], sv: "frukten, frukt (som helhet: *la frutta è fresca* = frukten är färsk)", en: ""}   # Edvard's word
-  - {id: w-fresco,       it: "fresco",         pos: adj,  forms: ["fresco", "fresca"], sv: "färsk; sval", en: ""}   # Edvard's word
+  - {id: w-fresco,       it: "fresco",         pos: adj,  forms: ["fresco", "fresca", "freschi", "fresche"], sv: "färsk; sval", en: ""}   # Edvard's word
   - {id: w-dolce,        it: "dolce",          pos: adj,  forms: ["dolce"], sv: "söt (*il dolce* = efterrätten); samma form för han- och hon-ord", en: ""}   # Edvard's word
   - {id: w-grande,       it: "grande",         pos: adj,  forms: ["grande"], sv: "stor; samma form för han- och hon-ord (*il mercato è grande*, *la città è grande*)", en: ""}   # Edvard's word; frequency list 104
-  - {id: w-piccolo,      it: "piccolo",        pos: adj,  forms: ["piccolo", "piccola"], sv: "liten", en: ""}   # Edvard's word
-  - {id: w-altro,        it: "altro",          pos: adj,  forms: ["altro", "altra"], sv: "annan, till (*un altro signore* = en annan herre; *un altro caffè* = en kaffe till)", en: ""}   # Edvard's word; frequency list 60
+  - {id: w-piccolo,      it: "piccolo",        pos: adj,  forms: ["piccolo", "piccola", "piccoli", "piccole"], sv: "liten", en: ""}   # Edvard's word
+  - {id: w-altro,        it: "altro",          pos: adj,  forms: ["altro", "altra", "altri", "altre"], sv: "annan, till (*un altro signore* = en annan herre; *un altro caffè* = en kaffe till)", en: ""}   # Edvard's word; frequency list 60
   - {id: w-stesso,       it: "stesso",         pos: adj,  forms: ["stesso", "stessa"], sv: "samma (*fa lo stesso* = det spelar ingen roll, ordagrant det gör detsamma)", en: ""}   # Edvard's word; frequency list 118
   - {id: w-orologio,     it: "l'orologio",     pos: noun, gender: m, forms: ["orologio"], sv: "klockan, armbandsuret", en: ""}   # Edvard: a wrist watch
   - {id: w-scrigno,      it: "lo scrigno",     pos: noun, gender: m, forms: ["scrigno"], sv: "skrinet, den lilla kistan (*lo* före *sc-*, som *lo zio*)", en: ""}   # Edvard's word

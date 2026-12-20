@@ -72,3 +72,46 @@ export function writeSkeletons(file, wanted) {
   writeFileSync(file, text);
   return added;
 }
+
+// ---------- adjectives (Edvard, 2026-12-20): content/words/adjective-examples.yaml ----------
+// When a lesson teaches an adjective as a new word, the build adds an empty block of four rows (one per form:
+// m sg, f sg, m pl, f pl) unless the adjective has a block already. Same safety rules as for verbs.
+export const ADJ_SKELETON_ROWS = 4;
+const ADJ_ROW = ['    - it: ""', '      sv: ""'];
+
+/** Adds the missing adjective blocks to the text of adjective-examples.yaml. wanted: [wordId]. Pure. */
+export function addAdjSkeletons(text, wanted, n = ADJ_SKELETON_ROWS) {
+  const lines = text.replace(/\s+$/, '').split('\n');
+  const added = [];
+  let start = lines.findIndex(l => /^adjective_examples:\s*(#.*)?$/.test(l));
+  if (start < 0) { lines.push('', 'adjective_examples:'); start = lines.length - 1; }
+  for (const wordId of wanted) {
+    const end = blockEnd(lines, start, 0);
+    if (lines.some((l, i) => i > start && i < end && keyLine(wordId, 2).test(l))) continue;   // exists: never topped up
+    lines.splice(end, 0, `  ${wordId}:`, ...Array(n).fill(ADJ_ROW).flat());
+    added.push(`${wordId} (${n})`);
+  }
+  return { text: lines.join('\n') + '\n', added };
+}
+
+/** True when every adjective row of the old file is unchanged, the new rows are empty, and each wanted block exists. */
+export function adjSkeletonsSafe(oldText, newText, wanted) {
+  let before, after;
+  try { before = yaml.load(oldText)?.adjective_examples ?? {}; after = yaml.load(newText)?.adjective_examples ?? {}; } catch { return false; }
+  for (const [id, rows] of Object.entries(before)) if (!isDeepStrictEqual(after?.[id] ?? null, rows ?? null)) return false;
+  for (const [id, rows] of Object.entries(after ?? {})) {
+    if (id in before) continue;
+    if (!(rows ?? []).every(r => r && r.it === '' && r.sv === '')) return false;
+  }
+  return wanted.every(id => after && id in after);
+}
+
+/** Adds the missing adjective blocks to the file. Returns the list added, or throws with the reason nothing was written. */
+export function writeAdjSkeletons(file, wanted) {
+  const old = existsSync(file) ? readFileSync(file, 'utf8') : '';
+  const { text, added } = addAdjSkeletons(old, wanted);
+  if (!added.length) return [];
+  if (!adjSkeletonsSafe(old, text, wanted)) throw new Error(`could not add empty adjective blocks safely to ${file}; it is unchanged (missing: ${added.join(', ')})`);
+  writeFileSync(file, text);
+  return added;
+}

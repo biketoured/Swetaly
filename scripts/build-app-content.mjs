@@ -16,7 +16,7 @@ import { loadContent, ContentError, tokenize, linkLine, conjugate, normalise } f
 import { makeCompiler, sv } from './lib/compile.mjs';
 import { buildGrammar, exercisePoints, grammarMarks } from './lib/drills.mjs';
 import { wordPrompt } from './lib/prompts.mjs';
-import { writeSkeletons } from './lib/skeletons.mjs';
+import { writeSkeletons, writeAdjSkeletons } from './lib/skeletons.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const args = process.argv.slice(2);
@@ -238,7 +238,7 @@ function build() {
     uttal,
   };
   data.marks = markParts(data, t => glossLine(t, content, glossary));
-  return { data, warnings: [...new Set(warnings)], wanted: grammar.wanted };
+  return { data, warnings: [...new Set(warnings)], wanted: grammar.wanted, wantedAdj: grammar.wantedAdj };
 }
 
 // ---------- main ----------
@@ -258,6 +258,10 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   try {
     const added = writeSkeletons(join(root, 'content', 'words', 'verb-examples.yaml'), result.wanted);
     if (added.length) console.log(`✓ Empty example rows added to content/words/verb-examples.yaml: ${added.join(', ')}`);
+  } catch (e) { console.warn(`  ! ${e.message}`); }
+  try {
+    const added = writeAdjSkeletons(join(root, 'content', 'words', 'adjective-examples.yaml'), result.wantedAdj ?? []);
+    if (added.length) console.log(`✓ Empty example rows added to content/words/adjective-examples.yaml: ${added.join(', ')}`);
   } catch (e) { console.warn(`  ! ${e.message}`); }
   const { lessons, words } = result.data;
   const nEx = lessons.reduce((s, l) => s + l.exercises.length, 0);
