@@ -34,7 +34,7 @@ export function ProduceCard({ wordId, where, lessonId, practice, onNext, onUndon
   };
   return (
     <>
-      <div className="kind">{t('ex.kind.produce')}</div>
+      <h2 className="kind">{t('ex.kind.produce')}</h2>
       <p className="prompt"><Rich text={w.prompt ?? w.sv} /></p>
       <TypedAnswer disabled={!!res} emptyMessage={LABELS.empty} hints={typedHints(w.it)}
         onSubmit={(text, hint) => { if (!text.trim()) return false; void submit(text, false, hint); return true; }}

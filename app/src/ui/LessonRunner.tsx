@@ -237,7 +237,7 @@ export function LessonRunner({ lesson: L, onLeave, onRetry, startAt }: { lesson:
       const w = content.words[step.wordId];
       body = (
         <>
-          <div className="kind">{t('lesson.word')}{step.attempt > 1 ? ` · ${t('ex.again')}` : ''}</div>
+          <h2 className="kind">{t('lesson.word')}{step.attempt > 1 ? ` · ${t('ex.again')}` : ''}</h2>
           <RevealCard key={viewKey} word={w} note={state.words.get(w.id)?.note} attempt={step.attempt} onRate={async (r: Rating) => {
             await log([{ type: 'answer', wordId: w.id, card: 'recognise', rating: r, source: 'self', where: 'lesson', lessonId: L.id, practice }]);
             if (r === 1) requeue(step, true);
@@ -428,7 +428,7 @@ function ExerciseView({ e, attempt, knownForms, onAnswer, onOverride, onUndo, on
     setAnswered({ grade, result, given, feedback, notes, evs });
   };
 
-  const kind = <div className="kind">{t(`ex.kind.${e.type}`)}{attempt > 1 ? ` · ${t('ex.again')}` : ''}</div>;
+  const kind = <h2 className="kind">{t(`ex.kind.${e.type}`)}{attempt > 1 ? ` · ${t('ex.again')}` : ''}</h2>;
   const label = (a: Answered) => a.grade === 'dont-know' ? t('ex.hereIsAnswer') : (LABELS[a.result as Result] ?? (a.grade === 'ok' ? LABELS.exact : LABELS.wrong));
   const fb = answered && (
     <Feedback grade={answered.grade} result={answered.result} label={label(answered)} overridden={overridden}

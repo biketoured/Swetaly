@@ -70,8 +70,13 @@ export function useApp(): Ctx {
   return c;
 }
 
+/** the largest root text size: the "Större" setting on the usual 16 px base */
+export const MAX_ROOT_PX = 16 * 1.3;
+
 export function applySettings(s: Settings): void {
-  document.documentElement.style.fontSize = `${100 * s.fontScale}%`;
+  // capped at the largest own setting (1.3 × 16 px), so a browser that also scales text from the phone's settings
+  // (Firefox on Android) can't push the layout past what it was built for (Edvard, 2026-12-20)
+  document.documentElement.style.fontSize = `min(${100 * s.fontScale}%, ${MAX_ROOT_PX}px)`;
   document.documentElement.lang = s.uiLang;
   document.documentElement.dataset.itstyle = s.itStyle;
   document.documentElement.dataset.wordline = s.wordLine;

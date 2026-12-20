@@ -42,8 +42,9 @@ test('the main page: a greeting, the next lesson, the tiles; Grammatikbok and Sp
   expect(screen.getByRole('heading', { level: 1 }).textContent).toMatch(/^(Buongiorno|Salve|Buona sera)$/);
   expect(document.querySelector('.nextlesson')!.textContent).toContain('L001');
   const tiles = [...document.querySelectorAll('.tile')] as HTMLButtonElement[];
-  expect(tiles.map(b => b.querySelector('.tile-label')!.textContent)).toEqual(['Ordlista', 'Grammatikbok', 'Dojo', 'Arkiv', 'Spel']);
-  expect(tiles.filter(b => b.disabled).map(b => b.querySelector('.tile-label')!.textContent)).toEqual(['Grammatikbok', 'Spel']);
+  const label = (b: HTMLButtonElement) => b.querySelector('.tile-label')!.textContent!.replace(/\u00ad/g, '');   // soft hyphen in Grammatik-bok
+  expect(tiles.map(label)).toEqual(['Ordlista', 'Grammatikbok', 'Dojo', 'Arkiv', 'Spel']);
+  expect(tiles.filter(b => b.disabled).map(label)).toEqual(['Grammatikbok', 'Spel']);
   expect(document.querySelector('.mainnav')).toBeNull();
 });
 

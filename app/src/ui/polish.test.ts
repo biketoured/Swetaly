@@ -1,6 +1,6 @@
 // Small polish (Edvard, 2026-12-17): the phone's status bar takes the theme's page colour, and screen changes know
 // whether they go deeper (slide in from the right) or back (from the left).
-import { statusBarColour } from './AppContext';
+import { statusBarColour, applySettings, DEFAULT_SETTINGS, MAX_ROOT_PX } from './AppContext';
 import { depth } from './App';
 
 test('the status bar takes the page colour', () => {
@@ -46,4 +46,11 @@ test('the painting is painted a slice per frame, at a pace, and stops when the p
     stop();                                          // the page was left before the first frame
     expect(caf).toHaveBeenCalled();
   } finally { raf.mockRestore(); caf.mockRestore(); }
+});
+
+test('the text size is capped at the largest own setting, whatever the browser adds (audit 2026-12-20)', () => {
+  expect(MAX_ROOT_PX).toBeCloseTo(20.8);
+  applySettings({ ...DEFAULT_SETTINGS, fontScale: 1.3 });
+  expect(document.documentElement.style.fontSize.replace(/\s/g, '')).toBe('min(130%,20.8px)');
+  applySettings(DEFAULT_SETTINGS);
 });

@@ -123,7 +123,10 @@ canvas.painting { display: block; width: 100%; height: 100%; -webkit-mask-image:
 .nextlesson .nl-kind { font-size: 1rem; }
 .nextlesson .nl-title { font-size: 1.4rem; font-weight: 700; }
 .nextlesson .nl-go { margin-top: auto; font-weight: 700; }
-.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+/* two equal columns that never grow past the screen; a long word breaks at its soft hyphen ("Grammatik-bok") at the
+   largest text size on a narrow phone (audit 2026-12-20) */
+.tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+.tile-label { overflow-wrap: break-word; }
 .tile { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 0.2rem; min-height: 6.25rem; background: var(--main); color: var(--on-main); text-align: center; }
 .tile svg { width: 30px; height: 30px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .tile svg text { fill: currentColor; stroke: none; font-family: 'EB Garamond', Georgia, serif; font-size: 21px; font-weight: 600; }
@@ -158,6 +161,8 @@ button:disabled { opacity: .55; cursor: default; }
 /* small polish (Edvard, 2026-12-20; "Små detaljer" in tools/anim-mockup): a button gives a little when pressed, and
    Android's grey tap flash is gone (the press shows the tap instead) */
 html { -webkit-tap-highlight-color: transparent; }
+/* one focus ring for keyboard use, in every theme (audit 2026-12-20); single rules below (.w, .tap, the book) refine it */
+:focus-visible { outline: 2px solid var(--sky-deep); outline-offset: 2px; }
 button { transition: transform 0.08s ease-out, filter 0.08s; }
 button:active:not(:disabled) { transform: scale(0.97); filter: brightness(0.94); }
 @media (prefers-reduced-motion: reduce) { button:active:not(:disabled) { transform: none; } .bar > div { transition: none; } }
@@ -222,14 +227,16 @@ html[data-wordline="accent"] .w:not(.plain) { border-bottom-color: var(--accent)
 .cl { margin-top: 0.15rem; font-size: 1.0625rem; font-style: italic; color: var(--story-cl); }
 .chaphead { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
 .chaphead p { margin: 0.4rem 0; }
+.chaphead button { flex-shrink: 0; white-space: nowrap; }   /* "Ordagrant" kept whole on narrow phones (audit 2026-12-20) */
 .chaphead button[aria-pressed="true"] { background: var(--sky-pale); border-color: var(--sky-deep); }
 .note { background: var(--paper); border-left: 4px solid var(--stone); padding: 0.5rem 0.75rem; margin: 0.6rem 0; font-size: 1.06rem; white-space: pre-line; }
 .note i { font-style: normal; font-weight: 600; }
-details summary { cursor: pointer; color: var(--main); min-height: 32px; }
+details summary { cursor: pointer; color: var(--main); min-height: 44px; padding: 0.45rem 0; box-sizing: border-box; }   /* 44 px tap row (audit 2026-12-20) */
 table { border-collapse: collapse; width: 100%; font-size: 1.06rem; } td, th { border-bottom: 1px solid var(--stone); padding: 0.35rem; text-align: left; }
 
 /* exercises */
-.kind { font-size: 0.875rem; letter-spacing: .02em; color: var(--muted); margin-top: 0.75rem; }
+/* the task type ("Välj rätt", "Skriv"…) is the sheet's heading for screen readers, styled as the small label it was (audit 2026-12-20) */
+.kind { font-size: 0.875rem; font-weight: 400; line-height: inherit; letter-spacing: .02em; color: var(--muted); margin: 0.75rem 0 0; }
 .prompt { font-size: 1.25rem; margin: 0.5rem 0; }
 .gapline { font-size: 1.375rem; margin: 0.75rem 0; }
 .blank { display: inline-block; min-width: 3em; border-bottom: 3px solid var(--text); }

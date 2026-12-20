@@ -49,6 +49,7 @@ export function DojoScreen({ onBack }: { onBack: () => void }) {
   };
   return (
     <main className="dojo">
+      <h1 className="sronly">{t('dojo.name')}</h1>   {/* the word dojo's heading for screen readers (audit 2026-12-20) */}
       <TopBar title={t('dojo.name')} onLeave={onBack} />
       {settings.backlogCounter && <p className="muted" aria-live="polite">{t('dojo.left', { n: queue.length })} · {t('dojo.doneToday', { n: doneCount })}</p>}
       {w ? (
