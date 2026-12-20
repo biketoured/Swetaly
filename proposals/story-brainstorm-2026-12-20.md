@@ -1,6 +1,6 @@
 # Story brainstorm: giving the arcs purpose (2026-12-20)
 
-**Status:** decided (2026-12-20); the humour fixes are still open. Applied: world files, L008-c1-01 and c2-18, L009-c1-07.
+**Status:** decided and applied (2026-12-20). Applied: world files, L008-c1-01 and c2-18, L009-c1-07.
 
 **Why:** Edvard (chat, 2026-12-20): the hotel arc (L020) is the first story where you are curious about where it goes, short and long term. The students' Gotland trip feels bland unless you relate to them, and leans on cheap humour. Axel's interrail trip feels generic, without a larger purpose. Jacob's format is good (always moving, obstacles, people), but his backstory lacks punch and motive. Small edits or additions, no big rewrites.
 
@@ -67,7 +67,7 @@ Svar: "Yeah, those upgrades will make it more believeable. And he needs to do th
 Svar: "Yeah, the addition to Axel makes sense." (chat)
 
 **Students** (and the humour fixes: all, some or none):
-Svar: "And the addition to the students also makes sense, but remember Luca and Alice are both studying in Trento at the same time, so the story continues as a student story there. They meet another Swede from another town who chose to study abroad in Trento and they go on escapades together in different constellations. Over time Alcie and Luca grows feelings." (chat) Humour fixes: not answered yet.
+Svar: "And the addition to the students also makes sense, but remember Luca and Alice are both studying in Trento at the same time, so the story continues as a student story there. They meet another Swede from another town who chose to study abroad in Trento and they go on escapades together in different constellations. Over time Alcie and Luca grows feelings." (chat) Humour fixes: "Add all three" (chat, 2026-12-20): applied in L014-c2-13, L017-c2-11, L018-c2-19.
 
 **Links** (Jacob ↔ hotel, Teresa, the Swede in socks, none):
 Svar: "Yeah links between stories is a great thing. I think the zio in Verona could have a suitcase in the attic, in it his grandfather has left a visit card of Hotel Amor with a date and reference/clue that leads him onwards." Also: "Bikepacker arc is another story, starting later. So note that for later in the arcs." (chat)

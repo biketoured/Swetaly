@@ -61,7 +61,7 @@ chapters:
     lines:
       - {id: L014-c2-01, action: {sv: "Lunch i Studenthuset. Felix lyxar till det med en räksmörgås, som han äter med kniv och gaffel.", en: ""}}   # Edvard's edit
       - {id: L014-c2-12, who: marta, it: "Mangi il pane con forchetta e coltello?! Che strano.", sv: "Äter du bröd med gaffel och kniv?! Vad konstigt.", cl: "Du-äter brödet med gaffel och kniv?! Vad konstigt."}   # Edvard's edit; owed: pane, forchetta, coltello
-      - {id: L014-c2-13, action: {sv: "Marta skakar på huvudet. Marta visar sin mobilskärm för de andra.", en: ""}}   # Edvard's edit (replaces Claude's bridge)
+      - {id: L014-c2-13, action: {sv: "Marta skakar på huvudet. Hon har en regel: bröd äts som i Neapel. Marta visar sin mobilskärm för de andra.", en: ""}}   # Edvard's edit (replaces Claude's bridge)
       - {id: L014-c2-02, who: marta, it: "Guarda! Tra un mese vado a Napoli.", sv: "Titta! Om en månad åker jag till Neapel.", cl: "Titta! Mellan en månad jag-går till Neapel."}   # Edvard's edit
       - {id: L014-c2-03, who: felix, it: "E io vado a Berlino per visitare un amico.", sv: "Och jag åker till Berlin för att hälsa på en vän.", cl: "Och jag går till Berlin för att-besöka en vän."}   # Edvard's edit
       - {id: L014-c2-04, who: luca,  it: "Ma… e la Svezia? Io vorrei viaggiare!", sv: "Men… och Sverige då? Jag skulle vilja resa!", cl: "Men… och Sverige? Jag skulle-vilja resa!"}   # teacher: "Ma la Svezia?" sounds like an objection

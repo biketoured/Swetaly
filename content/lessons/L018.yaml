@@ -82,7 +82,7 @@ chapters:
       - {id: L018-c2-18, who: marta, it: "No, no! Preferirei un caffè!",          sv: "Nej, nej! Jag skulle föredra en kaffe!", cl: "Nej, nej! Jag-skulle-föredra en kaffe!"}   # Edvard 2026-12-19
       - {id: L018-c2-11, who: efisio, it: "Con latte di pecora!",                  sv: "Med fårmjölk!", cl: "Med mjölk av får!"}
       - {id: L018-c2-12, who: inger, it: "Perfetto! È mio!",                      sv: "Perfekt! Den är min!", cl: "Perfekt! Är min!"}   # Edvard, step 6: Inger takes the cappuccino Marta refused
-      - {id: L018-c2-19, action: {sv: "Efisio hämtar ett stort osthjul från skafferiet och ställer det på bordet. Osten rör lite på sig.", en: ""}}   # Edvard's new ending (2026-12-17): Efisio's odd cheese
+      - {id: L018-c2-19, action: {sv: "Efisio hämtar ett stort osthjul från skafferiet och ställer det på bordet. Osten rör lite på sig. Efisio ser stolt ut, som om han visar upp en gammal vän.", en: ""}}   # Edvard's new ending (2026-12-17): Efisio's odd cheese
       - {id: L018-c2-20, who: efisio, it: "Ecco un formaggio molto speciale!",    sv: "Här är en väldigt speciell ost!", cl: "Här-är en ost mycket speciell!"}   # molto + adjective (n-molto-molta)
       - {id: L018-c2-21, who: inger, it: "Con i vermi!",                          sv: "Med maskar i!", cl: "Med de maskar!"}
       - {id: L018-c2-22, action: {sv: "Det är casu marzu: sardinsk fårost med levande larver i.", en: ""}}   # Il Post 2025-06-12; Wikipedia "Casu martzu". No claim on whether it may be sold (sources disagree)

@@ -72,7 +72,7 @@ chapters:
       - {id: L017-c2-08, who: alice, it: "Uso le mani perché è più facile.",        sv: "Jag använder händerna för att det är lättare.", cl: "Jag-använder händerna för-att är mer lätt."}   # Edvard
       - {id: L017-c2-09, who: alice, it: "E Felix usa le mani perché…",             sv: "Och Felix använder händerna för att…", cl: "Och Felix använder händerna för-att…"}   # Edvard (probabilmente cut for length)
       - {id: L017-c2-10, who: luca,  it: "…è tedesco!",                             sv: "…han är tysk!", cl: "…är tysk!"}   # Edvard; running joke since L012
-      - {id: L017-c2-11, action: {sv: "Alla skrattar. Felix protesterar. I Linköping åt han ju räksmörgås med kniv och gaffel.", en: ""}}   # callback to L014-c2-01
+      - {id: L017-c2-11, action: {sv: "Alla skrattar. Felix protesterar: han vill bli tagen på allvar. I Linköping åt han ju räksmörgås med kniv och gaffel.", en: ""}}   # callback to L014-c2-01
       - {id: L017-c2-22, who: felix, it: "Mangio il pane con forchetta e coltello…", sv: "Jag äter bröd med gaffel och kniv…", cl: "Jag-äter brödet med gaffel och kniv…"}   # Edvard   # Felix gets a voice; the gag grows (story editor, Johan)
       - {id: L017-c2-23, who: felix, it: "…e la pizza con le mani. Logico!",        sv: "…och pizza med händerna. Logiskt!", cl: "…och pizzan med händerna. Logiskt!"}   # Edvard
       - {id: L017-c2-24, action: {sv: "Efteråt går de ner till stranden nedanför muren. Där spelar några studenter beachvolley.", en: ""}}
