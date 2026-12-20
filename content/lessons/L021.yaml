@@ -42,7 +42,8 @@ chapters:
       - {id: L021-c1-04, who: fruttivendola, it: "Buongiorno! Frutta fresca!",     sv: "God morgon! Färsk frukt!",        cl: "God-morgon! Frukt färsk!"}
       - {id: L021-c1-05, who: escursionista, it: "La frutta è dolce?",             sv: "Är frukten söt?",                 cl: "Frukten är söt?"}
       - {id: L021-c1-06, who: fruttivendola, it: "Dolce e fresca! Come me!",       sv: "Söt och färsk! Som jag!",         cl: "Söt och färsk! Som mig!"}   # Claude: character humour; dolce does not change, fresca does
-      - {id: L021-c1-07, action: {sv: "Vid nästa stånd doftar det nybakat bröd och salami. Damen före Julian beställer en jättelik panino.", en: ""}}
+      - {id: L021-c1-07, action: {sv: "Vid nästa stånd doftar det nybakat bröd och salami. En dam står före Julian i kön.", en: ""}}
+      - {id: L021-c1-17, who: cliente,       it: "Un panino grande, per favore!",  sv: "En stor panino, tack!",          cl: "En smörgås stor, för vänlighet!"}   # story editor: let us hear the order Julian copies
       - {id: L021-c1-08, who: escursionista, it: "Lo stesso, per favore! Ho fame.", sv: "Samma, tack! Jag är hungrig.",  cl: "Det samma, för vänlighet! Jag-har hunger."}   # stesso: ordering "the same"
       - {id: L021-c1-09, who: venditore,     it: "Un altro panino grande!",        sv: "En stor panino till!",           cl: "En annan smörgås stor!"}
       - {id: L021-c1-10, action: {sv: "Julian tar också en färskpressad apelsinjuice.", en: ""}}   # Edvard: panino and orange juice
@@ -70,12 +71,13 @@ chapters:
       - {id: L021-c2-10, action: {sv: "Julian lyfter skrinet. Det väger nästan ingenting. Han knackar på locket: plåt.", en: ""}}
       - {id: L021-c2-11, who: escursionista, it: "Ma è piccolo… e di latta!",        sv: "Men det är ju litet… och av plåt!", cl: "Men det-är litet… och av plåt!"}   # Edvard: tin or a similar metal
       - {id: L021-c2-12, who: rigattiere,    it: "Fa lo stesso! È caro… per me.",   sv: "Det spelar ingen roll! Det är kärt… för mig.", cl: "Gör det samma! Det-är kärt… för mig."}   # stesso (Edvard's word) in fa lo stesso
-      - {id: L021-c2-13, action: {sv: "*Caro* betyder både dyr och kär. Skrinet är kanske inte dyrt. Men det är kärt för gubben, säger han, och det som är kärt kostar.", en: ""}}
+      - {id: L021-c2-13, action: {sv: "Caro betyder både dyr och kär. För gubben är skrinet kärt, säger han. Och det som är kärt är dyrt.", en: ""}}
       - {id: L021-c2-14, who: escursionista, it: "Cento euro?",                     sv: "Hundra euro?",                    cl: "Hundra euro?"}   # cento: owed
       - {id: L021-c2-15, who: rigattiere,    it: "No, questo scrigno è speciale!", sv: "Nej, det här skrinet är speciellt!", cl: "Nej, detta skrin är speciellt!"}   # Edvard: "No, questo scrigno …"
       - {id: L021-c2-16, action: {sv: "Julian har en begränsad budget, men hans nyfikenhet och vetgirighet tar över. Efter många dagars vandring längtar han efter överraskningar.", en: ""}}   # Edvard
       - {id: L021-c2-17, who: rigattiere,    it: "Allora… trecento euro per lo scrigno. Siamo d'accordo?", sv: "Nå… trehundra euro för skrinet. Är vi överens?", cl: "Alltså… trehundra euro för skrinet. Vi-är överens?"}   # Edvard
-      - {id: L021-c2-18, who: escursionista, it: "D'accordo, signore. Ecco a Lei.", sv: "Överens, signore. Varsågod.",   cl: "Överens, herre. Här-är till er."}   # Edvard: "Ecco a te" (signore says Lei, so a Lei)
+      - {id: L021-c2-18, who: escursionista, it: "D'accordo, signore. Ecco.",       sv: "Överens, signore. Varsågod.",   cl: "Överens, herre. Här-är."}   # Edvard: "Ecco a te"; teacher: a buyer says ecco, the seller ecco a Lei
+      - {id: L021-c2-24, action: {sv: "Julian räknar upp sedlarna en och en. Gubben stoppar dem i bröstfickan utan att räkna.", en: ""}}   # story editor: the money changes hands
       - {id: L021-c2-22, who: rigattiere,    it: "E l'orologio?",                   sv: "Och klockan?",                    cl: "Och klockan?"}
       - {id: L021-c2-23, who: escursionista, it: "Un altro giorno!",                sv: "En annan dag!",                   cl: "En annan dag!"}   # Claude: he came for the watch (giorno: L020)
       - {id: L021-c2-19, action: {sv: "Julian köper det mystiska skrinet, tar en panino ur ryggsäcken och sätter sig i skuggan vid fontänen i torget.", en: ""}}   # Edvard
@@ -93,7 +95,7 @@ exercises:
     options:
       - {it: "fresca", correct: true}
       - {it: "fresco", approved: false, feedback: {sv: "*Frutta* är ett hon-ord (*la frutta*), så adjektivet slutar också på *-a*: *fresca*.", en: ""}}
-      - {it: "freschi", approved: false, feedback: {sv: "*Freschi* är plural. *La frutta* är singular: *fresca*.", en: ""}}
+      - {it: "dolce", approved: false, feedback: {sv: "*Dolce* = söt. Färsk = *fresca*.", en: ""}}
 
   - id: L021-e02
     after: L021-c1
@@ -104,17 +106,17 @@ exercises:
     options:
       - {it: "dolce", correct: true}
       - {it: "dolca", approved: false, feedback: {sv: "Adjektiv på *-e* ändras inte efter genus: *il panino è dolce*, *la frutta è dolce*.", en: ""}}
-      - {it: "dolci", approved: false, feedback: {sv: "*Dolci* är plural. En frukt, en form: *dolce*.", en: ""}}
+      - {it: "fresca", approved: false, feedback: {sv: "*Fresca* = färsk. Söt = *dolce*.", en: ""}}
 
   - id: L021-e03
     after: L021-c1
     type: translate
     et: 20
-    sv: "Hur mycket kostar det totalt?"
-    it: "Quanto costa in tutto?"
-    accept: ["Quanto costa, in tutto?", "In tutto quanto costa?"]
+    sv: "Är frukten söt?"
+    it: "La frutta è dolce?"
+    accept: ["È dolce la frutta?", "La frutta è dolce"]
     common_errors:
-      - {it: "Quanto costano in tutto?", feedback: {sv: "Det går också om man tänker på flera saker, men Julian frågar om allt som en summa: *quanto costa in tutto?*", en: ""}}
+      - {it: "La frutta è dolca?", feedback: {sv: "*Dolce* slutar på *-e* och ändras inte: *la frutta è dolce*.", en: ""}}
 
   - id: L021-e04
     after: L021-c1
@@ -142,17 +144,17 @@ exercises:
     type: gap
     et: 15
     it: "Ecco: ___, vecchio… perfetto!"
-    context: {sv: "Varsågod: liten, gammal… perfekt! (om klockan, *l'orologio*)", en: ""}
+    context: {sv: "Varsågod: liten, gammal… perfekt! (om klockan)", en: ""}
     options:
       - {it: "piccolo", correct: true}
       - {it: "piccola", approved: false, feedback: {sv: "*L'orologio* är ett han-ord, som *vecchio* och *perfetto* visar: *piccolo*.", en: ""}}
-      - {it: "piccoli", approved: false, feedback: {sv: "*Piccoli* är plural. En klocka: *piccolo*.", en: ""}}
+      - {it: "grande", approved: false, feedback: {sv: "*Grande* = stor. Liten = *piccolo*.", en: ""}}
 
   - id: L021-e07
     after: L021-c2
     type: choice
     et: 15
-    prompt: {sv: "Gubben säger *è caro… per me*. Vad menar han?", en: ""}
+    prompt: {sv: "Gubben säger att skrinet är caro för honom. Vad menar han?", en: ""}
     options:
       - {it: "È caro: lo scrigno è speciale per lui.", correct: true, feedback: {sv: "Ja: *caro* = kär. Skrinet är kärt för honom (och därför dyrt, säger han).", en: ""}}
       - {it: "È caro: costa cento euro.", approved: false, feedback: {sv: "Hundra euro bjuder Julian. Gubben menar *caro* = kär: skrinet är kärt för honom.", en: ""}, notes: [n-caro]}
@@ -194,7 +196,7 @@ exercises:
     after: L021-c2
     type: dictation
     et: 20
-    line: L021-c2-17          # "Allora… trecento euro per lo scrigno. Siamo d'accordo?" (Edvard's line; numbers)
+    line: L021-c2-15          # "No, questo scrigno è speciale!" (Edvard's line; Linnea: no new numbers in dictation)
 
   - id: L021-e11
     after: L021-c2
@@ -203,5 +205,23 @@ exercises:
     sv: "Fråga artigt om försäljaren har en klocka."
     it: "Mi scusi, ha un orologio?"
     accept: ["Scusi, ha un orologio?", "Buongiorno, ha un orologio?"]
+
+  - id: L021-e13
+    after: L021-c2
+    type: choice
+    et: 15
+    prompt: {sv: "Hur mycket vill gubben ha först?", en: ""}
+    options:
+      - {it: "Cinquecento euro.", correct: true}
+      - {it: "Cento euro.", approved: false, feedback: {sv: "Hundra euro bjuder Julian. Gubben börjar på *cinquecento*, femhundra.", en: ""}}
+      - {it: "Trecento euro.", approved: false, feedback: {sv: "Trehundra blir det till slut. Först vill han ha *cinquecento*, femhundra.", en: ""}}
+
+  - id: L021-e14
+    after: L021-c2
+    type: speak
+    et: 20
+    sv: "Fråga vad allt kostar tillsammans."
+    it: "Quanto costa in tutto?"
+    accept: ["Quanto costa tutto?", "Mi scusi, quanto costa in tutto?"]
 
 dessert: d-caro

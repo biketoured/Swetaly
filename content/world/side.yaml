@@ -23,6 +23,7 @@ characters:   # one-off side-story people; "lesson" says where they appear. Axel
   - {id: luca-farfar, first: L014, about: {sv: "Lucas farfar (nonno), pappans pappa. Har femtio får och en hund uppe i bergen ovanför Trento (Edvard, L014 q2, 2026-12-09). Det är därför Luca älskar får. Inte gift med Teresa (hon är Lucas mormor)."}}
   - {id: luca-sorella, first: L014, about: {sv: "Lucas storasyster. Förlovar sig i maj under Lucas Erasmusår; nonna skickar ett foto av ringen (Edvard, L014 q4, 2026-12-09). Inget namn ännu. Obs: bröllopet i L001 (sommaren före Erasmusåret) kan inte vara hennes, förlovningen kommer senare."}}
   - {id: fruttivendola, name: "Fruktförsäljerskan", lesson: L021, about: {sv: "Säljer frukt på marknaden i en by nära Verona. Flörtar gärna med kunderna: 'Dolce e fresca! Come me!' (Claude, L021-utkast)."}}
+  - {id: cliente, name: "Damen i kön", lesson: L021, about: {sv: "Står före Julian vid panino-ståndet och beställer en stor panino (L021-granskning: så att Julians lo stesso har något att syfta på)."}}
   - {id: venditore, name: "Försäljaren", lesson: L021, about: {sv: "Säljer panini och apelsinjuice på samma marknad. Skickar Julian till fontänen (Edvard, L021)."}}
   - {id: rigattiere, name: "Gubben vid fontänen", lesson: L021, about: {sv: "En gammal man som säljer begagnade saker vid den lilla fontänen. Har allt. Säljer skrinet med generalen och kodlåset till Julian för trehundra euro; säger att det är kärt för honom (Edvard, L021)."}}
 places:
