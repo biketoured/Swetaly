@@ -192,3 +192,12 @@ test('adjective skeletons: a new adjective gets four empty rows; an existing blo
   assert.ok(data.drills && build().wantedAdj.includes('w-fresco'), 'L021 teaches fresco');
   assert.ok(!build().wantedAdj.includes('w-quanto'), 'adjectives before the first adjective point are left out');
 });
+
+test("adjectives taught from the point's lesson on are covered automatically; taught: false turns it off", () => {
+  const point = { id: 'g-adj-agreement-sg', file: 'g.yaml' };
+  const auto = resolveCovers({ ...point, covers: { adjectives: ['w-piccolo'] } }, content, data.words, TENSES);
+  assert.ok(auto.adjectives.has('w-fresco') && auto.adjectives.get('w-fresco').auto, 'fresco: new in L021');
+  assert.ok(!auto.adjectives.has('w-quanto'), 'quanto: L020, before the point');
+  const off = resolveCovers({ ...point, covers: { adjectives: ['w-piccolo'], taught: false } }, content, data.words, TENSES);
+  assert.deepEqual([...off.adjectives.keys()], ['w-piccolo']);
+});

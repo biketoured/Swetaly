@@ -47,6 +47,15 @@ export function adjForms(w) {
   return null;
 }
 
+/** The regular adjectives (-o / -e) the given lessons teach as new words, in lesson order. */
+export function taughtAdjectives(lessons, words) {
+  const out = [];
+  for (const L of lessons) for (const id of L.new_words ?? []) {
+    if (words[id]?.pos === 'adj' && adjForms(words[id]) && !out.includes(id)) out.push(id);
+  }
+  return out;
+}
+
 /** A noun token's number: singular when it is the dictionary's base form (il panino → panino). */
 function nounNumber(w, tok) {
   const base = normalise(w.it).replace(/^(il|lo|la|l'|i|gli|le)\s+/, '').replace(/^l'/, '');
@@ -65,6 +74,14 @@ export function resolveCovers(point, content, words, tenses) {
     const numbers = list(c.numbers ?? ['sg']);
     for (const n of numbers) if (!['sg', 'pl'].includes(n)) bad(`unknown number "${n}" (allowed: sg, pl)`);
     const adjectives = new Map();
+    // every adjective a lesson teaches as a new word, from this point's lesson on, is covered too (Edvard, 2026-12-20);
+    // taught: false turns that off. Those get the forms they have (no plural in the dictionary = no plural drill).
+    const from = content.lessons.findIndex(L => (L.grammar ?? []).includes(point.id));
+    if (c.taught !== false && from >= 0) for (const id of taughtAdjectives(content.lessons.slice(from), words)) {
+      if (list(c.adjectives).includes(id)) continue;
+      const f = adjForms(words[id]);
+      adjectives.set(id, { forms: [...(numbers.includes('sg') ? f.sg : []), ...(numbers.includes('pl') ? f.pl : [])], type: f.type, auto: true });
+    }
     for (const id of list(c.adjectives)) {
       if (!words[id]) bad(`adjective "${id}" is not in the dictionary`);
       if (words[id].pos !== 'adj') bad(`"${id}" is not an adjective in the dictionary (pos: ${words[id].pos})`);
@@ -350,10 +367,7 @@ export function buildGrammar(content, words, tenses, warn) {
   // each gets an empty block in adjective-examples.yaml. Earlier adjectives (italiano, quanto…) are added by hand.
   const order = content.lessons.map(L => L.id);
   const adjStarts = [...covers].filter(([, c]) => c.kind === 'adjective').map(([id]) => order.indexOf(taughtIn.get(id))).filter(i => i >= 0);
-  const wantedAdj = [];
-  if (adjStarts.length) for (const L of content.lessons.slice(Math.min(...adjStarts))) for (const id of L.new_words ?? []) {
-    if (words[id]?.pos === 'adj' && adjForms(words[id]) && !wantedAdj.includes(id)) wantedAdj.push(id);
-  }
+  const wantedAdj = adjStarts.length ? taughtAdjectives(content.lessons.slice(Math.min(...adjStarts)), words) : [];
   return { points, drills: drills.filter(d => d.lesson), noteGrammar, examples, wanted: wantedList, wantedAdj };
 }
 

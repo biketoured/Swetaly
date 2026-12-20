@@ -6,6 +6,8 @@ level: A1
 # Story lines: only where a noun in the same line shows the gender. Edvard's own sets: content/words/adjective-examples.yaml.
 # numbers: [sg] = the buttons are the two singular forms (piccolo / piccola). -e adjectives (dolce, grande) have one
 # singular form, so they get drills only once g-adj-agreement-pl adds numbers: [sg, pl].
+# Every adjective a lesson teaches as a new word from L021 on is covered automatically (Edvard, 2026-12-20); the list
+# below adds the ones taught earlier. taught: false would turn the automatic part off.
 covers:
   adjectives: [w-fresco, w-piccolo, w-altro, w-stesso, w-vecchio, w-caro, w-nuovo, w-italiano, w-perfetto, w-strano, w-dolce, w-grande]
   numbers: [sg]
