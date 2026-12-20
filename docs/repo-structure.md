@@ -67,7 +67,7 @@ Hippolangus/
 ├─ tools/story-mockup/   lesson 1 in the earlier and current story layout, in every colour theme; build.mjs writes index.html from app/public/content.json and app/src/ui/style.css
 ├─ tools/anim-mockup/    animation samples as one HTML file to double-click: hand-drawn answer marks and paper card motion (copied from AnimSamples.tsx), plus flow.mjs: the lesson as a book, the painting painting itself in, screen changes, small polish (all now built in the app); build.mjs writes index.html with style.css, the font and one painting embedded
 ├─ tools/speech-test/    one-off phone capability test; kept for when speech recognition returns
-└─ .claude/              agents/ (the panel and personas), skills/lesson-loop/
+└─ .claude/              agents/ (the panel and personas), skills/: lesson-loop/ (ours), accessibility/, performance/, web-quality-audit/ (copied from addyosmani/web-quality-skills, MIT; SOURCE.md in each)
 ```
 
 **Not committed (in .gitignore):** `node_modules/`, `build/` (review pages), `.scratch/` (Claude's working files; `wordlists/` there holds licensed lists that must never be committed), `.web/` (the test-site branch `site`), `.claude/worktrees/` (parallel sessions).
