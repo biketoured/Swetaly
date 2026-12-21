@@ -80,7 +80,7 @@ chapters:
       - {id: L023-c2-06, who: escursionista, it: "Buongiorno! Lei è il fabbro?",          sv: "God dag! Är det ni som är låssmeden?",  cl: "God-dag! Ni är smeden?"}
       - {id: L023-c2-07, who: fabbro,        it: "Sì. Lei non è di Verona?",              sv: "Ja. Ni är inte från Verona?",           cl: "Ja. Ni inte är från Verona?"}   # vero untaught
       - {id: L023-c2-08, who: escursionista, it: "No, abito in montagna, a Livigno.",     sv: "Nej, jag bor i bergen, i Livigno.",     cl: "Nej, jag-bor i berg, i Livigno."}   # Edvard's owed sentence (abitare, montagna)
-      - {id: L023-c2-09, who: fabbro,        it: "Abita a Livigno? E cammina?!",          sv: "Bor ni i Livigno? Och går till fots?!", cl: "Ni-bor i Livigno? Och ni-går?!"}   # abitare (owed ×2), camminare (owed)
+      - {id: L023-c2-09, who: fabbro,        it: "Abita a Livigno?!",                     sv: "Bor ni i Livigno?!",                    cl: "Ni-bor i Livigno?!"}   # abitare (owed ×2); "E cammina?!" cut (Edvard q3; teacher: the echo alone is natural)
       - {id: L023-c2-10, action: {sv: "Julian lägger skrinet på disken.", en: ""}}
       - {id: L023-c2-11, who: fabbro,        it: "Vediamo… Vedo che è molto decorato.",   sv: "Vi får se… Jag ser att det är mycket dekorerat.", cl: "Vi-ser… Jag-ser att det-är mycket dekorerat."}   # Edvard; "Posso vedere?" needs potere (later)
       - {id: L023-c2-19, action: {sv: "Han frågar omgiven av tusen nycklar.", en: ""}}   # story editor: the shop full of keys does something
