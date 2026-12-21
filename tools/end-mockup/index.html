@@ -12,9 +12,9 @@
 .t-italia-notte { --bg: #14201a; --paper: #1c2b23; --main: #9fd4b0; --on-main: #10201a; --text: #efe8da; --muted: #aaa395; --accent: #ef8f7b; --on-accent: #1b1310; --ok: #6fd3bd; --almost: #f0bf5e; --wrong: #ff9583; --ok-bg: #173b33; --almost-bg: #3d3014; --wrong-bg: #43201a; --slip: #8fd6c6; --slip-bg: #183a34; --stone: #3d4d44; --sky-deep: #80b6d6; --sky-pale: #233a4b; --it-blue: #a3c9ee; --story-sv: #cdc6b8; --story-cl: #dcbb92; --prev: #a39c8f; --gram: #cfa9f5; --cover: var(--main); --on-cover: var(--on-main); }
 .t-venezia-notte { --bg: #0f1a2a; --paper: #172539; --main: #8cc0ea; --on-main: #0c1828; --text: #f3ece0; --muted: #a6aebb; --accent: #dbb264; --on-accent: #1c1408; --ok: #66d1c4; --almost: #efc36c; --wrong: #ff8f96; --ok-bg: #123838; --almost-bg: #3d3015; --wrong-bg: #43182a; --slip: #88d6cc; --slip-bg: #143a3a; --stone: #33425b; --sky-deep: #eab0c0; --sky-pale: #3e2232; --it-blue: #add0f6; --story-sv: #cbd0d9; --story-cl: #e3bdad; --prev: #9ea6b2; --gram: #cbabf4; --cover: var(--main); --on-cover: var(--on-main); }
 .t-toscana-notte { --bg: #231512; --paper: #321f1b; --main: #9cc8f0; --on-main: #1c0b12; --text: #f5ebdc; --muted: #bfaab0; --accent: #dbb264; --on-accent: #1f1408; --ok: #6fd3bd; --almost: #f0bf5e; --wrong: #ff9a8f; --ok-bg: #173a33; --almost-bg: #3f2f13; --wrong-bg: #561c22; --slip: #88d6cc; --slip-bg: #183a36; --stone: #4f3730; --sky-deep: #8fc4ea; --sky-pale: #1f2f45; --it-blue: #add0f6; --story-sv: #d8cacd; --story-cl: #e6c3a6; --prev: #ad9da2; --gram: #d6b3f7; --cover: var(--main); --on-cover: var(--on-main); }
-.t-italia-notte.cover-a { --cover: #527f64; --on-cover: #fdfaf4; } .t-italia-notte.cover-b { --cover: #53715e; --on-cover: #fdfaf4; }
-.t-venezia-notte.cover-a { --cover: #735a79; --on-cover: #ffeaed; } .t-venezia-notte.cover-b { --cover: #476580; --on-cover: #ffeaed; }
-.t-toscana-notte.cover-a { --cover: #6e7177; --on-cover: #fbf6ec; } .t-toscana-notte.cover-b { --cover: #596676; --on-cover: #fbf6ec; }
+.t-italia-notte.cover-b { --cover: #3b5244; --on-cover: #fdfaf4; } .t-italia-notte.cover-c { --cover: #33483b; --on-cover: #fdfaf4; }
+.t-venezia-notte.cover-b { --cover: #324860; --on-cover: #ffeaed; } .t-venezia-notte.cover-c { --cover: #2b3f54; --on-cover: #ffeaed; }
+.t-toscana-notte.cover-b { --cover: #454750; --on-cover: #fbf6ec; } .t-toscana-notte.cover-c { --cover: #3e3c43; --on-cover: #fbf6ec; }
 body { margin: 0; background: #e9e6df; font-family: system-ui, sans-serif; }
 header.ctl { position: sticky; top: 0; z-index: 5; background: #fffdf8; border-bottom: 1px solid #d4c5ac; padding: 0.6rem 1rem; display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; font-size: 0.95rem; }
 header.ctl h1 { font-size: 1.1rem; margin: 0 1rem 0 0; }
@@ -79,7 +79,7 @@ figure { margin: 0; } figcaption { font-size: 0.9rem; margin-top: 0.5rem; max-wi
 .dojo { padding: 1rem; } .dojo .top { color: var(--muted); font-size: 0.95rem; } .dojo .card { margin-top: 1rem; background: var(--paper); border: 1px solid var(--stone); border-radius: 12px; padding: 2rem 1rem; text-align: center; font-size: 2rem; }
 .toast { position: absolute; left: 16px; right: 16px; bottom: 28px; background: var(--cover); color: var(--on-cover);   /* the book's colours */ border-radius: 12px; padding: 0.8rem 1rem;
   box-shadow: 0 6px 18px rgba(0,0,0,.25); font-size: 1.1rem; display: flex; justify-content: space-between; align-items: center; }
-.toast .track { width: 40%; }
+.toast { justify-content: flex-start; gap: 0.8rem; line-height: 1.25; } .toast .pz.mini { width: 48px; height: 48px; margin: 0; flex: none; }
 .play .toast { animation: toast 3.2s ease; }
 @keyframes toast { 0% { transform: translateY(140%); } 12%, 82% { transform: none; } 100% { transform: translateY(140%); } }
 @media (prefers-reduced-motion: reduce) { .book { transition: opacity .3s; } .fill { transition: none; } }
@@ -87,12 +87,12 @@ figure { margin: 0; } figcaption { font-size: 0.9rem; margin-top: 0.5rem; max-wi
 <body class="t-italia cover-b">
 <header class="ctl"><h1>Slutet av en lektion: bokens baksida (mockup)</h1>
   <label>Tema <select id="theme"><option value="italia">Italia</option><option value="ink">Bläck</option><option value="venezia">Venezia</option><option value="toscana">Toscana</option><option value="italia-notte">Italia notte</option><option value="venezia-notte">Venezia notte</option><option value="toscana-notte">Toscana notte</option></select></label>
-  <label>Omslag i nattemana <select id="cover"><option value="b">B: nattemats färg, mörkare</option><option value="a">A: mellan ljusa och mörka temats</option></select></label>
+  <label>Omslag i nattemana <select id="cover"><option value="b">Mörk (28 %)</option><option value="c">Mörkare (22 %)</option></select></label>
   <button id="replay">Spela upp vändningen igen</button>
 </header>
 <div class="notes">
   <p><b>Alla siffror är påhittade exempel</b> (ungefär en elev efter 20 lektioner). Inget räknas ännu. Lektionens titel är äkta (L020).</p>
-  <p><b>Nytt 2026-12-21:</b> nattemana har ett mörkare omslag (välj A eller B uppe till höger), de 1 000 vanligaste orden visas som två pizzor (mötta, kända) i stället för raden "Ord du har mött", och raden om 95&nbsp;% är borta.</p>
+  <p><b>Nytt 2026-12-21:</b> nattemana har ett mörkt omslag i sin egen färg ("Mörk"; "Mörkare" för jämförelse uppe till höger), de 1 000 vanligaste orden visas som två pizzor (mötta, kända) i stället för raderna "Ord du har mött" och "Kända ord", och raden om 95&nbsp;% är borta. Dojo-raden visar en liten pizza.</p>
   <p><b>Rörelsen:</b> när lektionen är klar stängs boken och vänds; baksidan visar sammanfattningen. Siffrorna räknas upp, pizzorna äts upp till sin andel, nätet växer från förra lektionens form (streckad) till dagens, och tillväxten (+n) syns i ljusgrönt. "Stäng boken" krymper den till kortet "Nästa lektion" som i dag. Med "minska rörelse": baksidan tonas in, inget räknas upp.</p>
 </div>
 <div class="frames">
@@ -113,10 +113,7 @@ figure { margin: 0; } figcaption { font-size: 0.9rem; margin-top: 0.5rem; max-wi
   <div class="pizzas"><figure class="pizza"><div class="pz" data-p="19" style="--p:19" role="img" aria-label="mötta: 190 av de 1 000 vanligaste orden"></div>
   <figcaption><b class="count" data-to="190">190</b> <span class="plus">(+9)</span><br>mötta</figcaption></figure><figure class="pizza"><div class="pz" data-p="7" style="--p:7" role="img" aria-label="kända: 70 av de 1 000 vanligaste orden"></div>
   <figcaption><b class="count" data-to="70">70</b> <span class="plus">(+2)</span><br>kända</figcaption></figure></div>
-  <p class="small">av de 1 000 vanligaste orden</p>
-  <div class="wrow"><div class="wtop"><span>Kända ord</span><span><b class="count" data-to="85">85</b> <span class="plus">(+3)</span></span></div>
-  <div class="track" role="img" aria-label="85 av 100"><div class="fill" style="--w:85.0%"></div></div>
-  <div class="wsub">15 kvar till 100 · växer mest i Dojon</div></div>
+  <p class="small">av de 1 000 vanligaste orden · kända växer mest i Dojon</p>
   <div class="rule" aria-hidden="true">❦</div>
   <h3>Läsa italienska</h3>
   <p>Du har mött <b>48&nbsp;%</b> av orden i en vanlig italiensk text och känner <b>21&nbsp;%</b> väl.</p>
@@ -140,10 +137,7 @@ figure { margin: 0; } figcaption { font-size: 0.9rem; margin-top: 0.5rem; max-wi
   <div class="pizzas"><figure class="pizza"><div class="pz" data-p="19" style="--p:19" role="img" aria-label="mötta: 190 av de 1 000 vanligaste orden"></div>
   <figcaption><b class="count" data-to="190">190</b> <span class="plus">(+9)</span><br>mötta</figcaption></figure><figure class="pizza"><div class="pz" data-p="7" style="--p:7" role="img" aria-label="kända: 70 av de 1 000 vanligaste orden"></div>
   <figcaption><b class="count" data-to="70">70</b> <span class="plus">(+2)</span><br>kända</figcaption></figure></div>
-  <p class="small">av de 1 000 vanligaste orden</p>
-  <div class="wrow"><div class="wtop"><span>Kända ord</span><span><b class="count" data-to="85">85</b> <span class="plus">(+3)</span></span></div>
-  <div class="track" role="img" aria-label="85 av 100"><div class="fill" style="--w:85.0%"></div></div>
-  <div class="wsub">15 kvar till 100 · växer mest i Dojon</div></div>
+  <p class="small">av de 1 000 vanligaste orden · kända växer mest i Dojon</p>
   <div class="rule" aria-hidden="true">❦</div>
   <h3>Läsa italienska</h3>
   <p>Du har mött <b>48&nbsp;%</b> av orden i en vanlig italiensk text och känner <b>21&nbsp;%</b> väl.</p>
@@ -151,7 +145,7 @@ figure { margin: 0; } figcaption { font-size: 0.9rem; margin-top: 0.5rem; max-wi
 </div></div></div></div>
     <figcaption>2 · Samma baksida, scrollad ner till ord och läsning.</figcaption></figure>
   <figure><div class="phone" id="p3"><div class="dojo"><div class="top">← Tillbaka &nbsp; Dojo</div><div class="card" lang="it">ciao</div></div>
-    <div class="toast"><span>Kända ord <b>85</b> <span class="plus">(+2)</span></span><div class="track"><div class="fill" style="--w:85%"></div></div></div></div>
+    <div class="toast"><div class="pz mini" data-p="7" style="--p:7" role="img" aria-label="70 av de 1 000 vanligaste orden kända"></div><span><b>70</b> <span class="plus">(+2)</span> kända av de 1 000 vanligaste orden</span></div></div>
     <figcaption>3 · När man lämnar Orddojon: en kort rad med Kända ord och tillväxten, som glider upp och försvinner efter ett par sekunder.</figcaption></figure>
 </div>
 <script>
