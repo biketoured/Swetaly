@@ -64,7 +64,6 @@ Hippolangus/
 │   └─ public/           icon; content.json is generated, not committed
 │
 ├─ tools/palette/        palette picker, open in a browser: research.html = the research rule (OKLCH, contrast and colour-blindness checks); index.html = the old golden-angle rule
-├─ tools/speech-test/    one-off phone capability test; kept for when speech recognition returns
 └─ .claude/              agents/ (the panel and personas), skills/: lesson-loop/ (ours), accessibility/, performance/, web-quality-audit/ (copied from addyosmani/web-quality-skills, MIT; SOURCE.md in each)
 ```
 

@@ -2,6 +2,8 @@
 node_modules/
 dist/
 dev-dist/
+# TypeScript build cache (npm run typecheck)
+*.tsbuildinfo
 coverage/
 
 # Environment and secrets: never commit
