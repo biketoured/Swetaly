@@ -3,7 +3,7 @@
 Open items only. Format: `- [ ] (date added) task — context`. When done, delete the line (put anything lasting in long-memory.md first). Native and fact checks are in `content/checks-pending.md`.
 
 ## Next (Claude builds)
-- [ ] (2026-12-12) **B4 streaks plan (write, don't build):** costs, risks (guilt, against the niche), options. The accounts plan is parked until an official launch: proposals/accounts-plan-2026-12-12.md.
+- [ ] (2026-12-22) **Pizza collection instead of streaks** (Edvard 2026-12-22; replaces the B4 streaks plan): any finished lesson (new, replay or Uttal) lights the oven; on the next learning day (04:00–23:59) a freshly baked pizza waits, a random one not yet collected; collected later it is cold. Pizzeria shelf: pizzas shown with their name; collected-hot ones have rising steam; a tap shows the ingredients (it – sv) and a fun fact (each fact sourced first). 24 pizzas to start, extendable. Drawn by Claude as SVG in the style of pizza.png (tools/pizza-mockup: pizzas.mjs draws, build.mjs writes samples.html). The 24 (Edvard 2026-12-22: a mix, Italian first; a Swedish menu name with other toppings than the Italian pizza is not used, the Italian version is): 18 Italian + Vesuvio, Hawaii, Kebab, La Mafia, Bussola, Africana; five more Italian ones drawn for later (pizzas.mjs LATER). **Now:** Edvard reviews tools/pizza-mockup/index.html (the 24, shelf, card, welcome hot and cold, the oven line on the back cover); then source every fact (several marked UTKAST); then build.
 
 - [ ] (2026-12-13) **Quiet backup reminder:** one line on the lesson-done screen when the last backup is older than ~14 days, with a "Spara backup" button; no guilt tone. Covers lost or replaced phones.
 
