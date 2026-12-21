@@ -28,7 +28,7 @@ Open items only. Format: `- [ ] (date added) task — context`. When done, delet
 
 ## Content and stories
 - [ ] (2026-12-11) **g-prep-di-a-in: Edvard edits the draft note n-di-per** (*di* as Swedish -s / "av", *per* = för; the uses the dojo asks about). Native check line in content/checks-pending.md.
-- [ ] (2026-12-21) **Next jacob-arc lesson (after L023):** Edvard's outline: ch1 Jacob, Axel and the zio search the attic for farfar's suitcase (teaches prepositions of place: fits P1 below); ch2 at the locksmith, Jacob and Axel are surprised to meet Julian again. Owed by L024: *studiare*, *viaggiare*, *isola*. The slot (L024: arc students, g-plural-nouns) needs Edvard's decision on arc and grammar.
+- [ ] (2026-12-21) **Next jacob-arc lesson (after L023):** Edvard's outline: ch1 Jacob, Axel and the zio search the attic for farfar's suitcase (teaches prepositions of place: fits P1 below); ch2 at the locksmith, Jacob and Axel are surprised to meet Julian again. Teach *chiedere* there (moved from L023; the note n-chiedere is ready in a1.yaml). Owed by L024: *studiare*, *viaggiare*, *isola*. The slot (L024: arc students, g-plural-nouns) needs Edvard's decision on arc and grammar.
 - [ ] (2026-12-11) **P1:** six drawings for *su, sotto, dentro, dietro, davanti a, accanto a*, in the lesson that teaches them (any noun). Edvard draws.
 - [ ] (2026-12-11) **P3:** at least one *ma, poi* or *però* in every new lesson; order in proposals/pedagogics-2026-12-11.md.
 - [ ] (2026-12-11) **Tap the Swedish narration to see it in Italian** — needs an Italian text per narration line (native check).
