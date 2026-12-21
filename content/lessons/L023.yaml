@@ -94,6 +94,7 @@ exercises:
   - id: L023-e01
     after: L023-c1
     type: gap
+    line: L023-c1-24
     et: 15
     it: "___ la tua moto!"
     context: {sv: "Vi tar din motorcykel!", en: ""}
@@ -105,6 +106,7 @@ exercises:
   - id: L023-e02
     after: L023-c1
     type: gap
+    line: L023-c1-14
     et: 15
     it: "No! ___!"
     context: {sv: "Nej! Vi förlorar!", en: ""}
@@ -116,6 +118,7 @@ exercises:
   - id: L023-e03
     after: L023-c1
     type: gap
+    line: L023-c1-29
     et: 15
     it: "E il Verona non ___!"
     context: {sv: "Och Verona förlorar inte!", en: ""}
@@ -137,6 +140,7 @@ exercises:
   - id: L023-e05
     after: L023-c1
     type: translate
+    line: L023-c1-04
     et: 20
     sv: "Spelar du fotboll?"
     it: "Giochi a calcio?"
@@ -148,9 +152,10 @@ exercises:
   - id: L023-e06
     after: L023-c2
     type: gap
+    line: L023-c2-03
     et: 15
-    it: "Un fabbro? ___ la strada per la chiesa…"
-    context: {sv: "En låssmed? Ta gatan mot kyrkan… (till en främling: Lei)", en: ""}
+    it: "___ la strada per la chiesa…"
+    context: {sv: "Ta gatan mot kyrkan… (till en främling: Lei)", en: ""}
     options:
       - {it: "Prende", correct: true}
       - {it: "Prendi", approved: false, feedback: {sv: "*Prendi* = du tar, till någon du säger *tu* till. Till en främling: *prende*.", en: ""}}
@@ -169,6 +174,7 @@ exercises:
   - id: L023-e08
     after: L023-c2
     type: gap
+    line: L023-c2-11
     et: 15
     it: "Vediamo… ___ che è molto decorato."
     context: {sv: "Vi får se… Jag ser att det är mycket dekorerat.", en: ""}
@@ -180,6 +186,7 @@ exercises:
   - id: L023-e09
     after: L023-c2
     type: translate
+    line: L023-c2-08
     et: 20
     sv: "Jag bor i bergen."
     it: "Abito in montagna."
@@ -190,6 +197,7 @@ exercises:
   - id: L023-e10
     after: L023-c2
     type: gap
+    line: L023-c2-14
     et: 15
     it: "Allora ___ cinquanta euro."
     context: {sv: "Då tar jag femtio euro.", en: ""}
@@ -207,6 +215,7 @@ exercises:
   - id: L023-e12
     after: L023-c2
     type: speak
+    line: L023-c2-02
     et: 20
     sv: "Fråga artigt var låssmeden finns."
     it: "Mi scusi, dov'è il fabbro?"
@@ -225,6 +234,7 @@ exercises:
   - id: L023-e14
     after: L023-c1
     type: speak
+    line: L023-c1-15
     et: 20
     sv: "Säg till en vän att du vill fråga en sak."
     it: "Vorrei chiederti una cosa."

@@ -1,41 +1,39 @@
 # L0NN: <working title>
 
-**Status:** step 1 (idea) · **Arc:** <Axel / Jacob / Roger / students / hotel / Sicily / side story> · **Level:** <A1 / A2> · **Date started:** <YYYY-MM-DD>
-<!-- Claude updates the status line after every step: 1 idea → 2 wishes → 3 draft → 4 questions → 5 refined → 6 feedback → done -->
+**Status:** step 1 (preset) · **Arc:** <Edvard picks: Axel / Jacob / Roger / students / hotel / Sicily / side story> · **Level:** <A1 / A2> · **Date started:** <YYYY-MM-DD>
+<!-- Claude updates the status line after every step: 1 preset → 2 arc and brief → 3 threads → 4 changes → 5 draft and panel → 6 final comments → 7 done -->
 
-## 1. Idea (Claude)
-- **Curriculum slot:** <new grammar> · <situation> · <word budget: N new words>
-- **Owed words to reuse:** <from the checker>
-- **Idea:** <three lines>
+## 1. Preset (Claude)
+- **Words:** owed-soon (from the checker) · candidate new words (10–15 from L012; 0–5 in an E lesson)
+- **Grammar:** the slot's point · alternatives
+- **Light suggestion:** one or two lines of story idea (the arc is Edvard's choice)
 
-## 2. Edvard's wishes
-<!-- Write freely, or paste a filled lesson-builder.md. Leave anything you want Claude to decide. -->
+## 2. Edvard's arc and brief
+<!-- Which arc, and a short brief if you have one. -->
 
 
-## 3. Draft (Claude; updated in place, see the log)
-### Story
-<!-- Chapter A, chapter B. "Name: Italian | Swedish". Narration in Swedish (L1–30). -->
+## 3. Story threads (Claude)
+<!-- Per chapter: 3–6 bullets, the ending, key Italian lines, where the new and owed words fall. Early checks run. -->
 
-### New words (drilled)
-### Known words (cognates)
-### Side words (glossed, max 3)
-### Grammar
-### Verb grid
-### Specials and notes for Swedes
-### Exercises
-### Dessert
+### Questions
+<!-- Numbered; options and a recommendation; Edvard writes under "Svar:". -->
 
+## 4. Edvard's changes
+<!-- Changes to the threads, lines you want, anything else. -->
+
+
+## 5. Draft, checker and panel (Claude)
+The lesson: `content/lessons/L0NN.yaml` · page: `build/pages/L0NN.html`
+
+### Summary of the draft
 ### Checker output
-<!-- pasted by Claude: block / warn / report -->
-
-## 4. Review (7 agents, merged by Claude)
+### Review (7 agents, merged)
 <!-- Teacher · story editor · SLA researcher · devil's advocate · Linnea · <persona> · <persona>
-     Must fix / should fix / ideas, and what Claude did about each. -->
+     Fixed by Claude / checked and not changed / ideas. -->
+### Questions
+<!-- As in §3. -->
 
-## 5. Questions for Edvard
-<!-- Each: the question, options, Claude's recommendation. Edvard writes under "Svar:". -->
-
-## 6. Edvard's feedback on the refined draft
+## 6. Edvard's final comments
 
 
 ## 7. Log

@@ -14,9 +14,34 @@ function exerciseItalian(e, L) {
   const push = v => { if (typeof v === 'string') out.push(v); };
   push(e.it);
   // a dictation points at a story line: the learner hears and writes that line (L011-e09, 2026-12-08)
-  if (e.line) push((L?.chapters ?? []).flatMap(ch => ch.lines ?? []).find(l => l.id === e.line)?.it);
+  // other exercise types may name their source line too (`line:`, for the "changed line" check); only a dictation shows it
+  if (e.line && e.type === 'dictation') push((L?.chapters ?? []).flatMap(ch => ch.lines ?? []).find(l => l.id === e.line)?.it);
   (e.answers ?? []).forEach(push); push(e.then?.it);
   (e.options ?? []).forEach(o => push(o.it)); (e.pair ?? []).forEach(push);
+  return out;
+}
+
+
+// The story line an exercise is built on, with the answer filled in: gap → the gap filled with the correct option;
+// translate/speak → `it`. null when there is nothing to compare.
+const norm = t => t.toLowerCase().replace(/[.,!?;:…"“”«»()¿¡–—-]/g, ' ').replace(/\s+/g, ' ').trim();
+function exerciseLineText(e) {
+  if (e.type === 'gap') { const ok = (e.options ?? []).find(o => o.correct); return ok && typeof e.it === 'string' ? e.it.replace(/_{2,}/, ok.it) : null; }
+  if (e.type === 'translate' || e.type === 'speak') return typeof e.it === 'string' ? e.it : null;
+  return null;
+}
+
+// Italian the learner sees in an exercise, for the untaught-word check (Edvard, 2026-12-21): the sentence (a gap with
+// its correct option filled in, so phrases like *ci vediamo* still match), the options, answers and `then`.
+// Left out: `accept` (never shown, only used for marking: a correct answer beyond the taught words should pass) and
+// common_errors (wrong on purpose). A wrong option may be a made-up form (*granda*), so for those only real words count.
+function exerciseSeen(e, L) {
+  const out = [], push = (v, wrong = false) => { if (typeof v === 'string') out.push({ text: v, wrong }); };
+  push(e.type === 'gap' ? exerciseLineText(e) ?? e.it : e.it);
+  if (e.line && e.type === 'dictation') push((L?.chapters ?? []).flatMap(ch => ch.lines ?? []).find(l => l.id === e.line)?.it);
+  (e.answers ?? []).forEach(v => push(v)); push(e.then?.it); (e.pair ?? []).forEach(v => push(v));
+  if (e.type !== 'gap') (e.options ?? []).forEach(o => push(o.it, !o.correct));
+  else (e.options ?? []).filter(o => !o.correct).forEach(o => push(o.it, true));
   return out;
 }
 
@@ -78,6 +103,10 @@ export function analyse(content) {
       for (const n of e.notes ?? []) if (!content.notes.has(n)) add('block', where, 'ref', `note "${n}" (exercise ${e.id}) not found`);
       for (const o of e.common_errors ?? []) for (const n of o.notes ?? []) if (!content.notes.has(n)) add('block', where, 'ref', `note "${n}" (exercise ${e.id}) not found`);
       if (e.line && !lineIds.has(e.line)) add('block', where, 'ref', `exercise ${e.id} points to missing line ${e.line}`);
+      else if (e.line && e.type !== 'dictation') {
+        const want = exerciseLineText(e), have = lineById.get(e.line)?.it;
+        if (want && have && !norm(have).includes(norm(want))) add('warn', where, 'line-changed', `exercise ${e.id} no longer matches line ${e.line}: "${want}" vs "${have}"`);
+      }
       if (e.after && !(L.chapters ?? []).some(ch => ch.id === e.after)) add('block', where, 'ref', `exercise ${e.id}: chapter ${e.after} not found`);
       if (e.type === 'verb-grid') {
         for (const m of [...(e.models ?? []), e.verb]) if (m && !content.words.has(m)) add('block', where, 'ref', `exercise ${e.id}: verb "${m}" not found`);
@@ -119,6 +148,16 @@ export function analyse(content) {
         else { counts.S++; sideTokens.set(pick, (sideTokens.get(pick) ?? 0) + 1); }
       }
     }
+
+    const exMissing = new Map();      // word text → exercise ids
+    for (const e of L.exercises ?? []) for (const seen of exerciseSeen(e, L)) for (const it of linkLine(seen.text, content.index, L.names ?? [])) {
+      if (it.name || it.number || (it.unknown && seen.wrong)) continue;
+      const ok = !it.unknown && it.ids.some(id => T.has(id) || K.has(id) || C.has(id) || S.has(id));
+      if (ok) continue;
+      if (!exMissing.has(it.text)) exMissing.set(it.text, { unknown: !!it.unknown, ids: it.ids ?? [], ex: new Set() });
+      exMissing.get(it.text).ex.add(e.id);
+    }
+    for (const [text, m] of exMissing) add('warn', where, 'exercise-untaught', `"${text}"${m.unknown ? ' is not in the dictionary' : ` (${m.ids.join('/')}) is not taught yet`}, in exercise ${[...m.ex].join(', ')}`);
 
     for (const m of missing.values()) {
       const at = m.lines.length > 3 ? `${m.lines.slice(0, 3).join(', ')} … (${m.lines.length}×)` : m.lines.join(', ');

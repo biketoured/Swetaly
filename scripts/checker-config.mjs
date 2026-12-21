@@ -9,16 +9,17 @@ export const BLOCKS = [
   // lesson in the block it was checked against before.
   { upTo: 11,  newMax: 10, rereadMin: 0.95, firstReadMin: null, tokens: [40, 80],   wordsPerLine: 8,  sideShare: 0.05, ownUsesMin: 2, swedishNarration: true },
   // swedishNarration true up to L030 (Edvard, 2026-12-09: "we need a wider vocab before narrating everything in italian")
-  { upTo: 30,  newMax: 10, rereadMin: 0.98, firstReadMin: null, tokens: [80, 150],  wordsPerLine: 10, sideShare: 0.02, ownUsesMin: 2, swedishNarration: true },
-  { upTo: 50,  newMax: 10, rereadMin: 0.98, firstReadMin: 0.85, tokens: [150, 220], wordsPerLine: 14, sideShare: 0.02, ownUsesMin: 2, swedishNarration: false },
-  { upTo: 999, newMax: 10, rereadMin: 0.98, firstReadMin: 0.88, tokens: [200, 300], wordsPerLine: 18, sideShare: 0.02, ownUsesMin: 2, swedishNarration: false },
+  { upTo: 30,  newMax: 15, rereadMin: 0.98, firstReadMin: null, tokens: [80, 150],  wordsPerLine: 10, sideShare: 0.02, ownUsesMin: 2, swedishNarration: true },
+  { upTo: 50,  newMax: 15, rereadMin: 0.98, firstReadMin: 0.85, tokens: [150, 220], wordsPerLine: 14, sideShare: 0.02, ownUsesMin: 2, swedishNarration: false },
+  { upTo: 999, newMax: 15, rereadMin: 0.98, firstReadMin: 0.88, tokens: [200, 300], wordsPerLine: 18, sideShare: 0.02, ownUsesMin: 2, swedishNarration: false },
 ];
 
 export const CONFIG = {
   newWordsHardMax: 15,          // block above this, whatever the block says (Edvard, 2026-12-06: 10; raised to 15 on 2026-12-09, L014:
                                 // "New words are allowed to be 15 maximum, and they are all repeated in the anki interface of the lesson").
-                                // The blocks' newMax (10) stays as a warn: more new words leave less room for repetition.
-  fillerNewMax: 3,              // filler (review) lessons: few new words (Edvard, 2026-12-06) — warn above
+                                // From L012 the target is 10–15 (Edvard, 2026-12-21: "Keep 10-15 as a target. The extra lessons would have 0-5";
+                                // about 1 000 words over the course), so those blocks' newMax is 15 and only the beginner blocks (8, 10) warn earlier.
+  fillerNewMax: 5,              // filler (extra) lessons: 0–5 new words (Edvard, 2026-12-21) — warn above
   lengthBlockFactor: 1.5,       // block when a story is longer than 1.5 × the block's upper limit
   cognateShareWarn: 0.20,       // warn when cognates are more than 20% of tokens
   sideTypesWarn: 3,

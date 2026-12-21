@@ -91,6 +91,7 @@ exercises:
   - id: L021-e01
     after: L021-c1
     type: gap
+    line: L021-c1-04
     et: 15
     it: "Buongiorno! Frutta ___!"
     context: {sv: "God morgon! Färsk frukt!", en: ""}
@@ -102,6 +103,7 @@ exercises:
   - id: L021-e02
     after: L021-c1
     type: gap
+    line: L021-c1-05
     et: 15
     it: "La frutta è ___."
     context: {sv: "Frukten är söt.", en: ""}
@@ -113,6 +115,7 @@ exercises:
   - id: L021-e03
     after: L021-c1
     type: translate
+    line: L021-c1-05
     et: 20
     sv: "Är frukten söt?"
     it: "La frutta è dolce?"
@@ -144,6 +147,7 @@ exercises:
   - id: L021-e06
     after: L021-c2
     type: gap
+    line: L021-c2-03
     et: 15
     it: "Ecco: ___, vecchio… perfetto!"
     context: {sv: "Varsågod: liten, gammal… perfekt! (om klockan)", en: ""}
@@ -203,6 +207,7 @@ exercises:
   - id: L021-e11
     after: L021-c2
     type: speak
+    line: L021-c1-14
     et: 20
     sv: "Fråga artigt om försäljaren har en klocka."
     it: "Mi scusi, ha un orologio?"
@@ -232,6 +237,7 @@ exercises:
   - id: L021-e14
     after: L021-c2
     type: speak
+    line: L021-c1-11
     et: 20
     sv: "Fråga vad allt kostar tillsammans."
     it: "Quanto costa in tutto?"

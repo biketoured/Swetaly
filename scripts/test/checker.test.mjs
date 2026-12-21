@@ -207,3 +207,26 @@ test('previously (D3): only lines of earlier lessons; at most 3', () => {
   A.previously = [itB[0]];                                       // a later lesson's line
   assert.equal(has(analyse(c).findings, A.id, 'previously', 'block'), true);
 });
+
+test('exercise-untaught: untaught words the learner sees warn; accept lists and made-up wrong options do not (2026-12-21)', () => {
+  const c = basic();
+  const L = c.lessons[0];
+  const warns = () => analyse(c).findings.filter(f => f.where === 'L001' && f.rule === 'exercise-untaught');
+  L.exercises = [{ id: 'L001-e98', after: 'L001-c1', type: 'choice', accept: ['Come stai? xyz'],
+    options: [{ it: 'Ciao', correct: true }, { it: 'Ciaoo' }] }];
+  assert.deepEqual(warns(), [], 'accept is not shown; "Ciaoo" is a wrong option, made up on purpose');
+  L.exercises[0].options.push({ it: 'Come stai?' });
+  assert.equal(warns().length, 1, 'come stai is a real word the learner sees, and L001 does not teach it');
+  L.exercises = [{ id: 'L001-e97', after: 'L001-c1', type: 'gap', it: '___ chiamo Roger.', options: [{ it: 'Mi', correct: true }] }];
+  assert.deepEqual(warns(), [], 'the gap is filled before matching, so the phrase "mi chiamo" is found');
+});
+
+test('line-changed: an exercise that names its story line warns when the line no longer matches (2026-12-21)', () => {
+  const c = basic();
+  const L = c.lessons[0];
+  const warned = () => has(analyse(c).findings, 'L001', 'line-changed', 'warn');
+  L.exercises = [{ id: 'L001-e96', after: 'L001-c1', type: 'gap', line: 'L001-c1-01', it: '___! Buongiorno!', options: [{ it: 'Ciao', correct: true }] }];
+  assert.equal(warned(), false, 'the filled gap is part of the line');
+  L.chapters[0].lines[0].it = 'Buongiorno! Mi chiamo Roger.';
+  assert.equal(warned(), true, 'the line lost "Ciao!"');
+});
