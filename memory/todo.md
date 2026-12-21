@@ -44,9 +44,10 @@ Open items only. Format: `- [ ] (date added) task — context`. When done, delet
 - [ ] (2026-12-06) Open story questions: when Roger's arc starts; how the six stories share slots after L017; which lesson ends Axel's thread; the world files' `open:` lists (Roger's age/job/village, Jacob's US home and relatives, the zio's name).
 - [ ] (2026-12-06) Later reading texts and ideas: a wine label or menu as a reading text; *non fare complimenti*; *che cosa* as "vilken sak".
 - [ ] (2026-12-08) Step 1's frequency input: make the derived lists in `.scratch/wordlists/` reproducible for a colleague.
-- [ ] (2026-12-08) **Native check at about L020:** build the sheet from the YAML and content/checks-pending.md (~40 rows per lesson). Ask Edvard the sheet language (sv/en) first.
+- [ ] (2026-12-08) **Native check at L030** (Edvard 2026-12-22: wait for L030): build the sheet from the YAML and content/checks-pending.md (~40 rows per lesson). Ask Edvard the sheet language (sv/en) first.
 
 ## App ideas from lesson reviews (not decided)
+- [ ] (2026-12-22) **Listen-and-pick exercise type** (Marco, Oskar, L024 review): hear an Italian line, pick the Swedish meaning or the right plural form; no typing. Today every listening item (dictation, speak) needs writing or speaking. Also asked: slow audio, tap a word to hear it, a test-out for greetings a learner already knows.
 - [ ] (2026-12-06) Stop after a chapter and resume later; a "can't talk now" button on speaking items; audio-only replay; the learner's own name in speaking; lenient spelling or word tiles in early dictation; dictation accepting h-less forms as typos; a gist-listening task.
 - [ ] (2026-12-06) A can-do line and a progress count at the end of a lesson; show a promised dessert under "next up"; a who's-who card before a returning arc.
 - [ ] (2026-12-06) Stress and sound hints for new words (for-KET-ta, z = ts/ds, gli, double ll); skip audio of known words; tap an option to hear it; "lär dig som en fras" next to chunks; filler lessons that can be tested out of.

@@ -24,6 +24,7 @@ characters:
   - {id: ottavio, name: "Ottavio", first: L020, about: {sv: "Receptionisten, excentrisk (Edvard). Frack och en ros i knapphålet; bugar för filmstjärnornas foton; säger *signora* (Claude, L020-utkast). Tycker inte att han ska städa rum."}}
   - {id: claudia, name: "Claudia", first: L024, about: {sv: "Långtidsgäst. Konstnär och målare till yrket. Har två rum: ett att måla i ostört, ett för sina åtta katter, som ibland är ute och skräpar ner i korridorerna (Edvard, L024)."}}
   - {id: ambasciatore, name: "Ambassadören", first: L024, about: {sv: "Långtidsgäst. Ambassadör för ett karibiskt önationen med band till Rom; har två papegojor (Edvard, L024). Landet: Dominica, ön som heter söndag, med en papegoja på flaggan (Claude, L024 q1)."}}
+  - {id: pappagallo, name: "Papegojan", first: L024, about: {sv: "En av ambassadörens två papegojor. Har lärt sig Rauls *Non preoccuparti!* (Claude, L024 review)."}}
   - {id: rebecca, name: "Rebecca", first: L024, about: {sv: "Långtidsgäst från Australien. Älskar Rom så mycket att hon förlänger vistelsen hela tiden; taxin till flygplatsen får vända (Edvard, L024)."}}
   - {id: linda, name: "Linda", first: L024, about: {sv: "Gäst. Tysk journalist, vegetarian, mycket kräsen med maten (Edvard, L024)."}}
   - {id: dama, name: "Damen i trappan", first: L020, about: {sv: "En gammal dam i pälsboa och solglasögon som har bott på hotellet 'da sempre'. En av de mystiska långtidsgästerna (Edvard); namnet är öppet (Claude, L020-utkast)."}}

@@ -22,5 +22,5 @@ blocks:
 
   - id: n-plural-exceptions
     type: rule
-    sv: "Tre sorters ord ändras inte i plural: ord som slutar på betonad vokal (*una città, tante città*), lånord (*un taxi, cento taxi*; *un hotel, due hotel*) och ord på en stavelse (*un re, due re*). *Euro* ändras inte heller: *un euro, tre euro*. Italienskan lägger aldrig till *-s*."
+    sv: "Några ord ändras inte i plural: ord som slutar på betonad vokal (*una città, tante città*), lånord (*un taxi, cento taxi*; *un hotel, due hotel*: inget *-s*) och oftast ord på en stavelse (*un re, due re*). *Euro* ändras inte heller: *un euro, tre euro*. Och ord på *-co, -ca, -go, -ga* kan få ett *h* för att behålla k- eller g-ljudet: *amica → amiche* (mer om det senare)."
     en: ""
