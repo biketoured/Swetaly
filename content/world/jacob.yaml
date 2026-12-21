@@ -18,7 +18,7 @@ open:
   - "His zio in Verona: name, age. Father's side (Edvard, L008 §5 q1, 2026-12-07): his farfar is from Modena, the zio in Verona is his farbror, so Jacob's surname is presumably Italian."
   - "How his story shares the slots with the other five (no slots after L009 yet)."
 characters:
-  - {id: zio, name: "Zion", first: L023, about: {sv: "Jacobs farbror i Verona, farfars son. Fotbollsälskare; alla på Veronas läktare känner honom. Kallar Jacob Giacomo. Har farfars låsta resväska på vinden sedan farfars sista besök (Edvard, L023). Namn och ålder öppna."}}
+  - {id: zio, name: "Farbrorn", first: L023, about: {sv: "Jacobs farbror i Verona, farfars son. Fotbollsälskare; alla på Veronas läktare känner honom. Kallar Jacob Giacomo. Har farfars låsta resväska på vinden sedan farfars sista besök (Edvard, L023). Namn och ålder öppna."}}
   - {id: jacob, name: "Jacob", first: L008, about: {sv: "På italienska Giacomo (Lucia, L011). 34 år, italiensk-amerikan. Två månader i Italien, kan bara några ord italienska. Reser på motorcykel och hälsar på släktingar; hans zio bor i Verona (Edvard, 2026-12-07)."}}
   - {id: rosa, name: "Rosa", first: L008, about: {sv: "Driver baren på torget i byn i bergen ovanför Modena. Säger Lei till Jacob. (Claude, L008-utkast; namnet kan ändras.)"}}
   - {id: vecchio, first: L008, about: {sv: "En gammal man vid disken med en tidning. Fotbollsälskare. Säger tu till Jacob (ciao, americano). Sidorna visar \"Gubben\" (story editor, L008-review)."}}

@@ -1053,7 +1053,7 @@ words:
   - {id: w-latta,        it: "la latta",       pos: noun, gender: f, forms: ["latta"], sv: "plåten, bleckplåt (*di latta* = av plåt)", en: ""}   # side word: the joke
 
   # L023 (2026-12-21, Claude, from Edvard's brief: the match with the zio; Julian finds a locksmith)
-  - {id: w-calcio,       it: "il calcio",      pos: noun, gender: m, forms: ["calcio"], sv: "fotbollen (sporten)", en: "", notes: [{id: n-calcio, type: trap, misleads: [sv, en], sv: "Fotboll heter *il calcio*, ordagrant sparken (av *calciare*, att sparka). Ett lag heter ofta stadens namn + *Calcio*: *il Verona*, *il Mantova*. Lagen är han-ord även när staden är ett hon-ord.", en: ""}]}   # Edvard's word
+  - {id: w-calcio,       it: "il calcio",      pos: noun, gender: m, forms: ["calcio"], sv: "fotbollen (sporten)", en: "", notes: [{id: n-calcio, type: trap, misleads: [sv, en], sv: "Fotboll heter *il calcio*, ordagrant sparken (av *calciare*, att sparka). Ett lag heter ofta stadens namn + *Calcio*: *il Verona*, *il Mantova*. Lagen är han-ord även när staden är ett hon-ord. *Il Verona* är alltså laget, *Verona* staden.", en: ""}]}   # Edvard's word
   - {id: w-squadra,      it: "la squadra",     pos: noun, gender: f, forms: ["squadra"], sv: "laget", en: ""}   # Edvard's word
   - {id: w-partita,      it: "la partita",     pos: noun, gender: f, forms: ["partita"], sv: "matchen", en: ""}   # Edvard's word
   - {id: w-contro,       it: "contro",         pos: prep, forms: ["contro"], sv: "mot (*il Verona contro il Mantova* = Verona mot Mantova)", en: ""}   # Edvard's word
@@ -1068,5 +1068,6 @@ words:
   - {id: w-decorato,     it: "decorato",       pos: adj,  forms: ["decorato", "decorata"], sv: "dekorerad, utsmyckad", en: ""}   # known word (Edvard)
   - {id: w-valigia,      it: "la valigia",     pos: noun, gender: f, forms: ["valigia"], sv: "resväskan (jfr *valis*)", en: ""}   # known word (cognate)
   - {id: w-idea,         it: "l'idea",         pos: noun, gender: f, forms: ["idea"], sv: "idén", en: ""}   # known word (cognate)
+  - {id: w-moto,         it: "la moto",        pos: noun, gender: f, forms: ["moto"], sv: "motorcykeln (kort för *la motocicletta*; ett hon-ord trots *-o*)", en: ""}   # known word in L023 (teacher)
   - {id: w-fabbro,       it: "il fabbro",      pos: noun, gender: m, forms: ["fabbro"], sv: "smeden, låssmeden", en: ""}   # side word (Edvard)
   - {id: w-nave,         it: "la nave",        pos: noun, gender: f, forms: ["nave"], sv: "fartyget, båten (*in nave* = med båt)", en: ""}   # side word (Edvard: by boat)
