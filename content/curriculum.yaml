@@ -416,7 +416,7 @@ lessons:
     chunks: un chilo di, mezzo chilo
   - id: L024
     kind: core
-    arc: students
+    arc: hotel-roma    # Edvard, 2026-12-21
     core: 17
     new_max: 15
     grammar: [g-plural-nouns]   # was L023's (swap 2026-12-21)
