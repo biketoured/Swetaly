@@ -1,5 +1,5 @@
 # Curriculum: all 100 lessons (generated 2026-12-06 from the verified research; now edited by hand).
-# Sources and reasons: docs/curriculum.md, proposals/curriculum-research.md, proposals/curriculum-verification.md.
+# Sources and reasons: docs/curriculum.md.
 # 71 core lessons (≤ 10 new words, ≤ 1 new grammar point) reach A1; 29 filler lessons (≤ 3 new words, no new grammar)
 # recycle earlier words and come more often early on. The checker (npm run check:content) verifies that every grammar
 # point comes after the points it requires, and that each written lesson matches its slot.
@@ -240,7 +240,7 @@ lessons:
     functions: ask simple questions; say no
   # [old numbering] L004 and L006 swapped (Edvard, 2026-12-06): his L004 wishes (avere, pronouns, ho fame/sete/anni) need new
   # [old numbering] elements, and he is "fine with creating a filler here later". L006 and L007 are now both fillers: settle at the
-  # [old numbering] procedure evaluation after L005 (proposals/procedure-review-2026-12-06.md, D5).
+  # [old numbering] procedure evaluation after L005 (procedure review, D5).
   - id: E004
     kind: filler
     arc: side

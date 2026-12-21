@@ -28,7 +28,7 @@ Hippolangus/
 │   ├─ content-model.md    the YAML formats
 │   ├─ curriculum.md       the 100-lesson plan; lesson-workflow.md = the lesson loop
 │   └─ grammar-dojo.md     the grammar dojo
-├─ proposals/            panel reviews and proposals; decided ones say so at the top
+├─ proposals/            proposals still open or in use, each with a status line at the top; finished ones are deleted (git history keeps them)
 ├─ panel/charter.md      how the 21-member panel works
 │
 ├─ content/              ← Edvard's workspace: YAML and Markdown only

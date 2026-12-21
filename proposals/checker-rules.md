@@ -1,6 +1,6 @@
 # Checker rules for story lessons (SLA researcher, 2026-12-06)
 
-> **Status:** proposal from the panel's SLA researcher (AI). Not yet approved by Edvard. Every number goes in the config module (architecture rule 8), so it can be retuned from the logs.
+> **Status:** in use: the content checker has run on these rules since 2026-12-06 (scripts/lib/rules.mjs; the numbers are in scripts/checker-config.mjs, which wins where it differs from this page). Written by the panel's SLA researcher (AI). Every number goes in the config module (architecture rule 8), so it can be retuned from the logs.
 > Labels: **[E]** = supported by research (abstracts or reliable summaries checked, not full papers). **[J]** = the researcher's own judgement.
 
 ## The key insight: two kinds of coverage

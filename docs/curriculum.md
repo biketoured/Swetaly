@@ -11,8 +11,8 @@
 - **New-word budget:** 3 × 8 + 67 × 10 + 30 × 3 = **784 drilled words** by E097.
 
 ## How the order was decided
-1. **First pass** (`proposals/curriculum-research.md`): 9 sources: Nuovo Espresso 1/2, L'italiano all'università 1, ICoN A1, Il nuovo affresco italiano A1, Duolingo, CILS A1/A2, CELI 1, the Pavia acquisition sequence.
-2. **Independent check** (`proposals/curriculum-verification.md`): **13 course indexes** (adding Dieci, Chiaro!, Al dente, Bravissimo, Via del Corso, UniversItalia, Italiano Plus, Nuovissimo Progetto italiano, Volentieri, Nuovo Contatto) and **8 exam or institute syllabi** (CILS, CERT.IT, CELI Impatto, PLIDA, the joint CLIQ A1 syllabus, Genoa, Padova, IIC Seoul). Every placement is backed by a precedence count, e.g. "articulated prepositions before the passato prossimo: 10 of 10 courses".
+1. **First pass** (research file deleted 2026-12-21, in git history): 9 sources: Nuovo Espresso 1/2, L'italiano all'università 1, ICoN A1, Il nuovo affresco italiano A1, Duolingo, CILS A1/A2, CELI 1, the Pavia acquisition sequence.
+2. **Independent check** (research file deleted 2026-12-21, in git history): **13 course indexes** (adding Dieci, Chiaro!, Al dente, Bravissimo, Via del Corso, UniversItalia, Italiano Plus, Nuovissimo Progetto italiano, Volentieri, Nuovo Contatto) and **8 exam or institute syllabi** (CILS, CERT.IT, CELI Impatto, PLIDA, the joint CLIQ A1 syllabus, Genoa, Padova, IIC Seoul). Every placement is backed by a precedence count, e.g. "articulated prepositions before the passato prossimo: 10 of 10 courses".
 3. **Logic:** each grammar point lists what it needs (`requires`). The checker blocks any lesson that introduces a point before its prerequisites (tested: swapping the two passato-prossimo lessons is caught).
 
 ## Where the evidence is strong, and we follow it
@@ -38,7 +38,7 @@ essere first; -are → -ere → -ire; modals, *c'è*, *mi piace*, reflexives, ti
 - **AI research:** two agents read the sources; their counts were not re-checked by a human. The source links are in the two proposal files.
 
 ## Choosing words for a lesson
-- Core words for L1–10: `proposals/core-words-L1-10.md` (teacher). Its lesson split is a starting point; the slots here move some points (e.g. articles before *avere*).
+- Core words for L1–10 came from the teacher's list (played out; in git history). Its lesson split was a starting point; the slots here move some points (e.g. articles before *avere*).
 - Later lessons: pick from the De Mauro *fondamentali* (~2,000 most common words; internal reference only, copyright) that the topic needs, in frequency order. Kelly's "A1" is a frequency band from a web corpus (it rates *pane* B1), so it is only one vote. See `proposals/word-lists.md`.
 - The PLIDA A1 "defining" topics (food and drink, shopping and paying, transport) are all covered by L57.
 
