@@ -11,6 +11,9 @@ import { isLeech, lapses } from '../engine/levels';
 const LICENCES = [
   ['React, React DOM', 'MIT'], ['ts-fsrs', 'MIT'], ['idb', 'ISC'], ['i18next, react-i18next', 'MIT'],
   ['Vite, vite-plugin-pwa (build tools)', 'MIT'],
+  // the word frequencies on the lesson-end screen (scripts/build-frequency.mjs); the derived table is CC BY-SA 4.0 too
+  ['FrequencyWords, Hermit Dave (OpenSubtitles 2018)', 'CC BY-SA 4.0'],
+  ['Morph-it! 0.4.8, Marco Baroni and Eros Zanchetta', 'CC BY-SA 2.0'],
 ];
 
 export function SettingsScreen({ onBack }: { onBack: () => void }) {

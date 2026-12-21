@@ -76,7 +76,7 @@ export function exerciseEvents(
 }
 
 /** The first-try score of a lesson attempt from its exercise events. */
-export function firstTryScore(evs: { type: string; attempt?: number; grade?: string }[]): { right: number; checked: number } {
-  const first = evs.filter(e => e.type === 'exercise' && e.attempt === 1);
+export function firstTryScore(evs: { type: string; attempt?: number; grade?: string; result?: string }[]): { right: number; checked: number } {
+  const first = evs.filter(e => e.type === 'exercise' && e.attempt === 1 && e.result !== 'said');   // "Jag sa det" isn't checked
   return { right: first.filter(e => e.grade === 'ok').length, checked: first.length };
 }

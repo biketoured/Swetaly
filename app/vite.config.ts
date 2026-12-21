@@ -12,7 +12,7 @@ export default defineConfig({
     VitePWA({
       registerType: 'prompt',
       includeAssets: ['icon.svg'],
-      workbox: { globPatterns: ['**/*.{js,css,html,svg,json,woff2,jpg}'] },
+      workbox: { globPatterns: ['**/*.{js,css,html,svg,json,woff2,jpg,png}'] },
       manifest: {
         name: 'Hippolangus',
         short_name: 'Hippolangus',

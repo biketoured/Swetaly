@@ -69,6 +69,8 @@ export interface LessonStartEvent extends Base { type: 'lesson-start'; lessonId:
 export interface LessonFinishEvent extends Base {
   type: 'lesson-finish'; lessonId: string; practice: boolean;
   firstTryRight: number; firstTryChecked: number; minutes: number;
+  /** the weighted first-try score, 0–1 (exercise weights, 2026-12-21; absent before = firstTryRight / firstTryChecked) */
+  score?: number;
 }
 
 /** The learner's own version of a word's note (null = back to the author's note). */

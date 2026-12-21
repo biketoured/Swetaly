@@ -1,6 +1,7 @@
 // One lesson, step by step (docs/architecture.md §4, the flow first tested in the learner test view, deleted 2026-12-12):
 // scene → "Tidigare…" (D3) → chapter → grammar part → exercises (per chapter) → old words and grammar due (5 in all)
-// → word round → dessert → ending lines (D1) → end (score, pass at 60%, "Gör om lektionen").
+// → word round → dessert → ending lines (D1) → end: the back of the book cover (EndBack.tsx: weighted score, pass at
+// 60 %, skills web, words; Edvard 2026-12-21).
 // Every answer is logged at once, so leaving in the middle keeps what was answered.
 // A replay of a passed lesson is practice: logged with practice=true, never fed to FSRS (Edvard, 2026-12-10).
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
@@ -11,7 +12,8 @@ import { checkTyped, LABELS, withHint, type Result } from '../engine/answer';
 import { exerciseEvents, gridGrade, type BlankOutcome, type ExerciseOutcome } from '../engine/grade';
 import { typedHints } from '../engine/hint';
 import { shuffle } from '../engine/shuffle';
-import { lessonMix, passes, type ReviewItem } from '../engine/queues';
+import { lessonMix, type ReviewItem } from '../engine/queues';
+import { snapshot, weightedScore } from '../engine/summary';
 import { CONFIG } from '../engine/config';
 import { useApp } from './AppContext';
 import { Feedback, GridAnswer, RevealCard, TypedAnswer, type FbGrade } from './answering';
@@ -23,6 +25,8 @@ import { useTap } from './tapContext';
 import { say, stopSpeech } from './speech';
 import { scrollTop } from './designMode';
 import { Check, Cross } from './marks';
+import { EndBack } from './EndBack';
+import { bookInfo } from './book';
 
 type Step =
   | { k: 'scene'; seg: number }
@@ -121,6 +125,8 @@ export function LessonRunner({ lesson: L, onLeave, onRetry, startAt }: { lesson:
   const scored = useRef<Scored[]>([]);
   const started = useRef<number | null>(null);
   const finished = useRef(false);
+  // the lesson-end numbers as they stood when the lesson opened (none for a practice replay, which grows nothing)
+  const [before] = useState(() => (practice ? null : snapshot(content, state)));
   const knownForms = useMemo(() => new Set(content.forms), [content]);
   // the words this lesson is about: underlined in the story (Edvard, 2026-12-12); other words can still be tapped
   const focus = useMemo(() => new Set([...L.newWords, ...L.hiddenWords]), [L]);
@@ -147,13 +153,16 @@ export function LessonRunner({ lesson: L, onLeave, onRetry, startAt }: { lesson:
     next();
   };
 
+  // the first-try results, each with its task's weight (1 unless the lesson file says 2 or 3)
+  const firstTry = () => scored.current.filter(s => s.attempt === 1)
+    .map(s => ({ grade: s.grade, weight: L.exercises.find(x => x.id === s.exerciseId)?.weight ?? 1 }));
   const finish = async () => {
     if (finished.current) return;
     finished.current = true;
-    const first = scored.current.filter(s => s.attempt === 1);
+    const first = firstTry();
     const right = first.filter(s => s.grade === 'ok').length;
     const minutes = started.current ? Math.round((now() - started.current) / 6000) / 10 : 0;
-    await log([{ type: 'lesson-finish', lessonId: L.id, practice, firstTryRight: right, firstTryChecked: first.length, minutes }]);
+    await log([{ type: 'lesson-finish', lessonId: L.id, practice, firstTryRight: right, firstTryChecked: first.length, minutes, score: weightedScore(first) }]);
   };
 
   const progress = pos / Math.max(1, steps.length - 1);
@@ -207,6 +216,10 @@ export function LessonRunner({ lesson: L, onLeave, onRetry, startAt }: { lesson:
           }}
           onNext={(grade, overridden) => { if (grade === 'wrong' && !overridden) requeue(step); next(); }}
           onSkip={next}
+          onSaid={async () => {   // a spoken line, self-reported: counts for the Speaking spoke only (no word memory, no pass mark)
+            await log([{ type: 'exercise', lessonId: L.id, exerciseId: step.e.id, attempt: step.attempt, grade: 'ok', result: 'said', practice }]);
+            next();
+          }}
         />
       );
       break;
@@ -267,7 +280,7 @@ export function LessonRunner({ lesson: L, onLeave, onRetry, startAt }: { lesson:
     case 'end':
       // scored is final when the end step renders (the step change itself causes this render)
       // eslint-disable-next-line react/refs
-      body = <EndView practice={practice} scored={scored.current} onFinish={finish} onLeave={onLeave} onRetry={onRetry} />;
+      body = <EndStep lesson={L} practice={practice} first={firstTry()} before={before} after={snapshot(content, state)} onFinish={finish} onLeave={onLeave} onRetry={onRetry} />;
       break;
   }
 
@@ -406,13 +419,14 @@ function ChapterView({ ch, n, lessonId, focus, onTap, onNext }: { ch: Chapter; n
 
 interface Answered { grade: FbGrade; result: string; given?: string; feedback?: string; notes: Exercise['notes']; evs: AppEvent[] }
 
-function ExerciseView({ e, attempt, knownForms, onAnswer, onOverride, onUndo, onNext, onSkip }: {
+function ExerciseView({ e, attempt, knownForms, onAnswer, onOverride, onUndo, onNext, onSkip, onSaid }: {
   e: Exercise; attempt: number; knownForms: Set<string>;
   onAnswer: (o: ExerciseOutcome) => Promise<AppEvent[]>;
   onOverride: (evs: AppEvent[]) => Promise<void>;
   onUndo: (evs: AppEvent[]) => Promise<void>;
   onNext: (grade: FbGrade, overridden: boolean) => void;
   onSkip: () => void;
+  onSaid: () => void;
 }) {
   const { t } = useTranslation();
   const [opts] = useState(() => shuffle(e.options.map((o, i) => ({ ...o, i }))));
@@ -514,7 +528,7 @@ function ExerciseView({ e, attempt, knownForms, onAnswer, onOverride, onUndo, on
           <p className="big" lang="it">{e.it}</p>
           <div className="row"><PlayButton text={e.it ?? ''} /></div>
           <p className="muted">{t('ex.speakHint')}</p>
-          <div className="row"><button type="button" onClick={onSkip}>{t('ex.skip')}</button><button type="button" className="solid" onClick={onSkip}>{t('ex.said')}</button></div>
+          <div className="row"><button type="button" onClick={onSkip}>{t('ex.skip')}</button><button type="button" className="solid" onClick={onSaid}>{t('ex.said')}</button></div>
         </>
       ) : (
         <>
@@ -538,23 +552,24 @@ function AutoSay({ text }: { text: string | null }) {
   return null;
 }
 
-function EndView({ practice, scored, onFinish, onLeave, onRetry }: { practice: boolean; scored: Scored[]; onFinish: () => Promise<void>; onLeave: () => void; onRetry: () => void }) {
+/** The end of a lesson: logs the result once, then shows the back of the book cover. */
+function EndStep({ lesson: L, practice, first, before, after, onFinish, onLeave, onRetry }: {
+  lesson: Lesson; practice: boolean; first: { grade: string; weight: number }[];
+  before: ReturnType<typeof snapshot> | null; after: ReturnType<typeof snapshot>;
+  onFinish: () => Promise<void>; onLeave: () => void; onRetry: () => void;
+}) {
   const { t } = useTranslation();
   // Log the result once when the end screen appears (onFinish itself also guards against a second call).
   useEffect(() => { void onFinish(); }, [onFinish]);
-  const first = scored.filter(s => s.attempt === 1);
-  const right = first.filter(s => s.grade === 'ok').length;
-  const pass = passes(right, first.length);
-  const pct = first.length ? Math.round((100 * right) / first.length) : 100;
+  const score = weightedScore(first);
+  const n = /^L(\d+)$/.exec(L.id)?.[1];
+  const label = bookInfo(L.id)?.label ?? (n ? t('book.lesson', { n: Number(n) }) : L.id);
   return (
     <>
       <h2>{t('lesson.done')}</h2>
-      <p>{t('lesson.score', { right, total: first.length, pct })}</p>
-      {practice ? <div className="infobox">{t('lesson.practiceDone')}</div>
-        : pass ? <div className="infobox ok">✓ {t('lesson.passed')}</div>
-        : <div className="infobox warn">{t('lesson.notPassed', { pct: Math.round(CONFIG.passMark * 100) })}</div>}
-      {!practice && !pass && <button type="button" className="primary" onClick={onRetry}>{t('lesson.retry')}</button>}
-      <button type="button" className={!practice && !pass ? '' : 'primary'} onClick={onLeave}>{t('lesson.toLessons')}</button>
+      <EndBack lessonId={L.id} label={label} title={L.theme} practice={practice} score={score}
+        right={first.filter(s => s.grade === 'ok').length} total={first.length} pass={score >= CONFIG.passMark}
+        before={before} after={after} onClose={onLeave} onRetry={onRetry} />
     </>
   );
 }

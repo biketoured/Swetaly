@@ -35,6 +35,8 @@ export interface Option { it: string; correct: boolean; feedback: string; notes:
 export interface CommonError { it: string; result: string | null; feedback: string; notes: Note[] }
 
 export type ExerciseType = 'choice' | 'gap' | 'translate' | 'dictation' | 'speak' | 'verb-grid';
+/** The skill an exercise counts for on the lesson-end screen (by type, or the lesson file's `skill:`). */
+export type Skill = 'reading' | 'listening' | 'writing' | 'speaking' | 'grammar';
 
 /** A verb grid: one verb, one tense, six persons; the app blanks 2–3 at random (Edvard, 2026-12-10). */
 export interface Grid {
@@ -71,6 +73,10 @@ export interface Exercise {
   et: number | null;
   /** grammar points it tests (from its notes; scripts/lib/drills.mjs) */
   grammar?: string[];
+  /** its weight in the lesson's score: 1, or 2–3 for tasks that matter more (absent in content built before 2026-12-21 = 1) */
+  weight?: number;
+  /** the skill it counts for on the lesson-end screen (absent in older content: by type) */
+  skill?: Skill | null;
   /** only for type 'verb-grid' */
   grid?: Grid;
 }
@@ -127,6 +133,9 @@ export interface Word {
   taughtIn: string | null;
   /** Edvard's example sentences per tense, filled in for all six persons (content/words/verb-examples.yaml) */
   examples?: Record<string, VerbExample[]>;
+  /** its dictionary word's rank among Italian words and occurrences per million words of running text
+   *  (content/words/word-lemmas.tsv; null for phrases; rank null when the sources lack it) */
+  freq?: { lemma: string; rank: number | null; pm: number } | null;
 }
 
 export interface VerbExample { it: string[]; sv: string[]; gap: string }

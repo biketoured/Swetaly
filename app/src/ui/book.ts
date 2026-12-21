@@ -5,6 +5,9 @@
 // in 0.9 s, else it falls back). A tap, Enter or Space opens it too; "← Tillbaka" (or Escape, or the browser's back)
 // turns it back into the card. Leaving a lesson: the cover swings shut over it, the main page comes in under it and
 // the book shrinks back into the card while the painting paints itself in again.
+// The end of a lesson (Edvard, 2026-12-20/21; tools/end-mockup): the cover swings shut over the lesson and the book
+// turns over; its back shows the lesson's result (EndBack.tsx, drawn by React). "Stäng boken" shrinks a copy of the
+// back into the card.
 // With "reduce motion" the book only fades in and out. Without the Web Animations API (tests, very old browsers) there
 // is no book: a plain cut, as before. Driven from changeScreen in App.tsx; plain DOM, outside React, so the cover can
 // stay on screen while React swaps the screen under it.
@@ -18,6 +21,7 @@ export interface BookInfo { label: string; title: string; picture: string }
 
 let info: (lessonId: string) => BookInfo | null = () => null;
 /** Screens tells the book how to find a lesson's number, title and picture. */
+export function bookInfo(lessonId: string): BookInfo | null { return info(lessonId); }
 export function setBookInfo(f: typeof info): void { info = f; }
 
 /** A stand-in picture per lesson until each lesson has its own (from Edvard's photos): the main page's pictures in turn. */
@@ -36,7 +40,7 @@ if (typeof document !== 'undefined') {
   }, true);
 }
 
-type State = 'idle' | 'growing' | 'closed' | 'opening' | 'closing';
+type State = 'idle' | 'growing' | 'closed' | 'opening' | 'closing' | 'turning' | 'back';
 let state: State = 'idle';
 let cover: HTMLDivElement | null = null;
 let backTo = '#/';
@@ -44,13 +48,13 @@ let running: Animation[] = [];
 
 interface Box { left: number; top: number; width: number; height: number }
 /** The book fills the app's column (the whole phone; on a computer the centred column). */
-function fullBox(): Box {
+export function fullBox(): Box {
   const main = document.querySelector('main')?.getBoundingClientRect();
   const width = main && main.width > 0 ? Math.min(window.innerWidth, main.width) : window.innerWidth;
   return { left: main && main.width > 0 ? main.left : 0, top: 0, width, height: window.innerHeight };
 }
 const boxOf = (el: Element): Box => { const r = el.getBoundingClientRect(); return { left: r.left, top: r.top, width: r.width, height: r.height }; };
-const px = (b: Box) => ({ left: `${b.left}px`, top: `${b.top}px`, width: `${b.width}px`, height: `${b.height}px` });
+export const px = (b: Box) => ({ left: `${b.left}px`, top: `${b.top}px`, width: `${b.width}px`, height: `${b.height}px` });
 const turn = (deg: number) => `perspective(1000px) rotateY(${deg}deg)`;
 const frame = () => new Promise<void>(r => requestAnimationFrame(() => r()));
 
@@ -114,7 +118,7 @@ function fill(c: HTMLDivElement, b: BookInfo): void {
   img.onload = () => {
     const size = pic.clientWidth;
     const css = getComputedStyle(document.documentElement);
-    if (size) paint(pic, img, { style: 'mosaic', bg: css.getPropertyValue('--main').trim(), grout: css.getPropertyValue('--stone').trim(), width: size, height: size, tile: 6 });
+    if (size) paint(pic, img, { style: 'mosaic', bg: css.getPropertyValue('--cover').trim() || css.getPropertyValue('--main').trim(), grout: css.getPropertyValue('--stone').trim(), width: size, height: size, tile: 6 });
   };
   img.src = `${import.meta.env.BASE_URL}paintings/${b.picture}.jpg`;
 }
@@ -157,9 +161,82 @@ async function openFrom(deg: number): Promise<void> {
   state = 'idle';
 }
 
+/**
+ * The end of a lesson: the cover swings shut over it, then the book turns over and `back` (the back cover, already
+ * in place but hidden) comes round. Resolves when the back is in view; then its numbers may count up.
+ * Without the Web Animations API the back just shows; with "reduce motion" it fades in.
+ */
+export async function showBack(lessonId: string, back: HTMLElement): Promise<void> {
+  const show = () => { back.style.visibility = 'visible'; back.style.opacity = ''; back.style.transform = ''; };
+  if (!canAnimate()) { show(); return; }
+  stopAll();
+  if (cover) cover.hidden = true;
+  state = 'turning';
+  const b = info(lessonId);
+  if (calm() || !b) {
+    show();
+    await play(back, [{ opacity: 0 }, { opacity: 1 }], 300);
+    if (state === 'turning') { stopAll(); state = 'back'; }
+    return;
+  }
+  cover ??= build();
+  const c = cover;
+  fill(c, b);
+  c.classList.add('ending');                      // no swipe hint or Tillbaka on the way out
+  Object.assign(c.style, px(fullBox()));
+  c.style.transform = turn(-105); c.style.opacity = '';
+  c.hidden = false;
+  await play(c, [{ transform: turn(-105) }, { transform: turn(0) }], SWING, 'cubic-bezier(.45,.05,.35,1)');
+  if (state !== 'turning') return;
+  // turned over round its middle: the front goes edge-on, then the back comes round
+  c.style.transformOrigin = 'center';
+  await play(c, [{ transform: 'perspective(1400px) rotateY(0deg)' }, { transform: 'perspective(1400px) rotateY(90deg)' }], 380, 'ease-in');
+  if (state !== 'turning') return;
+  stopAll(); c.hidden = true; c.style.transform = ''; c.style.transformOrigin = ''; c.classList.remove('ending');
+  show();
+  await play(back, [{ transform: 'perspective(1400px) rotateY(-90deg)' }, { transform: 'perspective(1400px) rotateY(0deg)' }], 420, 'ease-out');
+  if (state !== 'turning') return;
+  stopAll();
+  state = 'back';
+}
+
+/** The back cover left the page without "Stäng boken" (e.g. "Gör om lektionen"): the book is put away. */
+export function backGone(): void {
+  if (state !== 'turning' && state !== 'back') return;
+  stopAll();
+  if (cover) { cover.hidden = true; cover.classList.remove('ending'); cover.style.transform = ''; cover.style.transformOrigin = ''; }
+  state = 'idle';
+}
+
+/** Leaving from the back cover: a still copy of it stays on top while the next screen comes in, then shrinks away. */
+async function closeFromBack(set: () => void): Promise<void> {
+  const back = document.querySelector<HTMLElement>('.book-back');
+  stopAll();
+  if (cover) cover.hidden = true;
+  state = 'closing';
+  let ghost: HTMLElement | null = null;
+  if (back) {
+    ghost = back.cloneNode(true) as HTMLElement;
+    ghost.classList.add('ghost'); ghost.setAttribute('aria-hidden', 'true'); ghost.inert = true;
+    Object.assign(ghost.style, px(boxOf(back)), { visibility: 'visible' });
+    document.body.append(ghost);
+  }
+  forgetPainted();
+  flushSync(set);
+  await frame();
+  if (ghost) {
+    const card = document.querySelector('.nextlesson');
+    if (calm() || !card) await play(ghost, [{ opacity: 1 }, { opacity: 0 }], calm() ? 300 : 400);
+    else await play(ghost, [{ ...px(boxOf(ghost)), opacity: 1 }, { ...px(boxOf(card)), borderRadius: '12px', opacity: 0 }], GROW);
+    ghost.remove();
+  }
+  if (state === 'closing') { stopAll(); state = 'idle'; }
+}
+
 /** Called by changeScreen when a lesson is left. `set` shows the next screen (under the book). */
 export async function closeBook(set: () => void): Promise<void> {
   const c = cover;
+  if (canAnimate() && (state === 'back' || state === 'turning')) { await closeFromBack(set); return; }
   if (!canAnimate() || !c) { set(); return; }
   if (state === 'growing' || state === 'opening' || state === 'closing') {   // in the middle of something: just go
     stopAll(); c.hidden = true; state = 'idle'; set(); return;

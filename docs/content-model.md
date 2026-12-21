@@ -96,5 +96,10 @@ lesson ──exercises──▶ exercise ──(derived: links)──▶ word(s)
 
 **P9. A word may carry `prompt:`.** Done 2026-12-11. It is the Swedish the learner sees when they must write the word. Without it the build cuts the Italian answer out of `sv` by itself, and warns if it can't. `prompt: false` = never asked (*il*, *ah*).
 
+**P10. Exercise weight and skill; word frequency.** Done 2026-12-21.
+- An exercise may carry `weight: 2` or `3` (default 1): it counts that many times in the lesson's score (Edvard decides which tasks later). The build warns on other values.
+- Each exercise gets a `skill` for the skills web on the lesson-end screen, from its type: choice = reading, dictation = listening, translate = writing, speak = speaking, gap and verb-grid = grammar (counted through the grammar points instead). A `skill:` field on the exercise overrides it.
+- Each single word gets `freq: { lemma, rank, pm }` from `content/words/word-lemmas.tsv` (rank among Italian dictionary words, occurrences per million; rank null when the sources lack the word). Phrases get none. The build warns when a single word has no row: run `node scripts/build-frequency.mjs` again (it needs the downloads in `.scratch/freq-dl/`, see the script's header).
+
 ## What the app reads
 Only `app/public/content.json` (schema 1), described in `app/src/content/types.ts`. A field added to the JSON must be added to that file too; the type check catches a mismatch. Old progress keeps working when content changes, because it's keyed by IDs. An answer for a removed word stays in the log and is ignored.

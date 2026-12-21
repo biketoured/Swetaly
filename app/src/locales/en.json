@@ -330,5 +330,22 @@
     "open": "Open the book",
     "swipe": "Swipe left to open ←",
     "lesson": "Lezione {{n}}"
+  },
+  "end": {
+    "points": "points of 100",
+    "firstTry": "{{right}} of {{total}} tasks right at the first try",
+    "skills": "Skills · share of A1",
+    "skill": { "vocabulary": "Vocabulary", "grammar": "Grammar", "reading": "Reading", "listening": "Listening", "writing": "Writing", "speaking": "Speaking" },
+    "webLabel": "Skills, share of A1: {{list}}",
+    "words": "Words",
+    "met": "met",
+    "known": "known",
+    "pizzaLabel": "{{label}}: {{n}} of the {{top}} commonest words",
+    "ofTop": "of the {{n}} commonest words · known words grow most in the Dojo",
+    "reading": "Reading Italian",
+    "share": "You have met <b>{{met}}\u00a0%</b> of the words in an ordinary Italian text and know <b>{{known}}\u00a0%</b> well.",
+    "close": "Close the book",
+    "again": "Do the lesson again",
+    "dojoNote": "known of the {{n}} commonest words"
   }
 }

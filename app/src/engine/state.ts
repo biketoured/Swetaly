@@ -1,7 +1,7 @@
 // Replays the event log into the learner's state: two FSRS cards per word, known tags, notes and lesson
 // progress, plus how well each grammar point is known (engine/grammar.ts). Pure: same log in → same state out.
 // Nothing here reads the clock; `now` is passed in.
-import type { Content, CardKind } from '../content/types';
+import type { Content, CardKind, ExerciseType, Skill } from '../content/types';
 import type { AppEvent, AnswerEvent, Rating } from './events';
 import { CONFIG } from './config';
 import { newCard, review, type Card } from './fsrs';
@@ -41,6 +41,13 @@ export interface LessonState {
 /** An Uttalsdojo lesson: done at least once, passed (a score at or above CONFIG.uttal.pass, ever), best and last score. */
 export interface UttalState { lessonId: string; passed: boolean; best: number; last: number }
 
+/** The skill an exercise type counts for when the lesson file doesn't say (the content build does the same). */
+export const SKILL_OF: Partial<Record<ExerciseType, Skill>> = { choice: 'reading', dictation: 'listening', translate: 'writing', speak: 'speaking', gap: 'grammar', 'verb-grid': 'grammar' };
+
+/** Right first-try answers per skill, for the lesson-end screen's web (almost = half; practice replays don't count).
+ *  Writing also counts right answers in the dojos and a lesson's writing review; speaking also the Uttalsdojo. */
+export interface SkillAnswers { reading: number; listening: number; writing: number; speaking: number }
+
 export interface LearnerState {
   words: Map<string, WordState>;
   lessons: Map<string, LessonState>;
@@ -50,6 +57,7 @@ export interface LearnerState {
   undone: Set<string>;
   /** Uttalsdojo lessons done at least once */
   uttal: Map<string, UttalState>;
+  answers: SkillAnswers;
 }
 
 const emptyWord = (wordId: string): WordState => ({
@@ -68,6 +76,7 @@ export function replay(events: AppEvent[], content: Content | null = null): Lear
   const lessons = new Map<string, LessonState>();
   const grammar = new Map<string, GrammarState>();
   const uttal = new Map<string, UttalState>();
+  const answers: SkillAnswers = { reading: 0, listening: 0, writing: 0, speaking: 0 };
   const point = (id: string) => { let g = grammar.get(id); if (!g) { g = emptyGrammar(id, growthShare(content?.grammar?.[id]?.growth)); grammar.set(id, g); } return g; };
   const exercises = new Map((content?.lessons ?? []).flatMap(l => l.exercises).map(x => [x.id, x]));
   const word = (id: string) => { let w = words.get(id); if (!w) { w = emptyWord(id); words.set(id, w); } return w; };
@@ -91,6 +100,8 @@ export function replay(events: AppEvent[], content: Content | null = null): Lear
         w[key] = review(w[key] ?? newCard(e.ts), e.ts, rating);
         if (key === 'produce' && e.source === 'auto' && rating >= 3) w.produceCheckedOk = true;
         if (key === 'produce' && e.where === 'dojo') w.written = { ts: e.ts, missed: rating === 1 };
+        // writing outside the lesson's exercises (those count through their exercise event)
+        if (key === 'produce' && e.where !== 'lesson' && e.source === 'auto' && rating >= 3) answers.writing += 1;
         break;
       }
       case 'dont-know': {
@@ -123,7 +134,7 @@ export function replay(events: AppEvent[], content: Content | null = null): Lear
         const l = lesson(e.lessonId);
         l.started = true; l.finished = true;
         if (e.practice) break;
-        const score = e.firstTryChecked > 0 ? e.firstTryRight / e.firstTryChecked : 1;
+        const score = e.score ?? (e.firstTryChecked > 0 ? e.firstTryRight / e.firstTryChecked : 1);
         l.bestScore = Math.max(l.bestScore ?? 0, score);
         if (score >= CONFIG.passMark) l.passed = true;
         break;
@@ -142,7 +153,10 @@ export function replay(events: AppEvent[], content: Content | null = null): Lear
         // A lesson exercise is evidence about the grammar it tests. Only the first try: the second one comes
         // seconds after the answer was shown.
         const ex = exercises.get(e.exerciseId);
-        if (e.practice || e.attempt > 1 || !ex?.grammar?.length) break;
+        if (e.practice || e.attempt > 1 || !ex) break;
+        const skill = ex.skill ?? SKILL_OF[ex.type];
+        if (skill && skill !== 'grammar') answers[skill] += overridden.has(e.id) || e.grade === 'ok' ? 1 : e.grade === 'almost' ? 0.5 : 0;
+        if (!ex.grammar?.length) break;
         if (e.grade === 'dont-know') ex.grammar.forEach(id => postpone(point(id), e.ts));
         else if (e.grade !== 'wrong' || overridden.has(e.id)) ex.grammar.forEach(id => addEvidence(point(id), e.ts, e.hint ? CONFIG.grammar.hinted : 1));
         else blamedPoints(ex, e.given, content).forEach(id => addEvidence(point(id), e.ts, 0));
@@ -158,7 +172,8 @@ export function replay(events: AppEvent[], content: Content | null = null): Lear
       default: break;
     }
   }
-  return { words, lessons, grammar, undone, uttal };
+  for (const u of uttal.values()) answers.speaking += CONFIG.a1.uttalPoints * u.best / 100;
+  return { words, lessons, grammar, undone, uttal, answers };
 }
 
 /** Answer events that can still be undone or overridden (not already undone). */

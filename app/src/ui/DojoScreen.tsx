@@ -4,7 +4,8 @@
 // "Ångra" steps back one card at a time, back to the first card of this visit (Edvard, 2026-12-12);
 // the undone card comes back first so it can be rated again.
 // The three-card rule (Edvard, 2026-12-12): the three cards after the one shown are fixed (engine/queues.ts, lockedQueue).
-import { useState } from 'react';
+// Leaving after at least one answer shows the known words of the commonest words, with this visit's growth (dojoNote.ts).
+import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useApp } from './AppContext';
 import { dojoQueue, hiddenPool, lockedQueue, moreWords, nextAhead } from '../engine/queues';
@@ -12,12 +13,20 @@ import { CONFIG } from '../engine/config';
 import { RevealCard } from './answering';
 import { TopBar } from './parts';
 import type { AppEvent } from '../engine/events';
+import { snapshot } from '../engine/summary';
+import { showDojoNote } from './dojoNote';
 
 export function DojoScreen({ onBack }: { onBack: () => void }) {
   const { t } = useTranslation();
   const { content, state, log, now, settings } = useApp();
   const [doneCount, setDoneCount] = useState(0);
   const [history, setHistory] = useState<AppEvent[][]>([]);   // this visit's steps, newest last
+  // the known words of the commonest words when the visit began, and now; shown on leaving (the browser's back too)
+  const [startKnown] = useState(() => snapshot(content, state).top.known);
+  const latest = useRef({ known: startKnown, steps: 0 });
+  const knownNow = snapshot(content, state).top.known;
+  useEffect(() => { latest.current = { known: knownNow, steps: history.length }; }, [knownNow, history.length]);
+  useEffect(() => () => { if (latest.current.steps > 0) showDojoNote(latest.current.known, latest.current.known - startKnown); }, [startKnown]);
   const [turn, setTurn] = useState(0);
   // the card shown and the three locked behind it, fixed when it was shown
   const [order, setOrder] = useState<string[]>(() => dojoQueue(content, state, now()).slice(0, 1 + CONFIG.lockAhead));

@@ -2,7 +2,7 @@
 // driven by clicks, the dojo, the word screen, and that every UI text key exists in Swedish and English.
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
-import { render, screen, fireEvent, act, waitFor } from '@testing-library/react';
+import { render, screen, fireEvent, act, waitFor, within } from '@testing-library/react';
 import type { Content } from '../content/types';
 import { memoryStore, type Store } from '../storage/db';
 import { App } from './App';
@@ -106,9 +106,16 @@ test('a whole lesson can be done by clicking; a pass opens the next lesson and f
   const fin = evs.find(e => e.type === 'lesson-finish')!;
   expect(fin).toMatchObject({ lessonId: 'L001', practice: false });
   expect(evs.filter(e => e.type === 'answer').length).toBeGreaterThan(5);
-  expect(screen.getByText(/Godkänd/)).toBeTruthy();
-  // back to the main page: L002 is next now
-  await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Till startsidan' })); });
+  expect(fin).toMatchObject({ score: 1 });   // every task right at the first try, so the weighted score is 100 %
+  // the back of the book: the score, the skills web, the pizzas and the reading share
+  const back = screen.getByRole('dialog');
+  expect(back.querySelector('.score b')!.textContent).toBe('100');
+  expect(back.querySelectorAll('.web .after').length).toBe(1);
+  expect(back.querySelectorAll('.pz').length).toBe(2);
+  expect(back.textContent).toMatch(/av de 1\s000 vanligaste orden/);
+  expect(back.textContent).not.toMatch(/Inte godkänd/);
+  // close the book: back to the main page, where L002 is next now
+  await act(async () => { fireEvent.click(within(back).getByRole('button', { name: 'Stäng boken' })); });
   await waitFor(() => expect(document.querySelector('.nextlesson')!.textContent).toContain('L002'));
   // Ordlista lists the lesson's words
   await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Ordlista' })); });

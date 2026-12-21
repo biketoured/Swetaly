@@ -330,5 +330,22 @@
     "open": "Öppna boken",
     "swipe": "Svep åt vänster för att öppna ←",
     "lesson": "Lezione {{n}}"
+  },
+  "end": {
+    "points": "poäng av 100",
+    "firstTry": "{{right}} av {{total}} uppgifter rätt på första försöket",
+    "skills": "Färdigheter · andel av A1",
+    "skill": { "vocabulary": "Ordförråd", "grammar": "Grammatik", "reading": "Läsa", "listening": "Hörförståelse", "writing": "Skriva", "speaking": "Tala" },
+    "webLabel": "Färdigheter, andel av A1: {{list}}",
+    "words": "Ord",
+    "met": "mötta",
+    "known": "kända",
+    "pizzaLabel": "{{label}}: {{n}} av de {{top}} vanligaste orden",
+    "ofTop": "av de {{n}} vanligaste orden · kända växer mest i Dojon",
+    "reading": "Läsa italienska",
+    "share": "Du har mött <b>{{met}}\u00a0%</b> av orden i en vanlig italiensk text och känner <b>{{known}}\u00a0%</b> väl.",
+    "close": "Stäng boken",
+    "again": "Gör om lektionen",
+    "dojoNote": "kända av de {{n}} vanligaste orden"
   }
 }

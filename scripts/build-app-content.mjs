@@ -11,7 +11,7 @@
 // content.json stays; the new file is written to a temporary name and swapped in at the end.
 import { fileURLToPath } from 'node:url';
 import { dirname, resolve, join } from 'node:path';
-import { mkdirSync, writeFileSync, renameSync } from 'node:fs';
+import { mkdirSync, writeFileSync, renameSync, readFileSync, existsSync } from 'node:fs';
 import { loadContent, ContentError, tokenize, linkLine, conjugate, normalise } from './lib/content.mjs';
 import { makeCompiler, sv } from './lib/compile.mjs';
 import { buildGrammar, exercisePoints, grammarMarks } from './lib/drills.mjs';
@@ -87,6 +87,19 @@ export function markParts(data, gloss) {
   return out;
 }
 
+// Lesson-end screen (Edvard, 2026-12-21): the skill a task counts for, by its type unless the lesson file says
+// `skill:` (gaps and verb grids test grammar, which the grammar memory measures).
+const SKILLS = ['reading', 'listening', 'writing', 'speaking', 'grammar'];
+const SKILL_OF = { choice: 'reading', dictation: 'listening', translate: 'writing', speak: 'speaking', gap: 'grammar', 'verb-grid': 'grammar' };
+
+/** content/words/word-lemmas.tsv (scripts/build-frequency.mjs): word id → [lemma, rank, per million]. */
+function readLemmas() {
+  const file = join(root, 'content/words/word-lemmas.tsv');
+  if (!existsSync(file)) return new Map();
+  return new Map(readFileSync(file, 'utf8').split('\n').filter(l => l && !l.startsWith('#') && !l.startsWith('id\t'))
+    .map(l => { const [id, lemma, rank, pm] = l.split('\t'); return [id, { lemma, rank: rank === '-' ? null : Number(rank), pm: Number(pm) }]; }));
+}
+
 function build() {
   const warnings = [];
   const content = loadContent(root);
@@ -95,6 +108,8 @@ function build() {
 
   // ---------- words ----------
   const words = {};
+  const lemmas = readLemmas();
+  const noFreq = [];
   for (const w of content.words.values()) {
     const tables = {};
     if (w.pos === 'verb' && w.conj) tables.presente = conjugate(w.it, w.conj);
@@ -117,8 +132,13 @@ function build() {
       tables: Object.keys(tables).length ? tables : null,
       formInfo: Object.keys(formInfo).length ? formInfo : null,
       taughtIn: null,
+      // its dictionary word's rank and occurrences per million words of running text (null for phrases)
+      freq: lemmas.get(w.id) ?? null,
     };
+    if (!lemmas.has(w.id) && !/[\s,]/.test(String(w.it).replace(/^(il|lo|la|i|gli|le|un|uno|una)\s+/i, '').trim())) noFreq.push(w.id);
   }
+  // A single word without a row was added after the last frequency build: run it again (it needs the downloads).
+  if (noFreq.length) warnings.push(`${noFreq.length} words have no frequency row (${noFreq.slice(0, 8).join(', ')}${noFreq.length > 8 ? ' …' : ''}): run node scripts/build-frequency.mjs (sources in its header)`);
 
   // ---------- one fact, one place: grammar tables vs the dictionary ----------
   // A grammar table that shows a verb's forms (g-are-present: parlare) repeats what the dictionary already
@@ -191,6 +211,17 @@ function build() {
       e.checked = CHECKED.has(e.type);
       e.et = (L.exercises ?? []).find(x => x.id === e.id)?.et ?? null;
       if (e.checked && e.links.length === 0) warnings.push(`${L.id}: ${e.id} links to no taught word (it still counts for the pass mark, but updates no word)`);
+    }
+    // A task's weight in the score (1 by default; 2 or 3 for tasks that matter more, Edvard decides later) and its skill.
+    for (const e of out.exercises) {
+      const src = (L.exercises ?? []).find(x => x.id === e.id) ?? {};
+      e.weight = src.weight ?? 1;
+      if (![1, 2, 3].includes(e.weight)) { warnings.push(`${L.id}: ${e.id} weight "${src.weight}" must be 1, 2 or 3; 1 is used`); e.weight = 1; }
+      e.skill = SKILL_OF[e.type] ?? null;
+      if (src.skill !== undefined) {
+        if (SKILLS.includes(src.skill)) e.skill = src.skill;
+        else warnings.push(`${L.id}: ${e.id} skill "${src.skill}" is not one of ${SKILLS.join(', ')}; ${e.skill} is used`);
+      }
     }
     const number = Number(String(L.id).slice(1));
     // Hidden words (Edvard, 2026-12-10): the lesson's known words (cognates) and side words. They get no card in

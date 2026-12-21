@@ -61,6 +61,7 @@ html[data-theme="toscana"] {
    Feedback keeps its meaning: teal right, amber almost, red wrong, on dark tints. */
 /* Italia notte: Italia at night: a deep green page, mint buttons, coral accent */
 html[data-theme="italia-notte"] {
+  --cover: #33483b; --on-cover: #fdfaf4;   /* the book's cover: darker than --main (Edvard 2026-12-21, "Mörkare") */
   color-scheme: dark;
   --bg: #14201a; --paper: #1c2b23; --main: #9fd4b0; --on-main: #10201a; --text: #efe8da; --muted: #aaa395;
   --accent: #ef8f7b; --on-accent: #1b1310;
@@ -71,6 +72,7 @@ html[data-theme="italia-notte"] {
 }
 /* Venezia notte: a night-blue page, lagoon-blue buttons and tiles, rose word underlines, gold accent */
 html[data-theme="venezia-notte"] {
+  --cover: #2b3f54; --on-cover: #ffeaed;   /* the book's cover: darker than --main (Edvard 2026-12-21, "Mörkare") */
   color-scheme: dark;
   --bg: #0f1a2a; --paper: #172539; --main: #8cc0ea; --on-main: #0c1828; --text: #f3ece0; --muted: #a6aebb;
   --accent: #dbb264; --on-accent: #1c1408;
@@ -81,6 +83,7 @@ html[data-theme="venezia-notte"] {
 }
 /* Toscana notte: a dark brown-wine page, light-blue buttons and tiles, gold accent */
 html[data-theme="toscana-notte"] {
+  --cover: #3e3c43; --on-cover: #fbf6ec;   /* the book's cover: darker than --main (Edvard 2026-12-21, "Mörkare") */
   color-scheme: dark;
   --bg: #231512; --paper: #321f1b; --main: #9cc8f0; --on-main: #1c0b12; --text: #f5ebdc; --muted: #bfaab0;
   --accent: #dbb264; --on-accent: #1f1408;
@@ -417,7 +420,7 @@ h2.center { text-align: center; }
 /* ---- The lesson as a book (Edvard: v2 approved 2026-12-19, built 2026-12-20; book.ts): a cloth-bound cover in the main
    colour with a double gold rule, the lesson's number, its picture in mosaic in a thin gold frame and its title.
    The motion itself is in book.ts (Web Animations), the look here. ---- */
-.book-cover { position: fixed; z-index: 60; box-sizing: border-box; border-radius: 4px 12px 12px 4px; background: var(--main); color: var(--on-main);
+.book-cover { position: fixed; z-index: 60; box-sizing: border-box; border-radius: 4px 12px 12px 4px; background: var(--cover, var(--main)); color: var(--on-cover, var(--on-main));
   overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.9rem; text-align: center;
   touch-action: pan-y; user-select: none; -webkit-user-select: none; transform-origin: left center; backface-visibility: hidden; -webkit-backface-visibility: hidden;
   box-shadow: inset 10px 0 14px -8px rgba(0,0,0,.45), 0 10px 30px rgba(0,0,0,.25); cursor: grab; }
@@ -428,9 +431,10 @@ h2.center { text-align: center; }
 .book-cover .num { font-variant: small-caps; letter-spacing: 0.15em; font-size: 1rem; }
 .book-cover .ttl { font-size: 2.1rem; font-weight: 700; padding: 0 2.2rem; line-height: 1.1; text-wrap: balance; }
 .book-cover canvas.coverpic { width: min(56%, 210px); aspect-ratio: 1; display: block; border-radius: 2px;
-  box-shadow: 0 0 0 4px var(--main), 0 0 0 5px color-mix(in srgb, var(--accent) 85%, transparent), 0 3px 8px 5px rgba(0,0,0,.25); }
+  box-shadow: 0 0 0 4px var(--cover, var(--main)), 0 0 0 5px color-mix(in srgb, var(--accent) 85%, transparent), 0 3px 8px 5px rgba(0,0,0,.25); }
 .book-cover .hint { position: absolute; bottom: calc(48px + env(safe-area-inset-bottom)); left: 0; right: 0; font-size: 0.95rem; opacity: 0.85; }
-.book-cover .cback { position: absolute; top: calc(26px + env(safe-area-inset-top)); left: 34px; z-index: 1; color: var(--on-main); }
+.book-cover .cback { position: absolute; top: calc(26px + env(safe-area-inset-top)); left: 34px; z-index: 1; color: var(--on-cover, var(--on-main)); }
+.book-cover.ending .hint, .book-cover.ending .cback { visibility: hidden; }   /* closing at the end of a lesson */
 
 /* ---- Task cards as paper ("lägg ett blad", Edvard: picked 2026-12-19, built 2026-12-20; LessonRunner.tsx): each task
    is a sheet on a small pile; the next one is laid on top, the one left sinks under it (a copy, .ghost) ---- */
@@ -486,3 +490,53 @@ html[data-nav="back"]::view-transition-new(root) { animation-name: scr-in-back; 
   ::view-transition-new(root) { animation: screen-fade 0.15s both; }
 }
 @keyframes screen-fade { from { opacity: 0; } to { opacity: 1; } }
+
+/* ---- The back of the book: the lesson-end screen (EndBack.tsx; Edvard 2026-12-20/21, tools/end-mockup). The spine is on
+   the right now, so the inner shadow and the gold rule's wider side swap. It scrolls inside the rules. ---- */
+.book-back { position: fixed; z-index: 60; box-sizing: border-box; border-radius: 12px 4px 4px 12px; overflow: hidden; text-align: center;
+  background: var(--cover, var(--main)); color: var(--on-cover, var(--on-main)); box-shadow: inset -10px 0 14px -8px rgba(0,0,0,.45), 0 10px 30px rgba(0,0,0,.25); }
+.book-back::before { content: ''; position: absolute; inset: 14px 22px 14px 14px; z-index: 1; border: 1.5px solid color-mix(in srgb, var(--accent) 85%, transparent); border-radius: 6px; pointer-events: none; }
+.book-back::after { content: ''; position: absolute; inset: 20px 28px 20px 20px; z-index: 1; border: 0.75px solid color-mix(in srgb, var(--accent) 70%, transparent); border-radius: 4px; pointer-events: none; }
+.book-back .inner { position: absolute; inset: 24px 32px 24px 24px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none;
+  padding: calc(1.2rem + env(safe-area-inset-top)) 0.9rem calc(1.4rem + env(safe-area-inset-bottom)); }
+.book-back .inner:focus { outline: none; }
+.book-back.ghost { pointer-events: none; }
+.book-back .num { font-variant: small-caps; letter-spacing: 0.15em; font-size: 1rem; }
+.book-back .ttl { font-size: 1.7rem; font-weight: 700; line-height: 1.1; margin: 0.2rem 0 0; text-wrap: balance; }
+.book-back .score { display: flex; align-items: baseline; justify-content: center; gap: 0.5rem; margin-top: 1rem; }
+.book-back .score b { font-size: 4rem; line-height: 1; font-weight: 700; color: color-mix(in srgb, var(--accent) 70%, var(--on-cover, var(--on-main))); }
+.book-back .score span { font-size: 1.1rem; }
+.book-back p { margin: 0.35rem 0; font-size: 1.1rem; line-height: 1.35; }
+.book-back .small { font-size: 0.95rem; opacity: 0.85; }
+.book-back .warnline { font-weight: 600; }   /* "Inte godkänd än": plain words, no alarm colour on the cover */
+.book-back h3 { font-variant: small-caps; letter-spacing: 0.1em; font-weight: 600; font-size: 1.05rem; margin: 0.2rem 0 0.4rem; }
+.book-back .rule { color: var(--accent); margin: 0.9rem 0 0.5rem; font-size: 1.2rem; }
+/* growth this lesson: green mixed with the cover's text colour, so it reads on every cover */
+.plus { color: color-mix(in srgb, var(--ok) 40%, var(--on-cover, var(--on-main))); fill: color-mix(in srgb, var(--ok) 40%, var(--on-cover, var(--on-main))); font-weight: 600; }
+.web { width: 100%; max-width: 330px; overflow: visible; display: block; margin: 0 auto; }
+.web .ring { fill: none; stroke: color-mix(in srgb, var(--accent) 55%, transparent); stroke-width: 0.8; }
+.web .spoke { stroke: color-mix(in srgb, var(--accent) 45%, transparent); stroke-width: 0.8; }
+.web .before { fill: none; stroke: color-mix(in srgb, var(--on-cover, var(--on-main)) 55%, transparent); stroke-width: 1.2; stroke-dasharray: 3 3; }
+.web .after { fill: color-mix(in srgb, var(--accent) 38%, transparent); stroke: var(--accent); stroke-width: 2; stroke-linejoin: round; }
+.web text { fill: var(--on-cover, var(--on-main)); font-size: 13px; font-family: var(--font); }
+.web .val { font-weight: 700; } .web .val .plus { font-size: 11px; }
+/* the words pizzas (Edvard's own drawing, src/ui/pizza.png): the known share in colour, the rest a pale ghost */
+@property --p { syntax: '<number>'; inherits: true; initial-value: 0; }
+.pizzas { display: flex; justify-content: space-around; margin: 0.4rem 0 0; }
+.pizza { margin: 0; font-size: 1.05rem; line-height: 1.25; } .pizza b { font-size: 1.3rem; }
+.pz { position: relative; width: 118px; height: 118px; margin: 0 auto 0.35rem; }
+.pz.mini { width: 48px; height: 48px; margin: 0; flex: none; }
+.pz::before, .pz::after { content: ''; position: absolute; inset: 0; background: url(./pizza.png) center / contain no-repeat; }
+.pz::before { filter: grayscale(1); opacity: 0.22; }
+.pz::after { -webkit-mask-image: conic-gradient(#000 calc(var(--p) * 1%), transparent 0); mask-image: conic-gradient(#000 calc(var(--p) * 1%), transparent 0); }
+.book-back .btns { display: flex; flex-direction: column; gap: 0.6rem; margin-top: 1.4rem; }
+.book-back .btns button { font-size: 1.15rem; min-height: 48px; border-radius: 10px; }
+.book-back .btns .close { background: var(--accent); color: var(--on-accent); border: 1px solid var(--accent); font-weight: 600; }
+.book-back .btns .again { background: transparent; color: var(--on-cover, var(--on-main)); border: 1px solid color-mix(in srgb, var(--on-cover, var(--on-main)) 50%, transparent); }
+/* leaving the word dojo: a short note with the known words (Edvard 2026-12-20), slides up and goes */
+.dojo-note { position: fixed; left: 50%; bottom: calc(1.2rem + env(safe-area-inset-bottom)); transform: translateX(-50%); width: min(calc(100% - 2rem), 26rem); box-sizing: border-box;
+  z-index: 40; display: flex; align-items: center; gap: 0.8rem; padding: 0.7rem 1rem; border-radius: 12px; line-height: 1.25; text-align: left; pointer-events: none;
+  background: var(--cover, var(--main)); color: var(--on-cover, var(--on-main)); box-shadow: 0 6px 18px rgba(0,0,0,.25); animation: note-up 3.2s ease both; }
+@keyframes note-up { 0% { translate: 0 140%; } 12%, 82% { translate: 0 0; } 100% { translate: 0 140%; } }
+@keyframes note-fade { 0%, 100% { opacity: 0; } 10%, 85% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .dojo-note { animation-name: note-fade; } }

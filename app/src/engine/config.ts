@@ -32,8 +32,20 @@ export const CONFIG = {
    * its recognition stability reaches `fromStability` days (the review's proposal): normally after two right reviews.
    */
   writeDojo: { perDay: 15, fromStability: 10 },
-  /** Pass mark: share right at the first try on checked exercises (Edvard, 2026-12-10). */
+  /** Pass mark: share right at the first try on checked exercises (Edvard, 2026-12-10), weighted by each task's weight. */
   passMark: 0.6,
+  /**
+   * The lesson-end screen's skills web: progress toward A1, 0–100 % per skill (Edvard, 2026-12-21). Claude's proposal,
+   * to tune with real data. From the curriculum (docs/curriculum.md): 71 core lessons reach A1 with 784 words and 49
+   * grammar points. The answer counts follow today's lessons (per lesson about 3 story questions, 1 dictation,
+   * 3 translations, 1 spoken line) times 71 at about 80 % right, plus the dojos for writing and the Uttalsdojo (19
+   * lessons, up to 3 points each) for speaking.
+   *   words, grammarPoints  each word or point adds up to 1 as its memory grows toward `full` days of stability
+   *   reading … speaking     right first-try answers (almost = half) for 100 %
+   */
+  a1: { words: 784, grammarPoints: 49, full: 21, reading: 180, listening: 60, writing: 300, speaking: 120, uttalPoints: 3 },
+  /** The words pizzas: the commonest Italian dictionary words (content/words/word-lemmas.tsv) up to this rank. */
+  topWords: 1000,
   /**
    * The Uttalsdojo (Edvard, 2026-12-17; proposals/italian-sounds.md). A word's score is the average of the voice
    * score and the self-rating (self only when the voice isn't used); the lesson's score is the average over its words.
