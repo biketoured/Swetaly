@@ -1,4 +1,4 @@
-// The main page (Edvard, 2026-12-14; mockup in tools/home-mockup, layout A): one of Edvard's photos as a painting at
+// The main page (Edvard, 2026-12-14; layout A): one of Edvard's photos as a painting at
 // the top, fading into the page (style in Settings: dots, mosaic or blur; ui/painting.ts), the place name in its
 // bottom right corner, an Italian greeting for the phone's local time, one big accent-coloured button to the next
 // lesson, then tiles in the main colour with a line icon each, two per row: Ordlista, Grammatikbok (coming), Dojo,

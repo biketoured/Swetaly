@@ -1,4 +1,4 @@
-// The lesson-end screen: the back of the book cover (Edvard, 2026-12-20/21; mockup tools/end-mockup). book.ts turns the
+// The lesson-end screen: the back of the book cover (Edvard, 2026-12-20/21). book.ts turns the
 // book over to it (showBack); then the numbers count up, the skills web grows from where it was before the lesson to
 // where it is now, and the pizzas fill to their share. Growth this lesson shows as a green (+n). A practice replay
 // shows its own score and everything else as it stands, without (+n).

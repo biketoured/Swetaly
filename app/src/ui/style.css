@@ -106,7 +106,7 @@ h1 { font-size: 1.5rem; margin: 0.75rem 0 0.25rem; } h2 { font-size: 1.3rem; mar
 .muted { color: var(--muted); font-size: 1rem; }
 a { color: var(--main); }
 
-/* the main page (Edvard, 2026-12-14; layout A of tools/home-mockup): the painting fading into the page, the place name
+/* the main page (Edvard, 2026-12-14; layout A): the painting fading into the page, the place name
    bottom right, the greeting, the next lesson in the accent colour, tiles in the main colour with icons, two per row */
 main.home { padding-top: 0; }
 .homehero { position: relative; height: 270px; margin: 0 -1rem; }
@@ -161,7 +161,7 @@ button.solid { background: var(--main); color: var(--on-main); }
 button.small { min-height: 44px; min-width: 44px; padding: 0.25rem 0.6rem; font-size: 1rem; }
 button.link { border: none; background: none; color: var(--main); text-decoration: underline; min-height: 44px; padding: 0.25rem 0.5rem; }
 button:disabled { opacity: .55; cursor: default; }
-/* small polish (Edvard, 2026-12-20; "Små detaljer" in tools/anim-mockup): a button gives a little when pressed, and
+/* small polish (Edvard, 2026-12-20; "Små detaljer"): a button gives a little when pressed, and
    Android's grey tap flash is gone (the press shows the tap instead) */
 html { -webkit-tap-highlight-color: transparent; }
 /* one focus ring for keyboard use, in every theme (audit 2026-12-20); single rules below (.w, .tap, the book) refine it */
@@ -184,7 +184,7 @@ button:active:not(:disabled) { transform: scale(0.97); filter: brightness(0.94);
 .tag { font-size: 0.875rem; border: 1px solid var(--stone); border-radius: var(--radius); padding: 0 0.5rem; color: var(--muted); white-space: nowrap; }
 .tag.done { border-color: var(--ok); color: var(--ok); }
 
-/* story (Edvard, 2026-12-14; tools/story-mockup): one grid, so the names column is as wide as the longest name; the name is the
+/* story (Edvard, 2026-12-14): one grid, so the names column is as wide as the longest name; the name is the
    play button (a box like the sv button, every box as wide as the longest name, the name and ▶ centred, the first letter a
    little larger); the Italian starts on the other side; sv on the right; narration across the whole width */
 .storywrap { container-type: inline-size; }
@@ -491,7 +491,7 @@ html[data-nav="back"]::view-transition-new(root) { animation-name: scr-in-back; 
 }
 @keyframes screen-fade { from { opacity: 0; } to { opacity: 1; } }
 
-/* ---- The back of the book: the lesson-end screen (EndBack.tsx; Edvard 2026-12-20/21, tools/end-mockup). The spine is on
+/* ---- The back of the book: the lesson-end screen (EndBack.tsx; Edvard 2026-12-20/21). The spine is on
    the right now, so the inner shadow and the gold rule's wider side swap. It scrolls inside the rules. ---- */
 .book-back { position: fixed; z-index: 60; box-sizing: border-box; border-radius: 12px 4px 4px 12px; overflow: hidden; text-align: center;
   background: var(--cover, var(--main)); color: var(--on-cover, var(--on-main)); box-shadow: inset -10px 0 14px -8px rgba(0,0,0,.45), 0 10px 30px rgba(0,0,0,.25); }

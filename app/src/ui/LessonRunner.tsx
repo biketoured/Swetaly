@@ -339,7 +339,7 @@ function withGrammar(text: string, off: number, gm?: [number, number][]): React.
 }
 
 /** Story lines: speaker, audio, tappable words, today's grammar marked, Ordagrant and the Swedish on demand. Also used by Arkiv.
- *  Layout (Edvard, 2026-12-14; tools/story-mockup): one grid; the first column holds the speaker's name as the play button
+ *  Layout (Edvard, 2026-12-14): one grid; the first column holds the speaker's name as the play button
  *  (a box like the sv button, ▶ under the name), the second the Italian, the third the sv button; narration across the
  *  whole width. Stacked when the column is narrow (style.css). */
 export function StoryLines({ lines, lessonId, focus, onTap }: { lines: Line[]; lessonId: string; focus: Set<string>; onTap: (t: Tapped) => void }) {

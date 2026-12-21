@@ -1,4 +1,4 @@
-// The main page's painting (Edvard, 2026-12-14; tried out in tools/home-mockup): one of Edvard's photos, as a small
+// The main page's painting (Edvard, 2026-12-14): one of Edvard's photos, as a small
 // 480×270 sample in public/paintings/, painted on a <canvas> in the style the learner picks in Settings:
 //   dots    pointillism: a lightly blurred base (the smudge), then about 40,000 dabs in three layers
 //   mosaic  small tiles (3 px) with grout lines between them, each row and tile a little askew
@@ -151,7 +151,7 @@ export function* painter(canvas: HTMLCanvasElement, img: HTMLImageElement, o: Pa
     ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1;
     under = to;
   };
-  if (reveal) behind(0.3);                     // a faint smudge or grout first, as in tools/anim-mockup
+  if (reveal) behind(0.3);                     // a faint smudge or grout first
   const R = rng(o.seed ?? 7);
   const tone = (x: number, y: number, hueJ: number, lightJ: number, lift: number) => {
     const sx = Math.min(iw - 1, Math.max(0, Math.floor((x - ox) / k)));

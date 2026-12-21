@@ -1,4 +1,4 @@
-// The numbers on the lesson-end screen, the back of the book cover (Edvard, 2026-12-20/21; tools/end-mockup):
+// The numbers on the lesson-end screen, the back of the book cover (Edvard, 2026-12-20/21):
 // - skills: progress toward A1, 0–100 % each, so the web grows outwards (CONFIG.a1). Vocabulary and Grammar grow with
 //   memory (each word or point adds up to 1 as its stability nears CONFIG.a1.full days); Reading, Listening,
 //   Writing and Speaking with right answers (LearnerState.answers).

@@ -1,11 +1,11 @@
-// The lesson as a book (Edvard: tried in tools/anim-mockup, v2 approved 2026-12-19, built 2026-12-20).
+// The lesson as a book (Edvard: v2 approved 2026-12-19, built 2026-12-20).
 // Opening a lesson: the tapped card or row grows into a closed book (0.56 s) with the lesson's number, its picture in
 // mosaic in a thin gold frame, its title and a double gold rule round the edges; the lesson is already under it. A
 // swipe to the left opens the cover (it follows the finger; past about a third of the way, or a flick, it swings open
 // in 0.9 s, else it falls back). A tap, Enter or Space opens it too; "← Tillbaka" (or Escape, or the browser's back)
 // turns it back into the card. Leaving a lesson: the cover swings shut over it, the main page comes in under it and
 // the book shrinks back into the card while the painting paints itself in again.
-// The end of a lesson (Edvard, 2026-12-20/21; tools/end-mockup): the cover swings shut over the lesson and the book
+// The end of a lesson (Edvard, 2026-12-20/21): the cover swings shut over the lesson and the book
 // turns over; its back shows the lesson's result (EndBack.tsx, drawn by React). "Stäng boken" shrinks a copy of the
 // back into the card.
 // With "reduce motion" the book only fades in and out. Without the Web Animations API (tests, very old browsers) there
