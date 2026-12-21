@@ -87,6 +87,11 @@ const T = {
   banana: r => `<circle r="4.8" fill="#fff2b0" ${st(1.7)}/><circle r="1.6" fill="none" stroke="#d9b84a" stroke-width="1"/>`,
   peanut: r => `<path d="M-2.6,0 C-2.6,-2.2 -.6,-2.2 0,-1 C.6,-2.2 2.6,-2.2 2.6,0 C2.6,2.2 .6,2.2 0,1 C-.6,2.2 -2.6,2.2 -2.6,0Z" fill="#d9a05a" ${st(1.1)}/>`,
   curry: r => `<circle r="1.1" fill="#d98a0c"/>`,
+  nduja: r => `<path d="${blobPath(4.6, r)}" fill="#c8361f" ${st(1.6)}/><path d="M-1.8,-1.6 Q0,-2.6 1.8,-1.6" fill="none" stroke="#ff7a52" stroke-width="1" stroke-linecap="round"/>`,
+  mince: r => `<path d="${blobPath(3.2, r)}" fill="#7a4a30" ${st(1.4)}/>`,
+  jalapeno: r => `<circle r="4.4" fill="#3f9a3c" ${st(1.6)}/><circle r="2.9" fill="#bfe08a"/><circle cx="-.9" cy="-.6" r=".6" fill="#fffbe0"/><circle cx=".9" cy=".6" r=".6" fill="#fffbe0"/>`,
+  fillet: r => `<ellipse rx="6.6" ry="5" fill="#d9a47c" ${st(1.8)}/><ellipse rx="4.2" ry="3" fill="#f0c9a6"/>`,
+  salt: r => `<rect x="-1" y="-1" width="2" height="2" fill="#ffffff" stroke="${OUT}" stroke-width=".6"/>`,
   kebab: r => `<path d="M-7,-1.6 C-3,-4 3,-3.6 7,-1 L6.4,2.2 C2.6,.4 -2.6,.6 -6.6,2.4 Z" fill="#a4643a" ${st(1.6)}/><path d="M-4.6,-.6 C-1.6,-2 1.6,-1.8 4.6,-.4" fill="none" stroke="#d9955f" stroke-width="1.1" stroke-linecap="round"/>`,
   feferoni: r => `<path d="M-5,0 C-4,-3 4,-3 5,0 C4,3 -4,3 -5,0Z" fill="#c9e04a" ${st(1.6)}/><circle cx="-1.6" cy="0" r=".8" fill="${OUT}"/><circle cx="1.6" cy="0" r=".8" fill="${OUT}"/>`,
   onionRing: r => `<circle r="5.4" fill="none" stroke="${OUT}" stroke-width="3.8"/><circle r="5.4" fill="none" stroke="#e6c3f0" stroke-width="1.8"/>`,
@@ -108,12 +113,12 @@ function scatter(placed, n, minD, rand, R = 35, sector = null) {
   return out;
 }
 
-const SIZE = { banana: 10, peanut: 5, curry: 2.4, kebab: 13, feferoni: 10, onionRing: 11, salame: 13, salamePiccante: 12, chili: 3, oliveBlack: 8, oliveGreen: 8, basil: 11, mushroom: 12, ham: 12, crudo: 13, artichoke: 11,
+const SIZE = { nduja: 9, mince: 6, jalapeno: 9, fillet: 13, salt: 2.5, banana: 10, peanut: 5, curry: 2.4, kebab: 13, feferoni: 10, onionRing: 11, salame: 13, salamePiccante: 12, chili: 3, oliveBlack: 8, oliveGreen: 8, basil: 11, mushroom: 12, ham: 12, crudo: 13, artichoke: 11,
   anchovy: 10, caper: 4, garlic: 5, dot: 2.5, greenDot: 2.5, stroke: 4, mozzarella: 13, bufala: 16, gorgonzola: 12, fontina: 12, provola: 12, parmigiano: 7, ricotta: 7,
   pear: 11, walnut: 7, tuna: 9, onion: 11, mussel: 11, clam: 11, shrimp: 12, potato: 12, rosemary: 9, rucola: 11, bresaola: 13, mortadella: 16, pistachio: 3,
   stracciatella: 11, eggplant: 13, guanciale: 7, egg: 20, wurstel: 10, fries: 8, pineapple: 10, zucchini: 10, pepperRed: 10, pepperYellow: 10, sausage: 7,
   friarielli: 12, pomodorino: 9, sauceSwirl: 11 };
-const SMALL = new Set(['curry', 'peanut', 'chili', 'dot', 'greenDot', 'stroke', 'caper', 'pistachio', 'garlic']);
+const SMALL = new Set(['salt', 'curry', 'peanut', 'chili', 'dot', 'greenDot', 'stroke', 'caper', 'pistachio', 'garlic']);
 
 /** The SVG of one pizza (viewBox 0 0 120 120). */
 export function pizzaSvg(p, { cls = '', title = '' } = {}) {
@@ -136,20 +141,63 @@ export function pizzaSvg(p, { cls = '', title = '' } = {}) {
   } else {
     for (let i = 0; i < 5; i++) { const a = rand() * 6.3, r = 6 + rand() * 30; s += `<path d="${wob(5 + rand() * 5, 2, 7, rand, 60 + r * Math.cos(a), 60 + r * Math.sin(a))}" fill="#fff9e0"/>`; }
   }
-  // toppings: big first, then small; quadrant toppings for quattro stagioni / formaggi
+  // toppings, arranged as a pizzaiolo lays them (Edvard 2026-12-22: "less random, a little more arranged"): the big
+  // ones on even rings round the centre, the kinds taking turns; a slight wobble keeps it hand-made. Small bits sit
+  // in the gaps between the rings; sauce swirls evenly near the edge. Quattro stagioni / formaggi: one kind per quarter.
   const placed = [], parts = [];
-  const tops = [...p.toppings, ...(p.base === 'cheese' && !p.noSwirl ? [['sauceSwirl', 4]] : [])].sort((a, b) => (SIZE[b[0]] ?? 8) - (SIZE[a[0]] ?? 8));
-  for (const [kind, n, quarter] of tops) {
-    const sector = quarter === undefined ? null : [quarter * Math.PI / 2 + 0.2, (quarter + 1) * Math.PI / 2 - 0.2];
-    const pts = p.center === kind ? (placed.push({ x: 60, y: 60, d: SIZE[kind] }), [{ x: 60, y: 60 }]) : scatter(placed, n, SIZE[kind] ?? 8, rand, kind === 'sauceSwirl' ? 40 : SMALL.has(kind) ? 40 : 38, sector);
-    for (const pt of pts) parts.push([SMALL.has(kind) ? 1 : 0, g(pt.x, pt.y, rand() * 360, T[kind](rand))]);
+  const put = (kind, x, y, rot = rand() * 360) => { placed.push({ x, y, d: SIZE[kind] ?? 8 }); parts.push([SMALL.has(kind) ? 1 : 0, g(x, y, rot, T[kind](rand))]); };
+  const big = p.toppings.filter(t => !SMALL.has(t[0])), small = p.toppings.filter(t => SMALL.has(t[0]));
+  if (p.center) { put(p.center, 60, 60, 0); }
+  const quarters = big.some(t => t[2] !== undefined);
+  if (quarters) {
+    for (const [kind, n, q] of big) {
+      const rings = [[15, Math.max(1, Math.round(n / 3))], [31, n - Math.max(1, Math.round(n / 3))]];
+      for (const [r, k] of rings) for (let i = 0; i < k; i++) {
+        const t = (q + (i + 0.5) / k) * Math.PI / 2 + (rand() - .5) * .12;
+        put(kind, 60 + (r + (rand() - .5) * 2) * Math.cos(t), 60 + (r + (rand() - .5) * 2) * Math.sin(t));
+      }
+    }
+  } else {
+    // the kinds interleaved: item k of a kind with n items sits at (k + ½) / n of the sequence
+    const seq = big.filter(t => t[0] !== p.center).flatMap(([kind, n]) => Array.from({ length: n }, (_, k) => ({ kind, at: (k + 0.5) / n })))
+      .sort((x, y) => x.at - y.at).map(x => x.kind);
+    const N = seq.length;
+    // ring sizes: up to 7 on one ring; up to 13: one in the middle and a ring; up to 19: middle, 6 inside, the rest outside; then three rings
+    const plan = p.center ? (N <= 12 ? [[31, N]] : [[22, 6], [36, N - 6]])
+      : N <= 7 ? [[25, N]] : N <= 13 ? [[0, 1], [29, N - 1]] : N <= 19 ? [[0, 1], [16, 6], [32, N - 7]]
+      : [[0, 1], [13, 6], [25, 10], [36, N - 17]];
+    let i = 0;
+    for (const [r, k] of plan) {
+      const off = rand() * 2 * Math.PI;
+      for (let j = 0; j < k && i < N; j++, i++) {
+        if (r === 0) { put(seq[i], 60 + (rand() - .5) * 2, 60 + (rand() - .5) * 2); continue; }
+        const t = off + j / k * 2 * Math.PI + (rand() - .5) * .14, rr = r + (rand() - .5) * 2.4;
+        put(seq[i], 60 + rr * Math.cos(t), 60 + rr * Math.sin(t));
+      }
+    }
+  }
+  if (p.base === 'cheese' && !p.noSwirl) {   // sauce swirls, evenly near the edge
+    const off = rand() * 6.3;
+    for (let j = 0; j < 4; j++) { const t = off + j * Math.PI / 2, x = 60 + 40 * Math.cos(t), y = 60 + 40 * Math.sin(t);
+      if (placed.every(q => Math.hypot(q.x - x, q.y - y) > 9)) put('sauceSwirl', x, y); }
+  }
+  // small bits in the gaps: on rings between the big ones, skipping places that are taken
+  for (const [kind, n] of small) {
+    const radii = [24, 39, 9, 31, 17], cands = [];
+    for (const r of radii) { const k = Math.max(4, Math.round(r / 3)), off = rand() * 6.3; for (let j = 0; j < k; j++) cands.push([r, off + j / k * 2 * Math.PI]); }
+    let got = 0;
+    for (const [r, t] of cands.sort(() => rand() - .5)) {
+      if (got >= n) break;
+      const x = 60 + r * Math.cos(t), y = 60 + r * Math.sin(t);
+      if (placed.every(q => Math.hypot(q.x - x, q.y - y) >= ((q.d ?? 8) + (SIZE[kind] ?? 3)) / 2 + 0.5)) { put(kind, x, y); got++; }
+    }
   }
   // seasoning as in pizza.png: dark dots and short strokes
   const extra = [];
   for (const pt of scatter(placed, 18, 2.5, rand, 40)) extra.push(g(pt.x, pt.y, rand() * 360, rand() < 0.55 ? T.dot() : T.stroke()));
   let drizzle = '';
   if (p.drizzle) { let d = 'M24,40'; for (let i = 0; i < 4; i++) { const y = 38 + i * 13 + (rand() - .5) * 3; d += ` Q${i % 2 ? 30 : 90},${y - 6} ${i % 2 ? 26 : 94},${y + 4}`; }
-    drizzle = `<path d="${d}" fill="none" stroke="${OUT}" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" clip-path="url(#top-${p.id})"/><path d="${d}" fill="none" stroke="#fffdf2" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" clip-path="url(#top-${p.id})"/>`; }
+    drizzle = `<path d="${d}" fill="none" stroke="${OUT}" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" clip-path="url(#top-${p.id})"/><path d="${d}" fill="none" stroke="${p.drizzle === true ? '#fffdf2' : p.drizzle}" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" clip-path="url(#top-${p.id})"/>`; }
   s += `<clipPath id="top-${p.id}"><circle cx="60" cy="60" r="44"/></clipPath>`;
   s += parts.filter(x => !x[0]).map(x => x[1]).join('') + parts.filter(x => x[0]).map(x => x[1]).join('') + drizzle + extra.join('');
   return `<svg class="${cls}" viewBox="0 0 120 120" role="img" aria-label="${title || p.name}"><title>${title || p.name}</title>${s}</svg>`;
@@ -241,6 +289,15 @@ const ITALIAN = [
   { id: 'calzone', name: 'Calzone', shape: 'calzone', toppings: [],
     ing: [['ricotta', 'ricotta'], ['mozzarella', 'mozzarella'], ['salame', 'salami'], ['pomodoro', 'tomat']],
     fact: 'Calzone betyder ungefär "stor strumpa": en pizza som viks dubbel innan den bakas.' },
+  { id: 'pugliese', name: 'Pugliese', base: 'cheese', toppings: [['onion', 7], ['oliveBlack', 7], ['greenDot', 12]],
+    ing: [['pomodoro', 'tomat'], ['mozzarella', 'mozzarella'], ['cipolla', 'lök'], ['olive nere', 'svarta oliver'], ['origano', 'oregano']],
+    fact: 'Från Apulien, klacken på den italienska stöveln, där mycket av Italiens olivolja kommer ifrån.' },
+  { id: 'bianca', name: 'Bianca', base: 'bianca', toppings: [['rosemary', 8], ['salt', 16]],
+    ing: [["olio d'oliva", 'olivolja'], ['sale grosso', 'grovt salt'], ['rosmarino', 'rosmarin']],
+    fact: 'Romarnas pizza bianca har varken tomat eller ost: bara olja, salt och rosmarin. Den äts gärna till frukost.' },
+  { id: 'nduja', name: "'Nduja", base: 'cheese', toppings: [['nduja', 9], ['onion', 5]],
+    ing: [['pomodoro', 'tomat'], ['mozzarella', 'mozzarella'], ["'nduja", 'stark bredbar salami'], ['cipolla rossa', 'rödlök']],
+    fact: "'Nduja är en stark, bredbar korv från Spilinga i Kalabrien. Namnet tros komma från franskans andouille." },
   { id: 'hawaiana', name: 'Hawaiana', base: 'cheese', toppings: [['ham', 5], ['pineapple', 7]],
     ing: [['pomodoro', 'tomat'], ['mozzarella', 'mozzarella'], ['prosciutto cotto', 'kokt skinka'], ['ananas', 'ananas']],
     fact: 'Uppfunnen i Kanada 1962 av Sam Panopoulos, en grekisk invandrare. Många italienare ryser åt ananas på pizza.' },
@@ -261,6 +318,15 @@ const SWEDISH = [
   { id: 'kebab', name: 'Kebab', base: 'cheese', drizzle: true, toppings: [['kebab', 12], ['onion', 5], ['feferoni', 6]],
     ing: [['pomodoro', 'tomat'], ['mozzarella', 'ost'], ['carne di kebab', 'kebabkött'], ['cipolla', 'lök'], ['peperoncini', 'feferoni'], ['salsa allo yogurt', 'kebabsås']],
     fact: 'UTKAST: kebabpizzan är en svensk uppfinning från 1990-talet och finns knappt i Italien.' },
+  { id: 'opera', name: 'Opera', base: 'cheese', toppings: [['ham', 6], ['tuna', 7]],
+    ing: [['pomodoro', 'tomat'], ['mozzarella', 'ost'], ['prosciutto cotto', 'skinka'], ['tonno', 'tonfisk']],
+    fact: 'UTKAST: skinka och tonfisk, en svensk pizzeriaklassiker. Varför den heter Opera vet nog ingen.' },
+  { id: 'mexicana', name: 'Mexicana', base: 'cheese', toppings: [['mince', 14], ['jalapeno', 7], ['onion', 4]],
+    ing: [['pomodoro', 'tomat'], ['mozzarella', 'ost'], ['carne macinata', 'köttfärs'], ['jalapeño', 'jalapeño'], ['cipolla', 'lök']],
+    fact: 'UTKAST: en svensk pizzeriapizza med tacosmak; i Mexiko äter man inte pizza så här.' },
+  { id: 'flaskfile', name: 'Fläskfilé', base: 'cheese', drizzle: '#ffd23c', toppings: [['fillet', 8], ['onion', 4], ['mushroom', 4]],
+    ing: [['pomodoro', 'tomat'], ['mozzarella', 'ost'], ['filetto di maiale', 'fläskfilé'], ['salsa bernese', 'bearnaisesås'], ['cipolla', 'lök'], ['funghi', 'champinjoner']],
+    fact: 'UTKAST: pizza med fläskfilé och bearnaisesås är en svensk uppfinning som få italienare har smakat.' },
   { id: 'bussola', name: 'Bussola', base: 'cheese', toppings: [['ham', 6], ['shrimp', 6]],
     ing: [['pomodoro', 'tomat'], ['mozzarella', 'ost'], ['prosciutto cotto', 'skinka'], ['gamberetti', 'räkor']],
     fact: 'UTKAST: la bussola betyder kompassen. Skinka och räkor är en svensk kombination.' },
@@ -270,12 +336,15 @@ const SWEDISH = [
 ];
 // Edvard 2026-12-22: a mix, Italian first; where a Swedish menu uses an Italian name for other toppings (Capricciosa,
 // Quattro stagioni, Marinara, Calzone), the Italian version is used. 18 Italian + 6 Swedish-only names.
-const ORDER = ['margherita', 'marinara', 'diavola', 'capricciosa', 'quattro-stagioni', 'quattro-formaggi', 'napoli', 'ortolana',
+const ORDER_OLD = ['margherita', 'marinara', 'diavola', 'capricciosa', 'quattro-stagioni', 'quattro-formaggi', 'napoli', 'ortolana',
   'salsiccia-friarielli', 'frutti-di-mare', 'patate-rosmarino', 'crudo-rucola', 'mortadella-pistacchio', 'gorgonzola-pere', 'norma',
   'carbonara', 'wurstel-patatine', 'calzone', 'vesuvio', 'hawaii', 'kebab', 'la-mafia', 'bussola', 'africana'];
 const all = [...ITALIAN, ...SWEDISH], byId = new Map(all.map(p => [p.id, p]));
 for (const p of ITALIAN) p.from = 'it';
 for (const p of SWEDISH) p.from = 'se';
+// Edvard 2026-12-22: "make as many as you found": every pizza drawn is in the collection, Italian first
+const ORDER = [...ORDER_OLD.filter(id => byId.get(id).from === 'it'), 'prosciutto-funghi', 'bufalina', 'boscaiola', 'tonno-cipolla', 'bresaola',
+  'pugliese', 'bianca', 'nduja', ...ORDER_OLD.filter(id => byId.get(id).from === 'se'), 'opera', 'mexicana', 'flaskfile'];
 export const PIZZAS = ORDER.map(id => byId.get(id));
 /** drawn and written, waiting for when the collection grows */
 export const LATER = all.filter(p => !ORDER.includes(p.id) && p.id !== 'hawaiana');
