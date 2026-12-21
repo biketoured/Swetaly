@@ -190,7 +190,7 @@ exercises:
     et: 20
     sv: "Jag bor i bergen."
     it: "Abito in montagna."
-    accept: ["Io abito in montagna."]
+    accept: ["Io abito in montagna.", "Vivo in montagna.", "Io vivo in montagna."]   # Edvard 2026-12-21: accept is never shown, so a correct answer beyond the taught words passes
     common_errors:
       - {it: "Abito in montagne.", feedback: {sv: "I bergen = *in montagna*, i singular, utan artikel.", en: ""}}
 
