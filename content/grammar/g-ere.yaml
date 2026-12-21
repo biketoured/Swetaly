@@ -1,0 +1,29 @@
+# DRAFT 2026-12-21, written by Claude for L023 (Edvard: "Use a little of -ere verbs"). Builds on g-are-sg and g-are-pl
+# (L005, L018) and the -ere words met before: vedere (L014), conoscere (L015). Needs native review.
+id: g-ere
+level: A1
+# What the grammar dojo drills for this point (docs/grammar-dojo.md). skip = story lines to leave out.
+covers:
+  conj: ere
+  tense: presente
+  persons: [io, tu, lei, noi, voi, loro]
+  skip: []
+title:
+  sv: "Verb på *-ere*: *prendo*, *prendi*, *prende*…"
+  en: ""
+
+blocks:
+  - id: g-ere-rule
+    type: rule
+    sv: "Verb som slutar på *-ere* (*prendere*, *vedere*, *perdere*, *chiedere*, *conoscere*) böjs nästan som verben på *-are*. Ta bort *-ere* och lägg till ändelsen. Jag, du och vi är desamma som för *-are*: *-o*, *-i*, *-iamo*. Skillnaden: han, hon och artigt ni slutar på *-e* (*prende*, inte *-a*), ni på *-ete* och de på *-ono*. Till en främling säger man *Lei* och verbformen för hon: *Prende la strada per la chiesa* = ni tar gatan mot kyrkan."
+    en: ""
+
+  - id: g-ere-table
+    type: table
+    verb: prendere
+    persons: ["io", "tu", "lui / lei / Lei", "noi", "voi", "loro"]
+    forms: ["prendo", "prendi", "prende", "prendiamo", "prendete", "prendono"]
+    sv_persons: ["jag", "du", "han / hon; ni (artigt)", "vi", "ni", "de"]
+    more:
+      sv: "Jämför med *-are*: *parla* → *prende*, *parlate* → *prendete*, *parlano* → *prendono*. Uttal: *conosco* med k-ljud, *conosci* med sj-ljud (*sc* före *i* och *e*)."
+      examples: []

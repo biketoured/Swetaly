@@ -37,7 +37,7 @@ chapters:
     et: 100
     lines:
       - {id: L021-c1-01, action: {sv: "En liten by nära Verona, en söndag morgon. På torget i byn är det marknad: frukt, ost, bröd och gamla saker.", en: ""}}
-      - {id: L021-c1-02, action: {sv: "Julian, den tyska vandraren, går mellan stånden med sin tunga ryggsäck. Han har gått i två veckor nu. I Verona tog han ut pengar i en bankomat.", en: ""}}   # q1, Edvard: an ATM (L011 left him without euros)   # L006: ten days from the Adriatic, then the vineyard and Verona
+      - {id: L021-c1-02, action: {sv: "Julian, den tyska vandraren, går mellan stånden med sin tunga ryggsäck. Han har gått i två veckor nu. Här i byn har han tagit ut pengar i en bankomat.", en: ""}}   # q1, Edvard: an ATM (L011 left him without euros); L023 q2: in this village, Verona comes later   # L006: ten days from the Adriatic, then the vineyard and Verona
       - {id: L021-c1-03, who: escursionista, it: "Che bello, un mercato! È grande!", sv: "Vad fint, en marknad! Den är stor!", cl: "Vad fint, en marknad! Den-är stor!"}   # che, bello: owed
       - {id: L021-c1-04, who: fruttivendola, it: "Buongiorno! Frutta fresca!",     sv: "God morgon! Färsk frukt!",        cl: "God-morgon! Frukt färsk!"}
       - {id: L021-c1-05, who: escursionista, it: "La frutta è dolce?",             sv: "Är frukten söt?",                 cl: "Frukten är söt?"}

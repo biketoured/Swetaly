@@ -219,7 +219,7 @@ words:
   - {id: w-un,        it: "un, una, uno, un'", pos: article, forms: ["un", "una", "uno", "un'"], sv: "obestämd artikel: *un caffè* = en kaffe, *una grappa* = en grappa", en: "", prompt: false}   # one item, four forms (L008); known on Edvard's word (checker-config knownGrammarWords)
   - {id: w-il,        it: "il, la, l'",  pos: article, forms: ["il", "la", "l'", "lo", "i", "le", "gli"], sv: "bestämd artikel: *il vino* = vinet, *la pasta* = pastan, *l'acqua* = vattnet, *lo zio* = farbrodern, *i panini* = frallorna, *le pecore* = fåren", en: "", prompt: false}   # one item (L006: il, la, l'; lo added in L008 with Edvard's note n-lo-uno), as ho/hai/ha; plural i added in L011 without a grammar point (Edvard, 2026-12-08: "Plural is not a hard grammar, let it slide"); g-def-article-pl teaches it later
   - {id: w-cosa,      it: "cosa",      pos: pronoun, forms: ["cosa"],      sv: "vad (*cosa studi*? = vad pluggar du?); *la cosa* = saken", en: "", prompt: "vad (ett ord); sak"}
-  - {id: w-prendere,  it: "prendere",  pos: verb,    forms: ["prende"],    sv: "att ta; beställa (på bar)", en: ""}
+  - {id: w-prendere,  it: "prendere",  pos: verb,    conj: ere, forms: ["prende"], sv: "att ta; beställa (på bar); *prende la strada…* = ni tar gatan…", en: ""}   # taught in L023 (g-ere)
   - {id: w-ecco,      it: "ecco!",     pos: phrase,  forms: ["ecco"],      sv: "här är, varsågod (*ecco il coltello*! = här är kniven!)", en: ""}
   - {id: w-ma,        it: "ma",        pos: conj,    forms: ["ma"],        sv: "men",                     en: ""}
   - {id: w-e,         it: "e",         pos: conj,    forms: ["e"],         sv: "och",                     en: ""}   # not è (= är): accent pair
@@ -241,7 +241,7 @@ words:
   - {id: w-piacere,   it: "piacere",   pos: phrase,  forms: ["piacere"],   sv: "trevligt (att träffas); *con piacere* = gärna",  en: ""}
   - {id: w-io,        it: "io",        pos: pronoun, forms: ["io"],        sv: "jag",                     en: ""}
   - {id: w-qui,       it: "qui",       pos: adverb,  forms: ["qui"],       sv: "här",                     en: ""}
-  - {id: w-a,         it: "a",         pos: prep,    forms: ["a", "alle", "alla"],         sv: "i, till (*a* + stad: *a Roma*; *alle* = *a* + *le*: *alle pecore* = till fåren; *alla* = *a* + *la*: *alla fontana* = vid fontänen)", en: "", prompt: "i, till (en stad)"}
+  - {id: w-a,         it: "a",         pos: prep,    forms: ["a", "alle", "alla", "allo"],         sv: "i, till (*a* + stad: *a Roma*; *alle* = *a* + *le*: *alle pecore* = till fåren; *alla* = *a* + *la*: *alla fontana* = vid fontänen; *allo* = *a* + *lo*: *allo stadio* = till stadion)", en: "", prompt: "i, till (en stad)"}
   - id: w-molto
     it: "molto"
     pos: adverb
@@ -1049,6 +1049,24 @@ words:
   - {id: w-signore,      it: "il signore",     pos: noun, gender: m, forms: ["signore"], sv: "herren, mannen; *signore* = herrn (artigt tilltal till en man, som *signora* till en kvinna)", en: ""}   # Edvard's line
   - {id: w-fontana,      it: "la fontana",     pos: noun, gender: f, forms: ["fontana"], sv: "fontänen (*la Fontana di Trevi* i Rom)", en: ""}   # known word (cognate; Edvard, L021 q2)
   - {id: w-codice,       it: "il codice",      pos: noun, gender: m, forms: ["codice"], sv: "koden; uttal CÒ-di-ce", en: ""}   # known word (≈ kod; Edvard, L021 q3)
-  - {id: w-chiave,       it: "la chiave",      pos: noun, gender: f, forms: ["chiave"], sv: "nyckeln (ett hon-ord trots *-e*)", en: ""}   # side word (Edvard, L021 step 6)
   - {id: w-mi-e-caro,    it: "mi è caro",      pos: phrase, forms: ["mi è caro", "mi è molto caro"], sv: "det är kärt för mig (ordagrant: mig är kärt); *mi è molto caro* = det betyder mycket för mig", en: "", prompt: "det är kärt för mig"}   # Edvard, L021 step 5
   - {id: w-latta,        it: "la latta",       pos: noun, gender: f, forms: ["latta"], sv: "plåten, bleckplåt (*di latta* = av plåt)", en: ""}   # side word: the joke
+
+  # L023 (2026-12-21, Claude, from Edvard's brief: the match with the zio; Julian finds a locksmith)
+  - {id: w-calcio,       it: "il calcio",      pos: noun, gender: m, forms: ["calcio"], sv: "fotbollen (sporten)", en: "", notes: [{id: n-calcio, type: trap, misleads: [sv, en], sv: "Fotboll heter *il calcio*, ordagrant sparken (av *calciare*, att sparka). Ett lag heter ofta stadens namn + *Calcio*: *il Verona*, *il Mantova*. Lagen är han-ord även när staden är ett hon-ord.", en: ""}]}   # Edvard's word
+  - {id: w-squadra,      it: "la squadra",     pos: noun, gender: f, forms: ["squadra"], sv: "laget", en: ""}   # Edvard's word
+  - {id: w-partita,      it: "la partita",     pos: noun, gender: f, forms: ["partita"], sv: "matchen", en: ""}   # Edvard's word
+  - {id: w-contro,       it: "contro",         pos: prep, forms: ["contro"], sv: "mot (*il Verona contro il Mantova* = Verona mot Mantova)", en: ""}   # Edvard's word
+  - {id: w-perdere,      it: "perdere",        pos: verb, conj: ere, sv: "att förlora; att tappa bort (*perdiamo*! = vi förlorar!)", en: ""}   # Edvard's word
+  - {id: w-chiedere,     it: "chiedere",       pos: verb, conj: ere, sv: "att fråga; att begära (*chiedo cinquanta euro* = jag tar femtio euro)", en: "", notes: [{id: n-chiedere, type: trap, misleads: [sv], sv: "*Chiedere* är både att fråga och att begära: *chiedo la strada* = jag frågar efter vägen, *chiedo cinquanta euro* = jag tar femtio euro. Uttal: KJÈ-de-re, *ch* = k.", en: ""}]}   # Edvard's word
+  - {id: w-vorrei-chiederti, it: "vorrei chiederti…", pos: phrase, forms: ["vorrei chiederti"], sv: "jag skulle vilja fråga dig… (*chiedere* + *ti* = dig, i ett ord)", en: "", prompt: "jag skulle vilja fråga dig…"}   # Edvard: a chunk before verb + pronoun
+  - {id: w-chiave,       it: "la chiave",      pos: noun, gender: f, forms: ["chiave", "chiavi"], sv: "nyckeln (ett hon-ord trots *-e*; *le chiavi* = nycklarna)", en: ""}   # side in L021; new in L023 (Edvard)
+  - {id: w-strada,       it: "la strada",      pos: noun, gender: f, forms: ["strada"], sv: "gatan, vägen (*la strada per la chiesa* = gatan mot kyrkan)", en: ""}
+  - {id: w-chiesa,       it: "la chiesa",      pos: noun, gender: f, forms: ["chiesa"], sv: "kyrkan; uttal KJÈ-sa", en: ""}
+  - {id: w-a-destra,     it: "a destra",       pos: phrase, forms: ["a destra"], sv: "till höger, åt höger (*gira a destra* = sväng höger; *a sinistra* = till vänster)", en: ""}
+  - {id: w-girare,       it: "girare",         pos: verb, conj: are, sv: "att svänga, att vända (*gira a destra* = ni svänger höger)", en: ""}
+  - {id: w-decorato,     it: "decorato",       pos: adj,  forms: ["decorato", "decorata"], sv: "dekorerad, utsmyckad", en: ""}   # known word (Edvard)
+  - {id: w-valigia,      it: "la valigia",     pos: noun, gender: f, forms: ["valigia"], sv: "resväskan (jfr *valis*)", en: ""}   # known word (cognate)
+  - {id: w-idea,         it: "l'idea",         pos: noun, gender: f, forms: ["idea"], sv: "idén", en: ""}   # known word (cognate)
+  - {id: w-fabbro,       it: "il fabbro",      pos: noun, gender: m, forms: ["fabbro"], sv: "smeden, låssmeden", en: ""}   # side word (Edvard)
+  - {id: w-nave,         it: "la nave",        pos: noun, gender: f, forms: ["nave"], sv: "fartyget, båten (*in nave* = med båt)", en: ""}   # side word (Edvard: by boat)

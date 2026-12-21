@@ -1,0 +1,213 @@
+# L023: Il Verona contro il Mantova. DRAFT by Claude (2026-12-21), lesson loop step 3.
+# Work file: content/drafts/L023.md. Edvard's brief: ch1 Jacob and Axel hurry to the zio in Verona, who takes them to a
+# football match (Verona Calcio vs Mantova Calcio). Jacob doesn't know that farfar played for Verona before he emigrated
+# and that the family is close to the team. During the game: farfar's suitcase is at home (locked; he left it on his last
+# visit) → cliffhanger. ch2 Julian reaches Verona (a pit stop on the hike), asks the way (Lei, present tense) and finds a
+# locksmith. Next lesson: they meet at the locksmith. Grammar: -ere verbs. All Italian needs a native check.
+
+id: L023
+schema: 1
+kind: core
+arc: jacob                         # ch1 Jacob + Axel (jacob, axel); ch2 Julian (side) (Edvard, 2026-12-21)
+status: draft
+checked_by: null
+level: A1
+theme:
+  sv: "Il Verona contro il Mantova"
+  en: ""
+scene:
+  sv: "Verona, samma dag. Jacob och Axel kommer fram till Jacobs zio, och Julian når äntligen staden till fots."
+  en: ""
+grammar: [g-ere]
+specials: []
+pronunciation: []
+previously: [L011-c2-25, L021-c2-20]   # Axel on Jacob's motorbike to Verona; Julian's box with the code lock
+
+new_words:     # 14 items (aim 10, cap 15). Edvard: partita, contro, calcio, squadra, prendere, perdere, chiedere,
+               # vorrei chiederti (a chunk: verb + pronoun later), la chiave. Directions: strada, chiesa, a destra, girare. zio: was a side word (L008)
+  [w-calcio, w-squadra, w-partita, w-contro, w-prendere, w-perdere, w-chiedere, w-vorrei-chiederti, w-chiave, w-strada, w-chiesa, w-a-destra, w-girare, w-zio]
+known_words: [w-stadio, w-decorato, w-valigia, w-idea, w-motocicletta]   # stadion, dekorerad (Edvard), valise/valis, idé, motorcykel (side in L008)
+side_words: [w-fabbro, w-nave]       # Edvard: fabbro; nave: by boat
+names: [Verona, Mantova, Giacomo, Jacob, Axel, Julian, Livigno]
+ending: [L023-c2-15, L023-c2-16, L023-c2-17]   # D1: the locksmith can't today, after the dessert
+
+chapters:
+  - id: L023-c1
+    title: {sv: "Andiamo allo stadio!", en: ""}
+    et: 120
+    lines:
+      - {id: L023-c1-01, action: {sv: "Verona. Jacob kör motorcykeln genom trafiken med Axel bakom sig. De har bråttom: zion har ringt och vill bjuda dem på något.", en: ""}}   # Edvard: in a haste, the zio invites them
+      - {id: L023-c1-02, who: zio,   it: "Giacomo! Finalmente!",                     sv: "Giacomo! Äntligen!",                      cl: "Giacomo! Äntligen!"}
+      - {id: L023-c1-03, who: jacob, it: "Ciao, zio! Questo è Axel.",                sv: "Hej, farbror! Det här är Axel.",          cl: "Hej, farbror! Detta är Axel."}
+      - {id: L023-c1-04, who: zio,   it: "Piacere! Ami il calcio?",                  sv: "Trevligt! Älskar du fotboll?",            cl: "Nöje! Du-älskar fotbollen?"}   # amare: owed (ti piace is untaught)
+      - {id: L023-c1-05, who: axel,  it: "Sì, molto!",                               sv: "Ja, mycket!",                             cl: "Ja, mycket!"}
+      - {id: L023-c1-06, who: zio,   it: "Oggi il Verona gioca contro il Mantova!",  sv: "I dag spelar Verona mot Mantova!",       cl: "I-dag Verona spelar mot Mantova!"}   # Edvard: Verona Calcio vs Mantova Calcio; giocare, oggi: owed
+      - {id: L023-c1-07, who: jacob, it: "Una partita? Quando?",                     sv: "En match? När?",                          cl: "En match? När?"}   # quando: owed
+      - {id: L023-c1-08, who: zio,   it: "Adesso! Andiamo allo stadio!",             sv: "Nu! Vi åker till stadion!",               cl: "Nu! Vi-går till-det stadion!"}   # Edvard's owed sentence
+      - {id: L023-c1-24, who: zio,   it: "Prendiamo la tua motocicletta!",           sv: "Vi tar din motorcykel!",                  cl: "Vi-tar den din motorcykel!"}
+      - {id: L023-c1-25, action: {sv: "Tre personer på en motorcykel. Zion sitter längst bak och sjunger.", en: ""}}
+      - {id: L023-c1-09, action: {sv: "På väggen i hallen hänger ett gammalt lagfoto i gult och blått. Jacob hinner inte se det.", en: ""}}   # Edvard: Jacob doesn't know farfar played for Verona
+      - {id: L023-c1-10, action: {sv: "Stadion är full. Alla på läktaren verkar känna zion: de klappar honom på axeln och ropar hans namn.", en: ""}}   # Edvard: the family is close to the team
+      - {id: L023-c1-11, who: zio,   it: "Conosci il Verona, Giacomo?",              sv: "Känner du till Verona, Giacomo?",         cl: "Du-känner Verona, Giacomo?"}   # conoscere: owed
+      - {id: L023-c1-12, who: jacob, it: "No… ma è una grande squadra!",             sv: "Nej… men det är ett stort lag!",          cl: "Nej… men det-är ett stort lag!"}
+      - {id: L023-c1-13, action: {sv: "Mantova gör mål. Zion tar sig för huvudet.", en: ""}}
+      - {id: L023-c1-14, who: zio,   it: "No! Perdiamo!",                            sv: "Nej! Vi förlorar!",                       cl: "Nej! Vi-förlorar!"}
+      - {id: L023-c1-15, who: axel,  it: "Jacob, vorrei chiederti una cosa…",        sv: "Jacob, jag skulle vilja fråga dig en sak…", cl: "Jacob, jag-skulle-vilja fråga-dig en sak…"}   # Edvard: a chunk before verb + pronoun
+      - {id: L023-c1-16, action: {sv: "Axel undrar hur Jacobs farfar kom till Amerika. Jacob vet inte. Zion svarar först.", en: ""}}
+      - {id: L023-c1-17, who: zio,   it: "In nave! Con una valigia.",                sv: "Med båt! Med en resväska.",               cl: "I båt! Med en resväska."}   # Edvard: by boat
+      - {id: L023-c1-18, action: {sv: "Sista gången farfar hälsade på i Italien åkte han hem till USA utan sin gamla väska. Glömde han den? Hade han köpt en ny? Den är låst, så zion har bara låtit den stå.", en: ""}}   # Edvard
+      - {id: L023-c1-19, who: zio,   it: "Giacomo! Axel! Ho un'idea!",               sv: "Giacomo! Axel! Jag har en idé!",          cl: "Giacomo! Axel! Jag-har en idé!"}   # Edvard: "Ragazzi! Ho un'idea!" (ragazzi untaught)
+      - {id: L023-c1-20, who: zio,   it: "La valigia di tuo nonno è a casa!",        sv: "Din farfars resväska är hemma!",          cl: "Resväskan av din farfar är hemma!"}   # Edvard: "Il tuo nonno ha lasciato la sua valigia…" (tuo nonno: no article; ha lasciato: passato prossimo, later); casa: owed
+      - {id: L023-c1-21, action: {sv: "Uppe på vinden, i dammet, sedan många år.", en: ""}}   # Edvard: in the attic
+      - {id: L023-c1-22, who: zio,   it: "Ma non ho la chiave.",                     sv: "Men jag har inte nyckeln.",               cl: "Men inte jag-har nyckeln."}   # the same line as the old man in L021
+      - {id: L023-c1-23, who: jacob, it: "Zio, andiamo a vedere!",                   sv: "Farbror, vi åker och tittar!",            cl: "Farbror, vi-går att se!"}   # Edvard: "Andiamo per trovarlo!" (per + infinitive = in order to; a + infinitive after andare)
+      - {id: L023-c1-26, action: {sv: "Jacob är redan på väg mot utgången.", en: ""}}
+      - {id: L023-c1-27, who: axel,  it: "E la partita?!",                           sv: "Och matchen då?!",                        cl: "Och matchen?!"}
+    shows_notes: [n-calcio]
+
+  - id: L023-c2
+    title: {sv: "Il fabbro", en: ""}
+    et: 110
+    lines:
+      - {id: L023-c2-01, action: {sv: "Samtidigt, några kvarter bort. Julian har äntligen kommit fram till Verona, ett efterlängtat stopp på vandringen. Skrinet ligger i ryggsäcken.", en: ""}}   # Edvard: a pit stop
+      - {id: L023-c2-02, who: escursionista, it: "Mi scusi, dov'è un fabbro?",            sv: "Ursäkta, var finns det en låssmed?",    cl: "Ursäkta-mig, var-är en smed?"}
+      - {id: L023-c2-03, who: passante,      it: "Prende la strada per la chiesa…",         sv: "Ta gatan mot kyrkan…",            cl: "Ni-tar gatan för kyrkan…"}   # q5, Edvard: Lei, present tense
+      - {id: L023-c2-04, who: passante,      it: "…e poi gira a destra.",                 sv: "…och sväng sedan höger.",               cl: "…och sedan ni-svänger åt höger."}   # poi: owed
+      - {id: L023-c2-18, who: escursionista, it: "La strada per la chiesa… poi giro a destra…", sv: "Gatan mot kyrkan… sedan svänger jag höger…", cl: "Gatan för kyrkan… sedan jag-svänger åt höger…"}   # repeating the way to himself
+      - {id: L023-c2-05, action: {sv: "Julian går mot kyrkan och svänger höger. I en smal gränd i gamla stan ligger en liten verkstad, full av nycklar och lås.", en: ""}}   # Edvard: città vecchia
+      - {id: L023-c2-06, who: escursionista, it: "Buongiorno! Lei è il fabbro?",          sv: "God dag! Är det ni som är låssmeden?",  cl: "God-dag! Ni är smeden?"}
+      - {id: L023-c2-07, who: fabbro,        it: "Sì. Lei non è di Verona?",              sv: "Ja. Ni är inte från Verona?",           cl: "Ja. Ni inte är från Verona?"}   # vero untaught
+      - {id: L023-c2-08, who: escursionista, it: "No, abito in montagna, a Livigno.",     sv: "Nej, jag bor i bergen, i Livigno.",     cl: "Nej, jag-bor i berg, i Livigno."}   # Edvard's owed sentence (abitare, montagna)
+      - {id: L023-c2-09, who: fabbro,        it: "Abita a Livigno? E cammina?!",          sv: "Bor ni i Livigno? Och går till fots?!", cl: "Ni-bor i Livigno? Och ni-går?!"}   # abitare (owed ×2), camminare (owed)
+      - {id: L023-c2-10, action: {sv: "Julian lägger skrinet på disken.", en: ""}}
+      - {id: L023-c2-11, who: fabbro,        it: "Vediamo… Vedo che è molto decorato.",   sv: "Vi får se… Jag ser att det är mycket dekorerat.", cl: "Vi-ser… Jag-ser att det-är mycket dekorerat."}   # Edvard; "Posso vedere?" needs potere (later)
+      - {id: L023-c2-12, who: fabbro,        it: "E la chiave?",                          sv: "Och nyckeln?",                          cl: "Och nyckeln?"}
+      - {id: L023-c2-13, who: escursionista, it: "Non ho la chiave. E il codice… no.",    sv: "Jag har ingen nyckel. Och koden… nej.", cl: "Inte jag-har nyckeln. Och koden… nej."}
+      - {id: L023-c2-14, who: fabbro,        it: "Allora chiedo cinquanta euro.",         sv: "Då tar jag femtio euro.",               cl: "Då jag-begär femtio euro."}   # chiedere = to ask for (a price)
+      - {id: L023-c2-15, action: {sv: "Julian tänker på sin budget. Låssmeden ställer skrinet på hyllan och tittar på klockan.", en: ""}}
+      - {id: L023-c2-16, who: fabbro,        it: "Ma oggi no. Un altro giorno!",          sv: "Men inte i dag. En annan dag!",         cl: "Men i-dag nej. En annan dag!"}   # Julian's own line from L021, turned against him
+      - {id: L023-c2-17, action: {sv: "Julian suckar. Han får stanna i Verona en natt till.", en: ""}}   # Edvard: next lesson they meet at the locksmith
+    shows_notes: [n-chiedere]
+
+exercises:
+  - id: L023-e01
+    after: L023-c1
+    type: gap
+    et: 15
+    it: "Conosci il Verona, Giacomo? / No… ma ___ una grande squadra!"
+    context: {sv: "Känner du till Verona? Nej… men det är ett stort lag!", en: ""}
+    options:
+      - {it: "è", correct: true}
+      - {it: "e", approved: false, feedback: {sv: "*E* utan accent = och. Är = *è*.", en: ""}}
+      - {it: "sono", approved: false, feedback: {sv: "*Sono* = jag är eller de är. Laget är = *è*.", en: ""}}
+
+  - id: L023-e02
+    after: L023-c1
+    type: gap
+    et: 15
+    it: "No! ___!"
+    context: {sv: "Nej! Vi förlorar!", en: ""}
+    options:
+      - {it: "Perdiamo", correct: true}
+      - {it: "Perdo", approved: false, feedback: {sv: "*Perdo* = jag förlorar. Zion talar för hela läktaren: vi = *perdiamo*.", en: ""}}
+      - {it: "Perdono", approved: false, feedback: {sv: "*Perdono* = de förlorar. Vi = *perdiamo*.", en: ""}}
+
+  - id: L023-e03
+    after: L023-c1
+    type: gap
+    et: 15
+    it: "___ il Verona, Giacomo?"
+    context: {sv: "Känner du till Verona, Giacomo?", en: ""}
+    options:
+      - {it: "Conosci", correct: true}
+      - {it: "Conosce", approved: false, feedback: {sv: "*Conosce* = han, hon känner, eller artigt ni. Zion säger du till Jacob: *conosci*.", en: ""}}
+      - {it: "Conosco", approved: false, feedback: {sv: "*Conosco* = jag känner. Du = *conosci*.", en: ""}}
+
+  - id: L023-e04
+    after: L023-c1
+    type: choice
+    et: 15
+    prompt: {sv: "Var är farfars resväska?", en: ""}
+    options:
+      - {it: "È a casa.", correct: true}
+      - {it: "È allo stadio.", approved: false, feedback: {sv: "På stadion är de själva. Väskan är hemma hos zion: *è a casa*.", en: ""}}
+      - {it: "È in nave.", approved: false, feedback: {sv: "Med båt for farfar till Amerika. Väskan är kvar hemma: *è a casa*.", en: ""}}
+
+  - id: L023-e05
+    after: L023-c1
+    type: translate
+    et: 20
+    sv: "Älskar du fotboll?"
+    it: "Ami il calcio?"
+    accept: ["Tu ami il calcio?", "Ti piace il calcio?"]
+    common_errors:
+      - {it: "Ami il football?", feedback: {sv: "Fotboll heter *il calcio* på italienska (av *calciare*, sparka).", en: ""}}
+
+  - id: L023-e06
+    after: L023-c2
+    type: gap
+    et: 15
+    it: "Un fabbro? ___ la strada per la chiesa…"
+    context: {sv: "En låssmed? Ta gatan mot kyrkan… (till en främling: Lei)", en: ""}
+    options:
+      - {it: "Prende", correct: true}
+      - {it: "Prendi", approved: false, feedback: {sv: "*Prendi* = du tar, till någon du säger *tu* till. Till en främling: *prende*.", en: ""}}
+      - {it: "Prendo", approved: false, feedback: {sv: "*Prendo* = jag tar. Till Julian, artigt: *prende*.", en: ""}}
+
+  - id: L023-e07
+    after: L023-c2
+    type: choice
+    et: 15
+    prompt: {sv: "Hur hittar Julian till låssmeden?", en: ""}
+    options:
+      - {it: "Prende la strada per la chiesa e gira a destra.", correct: true}
+      - {it: "Prende la strada per lo stadio.", approved: false, feedback: {sv: "Till stadion går Jacob och Axel. Julian tar gatan mot kyrkan och svänger höger.", en: ""}}
+      - {it: "Gira a destra e prende la nave.", approved: false, feedback: {sv: "Med båt for Jacobs farfar till Amerika. Julian tar gatan mot kyrkan: *la strada per la chiesa*.", en: ""}}
+
+  - id: L023-e08
+    after: L023-c2
+    type: gap
+    et: 15
+    it: "Vediamo… ___ che è molto decorato."
+    context: {sv: "Vi får se… Jag ser att det är mycket dekorerat.", en: ""}
+    options:
+      - {it: "Vedo", correct: true}
+      - {it: "Vedi", approved: false, feedback: {sv: "*Vedi* = du ser. Låssmeden talar om sig själv: *vedo*.", en: ""}}
+      - {it: "Vedete", approved: false, feedback: {sv: "*Vedete* = ni ser. Jag ser = *vedo*.", en: ""}}
+
+  - id: L023-e09
+    after: L023-c2
+    type: translate
+    et: 20
+    sv: "Jag bor i bergen."
+    it: "Abito in montagna."
+    accept: ["Io abito in montagna.", "Vivo in montagna."]
+    common_errors:
+      - {it: "Abito in montagne.", feedback: {sv: "I bergen = *in montagna*, i singular, utan artikel.", en: ""}}
+
+  - id: L023-e10
+    after: L023-c2
+    type: gap
+    et: 15
+    it: "Allora ___ cinquanta euro."
+    context: {sv: "Då tar jag femtio euro.", en: ""}
+    options:
+      - {it: "chiedo", correct: true}
+      - {it: "chiede", approved: false, feedback: {sv: "*Chiede* = han eller hon begär. Låssmeden om sig själv: *chiedo*.", en: ""}}
+      - {it: "prendo", approved: false, feedback: {sv: "*Prendo* = jag tar. Ett pris man begär säger man med *chiedere*: *chiedo cinquanta euro*.", en: ""}, notes: [n-chiedere]}
+
+  - id: L023-e11
+    after: L023-c2
+    type: dictation
+    et: 20
+    line: L023-c2-04          # "…e poi gira a destra." (directions)
+
+  - id: L023-e12
+    after: L023-c2
+    type: speak
+    et: 20
+    sv: "Fråga artigt var det finns en låssmed."
+    it: "Mi scusi, dov'è un fabbro?"
+    accept: ["Scusi, dov'è un fabbro?", "Mi scusi, dove è un fabbro?"]
+
+dessert: d-arena

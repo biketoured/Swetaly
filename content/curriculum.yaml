@@ -407,10 +407,10 @@ lessons:
     functions: recycle owed words; no new grammar
   - id: L023
     kind: core
-    arc: roger
+    arc: jacob         # Edvard, 2026-12-21: Jacob + Axel (football at the zio's), Julian (a locksmith)
     core: 16
     new_max: 10
-    grammar: [g-plural-nouns]
+    grammar: [g-ere]   # swapped (Edvard, 2026-12-21, q1): L023 g-ere, L024 g-plural-nouns, L026 g-def-article-pl
     theme: The neighbours
     functions: buy food; simple quantities
     chunks: un chilo di, mezzo chilo
@@ -419,7 +419,7 @@ lessons:
     arc: students
     core: 17
     new_max: 10
-    grammar: [g-def-article-pl]
+    grammar: [g-plural-nouns]   # was L023's (swap 2026-12-21)
     theme: At the pizzeria
     functions: talk about people in the village
   - id: E025
@@ -434,7 +434,7 @@ lessons:
     arc: students
     core: 18
     new_max: 10
-    grammar: [g-ere]
+    grammar: [g-def-article-pl]   # was L024's (swap 2026-12-21)
     theme: Can I…?
     functions: order food and drink
   - id: L027

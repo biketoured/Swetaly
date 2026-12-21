@@ -155,3 +155,12 @@ facts:
     licenseStatus: own-text
     sv: "Gubben vid fontänen använder ett ord med två betydelser. Redan på latin betydde *carus* både kär och dyr: det man håller kärt är värt mycket. Franskan ärvde ordet som *cher*: *cher ami* = kära vän, *c'est cher* = det är dyrt. Av *carus* gjorde romarna också *caritas*, kärlek och omtanke, och det blev engelskans *charity*. Så när en italienare säger *è caro*, fråga gärna: kärt eller dyrt?"
     en: ""
+
+  - id: d-arena
+    lesson: L023
+    status: draft
+    title: {sv: "Veronas första stadion", en: ""}
+    source: "Arena di Verona, 'About us' (https://www.arena.it/en/arena-di-verona/about-us): the amphitheatre was built around 30 AD; the opera festival began on 10 August 1913 with Verdi's Aida, for the centenary of Verdi's birth, by the tenor Giovanni Zenatello and the impresario Ottone Rovato. Wikipedia 'Verona Arena' (https://en.wikipedia.org/wiki/Verona_Arena). Not used: the capacity (sources give 15,500, 22,000 and 30,000). Read via search by Claude, 2026-12-21."
+    licenseStatus: own-text
+    sv: "Långt innan Verona hade en fotbollsstadion hade staden en arena. Romarna byggde Arena di Verona omkring år 30 efter Kristus, för gladiatorspel och skådespel. Den står kvar i stadens centrum, nästan tvåtusen år senare. Sedan den 10 augusti 1913 spelas opera där varje sommar: festivalen började med Verdis *Aida*, för att fira hundra år sedan Verdis födelse."
+    en: ""

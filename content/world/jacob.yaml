@@ -6,6 +6,8 @@ premise:
 decided:
   - "Story #6 (Edvard, 2026-12-07). L008: Jacob at the bar in a small village in Emilia-Romagna; he orders 'un latte, per favore' and gets milk. L009: he crosses paths with Axel in Verona, where his zio lives."
   - "Purpose (Edvard, 2026-12-20): Jacob wants Italian citizenship through his farfar and must collect farfar's papers during his leave, so he races the calendar. Seed in L008: the old man at the bar reads farfar's name on a slip and goes quiet (L008-c2-18)."
+  - "Farfar played football for Verona as a young man, before he emigrated to America by boat; the family is still close to the team. Jacob doesn't know (Edvard, L023, 2026-12-21). This explains the old man in L008 (Verona? Lo stadio!, and his silence at farfar's name)."
+  - "Farfar's suitcase: on his last visit to Italy he went home without it (forgot it, or bought a new one); it is locked, so the zio left it standing in the attic. Found in L023 during the match; next lesson: the locksmith, where they meet Julian (Edvard, 2026-12-21)."
   - "In the zio's attic in Verona: a suitcase left by farfar, with a visiting card from Hotel Amor in Rome, a date and a clue that leads Jacob onwards (Edvard, 2026-12-20). Links Jacob to the hotel arc."
   - "Facts: Italy's 2025 reform (Decree-Law 36/2025, Law 74/2025) limits citizenship by descent; a grandparent born in Italy who held only Italian citizenship still qualifies, per consulate pages (2026-12-20). Rules are litigated: verify before any lesson states them, and keep the story vague ('farfars papper')."
 open:
@@ -16,6 +18,7 @@ open:
   - "His zio in Verona: name, age. Father's side (Edvard, L008 §5 q1, 2026-12-07): his farfar is from Modena, the zio in Verona is his farbror, so Jacob's surname is presumably Italian."
   - "How his story shares the slots with the other five (no slots after L009 yet)."
 characters:
+  - {id: zio, name: "Zion", first: L023, about: {sv: "Jacobs farbror i Verona, farfars son. Fotbollsälskare; alla på Veronas läktare känner honom. Kallar Jacob Giacomo. Har farfars låsta resväska på vinden sedan farfars sista besök (Edvard, L023). Namn och ålder öppna."}}
   - {id: jacob, name: "Jacob", first: L008, about: {sv: "På italienska Giacomo (Lucia, L011). 34 år, italiensk-amerikan. Två månader i Italien, kan bara några ord italienska. Reser på motorcykel och hälsar på släktingar; hans zio bor i Verona (Edvard, 2026-12-07)."}}
   - {id: rosa, name: "Rosa", first: L008, about: {sv: "Driver baren på torget i byn i bergen ovanför Modena. Säger Lei till Jacob. (Claude, L008-utkast; namnet kan ändras.)"}}
   - {id: vecchio, first: L008, about: {sv: "En gammal man vid disken med en tidning. Fotbollsälskare. Säger tu till Jacob (ciao, americano). Sidorna visar \"Gubben\" (story editor, L008-review)."}}
@@ -24,6 +27,7 @@ characters:
   - {id: lucia, name: "Lucia", first: L011, about: {sv: "Mekanikerns fru; sitter i kassan i verkstadens lilla butik i en by sydost om Verona. Säger Lei till Jacob. (Claude, L011-utkast; i Edvards skiss \"Kassörskan\"; namnet kan ändras.)"}}
 places: []
 address:
+  - {from: zio, to: jacob, form: "tu (family); calls him Giacomo", lesson: L023}
   - {from: rosa, to: jacob, form: "Lei (a barista to an adult stranger)", lesson: L008}
   - {from: vecchio, to: jacob, form: "tu (an old man to a younger one: ciao, americano)", lesson: L008}
 running_gags: []
