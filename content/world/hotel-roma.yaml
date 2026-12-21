@@ -8,6 +8,8 @@ decided:
   - "Hotel Amor, Arianna, Raul the janitor, the peculiarities above, a great location (Edvard, L020 brief, 2026-12-20). The arc starts in L020 instead of L027."
   - "Raul says tu to Arianna (Edvard's lines: per te, non preoccuparti); he has known her since she was little (Claude, L020 review)."
   - "Link (Edvard, 2026-12-20): Jacob's farfar left a visiting card from Hotel Amor, with a date and a clue, in a suitcase in the zio's attic in Verona. Jacob comes to the hotel later (jacob.yaml)."
+  - "The guests (Edvard, L024): five known long-term or current guests (the ambassador of Dominica, Claudia, Rebecca, Roger and his wife, Linda) plus the lady on the stairs, and one hidden guest who lives in room 46; a later episode finds that room 46 is missing. In L024 the sixth name in the guest book is smudged and has no readable room number."
+  - "The director's office (Edvard, L024): an unnumbered key on the board opens an unused door near the entrance: the hotel director's office, late-1800s luxury, untouched."
   - "Quarantasei (46) is saved for later chapters as a special or eerie number (Edvard, 2026-12-21: 'this number has something funnily eerie to it'). Don't use 46 anywhere before then."
 open:
   - "Who did Arianna inherit the hotel from? (L020 draft says only 'ärvt')"
@@ -20,6 +22,10 @@ characters:
   - {id: arianna, name: "Arianna", first: L020, about: {sv: "Ung och ambitiös. Har just ärvt Hotel Amor och vill att Roms borgmästare ska komma inom en månad (Edvard, L020)."}}
   - {id: raul, name: "Raul", first: L020, about: {sv: "Hotellets vaktmästare. Har känt Arianna sedan hon var liten, och säger du till henne. Allt är alltid lugnt, enligt honom: *Non preoccuparti!* (Edvard, L020; repliken som återkommer: Claude)."}}
   - {id: ottavio, name: "Ottavio", first: L020, about: {sv: "Receptionisten, excentrisk (Edvard). Frack och en ros i knapphålet; bugar för filmstjärnornas foton; säger *signora* (Claude, L020-utkast). Tycker inte att han ska städa rum."}}
+  - {id: claudia, name: "Claudia", first: L024, about: {sv: "Långtidsgäst. Konstnär och målare till yrket. Har två rum: ett att måla i ostört, ett för sina åtta katter, som ibland är ute och skräpar ner i korridorerna (Edvard, L024)."}}
+  - {id: ambasciatore, name: "Ambassadören", first: L024, about: {sv: "Långtidsgäst. Ambassadör för ett karibiskt önationen med band till Rom; har två papegojor (Edvard, L024). Landet: Dominica, ön som heter söndag, med en papegoja på flaggan (Claude, L024 q1)."}}
+  - {id: rebecca, name: "Rebecca", first: L024, about: {sv: "Långtidsgäst från Australien. Älskar Rom så mycket att hon förlänger vistelsen hela tiden; taxin till flygplatsen får vända (Edvard, L024)."}}
+  - {id: linda, name: "Linda", first: L024, about: {sv: "Gäst. Tysk journalist, vegetarian, mycket kräsen med maten (Edvard, L024)."}}
   - {id: dama, name: "Damen i trappan", first: L020, about: {sv: "En gammal dam i pälsboa och solglasögon som har bott på hotellet 'da sempre'. En av de mystiska långtidsgästerna (Edvard); namnet är öppet (Claude, L020-utkast)."}}
 places:
   - {id: hotel-amor, name: "Hotel Amor", about: {sv: "Mitt i Rom, på en av stadens vackraste gator. Flagnande fasad, foton på filmstjärnor som bott där i lobbyn (Claude, L020-utkast), dolda rum och antikviteter (Edvard)."}}

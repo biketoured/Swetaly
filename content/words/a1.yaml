@@ -223,7 +223,7 @@ words:
   - {id: w-ecco,      it: "ecco!",     pos: phrase,  forms: ["ecco"],      sv: "här är, varsågod (*ecco il coltello*! = här är kniven!)", en: ""}
   - {id: w-ma,        it: "ma",        pos: conj,    forms: ["ma"],        sv: "men",                     en: ""}
   - {id: w-e,         it: "e",         pos: conj,    forms: ["e"],         sv: "och",                     en: ""}   # not è (= är): accent pair
-  - {id: w-questo,    it: "questo",    pos: pronoun, forms: ["questo"],    sv: "den här, det här",        en: ""}
+  - {id: w-questo,    it: "questo",    pos: pronoun, forms: ["questo", "questa"],    sv: "den här, det här",        en: ""}
   - id: w-essere
     it: "essere"
     pos: verb
@@ -1071,3 +1071,22 @@ words:
   - {id: w-moto,         it: "la moto",        pos: noun, gender: f, forms: ["moto"], sv: "motorcykeln (kort för *la motocicletta*; ett hon-ord trots *-o*)", en: ""}   # known word in L023 (teacher)
   - {id: w-fabbro,       it: "il fabbro",      pos: noun, gender: m, forms: ["fabbro"], sv: "smeden, låssmeden", en: ""}   # side word (Edvard)
   - {id: w-nave,         it: "la nave",        pos: noun, gender: f, forms: ["nave"], sv: "fartyget, båten (*in nave* = med båt)", en: ""}   # side word (Edvard: by boat)
+  # L024 (Hotel Amor: the guests), 2026-12-22
+  - {id: w-nome,         it: "il nome",        pos: noun, gender: m, forms: ["nome", "nomi"], sv: "namnet (*-e* blir *-i*: *i nomi*)", en: ""}   # Edvard
+  - {id: w-gente,        it: "la gente",       pos: noun, gender: f, forms: ["gente"], sv: "folk, människor (ett ord i singular: *la gente è*)", en: "", notes: [{id: n-gente, type: trap, misleads: [sv], sv: "*La gente* betyder folk, men är ett ord i singular, som *folket*: *la gente è gentile* (inte *sono*). Fler personer, räknade: *le persone*.", en: ""}]}   # Edvard
+  - {id: w-nessuno,      it: "nessuno",        pos: pronoun, forms: ["nessuno", "nessun", "nessuna"], sv: "ingen; *nessun numero* = inget nummer (före ett han-ord: *nessun*)", en: ""}   # Edvard
+  - {id: w-piano,        it: "il piano",       pos: noun, gender: m, forms: ["piano", "piani"], sv: "våningen (*cinque piani* = fem våningar); *piano* är också pianot, och *piano!* = sakta", en: ""}   # Edvard
+  - {id: w-non-ci-credo, it: "non ci credo!",  pos: phrase, forms: ["non ci credo"], sv: "det tror jag inte på! (*credere* = tro; *ci* = på det)", en: "", prompt: "det tror jag inte på!", notes: [{id: n-non-ci-credo, type: trap, misleads: [sv], sv: "Utan *non* betyder *Ci credo!* ungefär \"inte konstigt!\", inte \"jag tror på det\".", en: ""}]}   # Edvard (credere, q4: the chunk)
+  - {id: w-ci-sono,      it: "ci sono",        pos: phrase, forms: ["ci sono"], sv: "det finns, det är (flera): *quanti gatti ci sono?* = hur många katter finns det?", en: ""}   # Edvard: a chunk, before g-ce-ci-sono
+  - {id: w-quanti-ce-ne-sono, it: "quanti ce ne sono?", pos: phrase, forms: ["quanti ce ne sono", "ce ne sono"], sv: "hur många är det (av dem)?; *ce ne sono cinque* = det är fem", en: "", prompt: "hur många är det?", notes: [{id: n-ce-ne-sono, type: rule, sv: "*Quanti ce ne sono?* lärs som en fras. *Ci sono* = det finns; *ne* = av dem, när man inte upprepar ordet (*gatti*). Före *ne* blir *ci* till *ce*. Svaret: *Ce ne sono cinque*. (*Ne* i *ne sono sicuro* betyder något annat: av det.)", en: ""}]}   # Edvard (q3; he wrote "quanto ne sono?")
+  - {id: w-ne-sono-sicuro, it: "ne sono sicuro", pos: phrase, forms: ["ne sono sicuro", "ne sono sicura"], sv: "det är jag säker på (en kvinna: *ne sono sicura*)", en: "", prompt: "det är jag säker på"}   # Edvard
+  - {id: w-gatto,        it: "il gatto",       pos: noun, gender: m, forms: ["gatto", "gatti"], sv: "katten (*otto gatti* = åtta katter)", en: ""}
+  - {id: w-tanto,        it: "tanto",          pos: adj,  forms: ["tanto", "tanta", "tanti", "tante", "tantissimo", "tantissima", "tantissimi", "tantissime"], sv: "mycket, många (*tanti gatti* = många katter; *tantissimi* = jättemånga)", en: ""}
+  - {id: w-dipingere,    it: "dipingere",      pos: verb, conj: ere, sv: "att måla (tavlor; *dipingo* = jag målar)", en: ""}   # Claudia, the painter (Edvard)
+  - {id: w-persona,      it: "la persona",     pos: noun, gender: f, forms: ["persona", "persone"], sv: "personen (*cinque persone* = fem personer)", en: ""}   # known word (Edvard)
+  - {id: w-recentemente, it: "recentemente",   pos: adverb, forms: ["recentemente"], sv: "nyligen, på sistone", en: ""}   # known word (Edvard)
+  - {id: w-ambasciatore, it: "l'ambasciatore", pos: noun, gender: m, forms: ["ambasciatore", "ambasciatori"], sv: "ambassadören", en: ""}   # known word (cognate)
+  - {id: w-giornalista,  it: "il/la giornalista", pos: noun, forms: ["giornalista"], sv: "journalisten", en: ""}   # known word (cognate)
+  - {id: w-vegetariano,  it: "vegetariano",    pos: adj, forms: ["vegetariano", "vegetariana"], sv: "vegetarisk; vegetarian", en: ""}   # known word (cognate)
+  - {id: w-numero,       it: "il numero",      pos: noun, gender: m, forms: ["numero", "numeri"], sv: "numret; uttal NÙ-me-ro", en: ""}   # known word (cognate)
+  - {id: w-aeroporto,    it: "l'aeroporto",    pos: noun, gender: m, forms: ["aeroporto"], sv: "flygplatsen", en: ""}   # known word (cognate)

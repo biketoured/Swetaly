@@ -164,3 +164,13 @@ facts:
     licenseStatus: own-text
     sv: "Långt innan Verona hade en fotbollsstadion hade staden en arena. Romarna byggde Arena di Verona omkring år 30 efter Kristus, för gladiatorspel och skådespel. Den står kvar i stadens centrum, nästan tvåtusen år senare. Sedan den 10 augusti 1913 spelas opera där varje sommar: festivalen började med Verdis *Aida*, för att fira hundra år sedan Verdis födelse."
     en: ""
+
+  - id: d-dominica
+    lesson: L024
+    status: draft
+    title: {sv: "Ön som heter söndag", en: ""}
+    source: "Wikipedia, 'Dominica' and 'Flag of Dominica' (checked 2026-12-22): Columbus sighted the island on Sunday 3 November 1493 and named it after the day (Latin dies Dominica); the flag, adopted 3 November 1978, shows the Sisserou parrot (Amazona imperialis), the national bird, endemic and endangered, and is one of the few national flags with purple. Domenica < Latin dies dominica, 'the Lord's day' (standard etymology)."
+    licenseStatus: own-text
+    sv: "Ambassadörens ö, Dominica, fick sitt namn av Columbus. Han fick syn på ön en söndag, den 3 november 1493, och döpte den efter dagen: på latin *dies Dominica*, Herrens dag. Samma ord blev italienskans *domenica*, söndag. Svenskans söndag är solens dag, men italienskans är Herrens. Och papegojorna? På Dominicas flagga sitter en papegoja, sisserou-papegojan, landets nationalfågel. Den finns bara på Dominica, och flaggan är en av få i världen med lila i sig."
+    en: ""
+

@@ -6,6 +6,7 @@ premise:
 decided:
   - "Roger is Swedish and wants to move to Italy (Edvard, 2026-12-06)"
   - "He ends up living in a small village in Abruzzo (Edvard, 2026-12-06)"
+  - "Roger and his wife arrive from Sweden and stay at Hotel Amor in Rome while they look for their future Italian home (Edvard, L024, 2026-12-21). Claude reads this as the same Roger (q in L024 §5)."
   - "Edvard's sketch (drafts/L001): he first tries living in Italy for two weeks; he loves Italian food, culture and language"
 open:
   - "Roger's age, job, and why he can move (remote work, retired, sabbatical?)"

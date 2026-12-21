@@ -1,0 +1,246 @@
+# L024: Quanti ce ne sono? DRAFT by Claude (2026-12-22), lesson loop step 5.
+# Work file: content/drafts/L024.md. Edvard's brief: Hotel Amor, the morning after L020. Ottavio counts the long-term
+# guests in the old guest book; five known guests (the ambassador of Dominica with two parrots, Claudia the painter with
+# eight cats and two rooms, Rebecca from Australia who keeps extending, Roger and his wife from Sweden looking for a home,
+# Linda the picky German journalist) and one hidden guest (room 46, saved for later). Raul: lots of cats. Ending: an
+# unnumbered key opens the director's office near the entrance, in late-1800s luxury. Grammar: plural nouns; città, taxi
+# and euro as the exceptions. All Italian needs a native check.
+
+id: L024
+schema: 1
+kind: core
+arc: hotel-roma                    # Edvard, 2026-12-21
+status: draft
+checked_by: null
+level: A1
+theme:
+  sv: "Quanti ce ne sono?"
+  en: ""
+scene:
+  sv: "Hotel Amor i Rom, morgonen efter att Arianna kom. Hon vill veta vilka som bor i hotellet."
+  en: ""
+grammar: [g-plural-nouns]
+specials: []
+pronunciation: []
+previously: [L020-c2-16, L020-c2-19, L020-c2-24]   # the lady on the stairs; "Gli ospiti stanno tutti bene"; "Quanti sono?!"
+
+new_words:     # 11 items (target 10–15). Edvard: nome, la gente, nessuno, piano, credere (as Non ci credo!, q4), ci sono,
+               # Quanti ce ne sono? (q3; Edvard wrote "quanto ne sono?"), ne sono sicuro. Claude: gatto (Claudia's cats), tanto (Raul), dipingere (Claudia)
+  [w-nome, w-gente, w-nessuno, w-piano, w-non-ci-credo, w-ci-sono, w-quanti-ce-ne-sono, w-ne-sono-sicuro, w-gatto, w-tanto, w-dipingere]
+known_words: [w-persona, w-recentemente, w-ambasciatore, w-giornalista, w-vegetariano, w-aeroporto, w-numero]   # Edvard: persona, recentemente; the rest are cognates (ambassadör, journalist, vegetarian, aeroport)
+side_words: []
+names: [Arianna, Raul, Ottavio, Roma, Amor, Claudia, Dominica, Rebecca, Roger, Linda, Firenze, Napoli]
+ending: [L024-c2-24, L024-c2-25, L024-c2-26]   # D1: the director's office, after the dessert
+
+chapters:
+  - id: L024-c1
+    title: {sv: "Quanti ce ne sono?", en: ""}
+    et: 110
+    lines:
+      - {id: L024-c1-01, action: {sv: "Nästa morgon i receptionen. Ottavio lägger en tjock, dammig gästbok på disken och blåser bort dammet.", en: ""}}
+      - {id: L024-c1-02, who: arianna, it: "Allora, Ottavio. Gli ospiti… quanti ce ne sono?", sv: "Nå, Ottavio. Gästerna… hur många är de?", cl: "Alltså, Ottavio. Gästerna… hur-många där av-dem är?"}   # Edvard q3
+      - {id: L024-c1-03, action: {sv: "Ottavio följer raderna med fingret.", en: ""}}
+      - {id: L024-c1-04, who: ottavio, it: "Una camera, due camere, tre camere…", sv: "Ett rum, två rum, tre rum…", cl: "Ett rum, två rum, tre rum…"}   # the plural, said aloud
+      - {id: L024-c1-05, who: ottavio, it: "Cinque persone. Ce ne sono cinque. Ne sono sicuro.", sv: "Fem personer. Det är fem. Det är jag säker på.", cl: "Fem personer. Där av-dem är fem. Av-det jag-är säker."}   # Edvard: ne sono sicuro
+      - {id: L024-c1-06, action: {sv: "Längst ner på sidan står ett sjätte namn. Bläcket har runnit ut, och rumsnumret går inte att läsa.", en: ""}}   # Edvard: the hidden guest (room 46, later)
+      - {id: L024-c1-07, who: arianna, it: "E questo nome?", sv: "Och det här namnet?", cl: "Och detta namn?"}
+      - {id: L024-c1-08, who: ottavio, it: "Questo? Nessuno. Recentemente… nessuno.", sv: "Det här? Ingen. På sistone… ingen.", cl: "Detta? Ingen. Nyligen… ingen."}
+      - {id: L024-c1-09, who: raul, it: "Cinque persone… e ci sono tanti gatti!", sv: "Fem personer… och så finns det massor av katter!", cl: "Fem personer… och där är många katter!"}   # Edvard: Raul says there are a lot of cats
+      - {id: L024-c1-10, who: arianna, it: "Gatti?! Quanti ce ne sono?", sv: "Katter?! Hur många är det?", cl: "Katter?! Hur-många där av-dem är?"}   # Edvard's line
+      - {id: L024-c1-11, who: raul, it: "Ce ne sono tantissimi!", sv: "Massor!", cl: "Där av-dem är jättemånga!"}   # Edvard: "Ci sono tantissimi" (with ne: the cats are not named again)
+      - {id: L024-c1-12, who: arianna, it: "Non ci credo!", sv: "Det tror jag inte på!", cl: "Inte på-det jag-tror!"}   # Edvard q4
+      - {id: L024-c1-13, who: arianna, it: "E quanto costa una camera?", sv: "Och vad kostar ett rum?", cl: "Och hur-mycket kostar ett rum?"}
+      - {id: L024-c1-14, who: ottavio, it: "Per loro? Tre euro. Ogni giorno.", sv: "För dem? Tre euro. Per dag.", cl: "För dem? Tre euro. Varje dag."}   # euro: the same in the plural (Edvard)
+      - {id: L024-c1-15, who: arianna, it: "Tre euro?! Davvero?!", sv: "Tre euro?! På riktigt?!", cl: "Tre euro?! Verkligen?!"}   # davvero: owed
+      - {id: L024-c1-16, action: {sv: "Gamla kontrakt från sjuttiotalet, förklarar Ottavio. Ingen har ändrat dem sedan dess.", en: ""}}
+      - {id: L024-c1-17, who: raul, it: "Non preoccuparti!", sv: "Oroa dig inte!", cl: "Inte oroa-dig!"}   # the running gag
+      - {id: L024-c1-18, who: arianna, it: "L'hotel ha cinque piani. Voglio conoscere gli ospiti!", sv: "Hotellet har fem våningar. Jag vill träffa gästerna!", cl: "Hotellet har fem våningar. Jag-vill känna gästerna!"}   # conoscere: owed
+    shows_notes: [n-ce-ne-sono, n-gente]
+
+  - id: L024-c2
+    title: {sv: "Cinque piani", en: ""}
+    et: 130
+    lines:
+      - {id: L024-c2-01, action: {sv: "Första våningen. Korridoren luktar terpentin, och överallt på golvet ligger katternas leksaker och tassavtryck i färg.", en: ""}}   # Edvard: the cats litter the hallway
+      - {id: L024-c2-02, who: claudia, it: "Buongiorno! Sono Claudia. Dipingo.", sv: "God morgon! Jag heter Claudia. Jag målar.", cl: "God-morgon! Jag-är Claudia. Jag-målar."}   # Edvard: a painter, as an artist and as a trade
+      - {id: L024-c2-03, who: claudia, it: "Ho due camere: una per dipingere, una per i gatti.", sv: "Jag har två rum: ett att måla i, ett för katterna.", cl: "Jag-har två rum: ett för att-måla, ett för katterna."}   # Edvard: one room each
+      - {id: L024-c2-04, who: arianna, it: "E quanti gatti ci sono?", sv: "Och hur många katter finns det?", cl: "Och hur-många katter där är?"}
+      - {id: L024-c2-05, who: claudia, it: "Otto.", sv: "Åtta.", cl: "Åtta."}   # Edvard: eight cats
+      - {id: L024-c2-06, who: raul, it: "Per me, otto gatti sono tantissimi!", sv: "För mig är åtta katter jättemånga!", cl: "För mig, åtta katter är jättemånga!"}   # pays off c1-11
+      - {id: L024-c2-07, action: {sv: "Andra våningen. Två papegojor skriker när dörren går upp. En herre i uniform med medaljer bugar.", en: ""}}   # Edvard: two parrots
+      - {id: L024-c2-08, who: ambasciatore, it: "Benvenuta! Sono l'ambasciatore di Dominica.", sv: "Välkommen! Jag är Dominicas ambassadör.", cl: "Välkommen! Jag-är ambassadören av Dominica."}   # Edvard: a Caribbean island nation (Claude: Dominica, q1)
+      - {id: L024-c2-09, who: arianna, it: "Dominica? È un'isola?", sv: "Dominica? Är det en ö?", cl: "Dominica? Det-är en ö?"}   # isola: owed
+      - {id: L024-c2-10, who: ambasciatore, it: "Sì, un'isola piccola. E molto bella.", sv: "Ja, en liten ö. Och mycket vacker.", cl: "Ja, en ö liten. Och mycket vacker."}
+      - {id: L024-c2-11, action: {sv: "Tredje våningen. Rebecca från Australien har packat väskan. Igen. Hon kom för tre år sedan.", en: ""}}   # Edvard: keeps prolonging the stay
+      - {id: L024-c2-12, who: rebecca, it: "Amo Roma! La gente è così gentile!", sv: "Jag älskar Rom! Folk är så vänliga!", cl: "Jag-älskar Rom! Folket är så vänligt!"}   # amare, gentile: owed; la gente + è
+      - {id: L024-c2-13, who: ottavio, it: "Il taxi per l'aeroporto, signora?", sv: "Taxin till flygplatsen, signora?", cl: "Taxin till flygplatsen, fru?"}
+      - {id: L024-c2-14, who: rebecca, it: "No, no! Un'altra settimana! Ne sono sicura.", sv: "Nej, nej! En vecka till! Det är jag säker på.", cl: "Nej, nej! En annan vecka! Av-det jag-är säker."}   # she always says so
+      - {id: L024-c2-15, who: ottavio, it: "Cento settimane. Cento taxi.", sv: "Hundra veckor. Hundra taxibilar.", cl: "Hundra veckor. Hundra taxi."}   # taxi: the same in the plural (Edvard)
+      - {id: L024-c2-16, action: {sv: "Fjärde våningen. Roger och hans fru kom från Sverige i går. De letar efter sitt framtida hem i Italien.", en: ""}}   # Edvard
+      - {id: L024-c2-17, who: roger, it: "Buongiorno! Siamo svedesi. Viaggiamo in Italia.", sv: "God morgon! Vi är svenskar. Vi reser i Italien.", cl: "God-morgon! Vi-är svenskar. Vi-reser i Italien."}   # viaggiare: owed
+      - {id: L024-c2-18, who: roger, it: "Roma, Firenze, Napoli… tante città!", sv: "Rom, Florens, Neapel… så många städer!", cl: "Rom, Florens, Neapel… många städer!"}   # città: the same in the plural (Edvard)
+      - {id: L024-c2-28, who: raul, it: "Cinque piani… e cinque ospiti!", sv: "Fem våningar… och fem gäster!", cl: "Fem våningar… och fem gäster!"}   # out of breath on the stairs; piano twice
+      - {id: L024-c2-19, action: {sv: "Femte våningen. Linda, journalist från Tyskland, läser frukostmenyn med rynkad panna.", en: ""}}   # Edvard: a German journalist, vegetarian, very picky
+      - {id: L024-c2-20, who: linda, it: "Sono vegetariana. E il formaggio… non è fresco.", sv: "Jag är vegetarian. Och osten… är inte färsk.", cl: "Jag-är vegetarian. Och osten… inte är färsk."}   # formaggio (owed), fresco (L021)
+      - {id: L024-c2-21, who: linda, it: "Sono giornalista, signora.", sv: "Jag är journalist, signora.", cl: "Jag-är journalist, fru."}
+      - {id: L024-c2-22, action: {sv: "Tillbaka i receptionen. Bakom disken hänger alla nycklar. En av dem har inget nummer.", en: ""}}   # Edvard: an unnumbered key
+      - {id: L024-c2-23, who: arianna, it: "E questa chiave? Nessun numero, nessun nome…", sv: "Och den här nyckeln? Inget nummer, inget namn…", cl: "Och denna nyckel? Inget nummer, inget namn…"}
+      - {id: L024-c2-27, who: raul, it: "Non preoccuparti!", sv: "Oroa dig inte!", cl: "Inte oroa-dig!"}   # the running gag, just before the surprise
+      - {id: L024-c2-24, action: {sv: "Bredvid entrén finns en dörr som ingen använder. Nyckeln passar.", en: ""}}
+      - {id: L024-c2-25, action: {sv: "Arianna öppnar. Ett kontor från 1890-talet: förgyllda väggar, sammet, ett stort skrivbord under tjockt damm. På dörren inuti: Il Direttore.", en: ""}}   # Edvard: the hotel director's office, late-1800s luxury
+      - {id: L024-c2-26, who: arianna, it: "Non ci credo…", sv: "Det är inte sant…", cl: "Inte på-det jag-tror…"}
+    shows_notes: [n-plural-exceptions]
+
+exercises:
+  - id: L024-e01
+    after: L024-c1
+    type: gap
+    line: L024-c1-04
+    et: 15
+    it: "Una camera, due ___…"
+    context: {sv: "Ett rum, två rum…", en: ""}
+    options:
+      - {it: "camere", correct: true}
+      - {it: "camera", approved: false, feedback: {sv: "*Camera* är ett rum. Fler rum: *-a* blir *-e*: *due camere*.", en: ""}}
+      - {it: "cameri", approved: false, feedback: {sv: "*-i* är plural för ord på *-o* och *-e*. *Camera* slutar på *-a*: *camere*.", en: ""}}
+
+  - id: L024-e02
+    after: L024-c1
+    type: gap
+    line: L024-c1-14
+    et: 15
+    it: "Per loro? Tre ___. Ogni giorno."
+    context: {sv: "För dem? Tre euro. Per dag.", en: ""}
+    options:
+      - {it: "euro", correct: true}
+      - {it: "euri", approved: false, feedback: {sv: "*Euro* ändras inte: *un euro*, *tre euro*.", en: ""}}
+      - {it: "eure", approved: false, feedback: {sv: "*Euro* ändras inte i plural: *tre euro*.", en: ""}}
+
+  - id: L024-e03
+    after: L024-c1
+    type: translate
+    et: 20
+    sv: "Hur många är det?"
+    it: "Quanti ce ne sono?"
+    accept: ["Quanti sono?"]
+    common_errors:
+      - {it: "Quanto ne sono?", feedback: {sv: "Flera saker: *quanti*. Och *det finns* behöver *ci*, som blir *ce* före *ne*: *Quanti ce ne sono?*", en: ""}}
+    notes: [n-ce-ne-sono]
+
+  - id: L024-e04
+    after: L024-c1
+    type: gap
+    line: L024-c1-18
+    et: 15
+    it: "L'hotel ha cinque ___."
+    context: {sv: "Hotellet har fem våningar.", en: ""}
+    options:
+      - {it: "piani", correct: true}
+      - {it: "piano", approved: false, feedback: {sv: "*Piano* är en våning. Fem: *-o* blir *-i*: *cinque piani*.", en: ""}}
+      - {it: "piane", approved: false, feedback: {sv: "*Piano* är ett han-ord på *-o*: plural *piani*.", en: ""}}
+
+  - id: L024-e05
+    after: L024-c1
+    type: choice
+    et: 15
+    prompt: {sv: "Hur många gäster står i gästboken, enligt Ottavio?", en: ""}
+    options:
+      - {it: "Ce ne sono cinque.", correct: true}
+      - {it: "Ce ne sono otto.", approved: false, feedback: {sv: "Åtta är katterna, och dem räknar Ottavio inte. Gästerna: *ce ne sono cinque*.", en: ""}}
+      - {it: "Ce ne sono tre.", approved: false, feedback: {sv: "Tre är euro om dagen. Gästerna: *ce ne sono cinque*.", en: ""}}
+
+  - id: L024-e06
+    after: L024-c1
+    type: translate
+    line: L024-c1-12
+    et: 20
+    sv: "Det tror jag inte på!"
+    it: "Non ci credo!"
+    accept: ["Non ci credo.", "Io non ci credo!"]
+    common_errors:
+      - {it: "Ci credo!", feedback: {sv: "Utan *non* betyder *Ci credo!* ungefär \"inte konstigt!\". Det tror jag inte på: *Non ci credo!*", en: ""}}
+
+  - id: L024-e07
+    after: L024-c2
+    type: gap
+    line: L024-c2-06
+    et: 15
+    it: "Per me, otto ___ sono tantissimi!"
+    context: {sv: "För mig är åtta katter jättemånga!", en: ""}
+    options:
+      - {it: "gatti", correct: true}
+      - {it: "gatto", approved: false, feedback: {sv: "*Gatto* är en katt. Åtta: *-o* blir *-i*: *otto gatti*.", en: ""}}
+      - {it: "gatte", approved: false, feedback: {sv: "*Gatto* är ett han-ord: *gatti*.", en: ""}}
+
+  - id: L024-e08
+    after: L024-c2
+    type: gap
+    line: L024-c2-12
+    et: 15
+    it: "Amo Roma! La gente ___ così gentile!"
+    context: {sv: "Jag älskar Rom! Folk är så vänliga!", en: ""}
+    options:
+      - {it: "è", correct: true}
+      - {it: "sono", approved: false, feedback: {sv: "*La gente* är ett ord i singular, som *folket*: *la gente è*.", en: ""}, notes: [n-gente]}
+      - {it: "siamo", approved: false, feedback: {sv: "*Siamo* = vi är. Folk: *la gente è*.", en: ""}}
+
+  - id: L024-e09
+    after: L024-c2
+    type: gap
+    line: L024-c2-15
+    et: 15
+    it: "Cento settimane. Cento ___."
+    context: {sv: "Hundra veckor. Hundra taxibilar.", en: ""}
+    options:
+      - {it: "taxi", correct: true}
+      - {it: "taxis", approved: false, feedback: {sv: "Italienskan lägger inte till *-s*. Ett lånord ändras inte: *cento taxi*.", en: ""}}
+      - {it: "taxe", approved: false, feedback: {sv: "Ett lånord ändras inte i plural: *un taxi*, *cento taxi*.", en: ""}}
+
+  - id: L024-e10
+    after: L024-c2
+    type: gap
+    line: L024-c2-18
+    et: 15
+    it: "Roma, Firenze, Napoli… tante ___!"
+    context: {sv: "Rom, Florens, Neapel… så många städer!", en: ""}
+    options:
+      - {it: "città", correct: true}
+      - {it: "citte", approved: false, feedback: {sv: "Ett ord som slutar på betonad vokal (*à*) ändras inte: *una città*, *tante città*.", en: ""}}
+      - {it: "cittì", approved: false, feedback: {sv: "*Città* ändras inte i plural: *tante città*.", en: ""}}
+
+  - id: L024-e11
+    after: L024-c2
+    type: choice
+    et: 15
+    prompt: {sv: "Varför åker inte Rebecca till flygplatsen?", en: ""}
+    options:
+      - {it: "Amo Roma!", correct: true}
+      - {it: "Dipingo.", approved: false, feedback: {sv: "Det är Claudia som målar. Rebecca stannar för att hon älskar Rom: *Amo Roma!*", en: ""}}
+      - {it: "Sono vegetariana.", approved: false, feedback: {sv: "Det är Linda. Rebecca: *Amo Roma!*", en: ""}}
+
+  - id: L024-e12
+    after: L024-c2
+    type: dictation
+    line: L024-c2-03
+    et: 25
+
+  - id: L024-e13
+    after: L024-c1
+    type: speak
+    line: L024-c1-05
+    et: 15
+    it: "Ne sono sicuro."
+    accept: ["Ne sono sicura."]
+
+  - id: L024-e14
+    after: L024-c2
+    type: translate
+    line: L024-c2-04
+    et: 20
+    sv: "Hur många katter finns det?"
+    it: "Quanti gatti ci sono?"
+    accept: ["E quanti gatti ci sono?"]
+    common_errors:
+      - {it: "Quanti gatto ci sono?", feedback: {sv: "Flera katter: *gatti*.", en: ""}}
+
+dessert: d-dominica

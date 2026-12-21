@@ -1,0 +1,26 @@
+# DRAFT 2026-12-22, written by Claude for L024 (Hotel Amor: the guests). Builds on g-gender-def-sg (han-ord, hon-ord).
+# The plural articles (i, le, gli) are L026's point (g-def-article-pl); here only plurals after numbers, tanti, quanti,
+# and the chunks met before (gli ospiti, le camere). Exceptions on show (Edvard, 2026-12-21): città, taxi, euro. Needs native review.
+id: g-plural-nouns
+level: A1
+title:
+  sv: "Substantiv i plural: *camera → camere*, *gatto → gatti*"
+  en: ""
+
+blocks:
+  - id: g-plural-nouns-rule
+    type: rule
+    sv: "Italienskan byter slutvokal i plural, i stället för att lägga till en ändelse som svenskans *-ar*, *-er*. Tre regler: *-o* blir *-i* (*un gatto, due gatti*), *-a* blir *-e* (*una camera, due camere*), *-e* blir *-i* (*un ospite, due ospiti*; *una chiave, due chiavi*). Ord på *-e* kan vara han- eller hon-ord: pluralen blir *-i* i båda fallen."
+    en: ""
+
+  - id: g-plural-nouns-table
+    type: table
+    headers: ["slutar på", "en", "flera"]
+    persons: ["-o → -i", "-a → -e", "-e → -i"]
+    forms: ["un gatto · un piano", "una camera · una persona", "un ospite · una chiave"]
+    sv_persons: ["otto gatti · cinque piani", "due camere · cinque persone", "cinque ospiti · tante chiavi"]
+
+  - id: n-plural-exceptions
+    type: rule
+    sv: "Tre sorters ord ändras inte i plural: ord som slutar på betonad vokal (*una città, tante città*), lånord (*un taxi, cento taxi*; *un hotel, due hotel*) och ord på en stavelse (*un re, due re*). *Euro* ändras inte heller: *un euro, tre euro*. Italienskan lägger aldrig till *-s*."
+    en: ""
