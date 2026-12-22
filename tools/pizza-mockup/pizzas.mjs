@@ -118,6 +118,9 @@ const SIZE = { nduja: 9, mince: 6, jalapeno: 9, fillet: 13, salt: 2.5, banana: 1
   pear: 11, walnut: 7, tuna: 9, onion: 11, mussel: 11, clam: 11, shrimp: 12, potato: 12, rosemary: 9, rucola: 11, bresaola: 13, mortadella: 16, pistachio: 3,
   stracciatella: 11, eggplant: 13, guanciale: 7, egg: 20, wurstel: 10, fries: 8, pineapple: 10, zucchini: 10, pepperRed: 10, pepperYellow: 10, sausage: 7,
   friarielli: 12, pomodorino: 9, sauceSwirl: 11 };
+// toppings drawn with a highlight at their top left: round ones are never turned, the others only a little
+const LIT_ROUND = new Set(['salame', 'salamePiccante', 'bresaola', 'potato', 'pomodorino', 'wurstel', 'zucchini', 'eggplant', 'oliveBlack', 'oliveGreen', 'jalapeno', 'banana', 'egg', 'mortadella', 'nduja']);
+const LIT = new Set(['ham', 'mozzarella', 'bufala', 'provola', 'tuna', 'sausage', 'kebab', 'fillet']);
 const POST = new Set(['rucola', 'crudo', 'bresaola', 'mortadella', 'stracciatella', 'basil', 'egg']);
 const SMALL = new Set(['salt', 'curry', 'peanut', 'chili', 'dot', 'greenDot', 'stroke', 'caper', 'pistachio', 'garlic']);
 
@@ -126,22 +129,32 @@ export function pizzaSvg(p, { cls = '', title = '' } = {}) {
   const rand = rng(hash(p.id)); blobRand = rand;
   if (p.shape === 'calzone') return calzoneSvg(p, rand, cls, title);
   let s = '';
-  // crust: orange ring, a cream highlight on its outer edge, short dark texture strokes
-  s += `<circle cx="60" cy="60" r="57" fill="${C.crust}" ${st(2.6)}/>`;
-  s += `<path d="M60,7 A53 53 0 0 1 113,60" fill="none" stroke="${C.crustLight}" stroke-width="2.6" stroke-linecap="round" opacity=".95"/>`;
-  s += `<path d="M18,96 A53 53 0 0 1 9,52" fill="none" stroke="${C.crustLight}" stroke-width="2.2" stroke-linecap="round" opacity=".9"/>`;
-  for (let i = 0; i < 9; i++) { const a = rand() * 2 * Math.PI, r = 52.5 + rand() * 1.5; s += g(60 + r * Math.cos(a), 60 + r * Math.sin(a), a * 180 / Math.PI + 90, `<path d="M-2.4,0 L2.4,0" stroke="${OUT}" stroke-width="1.4" stroke-linecap="round"/>`); }
-  // the crust's inner rim, then the top: cheese (yellow, png style), sauce (red) or bianca (cream)
-  s += `<path d="${wob(49.5, 1.2, 22, rand)}" fill="${C.rim}" ${st(2)}/>`;
-  const top = { cheese: C.cheese, sauce: C.sauce, bianca: C.bianca }[p.base];
-  s += `<path d="${wob(44.5, 3.4, 13, rand)}" fill="${top}" ${st(2.2)}/>`;
-  if (p.base === 'cheese') {
-    for (let i = 0; i < 10; i++) { const a = rand() * 6.3, r = 6 + rand() * 30; s += `<path d="${wob(4 + rand() * 6, 2.2, 7, rand, 60 + r * Math.cos(a), 60 + r * Math.sin(a))}" fill="${C.cheeseLight}"${rand() < 0.5 ? ` ${st(1.2)}` : ''}/>`; }
-  } else if (p.base === 'sauce') {
-    for (let i = 0; i < 5; i++) { const a = rand() * 6.3, r = 6 + rand() * 30; s += `<path d="${wob(4 + rand() * 4, 1.5, 7, rand, 60 + r * Math.cos(a), 60 + r * Math.sin(a))}" fill="${C.sauceDark}" opacity=".55"/>`; }
-  } else {
-    for (let i = 0; i < 5; i++) { const a = rand() * 6.3, r = 6 + rand() * 30; s += `<path d="${wob(5 + rand() * 5, 2, 7, rand, 60 + r * Math.cos(a), 60 + r * Math.sin(a))}" fill="#fff9e0"/>`; }
+  // Light from the top left, as measured in pizza.png (Edvard 2026-12-22: "better mimic of the shadowing"): the crust
+  // pale gold at the top left (#f8c768) and deep orange at the bottom right (#f6861c); its inner lip a muted tan
+  // (#e3c790); the top darkens toward the edge into an orange band just inside the crust (#e58022); lighter spots
+  // gather in the middle. Gradient ids are per pizza; copies of one pizza share identical definitions.
+  const id = 'pz-' + p.id;
+  const edge = { cheese: ['#ffd84a', '#ffc20e', '#f4a520', '#e5801f'], sauce: ['#fa7a40', '#f4602a', '#e04c20', '#c43a16'], bianca: ['#fffbea', '#fff1c2', '#f3dca2', '#e3bf7c'] }[p.base];
+  s += `<defs><linearGradient id="${id}-crust" x1="0.15" y1="0.1" x2="0.85" y2="0.9"><stop offset="0" stop-color="#ffcf72"/><stop offset=".45" stop-color="#ffa53a"/><stop offset="1" stop-color="#f2801a"/></linearGradient>
+    <linearGradient id="${id}-rim" x1="0.15" y1="0.1" x2="0.85" y2="0.9"><stop offset="0" stop-color="#f3d6a0"/><stop offset="1" stop-color="#d9b47c"/></linearGradient>
+    <radialGradient id="${id}-top" cx=".46" cy=".44" r=".56"><stop offset="0" stop-color="${edge[0]}"/><stop offset=".55" stop-color="${edge[1]}"/><stop offset=".86" stop-color="${edge[2]}"/><stop offset="1" stop-color="${edge[3]}"/></radialGradient></defs>`;
+  // crust: the gradient ring, a pale highlight along the lit top-left, a faint shade along the bottom right, texture strokes
+  s += `<circle cx="60" cy="60" r="57" fill="url(#${id}-crust)" ${st(2.6)}/>`;
+  s += `<path d="M12,44 A51 51 0 0 1 76,9" fill="none" stroke="#fff0b8" stroke-width="2.6" stroke-linecap="round" opacity=".9"/>`;
+  s += `<path d="M82,10 A51 51 0 0 1 104,30" fill="none" stroke="#fff0b8" stroke-width="1.8" stroke-linecap="round" opacity=".7"/>`;
+  s += `<path d="M110,72 A52 52 0 0 1 64,112" fill="none" stroke="#c85f10" stroke-width="2.2" stroke-linecap="round" opacity=".45"/>`;
+  for (let i = 0; i < 10; i++) { const a = rand() * 2 * Math.PI, r = 52.5 + rand() * 1.5; s += g(60 + r * Math.cos(a), 60 + r * Math.sin(a), a * 180 / Math.PI + 90, `<path d="M-2.4,0 L2.4,0" stroke="${OUT}" stroke-width="1.4" stroke-linecap="round"/>`); }
+  // the crust's inner lip (muted tan), then the top with its darker edge
+  s += `<path d="${wob(49.5, 1.2, 22, rand)}" fill="url(#${id}-rim)" ${st(2)}/>`;
+  s += `<path d="${wob(44.5, 3.4, 13, rand)}" fill="url(#${id}-top)" ${st(2.2)}/>`;
+  // lighter spots, most of them in the middle, some outlined as in pizza.png; a few small bright highlights
+  const spot = { cheese: ['#fff7a3', '#ffffb8'], sauce: ['#ff8a55', '#ff9a66'], bianca: ['#fffdf2', '#ffffff'] }[p.base];
+  for (let i = 0; i < 11; i++) {
+    const a = rand() * 6.3, r = Math.pow(rand(), 1.6) * 30, x = 60 + r * Math.cos(a), y = 60 + r * Math.sin(a);
+    s += `<path d="${wob(3.5 + rand() * 6, 2, 7, rand, x, y)}" fill="${spot[i % 2]}"${p.base === 'cheese' && rand() < 0.45 ? ` ${st(1.1)}` : ''} opacity="${p.base === 'sauce' ? .55 : 1}"/>`;
   }
+  for (let i = 0; i < 5; i++) { const a = rand() * 6.3, r = Math.pow(rand(), 1.4) * 26; s += `<ellipse cx="${(60 + r * Math.cos(a)).toFixed(1)}" cy="${(60 + r * Math.sin(a)).toFixed(1)}" rx="${(1.2 + rand() * 1.6).toFixed(1)}" ry="${(.7 + rand() * .8).toFixed(1)}" fill="#ffffff" opacity=".75" transform="rotate(-35 ${(60 + r * Math.cos(a)).toFixed(1)} ${(60 + r * Math.sin(a)).toFixed(1)})"/>`; }
+  if (p.base === 'sauce') for (let i = 0; i < 4; i++) { const a = rand() * 6.3, r = 8 + rand() * 28; s += `<path d="${wob(3 + rand() * 4, 1.5, 7, rand, 60 + r * Math.cos(a), 60 + r * Math.sin(a))}" fill="${C.sauceDark}" opacity=".5"/>`; }
   // toppings, arranged as a pizzaiolo lays them (Edvard 2026-12-22: "less random, a little more arranged"): the big
   // ones on even rings round the centre, the kinds taking turns; a slight wobble keeps it hand-made. Small bits sit
   // in the gaps between the rings; sauce swirls evenly near the edge. Quattro stagioni / formaggi: one kind per quarter.
@@ -150,7 +163,7 @@ export function pizzaSvg(p, { cls = '', title = '' } = {}) {
   // little. Toppings put on after the oven (POST) get no melt.
   const placed = [], parts = [], seats = [], melts = [];
   const seatCol = { cheese: '#e89a00', sauce: '#b8361a', bianca: '#e2c98a' }[p.base], meltCols = { cheese: [C.cheese, C.cheeseLight], sauce: [C.sauce, C.sauce], bianca: [C.bianca, '#fff9e0'] }[p.base];
-  const put = (kind, x, y, rot = rand() * 360) => {
+  const put = (kind, x, y, rot = LIT_ROUND.has(kind) ? 0 : LIT.has(kind) ? (rand() - .5) * 50 : rand() * 360) => {
     const small = SMALL.has(kind), k = small || kind === 'sauceSwirl' ? 1 : 0.9 + rand() * 0.2, r = (SIZE[kind] ?? 8) / 2 * k;
     placed.push({ x, y, d: SIZE[kind] ?? 8 });
     parts.push([small ? 1 : 0, g(x, y, rot, T[kind](rand), k)]);
@@ -224,7 +237,8 @@ function calzoneSvg(p, rand, cls, title) {
   // a folded pizza seen from above: a half-moon, the straight fold below, the curved edge crimped; a little tear
   // shows the filling (tomato and cheese); basil and seasoning on top
   const arc = (r, a0, a1) => `M${60 + r * Math.cos(a0)},${78 + r * Math.sin(a0)} A${r} ${r} 0 0 1 ${60 + r * Math.cos(a1)},${78 + r * Math.sin(a1)}`;
-  let s = `<path d="M8,80 A52 52 0 0 1 112,80 Q60,90 8,80 Z" fill="${C.crust}" ${st(2.6)}/>`;
+  let s = `<defs><linearGradient id="pz-calzone-crust" x1="0.15" y1="0.1" x2="0.85" y2="0.9"><stop offset="0" stop-color="#ffcf72"/><stop offset=".45" stop-color="#ffa53a"/><stop offset="1" stop-color="#f2801a"/></linearGradient></defs>`;
+  s += `<path d="M8,80 A52 52 0 0 1 112,80 Q60,90 8,80 Z" fill="url(#pz-calzone-crust)" ${st(2.6)}/>`;
   s += `<path d="${arc(46, Math.PI * 1.08, Math.PI * 1.62)}" fill="none" stroke="${C.crustLight}" stroke-width="3" stroke-linecap="round"/>`;
   for (let i = 0; i <= 12; i++) { const t = Math.PI * (1.04 + i * 0.92 / 12), x = 60 + 49 * Math.cos(t), y = 78 + 49 * Math.sin(t);
     s += g(x, y, t * 180 / Math.PI, `<path d="M-2.6,0 L2.6,0" stroke="${OUT}" stroke-width="1.5" stroke-linecap="round"/>`); }
