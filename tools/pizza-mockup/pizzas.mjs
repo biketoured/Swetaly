@@ -164,6 +164,18 @@ const T = {
   pastor: r => `<path d="M-5.4,-3 L4.6,-3.8 L5.6,2.6 L-4.6,3.6 Z" fill="#e8662a" ${st(1.6)}/><path d="M-3.6,-1.4 L3.4,-2 M-3.2,1.4 L3.8,.8" stroke="#a83a14" stroke-width="1" stroke-linecap="round"/>`,
   chorizo: r => `<path d="${blobPath(4.8, r)}" fill="#c8442a" ${st(1.6)}/><circle cx="-1.2" cy="-.8" r=".8" fill="#ff9a6a"/><circle cx="1.4" cy="1.2" r=".6" fill="#8a2410"/>`,
   cilantro: r => `<path d="M-2.2,0 a1.3 1.3 0 1 1 2.2,-1.2 a1.3 1.3 0 1 1 2.2,1.2 a1.3 1.3 0 1 1 -2.2,1.4 a1.3 1.3 0 1 1 -2.2,-1.4Z" fill="#4fae4a" stroke="${OUT}" stroke-width=".8"/>`,
+  // new for the third round of countries (2026-12-22)
+  teriyaki: r => `<path d="${blobPath(5, r)}" fill="#a8582a" ${st(1.6)}/><path d="M-2.6,-1.8 Q0,-3.2 2.4,-2" fill="none" stroke="#e8a060" stroke-width="1.3" stroke-linecap="round"/><path d="M-1.6,1.2 L2,.4" stroke="#6a3014" stroke-width=".9" stroke-linecap="round"/>`,
+  nori: r => `<rect x="-3.2" y="-.7" width="6.4" height="1.4" rx=".4" fill="#1e3a2a" stroke="${OUT}" stroke-width=".5"/>`,
+  bulgogi: r => `<path d="M-7,-.6 C-4,-3.4 -1,1 2,-1.6 C4,-3.2 6,-1.6 7,-2 L6.4,1 C5,2 3.4,.4 1.6,1.6 C-1.4,3.6 -4,0 -6.8,2.2 Z" fill="#8a4a2a" ${st(1.4)}/><path d="M-5,-.4 C-3,-1.8 -1,.8 1.6,-.6" fill="none" stroke="#c88a5a" stroke-width="1" stroke-linecap="round"/>`,
+  // goguma: a chunk of Korean sweet potato, pale gold inside, its purple skin along one side
+  goguma: r => `<path d="M-5.6,-1.4 C-5,-4.6 4.6,-5 5.6,-1.6 L5,3.6 C1.6,5 -2,5 -5,3.6 Z" fill="#ffd45a" ${st(1.6)}/><path d="M-5.2,-1.6 C-4.4,-4 4.2,-4.4 5.2,-1.8" fill="none" stroke="#8a2f62" stroke-width="2.2" stroke-linecap="round"/><path d="M-2.6,.6 Q0,-.6 2.4,.4" fill="none" stroke="#fff0b0" stroke-width="1.1" stroke-linecap="round"/>`,
+  kalbas: r => `<circle r="6.2" fill="#f4a0a8" ${st(1.9)}/><circle cx="-2" cy="-1.6" r=".6" fill="#ffffff"/><circle cx="2" cy="1.4" r=".6" fill="#ffffff"/><path d="M-3.8,-2.2 A4.4 4.4 0 0 1 -.8,-4.2" fill="none" stroke="#ffd0d6" stroke-width="1.2" stroke-linecap="round"/>`,
+  kielbasa: r => `<circle r="5.6" fill="#c8705a" ${st(1.9)}/><circle r="4" fill="#e8a08a"/><circle cx="-1.4" cy="-.8" r=".6" fill="#ffe8e0"/><circle cx="1.4" cy="1" r=".6" fill="#ffe8e0"/><circle cx=".6" cy="-1.8" r=".5" fill="#a04a3a"/>`,
+  pickle: r => `<circle r="5" fill="#7aa83a" ${st(1.8)}/><circle r="3.6" fill="#d8e89a"/><circle cx="-1.2" cy="0" r=".55" fill="#7aa83a"/><circle cx="1.2" cy="0" r=".55" fill="#7aa83a"/><circle cx="0" cy="-1.2" r=".55" fill="#7aa83a"/><circle cx="0" cy="1.2" r=".55" fill="#7aa83a"/>`,
+  paneer: r => `<rect x="-3.6" y="-3.6" width="7.2" height="7.2" rx="1.2" fill="#fffaf0" ${st(1.6)}/><path d="M-2.4,-1 L1,-2.4 M-1.6,1.8 L2.4,.2" stroke="#c87a3a" stroke-width="1.1" stroke-linecap="round"/>`,
+  calabresa: r => `<circle r="5.6" fill="#c0402a" ${st(1.9)}/><circle cx="-1.8" cy="-1.4" r=".7" fill="#ffd8c8"/><circle cx="1.8" cy="-.8" r=".6" fill="#ffd8c8"/><circle cx=".4" cy="2" r=".7" fill="#ffd8c8"/><circle cx="-1.4" cy="1.6" r=".4" fill="#7a1a10"/><path d="M-3.4,-2.2 A4 4 0 0 1 -.6,-4" fill="none" stroke="#ff8a6a" stroke-width="1.1" stroke-linecap="round"/>`,
+  eggSlice: r => `<ellipse rx="6" ry="4.6" fill="#fffef6" ${st(1.7)}/><ellipse rx="3.2" ry="2.6" fill="#ffc21e" stroke="#e8a00a" stroke-width=".8"/>`,
   feferoni: r => `<path d="M-5,0 C-4,-3 4,-3 5,0 C4,3 -4,3 -5,0Z" fill="#c9e04a" ${st(1.6)}/><circle cx="-1.6" cy="0" r=".8" fill="${OUT}"/><circle cx="1.6" cy="0" r=".8" fill="${OUT}"/>`,
   onionRing: r => `<circle r="5.4" fill="none" stroke="${OUT}" stroke-width="3.8"/><circle r="5.4" fill="none" stroke="#e6c3f0" stroke-width="1.8"/>`,
 };
@@ -183,16 +195,16 @@ function scatter(placed, n, minD, rand, R = 35, sector = null) {
   return out;
 }
 
-const SIZE = { nduja: 9, mince: 6, jalapeno: 9, fillet: 13, salt: 2.5, banana: 10, peanut: 5, curry: 2.4, kebab: 12, feferoni: 10, scarola: 16, tuma: 8, fiore: 24, burrata: 34, radicchio: 18, corn: 3.6, pesto: 11, pinolo: 3.4, reblochon: 14, onionWhite: 11, merguez: 12, pepperGreen: 10, chevre: 12, pepperoni: 11, chickenBuffalo: 10, chicken: 10, tikka: 10, bacon: 14, feta: 8, kulen: 12, sudzuk: 10, suhoMeso: 14, kajmak: 11, pastor: 11, chorizo: 10, cilantro: 4.6, onionRing: 11, salame: 13, salamePiccante: 12, chili: 3, oliveBlack: 8, oliveGreen: 8, basil: 11, mushroom: 12, ham: 12, crudo: 13, artichoke: 11,
+const SIZE = { nduja: 9, mince: 6, jalapeno: 9, fillet: 13, salt: 2.5, banana: 10, peanut: 5, curry: 2.4, kebab: 12, feferoni: 10, scarola: 16, tuma: 8, fiore: 24, burrata: 34, radicchio: 18, corn: 3.6, pesto: 11, pinolo: 3.4, reblochon: 14, onionWhite: 11, merguez: 12, pepperGreen: 10, chevre: 12, pepperoni: 11, chickenBuffalo: 10, chicken: 10, tikka: 10, bacon: 14, feta: 8, kulen: 12, sudzuk: 10, suhoMeso: 14, kajmak: 11, pastor: 11, chorizo: 10, cilantro: 4.6, teriyaki: 10, nori: 6.5, bulgogi: 13, goguma: 11, kalbas: 12, kielbasa: 11, pickle: 10, paneer: 8, calabresa: 11, eggSlice: 12, onionRing: 11, salame: 13, salamePiccante: 12, chili: 3, oliveBlack: 8, oliveGreen: 8, basil: 11, mushroom: 12, ham: 12, crudo: 13, artichoke: 11,
   anchovy: 10, caper: 4, garlic: 5, dot: 2.5, greenDot: 2.5, stroke: 4, mozzarella: 13, bufala: 16, gorgonzola: 12, fontina: 12, provola: 12, parmigiano: 7, ricotta: 7,
   pear: 11, walnut: 7, tuna: 9, onion: 11, mussel: 11, clam: 11, shrimp: 12, potato: 12, rosemary: 9, rucola: 11, bresaola: 13, mortadella: 16, pistachio: 3,
   stracciatella: 11, eggplant: 13, guanciale: 7, egg: 20, wurstel: 10, fries: 8, pineapple: 10, zucchini: 10, pepperRed: 10, pepperYellow: 10, sausage: 7,
   friarielli: 12, pomodorino: 9 };
 // toppings drawn with a highlight at their top left: round ones are never turned, the others only a little
-const LIT_ROUND = new Set(['salame', 'salamePiccante', 'bresaola', 'potato', 'pomodorino', 'wurstel', 'zucchini', 'eggplant', 'oliveBlack', 'oliveGreen', 'jalapeno', 'banana', 'egg', 'mortadella', 'nduja', 'burrata', 'chevre', 'pepperoni', 'kulen', 'sudzuk']);
+const LIT_ROUND = new Set(['salame', 'salamePiccante', 'bresaola', 'potato', 'pomodorino', 'wurstel', 'zucchini', 'eggplant', 'oliveBlack', 'oliveGreen', 'jalapeno', 'banana', 'egg', 'mortadella', 'nduja', 'burrata', 'chevre', 'pepperoni', 'kulen', 'sudzuk', 'kalbas', 'kielbasa', 'pickle', 'calabresa', 'eggSlice']);
 const LIT = new Set(['ham', 'mozzarella', 'bufala', 'provola', 'tuna', 'sausage', 'fillet', 'tuma']);
-const POST = new Set(['rucola', 'crudo', 'bresaola', 'mortadella', 'stracciatella', 'basil', 'egg', 'burrata', 'kajmak', 'cilantro']);
-const SMALL = new Set(['salt', 'curry', 'peanut', 'chili', 'dot', 'greenDot', 'stroke', 'caper', 'pistachio', 'garlic', 'corn', 'pinolo', 'cilantro']);
+const POST = new Set(['rucola', 'crudo', 'bresaola', 'mortadella', 'stracciatella', 'basil', 'egg', 'burrata', 'kajmak', 'cilantro', 'nori']);
+const SMALL = new Set(['salt', 'curry', 'peanut', 'chili', 'dot', 'greenDot', 'stroke', 'caper', 'pistachio', 'garlic', 'corn', 'pinolo', 'cilantro', 'nori']);
 
 /** The SVG of one pizza (viewBox 0 0 120 120). */
 export function pizzaSvg(p, { cls = '', title = '' } = {}) {
@@ -556,6 +568,51 @@ const WORLD = [
     fact: 'UTKAST: i Mexiko betyder pizza mexicana chorizo, jalapeño och lök. Den svenska mexicanan med köttfärs finns inte där.' },
 ];
 
+// ---- third round (Edvard 2026-12-22: "make it 70 … polish, czech, swiss, iranian, indian, japanese, korean, and norwegian
+// … up to 80"). Czechia and Switzerland left out: their delivery data shows only Italian pizzas on top. Brazil and Argentina
+// fill the rest: their delivery-app rankings are the clearest of any country searched. ----
+const WORLD2 = [
+  { id: 'mayo-jaga', from: 'jp', name: 'Mayo jaga', base: 'cheese', noSwirl: true, drizzle: true, toppings: [['potato', 8], ['guanciale', 8], ['corn', 18], ['greenDot', 8]],
+    ing: [['patate', 'potatis'], ['maionese', 'majonnäs'], ['mais', 'majs'], ['pancetta', 'bacon'], ['mozzarella', 'ost']],
+    fact: 'UTKAST: mayo jaga betyder majonnäs och potatis (jagaimo). I Japan är det nästan lika vanligt som pepperoni i USA.' },
+  { id: 'teriyaki-chicken', from: 'jp', name: 'Teriyaki chicken', base: 'cheese', noSwirl: true, drizzle: true, toppings: [['teriyaki', 10], ['onionWhite', 3], ['corn', 12], ['nori', 14]],
+    ing: [['pollo teriyaki', 'kyckling i teriyakisås'], ['maionese', 'majonnäs'], ['cipolla', 'lök'], ['mais', 'majs'], ['alga nori', 'noritång'], ['mozzarella', 'ost']],
+    fact: 'UTKAST: söt teriyakikyckling med majonnäs och strimlad noritång, en av Japans mest älskade pizzor.' },
+  { id: 'bulgogi', from: 'kr', name: 'Bulgogi', base: 'cheese', toppings: [['bulgogi', 9], ['onion', 3], ['pepperGreen', 3], ['mushroom', 4]],
+    ing: [['manzo bulgogi', 'marinerat nötkött'], ['cipolla', 'lök'], ['peperone verde', 'grön paprika'], ['funghi', 'champinjoner'], ['mozzarella', 'ost']],
+    fact: 'UTKAST: bulgogi betyder eldkött: tunna skivor nötkött i söt soja- och päronmarinad, grillade.' },
+  { id: 'goguma', from: 'kr', name: 'Goguma (sötpotatis)', base: 'cheese', noSwirl: true, toppings: [['goguma', 8], ['corn', 14], ['onionWhite', 3]],
+    ing: [['purè di patate dolci', 'sötpotatismos'], ['mais', 'majs'], ['cipolla', 'lök'], ['mozzarella', 'ost']],
+    fact: 'UTKAST: sötpotatismos på pizza, och ofta i kanten också. Pizza Hut Korea gjorde den populär 2003.' },
+  { id: 'paneer', from: 'in', name: 'Paneer', base: 'cheese', toppings: [['paneer', 9], ['pepperGreen', 4], ['pepperRed', 3], ['greenDot', 10]],
+    ing: [['paneer', 'paneer, indisk färskost'], ['peperone', 'paprika'], ['paprika piccante', 'stark paprika'], ['mozzarella', 'ost']],
+    fact: 'UTKAST: paneer är en färsk ost som inte smälter. I Indien är fyra av fem pizzor som beställs vegetariska.' },
+  { id: 'farmhouse', from: 'in', name: 'Farmhouse', base: 'cheese', toppings: [['onion', 4], ['pepperGreen', 4], ['pomodorino', 5], ['mushroom', 5]],
+    ing: [['cipolla', 'lök'], ['peperone verde', 'grön paprika'], ['pomodoro', 'tomat'], ['funghi', 'champinjoner'], ['mozzarella', 'ost']],
+    fact: 'UTKAST: bondgårdens pizza, full av grönsaker. En av de mest sålda i Indien, där de flesta pizzor är vegetariska.' },
+  { id: 'makhloot', from: 'ir', name: 'Makhloot', base: 'cheese', toppings: [['kalbas', 6], ['mince', 8], ['mushroom', 4], ['pepperGreen', 3], ['onion', 3]],
+    ing: [['salsiccia', 'korv (kalbas)'], ['manzo macinato', 'nötfärs'], ['funghi', 'champinjoner'], ['peperone verde', 'grön paprika'], ['cipolla', 'lök'], ['mozzarella', 'ost']],
+    fact: 'UTKAST: makhloot betyder blandad. Den finns på nästan varje pizzeria i Iran, med extra mycket ost.' },
+  { id: 'wiejska', from: 'pl', name: 'Wiejska', base: 'cheese', toppings: [['kielbasa', 7], ['pickle', 6], ['onion', 3]],
+    ing: [['salsiccia polacca', 'kiełbasa, polsk korv'], ['cetrioli sottaceto', 'saltgurka'], ['cipolla', 'lök'], ['mozzarella', 'ost']],
+    fact: 'UTKAST: wiejska betyder byns. Polsk korv och inlagd gurka, och i Polen äts pizza ofta med ketchup eller vitlökssås.' },
+  { id: 'grandiosa', from: 'no', name: 'Grandiosa', base: 'cheese', toppings: [['mince', 14], ['pepperRed', 6]],
+    ing: [['carne', 'kött'], ['peperone rosso', 'röd paprika'], ['jarlsberg', 'jarlsbergost'], ['pomodoro', 'tomat']],
+    fact: 'UTKAST: en fryst pizza som kallas Norges inofficiella nationalrätt. Hälften av alla frysta pizzor som norrmän äter är Grandiosa.' },
+  { id: 'calabresa', from: 'br', name: 'Calabresa', base: 'cheese', noSwirl: true, toppings: [['calabresa', 10], ['onionWhite', 5], ['oliveGreen', 5], ['greenDot', 10]],
+    ing: [['salsiccia calabrese', 'calabresa, rökt korv'], ['cipolla', 'lök'], ['olive verdi', 'gröna oliver'], ['origano', 'oregano'], ['mozzarella', 'ost']],
+    fact: 'UTKAST: Brasiliens mest beställda pizza, ungefär var tredje pizza på landets pizzerior. São Paulo bakar fler pizzor än nästan någon stad i världen.' },
+  { id: 'frango-catupiry', from: 'br', name: 'Frango com catupiry', base: 'cheese', noSwirl: true, toppings: [['chicken', 10], ['kajmak', 6], ['greenDot', 10]],
+    ing: [['pollo sfilacciato', 'strimlad kyckling'], ['catupiry', 'catupiry, krämig färskost'], ['origano', 'oregano'], ['mozzarella', 'ost']],
+    fact: 'UTKAST: catupiry är en krämig brasiliansk färskost. Kyckling med catupiry är Brasiliens näst mest beställda pizza.' },
+  { id: 'portuguesa', from: 'br', name: 'Portuguesa', base: 'cheese', toppings: [['ham', 5], ['eggSlice', 5], ['onionWhite', 3], ['oliveBlack', 5], ['pepperGreen', 3]],
+    ing: [['prosciutto cotto', 'skinka'], ['uova sode', 'kokta ägg'], ['cipolla', 'lök'], ['olive', 'oliver'], ['peperone verde', 'grön paprika'], ['mozzarella', 'ost']],
+    fact: 'UTKAST: trots namnet en brasiliansk pizza; i Portugal är den nästan okänd.' },
+  { id: 'fugazzeta', from: 'ar', name: 'Fugazzeta', base: 'cheese', noSwirl: true, toppings: [['onionWhite', 16], ['greenDot', 12]],
+    ing: [['cipolla', 'lök'], ['mozzarella', 'ost'], ['origano', 'oregano']],
+    fact: 'UTKAST: ost och massor av lök, ingen tomat. Uppfunnen i Buenos Aires av sonen till en invandrare från Genua.' },
+];
+
 // ---- Edvard's five samples (2026-12-22): Swedish pizzeria classics and Margherita. The toppings of La Mafia and Kebab
 // vary between pizzerias: these are one common version each (Claude's choice, for Edvard to correct). ----
 const SWEDISH = [
@@ -589,16 +646,17 @@ const SWEDISH = [
 const ORDER_OLD = ['margherita', 'marinara', 'diavola', 'capricciosa', 'quattro-stagioni', 'quattro-formaggi', 'napoli', 'ortolana',
   'salsiccia-friarielli', 'frutti-di-mare', 'patate-rosmarino', 'crudo-rucola', 'mortadella-pistacchio', 'gorgonzola-pere', 'norma',
   'carbonara', 'wurstel-patatine', 'calzone', 'vesuvio', 'hawaii', 'kebab', 'la-mafia', 'bussola', 'africana'];
-const all = [...ITALIAN, ...SWEDISH, ...WORLD], byId = new Map(all.map(p => [p.id, p]));
+const all = [...ITALIAN, ...SWEDISH, ...WORLD, ...WORLD2], byId = new Map(all.map(p => [p.id, p]));
 for (const p of ITALIAN) p.from = 'it';
 for (const p of SWEDISH) p.from = 'se';
 // Edvard 2026-12-22: "make as many as you found": every pizza drawn is in the collection, Italian first
 const ORDER = [...ORDER_OLD.filter(id => byId.get(id).from === 'it'), 'prosciutto-funghi', 'bufalina', 'boscaiola', 'tonno-cipolla', 'bresaola',
   'pugliese', 'bianca', 'nduja', 'siciliana', 'bismarck', 'montanara', 'mastunicola', 'burrata', 'pesto', 'messinese',
-  'fiori-di-zucca', 'radicchio', 'mimosa', ...ORDER_OLD.filter(id => byId.get(id).from === 'se'), 'opera', 'flaskfile', ...WORLD.map(p => p.id)];
+  'fiori-di-zucca', 'radicchio', 'mimosa', ...ORDER_OLD.filter(id => byId.get(id).from === 'se'), 'opera', 'flaskfile', ...WORLD.map(p => p.id), ...WORLD2.map(p => p.id)];
 export const PIZZAS = ORDER.map(id => byId.get(id));
 /** where a pizza comes from, as the card says it */
-export const FROM = { it: 'italiensk', se: 'svensk pizzeria', fr: 'fransk', us: 'amerikansk', gb: 'brittisk', es: 'spansk', gr: 'grekisk', hr: 'kroatisk', ba: 'bosnisk', ca: 'kanadensisk', mx: 'mexikansk' };
+export const FROM = { it: 'italiensk', se: 'svensk pizzeria', fr: 'fransk', us: 'amerikansk', gb: 'brittisk', es: 'spansk', gr: 'grekisk', hr: 'kroatisk', ba: 'bosnisk', ca: 'kanadensisk', mx: 'mexikansk', br: 'brasiliansk', ar: 'argentinsk',
+  jp: 'japansk', kr: 'koreansk', in: 'indisk', ir: 'iransk', pl: 'polsk', no: 'norsk' };
 /** drawn and written, waiting for when the collection grows */
 export const LATER = all.filter(p => !ORDER.includes(p.id) && p.id !== 'hawaiana');
 export const SAMPLES = ['margherita', 'la-mafia', 'vesuvio', 'hawaii', 'kebab'].map(id => byId.get(id));

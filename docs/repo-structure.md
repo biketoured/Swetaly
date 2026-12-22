@@ -63,7 +63,7 @@ Hippolangus/
 │   ├─ scripts/          check-licences.mjs, publish-web.mjs (builds the test site into .web/)
 │   └─ public/           icon; content.json is generated, not committed
 │
-├─ tools/pizza-mockup/  the pizza collection (instead of streaks): pizzas.mjs draws each pizza as SVG in the style of pizza.png and holds the collection (67 pizzas from 11 countries: ingredients, draft facts); build.mjs writes samples.html (five samples next to pizza.png) and index.html (all of them, the pizzeria shelf with steam, the card, the next-day welcome)
+├─ tools/pizza-mockup/  the pizza collection (instead of streaks): pizzas.mjs draws each pizza as SVG in the style of pizza.png and holds the collection (80 pizzas from 19 countries: ingredients, draft facts); build.mjs writes samples.html (five samples next to pizza.png) and index.html (all of them, the pizzeria shelf with steam, the card, the next-day welcome)
 ├─ tools/palette/        palette picker, open in a browser: research.html = the research rule (OKLCH, contrast and colour-blindness checks); index.html = the old golden-angle rule
 └─ .claude/              agents/ (the panel and personas), skills/: lesson-loop/ (ours), accessibility/, performance/, web-quality-audit/ (copied from addyosmani/web-quality-skills, MIT; SOURCE.md in each)
 ```
