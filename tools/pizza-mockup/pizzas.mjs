@@ -182,6 +182,24 @@ const T = {
   tomatoChunk: r => `<path d="${blobPath(4.4, r)}" fill="#d9361e" ${st(1.5)}/><path d="M-2,-1.6 Q0,-2.8 1.8,-1.8" fill="none" stroke="#ff7a5a" stroke-width="1" stroke-linecap="round"/>`,
   feferoni: r => `<path d="M-5,0 C-4,-3 4,-3 5,0 C4,3 -4,3 -5,0Z" fill="#c9e04a" ${st(1.6)}/><circle cx="-1.6" cy="0" r=".8" fill="${OUT}"/><circle cx="1.6" cy="0" r=".8" fill="${OUT}"/>`,
   onionRing: r => `<circle r="5.4" fill="none" stroke="${OUT}" stroke-width="3.8"/><circle r="5.4" fill="none" stroke="#e6c3f0" stroke-width="1.8"/>`,
+  // new for the round to 100 (2026-12-22)
+  ostrich: r => `<path d="M-6.4,-1.6 C-4.4,-4.6 4.2,-4.6 6.4,-1.8 C6.6,1.8 4,4 0,4.2 C-4,4 -6.6,1.8 -6.4,-1.6Z" fill="#9a2430" ${st(1.6)}/><ellipse cx=".2" cy=".2" rx="3.6" ry="2" fill="#c84a56"/><path d="M-4.2,-1.8 C-2,-3 2,-3 4.2,-2" fill="none" stroke="#e8808a" stroke-width="1" stroke-linecap="round"/>`,
+  mango: r => `<rect x="-3.6" y="-3.6" width="7.2" height="7.2" rx="1.6" fill="#ff8a1a" ${st(1.4)}/><path d="M-1.8,-1.6 L1.2,-1.6" stroke="#ffe07a" stroke-width="1.1" stroke-linecap="round"/>`,
+  lambSausage: r => `<circle r="5.2" fill="#8e5034" ${st(1.8)}/><circle r="3.8" fill="#bf8460"/><circle cx="-1.2" cy="-.8" r=".5" fill="#5a2c16"/><circle cx="1.4" cy=".9" r=".5" fill="#5a2c16"/><circle cx=".3" cy="-1.8" r=".45" fill="#e8c0a0"/>`,
+  asparagus: r => `<path d="M-8,-1.3 L4,-1.3 C6,-1.8 8,-.7 8,0 C8,.7 6,1.8 4,1.3 L-8,1.3 Z" fill="#82bc4a" ${st(1.4)}/><path d="M3.6,-1 L4.6,1 M5.8,-1.1 L6.4,.9 M-1,-1.2 L-.4,0" stroke="#4f8a30" stroke-width=".8" stroke-linecap="round"/><path d="M-6.6,-.4 L2,-.4" stroke="#c6e89a" stroke-width=".8" stroke-linecap="round"/>`,
+  ramson: r => `<path d="M-8.4,0 C-4,-3.4 4,-3.4 8.4,0 C4,3.4 -4,3.4 -8.4,0Z" fill="#3f9a3c" ${st(1.4)}/><path d="M-7,0 L7,0" stroke="#a6dc78" stroke-width="1" stroke-linecap="round"/>`,
+  cress: r => `<path d="M0,2.2 L0,-.8" stroke="#5aa83c" stroke-width=".9" stroke-linecap="round"/><circle cx="-1.1" cy="-1.3" r="1.1" fill="#9ad866" stroke="${OUT}" stroke-width=".6"/><circle cx="1.1" cy="-1.5" r="1.1" fill="#9ad866" stroke="${OUT}" stroke-width=".6"/>`,
+  lettuce: r => `<path d="M-6,0 C-3,-2.6 0,1.6 3,-1 C4.6,-2.2 6,-1 6.4,0" fill="none" stroke="${OUT}" stroke-width="4" stroke-linecap="round"/><path d="M-6,0 C-3,-2.6 0,1.6 3,-1 C4.6,-2.2 6,-1 6.4,0" fill="none" stroke="#8ad65a" stroke-width="2.2" stroke-linecap="round"/>`,
+  tacoChip: r => `<path d="M-5,3.4 Q0,-6.4 5,3.4 Q0,2.4 -5,3.4Z" fill="#fff0b0" ${st(1.5)}/><circle cx="-1.2" cy="1" r=".5" fill="#c8862a"/><circle cx="1.2" cy="-.6" r=".5" fill="#c8862a"/><path d="M-2.4,-.6 Q-1,-2.6 0,-3" fill="none" stroke="#ffe48f" stroke-width="1" stroke-linecap="round"/>`,
+  // porchetta: a slice of rolled roast pork, the browned skin round it and the herbs rolled inside
+  porchetta: r => `<circle r="6.4" fill="#c8743a" ${st(1.9)}/><circle r="4.8" fill="#f7d9c0"/><path d="M-2.6,.2 C-2.6,-2.6 2.4,-2.6 2.2,0 C2,1.8 -.6,1.8 -.4,.2" fill="none" stroke="#5a9a3a" stroke-width="1.1" stroke-linecap="round"/><path d="M-4.4,-2.6 A5.2 5.2 0 0 1 -1.6,-4.6" fill="none" stroke="#f0a868" stroke-width="1.1" stroke-linecap="round"/>`,
+  // Margherita sbagliata: a cold tomato purée and a basil cream put on in drops after the oven
+  coulis: r => `<path d="${blobPath(4.4, r)}" fill="#e0261a" ${st(1.5)}/><path d="M-1.8,-1.6 Q0,-2.6 1.6,-1.8" fill="none" stroke="#ff8a6a" stroke-width="1" stroke-linecap="round"/>`,
+  basilDrop: r => `<path d="${blobPath(3, r)}" fill="#3f9a3c" ${st(1.3)}/><path d="M-1,-1 Q0,-1.6 1,-1.1" fill="none" stroke="#8ad65a" stroke-width=".8" stroke-linecap="round"/>`,
+  suya: r => `<path d="${blobPath(5, r)}" fill="#b8542a" ${st(1.6)}/><circle cx="-1.6" cy="-.8" r=".6" fill="#5a1e0a"/><circle cx="1.4" cy="-1.4" r=".5" fill="#5a1e0a"/><circle cx=".8" cy="1.6" r=".6" fill="#5a1e0a"/><circle cx="-.8" cy="1.4" r=".45" fill="#e8a070"/><path d="M-2.6,-2 Q0,-3.2 2.2,-2.2" fill="none" stroke="#e8885a" stroke-width="1" stroke-linecap="round"/>`,
+  // boerewors: a piece of the coiled sausage, curved, with coriander seed specks
+  boerewors: r => `<path d="M-6,1.6 Q0,-5 6,1.6" fill="none" stroke="${OUT}" stroke-width="6" stroke-linecap="round"/><path d="M-6,1.6 Q0,-5 6,1.6" fill="none" stroke="#8a4428" stroke-width="3.6" stroke-linecap="round"/><path d="M-4,-.4 Q0,-3.6 4,-.4" fill="none" stroke="#c07a52" stroke-width=".9" stroke-linecap="round"/><circle cx="-2" cy="-.6" r=".45" fill="#3a1a0e"/><circle cx="2.4" cy="-.2" r=".45" fill="#3a1a0e"/>`,
+  peppadew: r => `<circle r="3.9" fill="#e0203a" ${st(1.6)}/><circle r="1.5" fill="#7a0a1a"/><path d="M-2.6,-1.4 A2.8 2.8 0 0 1 -.6,-2.8" fill="none" stroke="#ff7a8a" stroke-width="1" stroke-linecap="round"/>`,
 };
 let blobRand = Math.random;
 function blobPath(r, rand) { return wob(r, r * 0.22, 7, rand ?? blobRand, 0, 0); }
@@ -199,16 +217,16 @@ function scatter(placed, n, minD, rand, R = 35, sector = null) {
   return out;
 }
 
-const SIZE = { nduja: 9, mince: 6, jalapeno: 9, fillet: 13, salt: 2.5, banana: 10, peanut: 5, curry: 2.4, kebab: 12, feferoni: 10, scarola: 16, tuma: 8, fiore: 24, burrata: 34, radicchio: 18, corn: 3.6, pesto: 11, pinolo: 3.4, reblochon: 14, onionWhite: 11, merguez: 12, pepperGreen: 10, chevre: 12, pepperoni: 11, chickenBuffalo: 10, chicken: 10, tikka: 10, bacon: 14, feta: 8, kulen: 12, sudzuk: 10, suhoMeso: 14, kajmak: 11, pastor: 11, chorizo: 10, cilantro: 4.6, teriyaki: 10, nori: 6.5, bulgogi: 13, goguma: 11, kalbas: 12, kielbasa: 11, pickle: 10, paneer: 8, calabresa: 11, eggSlice: 12, reindeer: 13, chanterelle: 10, tomatoChunk: 9, onionRing: 11, salame: 13, salamePiccante: 12, chili: 3, oliveBlack: 8, oliveGreen: 8, basil: 11, mushroom: 12, ham: 12, crudo: 13, artichoke: 11,
+const SIZE = { ostrich: 13, mango: 8, lambSausage: 10, asparagus: 15, ramson: 15, cress: 3.4, lettuce: 12, tacoChip: 10, porchetta: 13, coulis: 9, basilDrop: 6, suya: 10, boerewors: 12, peppadew: 8, nduja: 9, mince: 6, jalapeno: 9, fillet: 13, salt: 2.5, banana: 10, peanut: 5, curry: 2.4, kebab: 12, feferoni: 10, scarola: 16, tuma: 8, fiore: 24, burrata: 34, radicchio: 18, corn: 3.6, pesto: 11, pinolo: 3.4, reblochon: 14, onionWhite: 11, merguez: 12, pepperGreen: 10, chevre: 12, pepperoni: 11, chickenBuffalo: 10, chicken: 10, tikka: 10, bacon: 14, feta: 8, kulen: 12, sudzuk: 10, suhoMeso: 14, kajmak: 11, pastor: 11, chorizo: 10, cilantro: 4.6, teriyaki: 10, nori: 6.5, bulgogi: 13, goguma: 11, kalbas: 12, kielbasa: 11, pickle: 10, paneer: 8, calabresa: 11, eggSlice: 12, reindeer: 13, chanterelle: 10, tomatoChunk: 9, onionRing: 11, salame: 13, salamePiccante: 12, chili: 3, oliveBlack: 8, oliveGreen: 8, basil: 11, mushroom: 12, ham: 12, crudo: 13, artichoke: 11,
   anchovy: 10, caper: 4, garlic: 5, dot: 2.5, greenDot: 2.5, stroke: 4, mozzarella: 13, bufala: 16, gorgonzola: 12, fontina: 12, provola: 12, parmigiano: 7, ricotta: 7,
   pear: 11, walnut: 7, tuna: 9, onion: 11, mussel: 11, clam: 11, shrimp: 12, potato: 12, rosemary: 9, rucola: 11, bresaola: 13, mortadella: 16, pistachio: 3,
   stracciatella: 11, eggplant: 13, guanciale: 7, egg: 20, wurstel: 10, fries: 8, pineapple: 10, zucchini: 10, pepperRed: 10, pepperYellow: 10, sausage: 7,
   friarielli: 12, pomodorino: 9 };
 // toppings drawn with a highlight at their top left: round ones are never turned, the others only a little
-const LIT_ROUND = new Set(['salame', 'salamePiccante', 'bresaola', 'potato', 'pomodorino', 'wurstel', 'zucchini', 'eggplant', 'oliveBlack', 'oliveGreen', 'jalapeno', 'banana', 'egg', 'mortadella', 'nduja', 'burrata', 'chevre', 'pepperoni', 'kulen', 'sudzuk', 'kalbas', 'kielbasa', 'pickle', 'calabresa', 'eggSlice']);
-const LIT = new Set(['ham', 'mozzarella', 'bufala', 'provola', 'tuna', 'sausage', 'fillet', 'tuma']);
-const POST = new Set(['rucola', 'crudo', 'bresaola', 'mortadella', 'stracciatella', 'basil', 'egg', 'burrata', 'kajmak', 'cilantro', 'nori']);
-const SMALL = new Set(['salt', 'curry', 'peanut', 'chili', 'dot', 'greenDot', 'stroke', 'caper', 'pistachio', 'garlic', 'corn', 'pinolo', 'cilantro', 'nori']);
+const LIT_ROUND = new Set(['salame', 'salamePiccante', 'bresaola', 'potato', 'pomodorino', 'wurstel', 'zucchini', 'eggplant', 'oliveBlack', 'oliveGreen', 'jalapeno', 'banana', 'egg', 'mortadella', 'nduja', 'burrata', 'chevre', 'pepperoni', 'kulen', 'sudzuk', 'kalbas', 'kielbasa', 'pickle', 'calabresa', 'eggSlice', 'lambSausage', 'porchetta', 'peppadew']);
+const LIT = new Set(['ham', 'mozzarella', 'bufala', 'provola', 'tuna', 'sausage', 'fillet', 'tuma', 'mango']);
+const POST = new Set(['rucola', 'crudo', 'bresaola', 'mortadella', 'stracciatella', 'basil', 'egg', 'burrata', 'kajmak', 'cilantro', 'nori', 'ramson', 'cress', 'lettuce', 'tacoChip', 'coulis', 'basilDrop']);
+const SMALL = new Set(['salt', 'curry', 'peanut', 'chili', 'dot', 'greenDot', 'stroke', 'caper', 'pistachio', 'garlic', 'corn', 'pinolo', 'cilantro', 'nori', 'cress']);
 
 /** The SVG of one pizza (viewBox 0 0 120 120). */
 export function pizzaSvg(p, { cls = '', title = '' } = {}) {
@@ -230,9 +248,10 @@ export function pizzaSvg(p, { cls = '', title = '' } = {}) {
   // gather in the middle. Gradient ids are per pizza; copies of one pizza share identical definitions.
   const id = 'pz-' + p.id;
   const edge = { cheese: ['#ffd84a', '#ffc20e', '#f4a520', '#e5801f'], sauce: ['#fa7a40', '#f4602a', '#e04c20', '#c43a16'], bianca: ['#fffbea', '#fff1c2', '#f3dca2', '#e3bf7c'] }[p.base];
-  const cr = { fried: ['#ffdc8c', '#f2a23a', '#d26e16'], rye: ['#c99a62', '#a26a3a', '#7a4a26'], frico: ['#e0904a', '#b8602a', '#7e3812'] }[p.crust ?? (p.fried ? 'fried' : '')]
-    ?? ['#ffcf72', '#ffa53a', '#f2801a'];   // montanara fried; Poro on rye; Detroit's edge of caramelised cheese
-  const K = p.deep ? 0.86 : 1;   // Chicago deep dish: a tall crust, so the top sits further in
+  const cr = { fried: ['#ffdc8c', '#f2a23a', '#d26e16'], rye: ['#c99a62', '#a26a3a', '#7a4a26'], frico: ['#e0904a', '#b8602a', '#7e3812'], malt: ['#ecae62', '#c87a36', '#9a5420'] }[p.crust ?? (p.fried ? 'fried' : '')]
+    ?? ['#ffcf72', '#ffa53a', '#f2801a'];   // montanara fried; Poro on rye; Detroit's edge of caramelised cheese; Quad City's malted dough
+  // Chicago deep dish: a tall crust, so the top sits further in. Billys (noRim): no raised edge, the top runs almost to the side.
+  const K = p.deep ? 0.86 : p.noRim ? 1.17 : 1;
   s += `<defs><linearGradient id="${id}-crust" x1="0.15" y1="0.1" x2="0.85" y2="0.9"><stop offset="0" stop-color="${cr[0]}"/><stop offset=".45" stop-color="${cr[1]}"/><stop offset="1" stop-color="${cr[2]}"/></linearGradient>
     <linearGradient id="${id}-rim" x1="0.15" y1="0.1" x2="0.85" y2="0.9"><stop offset="0" stop-color="#f3d6a0"/><stop offset="1" stop-color="#d9b47c"/></linearGradient>
     <radialGradient id="${id}-top" cx=".46" cy=".44" r=".56"><stop offset="0" stop-color="${edge[0]}"/><stop offset=".55" stop-color="${edge[1]}"/><stop offset=".86" stop-color="${edge[2]}"/><stop offset="1" stop-color="${edge[3]}"/></radialGradient></defs>`;
@@ -248,8 +267,9 @@ export function pizzaSvg(p, { cls = '', title = '' } = {}) {
   // like pizza.png": no closed outlines here; broken hand-drawn strokes instead, a band of sauce that shows between the
   // top and the lip in places, and the top running over the lip here and there.
   const lip = mpts(wobPts(49.5 * K, 1.4, SQ ? 32 : 22, rand)), band = mpts(wobPts(46.6 * K, SQ ? 1.8 : 2.6, SQ ? 24 : 15, rand)), top = mpts(wobPts(44.5 * K, SQ ? 2.2 : 3.4, SQ ? 24 : 13, rand));
-  s += `<path d="${closed(lip)}" fill="url(#${id}-rim)"/>` + broken(lip, rand, 0.72, [1.2, 2]);
-  s += `<path d="${closed(band)}" fill="${{ cheese: '#ef6a2a', sauce: '#c43a16', bianca: '#e0b672' }[p.base]}"/>` + broken(band, rand, 0.25, [1, 1.5]);
+  const rimSvg = `<path d="${closed(lip)}" fill="url(#${id}-rim)"/>` + broken(lip, rand, 0.72, [1.2, 2])
+    + `<path d="${closed(band)}" fill="${{ cheese: '#ef6a2a', sauce: '#c43a16', bianca: '#e0b672' }[p.base]}"/>` + broken(band, rand, 0.25, [1, 1.5]);
+  if (!p.noRim) s += rimSvg;   // built either way, so the random sequence (and every pizza drawn before) stays the same
   for (let i = 0; i < 5; i++) { const a = (i + rand() * .6) / 5 * 2 * Math.PI, [x, y] = mp(60 + 46.5 * K * Math.cos(a), 60 + 46.5 * K * Math.sin(a));
     const tongue = wobPts(2.6 + rand() * 1.8, .8, 7, rand, x, y);
     s += `<path d="${closed(tongue)}" fill="${edge[2]}"/>${broken(tongue, rand, .5, [1, 1.4])}`; }
@@ -325,12 +345,16 @@ export function pizzaSvg(p, { cls = '', title = '' } = {}) {
   }
   // tomato showing through the cheese: flat patches near the edge, evenly spread, under the toppings (Edvard 2026-12-22:
   // the curly sauce swirls copied from pizza.png looked like curled-up shrimp)
-  const patches = [];
+  const patches = [], dabs = [];
   if (p.base === 'cheese' && !p.noSwirl) {
     const off = rand() * 6.3;
     for (let j = 0; j < 4; j++) { const t = off + j * Math.PI / 2 + (rand() - .5) * .4, r = (31 + rand() * 6) * K, x = 60 + r * Math.cos(t), y = 60 + r * Math.sin(t);
       patches.push(pool(mpP({ x, y }), p.patch ?? '#e8482a', 7 + rand() * 3, 3 + rand() * 1.2)); }   // under the toppings, so they may peek out around one
   }
+  // grandma pie: the sauce goes on last, in dabs all over the cheese (a sunflower spiral spreads them evenly); drawn over
+  // the melt streams, since nothing melts over them
+  for (let j = 0; j < (p.dabs ?? 0); j++) { const t = j * 2.4, r = Math.sqrt((j + .5) / p.dabs) * 36 * K;
+    dabs.push(pool(mpP({ x: 60 + r * Math.cos(t), y: 60 + r * Math.sin(t) }), '#e8482a', 8.5 + rand() * 2.5, 4.4 + rand())); }
   // small bits in the gaps: on rings between the big ones, skipping places that are taken
   for (const [kind, n] of small) {
     const radii = [24, 39, 9, 31, 17], cands = [];
@@ -359,6 +383,8 @@ export function pizzaSvg(p, { cls = '', title = '' } = {}) {
     finish += `<g clip-path="url(#top-${p.id})"><path d="${d}" fill="none" stroke="${OUT}" stroke-width="7.4" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#d9461c" stroke-width="5" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#f47a4a" stroke-width="1.2" stroke-linecap="round" transform="translate(-1 0)"/></g>`; }
   if (p.squares) { let d = ''; for (const v of [36, 52, 68, 84]) d += `M${v},14 L${v},106 M14,${v} L106,${v} `;
     finish += `<path d="${d}" fill="none" stroke="${OUT}" stroke-width="1.1" opacity=".55" clip-path="url(#top-${p.id})"/>`; }
+  if (p.strips) { let d = ''; for (const v of [32, 46, 60, 74, 88]) d += `M${v},12 L${v},108 `;   // Quad City: cut in strips with scissors
+    finish += `<path d="${d}" fill="none" stroke="${OUT}" stroke-width="1.2" opacity=".6" clip-path="url(#top-${p.id})"/>`; }
   let drizzle = '';
   if (p.drizzle) {   // sauce from a squeeze bottle: four thin wavy lines across, at a slant, with room between them
     let d = '';
@@ -367,7 +393,7 @@ export function pizzaSvg(p, { cls = '', title = '' } = {}) {
     const t = `transform="rotate(-24 60 60)"`, col = p.drizzle === true ? '#fffdf2' : p.drizzle;
     drizzle = `<g clip-path="url(#top-${p.id})"><path d="${d}" ${t} fill="none" stroke="${OUT}" stroke-width="2.6" stroke-linecap="round"/><path d="${d}" ${t} fill="none" stroke="${col}" stroke-width="1.3" stroke-linecap="round"/></g>`; }
   s += `<clipPath id="top-${p.id}">${SQ ? `<path d="${closed(mpts(ring(44 * K, 32)))}"/>` : `<circle cx="60" cy="60" r="${(44 * K).toFixed(1)}"/>`}</clipPath>`;
-  s += patches.join('') + streams.join('') + seats.join('') + parts.filter(x => !x[0]).map(x => x[1]).join('') + melts.join('') + parts.filter(x => x[0]).map(x => x[1]).join('') + finish + drizzle + extra.join('');
+  s += patches.join('') + streams.join('') + dabs.join('') + seats.join('') + parts.filter(x => !x[0]).map(x => x[1]).join('') + melts.join('') + parts.filter(x => x[0]).map(x => x[1]).join('') + finish + drizzle + extra.join('');
   return `<svg class="${cls}" viewBox="0 0 120 120" role="img" aria-label="${title || p.name}"><title>${title || p.name}</title>${s}</svg>`;
 }
 
@@ -653,6 +679,54 @@ const WORLD3 = [
     fact: 'UTKAST: tunn som ett knäckebröd och skuren i rutor. Osten provel, en blandning av cheddar, schweizerost och provolone, finns sedan 1947.' },
 ];
 
+// ---- the round to 100 (Edvard 2026-12-22: "some more Swedish staples, some more eastern european, some more american …
+// Billy's pan pizzas … Azteca … any African country … prize-winning pizzas"). Eastern Europe beyond Hungary turned up
+// nothing of its own (Serbia's most ordered is Capricciosa); Tropicana and Pompei repeat Africana and Bussola. ----
+const WORLD4 = [
+  { id: 'azteca', from: 'se', name: 'Azteca', base: 'cheese', drizzle: '#c8361f', toppings: [['mince', 12], ['jalapeno', 6], ['onion', 3]],
+    ing: [['pomodoro', 'tomat'], ['mozzarella', 'ost'], ['manzo macinato', 'köttfärs'], ['jalapeño', 'jalapeño'], ['salsa taco', 'tacosås']],
+    fact: 'UTKAST: köttfärs, jalapeño och stark tacosås. Toppingen skiftar mellan pizzerior: på en del menyer är det skinka i stället för färs.' },
+  { id: 'billys', from: 'se', name: 'Billys Pan Pizza', shape: 'square', noRim: true, base: 'cheese', toppings: [['guanciale', 18]],
+    ing: [['pomodoro', 'tomat'], ['formaggio', 'ost'], ['carne di maiale', 'griskött']],
+    fact: 'UTKAST: en fyrkantig fryspizza utan kant från Dafgårds i Källby, som värms på några minuter i mikron. Ost och små bitar griskött.' },
+  { id: 'bolognese', from: 'se', name: 'Bolognese', base: 'cheese', toppings: [['mince', 16], ['onion', 5]],
+    ing: [['pomodoro', 'tomat'], ['mozzarella', 'ost'], ['manzo macinato', 'köttfärs'], ['cipolla', 'lök']],
+    fact: 'UTKAST: köttfärs och lök, som en köttfärssås på pizza. I Bologna heter såsen ragù, och på pizza lägger man den sällan.' },
+  { id: 'strutspizza', from: 'se', name: 'Strutspizza', base: 'cheese', toppings: [['ostrich', 7], ['mango', 8], ['chili', 10], ['cilantro', 10]],
+    ing: [['impasto di farro', 'surdeg av dinkel'], ['pomodoro al coriandolo', 'tomatsås med koriander'], ['struzzo', 'strutsfilé'], ['mango', 'mango'], ['peperoncino rosso', 'röd chili'], ['coriandolo', 'koriander']],
+    fact: 'UTKAST: vann det första Pizza-SM 2009. Hassan Saroe från Pizzapalatset i Kalmar lade marinerad strutsfilé, mango och röd chili på en surdeg av dinkel.' },
+  { id: 'estate', from: 'se', name: 'Estate', base: 'bianca', drizzle: '#fff1a0', toppings: [['lambSausage', 5], ['bacon', 3], ['asparagus', 4], ['onionWhite', 3], ['ramson', 3], ['cress', 14]],
+    ing: [['mozzarella', 'mozzarella'], ["salsiccia d'agnello", 'lammkorv'], ['pancetta affumicata', 'rökt sidfläsk'], ['asparagi', 'sparris'], ['cipolla al forno', 'ugnsbakad lök'], ['aglio orsino', 'ramslök'], ['crema al limone', 'citronkräm'], ['crescione', 'krasse']],
+    fact: 'UTKAST: vann Pizza-SM 2018. Amir Bozaghian från Vezzo i Umeå ville att den skulle smaka som en måltid ute i trädgården. Estate betyder sommar.' },
+  { id: 'songoku', from: 'hu', name: 'Songoku', base: 'cheese', toppings: [['ham', 5], ['mushroom', 5], ['corn', 18]],
+    ing: [['pomodoro', 'tomat'], ['mozzarella', 'ost'], ['prosciutto cotto', 'skinka'], ['funghi', 'svamp'], ['mais', 'majs']],
+    fact: 'UTKAST: sonka, gomba, kukorica: skinka, svamp och majs på ungerska. Namnet leker med Son Goku från Dragon Ball. Den sägs ha skapats på pizzerian Don Pepe.' },
+  { id: 'magyaros', from: 'hu', name: 'Magyaros', base: 'cheese', toppings: [['calabresa', 6], ['bacon', 4], ['onion', 4], ['feferoni', 5]],
+    ing: [['pomodoro', 'tomat'], ['formaggio', 'ost'], ['salsiccia ungherese', 'kolbász, paprikakorv'], ['lardo affumicato', 'szalonna, rökt fläsk'], ['cipolla rossa', 'rödlök'], ['peperone piccante', 'stark spetspaprika']],
+    fact: 'UTKAST: magyaros betyder på ungerskt vis: paprikakorv, rökt fläsk, lök och stark spetspaprika.' },
+  { id: 'grandma', from: 'us', name: 'Grandma pie', shape: 'square', base: 'cheese', noSwirl: true, dabs: 9, toppings: [['basil', 5], ['garlic', 8], ['greenDot', 10]],
+    ing: [['impasto sottile', 'tunn deg i plåt'], ['mozzarella', 'mozzarella'], ['pomodoro', 'tomat'], ['aglio', 'vitlök'], ['basilico', 'basilika']],
+    fact: 'UTKAST: en tunn plåtpizza från Long Island: osten först, sedan tomaten i klickar ovanpå. Som den farmor bakade hemma, därav namnet.' },
+  { id: 'taco', from: 'us', name: 'Taco pizza', base: 'cheese', patch: '#8a5a32', toppings: [['mince', 10], ['tomatoChunk', 6], ['lettuce', 6], ['tacoChip', 6]],
+    ing: [['fagioli refritos', 'bönröra'], ['manzo macinato', 'köttfärs'], ['cheddar', 'cheddar'], ['lattuga', 'sallad'], ['pomodoro', 'tomat'], ['tortilla chips', 'tacochips']],
+    fact: 'UTKAST: tacos på pizza, från Happy Joe\'s i Davenport i Iowa 1974. Salladen och chipsen läggs på efter ugnen.' },
+  { id: 'quad-city', from: 'us', name: 'Quad City-style', base: 'cheese', crust: 'malt', strips: true, toppings: [['sausage', 20]],
+    ing: [['impasto al malto', 'deg med malt'], ['salsa piccante', 'stark tomatsås'], ['salsiccia al finocchio', 'korv med fänkål'], ['mozzarella', 'mozzarella']],
+    fact: 'UTKAST: från fyra städer vid Mississippifloden. Degen har malt, korven ligger under osten och pizzan klipps i remsor med sax.' },
+  { id: 'mee-maw', from: 'us', name: 'Mee Maw', shape: 'square', base: 'cheese', toppings: [['friarielli', 6], ['porchetta', 5], ['bacon', 4], ['parmigiano', 8]],
+    ing: [['cime di rapa', 'rovblast'], ['porchetta', 'porchetta, rullad helstekt gris'], ['pancetta al pepe', 'pepparbacon'], ['pecorino al tartufo', 'tryffelpecorino'], ['pomodoro', 'tomat']],
+    fact: 'UTKAST: utsedd till USA:s bästa pizza på världsmästerskapen i Parma 2019. Eric von Hansen i Pittsburgh döpte den efter sin nonna, som kom från Italien, och hämtade ingredienserna i Italien.' },
+  { id: 'margherita-sbagliata', from: 'it', name: 'Margherita sbagliata', base: 'bianca', toppings: [['coulis', 8], ['basilDrop', 8]],
+    ing: [['mozzarella', 'mozzarella'], ['passata di pomodoro', 'tomatpuré'], ['riduzione di basilico', 'basilikakräm'], ["olio d'oliva", 'olivolja']],
+    fact: 'UTKAST: "den felaktiga margheritan" av Franco Pepe i Caiazzo: osten bakas, tomaten och basilikan läggs på kalla efteråt. Hans pizzeria blev etta på listan 50 Top Pizza 2018.' },
+  { id: 'chicken-suya', from: 'ng', name: 'Chicken suya', base: 'cheese', toppings: [['suya', 10], ['onion', 4], ['pepperRed', 3], ['pepperGreen', 3]],
+    ing: [['pollo suya', 'kyckling med suya-krydda'], ['cipolla', 'lök'], ['peperone', 'paprika'], ['mozzarella', 'ost'], ['pomodoro', 'tomat']],
+    fact: 'UTKAST: suya är grillspett från norra Nigeria, kryddade med yaji: malda jordnötter och chili. På pizzan blir det kyckling suya.' },
+  { id: 'boerewors', from: 'za', name: 'Boerewors', base: 'cheese', toppings: [['boerewors', 7], ['onion', 4], ['peppadew', 7]],
+    ing: [['boerewors', 'boerewors, kryddig korv'], ['cipolla', 'lök'], ['peppadew', 'peppadew, söt chilifrukt'], ['mozzarella', 'ost'], ['pomodoro', 'tomat']],
+    fact: 'UTKAST: boerewors betyder bondekorv på afrikaans, kryddad med koriander och grillad på braai, den sydafrikanska grillen. Peppadew är en söt och lite stark sydafrikansk chilifrukt.' },
+];
+
 // ---- Edvard's five samples (2026-12-22): Swedish pizzeria classics and Margherita. The toppings of La Mafia and Kebab
 // vary between pizzerias: these are one common version each (Claude's choice, for Edvard to correct). ----
 const SWEDISH = [
@@ -686,17 +760,19 @@ const SWEDISH = [
 const ORDER_OLD = ['margherita', 'marinara', 'diavola', 'capricciosa', 'quattro-stagioni', 'quattro-formaggi', 'napoli', 'ortolana',
   'salsiccia-friarielli', 'frutti-di-mare', 'patate-rosmarino', 'crudo-rucola', 'mortadella-pistacchio', 'gorgonzola-pere', 'norma',
   'carbonara', 'wurstel-patatine', 'calzone', 'vesuvio', 'hawaii', 'kebab', 'la-mafia', 'bussola', 'africana'];
-const all = [...ITALIAN, ...SWEDISH, ...WORLD, ...WORLD2, ...WORLD3], byId = new Map(all.map(p => [p.id, p]));
+const all = [...ITALIAN, ...SWEDISH, ...WORLD, ...WORLD2, ...WORLD3, ...WORLD4], byId = new Map(all.map(p => [p.id, p]));
 for (const p of ITALIAN) p.from = 'it';
 for (const p of SWEDISH) p.from = 'se';
 // Edvard 2026-12-22: "make as many as you found": every pizza drawn is in the collection, Italian first
 const ORDER = [...ORDER_OLD.filter(id => byId.get(id).from === 'it'), 'prosciutto-funghi', 'bufalina', 'boscaiola', 'tonno-cipolla', 'bresaola',
   'pugliese', 'bianca', 'nduja', 'siciliana', 'bismarck', 'montanara', 'mastunicola', 'burrata', 'pesto', 'messinese',
-  'fiori-di-zucca', 'radicchio', 'mimosa', ...ORDER_OLD.filter(id => byId.get(id).from === 'se'), 'opera', 'flaskfile', ...WORLD.map(p => p.id), ...WORLD2.map(p => p.id), ...WORLD3.map(p => p.id)];
+  'fiori-di-zucca', 'radicchio', 'mimosa', 'margherita-sbagliata', ...ORDER_OLD.filter(id => byId.get(id).from === 'se'), 'opera', 'flaskfile',
+  'azteca', 'bolognese', 'billys', 'strutspizza', 'estate', ...WORLD.map(p => p.id), ...WORLD2.map(p => p.id), ...WORLD3.map(p => p.id),
+  'songoku', 'magyaros', 'grandma', 'taco', 'quad-city', 'mee-maw', 'chicken-suya', 'boerewors'];
 export const PIZZAS = ORDER.map(id => byId.get(id));
 /** where a pizza comes from, as the card says it */
 export const FROM = { it: 'italiensk', se: 'svensk', fr: 'fransk', us: 'amerikansk', gb: 'brittisk', es: 'spansk', gr: 'grekisk', hr: 'kroatisk', ba: 'bosnisk', ca: 'kanadensisk', mx: 'mexikansk', br: 'brasiliansk', ar: 'argentinsk',
-  jp: 'japansk', kr: 'koreansk', in: 'indisk', ir: 'iransk', pl: 'polsk', no: 'norsk', fi: 'finsk' };
+  jp: 'japansk', kr: 'koreansk', in: 'indisk', ir: 'iransk', pl: 'polsk', no: 'norsk', fi: 'finsk', hu: 'ungersk', ng: 'nigeriansk', za: 'sydafrikansk' };
 /** drawn and written, waiting for when the collection grows */
 export const LATER = all.filter(p => !ORDER.includes(p.id) && p.id !== 'hawaiana');
 export const SAMPLES = ['margherita', 'la-mafia', 'vesuvio', 'hawaii', 'kebab'].map(id => byId.get(id));
