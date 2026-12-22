@@ -31,7 +31,9 @@ ${SAMPLES.map(sample).join('\n')}</div></html>`);
 // a sample collection: which pizzas are collected, hot or cold, and when
 const got = { margherita: ['hot', '9 dec'], diavola: ['hot', '10 dec'], vesuvio: ['cold', '12 dec'], 'quattro-formaggi': ['hot', '13 dec'], kebab: ['hot', '15 dec'],
   hawaii: ['cold', '18 dec'], norma: ['hot', '19 dec'], carbonara: ['hot', '20 dec'], 'la-mafia': ['hot', '22 dec'] };
-const steam = `<svg class="steam" viewBox="0 0 60 40" aria-hidden="true"><path d="M16,38 C10,30 22,24 16,14 C12,8 18,4 16,0"/><path d="M30,38 C24,30 36,24 30,14 C26,8 32,4 30,0"/><path d="M44,38 C38,30 50,24 44,14 C40,8 46,4 44,0"/></svg>`;
+// Edvard 2026-12-22: more steam streaks. Six, of different heights, curves and widths, each on its own rhythm.
+const steam = `<svg class="steam" viewBox="0 0 90 44" aria-hidden="true">${[[12, 44, 14, -1], [25, 34, 12, 1], [38, 44, 10, -1], [51, 30, 12, 1], [64, 42, 14, -1], [77, 32, 10, 1]].map(([x, h, top, d]) =>
+  `<path d="M${x},${h} C${x - 6 * d},${h - 8} ${x + 6 * d},${(h + top) / 2} ${x},${(h + top) / 2 - 4} C${x - 4 * d},${top + 4} ${x + 3 * d},${top} ${x},${top - 8}"/>`).join('')}</svg>`;
 const slot = p => {
   const g = got[p.id];
   if (!g) return `<li class="slot empty"><div class="board"><span>?</span></div><small>&nbsp;</small></li>`;
@@ -63,11 +65,13 @@ writeFileSync(join(here, 'index.html'), `${head('Pizzerian: mockup')}
 .slot small { display: block; font-size: .92rem; line-height: 1.1; min-height: 2.1em; margin-top: .25rem; }
 .board { position: relative; width: 104px; height: 104px; margin: 0 auto; border-radius: 50%; background: #d9a066; border: 2px solid #8c5a2e; padding: 0; display: grid; place-items: center; cursor: pointer; font: inherit; }
 .board .pz { width: 92px; height: 92px; } .empty .board { background: transparent; border: 2px dashed var(--stone); cursor: default; } .empty span { color: var(--stone); font-size: 1.6rem; }
-.steam { position: absolute; left: 50%; top: -26px; width: 60px; height: 40px; translate: -50% 0; overflow: visible; pointer-events: none; filter: drop-shadow(0 0 1px rgba(5,6,60,.55)); }
-.steam path { fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; opacity: 0; animation: steam 3.2s ease-in-out infinite; }
-.steam path:nth-child(2) { animation-delay: 1.05s; } .steam path:nth-child(3) { animation-delay: 2.1s; }
+.steam { position: absolute; left: 50%; top: -24px; width: 84px; height: 42px; translate: -50% 0; overflow: visible; pointer-events: none; filter: drop-shadow(0 0 1px rgba(5,6,60,.55)); }
+.steam path { fill: none; stroke: #fff; stroke-width: 2.6; stroke-linecap: round; opacity: 0; animation: steam 3.2s ease-in-out infinite; }
+.steam path:nth-child(1) { animation-duration: 3.4s; } .steam path:nth-child(2) { animation-delay: 1.3s; animation-duration: 2.9s; stroke-width: 2; }
+.steam path:nth-child(3) { animation-delay: .6s; animation-duration: 3.8s; } .steam path:nth-child(4) { animation-delay: 2.2s; animation-duration: 3.1s; stroke-width: 2; }
+.steam path:nth-child(5) { animation-delay: 1.7s; animation-duration: 3.6s; } .steam path:nth-child(6) { animation-delay: .2s; animation-duration: 3s; stroke-width: 2; }
 @keyframes steam { 0% { opacity: 0; transform: translateY(8px) scaleY(.8); } 35% { opacity: .9; } 100% { opacity: 0; transform: translateY(-12px) scaleY(1.1); } }
-@media (prefers-reduced-motion: reduce) { .steam path { animation: none; opacity: .7; } }
+@media (prefers-reduced-motion: reduce) { .steam path { animation: none; opacity: .7; } .steam path:nth-child(even) { display: none; } }
 dialog { border: none; padding: 0; background: transparent; } dialog::backdrop { background: rgba(0,0,0,.35); }
 .card, .cardstatic { width: 330px; box-sizing: border-box; background: var(--paper); border: 1px solid var(--stone); border-radius: 12px; padding: 1rem 1.1rem 1.1rem; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,.25); }
 .cardpz { width: 170px; height: 170px; } .card h3, .cardstatic h3 { margin: .2rem 0 0; font-size: 1.7rem; } .card .from, .cardstatic .from { color: var(--muted); margin: 0; }
@@ -76,7 +80,7 @@ dialog { border: none; padding: 0; background: transparent; } dialog::backdrop {
 .close { margin-top: .6rem; min-height: 44px; padding: 0 1.4rem; border-radius: 10px; border: 1.5px solid var(--main); background: transparent; color: var(--main); font: inherit; font-size: 1.05rem; }
 .welcome { text-align: center; } .kicker { font-size: 1.5rem; font-style: italic; margin: .6rem 0 .4rem; color: var(--main); }
 .oven { width: 260px; display: block; margin: 0 auto; } .peel { position: relative; width: 200px; margin: -42px auto 0; } .wpz { width: 200px; height: 200px; }
-.peel .steam { top: -30px; width: 90px; height: 56px; }
+.peel .steam { top: -30px; width: 120px; height: 60px; }
 .welcome h3 { margin: .8rem 0 0; font-size: 1.15rem; font-variant: small-caps; letter-spacing: .08em; } .pname { font-size: 2rem; font-weight: 700; margin: 0; }
 .small { color: var(--muted); font-size: 1rem; } .primary { min-height: 48px; padding: 0 1.6rem; border-radius: 10px; border: none; background: var(--main); color: var(--on-main); font: inherit; font-size: 1.15rem; font-weight: 600; }
 .backline { width: 390px; box-sizing: border-box; background: #1e4731; color: #fdfaf4; border-radius: 12px 4px 4px 12px; padding: 1.2rem; text-align: center; }

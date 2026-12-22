@@ -180,6 +180,15 @@ export function pizzaSvg(p, { cls = '', title = '' } = {}) {
   const rand = rng(hash(p.id)); blobRand = rand;
   if (p.shape === 'calzone') return calzoneSvg(p, rand, cls, title);
   let s = '';
+  // Tray pizzas (Edvard 2026-12-22: Messinese and Bianca as squares): the same drawing, every point pushed out from the
+  // centre onto a rounded square (a superellipse, n = 5). Placement and spacing are worked out on the round pizza;
+  // only the drawn positions move, so the rings of toppings become rounded squares.
+  const SQ = p.shape === 'square';
+  const sqk = a => SQ ? 1 / Math.pow(Math.pow(Math.abs(Math.cos(a)), 5) + Math.pow(Math.abs(Math.sin(a)), 5), 1 / 5) : 1;
+  const mp = (x, y) => { const dx = x - 60, dy = y - 60, k = sqk(Math.atan2(dy, dx)); return [60 + dx * k, 60 + dy * k]; };
+  const mpts = pts => pts.map(q => mp(q[0], q[1]));
+  const ring = (R, n) => Array.from({ length: n }, (_, i) => [60 + R * Math.cos(i / n * 2 * Math.PI), 60 + R * Math.sin(i / n * 2 * Math.PI)]);
+  const arcD = (R, a0, a1) => 'M' + Array.from({ length: 13 }, (_, i) => { const a = (a0 + (a1 - a0) * i / 12) * Math.PI / 180; return f(mp(60 + R * Math.cos(a), 60 + R * Math.sin(a))); }).join('L');
   // Light from the top left, as measured in pizza.png (Edvard 2026-12-22: "better mimic of the shadowing"): the crust
   // pale gold at the top left (#f8c768) and deep orange at the bottom right (#f6861c); its inner lip a muted tan
   // (#e3c790); the top darkens toward the edge into an orange band just inside the crust (#e58022); lighter spots
@@ -191,30 +200,30 @@ export function pizzaSvg(p, { cls = '', title = '' } = {}) {
     <linearGradient id="${id}-rim" x1="0.15" y1="0.1" x2="0.85" y2="0.9"><stop offset="0" stop-color="#f3d6a0"/><stop offset="1" stop-color="#d9b47c"/></linearGradient>
     <radialGradient id="${id}-top" cx=".46" cy=".44" r=".56"><stop offset="0" stop-color="${edge[0]}"/><stop offset=".55" stop-color="${edge[1]}"/><stop offset=".86" stop-color="${edge[2]}"/><stop offset="1" stop-color="${edge[3]}"/></radialGradient></defs>`;
   // crust: the gradient ring, a pale highlight along the lit top-left, a faint shade along the bottom right, texture strokes
-  s += `<circle cx="60" cy="60" r="57" fill="url(#${id}-crust)" ${st(2.2)}/>`;
-  s += `<path d="M12,44 A51 51 0 0 1 76,9" fill="none" stroke="#fff0b8" stroke-width="2.6" stroke-linecap="round" opacity=".9"/>`;
-  s += `<path d="M82,10 A51 51 0 0 1 104,30" fill="none" stroke="#fff0b8" stroke-width="1.8" stroke-linecap="round" opacity=".7"/>`;
-  s += `<path d="M110,72 A52 52 0 0 1 64,112" fill="none" stroke="#c85f10" stroke-width="2.2" stroke-linecap="round" opacity=".45"/>`;
-  for (let i = 0; i < 6; i++) { const a = rand() * 2 * Math.PI, r = 52.5 + rand() * 1.5; s += g(60 + r * Math.cos(a), 60 + r * Math.sin(a), a * 180 / Math.PI + 90, `<path d="M-2.4,0 L2.4,0" stroke="${OUT}" stroke-width="1.4" stroke-linecap="round"/>`); }
+  s += SQ ? `<path d="${closed(mpts(ring(57, 40)))}" fill="url(#${id}-crust)" ${st(2.2)}/>` : `<circle cx="60" cy="60" r="57" fill="url(#${id}-crust)" ${st(2.2)}/>`;
+  s += `<path d="${SQ ? arcD(51, -161.6, -72.6) : 'M12,44 A51 51 0 0 1 76,9'}" fill="none" stroke="#fff0b8" stroke-width="2.6" stroke-linecap="round" opacity=".9"/>`;
+  s += `<path d="${SQ ? arcD(51, -66.3, -34.3) : 'M82,10 A51 51 0 0 1 104,30'}" fill="none" stroke="#fff0b8" stroke-width="1.8" stroke-linecap="round" opacity=".7"/>`;
+  s += `<path d="${SQ ? arcD(52, 13.5, 85.6) : 'M110,72 A52 52 0 0 1 64,112'}" fill="none" stroke="#c85f10" stroke-width="2.2" stroke-linecap="round" opacity=".45"/>`;
+  for (let i = 0; i < 6; i++) { const a = rand() * 2 * Math.PI, r = 52.5 + rand() * 1.5, [tx, ty] = mp(60 + r * Math.cos(a), 60 + r * Math.sin(a)); s += g(tx, ty, a * 180 / Math.PI + 90, `<path d="M-2.4,0 L2.4,0" stroke="${OUT}" stroke-width="1.4" stroke-linecap="round"/>`); }
   if (p.fried) for (let i = 0; i < 9; i++) { const a = rand() * 6.3, r = 51 + rand() * 3;   // bubbles from the fryer
     s += `<circle cx="${(60 + r * Math.cos(a)).toFixed(1)}" cy="${(60 + r * Math.sin(a)).toFixed(1)}" r="${(1.2 + rand()).toFixed(1)}" fill="#ffe7a8" stroke="${OUT}" stroke-width=".9"/>`; }
   // The crust's inner lip, then the top. Edvard 2026-12-22: "make the border between crust and inner crust less strict,
   // like pizza.png": no closed outlines here; broken hand-drawn strokes instead, a band of sauce that shows between the
   // top and the lip in places, and the top running over the lip here and there.
-  const lip = wobPts(49.5, 1.4, 22, rand), band = wobPts(46.6, 2.6, 15, rand), top = wobPts(44.5, 3.4, 13, rand);
+  const lip = mpts(wobPts(49.5, 1.4, SQ ? 32 : 22, rand)), band = mpts(wobPts(46.6, SQ ? 1.8 : 2.6, SQ ? 24 : 15, rand)), top = mpts(wobPts(44.5, SQ ? 2.2 : 3.4, SQ ? 24 : 13, rand));
   s += `<path d="${closed(lip)}" fill="url(#${id}-rim)"/>` + broken(lip, rand, 0.72, [1.2, 2]);
   s += `<path d="${closed(band)}" fill="${{ cheese: '#ef6a2a', sauce: '#c43a16', bianca: '#e0b672' }[p.base]}"/>` + broken(band, rand, 0.25, [1, 1.5]);
-  for (let i = 0; i < 5; i++) { const a = (i + rand() * .6) / 5 * 2 * Math.PI, x = 60 + 46.5 * Math.cos(a), y = 60 + 46.5 * Math.sin(a);
+  for (let i = 0; i < 5; i++) { const a = (i + rand() * .6) / 5 * 2 * Math.PI, [x, y] = mp(60 + 46.5 * Math.cos(a), 60 + 46.5 * Math.sin(a));
     const tongue = wobPts(2.6 + rand() * 1.8, .8, 7, rand, x, y);
     s += `<path d="${closed(tongue)}" fill="${edge[2]}"/>${broken(tongue, rand, .5, [1, 1.4])}`; }
   s += `<path d="${closed(top)}" fill="url(#${id}-top)"/>` + broken(top, rand, 0.78, [1.4, 2.2]);
   // lighter spots, most of them in the middle, some outlined as in pizza.png; a few small bright highlights
   const spot = { cheese: ['#fff7a3', '#ffffb8'], sauce: ['#ff8a55', '#ff9a66'], bianca: ['#fffdf2', '#ffffff'] }[p.base];
   for (let i = 0; i < 11; i++) {
-    const a = rand() * 6.3, r = Math.pow(rand(), 1.6) * 30, x = 60 + r * Math.cos(a), y = 60 + r * Math.sin(a);
+    const a = rand() * 6.3, r = Math.pow(rand(), 1.6) * 30, [x, y] = mp(60 + r * Math.cos(a), 60 + r * Math.sin(a));
     s += `<path d="${wob(3.5 + rand() * 6, 2, 7, rand, x, y)}" fill="${spot[i % 2]}"${p.base === 'cheese' && rand() < 0.45 ? ` ${st(1.1)}` : ''} opacity="${p.base === 'sauce' ? .55 : 1}"/>`;
   }
-  for (let i = 0; i < 5; i++) { const a = rand() * 6.3, r = Math.pow(rand(), 1.4) * 26; s += `<ellipse cx="${(60 + r * Math.cos(a)).toFixed(1)}" cy="${(60 + r * Math.sin(a)).toFixed(1)}" rx="${(1.2 + rand() * 1.6).toFixed(1)}" ry="${(.7 + rand() * .8).toFixed(1)}" fill="#ffffff" opacity=".75" transform="rotate(-35 ${(60 + r * Math.cos(a)).toFixed(1)} ${(60 + r * Math.sin(a)).toFixed(1)})"/>`; }
+  for (let i = 0; i < 5; i++) { const a = rand() * 6.3, r = Math.pow(rand(), 1.4) * 26, [hx, hy] = mp(60 + r * Math.cos(a), 60 + r * Math.sin(a)); s += `<ellipse cx="${hx.toFixed(1)}" cy="${hy.toFixed(1)}" rx="${(1.2 + rand() * 1.6).toFixed(1)}" ry="${(.7 + rand() * .8).toFixed(1)}" fill="#ffffff" opacity=".75" transform="rotate(-35 ${hx.toFixed(1)} ${hy.toFixed(1)})"/>`; }
   if (p.base === 'sauce') for (let i = 0; i < 4; i++) { const a = rand() * 6.3, r = 8 + rand() * 28; s += `<path d="${wob(3 + rand() * 4, 1.5, 7, rand, 60 + r * Math.cos(a), 60 + r * Math.sin(a))}" fill="${C.sauceDark}" opacity=".5"/>`; }
   // toppings, arranged as a pizzaiolo lays them (Edvard 2026-12-22: "less random, a little more arranged"): the big
   // ones on even rings round the centre, the kinds taking turns; a slight wobble keeps it hand-made. Small bits sit
@@ -227,6 +236,7 @@ export function pizzaSvg(p, { cls = '', title = '' } = {}) {
   const put = (kind, x, y, rot = LIT_ROUND.has(kind) ? 0 : LIT.has(kind) ? (rand() - .5) * 50 : rand() * 360) => {
     const small = SMALL.has(kind), k = small ? 1 : 0.9 + rand() * 0.2, r = (SIZE[kind] ?? 8) / 2 * k;
     placed.push({ x, y, d: SIZE[kind] ?? 8 });
+    [x, y] = mp(x, y);
     parts.push([small ? 1 : 0, g(x, y, rot, T[kind](rand), k)]);
     if (small) return;
     seats.push(`<path d="${wob(r + 1.4, 0.8, 7, rand, x + 0.9, y + 1.3)}" fill="${seatCol}" opacity=".45"/>`);
@@ -267,6 +277,7 @@ export function pizzaSvg(p, { cls = '', title = '' } = {}) {
       }
     }
   }
+  const mpP = pt => { const [x, y] = mp(pt.x, pt.y); return { x, y }; };
   function pool(pt, fill, L, W, extra = '') {
     const th = rand() * Math.PI, pts = [];
     for (let i = 0; i < 9; i++) { const a = i / 9 * 2 * Math.PI, wv = 1 + (rand() - .5) * .35, lx = L * Math.cos(a) * wv, ly = W * Math.sin(a) * wv + Math.sin(lx * .5) * 1.2;
@@ -281,7 +292,7 @@ export function pizzaSvg(p, { cls = '', title = '' } = {}) {
   if (p.base === 'cheese' && !p.noSwirl) {
     const off = rand() * 6.3;
     for (let j = 0; j < 4; j++) { const t = off + j * Math.PI / 2 + (rand() - .5) * .4, r = 31 + rand() * 6, x = 60 + r * Math.cos(t), y = 60 + r * Math.sin(t);
-      patches.push(pool({ x, y }, '#e8482a', 7 + rand() * 3, 3 + rand() * 1.2)); }   // under the toppings, so they may peek out around one
+      patches.push(pool(mpP({ x, y }), '#e8482a', 7 + rand() * 3, 3 + rand() * 1.2)); }   // under the toppings, so they may peek out around one
   }
   // small bits in the gaps: on rings between the big ones, skipping places that are taken
   for (const [kind, n] of small) {
@@ -298,14 +309,14 @@ export function pizzaSvg(p, { cls = '', title = '' } = {}) {
   // cheese with a dark line on their shaded (bottom-right) side, and loose curly lines as in pizza.png. They lie
   // under the toppings.
   const streams = [];
-  for (const pt of scatter(placed, { sauce: 5, cheese: 8, bianca: 5 }[p.base], 7, rand, 37)) streams.push(pool(pt, spot[0], 4.5 + rand() * 3.5, 1.8 + rand() * 1.2, p.base === 'sauce' ? ' opacity=".7"' : ''));
+  for (const pt of scatter(placed, { sauce: 5, cheese: 8, bianca: 5 }[p.base], 7, rand, 37)) streams.push(pool(mpP(pt), spot[0], 4.5 + rand() * 3.5, 1.8 + rand() * 1.2, p.base === 'sauce' ? ' opacity=".7"' : ''));
   for (const pt of scatter(placed, p.base === 'bianca' ? 3 : 4, 5.5, rand, 38)) {
     const a = rand() * 360, c = rand() < .5 ? 'M-4,1.6 C-3,-2.4 2,-2.8 3.4,-.4 C4.2,1 2.6,2.4 1.4,1.2' : 'M-4.4,1 C-2,-2 0,2.4 2.2,-.6 C3,-1.6 4.2,-1.2 4.4,0';
-    streams.push(g(pt.x, pt.y, a, `<path d="${c}" fill="none" stroke="${OUT}" stroke-width="1.25" stroke-linecap="round"/>`));
+    streams.push(g(...mp(pt.x, pt.y), a, `<path d="${c}" fill="none" stroke="${OUT}" stroke-width="1.25" stroke-linecap="round"/>`));
   }
   // seasoning as in pizza.png: dark dots and short strokes
   const extra = [];
-  for (const pt of scatter(placed, 18, 2.5, rand, 40)) extra.push(g(pt.x, pt.y, rand() * 360, rand() < 0.55 ? T.dot() : T.stroke()));
+  for (const pt of scatter(placed, 18, 2.5, rand, 40)) extra.push(g(...mp(pt.x, pt.y), rand() * 360, rand() < 0.55 ? T.dot() : T.stroke()));
   let drizzle = '';
   if (p.drizzle) {   // sauce from a squeeze bottle: four thin wavy lines across, at a slant, with room between them
     let d = '';
@@ -313,7 +324,7 @@ export function pizzaSvg(p, { cls = '', title = '' } = {}) {
       d += `M${x0.toFixed(1)},${y.toFixed(1)}`; for (let k = 1; k <= 4; k++) d += ` Q${(x0 + (k - .5) * w).toFixed(1)},${(y + (k % 2 ? -3 : 3)).toFixed(1)} ${(x0 + k * w).toFixed(1)},${y.toFixed(1)}`; }
     const t = `transform="rotate(-24 60 60)"`, col = p.drizzle === true ? '#fffdf2' : p.drizzle;
     drizzle = `<g clip-path="url(#top-${p.id})"><path d="${d}" ${t} fill="none" stroke="${OUT}" stroke-width="2.6" stroke-linecap="round"/><path d="${d}" ${t} fill="none" stroke="${col}" stroke-width="1.3" stroke-linecap="round"/></g>`; }
-  s += `<clipPath id="top-${p.id}"><circle cx="60" cy="60" r="44"/></clipPath>`;
+  s += `<clipPath id="top-${p.id}">${SQ ? `<path d="${closed(mpts(ring(44, 32)))}"/>` : '<circle cx="60" cy="60" r="44"/>'}</clipPath>`;
   s += patches.join('') + streams.join('') + seats.join('') + parts.filter(x => !x[0]).map(x => x[1]).join('') + melts.join('') + parts.filter(x => x[0]).map(x => x[1]).join('') + drizzle + extra.join('');
   return `<svg class="${cls}" viewBox="0 0 120 120" role="img" aria-label="${title || p.name}"><title>${title || p.name}</title>${s}</svg>`;
 }
@@ -408,7 +419,7 @@ const ITALIAN = [
   { id: 'pugliese', name: 'Pugliese', base: 'cheese', toppings: [['onion', 7], ['oliveBlack', 7], ['greenDot', 12]],
     ing: [['pomodoro', 'tomat'], ['mozzarella', 'mozzarella'], ['cipolla', 'lök'], ['olive nere', 'svarta oliver'], ['origano', 'oregano']],
     fact: 'Från Apulien, klacken på den italienska stöveln, där mycket av Italiens olivolja kommer ifrån.' },
-  { id: 'bianca', name: 'Bianca', base: 'bianca', toppings: [['rosemary', 8], ['salt', 16]],
+  { id: 'bianca', name: 'Bianca', shape: 'square', base: 'bianca', toppings: [['rosemary', 8], ['salt', 16]],
     ing: [["olio d'oliva", 'olivolja'], ['sale grosso', 'grovt salt'], ['rosmarino', 'rosmarin']],
     fact: 'Romarnas pizza bianca har varken tomat eller ost: bara olja, salt och rosmarin. Den äts gärna till frukost.' },
   { id: 'nduja', name: "'Nduja", base: 'cheese', toppings: [['nduja', 9], ['onion', 5]],
@@ -421,7 +432,7 @@ const ITALIAN = [
   { id: 'siciliana', name: 'Siciliana', base: 'cheese', toppings: [['anchovy', 6], ['oliveBlack', 7], ['caper', 12], ['greenDot', 10]],
     ing: [['pomodoro', 'tomat'], ['mozzarella', 'mozzarella'], ['acciughe', 'ansjovis'], ['capperi', 'kapris'], ['olive nere', 'svarta oliver'], ['origano', 'oregano']],
     fact: 'UTKAST: Siciliens kapris växer vilt i stenmurarna på öarna Pantelleria och Salina.' },
-  { id: 'messinese', name: 'Messinese', base: 'bianca', toppings: [['scarola', 6], ['tuma', 6], ['pomodorino', 5], ['anchovy', 4], ['dot', 10]],
+  { id: 'messinese', name: 'Messinese', shape: 'square', base: 'bianca', toppings: [['scarola', 6], ['tuma', 6], ['pomodorino', 5], ['anchovy', 4], ['dot', 10]],
     ing: [['tuma', 'färsk osaltad ost'], ['scarola', 'endiviasallat'], ['pomodorini', 'körsbärstomater'], ['acciughe', 'ansjovis'], ['pepe nero', 'svartpeppar']],
     fact: 'UTKAST: från Messina på Sicilien, ofta bakad i långpanna som en focaccia. Sallad på pizza låter konstigt, men här bakas den med.' },
   { id: 'montanara', name: 'Montanara', base: 'sauce', fried: true, toppings: [['provola', 4], ['basil', 5], ['parmigiano', 8]],
