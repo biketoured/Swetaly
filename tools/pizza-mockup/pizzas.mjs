@@ -25,10 +25,34 @@ function closed(pts) {
   return d + 'Z';
 }
 /** a wobbly circle: radius R, wobble amp, n points */
-function wob(R, amp, n, rand, cx = 60, cy = 60) {
+function wobPts(R, amp, n, rand, cx = 60, cy = 60) {
   const ph = rand() * 6.3, pts = [];
   for (let i = 0; i < n; i++) { const a = i / n * 2 * Math.PI, r = R + amp * (0.6 * Math.sin(a * 3 + ph) + (rand() - 0.5)); pts.push([cx + r * Math.cos(a), cy + r * Math.sin(a)]); }
-  return closed(pts);
+  return pts;
+}
+function wob(R, amp, n, rand, cx = 60, cy = 60) { return closed(wobPts(R, amp, n, rand, cx, cy)); }
+/** the same smooth curve as closed(pts), as a dense polyline (k points per segment) */
+function dense(pts, k = 6) {
+  const n = pts.length, out = [];
+  for (let i = 0; i < n; i++) {
+    const p0 = pts[(i - 1 + n) % n], p1 = pts[i], p2 = pts[(i + 1) % n], p3 = pts[(i + 2) % n];
+    const c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6], c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
+    for (let j = 0; j < k; j++) { const t = j / k, u = 1 - t;
+      out.push([0, 1].map(d => u * u * u * p1[d] + 3 * u * u * t * c1[d] + 3 * u * t * t * c2[d] + t * t * t * p2[d])); }
+  }
+  return out;
+}
+/** a hand-drawn, broken outline along a closed curve: strokes of varying length and width with gaps (pizza.png's
+ *  inner lines come and go); cover is the share of the curve drawn */
+function broken(pts, rand, cover = 0.6, w = [1.3, 2.1], col = OUT) {
+  const D = dense(pts, 8), n = D.length; let i = Math.floor(rand() * n), done = 0, s = '';
+  while (done < n) {
+    const run = 14 + Math.floor(rand() * 30), gap = Math.max(2, Math.round(run * (1 - cover) / cover * (0.5 + rand())));
+    const seg = Array.from({ length: Math.min(run, n - done) + 1 }, (_, j) => D[(i + j) % n]);
+    s += `<path d="M${seg.map(f).join('L')}" fill="none" stroke="${col}" stroke-width="${(w[0] + rand() * (w[1] - w[0])).toFixed(1)}" stroke-linecap="round" stroke-linejoin="round"/>`;
+    i = (i + run + gap) % n; done += run + gap;
+  }
+  return s;
 }
 const g = (x, y, a, body, k = 1) => `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${a.toFixed(0)})${k !== 1 ? ` scale(${k.toFixed(2)})` : ''}">${body}</g>`;
 const st = (w = 1.8) => `stroke="${OUT}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"`;
@@ -42,7 +66,14 @@ const T = {
   oliveGreen: r => `<circle r="4.2" fill="${C.green}" ${st(2)}/><circle r="1.5" fill="${OUT}"/>`,
   basil: r => `<path d="M0,-6.5 C5,-3.5 4.6,3 0,6.5 C-4.6,3 -5,-3.5 0,-6.5Z" fill="${C.leaf}" ${st(1.7)}/><path d="M0,-4.5 L0,4.5" stroke="${OUT}" stroke-width="1" stroke-linecap="round"/>`,
   mushroom: r => `<path d="M-6.5,0.5 C-6.5,-6.5 6.5,-6.5 6.5,0.5 Z M-2.2,0.5 L-2.6,5.5 L2.6,5.5 L2.2,0.5" fill="#f3e2c2" ${st(1.7)}/><path d="M-4,-1.4 L4,-1.4" stroke="#c9a77a" stroke-width="1.2" stroke-linecap="round"/>`,
-  ham: r => `<path d="${blobPath(6.2, r)}" fill="#ff9aa8" ${st(1.8)}/><path d="M-3,-2 Q0,-3.5 2.5,-2" fill="none" stroke="#ffc9d1" stroke-width="1.4" stroke-linecap="round"/>`,
+  // ham (Edvard 2026-12-22: redesign): a cut slice, roughly square, a pale band of fat along its top edge, one corner curled
+  ham: r => { const j = () => (r() - .5) * 2.2, a = [-6 + j(), -5 + j()], b = [6 + j(), -5.4 + j()], c = [5.8 + j(), 5.2 + j()], d = [-5.8 + j(), 5.4 + j()];
+    const m = (p, q, ox, oy) => f([(p[0] + q[0]) / 2 + ox, (p[1] + q[1]) / 2 + oy]);
+    const body = `M${f(a)} Q${m(a, b, 0, -1.2)} ${f(b)} Q${m(b, c, 1, 0)} ${f(c)} Q${m(c, d, 0, 1.2)} ${f(d)} Q${m(d, a, -1, 0)} ${f(a)}Z`;
+    const fat = `M${f(a)} Q${m(a, b, 0, -1.2)} ${f(b)} L${f([b[0] - .3, b[1] + 2.4])} Q${m(a, b, 0, 1.2)} ${f([a[0] + .3, a[1] + 2.4])}Z`;
+    return `<path d="${body}" fill="#f58aa0"/><path d="${fat}" fill="#ffe2e8"/><path d="M${f([a[0] + .3, a[1] + 2.4])} Q${m(a, b, 0, 1.2)} ${f([b[0] - .3, b[1] + 2.4])}" fill="none" stroke="#d9607a" stroke-width=".9"/>`
+      + `<path d="M-3.2,.6 Q-.6,-.6 2,1" fill="none" stroke="#ffbccb" stroke-width="1.4" stroke-linecap="round"/><path d="M-2.6,3.2 Q0,2.4 1.6,3.4" fill="none" stroke="#e66f89" stroke-width="1" stroke-linecap="round"/>`
+      + `<path d="${body}" fill="none" ${st(1.8)}/>`; },
   crudo: r => `<path d="M-8,-2 C-5,-5 -2,1 1,-2 C4,-5 6,0 8,-2 L8,2 C6,4 4,-1 1,2 C-2,5 -5,-1 -8,2 Z" fill="#f06d7d" ${st(1.6)}/><path d="M-7,1.2 C-5,-.8 -2,3 1,.6 C3.6,-1.4 5.6,2 7.4,.8" fill="none" stroke="#ffd6dc" stroke-width="1.1" stroke-linecap="round"/>`,
   artichoke: r => `<path d="M0,6.5 L-5.5,-3 Q0,-7.5 5.5,-3 Z" fill="#a6d46a" ${st(1.7)}/><path d="M0,5 L-2.6,-3.4 M0,5 L2.6,-3.4" stroke="${OUT}" stroke-width="1" stroke-linecap="round"/>`,
   anchovy: r => `<path d="M-8,0 Q0,-3.6 8,0 Q0,1.8 -8,0Z" fill="#9aa0b4" ${st(1.5)}/><path d="M-5,-.5 Q0,-2 5,-.5" fill="none" stroke="#d4d8e6" stroke-width=".9"/>`,
@@ -92,7 +123,28 @@ const T = {
   jalapeno: r => `<circle r="4.4" fill="#3f9a3c" ${st(1.6)}/><circle r="2.9" fill="#bfe08a"/><circle cx="-.9" cy="-.6" r=".6" fill="#fffbe0"/><circle cx=".9" cy=".6" r=".6" fill="#fffbe0"/>`,
   fillet: r => `<ellipse rx="6.6" ry="5" fill="#d9a47c" ${st(1.8)}/><ellipse rx="4.2" ry="3" fill="#f0c9a6"/>`,
   salt: r => `<rect x="-1" y="-1" width="2" height="2" fill="#ffffff" stroke="${OUT}" stroke-width=".6"/>`,
-  kebab: r => `<path d="M-7,-1.6 C-3,-4 3,-3.6 7,-1 L6.4,2.2 C2.6,.4 -2.6,.6 -6.6,2.4 Z" fill="#a4643a" ${st(1.6)}/><path d="M-4.6,-.6 C-1.6,-2 1.6,-1.8 4.6,-.4" fill="none" stroke="#d9955f" stroke-width="1.1" stroke-linecap="round"/>`,
+  // kebab (Edvard 2026-12-22: redesign): a thin shaving off the spit, curled, browned, charred along its lower edge
+  kebab: r => { const k = 0.85 + r() * 0.3, x = v => (v * k).toFixed(1);
+    return `<path d="M${x(-6)},-.4 C${x(-3)},-3.8 ${x(3)},-4 ${x(6)},-1.4 C${x(6.8)},-.4 ${x(6.2)},1 ${x(5)},.9 C${x(2.4)},-.9 ${x(-2.4)},-.5 ${x(-5)},2 C${x(-6.2)},2.6 ${x(-6.8)},.6 ${x(-6)},-.4Z" fill="#bf7a40" ${st(1.5)}/>`
+      + `<path d="M${x(5)},.9 C${x(2.4)},-.9 ${x(-2.4)},-.5 ${x(-5)},2" fill="none" stroke="#7a3a16" stroke-width="1.2" stroke-linecap="round"/>`
+      + `<path d="M${x(-4)},-1 C${x(-1.6)},-2.8 ${x(1.6)},-3 ${x(4)},-1.8" fill="none" stroke="#e8aa70" stroke-width="1.1" stroke-linecap="round"/>`
+      + `<circle cx="${x(-1)}" cy="-1.3" r=".5" fill="#5c2a10"/><circle cx="${x(2.2)}" cy="-1.6" r=".5" fill="#5c2a10"/>`; },
+  // new for the regional pizzas (2026-12-22)
+  scarola: r => { const pts = []; for (let i = 0; i < 18; i++) { const a = i / 18 * 2 * Math.PI, rr = (i % 2 ? 0.8 : 1) * (0.92 + r() * 0.16); pts.push([8 * rr * Math.cos(a), 4.6 * rr * Math.sin(a)]); }
+    return `<path d="${closed(pts)}" fill="#a8dc6a" ${st(1.4)}/><path d="M-6.4,.3 Q0,-.8 6.6,0" fill="none" stroke="#eef9cf" stroke-width="1.6" stroke-linecap="round"/><path d="M-2,0 L-3.4,-2.6 M2,-.2 L3.4,-2.8 M0,0 L1,2.6" fill="none" stroke="#6faa40" stroke-width=".9" stroke-linecap="round"/>`; },
+  tuma: r => `<rect x="-3.4" y="-3.4" width="6.8" height="6.8" rx="1.5" fill="#fffaee" ${st(1.6)}/><path d="M-2,-1.8 L1.4,-1.8" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round"/>`,
+  // zucchini flower, opened flat on the pizza: a fan of five rounded petals from a green calyx
+  fiore: r => { const pts = [[-6, -1.6]]; for (let i = 0; i <= 10; i++) { const t = -1 + i / 5, rr = i % 2 ? 7.4 : 10.6; pts.push([-6 + rr * Math.cos(t * .95), rr * Math.sin(t * .95)]); } pts.push([-6, 1.6]);
+    const veins = [-.8, -.4, 0, .4, .8].map(t => `M-5,0 L${f([-6 + 9.4 * Math.cos(t * .95), 9.4 * Math.sin(t * .95)])}`).join(' ');
+    return `<g transform="scale(1.3)"><path d="${closed(pts)}" fill="#ffbe1f" ${st(1.5)}/><path d="${veins}" fill="none" stroke="#ec8a0a" stroke-width="1" stroke-linecap="round"/><path d="M-3,-3.4 Q.6,-5.6 3,-6" fill="none" stroke="#ffe48f" stroke-width="1.2" stroke-linecap="round"/>`
+      + `<path d="M-7.6,-2 L-4.4,0 L-7.6,2Z" fill="#5aa84a" ${st(1)}/><path d="M-7.6,0 L-10,-.3" stroke="#3f8a3a" stroke-width="2" stroke-linecap="round"/></g>`; },
+  burrata: r => `<g transform="scale(1.3)"><path d="M3,2 C8,0 13,5 10,10 C7,13.6 0,12.4 -1,8.4Z" fill="#fbf4e4" ${st(1.5)}/><path d="${blobPath(12, r)}" fill="#fffefa" ${st(2)}/>`
+    + `<path d="M1.4,1 C6,-.4 9,4 7,7.6 C4.8,10.6 -1.4,9.6 -1.6,5.4 C-1.6,3 -.6,1.4 1.4,1Z" fill="#f7eedb" ${st(1.4)}/><path d="M.6,4 Q2.6,3 4.6,4.6 M.8,6.6 Q3,5.8 5.4,7" fill="none" stroke="#ddcca8" stroke-width=".9" stroke-linecap="round"/>`
+    + `<path d="M-8,-3 A8.6 8.6 0 0 1 -2.4,-8.8" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/><path d="M-2.4,-11.6 Q-1,-15 0,-12.6 Q1,-15 2.4,-11.6" fill="#fffefa" ${st(1.4)}/></g>`,
+  radicchio: r => `<path d="M-9,0 C-6,-4.4 4,-5 9,-1.2 C9.6,-.4 9.6,.6 9,1.2 C4,4.6 -6,4.2 -9,0Z" fill="#a81d4a" ${st(1.6)}/><path d="M-8,0 C-3,-.8 3,-.8 8.4,0" fill="none" stroke="#fff2f5" stroke-width="2.2" stroke-linecap="round"/><path d="M-3,-.4 L-1.4,-3 M2,-.6 L3.6,-3 M0,0 L1.4,2.6" fill="none" stroke="#ffd6e0" stroke-width=".9" stroke-linecap="round"/>`,
+  corn: r => `<path d="M-1.6,-1.3 Q0,-2.2 1.6,-1.3 L1.3,1.5 Q0,2.2 -1.3,1.5Z" fill="#ffd93a" ${st(1)}/>`,
+  pesto: r => `<path d="${blobPath(5.6, r)}" fill="#5aa83c" ${st(1.5)}/><circle cx="-1.6" cy="-1" r=".8" fill="#2f6e2a"/><circle cx="2" cy="1" r=".8" fill="#2f6e2a"/><circle cx="-.4" cy="2.4" r=".6" fill="#2f6e2a"/><path d="M-3,-2.6 Q-1.2,-3.8 1,-3.4" fill="none" stroke="#a6dc78" stroke-width="1.1" stroke-linecap="round"/>`,
+  pinolo: r => `<ellipse rx="1.7" ry="1" fill="#fff0c8" ${st(.9)}/>`,
   feferoni: r => `<path d="M-5,0 C-4,-3 4,-3 5,0 C4,3 -4,3 -5,0Z" fill="#c9e04a" ${st(1.6)}/><circle cx="-1.6" cy="0" r=".8" fill="${OUT}"/><circle cx="1.6" cy="0" r=".8" fill="${OUT}"/>`,
   onionRing: r => `<circle r="5.4" fill="none" stroke="${OUT}" stroke-width="3.8"/><circle r="5.4" fill="none" stroke="#e6c3f0" stroke-width="1.8"/>`,
   sauceSwirl: r => `<path d="M-5,2 C-6,-3 -1,-6 3,-3.5 C5.5,-2 4,1.5 1.5,1 C-.5,.6 0,-1.6 1.6,-1.4" fill="none" stroke="${OUT}" stroke-width="4.4" stroke-linecap="round"/><path d="M-5,2 C-6,-3 -1,-6 3,-3.5 C5.5,-2 4,1.5 1.5,1 C-.5,.6 0,-1.6 1.6,-1.4" fill="none" stroke="${C.sauce}" stroke-width="2.4" stroke-linecap="round"/>`,
@@ -113,16 +165,16 @@ function scatter(placed, n, minD, rand, R = 35, sector = null) {
   return out;
 }
 
-const SIZE = { nduja: 9, mince: 6, jalapeno: 9, fillet: 13, salt: 2.5, banana: 10, peanut: 5, curry: 2.4, kebab: 13, feferoni: 10, onionRing: 11, salame: 13, salamePiccante: 12, chili: 3, oliveBlack: 8, oliveGreen: 8, basil: 11, mushroom: 12, ham: 12, crudo: 13, artichoke: 11,
+const SIZE = { nduja: 9, mince: 6, jalapeno: 9, fillet: 13, salt: 2.5, banana: 10, peanut: 5, curry: 2.4, kebab: 12, feferoni: 10, scarola: 16, tuma: 8, fiore: 24, burrata: 34, radicchio: 18, corn: 3.6, pesto: 11, pinolo: 3.4, onionRing: 11, salame: 13, salamePiccante: 12, chili: 3, oliveBlack: 8, oliveGreen: 8, basil: 11, mushroom: 12, ham: 12, crudo: 13, artichoke: 11,
   anchovy: 10, caper: 4, garlic: 5, dot: 2.5, greenDot: 2.5, stroke: 4, mozzarella: 13, bufala: 16, gorgonzola: 12, fontina: 12, provola: 12, parmigiano: 7, ricotta: 7,
   pear: 11, walnut: 7, tuna: 9, onion: 11, mussel: 11, clam: 11, shrimp: 12, potato: 12, rosemary: 9, rucola: 11, bresaola: 13, mortadella: 16, pistachio: 3,
   stracciatella: 11, eggplant: 13, guanciale: 7, egg: 20, wurstel: 10, fries: 8, pineapple: 10, zucchini: 10, pepperRed: 10, pepperYellow: 10, sausage: 7,
   friarielli: 12, pomodorino: 9, sauceSwirl: 11 };
 // toppings drawn with a highlight at their top left: round ones are never turned, the others only a little
-const LIT_ROUND = new Set(['salame', 'salamePiccante', 'bresaola', 'potato', 'pomodorino', 'wurstel', 'zucchini', 'eggplant', 'oliveBlack', 'oliveGreen', 'jalapeno', 'banana', 'egg', 'mortadella', 'nduja']);
-const LIT = new Set(['ham', 'mozzarella', 'bufala', 'provola', 'tuna', 'sausage', 'kebab', 'fillet']);
-const POST = new Set(['rucola', 'crudo', 'bresaola', 'mortadella', 'stracciatella', 'basil', 'egg']);
-const SMALL = new Set(['salt', 'curry', 'peanut', 'chili', 'dot', 'greenDot', 'stroke', 'caper', 'pistachio', 'garlic']);
+const LIT_ROUND = new Set(['salame', 'salamePiccante', 'bresaola', 'potato', 'pomodorino', 'wurstel', 'zucchini', 'eggplant', 'oliveBlack', 'oliveGreen', 'jalapeno', 'banana', 'egg', 'mortadella', 'nduja', 'burrata']);
+const LIT = new Set(['ham', 'mozzarella', 'bufala', 'provola', 'tuna', 'sausage', 'fillet', 'tuma']);
+const POST = new Set(['rucola', 'crudo', 'bresaola', 'mortadella', 'stracciatella', 'basil', 'egg', 'burrata']);
+const SMALL = new Set(['salt', 'curry', 'peanut', 'chili', 'dot', 'greenDot', 'stroke', 'caper', 'pistachio', 'garlic', 'corn', 'pinolo']);
 
 /** The SVG of one pizza (viewBox 0 0 120 120). */
 export function pizzaSvg(p, { cls = '', title = '' } = {}) {
@@ -135,18 +187,28 @@ export function pizzaSvg(p, { cls = '', title = '' } = {}) {
   // gather in the middle. Gradient ids are per pizza; copies of one pizza share identical definitions.
   const id = 'pz-' + p.id;
   const edge = { cheese: ['#ffd84a', '#ffc20e', '#f4a520', '#e5801f'], sauce: ['#fa7a40', '#f4602a', '#e04c20', '#c43a16'], bianca: ['#fffbea', '#fff1c2', '#f3dca2', '#e3bf7c'] }[p.base];
-  s += `<defs><linearGradient id="${id}-crust" x1="0.15" y1="0.1" x2="0.85" y2="0.9"><stop offset="0" stop-color="#ffcf72"/><stop offset=".45" stop-color="#ffa53a"/><stop offset="1" stop-color="#f2801a"/></linearGradient>
+  const cr = p.fried ? ['#ffdc8c', '#f2a23a', '#d26e16'] : ['#ffcf72', '#ffa53a', '#f2801a'];   // montanara: fried, deeper gold
+  s += `<defs><linearGradient id="${id}-crust" x1="0.15" y1="0.1" x2="0.85" y2="0.9"><stop offset="0" stop-color="${cr[0]}"/><stop offset=".45" stop-color="${cr[1]}"/><stop offset="1" stop-color="${cr[2]}"/></linearGradient>
     <linearGradient id="${id}-rim" x1="0.15" y1="0.1" x2="0.85" y2="0.9"><stop offset="0" stop-color="#f3d6a0"/><stop offset="1" stop-color="#d9b47c"/></linearGradient>
     <radialGradient id="${id}-top" cx=".46" cy=".44" r=".56"><stop offset="0" stop-color="${edge[0]}"/><stop offset=".55" stop-color="${edge[1]}"/><stop offset=".86" stop-color="${edge[2]}"/><stop offset="1" stop-color="${edge[3]}"/></radialGradient></defs>`;
   // crust: the gradient ring, a pale highlight along the lit top-left, a faint shade along the bottom right, texture strokes
-  s += `<circle cx="60" cy="60" r="57" fill="url(#${id}-crust)" ${st(2.6)}/>`;
+  s += `<circle cx="60" cy="60" r="57" fill="url(#${id}-crust)" ${st(2.2)}/>`;
   s += `<path d="M12,44 A51 51 0 0 1 76,9" fill="none" stroke="#fff0b8" stroke-width="2.6" stroke-linecap="round" opacity=".9"/>`;
   s += `<path d="M82,10 A51 51 0 0 1 104,30" fill="none" stroke="#fff0b8" stroke-width="1.8" stroke-linecap="round" opacity=".7"/>`;
   s += `<path d="M110,72 A52 52 0 0 1 64,112" fill="none" stroke="#c85f10" stroke-width="2.2" stroke-linecap="round" opacity=".45"/>`;
-  for (let i = 0; i < 10; i++) { const a = rand() * 2 * Math.PI, r = 52.5 + rand() * 1.5; s += g(60 + r * Math.cos(a), 60 + r * Math.sin(a), a * 180 / Math.PI + 90, `<path d="M-2.4,0 L2.4,0" stroke="${OUT}" stroke-width="1.4" stroke-linecap="round"/>`); }
-  // the crust's inner lip (muted tan), then the top with its darker edge
-  s += `<path d="${wob(49.5, 1.2, 22, rand)}" fill="url(#${id}-rim)" ${st(2)}/>`;
-  s += `<path d="${wob(44.5, 3.4, 13, rand)}" fill="url(#${id}-top)" ${st(2.2)}/>`;
+  for (let i = 0; i < 6; i++) { const a = rand() * 2 * Math.PI, r = 52.5 + rand() * 1.5; s += g(60 + r * Math.cos(a), 60 + r * Math.sin(a), a * 180 / Math.PI + 90, `<path d="M-2.4,0 L2.4,0" stroke="${OUT}" stroke-width="1.4" stroke-linecap="round"/>`); }
+  if (p.fried) for (let i = 0; i < 9; i++) { const a = rand() * 6.3, r = 51 + rand() * 3;   // bubbles from the fryer
+    s += `<circle cx="${(60 + r * Math.cos(a)).toFixed(1)}" cy="${(60 + r * Math.sin(a)).toFixed(1)}" r="${(1.2 + rand()).toFixed(1)}" fill="#ffe7a8" stroke="${OUT}" stroke-width=".9"/>`; }
+  // The crust's inner lip, then the top. Edvard 2026-12-22: "make the border between crust and inner crust less strict,
+  // like pizza.png": no closed outlines here; broken hand-drawn strokes instead, a band of sauce that shows between the
+  // top and the lip in places, and the top running over the lip here and there.
+  const lip = wobPts(49.5, 1.4, 22, rand), band = wobPts(46.6, 2.6, 15, rand), top = wobPts(44.5, 3.4, 13, rand);
+  s += `<path d="${closed(lip)}" fill="url(#${id}-rim)"/>` + broken(lip, rand, 0.72, [1.2, 2]);
+  s += `<path d="${closed(band)}" fill="${{ cheese: '#ef6a2a', sauce: '#c43a16', bianca: '#e0b672' }[p.base]}"/>` + broken(band, rand, 0.25, [1, 1.5]);
+  for (let i = 0; i < 5; i++) { const a = (i + rand() * .6) / 5 * 2 * Math.PI, x = 60 + 46.5 * Math.cos(a), y = 60 + 46.5 * Math.sin(a);
+    const tongue = wobPts(2.6 + rand() * 1.8, .8, 7, rand, x, y);
+    s += `<path d="${closed(tongue)}" fill="${edge[2]}"/>${broken(tongue, rand, .5, [1, 1.4])}`; }
+  s += `<path d="${closed(top)}" fill="url(#${id}-top)"/>` + broken(top, rand, 0.78, [1.4, 2.2]);
   // lighter spots, most of them in the middle, some outlined as in pizza.png; a few small bright highlights
   const spot = { cheese: ['#fff7a3', '#ffffb8'], sauce: ['#ff8a55', '#ff9a66'], bianca: ['#fffdf2', '#ffffff'] }[p.base];
   for (let i = 0; i < 11; i++) {
@@ -222,14 +284,34 @@ export function pizzaSvg(p, { cls = '', title = '' } = {}) {
       if (placed.every(q => Math.hypot(q.x - x, q.y - y) >= ((q.d ?? 8) + (SIZE[kind] ?? 3)) / 2 + 0.5)) { put(kind, x, y); got++; }
     }
   }
+  // melt streams (Edvard 2026-12-22: "add more outlined melt streams"): in the free places, long pale pools of melted
+  // cheese with a dark line on their shaded (bottom-right) side, and loose curly lines as in pizza.png. They lie
+  // under the toppings.
+  const streams = [];
+  for (const pt of scatter(placed, { sauce: 5, cheese: 8, bianca: 5 }[p.base], 7, rand, 37)) {
+    const th = rand() * Math.PI, L = 4.5 + rand() * 3.5, W = 1.8 + rand() * 1.2, pts = [];
+    for (let i = 0; i < 9; i++) { const a = i / 9 * 2 * Math.PI, wv = 1 + (rand() - .5) * .35, lx = L * Math.cos(a) * wv, ly = W * Math.sin(a) * wv + Math.sin(lx * .5) * 1.2;
+      pts.push([pt.x + lx * Math.cos(th) - ly * Math.sin(th), pt.y + lx * Math.sin(th) + ly * Math.cos(th)]); }
+    const D = dense(pts, 6), lit = D.map(q => (q[0] - pt.x) + (q[1] - pt.y) > 0.4), k0 = lit.findIndex((v, j) => v && !lit[(j - 1 + D.length) % D.length]);
+    let line = []; if (k0 >= 0) for (let j = 0; j < D.length && lit[(k0 + j) % D.length]; j++) line.push(D[(k0 + j) % D.length]);
+    streams.push(`<path d="${closed(pts)}" fill="${spot[0]}"${p.base === 'sauce' ? ' opacity=".7"' : ''}/>` + (line.length > 2 ? `<path d="M${line.map(f).join('L')}" fill="none" stroke="${OUT}" stroke-width="${(1.1 + rand() * .5).toFixed(1)}" stroke-linecap="round"/>` : ''));
+  }
+  for (const pt of scatter(placed, p.base === 'bianca' ? 3 : 4, 5.5, rand, 38)) {
+    const a = rand() * 360, c = rand() < .5 ? 'M-4,1.6 C-3,-2.4 2,-2.8 3.4,-.4 C4.2,1 2.6,2.4 1.4,1.2' : 'M-4.4,1 C-2,-2 0,2.4 2.2,-.6 C3,-1.6 4.2,-1.2 4.4,0';
+    streams.push(g(pt.x, pt.y, a, `<path d="${c}" fill="none" stroke="${OUT}" stroke-width="1.25" stroke-linecap="round"/>`));
+  }
   // seasoning as in pizza.png: dark dots and short strokes
   const extra = [];
   for (const pt of scatter(placed, 18, 2.5, rand, 40)) extra.push(g(pt.x, pt.y, rand() * 360, rand() < 0.55 ? T.dot() : T.stroke()));
   let drizzle = '';
-  if (p.drizzle) { let d = 'M24,40'; for (let i = 0; i < 4; i++) { const y = 38 + i * 13 + (rand() - .5) * 3; d += ` Q${i % 2 ? 30 : 90},${y - 6} ${i % 2 ? 26 : 94},${y + 4}`; }
-    drizzle = `<path d="${d}" fill="none" stroke="${OUT}" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" clip-path="url(#top-${p.id})"/><path d="${d}" fill="none" stroke="${p.drizzle === true ? '#fffdf2' : p.drizzle}" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" clip-path="url(#top-${p.id})"/>`; }
+  if (p.drizzle) {   // sauce from a squeeze bottle: four thin wavy lines across, at a slant, with room between them
+    let d = '';
+    for (let i = 0; i < 4; i++) { const y = 33 + i * 18 + (rand() - .5) * 3, x0 = 26 + rand() * 6, x1 = 94 - rand() * 6, w = (x1 - x0) / 4;
+      d += `M${x0.toFixed(1)},${y.toFixed(1)}`; for (let k = 1; k <= 4; k++) d += ` Q${(x0 + (k - .5) * w).toFixed(1)},${(y + (k % 2 ? -3 : 3)).toFixed(1)} ${(x0 + k * w).toFixed(1)},${y.toFixed(1)}`; }
+    const t = `transform="rotate(-24 60 60)"`, col = p.drizzle === true ? '#fffdf2' : p.drizzle;
+    drizzle = `<g clip-path="url(#top-${p.id})"><path d="${d}" ${t} fill="none" stroke="${OUT}" stroke-width="2.6" stroke-linecap="round"/><path d="${d}" ${t} fill="none" stroke="${col}" stroke-width="1.3" stroke-linecap="round"/></g>`; }
   s += `<clipPath id="top-${p.id}"><circle cx="60" cy="60" r="44"/></clipPath>`;
-  s += seats.join('') + parts.filter(x => !x[0]).map(x => x[1]).join('') + melts.join('') + parts.filter(x => x[0]).map(x => x[1]).join('') + drizzle + extra.join('');
+  s += streams.join('') + seats.join('') + parts.filter(x => !x[0]).map(x => x[1]).join('') + melts.join('') + parts.filter(x => x[0]).map(x => x[1]).join('') + drizzle + extra.join('');
   return `<svg class="${cls}" viewBox="0 0 120 120" role="img" aria-label="${title || p.name}"><title>${title || p.name}</title>${s}</svg>`;
 }
 
@@ -332,6 +414,37 @@ const ITALIAN = [
   { id: 'hawaiana', name: 'Hawaiana', base: 'cheese', toppings: [['ham', 5], ['pineapple', 7]],
     ing: [['pomodoro', 'tomat'], ['mozzarella', 'mozzarella'], ['prosciutto cotto', 'kokt skinka'], ['ananas', 'ananas']],
     fact: 'Uppfunnen i Kanada 1962 av Sam Panopoulos, en grekisk invandrare. Många italienare ryser åt ananas på pizza.' },
+  // ---- more, regional ones welcome (Edvard 2026-12-22) ----
+  { id: 'siciliana', name: 'Siciliana', base: 'cheese', toppings: [['anchovy', 6], ['oliveBlack', 7], ['caper', 12], ['greenDot', 10]],
+    ing: [['pomodoro', 'tomat'], ['mozzarella', 'mozzarella'], ['acciughe', 'ansjovis'], ['capperi', 'kapris'], ['olive nere', 'svarta oliver'], ['origano', 'oregano']],
+    fact: 'UTKAST: Siciliens kapris växer vilt i stenmurarna på öarna Pantelleria och Salina.' },
+  { id: 'messinese', name: 'Messinese', base: 'bianca', toppings: [['scarola', 6], ['tuma', 6], ['pomodorino', 5], ['anchovy', 4], ['dot', 10]],
+    ing: [['tuma', 'färsk osaltad ost'], ['scarola', 'endiviasallat'], ['pomodorini', 'körsbärstomater'], ['acciughe', 'ansjovis'], ['pepe nero', 'svartpeppar']],
+    fact: 'UTKAST: från Messina på Sicilien, ofta bakad i långpanna som en focaccia. Sallad på pizza låter konstigt, men här bakas den med.' },
+  { id: 'montanara', name: 'Montanara', base: 'sauce', fried: true, toppings: [['provola', 4], ['basil', 5], ['parmigiano', 8]],
+    ing: [['pomodoro', 'tomat'], ['provola affumicata', 'rökt mozzarella'], ['parmigiano', 'parmesan'], ['basilico', 'basilika']],
+    fact: 'UTKAST: montanaran friteras först och gräddas sedan kort i ugnen. Namnet syftar på bergen runt Neapel.' },
+  { id: 'mastunicola', name: 'Mastunicola', base: 'bianca', toppings: [['basil', 7], ['parmigiano', 10], ['dot', 16]],
+    ing: [['strutto', 'ister'], ['pecorino', 'fårost'], ['basilico', 'basilika'], ['pepe nero', 'svartpeppar']],
+    fact: 'UTKAST: kanske Neapels äldsta pizza, från tiden innan tomaten kom till Italien. "Mastu" betyder mästare på napolitanska.' },
+  { id: 'bismarck', name: 'Bismarck', base: 'cheese', center: 'egg', toppings: [['egg', 1], ['ham', 7], ['dot', 8]],
+    ing: [['pomodoro', 'tomat'], ['mozzarella', 'mozzarella'], ['prosciutto cotto', 'kokt skinka'], ['uovo', 'ägg']],
+    fact: 'UTKAST: uppkallad efter den tyske rikskanslern Otto von Bismarck, som sägs ha velat ha ägg på all mat.' },
+  { id: 'burrata', name: 'Burrata', base: 'sauce', center: 'burrata', toppings: [['burrata', 1], ['pomodorino', 7], ['basil', 5]],
+    ing: [['pomodoro', 'tomat'], ['burrata', 'gräddfylld mozzarella'], ['pomodorini', 'körsbärstomater'], ['basilico', 'basilika']],
+    fact: 'UTKAST: burratan kommer från Andria i Apulien: ett skal av mozzarella fyllt med grädde och ostremsor. Den läggs på efter ugnen.' },
+  { id: 'pesto', name: 'Pesto', base: 'bianca', toppings: [['pesto', 7], ['pomodorino', 6], ['pinolo', 12]],
+    ing: [['mozzarella', 'mozzarella'], ['pesto alla genovese', 'basilikapesto'], ['pomodorini', 'körsbärstomater'], ['pinoli', 'pinjenötter']],
+    fact: 'Pesto kommer från Genua i Ligurien och stöts i mortel: basilika, pinjenötter, vitlök, olja och hårdost. Pestare betyder stöta.' },
+  { id: 'fiori-di-zucca', name: 'Fiori di zucca e alici', base: 'bianca', toppings: [['mozzarella', 5], ['fiore', 5], ['anchovy', 5]],
+    ing: [['mozzarella', 'mozzarella'], ['fiori di zucca', 'zucchiniblommor'], ['alici', 'ansjovis']],
+    fact: 'UTKAST: en romersk klassiker. Zucchiniblommorna plockas samma morgon, för de vissnar på några timmar.' },
+  { id: 'radicchio', name: 'Radicchio e gorgonzola', base: 'bianca', toppings: [['radicchio', 6], ['gorgonzola', 4], ['walnut', 5]],
+    ing: [['mozzarella', 'mozzarella'], ['radicchio', 'rödcikoria'], ['gorgonzola', 'gorgonzola'], ['noci', 'valnötter']],
+    fact: 'UTKAST: den långa radicchion från Treviso skördas på vintern och bleks i mörker, så att bladen blir röda och vita.' },
+  { id: 'mimosa', name: 'Mimosa', base: 'bianca', toppings: [['ham', 6], ['mozzarella', 4], ['corn', 16]],
+    ing: [['panna', 'grädde'], ['mozzarella', 'mozzarella'], ['prosciutto cotto', 'kokt skinka'], ['mais', 'majs']],
+    fact: 'UTKAST: majsen ska påminna om mimosans gula blommor, som italienare ger varandra på kvinnodagen den 8 mars.' },
 ];
 
 // ---- Edvard's five samples (2026-12-22): Swedish pizzeria classics and Margherita. The toppings of La Mafia and Kebab
@@ -346,7 +459,7 @@ const SWEDISH = [
   { id: 'hawaii', name: 'Hawaii', base: 'cheese', toppings: [['ham', 7], ['pineapple', 9]],
     ing: [['pomodoro', 'tomat'], ['mozzarella', 'ost'], ['prosciutto cotto', 'skinka'], ['ananas', 'ananas']],
     fact: 'Uppfunnen i Kanada 1962 av Sam Panopoulos, en grekisk invandrare. Många italienare ryser åt ananas på pizza.' },
-  { id: 'kebab', name: 'Kebab', base: 'cheese', drizzle: true, toppings: [['kebab', 12], ['onion', 5], ['feferoni', 6]],
+  { id: 'kebab', name: 'Kebab', base: 'cheese', drizzle: true, toppings: [['kebab', 15], ['onion', 5], ['feferoni', 5]],
     ing: [['pomodoro', 'tomat'], ['mozzarella', 'ost'], ['carne di kebab', 'kebabkött'], ['cipolla', 'lök'], ['peperoncini', 'feferoni'], ['salsa allo yogurt', 'kebabsås']],
     fact: 'UTKAST: kebabpizzan är en svensk uppfinning från 1990-talet och finns knappt i Italien.' },
   { id: 'opera', name: 'Opera', base: 'cheese', toppings: [['ham', 6], ['tuna', 7]],
@@ -375,7 +488,8 @@ for (const p of ITALIAN) p.from = 'it';
 for (const p of SWEDISH) p.from = 'se';
 // Edvard 2026-12-22: "make as many as you found": every pizza drawn is in the collection, Italian first
 const ORDER = [...ORDER_OLD.filter(id => byId.get(id).from === 'it'), 'prosciutto-funghi', 'bufalina', 'boscaiola', 'tonno-cipolla', 'bresaola',
-  'pugliese', 'bianca', 'nduja', ...ORDER_OLD.filter(id => byId.get(id).from === 'se'), 'opera', 'mexicana', 'flaskfile'];
+  'pugliese', 'bianca', 'nduja', 'siciliana', 'bismarck', 'montanara', 'mastunicola', 'burrata', 'pesto', 'messinese',
+  'fiori-di-zucca', 'radicchio', 'mimosa', ...ORDER_OLD.filter(id => byId.get(id).from === 'se'), 'opera', 'mexicana', 'flaskfile'];
 export const PIZZAS = ORDER.map(id => byId.get(id));
 /** drawn and written, waiting for when the collection grows */
 export const LATER = all.filter(p => !ORDER.includes(p.id) && p.id !== 'hawaiana');
