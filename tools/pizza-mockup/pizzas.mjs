@@ -147,7 +147,6 @@ const T = {
   pinolo: r => `<ellipse rx="1.7" ry="1" fill="#fff0c8" ${st(.9)}/>`,
   feferoni: r => `<path d="M-5,0 C-4,-3 4,-3 5,0 C4,3 -4,3 -5,0Z" fill="#c9e04a" ${st(1.6)}/><circle cx="-1.6" cy="0" r=".8" fill="${OUT}"/><circle cx="1.6" cy="0" r=".8" fill="${OUT}"/>`,
   onionRing: r => `<circle r="5.4" fill="none" stroke="${OUT}" stroke-width="3.8"/><circle r="5.4" fill="none" stroke="#e6c3f0" stroke-width="1.8"/>`,
-  sauceSwirl: r => `<path d="M-5,2 C-6,-3 -1,-6 3,-3.5 C5.5,-2 4,1.5 1.5,1 C-.5,.6 0,-1.6 1.6,-1.4" fill="none" stroke="${OUT}" stroke-width="4.4" stroke-linecap="round"/><path d="M-5,2 C-6,-3 -1,-6 3,-3.5 C5.5,-2 4,1.5 1.5,1 C-.5,.6 0,-1.6 1.6,-1.4" fill="none" stroke="${C.sauce}" stroke-width="2.4" stroke-linecap="round"/>`,
 };
 let blobRand = Math.random;
 function blobPath(r, rand) { return wob(r, r * 0.22, 7, rand ?? blobRand, 0, 0); }
@@ -169,7 +168,7 @@ const SIZE = { nduja: 9, mince: 6, jalapeno: 9, fillet: 13, salt: 2.5, banana: 1
   anchovy: 10, caper: 4, garlic: 5, dot: 2.5, greenDot: 2.5, stroke: 4, mozzarella: 13, bufala: 16, gorgonzola: 12, fontina: 12, provola: 12, parmigiano: 7, ricotta: 7,
   pear: 11, walnut: 7, tuna: 9, onion: 11, mussel: 11, clam: 11, shrimp: 12, potato: 12, rosemary: 9, rucola: 11, bresaola: 13, mortadella: 16, pistachio: 3,
   stracciatella: 11, eggplant: 13, guanciale: 7, egg: 20, wurstel: 10, fries: 8, pineapple: 10, zucchini: 10, pepperRed: 10, pepperYellow: 10, sausage: 7,
-  friarielli: 12, pomodorino: 9, sauceSwirl: 11 };
+  friarielli: 12, pomodorino: 9 };
 // toppings drawn with a highlight at their top left: round ones are never turned, the others only a little
 const LIT_ROUND = new Set(['salame', 'salamePiccante', 'bresaola', 'potato', 'pomodorino', 'wurstel', 'zucchini', 'eggplant', 'oliveBlack', 'oliveGreen', 'jalapeno', 'banana', 'egg', 'mortadella', 'nduja', 'burrata']);
 const LIT = new Set(['ham', 'mozzarella', 'bufala', 'provola', 'tuna', 'sausage', 'fillet', 'tuma']);
@@ -226,10 +225,10 @@ export function pizzaSvg(p, { cls = '', title = '' } = {}) {
   const placed = [], parts = [], seats = [], melts = [];
   const seatCol = { cheese: '#e89a00', sauce: '#b8361a', bianca: '#e2c98a' }[p.base], meltCols = { cheese: [C.cheese, C.cheeseLight], sauce: [C.sauce, C.sauce], bianca: [C.bianca, '#fff9e0'] }[p.base];
   const put = (kind, x, y, rot = LIT_ROUND.has(kind) ? 0 : LIT.has(kind) ? (rand() - .5) * 50 : rand() * 360) => {
-    const small = SMALL.has(kind), k = small || kind === 'sauceSwirl' ? 1 : 0.9 + rand() * 0.2, r = (SIZE[kind] ?? 8) / 2 * k;
+    const small = SMALL.has(kind), k = small ? 1 : 0.9 + rand() * 0.2, r = (SIZE[kind] ?? 8) / 2 * k;
     placed.push({ x, y, d: SIZE[kind] ?? 8 });
     parts.push([small ? 1 : 0, g(x, y, rot, T[kind](rand), k)]);
-    if (small || kind === 'sauceSwirl') return;
+    if (small) return;
     seats.push(`<path d="${wob(r + 1.4, 0.8, 7, rand, x + 0.9, y + 1.3)}" fill="${seatCol}" opacity=".45"/>`);
     if (POST.has(kind)) return;
     const dabs = rand() < 0.75 ? 1 + Math.floor(rand() * 2) : 0;
@@ -268,10 +267,21 @@ export function pizzaSvg(p, { cls = '', title = '' } = {}) {
       }
     }
   }
-  if (p.base === 'cheese' && !p.noSwirl) {   // sauce swirls, evenly near the edge
+  function pool(pt, fill, L, W, extra = '') {
+    const th = rand() * Math.PI, pts = [];
+    for (let i = 0; i < 9; i++) { const a = i / 9 * 2 * Math.PI, wv = 1 + (rand() - .5) * .35, lx = L * Math.cos(a) * wv, ly = W * Math.sin(a) * wv + Math.sin(lx * .5) * 1.2;
+      pts.push([pt.x + lx * Math.cos(th) - ly * Math.sin(th), pt.y + lx * Math.sin(th) + ly * Math.cos(th)]); }
+    const D = dense(pts, 6), lit = D.map(q => (q[0] - pt.x) + (q[1] - pt.y) > 0.4), k0 = lit.findIndex((v, j) => v && !lit[(j - 1 + D.length) % D.length]);
+    let line = []; if (k0 >= 0) for (let j = 0; j < D.length && lit[(k0 + j) % D.length]; j++) line.push(D[(k0 + j) % D.length]);
+    return `<path d="${closed(pts)}" fill="${fill}"${extra}/>` + (line.length > 2 ? `<path d="M${line.map(f).join('L')}" fill="none" stroke="${OUT}" stroke-width="${(1.1 + rand() * .5).toFixed(1)}" stroke-linecap="round"/>` : '');
+  }
+  // tomato showing through the cheese: flat patches near the edge, evenly spread, under the toppings (Edvard 2026-12-22:
+  // the curly sauce swirls copied from pizza.png looked like curled-up shrimp)
+  const patches = [];
+  if (p.base === 'cheese' && !p.noSwirl) {
     const off = rand() * 6.3;
-    for (let j = 0; j < 4; j++) { const t = off + j * Math.PI / 2, x = 60 + 40 * Math.cos(t), y = 60 + 40 * Math.sin(t);
-      if (placed.every(q => Math.hypot(q.x - x, q.y - y) > 9)) put('sauceSwirl', x, y); }
+    for (let j = 0; j < 4; j++) { const t = off + j * Math.PI / 2 + (rand() - .5) * .4, r = 31 + rand() * 6, x = 60 + r * Math.cos(t), y = 60 + r * Math.sin(t);
+      patches.push(pool({ x, y }, '#e8482a', 7 + rand() * 3, 3 + rand() * 1.2)); }   // under the toppings, so they may peek out around one
   }
   // small bits in the gaps: on rings between the big ones, skipping places that are taken
   for (const [kind, n] of small) {
@@ -288,14 +298,7 @@ export function pizzaSvg(p, { cls = '', title = '' } = {}) {
   // cheese with a dark line on their shaded (bottom-right) side, and loose curly lines as in pizza.png. They lie
   // under the toppings.
   const streams = [];
-  for (const pt of scatter(placed, { sauce: 5, cheese: 8, bianca: 5 }[p.base], 7, rand, 37)) {
-    const th = rand() * Math.PI, L = 4.5 + rand() * 3.5, W = 1.8 + rand() * 1.2, pts = [];
-    for (let i = 0; i < 9; i++) { const a = i / 9 * 2 * Math.PI, wv = 1 + (rand() - .5) * .35, lx = L * Math.cos(a) * wv, ly = W * Math.sin(a) * wv + Math.sin(lx * .5) * 1.2;
-      pts.push([pt.x + lx * Math.cos(th) - ly * Math.sin(th), pt.y + lx * Math.sin(th) + ly * Math.cos(th)]); }
-    const D = dense(pts, 6), lit = D.map(q => (q[0] - pt.x) + (q[1] - pt.y) > 0.4), k0 = lit.findIndex((v, j) => v && !lit[(j - 1 + D.length) % D.length]);
-    let line = []; if (k0 >= 0) for (let j = 0; j < D.length && lit[(k0 + j) % D.length]; j++) line.push(D[(k0 + j) % D.length]);
-    streams.push(`<path d="${closed(pts)}" fill="${spot[0]}"${p.base === 'sauce' ? ' opacity=".7"' : ''}/>` + (line.length > 2 ? `<path d="M${line.map(f).join('L')}" fill="none" stroke="${OUT}" stroke-width="${(1.1 + rand() * .5).toFixed(1)}" stroke-linecap="round"/>` : ''));
-  }
+  for (const pt of scatter(placed, { sauce: 5, cheese: 8, bianca: 5 }[p.base], 7, rand, 37)) streams.push(pool(pt, spot[0], 4.5 + rand() * 3.5, 1.8 + rand() * 1.2, p.base === 'sauce' ? ' opacity=".7"' : ''));
   for (const pt of scatter(placed, p.base === 'bianca' ? 3 : 4, 5.5, rand, 38)) {
     const a = rand() * 360, c = rand() < .5 ? 'M-4,1.6 C-3,-2.4 2,-2.8 3.4,-.4 C4.2,1 2.6,2.4 1.4,1.2' : 'M-4.4,1 C-2,-2 0,2.4 2.2,-.6 C3,-1.6 4.2,-1.2 4.4,0';
     streams.push(g(pt.x, pt.y, a, `<path d="${c}" fill="none" stroke="${OUT}" stroke-width="1.25" stroke-linecap="round"/>`));
@@ -311,7 +314,7 @@ export function pizzaSvg(p, { cls = '', title = '' } = {}) {
     const t = `transform="rotate(-24 60 60)"`, col = p.drizzle === true ? '#fffdf2' : p.drizzle;
     drizzle = `<g clip-path="url(#top-${p.id})"><path d="${d}" ${t} fill="none" stroke="${OUT}" stroke-width="2.6" stroke-linecap="round"/><path d="${d}" ${t} fill="none" stroke="${col}" stroke-width="1.3" stroke-linecap="round"/></g>`; }
   s += `<clipPath id="top-${p.id}"><circle cx="60" cy="60" r="44"/></clipPath>`;
-  s += streams.join('') + seats.join('') + parts.filter(x => !x[0]).map(x => x[1]).join('') + melts.join('') + parts.filter(x => x[0]).map(x => x[1]).join('') + drizzle + extra.join('');
+  s += patches.join('') + streams.join('') + seats.join('') + parts.filter(x => !x[0]).map(x => x[1]).join('') + melts.join('') + parts.filter(x => x[0]).map(x => x[1]).join('') + drizzle + extra.join('');
   return `<svg class="${cls}" viewBox="0 0 120 120" role="img" aria-label="${title || p.name}"><title>${title || p.name}</title>${s}</svg>`;
 }
 
