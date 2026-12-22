@@ -424,10 +424,10 @@ lessons:
     functions: talk about people in the village
   - id: E025
     kind: filler
-    arc: side
+    arc: jacob   # Edvard, 2026-12-22
     new_max: 0
     grammar: []
-    theme: "Side story: review of L023–L024"
+    theme: "Rummaging the zio's attic for farfar's suitcase (prepositions of place as side words)"
     functions: recycle owed words; no new grammar
   - id: L026
     kind: core

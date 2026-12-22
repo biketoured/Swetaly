@@ -885,7 +885,7 @@ words:
         en: ""
   - {id: w-citta,        it: "la città",       pos: noun, gender: f, forms: ["città"], sv: "staden", en: ""}
   - {id: w-vecchio,      it: "vecchio",        pos: adj,    forms: ["vecchio", "vecchia", "vecchi", "vecchie"], sv: "gammal (*la città vecchia* = gamla stan)", en: ""}
-  - {id: w-volere,       it: "volere",         pos: verb,   forms: ["voglio", "vuoi", "vuole", "vogliamo", "volete", "vogliono", "vorreste"], tables: {condizionale: ["vorrei", "vorresti", "vorrebbe", "vorremmo", "vorreste", "vorrebbero"]}, sv: "att vilja (*vuoi* = du vill, *vuole* = han/hon vill; *vorreste?* = skulle ni vilja?)", en: "", notes: [{id: n-volere-forms, type: trap, misleads: [it], sv: "*Volere* följer inte reglerna: *voglio*, *vuoi*, *vuole*, *vogliamo*, *volete*, *vogliono*. Lär dig dem som de är; hela verbet kommer i L027. Lägg märke till *vogliono*: de-formen slutar på *-ono*, inte *-ano*, eftersom *volere* inte är ett *-are*-verb.", en: ""}]}   # irregular; the grammar point is g-volere-potere
+  - {id: w-volere,       it: "volere",         pos: verb,   forms: ["voglio", "vuoi", "vuole", "vogliamo", "volete", "vogliono", "vorreste"], tables: {presente: ["voglio", "vuoi", "vuole", "vogliamo", "volete", "vogliono"], condizionale: ["vorrei", "vorresti", "vorrebbe", "vorremmo", "vorreste", "vorrebbero"]}, sv: "att vilja (*vuoi* = du vill, *vuole* = han/hon vill; *vorreste?* = skulle ni vilja?)", en: "", notes: [{id: n-volere-forms, type: trap, misleads: [it], sv: "*Volere* följer inte reglerna: *voglio*, *vuoi*, *vuole*, *vogliamo*, *volete*, *vogliono*. Lär dig dem som de är; hela verbet kommer i L027. Lägg märke till *vogliono*: de-formen slutar på *-ono*, inte *-ano*, eftersom *volere* inte är ett *-are*-verb.", en: ""}]}   # irregular; the grammar point is g-volere-potere
   - {id: w-te,           it: "te",             pos: pronoun, forms: ["te"], sv: "dig (efter preposition: *con te* = med dig)", en: "", prompt: "dig (efter preposition)"}
   - {id: w-davvero,      it: "davvero",        pos: adverb, forms: ["davvero"], sv: "verkligen; på riktigt? (*davvero*?)", en: ""}
   - {id: w-festa,        it: "la festa",       pos: noun, gender: f, forms: ["festa"], sv: "festen", en: ""}   # cognate
@@ -1131,3 +1131,18 @@ words:
   - {id: w-sicuramente,  it: "sicuramente",    pos: adverb, forms: ["sicuramente"], sv: "säkert, garanterat (*sicuro* + *-mente*)", en: ""}   # known word (Edvard's edit)
   - {id: w-mela,         it: "la mela",        pos: noun, gender: f, forms: ["mela", "mele"], sv: "äpplet (*le mele* = äpplena)", en: ""}
   - {id: w-come-si-dice, it: "come si dice…?", pos: phrase, forms: ["come si dice"], sv: "vad heter… (på ett annat språk)?; ordagrant hur säger man", en: "", prompt: "vad heter … (på ett annat språk)?"}   # Edvard, L026 ending (side)
+  # L027 (2026-12-22, Claude, from Edvard's brief: the locksmith, Garibaldi and the code)
+  - {id: w-potere,       it: "potere",         pos: verb, forms: ["potere", "posso", "puoi", "può", "possiamo", "potete", "possono"], tables: {presente: ["posso", "puoi", "può", "possiamo", "potete", "possono"]}, sv: "att kunna, att få (*posso?* = kan jag?, får jag?)", en: ""}
+  - {id: w-aprire,       it: "aprire",         pos: verb, forms: ["aprire"], sv: "att öppna", en: ""}   # the forms (apro…) come with the -ire verbs
+  - {id: w-entrare,      it: "entrare",        pos: verb, conj: are, sv: "att gå in, att komma in (*posso entrare?* = får jag komma in?)", en: ""}
+  - {id: w-ragazzo,      it: "il ragazzo",     pos: noun, gender: m, forms: ["ragazzo", "ragazzi"], sv: "killen, pojken (*ragazzi!* = killar!, hörni!)", en: ""}
+  - {id: w-sorpresa,     it: "la sorpresa",    pos: noun, gender: f, forms: ["sorpresa"], sv: "överraskningen (*che sorpresa!* = vilken överraskning!)", en: ""}
+  - {id: w-coraggio,     it: "il coraggio",    pos: noun, gender: m, forms: ["coraggio"], sv: "modet (jfr *kurage*)", en: ""}
+  - {id: w-ci-vuole,     it: "ci vuole",       pos: phrase, forms: ["ci vuole"], sv: "det krävs, det behövs (*ci vuole tempo* = det tar tid)", en: ""}
+  - {id: w-non-lo-so,    it: "non lo so",      pos: phrase, forms: ["non lo so", "lo so"], sv: "jag vet inte (*lo so* = jag vet)", en: ""}
+  - {id: w-vi-conosco,   it: "vi conosco",     pos: phrase, forms: ["vi conosco"], sv: "jag känner er (*vi* = er)", en: ""}
+  - {id: w-puo-essere,   it: "può essere",     pos: phrase, forms: ["può essere"], sv: "kanske; det kan vara så", en: ""}
+  - {id: w-potrebbe-essere, it: "potrebbe essere", pos: phrase, forms: ["potrebbe essere"], sv: "det skulle kunna vara", en: ""}
+  - {id: w-mappa,        it: "la mappa",       pos: noun, gender: f, forms: ["mappa"], sv: "kartan", en: ""}   # known word (cognate, Eng. map)
+  - {id: w-fammelo-vedere, it: "fammelo vedere", pos: phrase, forms: ["fammelo vedere"], sv: "låt mig se det (till en du)", en: ""}   # side phrase (Edvard)
+  - {id: w-fantasia,     it: "la fantasia",    pos: noun, gender: f, forms: ["fantasia"], sv: "fantasin; uttal fan-ta-SÌ-a", en: ""}   # known word (cognate)

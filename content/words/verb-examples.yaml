@@ -34,6 +34,19 @@ verb_examples:
         sv: "[jag] skulle vilja boka ett bord för två."
       - it: "[verb] avere un cane?"
         sv: "Skulle [jag] vilja ha en hund?"
+    presente:
+      - it: ""
+        sv: ""
+      - it: ""
+        sv: ""
+      - it: ""
+        sv: ""
+      - it: ""
+        sv: ""
+      - it: ""
+        sv: ""
+      - it: ""
+        sv: ""
   w-avere:
     presente:
       - it: "[verb] un cane."
@@ -325,6 +338,34 @@ verb_examples:
       - it: ""
         sv: ""
   w-invitare:
+    presente:
+      - it: ""
+        sv: ""
+      - it: ""
+        sv: ""
+      - it: ""
+        sv: ""
+      - it: ""
+        sv: ""
+      - it: ""
+        sv: ""
+      - it: ""
+        sv: ""
+  w-entrare:
+    presente:
+      - it: ""
+        sv: ""
+      - it: ""
+        sv: ""
+      - it: ""
+        sv: ""
+      - it: ""
+        sv: ""
+      - it: ""
+        sv: ""
+      - it: ""
+        sv: ""
+  w-potere:
     presente:
       - it: ""
         sv: ""

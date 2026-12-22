@@ -192,3 +192,12 @@ facts:
     licenseStatus: own-text
     sv: "På latin hette bror *frater* och syster *soror*. Men man kunde också säga *fratellus*, ”lillebror”, och det blev italienskans *fratello*. *Sorella* är bildat efter samma mönster. De gamla orden flyttade in i klostret: *frate* är en klosterbroder och *suora* en nunna. Franskans *fraternité*, broderskap, och engelskans *sorority*, en förening för kvinnliga studenter, är släkt med dem. Svenskans *bror* och *syster* är också släkt: de har samma urgamla rötter som *frater* och *soror*."
     en: ""
+
+  - id: d-garibaldi
+    lesson: L027
+    status: draft
+    title: {sv: "Svärdet och pennan", en: ""}
+    source: "Read via search summaries by Claude, 2026-12-22. Kingdom of Italy proclaimed 17 March 1861 (law no. 4671), Vittorio Emanuele II king: Senato della Repubblica (https://www.senato.it/CESUS/17marzo2023/index.html). Mazzini founded Giovine Italia in exile in Marseille, July 1831, republican: Wikipedia 'Young Italy', EBSCO 'Mazzini Founds Young Italy'. Garibaldi and the Thousand sailed from Quarto on the night of 5-6 May 1860; handed the south to the king near Teano, 26 October 1860: Wikipedia 'Expedition of the Thousand'. Veneto joined after the plebiscite of 21-22 October 1866: Comune di Verona, '1866-2016 Verona dall'Austria all'Italia'. Rome 1870. 'Nästan hela': Gaeta held out until February 1861 (historyofwar.org, cited by a reviewer). Not used: when Garibaldi and Mazzini first met (sources differ)."
+    licenseStatus: own-text
+    sv: "Mannen på skrinet är Giuseppe Garibaldi. I maj 1860 seglade han söderut med omkring tusen frivilliga, *i Mille*, och erövrade Sicilien och nästan hela södra Italien. Sedan lämnade han över alltihop till kungen. Den 17 mars 1861 utropades kungariket Italien. Men idén var äldre. Giuseppe Mazzini hade grundat rörelsen *Giovine Italia*, Unga Italien, redan 1831, i exil i Marseille. Han drömde om en republik och fick en kung. Verona kom med först 1866 och Rom 1870."
+    en: ""

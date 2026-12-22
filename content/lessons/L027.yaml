@@ -1,0 +1,220 @@
+# L027: Il generale. DRAFT by Claude (2026-12-22), lesson loop step 5.
+# Work file: content/drafts/L027.md. Edvard's brief: the locksmith in Verona, the morning after L023. Julian is first in line;
+# Axel, Jacob and the zio come in with farfar's suitcase. The code is 1861, the year Italy was united; Garibaldi on the lid
+# (L021) is the clue. Inside: a map, lire coins and a watch. The suitcase stays locked.
+# Grammar: volere and potere. All Italian needs a native check.
+
+id: L027
+schema: 1
+kind: core
+arc: jacob                         # Edvard, 2026-12-22 (with Axel and Julian)
+status: draft
+checked_by: null
+level: A1
+theme:
+  sv: "Il generale"
+  en: ""
+scene:
+  sv: "Verona, morgonen efter matchen. Låssmeden har just öppnat sin verkstad i gamla stan."
+  en: ""
+grammar: [g-volere-potere]
+specials: []
+pronunciation: []
+previously: [L021-c2-04, L021-c2-05, L023-c1-20]   # the box; the general on the lid; farfar's suitcase
+
+new_words:     # 11 items. Edvard's: potere, ci vuole, può essere, potrebbe essere, non lo so, vi conosco, ragazzo, sorpresa, coraggio, aprire. Claude: entrare
+  [w-potere, w-aprire, w-entrare, w-ragazzo, w-sorpresa, w-coraggio, w-ci-vuole, w-non-lo-so, w-vi-conosco, w-puo-essere, w-potrebbe-essere]
+known_words: [w-mappa, w-fantasia]   # cognates
+side_words: [w-fammelo-vedere]     # Edvard
+names: [Julian, Axel, Jacob, Giacomo, Garibaldi, Verona]
+ending: [L027-c2-22, L027-c2-23]   # the watch, after the dessert
+
+chapters:
+  - id: L027-c1
+    title: {sv: "Che sorpresa!", en: ""}
+    et: 100
+    lines:
+      - {id: L027-c1-01, action: {sv: "Klockan är inte ens åtta. Julian står redan utanför låssmedens verkstad. Där inne på hyllan står skrinet kvar sedan i går.", en: ""}}   # the locksmith kept it (L023-c2-15)
+      - {id: L027-c1-02, who: julian, it: "Buongiorno! Posso entrare?", sv: "God morgon! Får jag komma in?", cl: "God-morgon! Jag-kan komma-in?"}
+      - {id: L027-c1-03, who: fabbro, it: "Certo! Oggi può entrare!", sv: "Visst! I dag får ni komma in!", cl: "Säkert! I-dag ni-kan komma-in!"}   # yesterday: "Ma oggi no" (L023-c2-16); teacher
+      - {id: L027-c1-04, who: julian, it: "Può aprire questo scrigno, per favore?", sv: "Kan ni öppna det här skrinet, tack?", cl: "Ni-kan öppna detta skrin, för vänlighet?"}
+      - {id: L027-c1-05, action: {sv: "Låssmeden tar ner skrinet från hyllan och skakar det försiktigt. Något skramlar där inne.", en: ""}}
+      - {id: L027-c1-06, who: fabbro, it: "Non lo so. Ci vuole tempo.", sv: "Jag vet inte. Det tar tid.", cl: "Inte det jag-vet. Där behövs tid."}   # Edvard
+      - {id: L027-c1-07, action: {sv: "Dörrklockan plingar. In kommer två unga män och en farbror som bär på en gammal resväska.", en: ""}}
+      - {id: L027-c1-08, who: julian, it: "Ma io vi conosco, ragazzi!", sv: "Men er känner jag ju, killar!", cl: "Men jag er känner, killar!"}   # Edvard
+      - {id: L027-c1-09, who: axel, it: "Julian! Che sorpresa!", sv: "Julian! Vilken överraskning!", cl: "Julian! Vilken överraskning!"}   # Edvard
+      - {id: L027-c1-10, who: jacob, it: "Zio, lui è Julian. È un amico.", sv: "Farbror, det här är Julian. Han är en vän.", cl: "Farbror, han är Julian. Är en vän."}
+      - {id: L027-c1-11, who: julian, it: "E voi? Perché siete qui?", sv: "Och ni? Varför är ni här?", cl: "Och ni? Varför ni-är här?"}   # voi: due
+      - {id: L027-c1-12, who: jacob, it: "Per la valigia di mio nonno.", sv: "För min farfars resväska.", cl: "För resväskan av min farfar."}
+      - {id: L027-c1-13, action: {sv: "Farbrorn och låssmeden känner varandra sedan trettio år, från samma rad på läktaren.", en: ""}}
+      - {id: L027-c1-14, who: zio, it: "Ciao! Puoi aprire questa valigia?", sv: "Hej! Kan du öppna den här resväskan?", cl: "Hej! Du-kan öppna denna resväska?"}   # tu, where Julian says può
+      - {id: L027-c1-15, who: fabbro, it: "Anche qui ci vuole tempo!", sv: "Det här tar också tid!", cl: "Också här där behövs tid!"}
+      - {id: L027-c1-16, action: {sv: "Men Jacobs ledighet är snart slut, och Axel ska vidare.", en: ""}}   # the zio's "no time" needs a reason
+      - {id: L027-c1-17, who: zio, it: "Ma loro non hanno tempo!", sv: "Men de har ingen tid!", cl: "Men de inte har tid!"}   # loro: due
+      - {id: L027-c1-18, action: {sv: "Låssmeden rycker på axlarna. Skrinet kom först. Då får farbrorn syn på det.", en: ""}}
+      - {id: L027-c1-19, who: zio, it: "Uno scrigno? Fammelo vedere!", sv: "Ett skrin? Låt mig se det!", cl: "Ett skrin? Låt-mig-det se!"}   # Edvard, side phrase; ends the chapter (Johan)
+    shows_notes: []
+
+  - id: L027-c2
+    title: {sv: "Il generale", en: ""}
+    et: 135
+    lines:
+      - {id: L027-c2-01, who: julian, it: "Ma non ho il codice…", sv: "Men jag har inte koden…", cl: "Men inte jag-har koden…"}
+      - {id: L027-c2-02, who: zio, it: "Potrebbe essere un anno! Posso provare?", sv: "Det skulle kunna vara ett årtal! Får jag försöka?", cl: "Skulle-kunna vara ett år! Jag-kan försöka?"}
+      - {id: L027-c2-03, action: {sv: "Farbrorn provar 1985, året då Verona vann ligan. Inte ett ljud.", en: ""}}
+      - {id: L027-c2-04, who: fabbro, it: "Può essere un altro anno. Volete provare, ragazzi?", sv: "Det kan vara ett annat årtal. Vill ni försöka, killar?", cl: "Kan vara ett annat år. Ni-vill försöka, killar?"}
+      - {id: L027-c2-05, who: axel, it: "Sì! Vogliamo provare!", sv: "Ja! Vi vill försöka!", cl: "Ja! Vi-vill försöka!"}
+      - {id: L027-c2-06, action: {sv: "Axel och Jacob provar sina födelseår. Ingenting.", en: ""}}
+      - {id: L027-c2-07, who: fabbro, it: "Qui ci vuole fantasia!", sv: "Här krävs det fantasi!", cl: "Här där behövs fantasi!"}   # the teacher's answer to Edvard's "thinking outside the box"
+      - {id: L027-c2-08, action: {sv: "Man måste tänka utanför skrinet. Eller på det: Axel tittar på locket.", en: ""}}   # Edvard
+      - {id: L027-c2-09, who: axel, it: "E lui? Chi è?", sv: "Och han då? Vem är det?", cl: "Och han? Vem är?"}
+      - {id: L027-c2-10, action: {sv: "Han pekar på generalen, målad i grönt, vitt och rött. Det blir alldeles tyst i verkstaden.", en: ""}}
+      - {id: L027-c2-11, who: zio, it: "Ma è Garibaldi!", sv: "Men det är ju Garibaldi!", cl: "Men är Garibaldi!"}
+      - {id: L027-c2-12, who: fabbro, it: "Ci vuole coraggio per fare l'Italia!", sv: "Det krävs mod för att skapa Italien!", cl: "Där behövs mod för att göra Italien!"}
+      - {id: L027-c2-13, action: {sv: "Jacob har läst på om Italien medan han samlat farfars papper. Han vet vilket år landet blev till. Vet du?", en: ""}}   # two personas wanted to guess first
+      - {id: L027-c2-14, who: jacob, it: "Io lo so! Posso?", sv: "Jag vet! Får jag?", cl: "Jag det vet! Jag-kan?"}
+      - {id: L027-c2-15, action: {sv: "Ett. Åtta. Sex. Ett: året då Italien blev ett land. Klick! Farbrorn muttrar att Verona inte kom med i Italien förrän 1866.", en: ""}}
+      - {id: L027-c2-16, who: fabbro, it: "Bravo, Giacomo! Signore, adesso può aprire!", sv: "Bra, Giacomo! Nu kan ni öppna, herrn!", cl: "Bra, Giacomo! Herre, nu ni-kan öppna!"}
+      - {id: L027-c2-17, action: {sv: "Överst i skrinet ligger en hopvikt karta, så gammal att den nästan spricker i vecken. Varje kulle och varje bro är ritad för hand.", en: ""}}   # Edvard, q2
+      - {id: L027-c2-18, who: julian, it: "Che bella mappa! Ecco la mia strada!", sv: "Vilken vacker karta! Här är min väg!", cl: "Vilken vacker karta! Här-är den min väg!"}
+      - {id: L027-c2-19, action: {sv: "Den romerska vägen, hela sträckan han har gått. Julian strålar. Under kartan ligger några gamla liremynt.", en: ""}}   # Edvard, q2
+      - {id: L027-c2-20, who: jacob, it: "E la valigia?", sv: "Och resväskan?", cl: "Och resväskan?"}
+      - {id: L027-c2-21, who: fabbro, it: "Un altro giorno!", sv: "En annan dag!", cl: "En annan dag!"}   # the running line from L021 and L023; the suitcase stays locked (Edvard, q2)
+      - {id: L027-c2-22, action: {sv: "Då ser Julian att det ligger något mer under mynten, inlindat i en näsduk. Något litet och runt. Han tittar på sin tomma handled.", en: ""}}
+      - {id: L027-c2-23, who: julian, it: "Che sorpresa! Un orologio!", sv: "Vilken överraskning! En klocka!", cl: "Vilken överraskning! En klocka!"}   # Edvard, q2; he went to the market for one (L021)
+    shows_notes: []
+
+exercises:
+  - id: L027-e01
+    after: L027-c1
+    type: gap
+    line: L027-c1-02
+    et: 15
+    it: "Buongiorno! ___ entrare?"
+    context: {sv: "Julian frågar om han får komma in.", en: ""}
+    options:
+      - {it: "Posso", correct: true}
+      - {it: "Può", approved: false, feedback: {sv: "*Può* är han, hon eller artigt ni. Julian frågar för sig själv: *posso*.", en: ""}}
+      - {it: "Voglio", approved: false, feedback: {sv: "*Voglio entrare* = jag vill komma in. För att få lov frågar man *Posso…?*", en: ""}}
+
+  - id: L027-e02
+    after: L027-c1
+    type: gap
+    line: L027-c1-04
+    et: 15
+    it: "___ aprire questo scrigno, per favore?"
+    context: {sv: "Julian ber låssmeden öppna skrinet. Han säger ni (Lei).", en: ""}
+    options:
+      - {it: "Può", correct: true}
+      - {it: "Puoi", approved: false, feedback: {sv: "*Puoi* är till en du, som när farbrorn frågar sin gamla vän. Med *Lei* blir det *può*.", en: ""}}
+      - {it: "Posso", approved: false, feedback: {sv: "*Posso* = jag kan. Här är det låssmeden som ska öppna: *può*.", en: ""}}
+
+  - id: L027-e03
+    after: L027-c1
+    type: gap
+    line: L027-c1-14
+    et: 15
+    it: "Ciao! ___ aprire questa valigia?"
+    context: {sv: "Farbrorn säger du till låssmeden.", en: ""}
+    options:
+      - {it: "Puoi", correct: true}
+      - {it: "Può", approved: false, feedback: {sv: "*Può* är artigt, som när Julian frågar. Till en vän: *puoi*.", en: ""}}
+      - {it: "Potete", approved: false, feedback: {sv: "*Potete* är till flera. Farbrorn pratar med en: *puoi*.", en: ""}}
+
+  - id: L027-e04
+    after: L027-c1
+    type: translate
+    line: L027-c1-06
+    et: 20
+    sv: "Jag vet inte. Det tar tid."
+    it: "Non lo so. Ci vuole tempo."
+
+  - id: L027-e05
+    after: L027-c1
+    type: translate
+    line: L027-c1-09
+    et: 15
+    sv: "Vilken överraskning!"
+    it: "Che sorpresa!"
+
+  - id: L027-e06
+    after: L027-c1
+    type: choice
+    et: 15
+    prompt: {sv: "Varför är Jacob hos låssmeden?", en: ""}
+    options:
+      - {it: "Per una valigia", correct: true}
+      - {it: "Per uno scrigno", approved: false, feedback: {sv: "Skrinet är Julians. Jacob kommer med farfars resväska.", en: ""}}
+      - {it: "Per la moto", approved: false, feedback: {sv: "Motorcykeln går bra igen. Det är farfars resväska som är låst.", en: ""}}
+
+  - id: L027-e07
+    after: L027-c2
+    type: gap
+    line: L027-c2-04
+    et: 15
+    it: "___ provare, ragazzi?"
+    context: {sv: "Låssmeden undrar om Axel och Jacob vill försöka.", en: ""}
+    options:
+      - {it: "Volete", correct: true}
+      - {it: "Vuoi", approved: false, feedback: {sv: "*Vuoi* är till en. *Ragazzi* är flera: *volete*.", en: ""}}
+      - {it: "Vogliono", approved: false, feedback: {sv: "*Vogliono* = de vill. Till ni: *volete*.", en: ""}}
+
+  - id: L027-e08
+    after: L027-c2
+    type: translate
+    line: L027-c2-05
+    et: 15
+    sv: "Vi vill försöka!"
+    it: "Vogliamo provare!"
+    accept: ["Noi vogliamo provare!"]
+
+  - id: L027-e09
+    after: L027-c2
+    type: gap
+    line: L027-c2-12
+    et: 15
+    it: "Ci ___ coraggio per fare l'Italia!"
+    context: {sv: "Låssmeden om vad som krävdes av Garibaldi och de andra.", en: ""}
+    options:
+      - {it: "vuole", correct: true}
+      - {it: "vuoi", approved: false, feedback: {sv: "*Vuoi* = du vill. I frasen är det alltid *ci vuole*: det krävs.", en: ""}}
+      - {it: "può", approved: false, feedback: {sv: "*Può* = kan. Det krävs heter *ci vuole*.", en: ""}}
+
+  - id: L027-e10
+    after: L027-c2
+    type: gap
+    line: L027-c2-02
+    et: 15
+    it: "Potrebbe essere un anno! Posso ___?"
+    context: {sv: "Farbrorn vill försöka med koden.", en: ""}
+    options:
+      - {it: "provare", correct: true}
+      - {it: "provo", approved: false, feedback: {sv: "Efter *posso* står verbet i grundform, som i svenskan: *posso provare*.", en: ""}}
+      - {it: "provate", approved: false, feedback: {sv: "*Provate* = ni försöker. Efter *posso* kommer grundformen: *provare*.", en: ""}}
+
+  - id: L027-e11
+    after: L027-c1
+    type: gap
+    line: L027-c1-08
+    et: 15
+    it: "Ma io ___ conosco, ragazzi!"
+    context: {sv: "Julian känner igen Axel och Jacob.", en: ""}
+    options:
+      - {it: "vi", correct: true}
+      - {it: "voi", approved: false, feedback: {sv: "*Voi* = ni. Er heter *vi* och står före verbet: *vi conosco*.", en: ""}}
+      - {it: "loro", approved: false, feedback: {sv: "*Loro* = de. Julian pratar till dem: *vi conosco* = jag känner er.", en: ""}}
+
+  - id: L027-e12
+    after: L027-c2
+    type: dictation
+    line: L027-c2-07          # "Qui ci vuole fantasia!"
+    et: 20
+
+  - id: L027-e13
+    after: L027-c2
+    type: speak
+    line: L027-c1-02
+    et: 15
+    it: "Posso entrare?"
+
+dessert: d-garibaldi

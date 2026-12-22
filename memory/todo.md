@@ -29,7 +29,8 @@ Open items only. Format: `- [ ] (date added) task — context`. When done, delet
 
 ## Content and stories
 - [ ] (2026-12-11) **g-prep-di-a-in: Edvard edits the draft note n-di-per** (*di* as Swedish -s / "av", *per* = för; the uses the dojo asks about). Native check line in content/checks-pending.md.
-- [ ] (2026-12-21) **Next jacob-arc lesson (not L024, which is Hotel Amor; Edvard picks the slot):** Edvard's outline: ch1 Jacob, Axel and the zio search the attic for farfar's suitcase (teaches prepositions of place: fits P1 below); ch2 at the locksmith, Jacob and Axel are surprised to meet Julian again. Teach *chiedere* there (moved from L023; the note n-chiedere is ready in a1.yaml).
+- [ ] (2026-12-22) **E025, the attic (jacob arc; Edvard):** Jacob, Axel and the zio rummage for farfar's suitcase the evening after the match (L023), before the locksmith (L027). No new words; prepositions of place as side words (at most 5; Claude: *su, sotto, dentro, dietro, accanto a*). They get their own lesson a bit later (P1's picture cards belong there).
+- [ ] (2026-12-22) **Jacob arc, open:** farfar's suitcase is still locked at the locksmith's (L027); inside: the Hotel Amor card. *Chiedere* is still untaught (Edvard, L027 q4: later; the note n-chiedere is ready in a1.yaml).
 - [ ] (2026-12-11) **P1:** six drawings for *su, sotto, dentro, dietro, davanti a, accanto a*, in the lesson that teaches them (any noun). Edvard draws.
 - [ ] (2026-12-11) **P3:** at least one *ma, poi* or *però* in every new lesson; order in proposals/pedagogics-2026-12-11.md.
 - [ ] (2026-12-11) **Tap the Swedish narration to see it in Italian** — needs an Italian text per narration line (native check).

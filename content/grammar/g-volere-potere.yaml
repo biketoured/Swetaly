@@ -1,0 +1,48 @@
+# DRAFT 2026-12-22, written by Claude for L027 (the locksmith). volere has been met word by word since L015 (n-volere-forms). Needs native review.
+id: g-volere-potere
+level: A1
+covers:
+  verbs: [w-volere, w-potere]
+  tense: presente
+  persons: [io, tu, lei, noi, voi, loro]
+  skip: []
+title:
+  sv: "*Volere* och *potere*: *voglio*, *posso*…"
+  en: ""
+
+blocks:
+  - id: g-volere-potere-rule
+    type: rule
+    sv: "*Volere* = att vilja, *potere* = att kunna, att få. Båda är oregelbundna. Nästa verb står i grundform, precis som i svenskan: *Posso entrare?* = Får jag komma in? *Volete provare?* = Vill ni försöka?"
+    en: ""
+
+  - id: g-potere-table
+    type: table
+    verb: potere
+    persons: ["io", "tu", "lui / lei / Lei", "noi", "voi", "loro"]
+    forms: ["posso", "puoi", "può", "possiamo", "potete", "possono"]
+    sv_persons: ["jag", "du", "han / hon / det; ni till en person (*Lei*)", "vi", "ni till flera (*voi*)", "de"]
+
+  - id: g-volere-table
+    type: table
+    verb: volere
+    persons: ["io", "tu", "lui / lei / Lei", "noi", "voi", "loro"]
+    forms: ["voglio", "vuoi", "vuole", "vogliamo", "volete", "vogliono"]
+    sv_persons: ["jag", "du", "han / hon / det; ni till en person (*Lei*)", "vi", "ni till flera (*voi*)", "de"]
+
+  - id: n-posso-far
+    type: trap
+    misleads: [sv]
+    title: {sv: "Kan eller får?", en: ""}
+    sv: "*Posso* är både jag kan och jag får: *Posso provare?* = Får jag försöka? Men att kunna något man har lärt sig, som att simma, heter *sapere*. Därifrån kommer *lo so* = jag vet det och *non lo so* = jag vet inte: *lo* (det) står före verbet. Och be hellre med *vorrei* än med *voglio*: *voglio un caffè* låter lite barskt."
+    en: ""
+
+  - id: n-ci-vuole
+    type: contrast
+    misleads: [sv]
+    title: {sv: "*Ci vuole*", en: ""}
+    sv: "*Ci vuole* + en sak = det krävs, det behövs: *ci vuole tempo* (det tar tid), *ci vuole coraggio* (det krävs mod). *Vuole* är samma form som i *lui vuole*. Lär dig det som en fras. Gör likadant med *può essere* (kanske, det kan vara) och *potrebbe essere* (det skulle kunna vara)."
+    en: ""
+    more:
+      sv: "Är det flera saker blir det *ci vogliono*: *ci vogliono due giorni* = det tar två dagar. Svenskans det krävs ändras inte, så det är lätt att glömma."
+      examples: []

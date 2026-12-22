@@ -24,6 +24,7 @@ w-ancora	ancora	86	1490.1
 w-andare	andare	17	7653.5
 w-andiamo	andare	17	7653.5
 w-anno	anno	97	1326.2
+w-aprire	aprire	257	422.1
 w-arrivare	arrivare	132	988.2
 w-attento	attento	471	186.6
 w-avere	avere	5	29017.6
@@ -74,6 +75,7 @@ w-concorso	concorso	4008	10.5
 w-coniglio	coniglio	2434	22.8
 w-conoscere	conoscere	129	998.7
 w-contro	contro	329	306.4
+w-coraggio	coraggio	813	96.0
 w-cosa	cosa	16	7890.7
 w-cosi	così	48	2983.9
 w-costare	costare	845	92.2
@@ -90,6 +92,7 @@ w-e	e	4	30567.9
 w-ecco	ecco	179	715.8
 w-eh	eh	251	432.6
 w-ehi	ehi	-	0
+w-entrare	entrare	168	771.1
 w-essere	essere	2	39108.3
 w-euro	euro	3084	16.2
 w-fabbro	fabbro	6553	4.4
@@ -98,6 +101,7 @@ w-faccio	fare	11	12786.9
 w-facile	facile	468	189.6
 w-fame	fame	770	103.1
 w-famoso	famoso	1110	65.3
+w-fantasia	fantasia	2310	24.6
 w-fare	fare	11	12786.9
 w-festa	festa	376	252.9
 w-festeggiare	festeggiare	1252	55.4
@@ -149,6 +153,7 @@ w-male	male	188	683.4
 w-mamma	mamma	186	689.2
 w-mangiare	mangiare	234	470.3
 w-mano	mano	204	606.2
+w-mappa	mappa	1885	32.2
 w-me	me	47	3073.4
 w-mela	mela	2167	26.6
 w-mercato	mercato	1356	50.0
@@ -199,6 +204,7 @@ w-piccolo	piccolo	209	585.6
 w-piu	più	42	3391.0
 w-pizza	pizza	1686	37.9
 w-poi	poi	125	1054.8
+w-potere	potere	19	7168.4
 w-preferire	preferire	411	226.6
 w-prego	prego	223	512.3
 w-prendere	prendere	67	1977.8
@@ -212,6 +218,7 @@ w-quattro	quattro	420	222.3
 w-questo	questo	22	6836.7
 w-qui	qui	39	3838.4
 w-quindi	quindi	94	1354.7
+w-ragazzo	ragazzo	123	1060.9
 w-ragu	ragù	-	0
 w-re	re	517	169.4
 w-recentemente	recentemente	3727	11.9
@@ -241,6 +248,7 @@ w-signore	signore	85	1494.5
 w-sindaco	sindaco	1400	48.6
 w-soldi	soldo	210	571.4
 w-sorella	sorella	384	248.6
+w-sorpresa	sorpresa	905	84.2
 w-speciale	speciale	539	159.3
 w-squadra	squadra	431	212.2
 w-stadio	stadio	3092	16.1
