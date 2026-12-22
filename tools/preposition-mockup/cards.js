@@ -1,0 +1,32 @@
+// The words and sentences on the cards. Claude's draft: native check pending.
+// kind: place = still picture; way = moves after a tap. hl = the part to highlight. not = never offered together in a quiz (both could be right).
+window.CARDS = [
+  {id:'su', kind:'place', it:'su', sv:'på', s:'La pecora è sulla valigia.', hl:'sulla', t:'Fåret är på resväskan.', not:['sopra']},
+  {id:'sopra', kind:'place', it:'sopra', sv:'över, ovanför', s:'La pecora è sopra la valigia.', hl:'sopra', t:'Fåret är ovanför resväskan.', not:['su']},
+  {id:'sotto', kind:'place', it:'sotto', sv:'under', s:'La pecora è sotto la valigia.', hl:'sotto', t:'Fåret är under resväskan.'},
+  {id:'dentro', kind:'place', it:'dentro', sv:'inuti', s:'La pecora è dentro la valigia.', hl:'dentro', t:'Fåret är inuti resväskan.', not:['dentro2']},
+  {id:'dentro2', kind:'place', it:'dentro', sv:'innanför', s:'La pecora è dentro il recinto.', hl:'dentro', t:'Fåret är innanför staketet.', not:['dentro']},
+  {id:'fuori', kind:'place', it:'fuori da', sv:'utanför', s:'La pecora è fuori dal recinto.', hl:'fuori dal', t:'Fåret är utanför staketet.'},
+  {id:'davanti', kind:'place', it:'davanti a', sv:'framför', s:'La pecora è davanti alla valigia.', hl:'davanti alla', t:'Fåret är framför resväskan.', not:['vicino','accanto']},
+  {id:'dietro', kind:'place', it:'dietro', sv:'bakom', s:'La pecora è dietro la valigia.', hl:'dietro', t:'Fåret är bakom resväskan.', not:['vicino','accanto']},
+  {id:'accanto', kind:'place', it:'accanto a', sv:'bredvid', s:'La pecora è accanto alla valigia.', hl:'accanto alla', t:'Fåret är bredvid resväskan.', not:['vicino','sinistra','destra']},
+  {id:'sinistra', kind:'place', it:'a sinistra di', sv:'till vänster om', s:'La pecora è a sinistra della valigia.', hl:'a sinistra della', t:'Fåret är till vänster om resväskan.', not:['accanto','vicino']},
+  {id:'destra', kind:'place', it:'a destra di', sv:'till höger om', s:'La pecora è a destra della valigia.', hl:'a destra della', t:'Fåret är till höger om resväskan.', not:['accanto','vicino']},
+  {id:'tra', kind:'place', it:'tra', sv:'mellan', s:'La pecora è tra le due valigie.', hl:'tra', t:'Fåret är mellan de två resväskorna.'},
+  {id:'intorno', kind:'place', it:'intorno a', sv:'runt', s:'Le pecore sono intorno alla valigia.', hl:'intorno alla', t:'Fåren är runt resväskan.', many:true},
+  {id:'vicino', kind:'place', it:'vicino a', sv:'nära', s:'La pecora è vicino alla valigia.', hl:'vicino alla', t:'Fåret är nära resväskan.', not:['accanto','sinistra','destra','davanti','dietro']},
+  {id:'lontano', kind:'place', it:'lontano da', sv:'långt från', s:'La pecora è lontano dalla valigia.', hl:'lontano dalla', t:'Fåret är långt från resväskan.'},
+
+  {id:'verso', kind:'way', it:'verso', sv:'mot', s:'La pecora va verso la valigia.', hl:'verso', t:'Fåret går mot resväskan.', not:['avanti','dritto']},
+  {id:'via', kind:'way', it:'via da', sv:'bort från', s:'La pecora va via dalla valigia.', hl:'via dalla', t:'Fåret går bort från resväskan.', not:['avanti','dritto']},
+  {id:'avanti', kind:'way', it:'avanti', sv:'framåt', s:'La pecora va avanti.', hl:'avanti', t:'Fåret går framåt.', not:['dritto','verso','destra2']},
+  {id:'indietro', kind:'way', it:'indietro', sv:'bakåt', s:'La pecora va indietro.', hl:'indietro', t:'Fåret går bakåt.'},
+  {id:'insu', kind:'way', it:'su', sv:'upp', s:'La pecora va su.', hl:'su', t:'Fåret går upp.'},
+  {id:'giu', kind:'way', it:'giù', sv:'ner', s:'La pecora va giù.', hl:'giù', t:'Fåret går ner.'},
+  {id:'sinistra2', kind:'way', it:'a sinistra', sv:'åt vänster', s:'La pecora va a sinistra.', hl:'a sinistra', t:'Fåret går åt vänster.'},
+  {id:'dritto', kind:'way', it:'dritto', sv:'rakt fram', s:'La pecora va dritto.', hl:'dritto', t:'Fåret går rakt fram.', not:['avanti']},
+  {id:'destra2', kind:'way', it:'a destra', sv:'åt höger', s:'La pecora va a destra.', hl:'a destra', t:'Fåret går åt höger.', not:['avanti']},
+  {id:'casa', kind:'way', it:'verso casa', sv:'hemåt', s:'La pecora va verso casa.', hl:'verso casa', t:'Fåret går hemåt.', not:['verso','avanti','dritto']},
+  {id:'diqua', kind:'way', it:'di qua', sv:'häråt', s:'Di qua!', hl:'Di qua', t:'Häråt!'},
+  {id:'dila', kind:'way', it:'di là', sv:'däråt', s:'Di là!', hl:'Di là', t:'Däråt!'},
+];

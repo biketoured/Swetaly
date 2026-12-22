@@ -65,6 +65,7 @@ Hippolangus/
 │   └─ public/           icon; content.json is generated, not committed
 │
 ├─ tools/pizza-mockup/  index.html only: the design mockup of the pizza collection (all 100 pizzas, the shelf, the card, the welcome), kept as a picture of how it was designed (Edvard 2026-12-22); the scripts that made it are deleted (git history keeps them); the live data is content/pizzas.yaml, the drawing app/src/ui/pizzaArt.ts
+├─ tools/preposition-mockup/  cards.html: the 27 picture cards for place and direction words with a quiz and a dark mode button; cards.js (words), art.js (drawing), page.js (the page). Not in the app yet
 ├─ tools/palette/        palette picker, open in a browser: research.html = the research rule (OKLCH, contrast and colour-blindness checks); index.html = the old golden-angle rule
 └─ .claude/              agents/ (the panel and personas), skills/: lesson-loop/ (ours), accessibility/, performance/, web-quality-audit/ (copied from addyosmani/web-quality-skills, MIT; SOURCE.md in each)
 ```
