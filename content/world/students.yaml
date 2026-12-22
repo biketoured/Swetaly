@@ -26,7 +26,8 @@ characters:
   - {id: inger, name: "Inger", first: L017, about: {sv: "Äldre dam i Visby. Säljer ull och garn i ett litet hus och har en gård med hundra får utanför stan, där hon gör ost. Bodde som ung på Sardinien och träffade där sin man Efisio, en sardinier, på en fåravelstävling; de flyttade till Gotland. Talar långsam italienska. Hörde studenterna prata italienska utanför sin butik och bjöd in dem (Edvard, L017–L018)."}}
   - {id: efisio, name: "Efisio", first: L018, about: {sv: "Ingers make, från Sardinien. De träffades på en fåravelstävling där och flyttade till Gotland. Sköter fåren på gården (Edvard, L018 q3)."}}
   - {id: brevet, name: "Brevet", first: L015, about: {sv: "Avsändaren av ett brev innan man vet vem det är (L015: Marta och Luca)."}}   # speaker label, not a person
-  - {id: alice-lillebror, name: "Alices lillebror", first: L015, about: {sv: "Tar studenten i juni (Edvard, L015, 2026-12-10). Inget namn ännu."}}
+  - {id: alice-lillebror, name: "Emil", first: L015, about: {sv: "Alices lillebror, 19. Tar studenten i juni (Edvard, L015, 2026-12-10); studentfesten är den 19 juni 2027 (L026). (Namnet: Claude, L026-utkast.)"}}
+  - {id: alice-syster, name: "Alices syster", first: L026, about: {sv: "Alice har också en syster (Edvard, L026 q4). Inget namn ännu."}}
   - {id: matteo, name: "Matteo", about: {sv: "Student (från Edvards utkast)."}}
   - {id: silvia, name: "Silvia", about: {sv: "Student (från Edvards utkast)."}}
   - {id: carlo, name: "Carlo", about: {sv: "Driver Pizzeria Sorpresa och skämtar med gästerna (från Edvards utkast)."}}

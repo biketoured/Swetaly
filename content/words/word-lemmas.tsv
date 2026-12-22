@@ -97,9 +97,11 @@ w-facciata	facciata	6772	4.1
 w-faccio	fare	11	12786.9
 w-facile	facile	468	189.6
 w-fame	fame	770	103.1
+w-famoso	famoso	1110	65.3
 w-fare	fare	11	12786.9
 w-festa	festa	376	252.9
 w-festeggiare	festeggiare	1252	55.4
+w-figlio	figlio	200	633.7
 w-film	film	426	219.5
 w-finalmente	finalmente	633	131.7
 w-fontana	fontana	4881	7.6
@@ -126,6 +128,9 @@ w-idea	idea	207	588.9
 w-il	il	1	51393.3
 w-in	in	10	12890.6
 w-inverno	inverno	2248	25.4
+w-invitare	invitare	736	108.0
+w-invitato	invitato	2630	20.6
+w-invito	invito	3511	13.1
 w-io	io	35	4746.7
 w-isola	isola	1226	56.7
 w-italiano	italiano	1766	35.2
@@ -145,6 +150,7 @@ w-mamma	mamma	186	689.2
 w-mangiare	mangiare	234	470.3
 w-mano	mano	204	606.2
 w-me	me	47	3073.4
+w-mela	mela	2167	26.6
 w-mercato	mercato	1356	50.0
 w-mese	mese	304	335.9
 w-mio	mio	32	5320.9
@@ -205,6 +211,7 @@ w-quanto	quanto	101	1271.3
 w-quattro	quattro	420	222.3
 w-questo	questo	22	6836.7
 w-qui	qui	39	3838.4
+w-quindi	quindi	94	1354.7
 w-ragu	ragù	-	0
 w-re	re	517	169.4
 w-recentemente	recentemente	3727	11.9
@@ -212,6 +219,7 @@ w-repubblica	repubblica	3683	12.2
 w-riparazione	riparazione	4781	7.9
 w-riposare	riposare	870	87.9
 w-rosa	rosa	1601	40.7
+w-sabato	sabato	1534	43.1
 w-salame	salame	7342	3.5
 w-salute	salute	817	95.4
 w-sciopero	sciopero	4487	8.7
@@ -227,10 +235,12 @@ w-sette	sette	868	88.3
 w-settimana	settimana	255	426.3
 w-sfogliatella	sfogliatella	-	0
 w-si	sì	56	2320.8
+w-sicuramente	sicuramente	834	93.7
 w-signora	signora	185	690.0
 w-signore	signore	85	1494.5
 w-sindaco	sindaco	1400	48.6
 w-soldi	soldo	210	571.4
+w-sorella	sorella	384	248.6
 w-speciale	speciale	539	159.3
 w-squadra	squadra	431	212.2
 w-stadio	stadio	3092	16.1
@@ -255,6 +265,7 @@ w-trovare	trovare	74	1797.8
 w-tuo	tuo	45	3096.3
 w-turista	turista	3738	11.8
 w-tutto	tutto	34	5031.1
+w-ultimo	ultimo	460	192.5
 w-un	un	8	23307.7
 w-un-po	po'	901	84.9
 w-uno	uno	683	119.7
@@ -273,6 +284,7 @@ w-vino	vino	1004	74.9
 w-visitare	visitare	1463	46.1
 w-voi	voi	138	941.9
 w-volere	volere	24	6701.5
+w-volta	volta	144	905.4
 w-vorrei	volere	24	6701.5
 w-zio	zio	703	114.4
 w-zucchero	zucchero	2129	27.3

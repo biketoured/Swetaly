@@ -558,8 +558,8 @@ words:
     it: "il nonno"
     pos: noun
     gender: m
-    forms: ["nonno"]
-    sv: "morfadern, farfadern; (tilltal) morfar, farfar"
+    forms: ["nonno", "nonni"]
+    sv: "morfadern, farfadern; (tilltal) morfar, farfar; *i nonni* = mor- och farföräldrarna"
     en: ""
 
   - id: w-tagliare
@@ -644,8 +644,8 @@ words:
     it: "lo zio"
     pos: noun
     gender: m
-    forms: ["zio"]
-    sv: "farbrodern, morbrodern"
+    forms: ["zio", "zii"]
+    sv: "farbrodern, morbrodern; *gli zii* = farbröder, morbröder, fastrar och mostrar"
     en: ""
 
   - id: w-motocicletta
@@ -713,7 +713,7 @@ words:
     # shown in L003's note n-cosa-come ("Come? (Va? Hur sa?)"), first drilled in L009 (devil's advocate, L009 review)
   - {id: w-andiamo,      it: "andiamo!",     pos: phrase, forms: ["andiamo"],      sv: "nu går vi!, kom nu! (av *andare*, att gå)", en: "", prompt: "nu går vi!, kom nu!"}
   - {id: w-me,           it: "me",           pos: pronoun, forms: ["me"],          sv: "mig (efter preposition: *per me* = till mig)", en: "", prompt: "mig (efter preposition)"}
-  - {id: w-tuo,          it: "tuo",          pos: adj,    forms: ["tuo", "tua"],   sv: "din, ditt (*tuo* med *il*-ord, *tua* med *la*-ord)", en: ""}
+  - {id: w-tuo,          it: "tuo",          pos: adj,    forms: ["tuo", "tua", "tuoi"],   sv: "din, ditt (*i tuoi* = dina; *tuo* med *il*-ord, *tua* med *la*-ord)", en: ""}
   - {id: w-tutto-bene,   it: "tutto bene?",  pos: phrase, forms: ["tutto bene"],   sv: "är allt bra?; *tutto bene* = allt är bra", en: ""}
   - {id: w-panino,       it: "il panino",    pos: noun, gender: m, forms: ["panino", "panini"], sv: "smörgåsen (fralla med fyllning). En *panino*, två *panini*: svenskans en panini är italienskans plural.", en: "", prompt: "smörgåsen (fralla med fyllning)"}
   - {id: w-caffellatte,  it: "il caffellatte", pos: noun, gender: m, forms: ["caffellatte"], sv: "kaffe med mycket varm mjölk (det svenskar kallar latte)", en: ""}
@@ -841,7 +841,7 @@ words:
   - {id: w-vedere,       it: "vedere",         pos: verb,   conj: ere, sv: "att se (*per vedere* = för att se)", en: ""}   # L014 new word (Edvard 2026-12-09: cap 15, all drilled)
   - {id: w-bello,        it: "bello",          pos: adj,  forms: ["bello", "bella"], sv: "vacker, fin (*una bella isola* = en vacker ö)", en: ""}   # L014 new word (Edvard 2026-12-09)
   - {id: w-mangiare,     it: "mangiare",       pos: verb,   conj: are, sv: "att äta (*mangi* = du äter)", en: ""}   # L014 new word (Edvard's line c2-12)
-  - {id: w-amico,        it: "l'amico",        pos: noun, gender: m, forms: ["amico", "amica"], sv: "vännen, kompisen (*un amico* = en vän)", en: ""}   # L014 new word (Edvard's line c2-03)
+  - {id: w-amico,        it: "l'amico",        pos: noun, gender: m, forms: ["amico", "amica", "amici"], sv: "vännen, kompisen (*un amico* = en vän; *gli amici* = vännerna)", en: ""}   # L014 new word (Edvard's line c2-03)
   - {id: w-che,          it: "che",            pos: conj,   forms: ["che"], sv: "att (*la cosa è che…* = grejen är att…); vad (*che strano*! = vad konstigt!)", en: "", prompt: "att (grejen är att …)"}   # L014 new word (Edvard's lines c1-12, c2-12)
   - {id: w-strano,       it: "strano",         pos: adj,  forms: ["strano", "strana"], sv: "konstig, märklig (*che strano*! = vad konstigt!)", en: ""}   # L014 side word (Edvard)
 
@@ -869,7 +869,20 @@ words:
         sv: "Alla verb som utförs av \"vi\" (*noi*) i nutid slutar på *-amo*, eller egentligen *-iamo*: det kommer alltid ett i före: *parl-iamo*, *ved-iamo*. Samtidigt betyder *amo* jag älskar. Italienare älskar att vara och göra saker tillsammans. För att minnas verbens vi-form är *-amo* en bergsäker minnesregel, precis som *-o* för jag-form och *-i* för du-form. Det ska vi minnas! *Lo ricordiamo*!"
         en: ""
   - {id: w-giugno,       it: "giugno",         pos: noun, gender: m, forms: ["giugno"], sv: "juni (*il due giugno* = den andra juni)", en: ""}
-  - {id: w-fratello,     it: "il fratello",    pos: noun, gender: m, forms: ["fratello"], sv: "brodern (*mio fratello* = min bror)", en: ""}
+  - id: w-fratello
+    it: "il fratello"
+    pos: noun
+    gender: m
+    forms: ["fratello", "fratelli"]
+    sv: "brodern (*mio fratello* = min bror); *i fratelli* = bröderna, syskonen"
+    en: ""
+    notes:
+      - id: n-fratelli-syskon
+        type: contrast
+        misleads: [sv]
+        title: {sv: "Bröder eller syskon?", en: ""}
+        sv: "Italienskan har inget vardagligt ord för syskon. Man säger *i fratelli*, bröderna, även när systrarna är med. På samma sätt är *i figli* barnen, *gli zii* alla mostrar, fastrar, farbröder och morbröder, och *i nonni* mor- och farföräldrarna. Så om någon frågar *Hai fratelli?* kan du svara: *Sì, una sorella*. Och artikeln? *Mio fratello* klarar sig utan, men i plural måste den med: *i miei fratelli*."
+        en: ""
   - {id: w-citta,        it: "la città",       pos: noun, gender: f, forms: ["città"], sv: "staden", en: ""}
   - {id: w-vecchio,      it: "vecchio",        pos: adj,    forms: ["vecchio", "vecchia", "vecchi", "vecchie"], sv: "gammal (*la città vecchia* = gamla stan)", en: ""}
   - {id: w-volere,       it: "volere",         pos: verb,   forms: ["voglio", "vuoi", "vuole", "vogliamo", "volete", "vogliono", "vorreste"], tables: {condizionale: ["vorrei", "vorresti", "vorrebbe", "vorremmo", "vorreste", "vorrebbero"]}, sv: "att vilja (*vuoi* = du vill, *vuole* = han/hon vill; *vorreste?* = skulle ni vilja?)", en: "", notes: [{id: n-volere-forms, type: trap, misleads: [it], sv: "*Volere* följer inte reglerna: *voglio*, *vuoi*, *vuole*, *vogliamo*, *volete*, *vogliono*. Lär dig dem som de är; hela verbet kommer i L027. Lägg märke till *vogliono*: de-formen slutar på *-ono*, inte *-ano*, eftersom *volere* inte är ett *-are*-verb.", en: ""}]}   # irregular; the grammar point is g-volere-potere
@@ -1097,3 +1110,23 @@ words:
   - {id: w-i-miei-calzini, it: "i miei calzini", pos: phrase, forms: ["i miei calzini"], sv: "mina strumpor (*i miei* = mina)", en: ""}   # Edvard's line
   - {id: w-probabilmente, it: "probabilmente", pos: adverb, forms: ["probabilmente"], sv: "förmodligen, troligen (jfr engelska probably)", en: ""}   # Edvard's line; cognate
   - {id: w-turista,      it: "il/la turista",  pos: noun, forms: ["turista"], sv: "turisten (samma form för man och kvinna)", en: ""}   # Edvard's line; cognate
+  # L026 (2026-12-22, Claude, from Edvard's brief: the invitations and the graduation party)
+  - {id: w-invito,       it: "l'invito",       pos: noun, gender: m, forms: ["invito", "inviti"], sv: "inbjudan (*gli inviti* = inbjudningarna)", en: ""}   # before invitare: "invito, inviti" are also verb forms, and the first entry wins
+  - {id: w-invitare,     it: "invitare",       pos: verb, conj: are, sv: "att bjuda in (*vorrei invitare* = jag skulle vilja bjuda in)", en: ""}
+  - {id: w-invitato,     it: "l'invitato",     pos: noun, gender: m, forms: ["invitato", "invitati"], sv: "den inbjudna gästen (*siete tutti invitati* = ni är alla inbjudna)", en: ""}
+  - id: w-hai-invitato
+    it: "hai invitato…?"
+    pos: phrase
+    forms: ["hai invitato"]
+    sv: "har du bjudit in…? (lär dig det som en fras, regeln kommer senare)"
+    en: ""
+    prompt: "har du bjudit in …?"
+  - {id: w-quindi,       it: "quindi",         pos: adverb, forms: ["quindi"], sv: "så, alltså", en: ""}
+  - {id: w-ultimo,       it: "ultimo",         pos: adj,  forms: ["ultimo", "ultima", "ultimi", "ultime"], sv: "sista, senaste (*l'ultima volta* = sista gången)", en: ""}
+  - {id: w-volta,        it: "la volta",       pos: noun, gender: f, forms: ["volta", "volte"], sv: "gången (*l'ultima volta* = sista gången)", en: ""}
+  - {id: w-figlio,       it: "il figlio",      pos: noun, gender: m, forms: ["figlio", "figli"], sv: "sonen (*i figli* = barnen, sönerna)", en: ""}
+  - {id: w-sorella,      it: "la sorella",     pos: noun, gender: f, forms: ["sorella", "sorelle"], sv: "systern (*mia sorella* = min syster)", en: ""}
+  - {id: w-sabato,       it: "sabato",         pos: noun, gender: m, forms: ["sabato"], sv: "lördag; på lördag; uttal SÀ-ba-to", en: ""}
+  - {id: w-famoso,       it: "famoso",         pos: adj,  forms: ["famoso", "famosa", "famosi", "famose"], sv: "känd, berömd (*famosa per* = känd för)", en: ""}   # known word (cognate)
+  - {id: w-sicuramente,  it: "sicuramente",    pos: adverb, forms: ["sicuramente"], sv: "säkert, garanterat (*sicuro* + *-mente*)", en: ""}   # known word (Edvard's edit)
+  - {id: w-mela,         it: "la mela",        pos: noun, gender: f, forms: ["mela", "mele"], sv: "äpplet (*le mele* = äpplena)", en: ""}

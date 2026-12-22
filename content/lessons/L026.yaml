@@ -1,0 +1,234 @@
+# L026: Gli invitati. DRAFT by Claude (2026-12-22), lesson loop step 5.
+# Work file: content/drafts/L026.md. Edvard's brief: students arc, June 2027, after Gotland. Ch1: Alice writes the invitations.
+# Ch2: her little brother's graduation party; her relatives hear about Trento and ask what it is famous for. Luca: Le mele!
+# Grammar: the plural articles i, gli, le. All Italian needs a native check.
+
+id: L026
+schema: 1
+kind: core
+arc: students                      # Edvard, 2026-12-22
+status: draft
+checked_by: null
+level: A1
+theme:
+  sv: "Gli invitati"
+  en: ""
+scene:
+  sv: "Linköping i mitten av juni. Snart är det sommarlov, och vännerna ska åka hem åt varsitt håll."
+  en: ""
+grammar: [g-def-article-pl]
+specials: []
+pronunciation: []
+previously: [L015-c2-14, L015-c2-15, L015-c2-16]   # Alice's brother graduates; "Dov'è la mia festa?"; the white caps
+
+new_words:     # 10 items. Edvard's: invitare, invito, invitato, hai invitato (a chunk: the past tense comes later), quindi, ultima volta, figlio. Claude: sorella (q4), sabato (the date)
+  [w-invitare, w-invito, w-invitato, w-hai-invitato, w-quindi, w-ultimo, w-volta, w-figlio, w-sorella, w-sabato]
+known_words: [w-famoso, w-sicuramente]   # famous; sicuro (L024) + -mente: Edvard's edit
+side_words: [w-mela]                     # a card would give the ending away; taught in the next Trento story (Edvard: apple-heavy)
+names: [Emil, "19"]
+ending: [L026-c2-27, L026-c2-28, L026-c2-29, L026-c2-30]   # Le mele! after the dessert
+
+chapters:
+  - id: L026-c1
+    title: {sv: "Gli inviti", en: ""}
+    et: 80
+    lines:
+      - {id: L026-c1-01, action: {sv: "Efter besöket hos Inger spenderade de ett par dagar till i Visby. De bestämde sig för att ha en sommarfest tillsammans innan de skulle hem över sommaren.", en: ""}}   # Edvard
+      - {id: L026-c1-02, action: {sv: "Nu sitter de vid Martas köksbord i Linköping. Alice har löst det där med festen: hennes familj ska ändå ha en, och hon skriver de sista inbjudningskorten. Felix ser dyster ut.", en: ""}}
+      - {id: L026-c1-03, who: felix, it: "Quindi… è l'ultima volta?", sv: "Så… det är sista gången?", cl: "Så… är den sista gången?"}   # Edvard: quindi, ultima volta
+      - {id: L026-c1-04, who: alice, it: "No! Sabato festeggiamo!", sv: "Nej! På lördag ska vi festa!", cl: "Nej! Lördag vi-firar!"}
+      - {id: L026-c1-05, who: alice, it: "Ecco gli inviti. Vorrei invitare anche voi!", sv: "Här är inbjudningarna. Jag skulle vilja bjuda in er också!", cl: "Här-är de inbjudningarna. Jag-skulle-vilja bjuda-in också er!"}
+      - {id: L026-c1-06, who: luca,  it: "Un invito per noi?", sv: "En inbjudan till oss?", cl: "En inbjudan för oss?"}
+      - {id: L026-c1-07, action: {sv: "Marta läser högt från kortet.", en: ""}}
+      - {id: L026-c1-08, who: marta, it: "Sabato 19 giugno. Siete tutti invitati!", sv: "Lördagen den 19 juni. Ni är alla inbjudna!", cl: "Lördag 19 juni. Ni-är alla inbjudna!"}   # the date in writing (Edvard)
+      - {id: L026-c1-09, who: luca,  it: "E chi altro vuoi invitare?", sv: "Och vilka fler vill du bjuda in?", cl: "Och vem annan du-vill bjuda-in?"}
+      - {id: L026-c1-10, who: alice, it: "I nonni e gli zii con i figli.", sv: "Mor- och farföräldrarna och mina mostrar och farbröder med barnen.", cl: "De mor-och-farföräldrarna och de farbröderna med de barnen."}
+      - {id: L026-c1-11, who: luca,  it: "Hai invitato i tuoi fratelli?", sv: "Har du bjudit in dina syskon?", cl: "Du-har bjudit-in de dina syskon?"}   # Edvard
+      - {id: L026-c1-12, who: alice, it: "Certo! Mia sorella… e mio fratello.", sv: "Visst! Min syster… och min bror.", cl: "Säkert! Min syster… och min bror."}
+      - {id: L026-c1-13, who: alice, it: "La festa è per lui!", sv: "Det är hans fest!", cl: "Den festen är för honom!"}
+      - {id: L026-c1-14, who: felix, it: "Quanti sono gli invitati?", sv: "Hur många gäster blir det?", cl: "Hur-många är de inbjudna?"}
+      - {id: L026-c1-15, who: alice, it: "Cinquanta.", sv: "Femtio.", cl: "Femtio."}
+      - {id: L026-c1-16, who: luca,  it: "Cinquanta?! Come le pecore di mio nonno!", sv: "Femtio?! Som min farfars får!", cl: "Femtio?! Som de fåren av min farfar!"}
+    shows_notes: [n-fratelli-syskon]
+
+  - id: L026-c2
+    title: {sv: "La festa", en: ""}
+    et: 130
+    lines:
+      - {id: L026-c2-01, action: {sv: "Lördagen den 19 juni, i Alices föräldrars trädgård. Björkris, blågula ballonger och ett stort plakat med ett foto: en bebis i en balja, helt utan kläder.", en: ""}}
+      - {id: L026-c2-02, who: marta, it: "È tuo fratello?!", sv: "Är det din bror?!", cl: "Är din bror?!"}
+      - {id: L026-c2-03, who: alice, it: "Sì… ma adesso è grande!", sv: "Ja… men nu är han stor!", cl: "Ja… men nu han-är stor!"}
+      - {id: L026-c2-04, action: {sv: "Emil kommer ut på trappan i vit studentmössa, nitton år och kvällens huvudperson. Äntligen får Marta träffa honom, och hon pussar honom på båda kinderna. Han blir röd som en tomat. Alice presenterar alla, på italienska för vännernas skull.", en: ""}}   # Edvard, q2: the brother is the focus of the evening
+      - {id: L026-c2-05, who: alice, it: "Ciao a tutti! Ecco gli amici italiani…", sv: "Hej allihop! Här är mina italienska vänner…", cl: "Hej till alla! Här-är de vännerna italienska…"}
+      - {id: L026-c2-06, who: felix, it: "…e io!", sv: "…och jag!", cl: "…och jag!"}   # his "E io?!" from L015
+      - {id: L026-c2-07, who: alice, it: "Ecco mia sorella e gli zii con i figli.", sv: "Här är min syster och mostrar och farbröder med barnen.", cl: "Här-är min syster och de farbröderna med de barnen."}
+      - {id: L026-c2-08, action: {sv: "Luca kan inte slita blicken från studentmössan. Emil skrattar, tar av sig den och sätter den på Lucas huvud. Alla applåderar.", en: ""}}
+      - {id: L026-c2-09, who: luca,  it: "Finalmente! Ecco la mia festa!", sv: "Äntligen! Här är min fest!", cl: "Äntligen! Här-är den min fest!"}   # answers his "Dov'è la mia festa?" (L015-c2-15)
+      - {id: L026-c2-10, action: {sv: "Vid långbordet har Marta hamnat bredvid en gammal farbror som inte kan ett ord italienska. De skrattar så att de gråter.", en: ""}}
+      - {id: L026-c2-11, who: felix, it: "Non capisco. Lui parla italiano?", sv: "Jag förstår inte. Pratar han italienska?", cl: "Inte jag-förstår. Han pratar italienska?"}
+      - {id: L026-c2-12, who: luca,  it: "No. Marta parla con le mani!", sv: "Nej. Marta pratar med händerna!", cl: "Nej. Marta pratar med de händerna!"}   # Edvard, q3
+      - {id: L026-c2-13, who: alice, it: "È sicuramente di Napoli!", sv: "Hon är garanterat från Neapel!", cl: "Hon-är säkert av Neapel!"}   # Edvard
+      - {id: L026-c2-14, action: {sv: "Farbrodern lär Marta en snapsvisa. Marta lär farbrodern att säga mamma mia med rätt handrörelse. Felix suckar.", en: ""}}
+      - {id: L026-c2-15, who: felix, it: "È l'ultima volta…", sv: "Det är sista gången…", cl: "Är den sista gången…"}
+      - {id: L026-c2-16, who: marta, it: "No, Felix! Ci vediamo in Italia!", sv: "Nej, Felix! Vi ses i Italien!", cl: "Nej, Felix! Oss vi-ser i Italien!"}
+      - {id: L026-c2-17, action: {sv: "Pappa håller tal för Emil, och alla ropar hurra. Så frågar någon vart Alice ska åka på sitt utbyte. Det har hon inte berättat.", en: ""}}   # Edvard: they knew about the exchange, not where
+      - {id: L026-c2-18, who: alice, it: "Vado a Trento!", sv: "Jag ska till Trento!", cl: "Jag-går till Trento!"}
+      - {id: L026-c2-19, action: {sv: "Tystnad. Släktingarna tittar på varandra. Emil har lärt sig något av Luca.", en: ""}}
+      - {id: L026-c2-20, who: alice-lillebror, it: "E la mia festa?!", sv: "Och min fest då?!", cl: "Och den min fest?!"}   # story editor: the brother stays in focus (Edvard, q2); echoes L015-c2-15
+      - {id: L026-c2-21, action: {sv: "Alla skrattar. Sedan kommer frågorna från alla håll, på svenska. Alice får tolka.", en: ""}}   # Edvard, q1 A
+      - {id: L026-c2-22, who: alice, it: "Luca, dov'è Trento?", sv: "Luca, var ligger Trento?", cl: "Luca, var-är Trento?"}
+      - {id: L026-c2-23, who: luca,  it: "In Italia, in montagna.", sv: "I Italien, uppe i bergen.", cl: "I Italien, i berg."}
+      - {id: L026-c2-24, action: {sv: "En moster har hört att de pratar tyska där. Felix vaknar till.", en: ""}}
+      - {id: L026-c2-25, who: alice, it: "Quindi… è una città tedesca?", sv: "Så… är det en tysk stad?", cl: "Så… är en stad tysk?"}
+      - {id: L026-c2-26, who: felix, it: "No! Ma io sono tedesco!", sv: "Nej! Men jag är tysk!", cl: "Nej! Men jag är tysk!"}   # Edvard
+      - {id: L026-c2-27, action: {sv: "Mormor har väntat på sin tur. Hon lutar sig fram och ställer den sista frågan. Alice översätter.", en: ""}}
+      - {id: L026-c2-28, who: alice, it: "E per cosa è famosa Trento?", sv: "Och vad är Trento känt för?", cl: "Och för vad är känt Trento?"}   # Edvard
+      - {id: L026-c2-29, action: {sv: "Femtio gäster tittar på Luca. Han tänker på bergen, slottet, farfars får och sin nonna. Han rättar till studentmössan.", en: ""}}
+      - {id: L026-c2-30, who: luca,  it: "Le mele!", sv: "Äpplen!", cl: "De äpplena!"}   # Edvard's abrupt ending
+    shows_notes: []
+
+exercises:
+  - id: L026-e01
+    after: L026-c1
+    type: gap
+    line: L026-c1-10
+    et: 15
+    it: "I nonni e ___ zii con i figli."
+    context: {sv: "Alice räknar upp gästerna.", en: ""}
+    options:
+      - {it: "gli", correct: true}
+      - {it: "i", approved: false, feedback: {sv: "*Lo zio* börjar på *z*. Då blir det *gli* i plural: *gli zii*.", en: ""}}
+      - {it: "le", approved: false, feedback: {sv: "*Le* är för hon-ord. *Lo zio* är ett han-ord på *z*: *gli zii*.", en: ""}}
+
+  - id: L026-e02
+    after: L026-c1
+    type: gap
+    line: L026-c1-16
+    et: 15
+    it: "Come ___ pecore di mio nonno!"
+    context: {sv: "Femtio gäster: precis som farfars får.", en: ""}
+    options:
+      - {it: "le", correct: true}
+      - {it: "i", approved: false, feedback: {sv: "*La pecora* är ett hon-ord. *La* blir *le*: *le pecore*.", en: ""}}
+      - {it: "la", approved: false, feedback: {sv: "*La pecora* är ett får. Flera: *le pecore*.", en: ""}}
+
+  - id: L026-e03
+    after: L026-c1
+    type: gap
+    line: L026-c1-05
+    et: 15
+    it: "Ecco ___ inviti."
+    context: {sv: "Alice visar korten.", en: ""}
+    options:
+      - {it: "gli", correct: true}
+      - {it: "i", approved: false, feedback: {sv: "*Invito* börjar på en vokal. *L'invito* blir *gli inviti*.", en: ""}}
+      - {it: "l'", approved: false, feedback: {sv: "*L'invito* är en inbjudan. Flera: *gli inviti*.", en: ""}}
+
+  - id: L026-e04
+    after: L026-c1
+    type: translate
+    line: L026-c1-11
+    et: 25
+    sv: "Har du bjudit in dina syskon?"
+    it: "Hai invitato i tuoi fratelli?"
+    accept: ["Tu hai invitato i tuoi fratelli?"]
+    common_errors:
+      - {it: "Hai invitato tuoi fratelli?", feedback: {sv: "I plural behövs artikeln: *i tuoi fratelli*. Bara en ensam släkting klarar sig utan: *tuo fratello*.", en: ""}}
+
+  - id: L026-e05
+    after: L026-c1
+    type: translate
+    line: L026-c1-04
+    et: 20
+    sv: "På lördag ska vi festa!"
+    it: "Sabato festeggiamo!"
+    accept: ["Sabato noi festeggiamo!", "Noi festeggiamo sabato!", "Festeggiamo sabato!"]
+
+  - id: L026-e06
+    after: L026-c1
+    type: choice
+    et: 15
+    prompt: {sv: "Hur många gäster blir det?", en: ""}
+    options:
+      - {it: "Cinquanta", correct: true}
+      - {it: "Cinque", approved: false, feedback: {sv: "*Cinque* är fem. Det blir femtio: *cinquanta*.", en: ""}}
+      - {it: "Cento", approved: false, feedback: {sv: "*Cento* är hundra. Det blir femtio: *cinquanta*.", en: ""}}
+
+  - id: L026-e07
+    after: L026-c2
+    type: gap
+    line: L026-c2-05
+    et: 15
+    it: "Ciao a tutti! Ecco ___ amici italiani…"
+    context: {sv: "Alice presenterar sina vänner.", en: ""}
+    options:
+      - {it: "gli", correct: true}
+      - {it: "i", approved: false, feedback: {sv: "*Amico* börjar på en vokal: *l'amico*, *gli amici*.", en: ""}}
+      - {it: "le", approved: false, feedback: {sv: "*Le* är för hon-ord. *L'amico* är ett han-ord på vokal: *gli amici*.", en: ""}}
+
+  - id: L026-e08
+    after: L026-c2
+    type: gap
+    line: L026-c2-12
+    et: 15
+    it: "No. Marta parla con ___ mani!"
+    context: {sv: "Farbrodern kan ingen italienska. Hur pratar Marta?", en: ""}
+    options:
+      - {it: "le", correct: true}
+      - {it: "i", approved: false, feedback: {sv: "*Mano* slutar på *-o* men är ett hon-ord: *la mano*, *le mani*.", en: ""}}
+      - {it: "gli", approved: false, feedback: {sv: "*La mano* är ett hon-ord, så det blir *le mani*.", en: ""}}
+
+  - id: L026-e09
+    after: L026-c2
+    type: gap
+    line: L026-c1-11          # recalled from chapter 1 (SLA)
+    et: 15
+    it: "Hai invitato ___ tuoi fratelli?"
+    context: {sv: "Vad frågade Luca om Alices syskon?", en: ""}
+    options:
+      - {it: "i", correct: true}
+      - {it: "gli", approved: false, feedback: {sv: "Artikeln rättar sig efter nästa ord. *Tuoi* börjar på ett vanligt *t*: *i tuoi fratelli*.", en: ""}}
+      - {it: "il", approved: false, feedback: {sv: "*Il* är för en. Syskonen är flera: *i tuoi fratelli*.", en: ""}}
+
+  - id: L026-e10
+    after: L026-c2
+    type: choice
+    et: 15
+    prompt: {sv: "En släkting undrar var Trento ligger. Vad svarar Luca?", en: ""}
+    options:
+      - {it: "In Italia, in montagna.", correct: true}
+      - {it: "È una città tedesca.", approved: false, feedback: {sv: "Det trodde mostern. Luca: *In Italia, in montagna*.", en: ""}}
+      - {it: "È sicuramente di Napoli!", approved: false, feedback: {sv: "Det säger Alice om Marta. Trento ligger *in Italia, in montagna*.", en: ""}}
+
+  - id: L026-e11
+    after: L026-c2
+    type: translate
+    line: L026-c2-15
+    et: 20
+    sv: "Det är sista gången…"
+    it: "È l'ultima volta…"
+    common_errors:
+      - {it: "E l'ultima volta…", result: accent-meaning, feedback: {sv: "Med accent: *è* = är, *e* = och.", en: ""}, notes: [n-e-accent]}
+
+  - id: L026-e12
+    after: L026-c2
+    type: translate
+    line: L026-c2-25
+    et: 20
+    sv: "Så… är det en tysk stad?"
+    it: "Quindi… è una città tedesca?"
+
+  - id: L026-e13
+    after: L026-c2
+    type: dictation
+    line: L026-c1-14          # "Quanti sono gli invitati?"
+    et: 20
+
+  - id: L026-e14
+    after: L026-c2
+    type: speak
+    line: L026-c2-16
+    et: 15
+    it: "Ci vediamo in Italia!"
+
+dessert: d-fratello

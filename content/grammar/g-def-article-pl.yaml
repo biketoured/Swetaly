@@ -1,0 +1,33 @@
+# DRAFT 2026-12-22, written by Claude for L026 (the graduation party). Builds on g-gender-def-sg (il, la, l'), n-lo-uno (lo)
+# and g-plural-nouns. Needs native review.
+id: g-def-article-pl
+level: A1
+covers:
+  articles: [i, gli, le]
+  skip: []
+title:
+  sv: "*I*, *gli*, *le*: bestämd artikel i plural"
+  en: ""
+
+blocks:
+  - id: g-def-article-pl-rule
+    type: rule
+    sv: "I svenskan sitter artikeln sist: får*en*, händer*na*. I italienskan står den först, och den byter form när orden blir flera. *Il* blir *i* (*il nonno, i nonni*). *Lo* och *l'* blir *gli* för han-ord (*lo zio, gli zii*; *l'amico, gli amici*). *La* och *l'* blir *le* för hon-ord (*la pecora, le pecore*; *l'isola, le isole*)."
+    en: ""
+
+  - id: g-def-article-pl-table
+    type: table
+    headers: ["en", "flera", "exempel"]
+    persons: ["il", "lo, l' (han-ord)", "la, l' (hon-ord)"]
+    forms: ["i", "gli", "le"]
+    sv_persons: ["i nonni, i figli", "gli zii, gli amici, gli invitati", "le pecore, le isole"]
+
+  - id: n-gli-when
+    type: contrast
+    misleads: [sv]
+    title: {sv: "När blir det *gli*?", en: ""}
+    sv: "Kan du ordets singular kan du också pluralen: han-ord med *il* får *i*, han-ord med *lo* eller *l'* får *gli*. Därför *gli ospiti* (vokal), *gli zii* (*z*) och *gli studenti* (*s* + konsonant). Alla hon-ord får *le*, och *le* förkortas aldrig: *le isole*, inte *l'isole*. Och *le mani* ser ut som ett han-ord men är ett hon-ord: *la mano, le mani*."
+    en: ""
+    more:
+      sv: "*Gli* uttalas ungefär *lji*. Artikeln rättar sig efter ordet som kommer närmast: *gli amici*, men *i miei amici*.\n\nVännerna är lite kluriga. *L'amico* blir *gli amici*, med mjukt c. *L'amica* blir *le amiche*, med h, för att behålla k-ljudet. Är sällskapet blandat säger man *gli amici*."
+      examples: []

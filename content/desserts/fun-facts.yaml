@@ -183,3 +183,12 @@ facts:
     licenseStatus: own-text
     sv: "*Salute* betyder hälsa, av latinets *salus*. Italienaren önskar dig alltså hälsa både när ni skålar och när du nyser: *Salute!* är skål och prosit i ett. Vid bordet säger man också *Alla salute!* När glasen klingar hör du också *Cin cin!* Det låter som glas mot glas, men ordet kommer troligen från kinesiskans *qǐng qǐng*, ungefär \"var så god, var så god\", och nådde Europa via engelskan."
     en: ""
+
+  - id: d-fratello
+    lesson: L026
+    status: draft
+    title: {sv: "Lillebror, i ordets rätta bemärkelse", en: ""}
+    source: "Wiktionary, read by Claude 2026-12-22: fratello < Latin fratellus, a diminutive of frater (https://en.wiktionary.org/wiki/fratello); frate < frater (https://en.wiktionary.org/wiki/frate); sorella < soror, 'from a diminutive form or based on the model of fratello' (https://en.wiktionary.org/wiki/sorella: hence 'efter samma mönster', which covers both); suora < soror (Wiktionary data via kaikki.org, search summary); Swedish bror and syster < Proto-Indo-European *bʰréh₂tēr, *swésōr, the same roots as frater and soror (https://en.wiktionary.org/wiki/bror, /syster); French fraternité < fraternitatem < frater (https://en.wiktionary.org/wiki/fraternité). English sorority < medieval Latin sororitas (Merriam-Webster and Etymonline, search summaries). Treccani fratello and sorella cited by the devil's advocate reviewer, not read by Claude."
+    licenseStatus: own-text
+    sv: "På latin hette bror *frater* och syster *soror*. Men man kunde också säga *fratellus*, ”lillebror”, och det blev italienskans *fratello*. *Sorella* är bildat efter samma mönster. De gamla orden flyttade in i klostret: *frate* är en klosterbroder och *suora* en nunna. Franskans *fraternité*, broderskap, och engelskans *sorority*, en förening för kvinnliga studenter, är släkt med dem. Svenskans *bror* och *syster* är också släkt: de har samma urgamla rötter som *frater* och *soror*."
+    en: ""
