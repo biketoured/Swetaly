@@ -53,21 +53,22 @@ chapters:
       - {id: E004-c2-05, who: luca,   it: "Italiano?! Perché…?", sv: "Italienare?! Varför…?", cl: "Italienare?! Varför…?"}
       - {id: E004-c2-06, who: uomo-sandali, it: "Perché sì!", sv: "Därför!", cl: "För-att ja!"}
       - {id: E004-c2-07, action: {sv: "Då klirrar det bakom dem. En elegant, svettig herre i hatt och linnekostym släpar på en likadan resväska.", en: ""}}
-      - {id: E004-c2-08, who: klaus,  it: "Buongiorno! Mi chiamo Klaus.", sv: "God morgon! Jag heter Klaus.", cl: "Goddag! Mig jag-kallar Klaus."}
-      - {id: E004-c2-09, who: teresa, it: "Piacere! Mi chiamo Teresa. Lei è italiano?", sv: "Trevligt att träffas! Jag heter Teresa. Är du italienare? (artigt)", cl: "Nöje! Mig jag-kallar Teresa. Ni är italienare?"}
-      - {id: E004-c2-10, who: klaus,  it: "No, no. Sono turista!", sv: "Nej, nej. Jag är turist!", cl: "Nej, nej. Jag-är turist!"}
-      - {id: E004-c2-11, action: {sv: "Luca räcker honom väskan. Klaus öppnar den och lyser upp.", en: ""}}
-      - {id: E004-c2-12, who: klaus,  it: "I miei calzini! Grazie!", sv: "Mina strumpor! Tack!", cl: "De mina strumpor! Tack!"}
-      - {id: E004-c2-13, action: {sv: "Klaus skjuter fram den andra väskan, den tunga. Luca öppnar den. Tolv flaskor. Stackars Axel.", en: ""}}
+      - {id: E004-c2-08, who: signore-elegante, it: "Buongiorno! Come sta?", sv: "God morgon! Hur mår du? (artigt)", cl: "Goddag! Hur står-Ni?"}   # his name waits until c2-20 (Edvard, q1)
+      - {id: E004-c2-09, who: teresa, it: "Bene, grazie! Lei è italiano?", sv: "Bra, tack! Är du italienare? (artigt)", cl: "Bra, tack! Ni är italienare?"}
+      - {id: E004-c2-10, who: signore-elegante, it: "No, no. Sono turista!", sv: "Nej, nej. Jag är turist!", cl: "Nej, nej. Jag-är turist!"}
+      - {id: E004-c2-11, action: {sv: "Luca räcker honom väskan. Herren öppnar den och lyser upp.", en: ""}}
+      - {id: E004-c2-12, who: signore-elegante, it: "I miei calzini! Grazie!", sv: "Mina strumpor! Tack!", cl: "De mina strumpor! Tack!"}
+      - {id: E004-c2-13, action: {sv: "Han skjuter fram den andra väskan, den tunga. Luca öppnar den. Tolv flaskor. Stackars Axel.", en: ""}}
       - {id: E004-c2-14, who: luca,   it: "Nonna… vino?!", sv: "Mormor… vin?!", cl: "Mormor… vin?!"}
       - {id: E004-c2-15, who: teresa, it: "Sì. Perché no?", sv: "Ja. Varför inte?", cl: "Ja. Varför nej?"}
-      - {id: E004-c2-16, action: {sv: "Inget tåg går förrän i morgon. Teresa tar fram en korkskruv ur handväskan. Mannen i sandaler har plötsligt fyra muggar.", en: ""}}
+      - {id: E004-c2-16, action: {sv: "Inget tåg går förrän i morgon. Teresa har en korkskruv i handväskan, och mannen i sandaler lånar glas på stationsbaren. Alla fyra slår sig ned på samma bänk.", en: ""}}
       - {id: E004-c2-17, who: teresa, it: "Salute!", sv: "Skål!", cl: "Hälsa!"}
-      - {id: E004-c2-18, who: uomo-sandali, it: "Salute!", sv: "Skål!", cl: "Hälsa!"}
-      - {id: E004-c2-19, action: {sv: "En mugg senare har Teresa slutat säga Lei, det artiga du.", en: ""}}
-      - {id: E004-c2-20, who: teresa, it: "Klaus! Come stai?", sv: "Klaus! Hur mår du?", cl: "Klaus! Hur står-du?"}
-      - {id: E004-c2-21, who: klaus,  it: "Bene, grazie! E tu?", sv: "Bra, tack! Och du?", cl: "Bra, tack! Och du?"}
-      - {id: E004-c2-22, who: teresa, it: "Bene, bene! Salute!", sv: "Bra, bra! Skål!", cl: "Bra, bra! Hälsa!"}
+      - {id: E004-c2-28, action: {sv: "Luca vänder sig till mannen han nyss förolämpade och räcker fram handen.", en: ""}}
+      - {id: E004-c2-18, who: luca,   it: "Piacere! Mi chiamo Luca.", sv: "Trevligt att träffas! Jag heter Luca.", cl: "Nöje! Mig jag-kallar Luca."}
+      - {id: E004-c2-27, who: uomo-sandali, it: "Piacere, Luca. Salute!", sv: "Trevligt att träffas, Luca. Skål!", cl: "Nöje, Luca. Hälsa!"}
+      - {id: E004-c2-19, action: {sv: "Den elegante herren visar bilder på sina barnbarn. Teresa pekar stolt på sitt. En stund senare vet hon vad han heter, och hon har slutat säga Lei, det artiga du.", en: ""}}
+      - {id: E004-c2-20, who: teresa, it: "E tu, Klaus? Come stai?", sv: "Och du, Klaus? Hur mår du?", cl: "Och du, Klaus? Hur står-du?"}   # she returns his question from c2-08, now with tu
+      - {id: E004-c2-21, who: klaus,  it: "Bene, Teresa. Grazie!", sv: "Bra, Teresa. Tack!", cl: "Bra, Teresa. Tack!"}
       - {id: E004-c2-23, action: {sv: "Luca har fortfarande en vit tennissocka i handen. En så elegant herre, och tjugo par av de här?", en: ""}}
       - {id: E004-c2-24, who: luca,   it: "Klaus… perché?", sv: "Klaus… varför?", cl: "Klaus… varför?"}
       - {id: E004-c2-25, action: {sv: "Klaus drar upp byxbenet. Under linnekostymen: vita tennissockor.", en: ""}}
@@ -101,7 +102,7 @@ exercises:
     after: E004-c2
     type: choice
     et: 15
-    prompt: {sv: "Teresa har just träffat Klaus. Hur frågar hon artigt om han är italienare?", en: ""}
+    prompt: {sv: "Teresa har just träffat den elegante herren. Hur frågar hon artigt om han är italienare?", en: ""}
     options:
       - {it: "Lei è italiano?", correct: true}
       - {it: "Sei italiano?", approved: false, feedback: {sv: "*Sei* är du-formen. Till en främling: *Lei è italiano*?", en: ""}}
@@ -112,7 +113,7 @@ exercises:
     after: E004-c2
     type: choice
     et: 15
-    prompt: {sv: "En mugg vin senare säger Teresa tu till Klaus. Hur frågar hon hur han mår?", en: ""}
+    prompt: {sv: "En stund senare säger Teresa tu till honom. Hur frågar hon hur han mår?", en: ""}
     options:
       - {it: "Come stai?", correct: true}
       - {it: "Come sta?", approved: false, feedback: {sv: "*Come sta*? är den artiga formen, till någon man säger *Lei* till. Med *tu*: *come stai*?", en: ""}}
@@ -143,7 +144,7 @@ exercises:
     after: E004-c2
     type: dictation
     et: 20
-    line: E004-c2-08          # "Buongiorno! Mi chiamo Klaus.": only taught words
+    line: E004-c2-08          # "Buongiorno! Come sta?": only taught words
 
   - id: E004-e09
     after: E004-c2
