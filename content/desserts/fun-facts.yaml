@@ -201,3 +201,12 @@ facts:
     licenseStatus: own-text
     sv: "Mannen på skrinet är Giuseppe Garibaldi. I maj 1860 seglade han söderut med omkring tusen frivilliga, *i Mille*, och erövrade Sicilien och nästan hela södra Italien. Sedan lämnade han över alltihop till kungen. Den 17 mars 1861 utropades kungariket Italien. Men idén var äldre. Giuseppe Mazzini hade grundat rörelsen *Giovine Italia*, Unga Italien, redan 1831, i exil i Marseille. Han drömde om en republik och fick en kung. Verona kom med först 1866 och Rom 1870."
     en: ""
+
+  - id: d-dante
+    lesson: E025
+    status: draft
+    title: {sv: "Dante i Verona", en: ""}
+    source: "Read via search summaries by Claude, 2026-12-22. Exiled from Florence; Verona was his 'primo refugio' (Paradiso XVII, 70-72), with the della Scala family: probably Bartolomeo first, c. 1303 (Il Resto del Carlino 'cittadinanza onoraria Dante'; La Nuova Bussola 'L'esilio di Dante'). Later a guest of Cangrande for several years (one source: 1312-1318), to whom the Paradiso is traditionally said to be dedicated. Gondola: c. 11 m, c. 350 kg, 280 parts, left side 24 cm wider than the right (Magico Veneto, Visit MUVE). Not used: the statue in Piazza dei Signori (date not confirmed)."
+    licenseStatus: own-text
+    sv: "Varför sitter Dante på en vind i Verona? Poeten var från Florens, men staden dömde honom till landsflykt. Verona blev hans första tillflykt, skriver han i Den gudomliga komedin. Senare bodde han flera år hos stadens härskare Cangrande, och enligt traditionen tillägnade han honom Paradiset, komedins sista del.\n\nOch gondolen? En riktig är omkring elva meter lång och sned: vänstra sidan är 24 centimeter bredare, så att den går rakt fast man bara ror på ena sidan."
+    en: ""

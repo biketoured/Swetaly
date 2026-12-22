@@ -1146,3 +1146,28 @@ words:
   - {id: w-mappa,        it: "la mappa",       pos: noun, gender: f, forms: ["mappa"], sv: "kartan", en: ""}   # known word (cognate, Eng. map)
   - {id: w-fammelo-vedere, it: "fammelo vedere", pos: phrase, forms: ["fammelo vedere"], sv: "låt mig se det (till en du)", en: ""}   # side phrase (Edvard)
   - {id: w-fantasia,     it: "la fantasia",    pos: noun, gender: f, forms: ["fantasia"], sv: "fantasin; uttal fan-ta-SÌ-a", en: ""}   # known word (cognate)
+  # E025 (2026-12-22, Claude: the zio's attic). Prepositions of place are side words here (Edvard); they get their own lesson later
+  - id: w-sotto
+    it: "sotto"
+    pos: prep
+    forms: ["sotto"]
+    sv: "under (*sotto la gondola* = under gondolen)"
+    en: ""
+    prompt: "under"
+    notes:
+      - id: n-dov-e-il-gatto
+        type: contrast
+        misleads: [sv]
+        title: {sv: "Var är katten?", en: ""}
+        sv: "Fem ord som säger var något är. *Su una valigia* = på en resväska. *Sotto la valigia* = under resväskan. *Dentro la valigia* = inuti resväskan. *Dietro la valigia* = bakom resväskan. *Accanto alla valigia* = bredvid resväskan: *accanto* vill ha *a* efter sig, och *a* + *la* blir *alla*. Du behöver inte kunna dem än, de får en egen lektion."
+        en: ""
+  - {id: w-dentro,       it: "dentro",         pos: prep, forms: ["dentro"], sv: "inuti, inne i (*dentro la gondola* = inuti gondolen)", en: "", prompt: "inuti, inne i"}
+  - {id: w-dietro,       it: "dietro",         pos: prep, forms: ["dietro"], sv: "bakom (*dietro la statua* = bakom statyn)", en: "", prompt: "bakom"}
+  - {id: w-accanto-a,    it: "accanto a",      pos: prep, forms: ["accanto a", "accanto alla", "accanto"], sv: "bredvid (*accanto alla* = *accanto a* + *la*)", en: "", prompt: "bredvid"}
+  - {id: w-su,           it: "su",             pos: prep, forms: ["su"], sv: "på (ovanpå: *su una Vespa* = på en Vespa)", en: "", prompt: "på (ovanpå)"}
+  - {id: w-caos,         it: "il caos",        pos: noun, gender: m, forms: ["caos"], sv: "kaoset; uttal KA-os", en: ""}   # known word (cognate)
+  - {id: w-gondola,      it: "la gondola",     pos: noun, gender: f, forms: ["gondola"], sv: "gondolen; uttal GÒN-do-la", en: ""}   # known word (cognate)
+  - {id: w-mandolino,    it: "il mandolino",   pos: noun, gender: m, forms: ["mandolino", "mandolini"], sv: "mandolinen", en: ""}   # known word (cognate)
+  - {id: w-moka,         it: "la moka",        pos: noun, gender: f, forms: ["moka"], sv: "mokabryggaren (*otto moka* = åtta mokabryggare: ändras inte i plural)", en: ""}   # known word (cognate)
+  - {id: w-statua,       it: "la statua",      pos: noun, gender: f, forms: ["statua"], sv: "statyn; uttal STÀ-tua", en: ""}   # known word (cognate)
+  - {id: w-parmigiano,   it: "il parmigiano",  pos: noun, gender: m, forms: ["parmigiano"], sv: "parmesanosten", en: ""}   # known word (cognate)

@@ -5,6 +5,7 @@ id	lemma	rank	per_million
 w-a	a	9	21262.4
 w-abbraccio	abbraccio	5709	5.7
 w-abitare	abitare	876	86.9
+w-accanto-a	accanto	1221	57.4
 w-acqua	acqua	371	260.6
 w-addio	addio	743	106.3
 w-adesso	adesso	145	898.5
@@ -49,6 +50,7 @@ w-camera	camera	591	141.6
 w-camminare	camminare	652	127.3
 w-cane	cane	458	194.0
 w-canederli	canederli	-	0
+w-caos	caos	2954	17.3
 w-capire	capire	88	1459.8
 w-cappuccino	cappuccino	5974	5.3
 w-caro	caro	357	271.7
@@ -83,7 +85,9 @@ w-d-accordo	d'accordo	-	0
 w-da	da	13	8437.5
 w-davvero	davvero	84	1497.6
 w-decorato	decorato	10632	1.5
+w-dentro	dentro	222	516.0
 w-di	di	3	31580.0
+w-dietro	dietro	400	235.7
 w-dipingere	dipingere	1827	33.5
 w-dolce	dolce	678	120.5
 w-dove	dove	72	1931.1
@@ -123,6 +127,7 @@ w-giornalista	giornalista	1575	41.7
 w-giorno	giorno	119	1091.1
 w-girare	girare	362	269.3
 w-giugno	giugno	3489	13.2
+w-gondola	gondola	13230	0.8
 w-grande	grande	156	820.8
 w-grappa	grappa	10800	1.5
 w-grazie	grazie	73	1804.0
@@ -151,6 +156,7 @@ w-lui	lui	77	1658.2
 w-ma	ma	23	6826.6
 w-male	male	188	683.4
 w-mamma	mamma	186	689.2
+w-mandolino	mandolino	14429	0.6
 w-mangiare	mangiare	234	470.3
 w-mano	mano	204	606.2
 w-mappa	mappa	1885	32.2
@@ -159,6 +165,7 @@ w-mela	mela	2167	26.6
 w-mercato	mercato	1356	50.0
 w-mese	mese	304	335.9
 w-mio	mio	32	5320.9
+w-moka	moka	-	0
 w-molto	molto	62	2177.5
 w-montagna	montagna	1280	53.5
 w-moto	moto	1725	36.5
@@ -188,6 +195,7 @@ w-pane	pane	1733	36.2
 w-panino	panino	1943	30.8
 w-papa	papà	354	276.3
 w-parlare	parlare	59	2236.8
+w-parmigiano	parmigiano	10494	1.6
 w-partita	partita	1646	39.1
 w-pasta	pasta	3215	15.1
 w-pecora	pecora	3278	14.7
@@ -249,15 +257,18 @@ w-sindaco	sindaco	1400	48.6
 w-soldi	soldo	210	571.4
 w-sorella	sorella	384	248.6
 w-sorpresa	sorpresa	905	84.2
+w-sotto	sotto	245	445.8
 w-speciale	speciale	539	159.3
 w-squadra	squadra	431	212.2
 w-stadio	stadio	3092	16.1
 w-stare	stare	15	8018.4
+w-statua	statua	3268	14.8
 w-stesso	stesso	167	774.4
 w-strada	strada	315	322.4
 w-strano	strano	301	338.0
 w-studente	studente	1163	60.9
 w-studiare	studiare	625	133.5
+w-su	su	40	3607.7
 w-subito	subito	238	461.2
 w-svedese	svedese	4457	8.8
 w-tagliare	tagliare	569	150.7
