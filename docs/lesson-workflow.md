@@ -43,7 +43,7 @@ One lesson is finished before the next starts, because each lesson's words decid
 
 ## The checker (rules: `proposals/checker-rules.md`, pending approval)
 Runs on every draft and prints **block / warn / report**:
-- new drilled words: 10–15 from L012 (block above 15; 6–8 in L1–3, ≤ 10 to L011); extra (filler) lessons 0–5; new words used ≥ 2 times in their own story;
+- new drilled words: 10–15 from L012 (block above 15; 6–8 in L1–3, ≤ 10 to L011); extra (filler) lessons none (a block; unfamiliar words are side words, at most 5, and later lessons can't rely on them); new words used ≥ 2 times in their own story;
 - no word used before the lesson that teaches it (except cognates, names, ≤ 3 glossed side words); in exercises, an untaught word the learner sees is a warn (`accept` lists and made-up wrong options are not checked);
 - an exercise with `line:` that no longer matches its story line is a warn (`line-changed`);
 - coverage, story length and line length for the lesson's block;

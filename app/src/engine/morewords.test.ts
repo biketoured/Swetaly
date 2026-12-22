@@ -4,6 +4,7 @@ import type { Content, Lesson, Word } from '../content/types';
 import type { AppEvent, NewEvent } from './events';
 import { replay } from './state';
 import { dojoQueue, hiddenPool, moreWords } from './queues';
+import { shownWords } from './summary';
 
 const DAY = 864e5;
 const T0 = new Date(2026, 0, 5, 18, 0, 0).getTime();
@@ -35,6 +36,18 @@ test('the pool holds the hidden words of started lessons only, without repeats o
   expect(hiddenPool(content, replay(evs, content))).toEqual(['h-a', 'h-shared']);
   // a practice replay of a lesson does not start it
   expect(hiddenPool(content, replay([ev(T0, { type: 'lesson-start', lessonId: 'L001', practice: true })], content))).toEqual([]);
+});
+
+test('an extra lesson adds nothing to the pool or to the words met (Edvard, 2026-12-22)', () => {
+  const extra: Content = { ...content, lessons: [{ ...lesson('E004', [], ['h-a']), kind: 'filler' }] };
+  const evs = [
+    ev(T0, { type: 'lesson-start', lessonId: 'E004', practice: false }),
+    ev(T0 + 1, { type: 'lesson-finish', lessonId: 'E004', practice: false, firstTryRight: 1, firstTryChecked: 1, minutes: 5 }),
+  ];
+  const s = replay(evs, extra);
+  expect(s.lessons.get('E004')?.finished).toBeTruthy();
+  expect(hiddenPool(extra, s)).toEqual([]);
+  expect([...shownWords(extra, s)]).toEqual([]);
 });
 
 test('an added word is a new recognition card, shown first in the dojo, and listed as met', () => {

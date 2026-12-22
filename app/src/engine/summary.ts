@@ -32,7 +32,7 @@ export function shownWords(content: Content, state: LearnerState): Set<string> {
   const shown = new Set<string>();
   for (const w of state.words.values()) if (w.metAt !== null || w.addedAt !== null) shown.add(w.wordId);
   for (const L of content.lessons) {
-    if (!state.lessons.get(L.id)?.finished) continue;
+    if (L.kind === 'filler' || !state.lessons.get(L.id)?.finished) continue;   // E lessons leave the word list unchanged
     for (const id of [...L.newWords, ...L.hiddenWords]) if (content.words[id]) shown.add(id);
   }
   return shown;

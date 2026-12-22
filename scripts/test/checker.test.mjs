@@ -59,6 +59,14 @@ test('words taught in an earlier lesson count as known', () => {
   assert.ok(!findings.some(f => f.where === 'L002' && f.msg.includes('"ciao"')), 'ciao was taught in L001');
 });
 
+test('an extra lesson teaches nothing: new words block, and later lessons cannot rely on it (Edvard, 2026-12-22)', () => {
+  const c = basic();
+  c.lessons[0].kind = 'filler';
+  const { findings } = analyse(c);
+  assert.ok(has(findings, 'L001', 'new-words', 'block'));
+  assert.ok(findings.some(f => f.where === 'L002' && f.rule === 'untaught' && f.msg.includes('"ciao"')), 'ciao was only in the extra lesson');
+});
+
 test('new-encounters counts the line a dictation points at', () => {
   const c = basic();
   const L = c.lessons[0];

@@ -61,12 +61,13 @@ export const nextAhead = (queue: string[]): string[] => queue.slice(1, 1 + CONFI
 
 /**
  * Hidden words that "Lägg till fler ord" can add (Edvard, 2026-12-10): the known words (cognates) and side words
- * of lessons the learner has started, minus words already met or tagged. In course order, without repeats.
+ * of core lessons the learner has started, minus words already met or tagged. In course order, without repeats.
+ * Extra (E) lessons leave the word list unchanged (Edvard, 2026-12-22).
  */
 export function hiddenPool(content: Content, state: LearnerState): string[] {
   const out = new Set<string>();
   for (const L of content.lessons) {
-    if (!state.lessons.get(L.id)?.started) continue;
+    if (L.kind === 'filler' || !state.lessons.get(L.id)?.started) continue;
     for (const id of L.hiddenWords ?? []) {
       const w = state.words.get(id);
       if (content.words[id] && !(w && (w.metAt !== null || w.knownTag || w.recognise))) out.add(id);

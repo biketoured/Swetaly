@@ -1,6 +1,6 @@
 # Curriculum: all 100 lessons (generated 2026-12-06 from the verified research; now edited by hand).
 # Sources and reasons: docs/curriculum.md.
-# 71 core lessons (8–10 new words to L011, then 10–15; ≤ 1 new grammar point) reach A1; 29 filler lessons (0–5 new words, no new grammar)
+# 71 core lessons (8–10 new words to L011, then 10–15; ≤ 1 new grammar point) reach A1; 29 filler lessons (no new words, no new grammar)
 # recycle earlier words and come more often early on. The checker (npm run check:content) verifies that every grammar
 # point comes after the points it requires, and that each written lesson matches its slot.
 # kind: core | filler · arc: side | axel | jacob | roger | students | hotel-roma | sicily · core: number among the 71 core lessons
@@ -244,7 +244,7 @@ lessons:
   - id: E004
     kind: filler
     arc: side
-    new_max: 5
+    new_max: 0
     grammar: []
     theme: "Side story: review of L001–L003"
     functions: recycle owed words; no new grammar
@@ -269,7 +269,7 @@ lessons:
   - id: E007
     kind: filler
     arc: side
-    new_max: 5
+    new_max: 0
     grammar: []
     theme: "Side story: review of L005–L006"
     functions: recycle owed words; no new grammar
@@ -299,7 +299,7 @@ lessons:
   - id: E010
     kind: filler
     arc: side
-    new_max: 5
+    new_max: 0
     grammar: []
     theme: "Side story: review of L008–L009"
     functions: recycle owed words; no new grammar
@@ -329,7 +329,7 @@ lessons:
   - id: E013
     kind: filler
     arc: side
-    new_max: 5
+    new_max: 0
     grammar: []
     theme: "Side story: review of L011–L012"
     functions: recycle owed words; no new grammar
@@ -354,7 +354,7 @@ lessons:
   - id: E016
     kind: filler
     arc: side
-    new_max: 5
+    new_max: 0
     grammar: []
     theme: "Side story: review of L014–L015"
     functions: recycle owed words; no new grammar
@@ -378,7 +378,7 @@ lessons:
   - id: E019
     kind: filler
     arc: side
-    new_max: 5
+    new_max: 0
     grammar: []
     theme: "Side story: review of L017–L018"
     functions: recycle owed words; no new grammar
@@ -401,7 +401,7 @@ lessons:
   - id: E022
     kind: filler
     arc: side
-    new_max: 5
+    new_max: 0
     grammar: []
     theme: "Side story: review of L020–L021"
     functions: recycle owed words; no new grammar
@@ -425,7 +425,7 @@ lessons:
   - id: E025
     kind: filler
     arc: side
-    new_max: 5
+    new_max: 0
     grammar: []
     theme: "Side story: review of L023–L024"
     functions: recycle owed words; no new grammar
@@ -448,7 +448,7 @@ lessons:
   - id: E028
     kind: filler
     arc: side
-    new_max: 5
+    new_max: 0
     grammar: []
     theme: "Side story: review of L026–L027"
     functions: recycle owed words; no new grammar
@@ -471,7 +471,7 @@ lessons:
   - id: E031
     kind: filler
     arc: side
-    new_max: 5
+    new_max: 0
     grammar: []
     theme: "Side story: review of L029–L030"
     functions: recycle owed words; no new grammar
@@ -495,7 +495,7 @@ lessons:
   - id: E034
     kind: filler
     arc: side
-    new_max: 5
+    new_max: 0
     grammar: []
     theme: "Side story: review of L032–L033"
     functions: recycle owed words; no new grammar
@@ -518,7 +518,7 @@ lessons:
   - id: E037
     kind: filler
     arc: side
-    new_max: 5
+    new_max: 0
     grammar: []
     theme: "Side story: review of L035–L036"
     functions: recycle owed words; no new grammar
@@ -541,7 +541,7 @@ lessons:
   - id: E040
     kind: filler
     arc: side
-    new_max: 5
+    new_max: 0
     grammar: []
     theme: "Side story: review of L038–L039"
     functions: recycle owed words; no new grammar
@@ -564,7 +564,7 @@ lessons:
   - id: E043
     kind: filler
     arc: side
-    new_max: 5
+    new_max: 0
     grammar: []
     theme: "Side story: review of L041–L042"
     functions: recycle owed words; no new grammar
@@ -587,7 +587,7 @@ lessons:
   - id: E046
     kind: filler
     arc: side
-    new_max: 5
+    new_max: 0
     grammar: []
     theme: "Side story: review of L044–L045"
     functions: recycle owed words; no new grammar
@@ -611,7 +611,7 @@ lessons:
   - id: E049
     kind: filler
     arc: side
-    new_max: 5
+    new_max: 0
     grammar: []
     theme: "Side story: review of L047–L048"
     functions: recycle owed words; no new grammar
@@ -634,7 +634,7 @@ lessons:
   - id: E052
     kind: filler
     arc: side
-    new_max: 5
+    new_max: 0
     grammar: []
     theme: "Side story: review of L050–L051"
     functions: recycle owed words; no new grammar
@@ -657,7 +657,7 @@ lessons:
   - id: E055
     kind: filler
     arc: side
-    new_max: 5
+    new_max: 0
     grammar: []
     theme: "Side story: review of L053–L054"
     functions: recycle owed words; no new grammar
@@ -680,7 +680,7 @@ lessons:
   - id: E058
     kind: filler
     arc: side
-    new_max: 5
+    new_max: 0
     grammar: []
     theme: "Side story: review of L056–L057"
     functions: recycle owed words; no new grammar
@@ -704,7 +704,7 @@ lessons:
   - id: E061
     kind: filler
     arc: side
-    new_max: 5
+    new_max: 0
     grammar: []
     theme: "Side story: review of L059–L060"
     functions: recycle owed words; no new grammar
@@ -735,7 +735,7 @@ lessons:
   - id: E065
     kind: filler
     arc: side
-    new_max: 5
+    new_max: 0
     grammar: []
     theme: "Side story: review of L062–L064"
     functions: recycle owed words; no new grammar
@@ -766,7 +766,7 @@ lessons:
   - id: E069
     kind: filler
     arc: side
-    new_max: 5
+    new_max: 0
     grammar: []
     theme: "Side story: review of L066–L068"
     functions: recycle owed words; no new grammar
@@ -797,7 +797,7 @@ lessons:
   - id: E073
     kind: filler
     arc: side
-    new_max: 5
+    new_max: 0
     grammar: []
     theme: "Side story: review of L070–L072"
     functions: recycle owed words; no new grammar
@@ -828,7 +828,7 @@ lessons:
   - id: E077
     kind: filler
     arc: side
-    new_max: 5
+    new_max: 0
     grammar: []
     theme: "Side story: review of L074–L076"
     functions: recycle owed words; no new grammar
@@ -859,7 +859,7 @@ lessons:
   - id: E081
     kind: filler
     arc: side
-    new_max: 5
+    new_max: 0
     grammar: []
     theme: "Side story: review of L078–L080"
     functions: recycle owed words; no new grammar
@@ -890,7 +890,7 @@ lessons:
   - id: E085
     kind: filler
     arc: side
-    new_max: 5
+    new_max: 0
     grammar: []
     theme: "Side story: review of L082–L084"
     functions: recycle owed words; no new grammar
@@ -921,7 +921,7 @@ lessons:
   - id: E089
     kind: filler
     arc: side
-    new_max: 5
+    new_max: 0
     grammar: []
     theme: "Side story: review of L086–L088"
     functions: recycle owed words; no new grammar
@@ -953,7 +953,7 @@ lessons:
   - id: E093
     kind: filler
     arc: side
-    new_max: 5
+    new_max: 0
     grammar: []
     theme: "Side story: review of L090–L092"
     functions: recycle owed words; no new grammar
@@ -985,7 +985,7 @@ lessons:
   - id: E097
     kind: filler
     arc: side
-    new_max: 5
+    new_max: 0
     grammar: []
     theme: "Side story: review of L094–L096"
     functions: recycle owed words; no new grammar

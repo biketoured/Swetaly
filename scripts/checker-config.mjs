@@ -17,13 +17,13 @@ export const BLOCKS = [
 export const CONFIG = {
   newWordsHardMax: 15,          // block above this, whatever the block says (Edvard, 2026-12-06: 10; raised to 15 on 2026-12-09, L014:
                                 // "New words are allowed to be 15 maximum, and they are all repeated in the anki interface of the lesson").
-                                // From L012 the target is 10–15 (Edvard, 2026-12-21: "Keep 10-15 as a target. The extra lessons would have 0-5";
+                                // From L012 the target is 10–15 (Edvard, 2026-12-21: "Keep 10-15 as a target";
                                 // about 1 000 words over the course), so those blocks' newMax is 15 and only the beginner blocks (8, 10) warn earlier.
-  fillerNewMax: 5,              // filler (extra) lessons: 0–5 new words (Edvard, 2026-12-21) — warn above
+  fillerNewMax: 0,              // filler (extra) lessons teach no words: unfamiliar ones are side words (Edvard, 2026-12-22) — block above
   lengthBlockFactor: 1.5,       // block when a story is longer than 1.5 × the block's upper limit
   cognateShareWarn: 0.20,       // warn when cognates are more than 20% of tokens
   sideTypesWarn: 3,
-  sideTypesBlock: 5,
+  sideTypesBlock: 5,            // the same for extra lessons, which skip the warn at 4 because all their unfamiliar words are side words
   sidePromoteAfterLessons: 3,   // a side word declared in this many lessons → "promote it to a new word"
   grammarNewWarn: 2,            // new grammar points per lesson: warn at 2
   grammarNewBlock: 3,           //                                 block at 3

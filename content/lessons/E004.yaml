@@ -19,10 +19,9 @@ grammar: []
 specials: []
 pronunciation: []
 
-new_words:     # 2 items (Edvard: at most 3)
-  [w-calzino, w-salute]
-known_words: []
-side_words: [w-nonna, w-sciopero]   # Edvard: at most 2; both were side words in L001–L002 (la nonna is taught in L005)
+new_words: []                       # an extra lesson teaches no words (Edvard, 2026-12-22)
+known_words: [w-probabilmente, w-turista]   # Edvard's edits; cognates (probably, turist)
+side_words: [w-nonna, w-sciopero, w-calzino, w-i-miei-calzini, w-salute]   # glossed on tap; i miei calzini: Edvard
 
 ending: [E004-c2-23, E004-c2-24, E004-c2-25, E004-c2-26]
 previously: [L001-c2-09, L001-c2-10]
@@ -35,11 +34,11 @@ chapters:
       - {id: E004-c1-02, who: luca,   it: "Che cosa? Non capisco!", sv: "Vad? Jag förstår inte!", cl: "Vad sak? Inte jag-förstår!"}
       - {id: E004-c1-03, who: teresa, it: "Sciopero.", sv: "Strejk.", cl: "Strejk."}
       - {id: E004-c1-04, action: {sv: "Teresa säger det som andra säger \"regn\". Men Luca tittar på resväskan. I morse kunde han knappt rubba den. Nu lyfter han den med ett finger.", en: ""}}
-      - {id: E004-c1-05, action: {sv: "Han öppnar den. Där ligger vita tennissockor. Bara vita tennissockor, minst tjugo par.", en: ""}}
+      - {id: E004-c1-05, action: {sv: "Han öppnar den. Det första han lägger märke till är vita tennissockor. Massor av vita tennissockor, minst tjugo par.", en: ""}}
       - {id: E004-c1-06, who: luca,   it: "Nonna… calzini!", sv: "Mormor… strumpor!", cl: "Mormor… strumpor!"}
       - {id: E004-c1-07, who: teresa, it: "Calzini?! Perché?", sv: "Strumpor?! Varför?", cl: "Strumpor?! Varför?"}
       - {id: E004-c1-08, action: {sv: "Någon har tagit fel väska i trängseln. Luca tänker som en detektiv: vem reser med tjugo par vita tennissockor?", en: ""}}
-      - {id: E004-c1-09, who: luca,   it: "È tedesco!", sv: "Han är tysk!", cl: "Han-är tysk!"}
+      - {id: E004-c1-09, who: luca,   it: "Probabilmente è tedesco!", sv: "Han är förmodligen tysk!", cl: "Sannolikt han-är tysk!"}
       - {id: E004-c1-10, who: teresa, it: "Chi? Chi è tedesco?", sv: "Vem? Vem är tysk?", cl: "Vem? Vem är tysk?"}
       - {id: E004-c1-11, action: {sv: "Luca pekar. Längre bort på perrongen sitter en man i sandaler och vita tennissockor.", en: ""}}
 
@@ -56,9 +55,9 @@ chapters:
       - {id: E004-c2-07, action: {sv: "Då klirrar det bakom dem. En elegant herre i hatt och linnekostym kommer släpande på en resväska, likadan som den Luca håller i. Han är alldeles svettig.", en: ""}}
       - {id: E004-c2-08, who: klaus,  it: "Buongiorno! Mi chiamo Klaus.", sv: "God morgon! Jag heter Klaus.", cl: "Goddag! Mig jag-kallar Klaus."}
       - {id: E004-c2-09, who: teresa, it: "Piacere! Mi chiamo Teresa. Lei è italiano?", sv: "Trevligt att träffas! Jag heter Teresa. Är du italienare? (artigt)", cl: "Nöje! Mig jag-kallar Teresa. Ni är italienare?"}
-      - {id: E004-c2-10, who: klaus,  it: "No, no. Sono tedesco!", sv: "Nej, nej. Jag är tysk!", cl: "Nej, nej. Jag-är tysk!"}
+      - {id: E004-c2-10, who: klaus,  it: "No, no. Sono turista!", sv: "Nej, nej. Jag är turist!", cl: "Nej, nej. Jag-är turist!"}
       - {id: E004-c2-11, action: {sv: "Luca räcker honom väskan. Klaus öppnar den och lyser upp.", en: ""}}
-      - {id: E004-c2-12, who: klaus,  it: "Calzini! Grazie!", sv: "Strumpor! Tack!", cl: "Strumpor! Tack!"}
+      - {id: E004-c2-12, who: klaus,  it: "I miei calzini! Grazie!", sv: "Mina strumpor! Tack!", cl: "De mina strumpor! Tack!"}
       - {id: E004-c2-13, action: {sv: "Så öppnar Luca den tunga väskan. Tolv flaskor. Inte ett enda klädesplagg.", en: ""}}
       - {id: E004-c2-14, who: luca,   it: "Nonna… vino?!", sv: "Mormor… vin?!", cl: "Mormor… vin?!"}
       - {id: E004-c2-15, who: teresa, it: "Sì. Perché no?", sv: "Ja. Varför inte?", cl: "Ja. Varför nej?"}
@@ -140,18 +139,19 @@ exercises:
 
   - id: E004-e07
     after: E004-c2
-    type: translate
-    line: E004-c2-17
+    type: choice
     et: 15
-    sv: "Skål!"
-    it: "Salute!"
-    accept: ["Cin cin!", "Alla salute!"]
+    prompt: {sv: "Teresa lyfter sin mugg. Vad säger hon?", en: ""}
+    options:
+      - {it: "Salute!", correct: true}
+      - {it: "Sciopero!", approved: false, feedback: {sv: "*Sciopero* = strejk. Skål = *salute*!", en: ""}}
+      - {it: "Piacere!", approved: false, feedback: {sv: "*Piacere* säger man när man träffas första gången. Skål = *salute*!", en: ""}}
 
   - id: E004-e08
     after: E004-c2
     type: dictation
     et: 20
-    line: E004-c2-12          # "Calzini! Grazie!"
+    line: E004-c2-08          # "Buongiorno! Mi chiamo Klaus.": only taught words
 
   - id: E004-e09
     after: E004-c2

@@ -4,7 +4,7 @@
 <!-- Claude updates the status line after every step: 1 preset → 2 arc and brief → 3 threads → 4 changes → 5 draft and panel → 6 final comments → 7 done -->
 
 ## 1. Preset (Claude)
-- **Words:** owed-soon (from the checker) · candidate new words (10–15 from L012; 0–5 in an E lesson)
+- **Words:** owed-soon (from the checker) · candidate new words (10–15 from L012; none in an E lesson, only side words)
 - **Grammar:** the slot's point · alternatives
 - **Light suggestion:** one or two lines of story idea (the arc is Edvard's choice)
 

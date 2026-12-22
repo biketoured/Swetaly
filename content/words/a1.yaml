@@ -1091,6 +1091,9 @@ words:
   - {id: w-vegetariano,  it: "vegetariano",    pos: adj, forms: ["vegetariano", "vegetariana"], sv: "vegetarisk; vegetarian", en: ""}   # known word (cognate)
   - {id: w-numero,       it: "il numero",      pos: noun, gender: m, forms: ["numero", "numeri"], sv: "numret; uttal NÙ-me-ro", en: ""}   # known word (cognate)
   - {id: w-aeroporto,    it: "l'aeroporto",    pos: noun, gender: m, forms: ["aeroporto"], sv: "flygplatsen", en: ""}   # known word (cognate)
-  # E004 (2026-12-22): new words of an extra lesson; a core lesson must not rely on them (E lessons can be skipped)
+  # E004 (2026-12-22): side and known words of an extra lesson; E lessons teach no words (Edvard)
   - {id: w-calzino,      it: "il calzino",     pos: noun, gender: m, forms: ["calzino", "calzini"], sv: "strumpan, sockan (*calzini* = strumpor)", en: ""}
   - {id: w-salute,       it: "salute!",        pos: phrase, forms: ["salute"], sv: "skål!; prosit! (*la salute* = hälsan)", en: "", prompt: "skål!; prosit!"}
+  - {id: w-i-miei-calzini, it: "i miei calzini", pos: phrase, forms: ["i miei calzini"], sv: "mina strumpor (*i miei* = mina)", en: ""}   # Edvard's line
+  - {id: w-probabilmente, it: "probabilmente", pos: adverb, forms: ["probabilmente"], sv: "förmodligen, troligen (jfr engelska probably)", en: ""}   # Edvard's line; cognate
+  - {id: w-turista,      it: "il/la turista",  pos: noun, forms: ["turista"], sv: "turisten (samma form för man och kvinna)", en: ""}   # Edvard's line; cognate

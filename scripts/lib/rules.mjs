@@ -174,7 +174,7 @@ export function analyse(content) {
     // --- rules
     const nNew = T.size;
     if (nNew > CONFIG.newWordsHardMax) add('block', where, 'new-words', `${nNew} new words (max ${CONFIG.newWordsHardMax})`);
-    else if (kind === 'filler' && nNew > CONFIG.fillerNewMax) add('warn', where, 'new-words', `filler lesson with ${nNew} new words (filler lessons mostly repeat; aim ≤ ${CONFIG.fillerNewMax})`);
+    else if (kind === 'filler' && nNew > CONFIG.fillerNewMax) add('block', where, 'new-words', `extra lesson with ${nNew} new words (max ${CONFIG.fillerNewMax}): make them side_words`);
     else if (nNew > blk.newMax) add('warn', where, 'new-words', `${nNew} new words (aim ≤ ${blk.newMax} in this block)`);
     for (const [id, n] of tUses) {
       if (n === 0) add('block', where, 'new-unused', `new word "${id}" never appears in the story`);
@@ -188,7 +188,7 @@ export function analyse(content) {
     if ((L.pronunciation ?? []).length >= CONFIG.pronunciationWarn) add('warn', where, 'pronunciation', `${L.pronunciation.length} new pronunciation points (aim ≤ 1)`);
 
     if (S.size > CONFIG.sideTypesBlock) add('block', where, 'side-words', `${S.size} side words (max ${CONFIG.sideTypesBlock})`);
-    else if (S.size > CONFIG.sideTypesWarn) add('warn', where, 'side-words', `${S.size} side words (aim ≤ ${CONFIG.sideTypesWarn})`);
+    else if (S.size > CONFIG.sideTypesWarn && kind !== 'filler') add('warn', where, 'side-words', `${S.size} side words (aim ≤ ${CONFIG.sideTypesWarn})`);
     for (const id of S) {
       if (!sideTokens.has(id)) add('warn', where, 'side-unused', `side word "${id}" is declared but not in the story`);
       const ls = [...(sideLessons.get(id) ?? []), L.id]; sideLessons.set(id, ls);
@@ -218,8 +218,11 @@ export function analyse(content) {
     }
 
     results.push({ id: L.id, lesson: L, position: pos, counts, reread, firstRead, used, newWords: [...T], tUses: Object.fromEntries(tUses) });
-    for (const id of T) taughtIn.set(id, L.id);
-    for (const id of own) cognates.add(id);
+    // an extra lesson can be skipped, so it teaches later lessons nothing (Edvard, 2026-12-22)
+    if (kind !== 'filler') {
+      for (const id of T) taughtIn.set(id, L.id);
+      for (const id of own) cognates.add(id);
+    }
   }
 
   // --- recycling across lessons (rules 2b, 2d)

@@ -69,7 +69,7 @@ Old answers are not regraded for words. They do count as grammar evidence, so th
 
 - **Present singular and articles only**, because that is what the lessons teach so far.
 - **The lessons' evidence is slightly kind.** A right answer always counts; a wrong one counts only if its option or common error has a note tied to a grammar point. Dojo answers have no such bias.
-- **E lessons** are tested with made-up content only: no E lesson is written yet.
+- **E lessons** are tested with made-up content only: E004 (2026-12-22) is the first written one.
 - "han/hon/ni (artigt)" is shown for the third person, also when the Swedish sentence says "du (artigt)".
 
 ## Where the code is
