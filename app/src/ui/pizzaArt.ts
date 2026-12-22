@@ -1,6 +1,7 @@
 // The pizzas of the collection (Edvard 2026-12-22), drawn as SVG in the style of Edvard's pizza.png: thick navy outlines,
 // an orange crust with a pale rim, melted cheese with light spots, flat toppings with a highlight each, dark dots as
-// seasoning. Ported from tools/pizza-mockup/pizzas.mjs, where the look was worked out round by round with Edvard.
+// seasoning. Ported from the design mockup (tools/pizza-mockup/index.html is what it drew; its scripts are in git history),
+// where the look was worked out round by round with Edvard.
 // Each pizza is built from shapes placed with a seeded random generator, so the same id always draws the same pizza.
 // What to draw comes from content/pizzas.yaml (`draw:`): base cheese | sauce | bianca; toppings [kind, how many,
 // quarter?]; and options: shape calzone | square, crust rye | frico | malt, fried, deep, noRim, stripes, squares, strips,

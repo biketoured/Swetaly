@@ -64,7 +64,7 @@ Hippolangus/
 │   ├─ scripts/          check-licences.mjs, publish-web.mjs (builds the test site into .web/)
 │   └─ public/           icon; content.json is generated, not committed
 │
-├─ tools/pizza-mockup/  where the pizza collection was designed (superseded 2026-12-22: the data is now content/pizzas.yaml and the drawing app/src/ui/pizzaArt.ts; delete once Edvard agrees): pizzas.mjs, build.mjs writes samples.html (five samples next to pizza.png) and index.html (all of them, the pizzeria shelf with steam, the card, the next-day welcome)
+├─ tools/pizza-mockup/  index.html only: the design mockup of the pizza collection (all 100 pizzas, the shelf, the card, the welcome), kept as a picture of how it was designed (Edvard 2026-12-22); the scripts that made it are deleted (git history keeps them); the live data is content/pizzas.yaml, the drawing app/src/ui/pizzaArt.ts
 ├─ tools/palette/        palette picker, open in a browser: research.html = the research rule (OKLCH, contrast and colour-blindness checks); index.html = the old golden-angle rule
 └─ .claude/              agents/ (the panel and personas), skills/: lesson-loop/ (ours), accessibility/, performance/, web-quality-audit/ (copied from addyosmani/web-quality-skills, MIT; SOURCE.md in each)
 ```
