@@ -33,7 +33,7 @@ chapters:
       - {id: E004-c1-01, action: {sv: "Alla måste kliva av. Det blir trångt vid dörren, och Luca får tag i resväskan i sista stund. En röst i högtalaren pratar fort och sprakigt.", en: ""}}
       - {id: E004-c1-02, who: luca,   it: "Che cosa? Non capisco!", sv: "Vad? Jag förstår inte!", cl: "Vad sak? Inte jag-förstår!"}
       - {id: E004-c1-03, who: teresa, it: "Sciopero.", sv: "Strejk.", cl: "Strejk."}
-      - {id: E004-c1-04, action: {sv: "Teresa säger det som andra säger \"regn\". Men Luca tittar på resväskan. I morse kunde han knappt rubba den. Nu lyfter han den med ett finger.", en: ""}}
+      - {id: E004-c1-04, action: {sv: "Teresa låter som om det bara hade börjat regna igen. Men Luca tittar på resväskan. I morse behövdes det en svensk för att lyfta den. Nu räcker det med ett finger.", en: ""}}
       - {id: E004-c1-05, action: {sv: "Han öppnar den. Det första han lägger märke till är vita tennissockor. Massor av vita tennissockor, minst tjugo par.", en: ""}}
       - {id: E004-c1-06, who: luca,   it: "Nonna… calzini!", sv: "Mormor… strumpor!", cl: "Mormor… strumpor!"}
       - {id: E004-c1-07, who: teresa, it: "Calzini?! Perché?", sv: "Strumpor?! Varför?", cl: "Strumpor?! Varför?"}
@@ -52,23 +52,23 @@ chapters:
       - {id: E004-c2-04, action: {sv: "Luca tittar på sandalerna. Sedan på sockorna. Sedan på mannen.", en: ""}}
       - {id: E004-c2-05, who: luca,   it: "Italiano?! Perché…?", sv: "Italienare?! Varför…?", cl: "Italienare?! Varför…?"}
       - {id: E004-c2-06, who: uomo-sandali, it: "Perché sì!", sv: "Därför!", cl: "För-att ja!"}
-      - {id: E004-c2-07, action: {sv: "Då klirrar det bakom dem. En elegant herre i hatt och linnekostym kommer släpande på en resväska, likadan som den Luca håller i. Han är alldeles svettig.", en: ""}}
+      - {id: E004-c2-07, action: {sv: "Då klirrar det bakom dem. En elegant, svettig herre i hatt och linnekostym släpar på en likadan resväska.", en: ""}}
       - {id: E004-c2-08, who: klaus,  it: "Buongiorno! Mi chiamo Klaus.", sv: "God morgon! Jag heter Klaus.", cl: "Goddag! Mig jag-kallar Klaus."}
       - {id: E004-c2-09, who: teresa, it: "Piacere! Mi chiamo Teresa. Lei è italiano?", sv: "Trevligt att träffas! Jag heter Teresa. Är du italienare? (artigt)", cl: "Nöje! Mig jag-kallar Teresa. Ni är italienare?"}
       - {id: E004-c2-10, who: klaus,  it: "No, no. Sono turista!", sv: "Nej, nej. Jag är turist!", cl: "Nej, nej. Jag-är turist!"}
       - {id: E004-c2-11, action: {sv: "Luca räcker honom väskan. Klaus öppnar den och lyser upp.", en: ""}}
       - {id: E004-c2-12, who: klaus,  it: "I miei calzini! Grazie!", sv: "Mina strumpor! Tack!", cl: "De mina strumpor! Tack!"}
-      - {id: E004-c2-13, action: {sv: "Så öppnar Luca den tunga väskan. Tolv flaskor. Inte ett enda klädesplagg.", en: ""}}
+      - {id: E004-c2-13, action: {sv: "Klaus skjuter fram den andra väskan, den tunga. Luca öppnar den. Tolv flaskor. Stackars Axel.", en: ""}}
       - {id: E004-c2-14, who: luca,   it: "Nonna… vino?!", sv: "Mormor… vin?!", cl: "Mormor… vin?!"}
       - {id: E004-c2-15, who: teresa, it: "Sì. Perché no?", sv: "Ja. Varför inte?", cl: "Ja. Varför nej?"}
       - {id: E004-c2-16, action: {sv: "Inget tåg går förrän i morgon. Teresa tar fram en korkskruv ur handväskan. Mannen i sandaler har plötsligt fyra muggar.", en: ""}}
       - {id: E004-c2-17, who: teresa, it: "Salute!", sv: "Skål!", cl: "Hälsa!"}
       - {id: E004-c2-18, who: uomo-sandali, it: "Salute!", sv: "Skål!", cl: "Hälsa!"}
-      - {id: E004-c2-19, action: {sv: "En mugg senare har Teresa slutat säga Lei.", en: ""}}
+      - {id: E004-c2-19, action: {sv: "En mugg senare har Teresa slutat säga Lei, det artiga du.", en: ""}}
       - {id: E004-c2-20, who: teresa, it: "Klaus! Come stai?", sv: "Klaus! Hur mår du?", cl: "Klaus! Hur står-du?"}
       - {id: E004-c2-21, who: klaus,  it: "Bene, grazie! E tu?", sv: "Bra, tack! Och du?", cl: "Bra, tack! Och du?"}
       - {id: E004-c2-22, who: teresa, it: "Bene, bene! Salute!", sv: "Bra, bra! Skål!", cl: "Bra, bra! Hälsa!"}
-      - {id: E004-c2-23, action: {sv: "Luca håller upp en av de vita tennissockorna. En så elegant herre, och tjugo par av de här?", en: ""}}
+      - {id: E004-c2-23, action: {sv: "Luca har fortfarande en vit tennissocka i handen. En så elegant herre, och tjugo par av de här?", en: ""}}
       - {id: E004-c2-24, who: luca,   it: "Klaus… perché?", sv: "Klaus… varför?", cl: "Klaus… varför?"}
       - {id: E004-c2-25, action: {sv: "Klaus drar upp byxbenet. Under linnekostymen: vita tennissockor.", en: ""}}
       - {id: E004-c2-26, who: klaus,  it: "Perché sono tedesco!", sv: "För att jag är tysk!", cl: "För-att jag-är tysk!"}
@@ -76,21 +76,22 @@ chapters:
 exercises:
   - id: E004-e01
     after: E004-c1
-    type: gap
+    type: translate
     line: E004-c1-10
-    et: 15
-    it: "___ è tedesco?"
-    context: {sv: "Teresa undrar vem som är tysk.", en: ""}
-    options:
-      - {it: "Chi", correct: true}
-      - {it: "Che cosa", approved: false, feedback: {sv: "*Che cosa* = vad. Om en person frågar man *chi* (vem).", en: ""}}
-      - {it: "Perché", approved: false, feedback: {sv: "*Perché* = varför. Vem = *chi*.", en: ""}}
+    et: 20
+    sv: "Vem är tysk?"
+    it: "Chi è tedesco?"
+    accept: ["Chi è tedesca?"]
+    hint: {sv: "*è*: håll ner e-tangenten på mobilen.", en: ""}
+    common_errors:
+      - {it: "Chi e tedesco?", result: accent-meaning, feedback: {sv: "Utan accent betyder *e* och. Är = *è*.", en: ""}, notes: [n-e-accent]}
+      - {it: "Chi é tedesco?", result: accent-mild, feedback: {sv: "Accenten lutar åt andra hållet: *è*, inte *é* som i idé.", en: ""}, notes: [n-e-accent]}
 
   - id: E004-e02
     after: E004-c1
     type: choice
     et: 15
-    prompt: {sv: "Vad hittar Luca i resväskan?", en: ""}
+    prompt: {sv: "Vad hittar Luca i den lätta resväskan?", en: ""}
     options:
       - {it: "Calzini!", correct: true}
       - {it: "Vino!", approved: false, feedback: {sv: "*Vino* = vin. Luca hittar strumpor: *calzini*.", en: ""}}
@@ -129,23 +130,14 @@ exercises:
   - id: E004-e06
     after: E004-c2
     type: translate
-    line: E004-c2-26
-    et: 25
-    sv: "För att jag är tysk!"
-    it: "Perché sono tedesco!"
-    accept: ["Perché io sono tedesco!", "Perché sono tedesca!", "Perché io sono tedesca!"]
+    line: E004-c1-02
+    et: 20
+    sv: "Jag förstår inte!"
+    it: "Non capisco!"
+    accept: ["Io non capisco!"]
     common_errors:
-      - {it: "Perche sono tedesco!", result: accent-mild, feedback: {sv: "Med accent: *perché* (*é* som i idé).", en: ""}, notes: [n-perche]}
-
-  - id: E004-e07
-    after: E004-c2
-    type: choice
-    et: 15
-    prompt: {sv: "Teresa lyfter sin mugg. Vad säger hon?", en: ""}
-    options:
-      - {it: "Salute!", correct: true}
-      - {it: "Sciopero!", approved: false, feedback: {sv: "*Sciopero* = strejk. Skål = *salute*!", en: ""}}
-      - {it: "Piacere!", approved: false, feedback: {sv: "*Piacere* säger man när man träffas första gången. Skål = *salute*!", en: ""}}
+      - {it: "No capisco!", feedback: {sv: "*No* = nej. Inte = *non*: *non capisco*.", en: ""}, notes: [n-no-non]}
+      - {it: "Capisco non!", feedback: {sv: "*Non* står före verbet: *non capisco*.", en: ""}, notes: [n-non-before-verb]}
 
   - id: E004-e08
     after: E004-c2
