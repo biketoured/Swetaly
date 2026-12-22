@@ -381,7 +381,7 @@ function calzoneSvg(p, rand, cls, title) {
   for (let i = 0; i <= 12; i++) { const t = Math.PI * (1.04 + i * 0.92 / 12), x = 60 + 49 * Math.cos(t), y = 78 + 49 * Math.sin(t);
     s += g(x, y, t * 180 / Math.PI, `<path d="M-2.6,0 L2.6,0" stroke="${OUT}" stroke-width="1.5" stroke-linecap="round"/>`); }
   s += `<path d="M16,79 Q60,87 104,79" fill="none" stroke="${C.crustLight}" stroke-width="2.2" stroke-linecap="round"/>`;
-  if (p.burger) {   // Calskroven: a wider tear shows a burger (bun, lettuce, patty, cheese) and fries poking out
+  if (p.burger) {   // Calskrove: a wider tear shows a burger (bun, lettuce, patty, cheese) and fries poking out
     s += '<g transform="translate(60 57) scale(1.4) translate(-60 -57)">';
     s += `<path d="M40,56 C44,42 76,42 80,56 C76,68 44,68 40,56 Z" fill="${C.cheeseLight}" ${st(2)}/>`;
     for (const [x, a] of [[47, -30], [52, -12], [69, 14], [74, 32]]) s += g(x, 50, a, `<rect x="-1.6" y="-9" width="3.2" height="10" rx="1" fill="#ffd23c" ${st(1.3)}/>`);
@@ -552,10 +552,10 @@ const WORLD = [
   { id: 'marinera', from: 'es', name: 'Marinera', base: 'cheese', toppings: [['tuna', 8], ['onion', 4], ['oliveBlack', 6]],
     ing: [['pomodoro', 'tomat'], ['mozzarella', 'mozzarella'], ['tonno', 'tonfisk'], ['cipolla', 'lök'], ['olive nere', 'svarta oliver']],
     fact: 'UTKAST: en spansk favorit med tonfisk. Den italienska marinaran har däremot varken fisk eller ost.' },
-  { id: 'special-gr', from: 'gr', name: 'Σπέσιαλ (Spesial)', base: 'cheese', toppings: [['ham', 5], ['bacon', 4], ['mushroom', 5], ['pepperGreen', 4]],
+  { id: 'special-gr', from: 'gr', name: 'Spesial', base: 'cheese', toppings: [['ham', 5], ['bacon', 4], ['mushroom', 5], ['pepperGreen', 4]],
     ing: [['pomodoro', 'tomat'], ['mozzarella', 'mozzarella'], ['prosciutto cotto', 'skinka'], ['pancetta', 'bacon'], ['funghi', 'champinjoner'], ['peperone verde', 'grön paprika']],
     fact: 'UTKAST: "special" finns på nästan varje grekisk pizzeria och är ofta den som beställs mest.' },
-  { id: 'choriatiki', from: 'gr', name: 'Χωριάτικη (Choriatiki)', base: 'cheese', toppings: [['feta', 8], ['pomodorino', 5], ['oliveBlack', 6], ['pepperGreen', 3], ['onion', 3], ['greenDot', 12]],
+  { id: 'choriatiki', from: 'gr', name: 'Choriatiki', base: 'cheese', toppings: [['feta', 8], ['pomodorino', 5], ['oliveBlack', 6], ['pepperGreen', 3], ['onion', 3], ['greenDot', 12]],
     ing: [['pomodoro', 'tomat'], ['feta', 'fetaost'], ['olive kalamata', 'kalamataoliver'], ['peperone verde', 'grön paprika'], ['cipolla', 'lök'], ['origano', 'oregano']],
     fact: 'UTKAST: byns pizza, med samma saker som i en grekisk sallad: feta, tomat, oliver, paprika och lök.' },
   { id: 'slavonska', from: 'hr', name: 'Slavonska', base: 'cheese', toppings: [['kulen', 7], ['bacon', 4], ['feferoni', 5]],
@@ -636,7 +636,7 @@ const WORLD3 = [
   { id: 'poro', from: 'fi', name: 'Poro (Berlusconi)', base: 'cheese', crust: 'rye', toppings: [['reindeer', 7], ['chanterelle', 7], ['onion', 4]],
     ing: [['impasto di segale', 'rågdeg'], ['pomodoro', 'tomat'], ['renna affumicata', 'rökt ren'], ['finferli', 'kantareller'], ['cipolla rossa', 'rödlök'], ['mozzarella', 'ost']],
     fact: 'UTKAST: Silvio Berlusconi hånade finsk mat 2005. Kedjan Kotipizza svarade med en pizza döpt efter honom, som 2008 vann en pizzatävling i New York. Nu heter den Poro, ren på finska.' },
-  { id: 'calskroven', from: 'se', name: 'Calskroven', shape: 'calzone', burger: true, toppings: [],
+  { id: 'calskrove', from: 'se', name: 'Calskrove', shape: 'calzone', burger: true, toppings: [],
     ing: [['hamburger', 'hamburgare'], ['patatine fritte', 'pommes frites'], ['formaggio', 'ost'], ['insalata', 'sallad'], ['salsa', 'dressing']],
     fact: 'UTKAST: en hel hamburgermåltid, med hamburgare och pommes frites, inbakad i en calzone. Uppfunnen på restaurang Tre Kronor i Skellefteå.' },
   { id: 'chicago', from: 'us', name: 'Chicago deep dish', base: 'sauce', deep: true, toppings: [['tomatoChunk', 10], ['parmigiano', 8], ['greenDot', 12]],
@@ -695,7 +695,7 @@ const ORDER = [...ORDER_OLD.filter(id => byId.get(id).from === 'it'), 'prosciutt
   'fiori-di-zucca', 'radicchio', 'mimosa', ...ORDER_OLD.filter(id => byId.get(id).from === 'se'), 'opera', 'flaskfile', ...WORLD.map(p => p.id), ...WORLD2.map(p => p.id), ...WORLD3.map(p => p.id)];
 export const PIZZAS = ORDER.map(id => byId.get(id));
 /** where a pizza comes from, as the card says it */
-export const FROM = { it: 'italiensk', se: 'svensk pizzeria', fr: 'fransk', us: 'amerikansk', gb: 'brittisk', es: 'spansk', gr: 'grekisk', hr: 'kroatisk', ba: 'bosnisk', ca: 'kanadensisk', mx: 'mexikansk', br: 'brasiliansk', ar: 'argentinsk',
+export const FROM = { it: 'italiensk', se: 'svensk', fr: 'fransk', us: 'amerikansk', gb: 'brittisk', es: 'spansk', gr: 'grekisk', hr: 'kroatisk', ba: 'bosnisk', ca: 'kanadensisk', mx: 'mexikansk', br: 'brasiliansk', ar: 'argentinsk',
   jp: 'japansk', kr: 'koreansk', in: 'indisk', ir: 'iransk', pl: 'polsk', no: 'norsk', fi: 'finsk' };
 /** drawn and written, waiting for when the collection grows */
 export const LATER = all.filter(p => !ORDER.includes(p.id) && p.id !== 'hawaiana');

@@ -89,7 +89,7 @@ dialog { border: none; padding: 0; background: transparent; } dialog::backdrop {
 <h1>Pizzerian: mockup</h1>
 <p class="note">Pizzasamlingen i stället för streaks (Edvard 2026-12-22): en klar lektion tänder ugnen; nästa dag (04.00–23.59) väntar en nybakad pizza. Hämtas den senare är den kall. Ritade av Claude i stil med pizza.png. Fakta märkta UTKAST är inte kontrollerade; alla fakta ska få en källa innan de används.</p>
 
-<h2>Alla ${PIZZAS.length} (${Object.keys(FROM).map(k => [FROM[k], PIZZAS.filter(p => p.from === k).length]).filter(x => x[1]).map(([w, n]) => `${n} ${n === 1 ? w : w === 'svensk pizzeria' ? 'svenska' : w + 'a'}`).join(', ')})</h2>
+<h2>Alla ${PIZZAS.length} (${Object.keys(FROM).map(k => [FROM[k], PIZZAS.filter(p => p.from === k).length]).filter(x => x[1]).map(([w, n]) => `${n} ${n === 1 ? w : w + 'a'}`).join(', ')})</h2>
 <div class="grid">${PIZZAS.map(p => `<figure>${pizzaSvg(p)}<figcaption>${esc(p.name)}<span class="from">${FROM[p.from]}</span></figcaption></figure>`).join('')}</div>
 
 <h2>Pizzerian, kortet och välkomsten</h2>
