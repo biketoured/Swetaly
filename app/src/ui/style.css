@@ -515,3 +515,39 @@ html[data-nav="back"]::view-transition-new(root) { animation-name: scr-in-back; 
 @keyframes note-up { 0% { translate: 0 140%; } 12%, 82% { translate: 0 0; } 100% { translate: 0 140%; } }
 @keyframes note-fade { 0%, 100% { opacity: 0; } 10%, 85% { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .dojo-note { animation-name: note-fade; } }
+
+/* ---- Pizzeria (Edvard 2026-12-22): the pizza collection instead of streaks; ui/PizzeriaScreen.tsx. The shelf, the
+   steam and the welcome follow tools/pizza-mockup, which Edvard approved. Wood and oven keep their own colours in every theme. ---- */
+.pizzeria h1 { margin-bottom: 0.5rem; }
+.pizzeria .shelf { list-style: none; margin: 0.5rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.pizzeria .slot { text-align: center; padding: 1.4rem 0 0.7rem; border-bottom: 9px solid #a8713f; box-shadow: 0 6px 6px -5px rgba(0,0,0,.35); position: relative; }
+.pizzeria .slot small { display: block; font-size: 0.92rem; line-height: 1.1; min-height: 2.1em; margin-top: 0.3rem; }
+.pizzeria .board { position: relative; width: 6.5rem; max-width: 100%; aspect-ratio: 1; min-height: 0; margin: 0 auto; border-radius: 50%; background: #d9a066; border: 2px solid #8c5a2e; padding: 0; display: grid; place-items: center; }
+.pizzeria .shelfpz { width: 88%; height: 88%; }
+.pizzeria .empty .board { background: transparent; border: 2px dashed var(--stone); } .pizzeria .empty span { color: var(--stone); font-size: 1.6rem; }
+.allpizzas { width: 100%; margin-top: 1.1rem; }
+.pizzeria .rule, .pizzacard .rule { color: var(--accent); text-align: center; margin: 1.2rem 0 0.2rem; font-size: 1.2rem; }
+.pizzeria .stats { --on-cover: var(--text); }   /* the numbers from the back of the book, on the page colour */
+.pizzeria .stats h2 { text-align: center; }
+.steam { position: absolute; left: 50%; top: -22px; width: 78%; height: auto; aspect-ratio: 90 / 44; translate: -50% 0; overflow: visible; pointer-events: none; filter: drop-shadow(0 0 1px rgba(5,6,60,.55)); }
+.steam path { fill: none; stroke: #fff; stroke-width: 2.6; stroke-linecap: round; opacity: 0; animation: steam 3.2s ease-in-out infinite; }
+.steam path:nth-child(1) { animation-duration: 3.4s; } .steam path:nth-child(2) { animation-delay: 1.3s; animation-duration: 2.9s; stroke-width: 2; }
+.steam path:nth-child(3) { animation-delay: .6s; animation-duration: 3.8s; } .steam path:nth-child(4) { animation-delay: 2.2s; animation-duration: 3.1s; stroke-width: 2; }
+.steam path:nth-child(5) { animation-delay: 1.7s; animation-duration: 3.6s; } .steam path:nth-child(6) { animation-delay: .2s; animation-duration: 3s; stroke-width: 2; }
+@keyframes steam { 0% { opacity: 0; transform: translateY(8px) scaleY(.8); } 35% { opacity: .9; } 100% { opacity: 0; transform: translateY(-12px) scaleY(1.1); } }
+@media (prefers-reduced-motion: reduce) { .steam path { animation: none; opacity: .7; } .steam path:nth-child(even) { display: none; } }
+.pizzacard, .pizzawelcome { text-align: center; }
+.pizzacard .peel, .pizzawelcome .peel { position: relative; margin: 0 auto; }
+.pizzacard .peel { width: 10.5rem; padding-top: 0.8rem; } .cardpz { width: 10.5rem; height: 10.5rem; display: block; }
+.pizzacard h2 { margin: 0.2rem 0 0; font-size: 1.7rem; } .pizzacard .from { color: var(--muted); margin: 0; }
+.pizzacard .ing { list-style: none; padding: 0; margin: 0.6rem auto; text-align: left; display: inline-block; } .pizzacard .ing li { margin: 0.15rem 0; }
+.pizzacard .ing i { color: var(--main); font-weight: 600; }
+.pizzacard .fact { line-height: 1.4; text-align: left; } .pizzacard .got { color: var(--muted); font-size: 0.95rem; margin-bottom: 0; }
+.draftmark { font-size: 0.8rem; font-variant: small-caps; letter-spacing: 0.05em; color: var(--muted); border: 1px solid var(--stone); border-radius: 6px; padding: 0 0.3rem; white-space: nowrap; }
+.pizzawelcome .kicker { font-size: 1.5rem; font-style: italic; margin: 0.2rem 0 0.4rem; color: var(--main); }
+.pizzawelcome .oven { width: min(15rem, 80%); display: block; margin: 0 auto; }
+.pizzawelcome .peel { width: min(12rem, 70%); margin-top: -2.6rem; } .wpz { width: 100%; height: auto; display: block; }
+.pizzawelcome .peel .steam { top: -1.8rem; width: 60%; }
+.pizzawelcome h2 { margin: 0.8rem 0 0; font-size: 1.15rem; font-variant: small-caps; letter-spacing: 0.08em; }
+.pizzawelcome .pname { font-size: 2rem; font-weight: 700; margin: 0; line-height: 1.15; }
+.ovenline { text-align: center; margin: 0.9rem 0 0.4rem; } .ovenline .flame { width: 1.4rem; height: 1.75rem; vertical-align: -0.4rem; margin-right: 0.35rem; }

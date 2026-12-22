@@ -19,6 +19,7 @@ Written by Claude, at Edvard's request (2026-12-10): *"feel free to change the a
 | **Note** (trap, contrast, tip, special, pronunciation) | inside a word, a grammar point, `specials.yaml` or `pronunciation.yaml` | one shape everywhere: `id`, `type`, `misleads`, `title`, `sv`/`en`, `examples`, `more` | content |
 | **Lesson** | `content/lessons/L*.yaml`, `E*.yaml` | `new_words`, `known_words`, `side_words`, `names`, `grammar`, `chapters/lines`, `exercises`, `dessert`, `ending`, `previously` | content |
 | **Sound lesson** (Uttalsdojo) | `content/uttal/U*.yaml` | `id`, `sound` (IPA), `title`, `theory`, `mouth`, `spelling`, `others` (the sound in other languages), `words` (`it`, `sv`, optional `word` = a word's id) | content |
+| **Pizza** (the collection) | `content/pizzas.yaml` | `id`, `name`, `from` (country code; label in the app's locales), `draw` (base, toppings and options; app/src/ui/pizzaArt.ts), `ing` ([it, sv] pairs), `fact` (Swedish), `draft` (true until the fact has a `source`) | content (drawing: code) |
 | **Curriculum slot** | `content/curriculum.yaml` | place in the course, kind (core / filler), grammar, `requires` | content |
 | **World** (arcs, characters, places) | `content/world/*.yaml` | names count as names in stories | content |
 | **Dessert** | `content/desserts/*.yaml` | facts and quotes with sources | content |

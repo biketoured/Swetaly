@@ -48,4 +48,4 @@ A phone app for learning Italian from Swedish, built for learning, not for distr
 - Repo layout: `docs/repo-structure.md`.
 
 ## 8. Later
-Accounts and sync, streaks (gated), speech recognition, English content, more language pairs, word games, pronunciation and grammar-book pages, placement tests, app stores. See the long-term part of `memory/todo.md`.
+Accounts and sync, hearts and coins (gated; streaks became the pizza collection), speech recognition, English content, more language pairs, word games, pronunciation and grammar-book pages, placement tests, app stores. See the long-term part of `memory/todo.md`.

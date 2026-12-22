@@ -182,6 +182,26 @@ export interface UttalLesson {
   words: { it: string; sv: string; word?: string }[];
 }
 
+/** How to draw one pizza (content/pizzas.yaml, `draw:`; the options are explained in ui/pizzaArt.ts). */
+export interface PizzaDraw {
+  base?: 'cheese' | 'sauce' | 'bianca'; shape?: 'calzone' | 'square'; crust?: 'rye' | 'frico' | 'malt';
+  fried?: boolean; deep?: boolean; noRim?: boolean; stripes?: boolean; squares?: boolean; strips?: boolean;
+  drizzle?: boolean | string; patch?: string; center?: string; noSwirl?: boolean; burger?: boolean; dabs?: number;
+  toppings: [string, number, number?][];
+}
+
+/** One pizza of the collection (content/pizzas.yaml); the app draws it from `draw` (ui/pizzaArt.ts). */
+export interface Pizza {
+  id: string; name: string;
+  /** country code; the label is in the locales (pizza.from.*) */
+  from: string;
+  draw: PizzaDraw;
+  ing: { it: string; sv: string }[];
+  fact: string;
+  /** the fact has no source yet: the card marks it "utkast" */
+  draft: boolean;
+}
+
 export interface Content {
   schema: number;
   version: string;
@@ -200,4 +220,6 @@ export interface Content {
   marks?: Record<string, GlossPart[]>;
   /** the Uttalsdojo, in order (absent in content built before 2026-12-17) */
   uttal?: UttalLesson[];
+  /** the pizza collection, in shelf order (absent in content built before 2026-12-22) */
+  pizzas?: Pizza[];
 }

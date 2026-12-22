@@ -125,6 +125,11 @@ export function loadContent(root) {
   }
   uttal.sort((a, b) => String(a.id).localeCompare(String(b.id)));
 
+  // the pizza collection (Edvard 2026-12-22): one file, its own id space (pizza ids never meet word or lesson ids)
+  let pizzas = [];
+  const pzFile = join(c, 'content', 'pizzas.yaml');
+  if (existsSync(pzFile)) { const rel = relative(root, pzFile); files.push(rel); pizzas = (readYaml(root, pzFile).pizzas ?? []).map(p => ({ ...p, file: rel })); }
+
   // curriculum (optional)
   let curriculum = null;
   const curFile = join(c, 'content', 'curriculum.yaml');
@@ -144,7 +149,7 @@ export function loadContent(root) {
   lessons.sort((a, b) => Number(String(a.id).slice(1)) - Number(String(b.id).slice(1)));
 
   const index = buildIndex(words, characters, places);
-  return { root, files, ids, problems, words, verbExamples, adjExamples, notes, grammar, specials, pronunciation, desserts, characters, places, arcs, curriculum, lessons, uttal, index };
+  return { root, files, ids, problems, words, verbExamples, adjExamples, notes, grammar, specials, pronunciation, desserts, characters, places, arcs, curriculum, lessons, uttal, pizzas, index };
 }
 
 // ---------- word index ----------

@@ -4,6 +4,7 @@
 //   - per lesson: `kind` (core / filler), `number` (place in the course), `newWords` (word ids)
 //   - grammar: the points, and the dojo drills found in the story lines (scripts/lib/drills.mjs)
 //   - uttal: the Uttalsdojo's sound lessons (content/uttal/), Swedish text, word links checked
+//   - pizzas: the pizza collection (content/pizzas.yaml), checked; the app draws them
 //   - per word: dictionary data, verb tables (generated for regular verbs, or from an optional `tables` field)
 //     and a form index (form → tense + person) for the tap bar's grammar line and verb tree.
 // Usage: node scripts/build-app-content.mjs [--root <dir>] [--out <file>]
@@ -257,6 +258,17 @@ function build() {
     };
   });
 
+  // ---------- the pizza collection: checked here, drawn by the app (app/src/ui/pizzaArt.ts) ----------
+  const seenPz = new Set();
+  const pizzas = (content.pizzas ?? []).flatMap(p => {
+    const id = String(p.id ?? '');
+    if (!id || seenPz.has(id)) { warnings.push(`pizzas.yaml: pizza "${id}" has no id or a repeated one (left out)`); return []; }
+    seenPz.add(id);
+    if (!p.name || !/^[a-z]{2}$/.test(String(p.from ?? '')) || !p.draw?.toppings) { warnings.push(`pizzas.yaml: ${id} needs name, from (two letters) and draw.toppings (left out)`); return []; }
+    if (!sv(p.fact)) warnings.push(`pizzas.yaml: ${id} has no fact`);
+    return [{ id, name: String(p.name), from: p.from, draw: p.draw, ing: (p.ing ?? []).map(([it, s]) => ({ it: String(it), sv: String(s) })), fact: sv(p.fact), draft: p.draft === true }];
+  });
+
   // every Italian form the app knows, incl. the verb tables (so "parlate" for "parlato" is never taken for a typo)
   const forms = [...new Set(Object.values(words).flatMap(w => [...w.forms, ...Object.values(w.tables ?? {}).flat()].flatMap(f => tokenize(f))))].sort();
   const b = new Date(), p2 = x => String(x).padStart(2, '0');
@@ -266,7 +278,7 @@ function build() {
     persons: PERSONS, personsSv: PERSONS_SV, tenses: TENSES,
     lessons, words, glossary, forms,
     grammar: grammar.points, drills: grammar.drills, noteGrammar: grammar.noteGrammar,
-    uttal,
+    uttal, pizzas,
   };
   data.marks = markParts(data, t => glossLine(t, content, glossary));
   return { data, warnings: [...new Set(warnings)], wanted: grammar.wanted, wantedAdj: grammar.wantedAdj };
@@ -300,6 +312,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   console.log(`✓ App content built: ${lessons.length} lessons, ${nEx} exercises (${nLinked} linked to words), ${Object.keys(words).length} words, version ${result.data.version}.`);
   const perPoint = Object.values(result.data.grammar).filter(g => g.drill).map(g => `${g.id} ${result.data.drills.filter(d => d.point === g.id).length}`);
   console.log(`  Uttalsdojo: ${result.data.uttal.length} sound lessons.`);
+  console.log(`  Pizzas: ${result.data.pizzas.length} (${result.data.pizzas.filter(p => p.draft).length} facts still drafts).`);
   console.log(`  Grammar dojo: ${result.data.drills.length} sentences (${perPoint.join(', ')}).`);
   console.log(`  Output: ${outFile}`);
 }

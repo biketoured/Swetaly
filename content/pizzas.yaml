@@ -1,0 +1,1179 @@
+# The pizza collection (Edvard 2026-12-22): one pizza per learning day after a finished lesson, instead of streaks.
+# Order = the order on the "all pizzas" page. Each pizza:
+#   id, name (as on menus), from (country code; the label is in the app's locales, pizza.from.*),
+#   draw: how the app draws it (base cheese | sauce | bianca; toppings [kind, how many]; shape, crust and the other
+#         options are explained in app/src/ui/pizzaArt.ts; a new topping kind needs code there),
+#   ing: ingredients as [Italian, Swedish], fact: a fun fact in Swedish; draft: true until the fact has a source (the card shows a
+#   small "utkast" mark); once sourced, delete draft and add source: (a URL or book). All 100 are drafts (2026-12-22).
+pizzas:
+  - id: margherita
+    name: Margherita
+    from: it
+    draw: {base: sauce, toppings: [[mozzarella, 8], [basil, 6], [dot, 6]]}
+    ing:
+      - [pomodoro, tomat]
+      - [mozzarella, mozzarella]
+      - [basilico, basilika]
+      - [olio d'oliva, olivolja]
+    fact: 'Enligt legenden döptes den efter drottning Margherita i Neapel 1889: tomat, mozzarella och basilika i Italiens färger.'
+    draft: true
+  - id: marinara
+    name: Marinara
+    from: it
+    draw: {base: sauce, toppings: [[garlic, 9], [greenDot, 16]]}
+    ing:
+      - [pomodoro, tomat]
+      - [aglio, vitlök]
+      - [origano, oregano]
+      - [olio d'oliva, olivolja]
+    fact: Ingen fisk och ingen ost. Namnet kommer från sjömännen (i marinai) i Neapel.
+    draft: true
+  - id: diavola
+    name: Diavola
+    from: it
+    draw: {base: cheese, toppings: [[salamePiccante, 8], [chili, 10]]}
+    ing:
+      - [pomodoro, tomat]
+      - [mozzarella, mozzarella]
+      - [salame piccante, stark salami]
+    fact: Peperoni betyder paprika på italienska. Vill du ha stark salami ska du be om en diavola, "djävulskan".
+    draft: true
+  - id: capricciosa
+    name: Capricciosa
+    from: it
+    draw: {base: cheese, toppings: [[ham, 4], [mushroom, 4], [artichoke, 4], [oliveBlack, 5]]}
+    ing:
+      - [pomodoro, tomat]
+      - [mozzarella, mozzarella]
+      - [prosciutto cotto, kokt skinka]
+      - [funghi, svamp]
+      - [carciofini, små kronärtskockor]
+      - [olive, oliver]
+    fact: 'Capricciosa betyder nyckfull: lite av allt som kocken har hemma.'
+    draft: true
+  - id: quattro-stagioni
+    name: Quattro stagioni
+    from: it
+    draw: {base: cheese, toppings: [[artichoke, 3, 0], [mushroom, 3, 1], [ham, 3, 2], [oliveBlack, 4, 3]]}
+    ing:
+      - [pomodoro, tomat]
+      - [mozzarella, mozzarella]
+      - [carciofi, kronärtskockor]
+      - [funghi, svamp]
+      - [prosciutto cotto, kokt skinka]
+      - [olive, oliver]
+    fact: 'Fyra årstider på en pizza: varje fjärdedel har sin egen topping.'
+    draft: true
+  - id: quattro-formaggi
+    name: Quattro formaggi
+    from: it
+    draw: {base: bianca, toppings: [[mozzarella, 3, 0], [gorgonzola, 3, 1], [fontina, 3, 2], [parmigiano, 5, 3]]}
+    ing:
+      - [mozzarella, mozzarella]
+      - [gorgonzola, gorgonzola]
+      - [fontina, fontina]
+      - [parmigiano, parmesan]
+    fact: 'Fyra ostar och oftast ingen tomat: en pizza bianca, en vit pizza.'
+    draft: true
+  - id: napoli
+    name: Napoli
+    from: it
+    draw: {base: sauce, toppings: [[mozzarella, 4], [anchovy, 6], [caper, 10], [greenDot, 10]]}
+    ing:
+      - [pomodoro, tomat]
+      - [mozzarella, mozzarella]
+      - [acciughe, ansjovis]
+      - [capperi, kapris]
+      - [origano, oregano]
+    fact: I Rom heter den napoletana, men i Neapel kallas samma pizza romana.
+    draft: true
+  - id: ortolana
+    name: Ortolana
+    from: it
+    draw: {base: cheese, toppings: [[eggplant, 4], [zucchini, 5], [pepperRed, 3], [pepperYellow, 3]]}
+    ing:
+      - [pomodoro, tomat]
+      - [mozzarella, mozzarella]
+      - [melanzane, aubergine]
+      - [zucchine, zucchini]
+      - [peperoni, paprika]
+    fact: 'L''ortolano är grönsaksodlaren: pizzan är full av det som växer i trädgårdslandet.'
+    draft: true
+  - id: salsiccia-friarielli
+    name: Salsiccia e friarielli
+    from: it
+    draw: {base: bianca, toppings: [[provola, 4], [sausage, 9], [friarielli, 6]]}
+    ing:
+      - [provola, rökt mozzarella]
+      - [salsiccia, färsk korv]
+      - [friarielli, bittra kålskott]
+    fact: Friarielli är Neapels bittra kålskott. Utanför Kampanien är de svåra att få tag på.
+    draft: true
+  - id: frutti-di-mare
+    name: Frutti di mare
+    from: it
+    draw: {base: sauce, toppings: [[mussel, 4], [clam, 4], [shrimp, 4], [garlic, 4], [greenDot, 8]]}
+    ing:
+      - [pomodoro, tomat]
+      - [cozze, blåmusslor]
+      - [vongole, 'vongole, musslor']
+      - [gamberi, räkor]
+      - [aglio, vitlök]
+      - [prezzemolo, persilja]
+    fact: 'Havets frukter, och ingen ost: många italienare blandar ogärna fisk och ost.'
+    draft: true
+  - id: patate-rosmarino
+    name: Patate e rosmarino
+    from: it
+    draw: {base: bianca, toppings: [[potato, 9], [rosemary, 6]]}
+    ing:
+      - [mozzarella, mozzarella]
+      - [patate, potatis]
+      - [rosmarino, rosmarin]
+    fact: Potatis på pizza är klassiskt i Rom, på pizza al taglio som säljs i bitar efter vikt.
+    draft: true
+  - id: crudo-rucola
+    name: Crudo e rucola
+    from: it
+    draw: {base: cheese, toppings: [[crudo, 5], [rucola, 7], [parmigiano, 5]]}
+    ing:
+      - [pomodoro, tomat]
+      - [mozzarella, mozzarella]
+      - [prosciutto crudo, lufttorkad skinka]
+      - [rucola, ruccola]
+      - [parmigiano, parmesan]
+    fact: Skinkan och ruccolan läggs på efter ugnen, annars blir skinkan torr och ruccolan slokar.
+    draft: true
+  - id: mortadella-pistacchio
+    name: Mortadella e pistacchio
+    from: it
+    draw: {base: bianca, toppings: [[mortadella, 4], [stracciatella, 4], [pistachio, 16]]}
+    ing:
+      - [mortadella, mortadella]
+      - [stracciatella, krämig färskost]
+      - [pistacchio, pistaschnötter]
+    fact: Mortadellan kommer från Bologna, och i USA har den gett namn åt pålägget bologna.
+    draft: true
+  - id: gorgonzola-pere
+    name: Gorgonzola e pere
+    from: it
+    draw: {base: bianca, toppings: [[gorgonzola, 4], [pear, 5], [walnut, 5]]}
+    ing:
+      - [mozzarella, mozzarella]
+      - [gorgonzola, gorgonzola]
+      - [pere, päron]
+      - [noci, valnötter]
+    fact: 'Ett italienskt ordspråk: "Al contadino non far sapere quanto è buono il formaggio con le pere". Låt inte bonden veta hur gott ost och päron är.'
+    draft: true
+  - id: norma
+    name: Norma
+    from: it
+    draw: {base: sauce, toppings: [[eggplant, 6], [ricotta, 6], [basil, 3]]}
+    ing:
+      - [pomodoro, tomat]
+      - [melanzane fritte, friterad aubergine]
+      - [ricotta salata, saltad ricotta]
+      - [basilico, basilika]
+    fact: Uppkallad efter operan Norma av Vincenzo Bellini, som kom från Catania på Sicilien.
+    draft: true
+  - id: carbonara
+    name: Carbonara
+    from: it
+    draw: {base: bianca, center: egg, toppings: [[egg, 1], [guanciale, 10], [parmigiano, 4], [dot, 14]]}
+    ing:
+      - [uovo, ägg]
+      - [guanciale, 'grisens kind, saltad']
+      - [pecorino, fårost]
+      - [pepe nero, svartpeppar]
+    fact: Il carbonaro är kolaren. Ingen vet säkert var carbonaran kommer från, men grädde hör inte dit.
+    draft: true
+  - id: wurstel-patatine
+    name: Würstel e patatine
+    from: it
+    draw: {base: cheese, toppings: [[wurstel, 7], [fries, 9]]}
+    ing:
+      - [pomodoro, tomat]
+      - [mozzarella, mozzarella]
+      - [würstel, varmkorv]
+      - [patatine fritte, pommes frites]
+    fact: 'Barnens favorit i Italien: korv och pommes frites, direkt på pizzan.'
+    draft: true
+  - id: calzone
+    name: Calzone
+    from: it
+    draw: {shape: calzone, toppings: []}
+    ing:
+      - [ricotta, ricotta]
+      - [mozzarella, mozzarella]
+      - [salame, salami]
+      - [pomodoro, tomat]
+    fact: 'Calzone betyder ungefär "stor strumpa": en pizza som viks dubbel innan den bakas.'
+    draft: true
+  - id: prosciutto-funghi
+    name: Prosciutto e funghi
+    from: it
+    draw: {base: cheese, toppings: [[ham, 5], [mushroom, 6]]}
+    ing:
+      - [pomodoro, tomat]
+      - [mozzarella, mozzarella]
+      - [prosciutto cotto, kokt skinka]
+      - [funghi, svamp]
+    fact: Prosciutto cotto är kokt skinka, prosciutto crudo lufttorkad. På pizzan i ugnen hamnar nästan alltid cotto.
+    draft: true
+  - id: bufalina
+    name: Bufalina
+    from: it
+    draw: {base: sauce, toppings: [[bufala, 5], [pomodorino, 6], [basil, 4]]}
+    ing:
+      - [pomodoro, tomat]
+      - [mozzarella di bufala, buffelmozzarella]
+      - [pomodorini, körsbärstomater]
+      - [basilico, basilika]
+    fact: Mozzarella di bufala görs av mjölk från vattenbuffel, framför allt i Kampanien runt Neapel.
+    draft: true
+  - id: boscaiola
+    name: Boscaiola
+    from: it
+    draw: {base: cheese, toppings: [[mushroom, 6], [sausage, 8]]}
+    ing:
+      - [mozzarella, mozzarella]
+      - [funghi, svamp]
+      - [salsiccia, färsk korv]
+    fact: 'Il boscaiolo är skogshuggaren: svamp och korv, mat för den som jobbar i skogen.'
+    draft: true
+  - id: tonno-cipolla
+    name: Tonno e cipolla
+    from: it
+    draw: {base: cheese, toppings: [[tuna, 7], [onion, 6]]}
+    ing:
+      - [pomodoro, tomat]
+      - [mozzarella, mozzarella]
+      - [tonno, tonfisk]
+      - [cipolla rossa, rödlök]
+    fact: Den röda löken från Tropea i Kalabrien är så söt att den kan ätas rå.
+    draft: true
+  - id: bresaola
+    name: Bresaola e rucola
+    from: it
+    draw: {base: cheese, toppings: [[bresaola, 6], [rucola, 6], [parmigiano, 5]]}
+    ing:
+      - [mozzarella, mozzarella]
+      - [bresaola, lufttorkat nötkött]
+      - [rucola, ruccola]
+      - [grana, hårdost]
+    fact: Bresaola är lufttorkat nötkött från Valtellina i Lombardiet, nära gränsen till Schweiz.
+    draft: true
+  - id: pugliese
+    name: Pugliese
+    from: it
+    draw: {base: cheese, toppings: [[onion, 7], [oliveBlack, 7], [greenDot, 12]]}
+    ing:
+      - [pomodoro, tomat]
+      - [mozzarella, mozzarella]
+      - [cipolla, lök]
+      - [olive nere, svarta oliver]
+      - [origano, oregano]
+    fact: Från Apulien, klacken på den italienska stöveln, där mycket av Italiens olivolja kommer ifrån.
+    draft: true
+  - id: bianca
+    name: Bianca
+    from: it
+    draw: {shape: square, base: bianca, toppings: [[rosemary, 8], [salt, 16]]}
+    ing:
+      - [olio d'oliva, olivolja]
+      - [sale grosso, grovt salt]
+      - [rosmarino, rosmarin]
+    fact: 'Romarnas pizza bianca har varken tomat eller ost: bara olja, salt och rosmarin. Den äts gärna till frukost.'
+    draft: true
+  - id: nduja
+    name: '''Nduja'
+    from: it
+    draw: {base: cheese, toppings: [[nduja, 9], [onion, 5]]}
+    ing:
+      - [pomodoro, tomat]
+      - [mozzarella, mozzarella]
+      - ['''nduja', stark bredbar salami]
+      - [cipolla rossa, rödlök]
+    fact: '''Nduja är en stark, bredbar korv från Spilinga i Kalabrien. Namnet tros komma från franskans andouille.'
+    draft: true
+  - id: siciliana
+    name: Siciliana
+    from: it
+    draw: {base: cheese, toppings: [[anchovy, 6], [oliveBlack, 7], [caper, 12], [greenDot, 10]]}
+    ing:
+      - [pomodoro, tomat]
+      - [mozzarella, mozzarella]
+      - [acciughe, ansjovis]
+      - [capperi, kapris]
+      - [olive nere, svarta oliver]
+      - [origano, oregano]
+    fact: Siciliens kapris växer vilt i stenmurarna på öarna Pantelleria och Salina.
+    draft: true
+  - id: bismarck
+    name: Bismarck
+    from: it
+    draw: {base: cheese, center: egg, toppings: [[egg, 1], [ham, 7], [dot, 8]]}
+    ing:
+      - [pomodoro, tomat]
+      - [mozzarella, mozzarella]
+      - [prosciutto cotto, kokt skinka]
+      - [uovo, ägg]
+    fact: Uppkallad efter den tyske rikskanslern Otto von Bismarck, som sägs ha velat ha ägg på all mat.
+    draft: true
+  - id: montanara
+    name: Montanara
+    from: it
+    draw: {base: sauce, fried: true, toppings: [[provola, 4], [basil, 5], [parmigiano, 8]]}
+    ing:
+      - [pomodoro, tomat]
+      - [provola affumicata, rökt mozzarella]
+      - [parmigiano, parmesan]
+      - [basilico, basilika]
+    fact: Montanaran friteras först och gräddas sedan kort i ugnen. Namnet syftar på bergen runt Neapel.
+    draft: true
+  - id: mastunicola
+    name: Mastunicola
+    from: it
+    draw: {base: bianca, toppings: [[basil, 7], [parmigiano, 10], [dot, 16]]}
+    ing:
+      - [strutto, ister]
+      - [pecorino, fårost]
+      - [basilico, basilika]
+      - [pepe nero, svartpeppar]
+    fact: Kanske Neapels äldsta pizza, från tiden innan tomaten kom till Italien. "Mastu" betyder mästare på napolitanska.
+    draft: true
+  - id: burrata
+    name: Burrata
+    from: it
+    draw: {base: sauce, center: burrata, toppings: [[burrata, 1], [pomodorino, 7], [basil, 5]]}
+    ing:
+      - [pomodoro, tomat]
+      - [burrata, gräddfylld mozzarella]
+      - [pomodorini, körsbärstomater]
+      - [basilico, basilika]
+    fact: 'Burratan kommer från Andria i Apulien: ett skal av mozzarella fyllt med grädde och ostremsor. Den läggs på efter ugnen.'
+    draft: true
+  - id: pesto
+    name: Pesto
+    from: it
+    draw: {base: bianca, toppings: [[pesto, 7], [pomodorino, 6], [pinolo, 12]]}
+    ing:
+      - [mozzarella, mozzarella]
+      - [pesto alla genovese, basilikapesto]
+      - [pomodorini, körsbärstomater]
+      - [pinoli, pinjenötter]
+    fact: 'Pesto kommer från Genua i Ligurien och stöts i mortel: basilika, pinjenötter, vitlök, olja och hårdost. Pestare betyder stöta.'
+    draft: true
+  - id: messinese
+    name: Messinese
+    from: it
+    draw: {shape: square, base: bianca, toppings: [[scarola, 6], [tuma, 6], [pomodorino, 5], [anchovy, 4], [dot, 10]]}
+    ing:
+      - [tuma, färsk osaltad ost]
+      - [scarola, endiviasallat]
+      - [pomodorini, körsbärstomater]
+      - [acciughe, ansjovis]
+      - [pepe nero, svartpeppar]
+    fact: Från Messina på Sicilien, ofta bakad i långpanna som en focaccia. Sallad på pizza låter konstigt, men här bakas den med.
+    draft: true
+  - id: fiori-di-zucca
+    name: Fiori di zucca e alici
+    from: it
+    draw: {base: bianca, toppings: [[mozzarella, 5], [fiore, 5], [anchovy, 5]]}
+    ing:
+      - [mozzarella, mozzarella]
+      - [fiori di zucca, zucchiniblommor]
+      - [alici, ansjovis]
+    fact: En romersk klassiker. Zucchiniblommorna plockas samma morgon, för de vissnar på några timmar.
+    draft: true
+  - id: radicchio
+    name: Radicchio e gorgonzola
+    from: it
+    draw: {base: bianca, toppings: [[radicchio, 6], [gorgonzola, 4], [walnut, 5]]}
+    ing:
+      - [mozzarella, mozzarella]
+      - [radicchio, rödcikoria]
+      - [gorgonzola, gorgonzola]
+      - [noci, valnötter]
+    fact: Den långa radicchion från Treviso skördas på vintern och bleks i mörker, så att bladen blir röda och vita.
+    draft: true
+  - id: mimosa
+    name: Mimosa
+    from: it
+    draw: {base: bianca, toppings: [[ham, 6], [mozzarella, 4], [corn, 16]]}
+    ing:
+      - [panna, grädde]
+      - [mozzarella, mozzarella]
+      - [prosciutto cotto, kokt skinka]
+      - [mais, majs]
+    fact: Majsen ska påminna om mimosans gula blommor, som italienare ger varandra på kvinnodagen den 8 mars.
+    draft: true
+  - id: margherita-sbagliata
+    name: Margherita sbagliata
+    from: it
+    draw: {base: bianca, toppings: [[coulis, 8], [basilDrop, 8]]}
+    ing:
+      - [mozzarella, mozzarella]
+      - [passata di pomodoro, tomatpuré]
+      - [riduzione di basilico, basilikakräm]
+      - [olio d'oliva, olivolja]
+    fact: '"Den felaktiga margheritan" av Franco Pepe i Caiazzo: osten bakas, tomaten och basilikan läggs på kalla efteråt. Hans pizzeria blev etta på listan 50 Top Pizza 2018.'
+    draft: true
+  - id: vesuvio
+    name: Vesuvio
+    from: se
+    draw: {base: cheese, toppings: [[ham, 12]]}
+    ing:
+      - [pomodoro, tomat]
+      - [mozzarella, ost]
+      - [prosciutto cotto, skinka]
+    fact: Uppkallad efter vulkanen Vesuvius vid Neapel. I Sverige är det skinkpizzan; i Italien finns knappt någon pizza med det namnet.
+    draft: true
+  - id: hawaii
+    name: Hawaii
+    from: se
+    draw: {base: cheese, toppings: [[ham, 7], [pineapple, 9]]}
+    ing:
+      - [pomodoro, tomat]
+      - [mozzarella, ost]
+      - [prosciutto cotto, skinka]
+      - [ananas, ananas]
+    fact: Uppfunnen i Kanada 1962 av Sam Panopoulos, en grekisk invandrare. Många italienare ryser åt ananas på pizza.
+    draft: true
+  - id: kebab
+    name: Kebab
+    from: se
+    draw: {base: cheese, drizzle: true, toppings: [[kebab, 15], [onion, 5], [feferoni, 5]]}
+    ing:
+      - [pomodoro, tomat]
+      - [mozzarella, ost]
+      - [carne di kebab, kebabkött]
+      - [cipolla, lök]
+      - [peperoncini, feferoni]
+      - [salsa allo yogurt, kebabsås]
+    fact: Kebabpizzan är en svensk uppfinning från 1990-talet och finns knappt i Italien.
+    draft: true
+  - id: la-mafia
+    name: La Mafia
+    from: se
+    draw: {base: cheese, toppings: [[salame, 6], [onionRing, 3], [pepperRed, 3], [oliveBlack, 6], [garlic, 6]]}
+    ing:
+      - [pomodoro, tomat]
+      - [mozzarella, ost]
+      - [salame, salami]
+      - [cipolla, lök]
+      - [peperoni, paprika]
+      - [olive, oliver]
+      - [aglio, vitlök]
+    fact: En svensk pizzeriaklassiker; vad som ligger på varierar mellan pizzerior.
+    draft: true
+  - id: bussola
+    name: Bussola
+    from: se
+    draw: {base: cheese, toppings: [[ham, 6], [shrimp, 6]]}
+    ing:
+      - [pomodoro, tomat]
+      - [mozzarella, ost]
+      - [prosciutto cotto, skinka]
+      - [gamberetti, räkor]
+    fact: La bussola betyder kompassen. Skinka och räkor är en svensk kombination.
+    draft: true
+  - id: africana
+    name: Africana
+    from: se
+    draw: {base: cheese, toppings: [[ham, 5], [banana, 6], [pineapple, 5], [peanut, 8], [curry, 14]]}
+    ing:
+      - [pomodoro, tomat]
+      - [mozzarella, ost]
+      - [prosciutto cotto, skinka]
+      - [banana, banan]
+      - [ananas, ananas]
+      - [curry, curry]
+      - [arachidi, jordnötter]
+    fact: Banan och curry på pizza är svenskt; i Italien skulle få beställa den.
+    draft: true
+  - id: opera
+    name: Opera
+    from: se
+    draw: {base: cheese, toppings: [[ham, 6], [tuna, 7]]}
+    ing:
+      - [pomodoro, tomat]
+      - [mozzarella, ost]
+      - [prosciutto cotto, skinka]
+      - [tonno, tonfisk]
+    fact: Skinka och tonfisk, en svensk pizzeriaklassiker. Varför den heter Opera vet nog ingen.
+    draft: true
+  - id: flaskfile
+    name: Fläskfilé
+    from: se
+    draw: {base: cheese, drizzle: '#ffd23c', toppings: [[fillet, 8], [onion, 4], [mushroom, 4]]}
+    ing:
+      - [pomodoro, tomat]
+      - [mozzarella, ost]
+      - [filetto di maiale, fläskfilé]
+      - [salsa bernese, bearnaisesås]
+      - [cipolla, lök]
+      - [funghi, champinjoner]
+    fact: Pizza med fläskfilé och bearnaisesås är en svensk uppfinning som få italienare har smakat.
+    draft: true
+  - id: azteca
+    name: Azteca
+    from: se
+    draw: {base: cheese, drizzle: '#c8361f', toppings: [[mince, 12], [jalapeno, 6], [onion, 3]]}
+    ing:
+      - [pomodoro, tomat]
+      - [mozzarella, ost]
+      - [manzo macinato, köttfärs]
+      - [jalapeño, jalapeño]
+      - [salsa taco, tacosås]
+    fact: 'Köttfärs, jalapeño och stark tacosås. Toppingen skiftar mellan pizzerior: på en del menyer är det skinka i stället för färs.'
+    draft: true
+  - id: bolognese
+    name: Bolognese
+    from: se
+    draw: {base: cheese, toppings: [[mince, 16], [onion, 5]]}
+    ing:
+      - [pomodoro, tomat]
+      - [mozzarella, ost]
+      - [manzo macinato, köttfärs]
+      - [cipolla, lök]
+    fact: Köttfärs och lök, som en köttfärssås på pizza. I Bologna heter såsen ragù, och på pizza lägger man den sällan.
+    draft: true
+  - id: billys
+    name: Billys Pan Pizza
+    from: se
+    draw: {shape: square, noRim: true, base: cheese, toppings: [[guanciale, 18]]}
+    ing:
+      - [pomodoro, tomat]
+      - [formaggio, ost]
+      - [carne di maiale, griskött]
+    fact: En fyrkantig fryspizza utan kant från Dafgårds i Källby, som värms på några minuter i mikron. Ost och små bitar griskött.
+    draft: true
+  - id: strutspizza
+    name: Strutspizza
+    from: se
+    draw: {base: cheese, toppings: [[ostrich, 7], [mango, 8], [chili, 10], [cilantro, 10]]}
+    ing:
+      - [impasto di farro, surdeg av dinkel]
+      - [pomodoro al coriandolo, tomatsås med koriander]
+      - [struzzo, strutsfilé]
+      - [mango, mango]
+      - [peperoncino rosso, röd chili]
+      - [coriandolo, koriander]
+    fact: Vann det första Pizza-SM 2009. Hassan Saroe från Pizzapalatset i Kalmar lade marinerad strutsfilé, mango och röd chili på en surdeg av dinkel.
+    draft: true
+  - id: estate
+    name: Estate
+    from: se
+    draw: {base: bianca, drizzle: '#fff1a0', toppings: [[lambSausage, 5], [bacon, 3], [asparagus, 4], [onionWhite, 3], [ramson, 3], [cress, 14]]}
+    ing:
+      - [mozzarella, mozzarella]
+      - [salsiccia d'agnello, lammkorv]
+      - [pancetta affumicata, rökt sidfläsk]
+      - [asparagi, sparris]
+      - [cipolla al forno, ugnsbakad lök]
+      - [aglio orsino, ramslök]
+      - [crema al limone, citronkräm]
+      - [crescione, krasse]
+    fact: Vann Pizza-SM 2018. Amir Bozaghian från Vezzo i Umeå ville att den skulle smaka som en måltid ute i trädgården. Estate betyder sommar.
+    draft: true
+  - id: savoyarde
+    name: Savoyarde
+    from: fr
+    draw: {base: cheese, noSwirl: true, toppings: [[potato, 7], [reblochon, 5], [guanciale, 8], [onionWhite, 4]]}
+    ing:
+      - [panna acida, crème fraîche]
+      - [reblochon, reblochon (ost från Savojen)]
+      - [patate, potatis]
+      - [pancetta, bacon]
+      - [cipolla, lök]
+    fact: Tartiflette på pizza, vinterrätten från Alperna i Savojen med potatis, bacon, lök och reblochon.
+    draft: true
+  - id: orientale
+    name: Orientale
+    from: fr
+    draw: {base: cheese, center: egg, toppings: [[egg, 1], [merguez, 7], [pepperRed, 3], [pepperGreen, 3], [oliveBlack, 5]]}
+    ing:
+      - [pomodoro, tomat]
+      - [mozzarella, ost]
+      - [merguez, 'merguez, kryddig korv']
+      - [peperoni, paprika]
+      - [uovo, ägg]
+      - [olive, oliver]
+    fact: Merguezen är en kryddig korv från Nordafrika som kom till Frankrike med invandrare från Maghreb.
+    draft: true
+  - id: chevre-miel
+    name: Chèvre-miel
+    from: fr
+    draw: {base: sauce, drizzle: '#f5b52a', toppings: [[chevre, 8], [walnut, 4], [greenDot, 10]]}
+    ing:
+      - [pomodoro, tomat]
+      - [formaggio di capra, getost]
+      - [miele, honung]
+      - [noci, valnötter]
+    fact: Getost och honung, en fransk favorit. Honungen ringlas över när pizzan kommer ut ur ugnen.
+    draft: true
+  - id: pepperoni
+    name: Pepperoni
+    from: us
+    draw: {base: cheese, toppings: [[pepperoni, 16]]}
+    ing:
+      - [pomodoro, tomat]
+      - [mozzarella, mozzarella]
+      - [salame piccante, 'pepperoni, stark salami']
+    fact: Amerikanernas favorit enligt flera undersökningar. I Italien betyder peperoni paprika, så be om salame piccante.
+    draft: true
+  - id: supreme
+    name: Supreme
+    from: us
+    draw: {base: cheese, toppings: [[pepperoni, 6], [sausage, 6], [pepperGreen, 3], [onion, 3], [mushroom, 3], [oliveBlack, 4]]}
+    ing:
+      - [pomodoro, tomat]
+      - [mozzarella, mozzarella]
+      - [salame piccante, pepperoni]
+      - [salsiccia, korv]
+      - [peperone verde, grön paprika]
+      - [cipolla, lök]
+      - [funghi, champinjoner]
+      - [olive nere, svarta oliver]
+    fact: Lite av allt, kött och grönt på en gång. Den amerikanska kusinen till capricciosan.
+    draft: true
+  - id: buffalo-chicken
+    name: Buffalo chicken
+    from: us
+    draw: {base: cheese, drizzle: true, patch: '#e8662a', toppings: [[chickenBuffalo, 12], [onion, 4], [greenDot, 10]]}
+    ing:
+      - [mozzarella, mozzarella]
+      - [pollo piccante, kyckling i stark sås]
+      - [salsa ranch, ranchdressing]
+      - [cipolla, lök]
+    fact: Smaken kommer från buffalo wings, kycklingvingar i stark sås från staden Buffalo i delstaten New York.
+    draft: true
+  - id: bbq-chicken
+    name: BBQ chicken
+    from: us
+    draw: {base: cheese, drizzle: '#7a3418', patch: '#9a4420', toppings: [[chicken, 10], [onion, 5], [cilantro, 10]]}
+    ing:
+      - [salsa barbecue, grillsås]
+      - [mozzarella, mozzarella]
+      - [pollo, kyckling]
+      - [cipolla rossa, rödlök]
+      - [coriandolo, koriander]
+    fact: Grillsås i stället för tomat. Pizzan blev känd genom restaurangkedjan California Pizza Kitchen på 1980-talet.
+    draft: true
+  - id: american-hot
+    name: American Hot
+    from: gb
+    draw: {base: cheese, toppings: [[pepperoni, 9], [jalapeno, 5], [pepperGreen, 4]]}
+    ing:
+      - [pomodoro, tomat]
+      - [mozzarella, mozzarella]
+      - [salame piccante, pepperoni]
+      - [jalapeño, jalapeño]
+      - [peperoncini verdi, gröna chilifrukter]
+    fact: Trots namnet en brittisk pizza, en klassiker hos kedjan PizzaExpress som öppnade i London 1965.
+    draft: true
+  - id: meat-feast
+    name: Meat Feast
+    from: gb
+    draw: {base: cheese, toppings: [[ham, 4], [pepperoni, 5], [sausage, 5], [mince, 8]]}
+    ing:
+      - [pomodoro, tomat]
+      - [mozzarella, mozzarella]
+      - [prosciutto cotto, skinka]
+      - [salame piccante, pepperoni]
+      - [salsiccia, korv]
+      - [manzo macinato, nötfärs]
+    fact: En kötträtt med fyra sorters kött. Hos en brittisk beställningsapp var den den tredje mest beställda pizzan.
+    draft: true
+  - id: chicken-tikka
+    name: Chicken tikka
+    from: gb
+    draw: {base: cheese, toppings: [[tikka, 9], [onion, 4], [pepperGreen, 4], [cilantro, 8]]}
+    ing:
+      - [pomodoro, tomat]
+      - [mozzarella, mozzarella]
+      - [pollo tikka, kyckling tikka]
+      - [cipolla, lök]
+      - [peperone verde, grön paprika]
+      - [coriandolo, koriander]
+    fact: 'Två brittiska favoriter i ett: pizzan och den indiska restaurangens chicken tikka.'
+    draft: true
+  - id: tuna-sweetcorn
+    name: Tuna & sweetcorn
+    from: gb
+    draw: {base: cheese, toppings: [[tuna, 8], [onion, 4], [corn, 22]]}
+    ing:
+      - [pomodoro, tomat]
+      - [mozzarella, mozzarella]
+      - [tonno, tonfisk]
+      - [mais, majs]
+      - [cipolla rossa, rödlök]
+    fact: Tonfisk och majs är en brittisk klassiker, också på mackor och i bakad potatis.
+    draft: true
+  - id: barbacoa
+    name: Barbacoa
+    from: es
+    draw: {base: cheese, drizzle: '#7a3418', patch: '#9a4420', toppings: [[mince, 10], [bacon, 5], [chicken, 5], [onion, 3]]}
+    ing:
+      - [salsa barbecue, grillsås]
+      - [mozzarella, mozzarella]
+      - [manzo macinato, nötfärs]
+      - [pancetta, bacon]
+      - [pollo, kyckling]
+      - [cipolla, lök]
+    fact: Spaniens mest sålda pizza hos kedjan Telepizza, som säljer omkring sex miljoner barbacoa om året.
+    draft: true
+  - id: marinera
+    name: Marinera
+    from: es
+    draw: {base: cheese, toppings: [[tuna, 8], [onion, 4], [oliveBlack, 6]]}
+    ing:
+      - [pomodoro, tomat]
+      - [mozzarella, mozzarella]
+      - [tonno, tonfisk]
+      - [cipolla, lök]
+      - [olive nere, svarta oliver]
+    fact: En spansk favorit med tonfisk. Den italienska marinaran har däremot varken fisk eller ost.
+    draft: true
+  - id: special-gr
+    name: Spesial
+    from: gr
+    draw: {base: cheese, toppings: [[ham, 5], [bacon, 4], [mushroom, 5], [pepperGreen, 4]]}
+    ing:
+      - [pomodoro, tomat]
+      - [mozzarella, mozzarella]
+      - [prosciutto cotto, skinka]
+      - [pancetta, bacon]
+      - [funghi, champinjoner]
+      - [peperone verde, grön paprika]
+    fact: '"Special" finns på nästan varje grekisk pizzeria och är ofta den som beställs mest.'
+    draft: true
+  - id: choriatiki
+    name: Choriatiki
+    from: gr
+    draw: {base: cheese, toppings: [[feta, 8], [pomodorino, 5], [oliveBlack, 6], [pepperGreen, 3], [onion, 3], [greenDot, 12]]}
+    ing:
+      - [pomodoro, tomat]
+      - [feta, fetaost]
+      - [olive kalamata, kalamataoliver]
+      - [peperone verde, grön paprika]
+      - [cipolla, lök]
+      - [origano, oregano]
+    fact: 'Byns pizza, med samma saker som i en grekisk sallad: feta, tomat, oliver, paprika och lök.'
+    draft: true
+  - id: slavonska
+    name: Slavonska
+    from: hr
+    draw: {base: cheese, toppings: [[kulen, 7], [bacon, 4], [feferoni, 5]]}
+    ing:
+      - [pomodoro, tomat]
+      - [mozzarella, ost]
+      - [kulen, 'kulen, stark paprikakorv']
+      - [pancetta, bacon]
+      - [peperoncini, feferoni]
+    fact: Kulen är en stark, paprikakryddad korv från Slavonien i östra Kroatien. Enligt en kroatisk tidning är nästan var tredje beställd pizza en slavonska.
+    draft: true
+  - id: seljacka
+    name: Seljačka
+    from: hr
+    draw: {base: cheese, toppings: [[ham, 5], [bacon, 4], [mushroom, 5], [onionWhite, 3]]}
+    ing:
+      - [pomodoro, tomat]
+      - [mozzarella, ost]
+      - [prosciutto cotto, skinka]
+      - [pancetta, bacon]
+      - [funghi, champinjoner]
+      - [cipolla, lök]
+    fact: 'Seljačka betyder bondens: en mättande pizza med skinka, bacon och svamp.'
+    draft: true
+  - id: sudzuk
+    name: Sudžuk
+    from: ba
+    draw: {base: cheese, toppings: [[sudzuk, 10], [mushroom, 5]]}
+    ing:
+      - [pomodoro, tomat]
+      - [mozzarella, ost]
+      - [sucuk, 'sudžuk, kryddig nötkorv']
+      - [funghi, champinjoner]
+    fact: Sudžuk är en lufttorkad, kryddig korv av nötkött. Ordet kommer från turkiskans sucuk.
+    draft: true
+  - id: sarajevska
+    name: Sarajevska
+    from: ba
+    draw: {base: cheese, toppings: [[suhoMeso, 6], [kajmak, 5]]}
+    ing:
+      - [pomodoro, tomat]
+      - [mozzarella, ost]
+      - [carne secca, 'suho meso, torkat nötkött']
+      - [kajmak, 'kajmak, tjock gräddost']
+    fact: På pizzerian i Sarajevo läggs ofta torkat kött och kajmak på, en tjock och salt gräddost.
+    draft: true
+  - id: all-dressed
+    name: All-dressed
+    from: ca
+    draw: {base: cheese, toppings: [[pepperoni, 8], [mushroom, 5], [pepperGreen, 4]]}
+    ing:
+      - [pomodoro, tomat]
+      - [mozzarella, mozzarella]
+      - [salame piccante, pepperoni]
+      - [funghi, champinjoner]
+      - [peperone verde, grön paprika]
+    fact: Québecs klassiker, "toute garnie" på franska. I Montréal läggs toppingen ofta under osten.
+    draft: true
+  - id: canadian
+    name: Canadian
+    from: ca
+    draw: {base: cheese, toppings: [[pepperoni, 7], [bacon, 4], [mushroom, 5]]}
+    ing:
+      - [pomodoro, tomat]
+      - [mozzarella, mozzarella]
+      - [salame piccante, pepperoni]
+      - [pancetta, bacon]
+      - [funghi, champinjoner]
+    fact: Pepperoni, bacon och svamp. Kanada har också gett världen hawaiipizzan, uppfunnen i Ontario 1962.
+    draft: true
+  - id: al-pastor
+    name: Al pastor
+    from: mx
+    draw: {base: cheese, toppings: [[pastor, 9], [pineapple, 5], [onionWhite, 3], [cilantro, 10]]}
+    ing:
+      - [pomodoro, tomat]
+      - [mozzarella, ost]
+      - [maiale al pastor, marinerat fläsk]
+      - [ananas, ananas]
+      - [cipolla, lök]
+      - [coriandolo, koriander]
+    fact: 'Som tacos al pastor: fläsk marinerat i chili, grillat på spett med ananas. Spettet kom till Mexiko med libanesiska invandrare.'
+    draft: true
+  - id: mexicana
+    name: Mexicana
+    from: mx
+    draw: {base: cheese, toppings: [[chorizo, 10], [jalapeno, 6], [onionWhite, 4]]}
+    ing:
+      - [pomodoro, tomat]
+      - [mozzarella, ost]
+      - [chorizo, chorizo]
+      - [jalapeño, jalapeño]
+      - [cipolla, lök]
+    fact: I Mexiko betyder pizza mexicana chorizo, jalapeño och lök. Den svenska mexicanan med köttfärs finns inte där.
+    draft: true
+  - id: mayo-jaga
+    name: Mayo jaga
+    from: jp
+    draw: {base: cheese, noSwirl: true, drizzle: true, toppings: [[potato, 8], [guanciale, 8], [corn, 18], [greenDot, 8]]}
+    ing:
+      - [patate, potatis]
+      - [maionese, majonnäs]
+      - [mais, majs]
+      - [pancetta, bacon]
+      - [mozzarella, ost]
+    fact: Mayo jaga betyder majonnäs och potatis (jagaimo). I Japan är det nästan lika vanligt som pepperoni i USA.
+    draft: true
+  - id: teriyaki-chicken
+    name: Teriyaki chicken
+    from: jp
+    draw: {base: cheese, noSwirl: true, drizzle: true, toppings: [[teriyaki, 10], [onionWhite, 3], [corn, 12], [nori, 14]]}
+    ing:
+      - [pollo teriyaki, kyckling i teriyakisås]
+      - [maionese, majonnäs]
+      - [cipolla, lök]
+      - [mais, majs]
+      - [alga nori, noritång]
+      - [mozzarella, ost]
+    fact: Söt teriyakikyckling med majonnäs och strimlad noritång, en av Japans mest älskade pizzor.
+    draft: true
+  - id: bulgogi
+    name: Bulgogi
+    from: kr
+    draw: {base: cheese, toppings: [[bulgogi, 9], [onion, 3], [pepperGreen, 3], [mushroom, 4]]}
+    ing:
+      - [manzo bulgogi, marinerat nötkött]
+      - [cipolla, lök]
+      - [peperone verde, grön paprika]
+      - [funghi, champinjoner]
+      - [mozzarella, ost]
+    fact: 'Bulgogi betyder eldkött: tunna skivor nötkött i söt soja- och päronmarinad, grillade.'
+    draft: true
+  - id: goguma
+    name: Goguma (sötpotatis)
+    from: kr
+    draw: {base: cheese, noSwirl: true, toppings: [[goguma, 8], [corn, 14], [onionWhite, 3]]}
+    ing:
+      - [purè di patate dolci, sötpotatismos]
+      - [mais, majs]
+      - [cipolla, lök]
+      - [mozzarella, ost]
+    fact: Sötpotatismos på pizza, och ofta i kanten också. Pizza Hut Korea gjorde den populär 2003.
+    draft: true
+  - id: paneer
+    name: Paneer
+    from: in
+    draw: {base: cheese, toppings: [[paneer, 9], [pepperGreen, 4], [pepperRed, 3], [greenDot, 10]]}
+    ing:
+      - [paneer, 'paneer, indisk färskost']
+      - [peperone, paprika]
+      - [paprika piccante, stark paprika]
+      - [mozzarella, ost]
+    fact: Paneer är en färsk ost som inte smälter. I Indien är fyra av fem pizzor som beställs vegetariska.
+    draft: true
+  - id: farmhouse
+    name: Farmhouse
+    from: in
+    draw: {base: cheese, toppings: [[onion, 4], [pepperGreen, 4], [pomodorino, 5], [mushroom, 5]]}
+    ing:
+      - [cipolla, lök]
+      - [peperone verde, grön paprika]
+      - [pomodoro, tomat]
+      - [funghi, champinjoner]
+      - [mozzarella, ost]
+    fact: Bondgårdens pizza, full av grönsaker. En av de mest sålda i Indien, där de flesta pizzor är vegetariska.
+    draft: true
+  - id: makhloot
+    name: Makhloot
+    from: ir
+    draw: {base: cheese, toppings: [[kalbas, 6], [mince, 8], [mushroom, 4], [pepperGreen, 3], [onion, 3]]}
+    ing:
+      - [salsiccia, korv (kalbas)]
+      - [manzo macinato, nötfärs]
+      - [funghi, champinjoner]
+      - [peperone verde, grön paprika]
+      - [cipolla, lök]
+      - [mozzarella, ost]
+    fact: Makhloot betyder blandad. Den finns på nästan varje pizzeria i Iran, med extra mycket ost.
+    draft: true
+  - id: wiejska
+    name: Wiejska
+    from: pl
+    draw: {base: cheese, toppings: [[kielbasa, 7], [pickle, 6], [onion, 3]]}
+    ing:
+      - [salsiccia polacca, 'kiełbasa, polsk korv']
+      - [cetrioli sottaceto, saltgurka]
+      - [cipolla, lök]
+      - [mozzarella, ost]
+    fact: Wiejska betyder byns. Polsk korv och inlagd gurka, och i Polen äts pizza ofta med ketchup eller vitlökssås.
+    draft: true
+  - id: grandiosa
+    name: Grandiosa
+    from: no
+    draw: {base: cheese, toppings: [[mince, 14], [pepperRed, 6]]}
+    ing:
+      - [carne, kött]
+      - [peperone rosso, röd paprika]
+      - [jarlsberg, jarlsbergost]
+      - [pomodoro, tomat]
+    fact: En fryst pizza som kallas Norges inofficiella nationalrätt. Hälften av alla frysta pizzor som norrmän äter är Grandiosa.
+    draft: true
+  - id: calabresa
+    name: Calabresa
+    from: br
+    draw: {base: cheese, noSwirl: true, toppings: [[calabresa, 10], [onionWhite, 5], [oliveGreen, 5], [greenDot, 10]]}
+    ing:
+      - [salsiccia calabrese, 'calabresa, rökt korv']
+      - [cipolla, lök]
+      - [olive verdi, gröna oliver]
+      - [origano, oregano]
+      - [mozzarella, ost]
+    fact: Brasiliens mest beställda pizza, ungefär var tredje pizza på landets pizzerior. São Paulo bakar fler pizzor än nästan någon stad i världen.
+    draft: true
+  - id: frango-catupiry
+    name: Frango com catupiry
+    from: br
+    draw: {base: cheese, noSwirl: true, toppings: [[chicken, 10], [kajmak, 6], [greenDot, 10]]}
+    ing:
+      - [pollo sfilacciato, strimlad kyckling]
+      - [catupiry, 'catupiry, krämig färskost']
+      - [origano, oregano]
+      - [mozzarella, ost]
+    fact: Catupiry är en krämig brasiliansk färskost. Kyckling med catupiry är Brasiliens näst mest beställda pizza.
+    draft: true
+  - id: portuguesa
+    name: Portuguesa
+    from: br
+    draw: {base: cheese, toppings: [[ham, 5], [eggSlice, 5], [onionWhite, 3], [oliveBlack, 5], [pepperGreen, 3]]}
+    ing:
+      - [prosciutto cotto, skinka]
+      - [uova sode, kokta ägg]
+      - [cipolla, lök]
+      - [olive, oliver]
+      - [peperone verde, grön paprika]
+      - [mozzarella, ost]
+    fact: Trots namnet en brasiliansk pizza; i Portugal är den nästan okänd.
+    draft: true
+  - id: fugazzeta
+    name: Fugazzeta
+    from: ar
+    draw: {base: cheese, noSwirl: true, toppings: [[onionWhite, 16], [greenDot, 12]]}
+    ing:
+      - [cipolla, lök]
+      - [mozzarella, ost]
+      - [origano, oregano]
+    fact: Ost och massor av lök, ingen tomat. Uppfunnen i Buenos Aires av sonen till en invandrare från Genua.
+    draft: true
+  - id: poro
+    name: Poro (Berlusconi)
+    from: fi
+    draw: {base: cheese, crust: rye, toppings: [[reindeer, 7], [chanterelle, 7], [onion, 4]]}
+    ing:
+      - [impasto di segale, rågdeg]
+      - [pomodoro, tomat]
+      - [renna affumicata, rökt ren]
+      - [finferli, kantareller]
+      - [cipolla rossa, rödlök]
+      - [mozzarella, ost]
+    fact: Silvio Berlusconi hånade finsk mat 2005. Kedjan Kotipizza svarade med en pizza döpt efter honom, som 2008 vann en pizzatävling i New York. Nu heter den Poro, ren på finska.
+    draft: true
+  - id: calskrove
+    name: Calskrove
+    from: se
+    draw: {shape: calzone, burger: true, toppings: []}
+    ing:
+      - [hamburger, hamburgare]
+      - [patatine fritte, pommes frites]
+      - [formaggio, ost]
+      - [insalata, sallad]
+      - [salsa, dressing]
+    fact: En hel hamburgermåltid, med hamburgare och pommes frites, inbakad i en calzone. Uppfunnen på restaurang Tre Kronor i Skellefteå.
+    draft: true
+  - id: chicago
+    name: Chicago deep dish
+    from: us
+    draw: {base: sauce, deep: true, toppings: [[tomatoChunk, 10], [parmigiano, 8], [greenDot, 12]]}
+    ing:
+      - [impasto alto, hög deg]
+      - [mozzarella, mozzarella]
+      - [salsiccia, korv]
+      - [pomodoro a pezzi, krossad tomat]
+      - [parmigiano, parmesan]
+    fact: 'Bakas i en djup form som en paj: osten och korven underst, tomatsåsen överst. Pizzeria Uno i Chicago sägs ha skapat den på 1940-talet.'
+    draft: true
+  - id: detroit
+    name: Detroit-style
+    from: us
+    draw: {shape: square, crust: frico, base: cheese, noSwirl: true, stripes: true, toppings: [[pepperoni, 12]]}
+    ing:
+      - [pomodoro, tomatsås]
+      - [formaggio brick, brickost]
+      - [salame piccante, pepperoni]
+    fact: Bakas i en fyrkantig stålform. Osten läggs ända ut till kanten och bränns knaprig, och såsen hälls i två ränder ovanpå.
+    draft: true
+  - id: white-clam
+    name: White clam pie
+    from: us
+    draw: {base: bianca, toppings: [[clam, 9], [garlic, 10], [parmigiano, 5], [greenDot, 14]]}
+    ing:
+      - [vongole, musslor]
+      - [aglio, vitlök]
+      - [origano, oregano]
+      - [pecorino, fårost]
+      - [olio d'oliva, olivolja]
+    fact: New Havens berömda pizza, från Frank Pepe's som öppnade 1925. Musslor och vitlök, men varken tomat eller mozzarella.
+    draft: true
+  - id: st-louis
+    name: St. Louis-style
+    from: us
+    draw: {base: cheese, squares: true, toppings: [[greenDot, 26], [dot, 6]]}
+    ing:
+      - [impasto sottile, tunn deg utan jäst]
+      - [pomodoro, tomat]
+      - [provel, 'provel (cheddar, schweizerost, provolone)']
+      - [origano, oregano]
+    fact: Tunn som ett knäckebröd och skuren i rutor. Osten provel, en blandning av cheddar, schweizerost och provolone, finns sedan 1947.
+    draft: true
+  - id: songoku
+    name: Songoku
+    from: hu
+    draw: {base: cheese, toppings: [[ham, 5], [mushroom, 5], [corn, 18]]}
+    ing:
+      - [pomodoro, tomat]
+      - [mozzarella, ost]
+      - [prosciutto cotto, skinka]
+      - [funghi, svamp]
+      - [mais, majs]
+    fact: 'Sonka, gomba, kukorica: skinka, svamp och majs på ungerska. Namnet leker med Son Goku från Dragon Ball. Den sägs ha skapats på pizzerian Don Pepe.'
+    draft: true
+  - id: magyaros
+    name: Magyaros
+    from: hu
+    draw: {base: cheese, toppings: [[calabresa, 6], [bacon, 4], [onion, 4], [feferoni, 5]]}
+    ing:
+      - [pomodoro, tomat]
+      - [formaggio, ost]
+      - [salsiccia ungherese, 'kolbász, paprikakorv']
+      - [lardo affumicato, 'szalonna, rökt fläsk']
+      - [cipolla rossa, rödlök]
+      - [peperone piccante, stark spetspaprika]
+    fact: 'Magyaros betyder på ungerskt vis: paprikakorv, rökt fläsk, lök och stark spetspaprika.'
+    draft: true
+  - id: grandma
+    name: Grandma pie
+    from: us
+    draw: {shape: square, base: cheese, noSwirl: true, dabs: 9, toppings: [[basil, 5], [garlic, 8], [greenDot, 10]]}
+    ing:
+      - [impasto sottile, tunn deg i plåt]
+      - [mozzarella, mozzarella]
+      - [pomodoro, tomat]
+      - [aglio, vitlök]
+      - [basilico, basilika]
+    fact: 'En tunn plåtpizza från Long Island: osten först, sedan tomaten i klickar ovanpå. Som den farmor bakade hemma, därav namnet.'
+    draft: true
+  - id: taco
+    name: Taco pizza
+    from: us
+    draw: {base: cheese, patch: '#8a5a32', toppings: [[mince, 10], [tomatoChunk, 6], [lettuce, 6], [tacoChip, 6]]}
+    ing:
+      - [fagioli refritos, bönröra]
+      - [manzo macinato, köttfärs]
+      - [cheddar, cheddar]
+      - [lattuga, sallad]
+      - [pomodoro, tomat]
+      - [tortilla chips, tacochips]
+    fact: Tacos på pizza, från Happy Joe's i Davenport i Iowa 1974. Salladen och chipsen läggs på efter ugnen.
+    draft: true
+  - id: quad-city
+    name: Quad City-style
+    from: us
+    draw: {base: cheese, crust: malt, strips: true, toppings: [[sausage, 20]]}
+    ing:
+      - [impasto al malto, deg med malt]
+      - [salsa piccante, stark tomatsås]
+      - [salsiccia al finocchio, korv med fänkål]
+      - [mozzarella, mozzarella]
+    fact: Från fyra städer vid Mississippifloden. Degen har malt, korven ligger under osten och pizzan klipps i remsor med sax.
+    draft: true
+  - id: mee-maw
+    name: Mee Maw
+    from: us
+    draw: {shape: square, base: cheese, toppings: [[friarielli, 6], [porchetta, 5], [bacon, 4], [parmigiano, 8]]}
+    ing:
+      - [cime di rapa, rovblast]
+      - [porchetta, 'porchetta, rullad helstekt gris']
+      - [pancetta al pepe, pepparbacon]
+      - [pecorino al tartufo, tryffelpecorino]
+      - [pomodoro, tomat]
+    fact: Utsedd till USA:s bästa pizza på världsmästerskapen i Parma 2019. Eric von Hansen i Pittsburgh döpte den efter sin nonna, som kom från Italien, och hämtade ingredienserna i Italien.
+    draft: true
+  - id: chicken-suya
+    name: Chicken suya
+    from: ng
+    draw: {base: cheese, toppings: [[suya, 10], [onion, 4], [pepperRed, 3], [pepperGreen, 3]]}
+    ing:
+      - [pollo suya, kyckling med suya-krydda]
+      - [cipolla, lök]
+      - [peperone, paprika]
+      - [mozzarella, ost]
+      - [pomodoro, tomat]
+    fact: 'Suya är grillspett från norra Nigeria, kryddade med yaji: malda jordnötter och chili. På pizzan blir det kyckling suya.'
+    draft: true
+  - id: boerewors
+    name: Boerewors
+    from: za
+    draw: {base: cheese, toppings: [[boerewors, 7], [onion, 4], [peppadew, 7]]}
+    ing:
+      - [boerewors, 'boerewors, kryddig korv']
+      - [cipolla, lök]
+      - [peppadew, 'peppadew, söt chilifrukt']
+      - [mozzarella, ost]
+      - [pomodoro, tomat]
+    fact: Boerewors betyder bondekorv på afrikaans, kryddad med koriander och grillad på braai, den sydafrikanska grillen. Peppadew är en söt och lite stark sydafrikansk chilifrukt.
+    draft: true

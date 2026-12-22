@@ -33,7 +33,7 @@
 - **Engine:** answer strength, timer, Focus/Chill weighting, personal FSRS fitting.
 - **Interface:** speech recognition, word tiles, swipe gestures, multi-gap and matching exercises, search or numbers in the word list, frequency coverage, transparency panel, next interval on grade buttons, reminders, Anki export.
 - **Long term:** word games (Ordspel), pronunciation pages (Uttal), a grammar book.
-- **Later, gated:** streak flame, hearts, coins ("lire"). Edvard first makes an explicit choice about how loud the app may be.
+- **Later, gated:** hearts, coins ("lire"). Edvard first makes an explicit choice about how loud the app may be. (Streaks became the pizza collection, built 2026-12-22.)
 - **Dropped:** word-by-word read-along, paid voices, AI re-check of answers, importing own texts, dialect notes, true/false, two-way translation, impara-italiano material.
 - **Never:** points, mascots, leaderboards, guilt messages, backlog walls.
 

@@ -5,6 +5,7 @@
 //   #/grammar     the grammar dojo   #/write         the writing dojo
 //   #/arkiv       Arkiv              #/arkiv/L001    a lesson's story to re-read
 //   #/uttal       the Uttalsdojo     #/uttal/U01     a sound lesson
+//   #/pizzeria    Pizzeria          #/pizzeria/alla all pizzas
 //   #/settings    Inställningar
 // The main page (Edvard, 2026-12-14) replaced the bottom menu: every other screen has a back arrow.
 import { useEffect, useState } from 'react';
@@ -12,6 +13,7 @@ import { flushSync } from 'react-dom';
 import { useTranslation } from 'react-i18next';
 import { AppProvider, useApp } from './AppContext';
 import { HomeScreen, DojosScreen } from './HomeScreen';
+import { PizzeriaScreen, PizzaShelfScreen } from './PizzeriaScreen';
 import { ArkivScreen, ArkivReader } from './ArkivScreen';
 import { LessonRunner } from './LessonRunner';
 import { OrdlistaScreen } from './OrdlistaScreen';
@@ -117,8 +119,11 @@ export function Screens({ startHash }: { startHash?: string } = {}) {
     if (U) screen = <UttalRunner key={`${U.id}-${runKey}`} lesson={U} onLeave={() => go('#/uttal')} onRetry={() => setRunKey(k => k + 1)} />;
     else screen = <main><p>{t('lessons.notOpen')}</p><button type="button" onClick={() => go('#/uttal')}>{t('common.back')}</button></main>;
   } else if (route === 'uttal') screen = <UttalScreen go={go} onBack={() => go('#/dojos')} />;
+  else if (route === 'pizzeria' && arg) screen = <PizzaShelfScreen onBack={() => back('#/pizzeria')} />;
+  else if (route === 'pizzeria') screen = <PizzeriaScreen go={go} onBack={() => go('#/')} />;
   else if (route === 'settings') screen = <SettingsScreen onBack={() => go('#/')} />;
-  else { home = true; screen = <HomeScreen go={go} />; }
+  // the main page takes a waiting pizza out of the oven, but not in the design page's frames
+  else { home = true; screen = <HomeScreen go={go} collect={startHash === undefined} />; }
 
   return (
     <TapProvider resetKey={hash}>

@@ -10,6 +10,7 @@ import { CONFIG } from '../engine/config';
 import { SKILL_KEYS, type Snapshot } from '../engine/summary';
 import { backGone, fullBox, px, showBack } from './book';
 import { topWordsText } from './dojoNote';
+import { OvenLine } from './PizzeriaScreen';
 
 const calm = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches === true;
 const animates = () => typeof Element.prototype.animate === 'function' && !calm();
@@ -31,7 +32,7 @@ const round = (x: number) => Math.round(x);
 const Plus = ({ n }: { n: number }) => (n > 0 ? <span className="plus">(+{n})</span> : null);
 
 /** The skills web: six spokes, rings at 25/50/75/100 %, the shape before the lesson dashed, today's filled. */
-function Web({ before, after, k }: { before: Snapshot['skills']; after: Snapshot['skills']; k: number }) {
+export function Web({ before, after, k }: { before: Snapshot['skills']; after: Snapshot['skills']; k: number }) {
   const { t } = useTranslation();
   const R = 74, C = 150, n = SKILL_KEYS.length;
   const pt = (i: number, v: number) => { const a = -Math.PI / 2 + i * 2 * Math.PI / n; return [C + Math.cos(a) * R * v / 100, C + Math.sin(a) * R * v / 100]; };
@@ -114,6 +115,7 @@ export function EndBack({ lessonId, label, title, practice, score, right, total,
         <div className="rule" aria-hidden="true">❦</div>
         <h3>{t('end.reading')}</h3>
         <p><Trans i18nKey="end.share" values={{ met: round(after.share.met), known: round(after.share.known) }} components={{ b: <b /> }} /></p>
+        <OvenLine />
         <div className="btns">
           {!practice && !pass
             ? <><button type="button" className="close" onClick={onRetry}>{t('lesson.retry')}</button><button type="button" className="again" onClick={onClose}>{t('end.close')}</button></>

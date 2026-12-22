@@ -87,9 +87,20 @@ export interface UttalEvent extends Base {
   words: { it: string; voice: number | null; self: 2 | 3 | 4; heard?: string }[];
 }
 
+/** A pizza taken out of the oven (Edvard, 2026-12-22: the pizza collection instead of streaks; engine/pizza.ts). Logged
+ *  when the app shows it, on the first visit to the main page after the learning day the oven was lit. The random
+ *  pick and hot/cold are recorded here, so replay never depends on the clock. */
+export interface PizzaEvent extends Base {
+  type: 'pizza'; pizzaId: string;
+  /** collected on the learning day right after the oven was lit (steams on the shelf); false = it waited and went cold */
+  hot: boolean;
+  /** the learning day the oven was lit (engine/pizza.ts learningDay) */
+  oven: number;
+}
+
 export type AppEvent =
   | AnswerEvent | DontKnowEvent | KnownEvent | UnknownEvent | AddEvent | UndoEvent | OverrideEvent
-  | ExerciseEvent | GrammarEvent | LessonStartEvent | LessonFinishEvent | NoteEvent | LookupEvent | UttalEvent;
+  | ExerciseEvent | GrammarEvent | LessonStartEvent | LessonFinishEvent | NoteEvent | LookupEvent | UttalEvent | PizzaEvent;
 
 /** Distributes Omit over the union, so each event type keeps its own fields. */
 export type NewEvent = AppEvent extends infer E ? E extends AppEvent ? Omit<E, 'id' | 'ts'> : never : never;
