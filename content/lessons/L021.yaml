@@ -38,19 +38,19 @@ chapters:
     lines:
       - {id: L021-c1-01, action: {sv: "En liten by nära Verona, en söndag morgon. På torget i byn är det marknad: frukt, ost, bröd och gamla saker.", en: ""}}
       - {id: L021-c1-02, action: {sv: "Julian, den tyska vandraren, går mellan stånden med sin tunga ryggsäck. Han har gått i två veckor nu. Här i byn har han tagit ut pengar i en bankomat.", en: ""}}   # q1, Edvard: an ATM (L011 left him without euros); L023 q2: in this village, Verona comes later   # L006: ten days from the Adriatic, then the vineyard and Verona
-      - {id: L021-c1-03, who: escursionista, it: "Che bello, un mercato! È grande!", sv: "Vad fint, en marknad! Den är stor!", cl: "Vad fint, en marknad! Den-är stor!"}   # che, bello: owed
+      - {id: L021-c1-03, who: julian, it: "Che bello, un mercato! È grande!", sv: "Vad fint, en marknad! Den är stor!", cl: "Vad fint, en marknad! Den-är stor!"}   # che, bello: owed
       - {id: L021-c1-04, who: fruttivendola, it: "Buongiorno! Frutta fresca!",     sv: "God morgon! Färsk frukt!",        cl: "God-morgon! Frukt färsk!"}
-      - {id: L021-c1-05, who: escursionista, it: "La frutta è dolce?",             sv: "Är frukten söt?",                 cl: "Frukten är söt?"}
+      - {id: L021-c1-05, who: julian, it: "La frutta è dolce?",             sv: "Är frukten söt?",                 cl: "Frukten är söt?"}
       - {id: L021-c1-06, who: fruttivendola, it: "Dolce e fresca! Come me!",       sv: "Söt och färsk! Som jag!",         cl: "Söt och färsk! Som mig!"}   # Claude: character humour; dolce does not change, fresca does
       - {id: L021-c1-07, action: {sv: "Vid nästa stånd doftar det nybakat bröd och salami. En dam står före Julian i kön.", en: ""}}
       - {id: L021-c1-17, who: cliente,       it: "Un panino grande, per favore!",  sv: "En stor panino, tack!",          cl: "En smörgås stor, för vänlighet!"}   # story editor: let us hear the order Julian copies
-      - {id: L021-c1-08, who: escursionista, it: "Lo stesso, per favore! Ho fame.", sv: "Samma, tack! Jag är hungrig.",  cl: "Det samma, för vänlighet! Jag-har hunger."}   # stesso: ordering "the same"
+      - {id: L021-c1-08, who: julian, it: "Lo stesso, per favore! Ho fame.", sv: "Samma, tack! Jag är hungrig.",  cl: "Det samma, för vänlighet! Jag-har hunger."}   # stesso: ordering "the same"
       - {id: L021-c1-09, who: venditore,     it: "Un altro panino grande!",        sv: "En stor panino till!",           cl: "En annan smörgås stor!"}
       - {id: L021-c1-10, action: {sv: "Julian tar också en färskpressad apelsinjuice.", en: ""}}   # Edvard: panino and orange juice
-      - {id: L021-c1-11, who: escursionista, it: "Quanto costa in tutto?",         sv: "Hur mycket kostar det totalt?",  cl: "Hur-mycket kostar i allt?"}   # quanto, in tutto: owed
+      - {id: L021-c1-11, who: julian, it: "Quanto costa in tutto?",         sv: "Hur mycket kostar det totalt?",  cl: "Hur-mycket kostar i allt?"}   # quanto, in tutto: owed
       - {id: L021-c1-12, who: venditore,     it: "Sei euro.",                       sv: "Sex euro.",                       cl: "Sex euro."}   # sei: owed
       - {id: L021-c1-13, action: {sv: "Julian tittar på sin handled. Där sitter ingen klocka längre: den tappades bort någonstans längs alla tältnätter.", en: ""}}   # Edvard (step 6): lost somewhere on the nights in the tent
-      - {id: L021-c1-14, who: escursionista, it: "Mi scusi, ha un orologio?",      sv: "Ursäkta, har ni en klocka?",      cl: "Ursäkta-mig, ni-har en klocka?"}   # mi scusi: owed; Edvard: a wrist watch
+      - {id: L021-c1-14, who: julian, it: "Mi scusi, ha un orologio?",      sv: "Ursäkta, har ni en klocka?",      cl: "Ursäkta-mig, ni-har en klocka?"}   # mi scusi: owed; Edvard: a wrist watch
       - {id: L021-c1-15, who: venditore,     it: "Io? No! Ma un altro signore…",     sv: "Jag? Nej! Men en annan herre…",  cl: "Jag? Nej! Men en annan herre…"}   # c'è untaught
       - {id: L021-c1-16, who: venditore,     it: "…alla fontana, ha tutto!",        sv: "…vid fontänen, han har allt!",   cl: "…vid fontänen, har allt!"}   # Edvard: the stall by the fountain
     shows_notes: []
@@ -60,31 +60,31 @@ chapters:
     et: 120
     lines:
       - {id: L021-c2-01, action: {sv: "Vid fontänen sitter en gammal man på en pall bland lådor fulla av gamla saker: lampor, böcker, CD-skivor, nycklar och klockor.", en: ""}}
-      - {id: L021-c2-02, who: escursionista, it: "Buongiorno! Ha un orologio?",    sv: "God morgon! Har ni en klocka?",   cl: "God-morgon! Ni-har en klocka?"}
+      - {id: L021-c2-02, who: julian, it: "Buongiorno! Ha un orologio?",    sv: "God morgon! Har ni en klocka?",   cl: "God-morgon! Ni-har en klocka?"}
       - {id: L021-c2-03, who: rigattiere,    it: "Certo! Ecco: piccolo, vecchio… perfetto!", sv: "Javisst! Varsågod: liten, gammal… perfekt!", cl: "Säkert! Här-är: liten, gammal… perfekt!"}
       - {id: L021-c2-04, action: {sv: "Men Julians blick har redan fastnat på något annat: ett litet skrin.", en: ""}}
       - {id: L021-c2-05, action: {sv: "På locket syns en stor general, målad i grönt, vitt och rött. Runt honom: druvor, berg och slingrande ornament.", en: ""}}   # Edvard
-      - {id: L021-c2-06, who: escursionista, it: "E questo? Che cos'è?",           sv: "Och det här? Vad är det?",        cl: "Och detta? Vad sak-är?"}
+      - {id: L021-c2-06, who: julian, it: "E questo? Che cos'è?",           sv: "Och det här? Vad är det?",        cl: "Och detta? Vad sak-är?"}
       - {id: L021-c2-07, who: rigattiere,    it: "Uno scrigno. Mi è molto caro.",  sv: "Ett skrin. Det är mycket kärt för mig.", cl: "Ett skrin. Mig det-är mycket kärt."}   # Edvard, step 5: mi è caro = dear to me; Julian hears only caro = dyrt
-      - {id: L021-c2-08, who: escursionista, it: "Caro?! Quanto costa?",           sv: "Dyrt?! Hur mycket kostar det?",   cl: "Dyrt?! Hur-mycket kostar?"}
+      - {id: L021-c2-08, who: julian, it: "Caro?! Quanto costa?",           sv: "Dyrt?! Hur mycket kostar det?",   cl: "Dyrt?! Hur-mycket kostar?"}
       - {id: L021-c2-09, who: rigattiere,    it: "Cinquecento euro.",               sv: "Femhundra euro.",                 cl: "Femhundra euro."}   # cinque + cento (both owed)
       - {id: L021-c2-10, action: {sv: "Julian lyfter skrinet. Det väger nästan ingenting. Han knackar på locket: plåt.", en: ""}}
-      - {id: L021-c2-11, who: escursionista, it: "Ma è piccolo… e di latta!",        sv: "Men det är ju litet… och av plåt!", cl: "Men det-är litet… och av plåt!"}   # Edvard: tin or a similar metal
+      - {id: L021-c2-11, who: julian, it: "Ma è piccolo… e di latta!",        sv: "Men det är ju litet… och av plåt!", cl: "Men det-är litet… och av plåt!"}   # Edvard: tin or a similar metal
       - {id: L021-c2-12, who: rigattiere,    it: "Fa lo stesso! Mi è caro.",        sv: "Det spelar ingen roll! Det är kärt för mig.", cl: "Gör det samma! Mig det-är kärt."}   # stesso (Edvard's word) in fa lo stesso
       - {id: L021-c2-13, action: {sv: "Mi è caro betyder det är kärt för mig. Men Julian hör bara caro: dyrt. Och för gubben är det som är kärt också dyrt.", en: ""}}
       - {id: L021-c2-25, who: rigattiere,    it: "Ma non ho la chiave…",            sv: "Men jag har inte nyckeln…",       cl: "Men inte jag-har nyckeln…"}   # Edvard, step 6
       - {id: L021-c2-26, action: {sv: "Han har aldrig sett vad som finns inuti. Nyckeln försvann för länge sedan. Hur kärt skrinet än är, måste han sälja det.", en: ""}}   # Edvard, step 6: dear to him, but he doesn't know what's inside and can't find the key
-      - {id: L021-c2-14, who: escursionista, it: "Cento euro?",                     sv: "Hundra euro?",                    cl: "Hundra euro?"}   # cento: owed
+      - {id: L021-c2-14, who: julian, it: "Cento euro?",                     sv: "Hundra euro?",                    cl: "Hundra euro?"}   # cento: owed
       - {id: L021-c2-15, who: rigattiere,    it: "No, questo scrigno è speciale!", sv: "Nej, det här skrinet är speciellt!", cl: "Nej, detta skrin är speciellt!"}   # Edvard: "No, questo scrigno …"
       - {id: L021-c2-16, action: {sv: "Julian har en begränsad budget, men hans nyfikenhet och vetgirighet tar över. Efter många dagars vandring längtar han efter överraskningar.", en: ""}}   # Edvard
       - {id: L021-c2-17, who: rigattiere,    it: "Allora… trecento euro per lo scrigno. Siamo d'accordo?", sv: "Nå… trehundra euro för skrinet. Är vi överens?", cl: "Alltså… trehundra euro för skrinet. Vi-är överens?"}   # Edvard
-      - {id: L021-c2-18, who: escursionista, it: "D'accordo, signore. Ecco.",       sv: "Överens, signore. Varsågod.",   cl: "Överens, herre. Här-är."}   # Edvard: "Ecco a te"; teacher: a buyer says ecco, the seller ecco a Lei
+      - {id: L021-c2-18, who: julian, it: "D'accordo, signore. Ecco.",       sv: "Överens, signore. Varsågod.",   cl: "Överens, herre. Här-är."}   # Edvard: "Ecco a te"; teacher: a buyer says ecco, the seller ecco a Lei
       - {id: L021-c2-24, action: {sv: "Julian räknar upp sedlarna en och en. Gubben stoppar dem i bröstfickan utan att räkna.", en: ""}}   # story editor: the money changes hands
       - {id: L021-c2-22, who: rigattiere,    it: "E l'orologio?",                   sv: "Och klockan?",                    cl: "Och klockan?"}
-      - {id: L021-c2-23, who: escursionista, it: "Un altro giorno!",                sv: "En annan dag!",                   cl: "En annan dag!"}   # Claude: he came for the watch (giorno: L020)
+      - {id: L021-c2-23, who: julian, it: "Un altro giorno!",                sv: "En annan dag!",                   cl: "En annan dag!"}   # Claude: he came for the watch (giorno: L020)
       - {id: L021-c2-19, action: {sv: "Julian köper det mystiska skrinet, tar en panino ur ryggsäcken och sätter sig i skuggan vid fontänen i torget.", en: ""}}   # Edvard
       - {id: L021-c2-20, action: {sv: "När han vänder på skrinet inser han att det även går att öppna med ett fyrsiffrigt kodlås.", en: ""}}   # Edvard
-      - {id: L021-c2-21, who: escursionista, it: "Il codice?!",                     sv: "Koden?!",                         cl: "Koden?!"}   # q3, Edvard
+      - {id: L021-c2-21, who: julian, it: "Il codice?!",                     sv: "Koden?!",                         cl: "Koden?!"}   # q3, Edvard
     shows_notes: [n-caro]
 
 exercises:

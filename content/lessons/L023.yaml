@@ -70,24 +70,24 @@ chapters:
     et: 110
     lines:
       - {id: L023-c2-01, action: {sv: "Samtidigt, några kvarter bort. Julian har äntligen kommit fram till Verona, ett efterlängtat stopp på vandringen. Skrinet ligger i ryggsäcken.", en: ""}}   # Edvard: a pit stop
-      - {id: L023-c2-02, who: escursionista, it: "Mi scusi, dov'è il fabbro?",            sv: "Ursäkta, var finns låssmeden?",         cl: "Ursäkta-mig, var-är smeden?"}   # teacher: dov'è takes the definite article (dov'è la farmacia?)
+      - {id: L023-c2-02, who: julian, it: "Mi scusi, dov'è il fabbro?",            sv: "Ursäkta, var finns låssmeden?",         cl: "Ursäkta-mig, var-är smeden?"}   # teacher: dov'è takes the definite article (dov'è la farmacia?)
       - {id: L023-c2-03, who: passante,      it: "Prende la strada per la chiesa…",         sv: "Ta gatan mot kyrkan…",            cl: "Ni-tar gatan för kyrkan…"}   # q5, Edvard: Lei, present tense
       - {id: L023-c2-04, who: passante,      it: "…e poi gira a destra.",                 sv: "…och sväng sedan höger.",               cl: "…och sedan ni-svänger åt höger."}   # poi: owed
-      - {id: L023-c2-18, who: escursionista, it: "La strada per la chiesa… poi giro a destra…", sv: "Gatan mot kyrkan… sedan svänger jag höger…", cl: "Gatan för kyrkan… sedan jag-svänger åt höger…"}   # repeating the way to himself
+      - {id: L023-c2-18, who: julian, it: "La strada per la chiesa… poi giro a destra…", sv: "Gatan mot kyrkan… sedan svänger jag höger…", cl: "Gatan för kyrkan… sedan jag-svänger åt höger…"}   # repeating the way to himself
       - {id: L023-c2-05, action: {sv: "Julian går mot kyrkan och svänger höger. I en smal gränd i gamla stan ligger en liten verkstad, full av nycklar och lås.", en: ""}}   # Edvard: città vecchia
-      - {id: L023-c2-06, who: escursionista, it: "Buongiorno! Lei è il fabbro?",          sv: "God dag! Är det ni som är låssmeden?",  cl: "God-dag! Ni är smeden?"}
+      - {id: L023-c2-06, who: julian, it: "Buongiorno! Lei è il fabbro?",          sv: "God dag! Är det ni som är låssmeden?",  cl: "God-dag! Ni är smeden?"}
       - {id: L023-c2-07, who: fabbro,        it: "Sì. Lei non è di Verona?",              sv: "Ja. Ni är inte från Verona?",           cl: "Ja. Ni inte är från Verona?"}   # vero untaught
-      - {id: L023-c2-08, who: escursionista, it: "No, abito in montagna, a Livigno.",     sv: "Nej, jag bor i bergen, i Livigno.",     cl: "Nej, jag-bor i berg, i Livigno."}   # Edvard's owed sentence (abitare, montagna)
+      - {id: L023-c2-08, who: julian, it: "No, abito in montagna, a Livigno.",     sv: "Nej, jag bor i bergen, i Livigno.",     cl: "Nej, jag-bor i berg, i Livigno."}   # Edvard's owed sentence (abitare, montagna)
       - {id: L023-c2-09, who: fabbro,        it: "Abita a Livigno?!",                     sv: "Bor ni i Livigno?!",                    cl: "Ni-bor i Livigno?!"}   # abitare (owed ×2); "E cammina?!" cut (Edvard q3; teacher: the echo alone is natural)
       - {id: L023-c2-10, action: {sv: "Julian lägger skrinet på disken.", en: ""}}
       - {id: L023-c2-11, who: fabbro,        it: "Vediamo… Vedo che è molto decorato.",   sv: "Vi får se… Jag ser att det är mycket dekorerat.", cl: "Vi-ser… Jag-ser att det-är mycket dekorerat."}   # Edvard; "Posso vedere?" needs potere (later)
       - {id: L023-c2-19, action: {sv: "Han frågar omgiven av tusen nycklar.", en: ""}}   # story editor: the shop full of keys does something
       - {id: L023-c2-12, who: fabbro,        it: "E la chiave?",                          sv: "Och nyckeln?",                          cl: "Och nyckeln?"}
-      - {id: L023-c2-13, who: escursionista, it: "Non ho la chiave. E il codice… no.",    sv: "Jag har ingen nyckel. Och koden… nej.", cl: "Inte jag-har nyckeln. Och koden… nej."}
+      - {id: L023-c2-13, who: julian, it: "Non ho la chiave. E il codice… no.",    sv: "Jag har ingen nyckel. Och koden… nej.", cl: "Inte jag-har nyckeln. Och koden… nej."}
       - {id: L023-c2-14, who: fabbro,        it: "Allora prendo cinquanta euro.",         sv: "Då tar jag femtio euro.",               cl: "Då jag-tar femtio euro."}   # Edvard q2b, teacher: tradesmen say prendere for their fee (Quanto prende?)
       - {id: L023-c2-15, action: {sv: "Julian tänker på sin budget. Låssmeden ställer skrinet på hyllan, tittar på klockan och knyter en gul och blå halsduk om halsen.", en: ""}}   # story editor: a reason for "oggi no"
       - {id: L023-c2-16, who: fabbro,        it: "Ma oggi no. Oggi gioca il Verona!",     sv: "Men inte i dag. I dag spelar Verona!",  cl: "Men i-dag nej. I-dag spelar Verona!"}   # links the two chapters
-      - {id: L023-c2-17, who: escursionista, it: "Allora… un altro giorno!",              sv: "Då… en annan dag!",                     cl: "Då… en annan dag!"}   # Julian's own line from L021
+      - {id: L023-c2-17, who: julian, it: "Allora… un altro giorno!",              sv: "Då… en annan dag!",                     cl: "Då… en annan dag!"}   # Julian's own line from L021
       - {id: L023-c2-20, action: {sv: "Julian får stanna i Verona en natt till. Från stadion hörs ett vrål.", en: ""}}   # Edvard: next lesson they meet at the locksmith
 
 exercises:
