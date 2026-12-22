@@ -6,7 +6,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { pizzaSvg, PIZZAS, SAMPLES } from './pizzas.mjs';
+import { pizzaSvg, PIZZAS, SAMPLES, FROM } from './pizzas.mjs';
 const here = dirname(fileURLToPath(import.meta.url)), root = join(here, '..', '..');
 const png = 'data:image/png;base64,' + readFileSync(join(root, 'app/src/ui/pizza.png')).toString('base64');
 const font = f => 'data:font/woff2;base64,' + readFileSync(join(root, 'app/src/ui/fonts', f)).toString('base64');
@@ -39,7 +39,7 @@ const slot = p => {
   if (!g) return `<li class="slot empty"><div class="board"><span>?</span></div><small>&nbsp;</small></li>`;
   return `<li class="slot"><button type="button" class="board" data-id="${p.id}" aria-label="${esc(p.name)}${g[0] === 'hot' ? ', nybakad' : ''}">${pizzaSvg(p, { cls: 'pz' })}${g[0] === 'hot' ? steam : ''}</button><small>${esc(p.name)}</small></li>`;
 };
-const cards = Object.fromEntries(PIZZAS.map(p => [p.id, { name: p.name, from: p.from, ing: p.ing, fact: p.fact, got: got[p.id] ?? null, svg: pizzaSvg(p, { cls: 'cardpz' }) }]));
+const cards = Object.fromEntries(PIZZAS.map(p => [p.id, { name: p.name, from: FROM[p.from], ing: p.ing, fact: p.fact, got: got[p.id] ?? null, svg: pizzaSvg(p, { cls: 'cardpz' }) }]));
 const oven = `<svg class="oven" viewBox="0 0 220 150" aria-hidden="true">
   <path d="M10,150 L10,80 C10,30 60,6 110,6 C160,6 210,30 210,80 L210,150 Z" fill="#b5543a" stroke="#05063c" stroke-width="3"/>
   ${[30, 52, 74].map(y => `<path d="M14,${y + 40} L206,${y + 40}" stroke="#8c3c28" stroke-width="2"/>`).join('')}
@@ -89,8 +89,8 @@ dialog { border: none; padding: 0; background: transparent; } dialog::backdrop {
 <h1>Pizzerian: mockup</h1>
 <p class="note">Pizzasamlingen i stället för streaks (Edvard 2026-12-22): en klar lektion tänder ugnen; nästa dag (04.00–23.59) väntar en nybakad pizza. Hämtas den senare är den kall. Ritade av Claude i stil med pizza.png. Fakta märkta UTKAST är inte kontrollerade; alla fakta ska få en källa innan de används.</p>
 
-<h2>Alla ${PIZZAS.length} (${PIZZAS.filter(p => p.from === "it").length} italienska, ${PIZZAS.filter(p => p.from === "se").length} svenska)</h2>
-<div class="grid">${PIZZAS.map(p => `<figure>${pizzaSvg(p)}<figcaption>${esc(p.name)}<span class="from">${p.from === 'it' ? 'italiensk' : 'svensk pizzeria'}</span></figcaption></figure>`).join('')}</div>
+<h2>Alla ${PIZZAS.length} (${Object.keys(FROM).map(k => [FROM[k], PIZZAS.filter(p => p.from === k).length]).filter(x => x[1]).map(([w, n]) => `${n} ${w === 'svensk pizzeria' ? 'svenska' : w + 'a'}`).join(', ')})</h2>
+<div class="grid">${PIZZAS.map(p => `<figure>${pizzaSvg(p)}<figcaption>${esc(p.name)}<span class="from">${FROM[p.from]}</span></figcaption></figure>`).join('')}</div>
 
 <h2>Pizzerian, kortet och välkomsten</h2>
 <p class="note">Tryck på en pizza på hyllan för att öppna kortet. De som hämtades varma ångar; de kalla gör det inte. Tomma platser väntar.</p>
@@ -107,7 +107,7 @@ dialog { border: none; padding: 0; background: transparent; } dialog::backdrop {
 <dialog id="dlg"><div class="card" id="card"></div></dialog>
 <script>
 const CARDS = ${JSON.stringify(cards)};
-const html = c => c.svg + '<h3 lang="it">' + c.name + '</h3><p class="from">' + (c.from === 'it' ? 'italiensk' : 'svensk pizzeria') + '</p><ul>' +
+const html = c => c.svg + '<h3 lang="it">' + c.name + '</h3><p class="from">' + c.from + '</p><ul>' +
   c.ing.map(([it, sv]) => '<li><i lang="it">' + it + '</i> – ' + sv + '</li>').join('') + '</ul><div class="rule">❦</div><p class="fact">' + c.fact + '</p>' +
   (c.got ? '<p class="got">' + (c.got[0] === 'hot' ? 'Hämtad nybakad ' : 'Hämtad kall ') + c.got[1] + '</p>' : '');
 document.getElementById('example').innerHTML = html(CARDS['margherita']);
