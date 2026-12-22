@@ -24,7 +24,7 @@ previously: [L015-c2-14, L015-c2-16, L015-c2-17]   # Alice's brother graduates; 
 new_words:     # 10 items. Edvard's: invitare, invito, invitato, hai invitato (a chunk: the past tense comes later), quindi, ultima volta, figlio. Claude: sorella (q4), sabato (the date)
   [w-invitare, w-invito, w-invitato, w-hai-invitato, w-quindi, w-ultimo, w-volta, w-figlio, w-sorella, w-sabato]
 known_words: [w-famoso, w-sicuramente]   # famous; sicuro (L024) + -mente: Edvard's edit
-side_words: [w-mela]                     # a card would give the ending away; taught in the next Trento story (Edvard: apple-heavy)
+side_words: [w-mela, w-come-si-dice]                     # a card would give the ending away; taught in the next Trento story (Edvard: apple-heavy)
 names: [Emil, "19", Äpplen, överallt]   # the last two: Luca's Swedish in the ending
 ending: [L026-c2-23, L026-c2-24, L026-c2-25, L026-c2-26]   # Le mele! after the dessert
 

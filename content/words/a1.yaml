@@ -1130,3 +1130,4 @@ words:
   - {id: w-famoso,       it: "famoso",         pos: adj,  forms: ["famoso", "famosa", "famosi", "famose"], sv: "känd, berömd (*famosa per* = känd för)", en: ""}   # known word (cognate)
   - {id: w-sicuramente,  it: "sicuramente",    pos: adverb, forms: ["sicuramente"], sv: "säkert, garanterat (*sicuro* + *-mente*)", en: ""}   # known word (Edvard's edit)
   - {id: w-mela,         it: "la mela",        pos: noun, gender: f, forms: ["mela", "mele"], sv: "äpplet (*le mele* = äpplena)", en: ""}
+  - {id: w-come-si-dice, it: "come si dice…?", pos: phrase, forms: ["come si dice"], sv: "vad heter… (på ett annat språk)?; ordagrant hur säger man", en: "", prompt: "vad heter … (på ett annat språk)?"}   # Edvard, L026 ending (side)
