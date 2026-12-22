@@ -174,3 +174,12 @@ facts:
     sv: "Ambassadörens ö, Dominica, fick sitt namn av Columbus. Han fick syn på ön en söndag, den 3 november 1493, och döpte den efter dagen: på latin *dies Dominica*, Herrens dag. Samma ord blev italienskans *domenica*, söndag. Svenskans söndag är solens dag, men italienskans är Herrens. Och papegojorna? På Dominicas flagga sitter en papegoja, sisserou-papegojan, landets nationalfågel. Den finns bara på Dominica, och flaggan är en av få i världen med lila i sig."
     en: ""
 
+
+  - id: d-salute
+    lesson: E004
+    status: draft
+    title: {sv: "Skål, prosit och cin cin", en: ""}
+    source: "Larousse italien-anglais, 'salute' (https://www.larousse.fr/dictionnaires/italien-anglais/salute/35094): 'bless you!' after a sneeze, 'cheers!' in a toast. Latin salus, salutem 'health, safety': Etymonline (it), 'salute'. Cin cin < pidgin English chin-chin < Chinese ch'ing ch'ing 'please, please': Wiktionary 'cincin' and sites quoting Treccani. Read via search summaries by Claude, 2026-12-22; Treccani itself not read. Not used: the story that Pope Gregory I started the sneeze custom (no reliable source)."
+    licenseStatus: own-text
+    sv: "*Salute* betyder hälsa, av latinets *salus*. Italienaren önskar dig alltså hälsa både när ni skålar och när du nyser: *Salute!* är skål och prosit i ett. När glasen klingar hör du också *Cin cin!* Det låter som glas mot glas, men ordet kommer troligen från kinesiskans *qǐng qǐng*, ungefär \"var så god, var så god\", och nådde Europa via engelskan."
+    en: ""

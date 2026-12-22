@@ -47,6 +47,7 @@ Open items only. Format: `- [ ] (date added) task — context`. When done, delet
 - [ ] (2026-12-08) **Native check at L030** (Edvard 2026-12-22: wait for L030): build the sheet from the YAML and content/checks-pending.md (~40 rows per lesson). Ask Edvard the sheet language (sv/en) first.
 
 ## App ideas from lesson reviews (not decided)
+- [ ] (2026-12-22) **Checker: words from extra lessons.** `scripts/lib/rules.mjs` counts E004's new words (*calzino, salute*) as taught for every later core lesson, but a learner can skip E lessons. Proposal: a core lesson that uses a word taught only in an E lesson gets a block. No core lesson does so today. Edvard decides.
 - [ ] (2026-12-22) **Listen-and-pick exercise type** (Marco, Oskar, L024 review): hear an Italian line, pick the Swedish meaning or the right plural form; no typing. Today every listening item (dictation, speak) needs writing or speaking. Also asked: slow audio, tap a word to hear it, a test-out for greetings a learner already knows.
 - [ ] (2026-12-06) Stop after a chapter and resume later; a "can't talk now" button on speaking items; audio-only replay; the learner's own name in speaking; lenient spelling or word tiles in early dictation; dictation accepting h-less forms as typos; a gist-listening task.
 - [ ] (2026-12-06) A can-do line and a progress count at the end of a lesson; show a promised dessert under "next up"; a who's-who card before a returning arc.
