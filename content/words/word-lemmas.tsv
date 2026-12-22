@@ -8,12 +8,14 @@ w-abitare	abitare	876	86.9
 w-acqua	acqua	371	260.6
 w-addio	addio	743	106.3
 w-adesso	adesso	145	898.5
+w-aeroporto	aeroporto	1673	38.3
 w-ah	ah	242	454.2
 w-aiutare	aiutare	120	1091.1
 w-all-estero	all'estero	-	0
 w-allora	allora	78	1633.5
 w-altro	altro	61	2179.5
 w-amare	amare	199	636.3
+w-ambasciatore	ambasciatore	2997	16.9
 w-americano	americano	642	130.0
 w-amico	amico	95	1353.8
 w-ananas	ananas	7369	3.5
@@ -79,6 +81,7 @@ w-da	da	13	8437.5
 w-davvero	davvero	84	1497.6
 w-decorato	decorato	10632	1.5
 w-di	di	3	31580.0
+w-dipingere	dipingere	1827	33.5
 w-dolce	dolce	678	120.5
 w-dove	dove	72	1931.1
 w-due	due	93	1357.7
@@ -104,9 +107,12 @@ w-formaggio	formaggio	1803	34.1
 w-fratello	fratello	260	417.1
 w-fresco	fresco	1695	37.7
 w-frutta	frutta	2887	17.9
+w-gatto	gatto	1137	63.1
+w-gente	gente	220	534.7
 w-gentile	gentile	655	125.3
 w-gentilmente	gentilmente	-	0
 w-giocare	giocare	250	432.9
+w-giornalista	giornalista	1575	41.7
 w-giorno	giorno	119	1091.1
 w-girare	girare	362	269.3
 w-giugno	giugno	3489	13.2
@@ -150,11 +156,14 @@ w-mozzarella	mozzarella	11114	1.3
 w-muro	muro	1208	58.2
 w-natura	natura	1258	55.0
 w-nave	nave	598	140.8
+w-nessuno	nessuno	136	963.5
 w-no	no	28	5929.6
 w-noi	noi	92	1362.1
+w-nome	nome	214	556.1
 w-non	non	6	25887.4
 w-nonna	nonna	766	103.9
 w-nonno	nonno	878	86.7
+w-numero	numero	359	269.9
 w-nuovo	nuovo	131	992.3
 w-oggi	oggi	218	549.0
 w-ogni	ogni	173	747.1
@@ -176,7 +185,9 @@ w-perche	perché	38	4047.3
 w-perdere	perdere	196	641.9
 w-perfettamente	perfettamente	1554	42.4
 w-perfetto	perfetto	382	249.3
+w-persona	persona	134	975.5
 w-piacere	piacere	91	1397.5
+w-piano	piano	273	383.7
 w-piccolo	piccolo	209	585.6
 w-piu	più	42	3391.0
 w-pizza	pizza	1686	37.9
@@ -194,6 +205,7 @@ w-questo	questo	22	6836.7
 w-qui	qui	39	3838.4
 w-ragu	ragù	-	0
 w-re	re	517	169.4
+w-recentemente	recentemente	3727	11.9
 w-repubblica	repubblica	3683	12.2
 w-riparazione	riparazione	4781	7.9
 w-riposare	riposare	870	87.9
@@ -228,6 +240,7 @@ w-studiare	studiare	625	133.5
 w-subito	subito	238	461.2
 w-svedese	svedese	4457	8.8
 w-tagliare	tagliare	569	150.7
+w-tanto	tanto	142	930.6
 w-taxi	taxi	1377	49.3
 w-te	te	51	2820.7
 w-tedesco	tedesco	1481	45.3
@@ -235,6 +248,7 @@ w-tempo	tempo	112	1169.7
 w-tiramisu	tiramisù	-	0
 w-tra	tra	187	683.5
 w-tre	tre	217	549.5
+w-trovare	trovare	74	1797.8
 w-tuo	tuo	45	3096.3
 w-tutto	tutto	34	5031.1
 w-un	un	8	23307.7
@@ -244,6 +258,7 @@ w-usare	usare	208	587.8
 w-valigia	valigia	1622	40.0
 w-vecchio	vecchio	271	384.1
 w-vedere	vedere	52	2601.1
+w-vegetariano	vegetariano	5571	6.0
 w-veloce	veloce	586	143.8
 w-vendemmia	vendemmia	-	0
 w-verme	verme	2615	20.9
