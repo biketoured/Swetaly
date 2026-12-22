@@ -8,8 +8,9 @@ decided:
   - "Hotel Amor, Arianna, Raul the janitor, the peculiarities above, a great location (Edvard, L020 brief, 2026-12-20). The arc starts in L020 instead of L027."
   - "Raul says tu to Arianna (Edvard's lines: per te, non preoccuparti); he has known her since she was little (Claude, L020 review)."
   - "Link (Edvard, 2026-12-20): Jacob's farfar left a visiting card from Hotel Amor, with a date and a clue, in a suitcase in the zio's attic in Verona. Jacob comes to the hotel later (jacob.yaml)."
-  - "The guests (Edvard, L024): five known long-term or current guests (the ambassador of Dominica, Claudia, Rebecca, Roger and his wife, Linda) plus the lady on the stairs, and one hidden guest who lives in room 46; a later episode finds that room 46 is missing. In L024 the sixth name in the guest book is smudged and has no readable room number."
-  - "The director's office (Edvard, L024): an unnumbered key on the board opens an unused door near the entrance: the hotel director's office, late-1800s luxury, untouched."
+  - "The guests (Edvard, L024): five known long-term or current guests (the ambassador of Dominica, Claudia, Rebecca, Roger and his wife, Linda) plus one hidden guest who lives in room 46; a later episode finds that room 46 is missing. In L024 the sixth name in the guest book is smudged and has no readable room number."
+  - "The hidden sixth guest is the lady on the stairs from L020 (Edvard, L024 q5: 'Yeah let's say so'). She said *Io sto qui… da sempre*."
+  - "The director's office (Edvard, L024): an unnumbered key on the board opens an unused door near the entrance: the hotel director's office, late-1800s luxury, untouched. Everything is dusty except a coffee cup on the desk that is still warm: someone uses the office (Claude, kept by Edvard, L024 q6)."
   - "Quarantasei (46) is saved for later chapters as a special or eerie number (Edvard, 2026-12-21: 'this number has something funnily eerie to it'). Don't use 46 anywhere before then."
 open:
   - "Who did Arianna inherit the hotel from? (L020 draft says only 'ärvt')"
@@ -27,7 +28,7 @@ characters:
   - {id: pappagallo, name: "Papegojan", first: L024, about: {sv: "En av ambassadörens två papegojor. Har lärt sig Rauls *Non preoccuparti!* (Claude, L024 review)."}}
   - {id: rebecca, name: "Rebecca", first: L024, about: {sv: "Långtidsgäst från Australien. Älskar Rom så mycket att hon förlänger vistelsen hela tiden; taxin till flygplatsen får vända (Edvard, L024)."}}
   - {id: linda, name: "Linda", first: L024, about: {sv: "Gäst. Tysk journalist, vegetarian, mycket kräsen med maten (Edvard, L024)."}}
-  - {id: dama, name: "Damen i trappan", first: L020, about: {sv: "En gammal dam i pälsboa och solglasögon som har bott på hotellet 'da sempre'. En av de mystiska långtidsgästerna (Edvard); namnet är öppet (Claude, L020-utkast)."}}
+  - {id: dama, name: "Damen i trappan", first: L020, about: {sv: "En gammal dam i pälsboa och solglasögon som har bott på hotellet 'da sempre'. Den dolda sjätte gästen, i rum 46: det utsmetade namnet i gästboken (Edvard, L024). Namnet är öppet."}}
 places:
   - {id: hotel-amor, name: "Hotel Amor", about: {sv: "Mitt i Rom, på en av stadens vackraste gator. Flagnande fasad, foton på filmstjärnor som bott där i lobbyn (Claude, L020-utkast), dolda rum och antikviteter (Edvard)."}}
 address: []

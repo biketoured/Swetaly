@@ -1083,6 +1083,7 @@ words:
   - {id: w-gatto,        it: "il gatto",       pos: noun, gender: m, forms: ["gatto", "gatti"], sv: "katten (*otto gatti* = åtta katter)", en: ""}
   - {id: w-tanto,        it: "tanto",          pos: adj,  forms: ["tanto", "tanta", "tanti", "tante", "tantissimo", "tantissima", "tantissimi", "tantissime"], sv: "mycket, många (*tanti gatti* = många katter; *tantissimi* = jättemånga)", en: ""}
   - {id: w-dipingere,    it: "dipingere",      pos: verb, conj: ere, sv: "att måla (tavlor; *dipingo* = jag målar)", en: ""}   # Claudia, the painter (Edvard)
+  - {id: w-trovare,      it: "trovare",        pos: verb, conj: are, sv: "att hitta (*per trovare una casa* = för att hitta ett hus)", en: ""}   # L024 c2-17 (Edvard)
   - {id: w-persona,      it: "la persona",     pos: noun, gender: f, forms: ["persona", "persone"], sv: "personen (*cinque persone* = fem personer)", en: ""}   # known word (Edvard)
   - {id: w-recentemente, it: "recentemente",   pos: adverb, forms: ["recentemente"], sv: "nyligen, på sistone", en: ""}   # known word (Edvard)
   - {id: w-ambasciatore, it: "l'ambasciatore", pos: noun, gender: m, forms: ["ambasciatore", "ambasciatori"], sv: "ambassadören", en: ""}   # known word (cognate)

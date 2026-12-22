@@ -24,12 +24,12 @@ specials: []
 pronunciation: []
 previously: [L020-c2-18, L020-c2-19, L020-c2-24]   # "abbiamo ospiti?!"; "Gli ospiti stanno tutti bene"; "Quanti sono?!" (the lady's line dropped: she doesn't appear, three reviewers)
 
-new_words:     # 11 items (target 10–15). Edvard: nome, la gente, nessuno, piano, credere (as Non ci credo!, q4), ci sono,
-               # Quanti ce ne sono? (q3; Edvard wrote "quanto ne sono?"), ne sono sicuro. Claude: gatto (Claudia's cats), tanto (Raul), dipingere (Claudia)
-  [w-nome, w-gente, w-nessuno, w-piano, w-non-ci-credo, w-ci-sono, w-quanti-ce-ne-sono, w-ne-sono-sicuro, w-gatto, w-tanto, w-dipingere]
+new_words:     # 12 items (target 10–15). Edvard: nome, la gente, nessuno, piano, credere (as Non ci credo!, q4), ci sono,
+               # Quanti ce ne sono? (q3; Edvard wrote "quanto ne sono?"), ne sono sicuro. Claude: gatto (Claudia's cats), tanto (Raul), dipingere (Claudia). Edvard, step 6: trovare (c2-17)
+  [w-nome, w-gente, w-nessuno, w-piano, w-non-ci-credo, w-ci-sono, w-quanti-ce-ne-sono, w-ne-sono-sicuro, w-gatto, w-tanto, w-dipingere, w-trovare]
 known_words: [w-persona, w-recentemente, w-ambasciatore, w-giornalista, w-vegetariano, w-aeroporto, w-numero]   # Edvard: persona, recentemente; the rest are cognates (ambassadör, journalist, vegetarian, aeroport)
 side_words: []
-names: [Arianna, Raul, Ottavio, Roma, Amor, Claudia, Dominica, Rebecca, Roger, Linda, Firenze, Napoli]
+names: [Arianna, Raul, Ottavio, Roma, Amor, Claudia, Dominica, Rebecca, Roger, Linda, Aquila, Pescara, Isernia]   # Aquila = L'Aquila: the checker splits l' off in story lines
 ending: [L024-c2-24, L024-c2-25, L024-c2-26, L024-c2-34, L024-c2-35]   # D1: the director's office, after the dessert
 
 chapters:
@@ -62,13 +62,13 @@ chapters:
     et: 130
     lines:
       - {id: L024-c2-01, action: {sv: "Första våningen. Korridoren luktar terpentin. På golvet: katter, och tassavtryck i färg.", en: ""}}   # Edvard: the cats litter the hallway
-      - {id: L024-c2-02, who: claudia, it: "Buongiorno! Sono Claudia. Dipingo.", sv: "God morgon! Jag heter Claudia. Jag målar.", cl: "God-morgon! Jag-är Claudia. Jag-målar."}   # Edvard: a painter, as an artist and as a trade
+      - {id: L024-c2-02, who: claudia, it: "Buongiorno! Sono Claudia. Io dipingo.", sv: "God morgon! Jag heter Claudia. Jag målar.", cl: "God-morgon! Jag-är Claudia. Jag-målar."}   # Edvard: a painter, as an artist and as a trade
       - {id: L024-c2-03, who: claudia, it: "Ho due camere: una per dipingere, una per loro.", sv: "Jag har två rum: ett att måla i, ett för dem.", cl: "Jag-har två rum: ett för att-måla, ett för dem."}   # Edvard: one room each; "per i gatti" → per loro (the plural article is L026's: story editor, SLA, teacher); loro: owed
       - {id: L024-c2-29, action: {sv: "Hon pekar på katterna.", en: ""}}
       - {id: L024-c2-04, who: arianna, it: "E quanti gatti ci sono?", sv: "Och hur många katter finns det?", cl: "Och hur-många katter där är?"}
       - {id: L024-c2-05, who: claudia, it: "Ce ne sono otto.", sv: "Det är åtta.", cl: "Där av-dem är åtta."}   # Edvard: eight cats; "Otto." alone looked like Ottavio (Linnea)
       - {id: L024-c2-06, who: raul, it: "Per me, otto gatti sono tantissimi!", sv: "För mig är åtta katter jättemånga!", cl: "För mig, åtta katter är jättemånga!"}   # pays off c1-11
-      - {id: L024-c2-07, action: {sv: "Andra våningen. Två papegojor skriker när dörren går upp. En herre med medaljer bugar.", en: ""}}   # Edvard: two parrots
+      - {id: L024-c2-07, action: {sv: "Andra våningen. Två papegojor skriker när dörren går upp. En reslig herre med medaljer bugar.", en: ""}}   # Edvard: two parrots
       - {id: L024-c2-30, who: pappagallo, it: "Non preoccuparti! Non preoccuparti!", sv: "Oroa dig inte! Oroa dig inte!", cl: "Inte oroa-dig! Inte oroa-dig!"}   # story editor: the parrot has learnt Raul's line
       - {id: L024-c2-36, action: {sv: "Raul tittar i taket.", en: ""}}
       - {id: L024-c2-08, who: ambasciatore, it: "Benvenuta! Sono l'ambasciatore di Dominica.", sv: "Välkommen! Jag är Dominicas ambassadör.", cl: "Välkommen! Jag-är ambassadören av Dominica."}   # Edvard: a Caribbean island nation (Claude: Dominica, q1)
@@ -79,10 +79,10 @@ chapters:
       - {id: L024-c2-13, who: ottavio, it: "Il taxi per l'aeroporto, signora?", sv: "Taxin till flygplatsen, signora?", cl: "Taxin till flygplatsen, fru?"}
       - {id: L024-c2-14, who: rebecca, it: "No, no! Un'altra settimana! Ne sono sicura.", sv: "Nej, nej! En vecka till! Det är jag säker på.", cl: "Nej, nej! En annan vecka! Av-det jag-är säker."}   # she always says so
       - {id: L024-c2-15, who: ottavio, it: "Cento settimane. Cento taxi.", sv: "Hundra veckor. Hundra taxibilar.", cl: "Hundra veckor. Hundra taxi."}   # taxi: the same in the plural (Edvard)
-      - {id: L024-c2-16, action: {sv: "Fjärde våningen. Roger och hans fru kom från Sverige i går. De letar efter sitt framtida hem i Italien.", en: ""}}   # Edvard
-      - {id: L024-c2-17, who: roger, it: "Buongiorno! Siamo svedesi. Viaggiamo in Italia.", sv: "God morgon! Vi är svenskar. Vi reser i Italien.", cl: "God-morgon! Vi-är svenskar. Vi-reser i Italien."}   # viaggiare: owed
-      - {id: L024-c2-18, who: roger, it: "Roma, Firenze, Napoli… tante città!", sv: "Rom, Florens, Neapel… så många städer!", cl: "Rom, Florens, Neapel… många städer!"}   # città: the same in the plural (Edvard)
-      - {id: L024-c2-31, who: raul, it: "E la casa?", sv: "Och huset då?", cl: "Och huset?"}   # story editor: a joke on the Swedes
+      - {id: L024-c2-16, action: {sv: "Fjärde våningen. Roger och hans fru kom från Sverige i går. De letar efter sitt framtida hem: en by på landet.", en: ""}}   # Edvard; the village: Edvard, 2026-12-22
+      - {id: L024-c2-17, who: roger, it: "Buongiorno! Siamo svedesi. Viaggiamo in Italia per trovare una casa.", sv: "God morgon! Vi är svenskar. Vi reser i Italien för att hitta ett hus.", cl: "God-morgon! Vi-är svenskar. Vi-reser i Italien för att hitta ett hus."}   # viaggiare: owed
+      - {id: L024-c2-18, who: roger, it: "L'Aquila, Pescara, Isernia… tante città!", sv: "L'Aquila, Pescara, Isernia… så många städer!", cl: "L'Aquila, Pescara, Isernia… många städer!"}   # città: the same in the plural (Edvard)
+      - {id: L024-c2-31, who: raul, it: "Perché non a Roma?", sv: "Varför inte i Rom?", cl: "Varför inte i Rom?"}   # Edvard; Claude fixed "Perche no in Roma": accent, non + noun, a + city (g-prep-di-a-in). They want a village (Edvard, 2026-12-22)
       - {id: L024-c2-32, action: {sv: "Roger och hans fru tittar på varandra. Tystnad.", en: ""}}
       - {id: L024-c2-28, who: raul, it: "Cinque piani, sei persone… e otto gatti!", sv: "Fem våningar, sex personer… och åtta katter!", cl: "Fem våningar, sex personer… och åtta katter!"}   # out of breath on the stairs, counting as in L020 (tre più quattro); piano twice; persona (Edvard's known word)
       - {id: L024-c2-19, action: {sv: "Femte våningen. Linda, journalist från Tyskland, läser frukostmenyn med rynkad panna.", en: ""}}   # Edvard: a German journalist, vegetarian, very picky
@@ -95,7 +95,7 @@ chapters:
       - {id: L024-c2-24, action: {sv: "Bredvid entrén finns en dörr som ingen använder. Nyckeln passar.", en: ""}}
       - {id: L024-c2-25, action: {sv: "Arianna öppnar. Ett kontor från 1890-talet: förgyllda väggar, sammet, ett stort skrivbord under tjockt damm. På dörren inuti: Il Direttore.", en: ""}}   # Edvard: the hotel director's office, late-1800s luxury
       - {id: L024-c2-26, who: arianna, it: "Non ci credo…", sv: "Det är inte sant…", cl: "Inte på-det jag-tror…"}
-      - {id: L024-c2-34, action: {sv: "Allt är täckt av damm. Utom en kaffekopp på skrivbordet. Den är fortfarande varm.", en: ""}}   # devil's advocate, story editor: the ending needs one more beat; links the sixth name (q5)
+      - {id: L024-c2-34, action: {sv: "Nästan allt är täckt av damm. Utom en kaffekopp på skrivbordet. Den är fortfarande varm.", en: ""}}   # devil's advocate, story editor: the ending needs one more beat; links the sixth name (q5)
       - {id: L024-c2-35, who: ottavio, it: "Recentemente… nessuno?", sv: "På sistone… ingen?", cl: "Nyligen… ingen?"}   # his own c1-08, turned into a question
     shows_notes: [n-plural-exceptions]
 
@@ -251,5 +251,16 @@ exercises:
     common_errors:
       - {it: "Quanti gatti sono?", feedback: {sv: "Det finns = *ci sono*: *Quanti gatti ci sono?*", en: ""}}   # teacher: the likelier Swedish slip
       - {it: "Quanti gatto ci sono?", feedback: {sv: "Flera katter: *gatti*.", en: ""}}
+
+  - id: L024-e15
+    after: L024-c2
+    type: choice
+    line: L024-c2-17
+    et: 15
+    prompt: {sv: "Varför reser Roger och hans fru i Italien?", en: ""}
+    options:
+      - {it: "Per trovare una casa.", correct: true}
+      - {it: "Per dipingere.", approved: false, feedback: {sv: "Det är Claudia som målar. Roger och hans fru reser *per trovare una casa*: för att hitta ett hus.", en: ""}}
+      - {it: "Per vedere Roma.", approved: false, feedback: {sv: "De bor i Rom just nu, men de reser *per trovare una casa*, helst i en by på landet.", en: ""}}   # trovare: a 2nd encounter (Claude, step 7)
 
 dessert: d-dominica
