@@ -30,7 +30,7 @@ function wob(R, amp, n, rand, cx = 60, cy = 60) {
   for (let i = 0; i < n; i++) { const a = i / n * 2 * Math.PI, r = R + amp * (0.6 * Math.sin(a * 3 + ph) + (rand() - 0.5)); pts.push([cx + r * Math.cos(a), cy + r * Math.sin(a)]); }
   return closed(pts);
 }
-const g = (x, y, a, body) => `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${a.toFixed(0)})">${body}</g>`;
+const g = (x, y, a, body, k = 1) => `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${a.toFixed(0)})${k !== 1 ? ` scale(${k.toFixed(2)})` : ''}">${body}</g>`;
 const st = (w = 1.8) => `stroke="${OUT}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"`;
 
 // ---- toppings: each draws at (0,0); size about 6–8 units on a 120 pizza ----
@@ -118,6 +118,7 @@ const SIZE = { nduja: 9, mince: 6, jalapeno: 9, fillet: 13, salt: 2.5, banana: 1
   pear: 11, walnut: 7, tuna: 9, onion: 11, mussel: 11, clam: 11, shrimp: 12, potato: 12, rosemary: 9, rucola: 11, bresaola: 13, mortadella: 16, pistachio: 3,
   stracciatella: 11, eggplant: 13, guanciale: 7, egg: 20, wurstel: 10, fries: 8, pineapple: 10, zucchini: 10, pepperRed: 10, pepperYellow: 10, sausage: 7,
   friarielli: 12, pomodorino: 9, sauceSwirl: 11 };
+const POST = new Set(['rucola', 'crudo', 'bresaola', 'mortadella', 'stracciatella', 'basil', 'egg']);
 const SMALL = new Set(['salt', 'curry', 'peanut', 'chili', 'dot', 'greenDot', 'stroke', 'caper', 'pistachio', 'garlic']);
 
 /** The SVG of one pizza (viewBox 0 0 120 120). */
@@ -144,8 +145,24 @@ export function pizzaSvg(p, { cls = '', title = '' } = {}) {
   // toppings, arranged as a pizzaiolo lays them (Edvard 2026-12-22: "less random, a little more arranged"): the big
   // ones on even rings round the centre, the kinds taking turns; a slight wobble keeps it hand-made. Small bits sit
   // in the gaps between the rings; sauce swirls evenly near the edge. Quattro stagioni / formaggi: one kind per quarter.
-  const placed = [], parts = [];
-  const put = (kind, x, y, rot = rand() * 360) => { placed.push({ x, y, d: SIZE[kind] ?? 8 }); parts.push([SMALL.has(kind) ? 1 : 0, g(x, y, rot, T[kind](rand))]); };
+  // Baked in, not pasted (Edvard 2026-12-22): under each big topping a darker "seat" where it sank into the melt; over
+  // some of them small dabs of cheese, sauce or cream that break the outline, as if the top ran over it; sizes vary a
+  // little. Toppings put on after the oven (POST) get no melt.
+  const placed = [], parts = [], seats = [], melts = [];
+  const seatCol = { cheese: '#e89a00', sauce: '#b8361a', bianca: '#e2c98a' }[p.base], meltCols = { cheese: [C.cheese, C.cheeseLight], sauce: [C.sauce, C.sauce], bianca: [C.bianca, '#fff9e0'] }[p.base];
+  const put = (kind, x, y, rot = rand() * 360) => {
+    const small = SMALL.has(kind), k = small || kind === 'sauceSwirl' ? 1 : 0.9 + rand() * 0.2, r = (SIZE[kind] ?? 8) / 2 * k;
+    placed.push({ x, y, d: SIZE[kind] ?? 8 });
+    parts.push([small ? 1 : 0, g(x, y, rot, T[kind](rand), k)]);
+    if (small || kind === 'sauceSwirl') return;
+    seats.push(`<path d="${wob(r + 1.4, 0.8, 7, rand, x + 0.9, y + 1.3)}" fill="${seatCol}" opacity=".45"/>`);
+    if (POST.has(kind)) return;
+    const dabs = rand() < 0.75 ? 1 + Math.floor(rand() * 2) : 0;
+    for (let i = 0; i < dabs; i++) {
+      const t = rand() * 2 * Math.PI, d = r * (0.78 + rand() * 0.2);
+      melts.push(`<path d="${wob(1.9 + rand() * 1.3, 0.5, 6, rand, x + d * Math.cos(t), y + d * Math.sin(t))}" fill="${meltCols[i % 2]}"/>`);
+    }
+  };
   const big = p.toppings.filter(t => !SMALL.has(t[0])), small = p.toppings.filter(t => SMALL.has(t[0]));
   if (p.center) { put(p.center, 60, 60, 0); }
   const quarters = big.some(t => t[2] !== undefined);
@@ -199,7 +216,7 @@ export function pizzaSvg(p, { cls = '', title = '' } = {}) {
   if (p.drizzle) { let d = 'M24,40'; for (let i = 0; i < 4; i++) { const y = 38 + i * 13 + (rand() - .5) * 3; d += ` Q${i % 2 ? 30 : 90},${y - 6} ${i % 2 ? 26 : 94},${y + 4}`; }
     drizzle = `<path d="${d}" fill="none" stroke="${OUT}" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" clip-path="url(#top-${p.id})"/><path d="${d}" fill="none" stroke="${p.drizzle === true ? '#fffdf2' : p.drizzle}" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" clip-path="url(#top-${p.id})"/>`; }
   s += `<clipPath id="top-${p.id}"><circle cx="60" cy="60" r="44"/></clipPath>`;
-  s += parts.filter(x => !x[0]).map(x => x[1]).join('') + parts.filter(x => x[0]).map(x => x[1]).join('') + drizzle + extra.join('');
+  s += seats.join('') + parts.filter(x => !x[0]).map(x => x[1]).join('') + melts.join('') + parts.filter(x => x[0]).map(x => x[1]).join('') + drizzle + extra.join('');
   return `<svg class="${cls}" viewBox="0 0 120 120" role="img" aria-label="${title || p.name}"><title>${title || p.name}</title>${s}</svg>`;
 }
 
@@ -306,7 +323,7 @@ const ITALIAN = [
 // ---- Edvard's five samples (2026-12-22): Swedish pizzeria classics and Margherita. The toppings of La Mafia and Kebab
 // vary between pizzerias: these are one common version each (Claude's choice, for Edvard to correct). ----
 const SWEDISH = [
-  { id: 'la-mafia', name: 'La Mafia', base: 'cheese', toppings: [['salame', 7], ['onionRing', 4], ['pepperRed', 4], ['oliveBlack', 7], ['garlic', 6]],
+  { id: 'la-mafia', name: 'La Mafia', base: 'cheese', toppings: [['salame', 6], ['onionRing', 3], ['pepperRed', 3], ['oliveBlack', 6], ['garlic', 6]],
     ing: [['pomodoro', 'tomat'], ['mozzarella', 'ost'], ['salame', 'salami'], ['cipolla', 'lök'], ['peperoni', 'paprika'], ['olive', 'oliver'], ['aglio', 'vitlök']],
     fact: 'UTKAST: en svensk pizzeriaklassiker; vad som ligger på varierar mellan pizzerior.' },
   { id: 'vesuvio', name: 'Vesuvio', base: 'cheese', toppings: [['ham', 12]],
