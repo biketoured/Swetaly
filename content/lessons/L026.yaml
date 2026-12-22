@@ -65,7 +65,7 @@ chapters:
       - {id: L026-c2-08, action: {sv: "Vid långbordet har Marta hamnat bredvid en gammal farbror som inte kan ett ord italienska. De skrattar så att de gråter.", en: ""}}
       - {id: L026-c2-09, who: felix, it: "Non capisco. Lui parla italiano?", sv: "Jag förstår inte. Pratar han italienska?", cl: "Inte jag-förstår. Han pratar italienska?"}
       - {id: L026-c2-10, who: luca,  it: "No. Marta parla con le mani!", sv: "Nej. Marta pratar med händerna!", cl: "Nej. Marta pratar med händerna!"}   # de händerna = quelli mani. Händerna = Le mani.
-      - {id: L026-c2-11, who: alice, it: "È sicuramente di Napoli!", sv: "Han är garanterat från Neapel!", cl: "Han-är säkert av Neapel!"}   # Edvard
+      - {id: L026-c2-11, who: alice, it: "Lui è sicuramente di Napoli!", sv: "Han är garanterat från Neapel!", cl: "Han är säkert av Neapel!"}   # Edvard
       - {id: L026-c2-12, action: {sv: "Farbrodern lär Marta en snapsvisa. Marta lär farbrodern att säga mamma mia med rätt inlevelse.", en: ""}}
       - {id: L026-c2-13, action: {sv: "Pappa håller tal för Emil, med ett fyrfallet hurra. Så frågar någon vart Alice ska åka på sitt utbyte. Det har hon inte berättat.", en: ""}}   # Edvard: they knew about the exchange, not where
       - {id: L026-c2-14, who: alice, it: "Vado a Trento!", sv: "Jag ska till Trento!", cl: "Jag-går till Trento!"}
@@ -80,7 +80,7 @@ chapters:
       - {id: L026-c2-23, action: {sv: "Mormor har väntat på sin tur. Hon lutar sig fram och ställer den sista frågan. Alice översätter.", en: ""}}
       - {id: L026-c2-24, who: alice, it: "E per cosa è famosa Trento?", sv: "Och vad är Trento känt för?", cl: "Och för vad är känt Trento?"}   # Edvard
       - {id: L026-c2-25, action: {sv: "Femtio gäster tittar på Luca. Han tänker på bergen, slottet, farfars får och sin nonna.", en: ""}}
-      - {id: L026-c2-26, who: luca,  it: "Le mele! Come si chiama… Ah! Äpplen överallt!", sv: "Äpplena! Vad heter det… Ah! Äpplen överallt…", cl: "Äpplena! Hur det-kallas… Ah! Äpplen överallt…"}   # Edvard's abrupt ending
+      - {id: L026-c2-26, who: luca,  it: "Le mele! Come si dice… Ah! Äpplen överallt!", sv: "Äpplena! Vad heter det… Ah! Äpplen överallt…", cl: "Äpplena! Hur det-sägs… Ah! Äpplen överallt…"}   # Edvard's abrupt ending
     shows_notes: []
 
 exercises:
@@ -194,7 +194,7 @@ exercises:
     options:
       - {it: "In Italia, in montagna.", correct: true}
       - {it: "È una città tedesca.", approved: false, feedback: {sv: "Det trodde mostern. Luca: *In Italia, in montagna*.", en: ""}}
-      - {it: "È sicuramente di Napoli!", approved: false, feedback: {sv: "Det säger Alice om Marta. Trento ligger *in Italia, in montagna*.", en: ""}}
+      - {it: "Lui è sicuramente di Napoli!", approved: false, feedback: {sv: "Det säger Alice om farbrodern. Trento ligger *in Italia, in montagna*.", en: ""}}
 
   - id: L026-e11
     after: L026-c2
