@@ -21,60 +21,61 @@ specials: []
 pronunciation: []
 
 new_words: []                       # an extra lesson teaches no words (Edvard, 2026-12-22)
-known_words: [w-caos, w-gondola, w-mandolino, w-moka, w-statua, w-parmigiano]   # cognates or loanwords: the objects in the attic
+known_words: [w-caos, w-gondola, w-mandolino, w-moka, w-parmigiano, w-tavolo]   # cognates or loanwords: the objects in the attic
 side_words: [w-sotto, w-dentro, w-dietro, w-accanto-a, w-su]                    # prepositions of place (Edvard: side words for now)
 names: [Dante, Vespa, Verona, Jacob, Axel]
 
 previously: [L023-c1-20, L023-c1-21]   # farfar's suitcase is at home; up in the attic, locked
-ending: [E025-c2-18, E025-c2-19, E025-c2-20, E025-c2-21]
+ending: [E025-c2-19, E025-c2-20, E025-c2-21, E025-c2-22]
 
 chapters:
   - id: E025-c1
     title: {sv: "Una gondola?!", en: ""}
     et: 85
     lines:
-      - {id: E025-c1-01, action: {sv: "Farbrorn trycker upp vindsluckan med huvudet. Det regnar damm. Ingen har sett golvet här uppe sedan 1994.", en: ""}}
+      - {id: E025-c1-01, action: {sv: "Farbrorn trycker upp vindsluckan med huvudet. Det regnar damm. Ingen har varit här uppe sedan 1994.", en: ""}}
       - {id: E025-c1-02, who: jacob, it: "Zio… che caos!", sv: "Farbror… vilket kaos!", cl: "Farbror… vilket kaos!"}
       - {id: E025-c1-03, who: zio, it: "Caos? No! Tutto mi è caro!", sv: "Kaos? Nej! Allt är kärt för mig!", cl: "Kaos? Nej! Allt mig är kärt!"}   # mi è caro: L021
-      - {id: E025-c1-04, action: {sv: "Tre trasiga paraplyer, en påse med bara vänsterskor, en uppstoppad fisk i slips. Och mitt på vinden något långt, svart och blankt.", en: ""}}
-      - {id: E025-c1-05, who: axel, it: "Non ci credo. Una gondola?!", sv: "Jag tror det inte. En gondol?!", cl: "Inte det jag-tror. En gondol?!"}
-      - {id: E025-c1-06, action: {sv: "Elva meter lång. Trappan upp är en meter bred. Ingen vet hur det gick till, inte ens farbrorn.", en: ""}}
+      - {id: E025-c1-04, action: {sv: "Tre trasiga paraplyer, en himmelsblå Vespa utan hjul, en uppstoppad fisk i slips. En söt doft av tjära bryter av mot den unkna luften. Mitt på vinden ligger något långt, svart och blankt.", en: ""}}
+      - {id: E025-c1-05, who: axel, it: "Non ci credo. Una gondola?!", sv: "Jag tror det inte. En gondol?! (Ett slags avlång båt)", cl: "Inte det jag-tror. En gondol?!"}
+      - {id: E025-c1-06, action: {sv: "Elva meter lång. Trappan upp är en meter bred. Ingen vet hur den kunde baxas upp hit, inte ens farbrorn.", en: ""}}
       - {id: E025-c1-07, who: jacob, it: "Zio, dov'è la valigia?", sv: "Farbror, var är resväskan?", cl: "Farbror, var-är resväskan?"}
-      - {id: E025-c1-08, who: zio, it: "Facile! È sotto la gondola!", sv: "Lätt! Den är under gondolen!", cl: "Lätt! Den-är under gondolen!"}
-      - {id: E025-c1-09, action: {sv: "Axel kryper in. Det hörs en duns och ett plingande. Han kommer ut igen med spindelväv i håret.", en: ""}}
-      - {id: E025-c1-10, who: axel, it: "Sotto la gondola ci sono due mandolini!", sv: "Under gondolen finns det två mandoliner!", cl: "Under gondolen där är två mandoliner!"}
-      - {id: E025-c1-11, who: zio, it: "Allora è dentro la gondola!", sv: "Då är den inuti gondolen!", cl: "Då den-är inuti gondolen!"}
-      - {id: E025-c1-12, action: {sv: "Jacob lyfter på en presenning. Under den, i prydliga rader, som passagerare på väg till Markusplatsen: farbrorns mokabryggare.", en: ""}}
-      - {id: E025-c1-13, who: jacob, it: "Dentro la gondola ci sono otto moka!", sv: "Inuti gondolen finns det åtta mokabryggare!", cl: "Inuti gondolen där är åtta mokabryggare!"}
+      - {id: E025-c1-08, who: zio, it: "Facile! È sotto il tavolo!", sv: "Lätt! Den är under bordet!", cl: "Lätt! Den-är under bordet!"}
+      - {id: E025-c1-09, action: {sv: "Han lyser på ett gammalt bord med lejonfötter, förgyllda vindruvor och ett helt sjöslag målat på skivan. Axel kryper in. Det hörs en duns och ett plingande. Han kommer ut igen med spindelväv i håret.", en: ""}}
+      - {id: E025-c1-10, who: axel, it: "Sotto il tavolo ci sono due mandolini!", sv: "Under bordet finns det två mandoliner!", cl: "Under bordet där är två mandoliner!"}
+      - {id: E025-c1-11, who: zio, it: "Allora è dietro il tavolo!", sv: "Då är den bakom bordet!", cl: "Då den-är bakom bordet!"}
+      - {id: E025-c1-12, action: {sv: "Jacob kikar bakom bordet. Där står de i prydliga rader, som en publik som väntar på föreställningen: farbrorns mokabryggare.", en: ""}}
+      - {id: E025-c1-13, who: jacob, it: "Dietro il tavolo ci sono otto moka!", sv: "Bakom bordet finns det åtta mokabryggare!", cl: "Bakom bordet där är åtta mokabryggare!"}
       - {id: E025-c1-14, who: axel, it: "Otto?! Perché?", sv: "Åtta?! Varför?", cl: "Åtta?! Varför?"}
       - {id: E025-c1-15, who: zio, it: "Una per me e sette per gli ospiti!", sv: "En till mig och sju till gästerna!", cl: "En för mig och sju för gästerna!"}
-    shows_notes: []
+    shows_notes: [n-sotto-il-sole]
 
   - id: E025-c2
     title: {sv: "Dante", en: ""}
     et: 125
     lines:
-      - {id: E025-c2-01, action: {sv: "Ficklampan sveper över väggen. Ur mörkret sticker det fram en stor näsa och ett strängt ansikte. Axel skriker.", en: ""}}
+      - {id: E025-c2-01, action: {sv: "Ficklampan sveper över väggen och skapar skuggor i krumelurformer. Ur mörkret sticker det fram en stor näsa och ett strängt ansikte. Axel hojtar till.", en: ""}}
       - {id: E025-c2-02, who: axel, it: "Chi è?!", sv: "Vem är det?!", cl: "Vem är?!"}
       - {id: E025-c2-03, who: zio, it: "È Dante!", sv: "Det är Dante!", cl: "Det-är Dante!"}
-      - {id: E025-c2-04, action: {sv: "Italiens största poet, i gips och naturlig storlek. Han har gul och blå halsduk och sitter grensle över en rosa Vespa.", en: ""}}   # yellow and blue: Verona's colours (L023)
+      - {id: E025-c2-04, action: {sv: "Italiens största poet, i gips och naturlig storlek. Han har gul och blå halsduk och sitter grensle över ännu en Vespa, en rosa.", en: ""}}   # yellow and blue: Verona's colours (L023)
       - {id: E025-c2-05, who: jacob, it: "Perché Dante è su una Vespa?", sv: "Varför sitter Dante på en Vespa?", cl: "Varför Dante är på en Vespa?"}
-      - {id: E025-c2-06, who: zio, it: "Perché no?", sv: "Varför inte?", cl: "Varför nej?"}
-      - {id: E025-c2-07, action: {sv: "Farbrorn blundar och tänker efter. Den här gången är han helt säker. Igen. Han pekar på Dante.", en: ""}}
-      - {id: E025-c2-08, who: zio, it: "La valigia è dietro la statua!", sv: "Resväskan är bakom statyn!", cl: "Resväskan är bakom statyn!"}
-      - {id: E025-c2-09, action: {sv: "Axel klämmer sig in bakom poeten. Där står en hel ost, stor som ett bildäck.", en: ""}}
-      - {id: E025-c2-10, who: axel, it: "Dietro la statua? Un parmigiano… molto vecchio!", sv: "Bakom statyn? En parmesan… väldigt gammal!", cl: "Bakom statyn? En parmesan… mycket gammal!"}
+      - {id: E025-c2-06, who: zio, it: "Su una Vespa? Perché no?", sv: "På en Vespa? Varför inte?", cl: "På en Vespa? Varför nej?"}
+      - {id: E025-c2-07, action: {sv: "Farbrorn blundar och tänker efter. Den här gången är han helt säker. Igen.", en: ""}}
+      - {id: E025-c2-08, who: zio, it: "La valigia è accanto a Dante!", sv: "Resväskan är bredvid Dante!", cl: "Resväskan är bredvid Dante!"}
+      - {id: E025-c2-09, action: {sv: "Axel klämmer sig in bredvid poeten. Där står en hel ost, stor som ett bildäck.", en: ""}}
+      - {id: E025-c2-10, who: axel, it: "Accanto a Dante? Un parmigiano… molto vecchio!", sv: "Bredvid Dante? En parmesan… väldigt gammal!", cl: "Bredvid Dante? En parmesan… mycket gammal!"}
       - {id: E025-c2-11, who: zio, it: "Vecchio? È perfetto!", sv: "Gammal? Den är perfekt!", cl: "Gammal? Den-är perfekt!"}
-      - {id: E025-c2-12, who: zio, it: "Allora è accanto alla Vespa!", sv: "Då är den bredvid Vespan!", cl: "Då den-är bredvid Vespan!"}   # the fourth guess: almost right (SLA, Linnea)
-      - {id: E025-c2-13, action: {sv: "De går runt Vespan. Då hörs ett snarkande. Alla tre håller andan.", en: ""}}
-      - {id: E025-c2-14, who: jacob, it: "Accanto alla Vespa? Un gatto!", sv: "Bredvid Vespan? En katt!", cl: "Bredvid Vespan? En katt!"}
-      - {id: E025-c2-15, action: {sv: "Den är grå och tjock och sover gott på något brunt med läderremmar.", en: ""}}
-      - {id: E025-c2-16, who: axel, it: "Il gatto è su una valigia!", sv: "Katten ligger på en resväska!", cl: "Katten är på en resväska!"}
-      - {id: E025-c2-17, who: jacob, it: "Finalmente! La valigia di mio nonno!", sv: "Äntligen! Min farfars resväska!", cl: "Äntligen! Resväskan av min farfar!"}
-      - {id: E025-c2-18, action: {sv: "Den är låst, förstås. Men farbrorn känner en låssmed, och dit ska de i morgon. Jacob kliar katten bakom örat.", en: ""}}
-      - {id: E025-c2-19, who: jacob, it: "Zio, come si chiama il gatto?", sv: "Farbror, vad heter katten?", cl: "Farbror, hur sig kallar katten?"}
-      - {id: E025-c2-20, action: {sv: "Farbrorn tittar på katten. Katten tittar på farbrorn. Det blir tyst länge.", en: ""}}
-      - {id: E025-c2-21, who: zio, it: "Il gatto? Io non ho un gatto!", sv: "Katten? Jag har ingen katt!", cl: "Katten? Jag inte har en katt!"}
+      - {id: E025-c2-12, action: {sv: "Farbrorn har slut på gissningar. Då hörs ett snarkande. Alla tre vänder sig mot gondolen. De har klättrat runt den hela kvällen, men ingen har tänkt på att titta i den.", en: ""}}
+      - {id: E025-c2-13, who: axel, it: "Zio… e dentro la gondola?", sv: "Farbror… och inuti gondolen?", cl: "Farbror… och inuti gondolen?"}
+      - {id: E025-c2-14, who: zio, it: "Dentro la gondola? No! È una gondola!", sv: "Inuti gondolen? Nej! Det är en gondol!", cl: "Inuti gondolen? Nej! Det-är en gondol!"}
+      - {id: E025-c2-15, action: {sv: "Jacob viker undan en presenning och lyser ner i båten. Något brunt med läderremmar.", en: ""}}
+      - {id: E025-c2-16, who: jacob, it: "Finalmente! La valigia di mio nonno!", sv: "Äntligen! Min farfars resväska!", cl: "Äntligen! Resväskan av min farfar!"}
+      - {id: E025-c2-17, who: axel, it: "E accanto alla valigia… un gatto!", sv: "Och bredvid resväskan… en katt!", cl: "Och bredvid resväskan… en katt!"}
+      - {id: E025-c2-18, action: {sv: "Den är grå och tjock. Den öppnar ett öga, ser på Jacob och slutar snarka.", en: ""}}
+      - {id: E025-c2-19, action: {sv: "Väskan är låst, förstås. Men farbrorn känner en låssmed, och dit ska de i morgon. Jacob kliar katten bakom örat.", en: ""}}
+      - {id: E025-c2-20, who: jacob, it: "Zio, come si chiama il gatto?", sv: "Farbror, vad heter katten?", cl: "Farbror, hur sig kallar katten?"}
+      - {id: E025-c2-21, action: {sv: "Farbrorn tittar på katten. Katten tittar på Jacob. Det blir tyst länge.", en: ""}}
+      - {id: E025-c2-22, who: zio, it: "Il gatto? Io non ho un gatto!", sv: "Katten? Jag har ingen katt!", cl: "Katten? Jag inte har en katt!"}
     shows_notes: [n-dov-e-il-gatto]
 
 exercises:
@@ -83,24 +84,24 @@ exercises:
     type: gap
     line: E025-c1-10
     et: 15
-    it: "___ la gondola ci sono due mandolini!"
-    context: {sv: "Axel har krupit in under gondolen.", en: ""}
+    it: "___ il tavolo ci sono due mandolini!"
+    context: {sv: "Axel har krupit in under bordet.", en: ""}
     options:
       - {it: "Sotto", correct: true}
-      - {it: "Dentro", approved: false, feedback: {sv: "*Dentro* = inuti. Där stod kaffebryggarna. Under = *sotto*.", en: ""}}
-      - {it: "Dietro", approved: false, feedback: {sv: "*Dietro* = bakom. Under = *sotto*.", en: ""}}
+      - {it: "Dentro", approved: false, feedback: {sv: "*Dentro* = inuti. Under = *sotto*.", en: ""}}
+      - {it: "Dietro", approved: false, feedback: {sv: "*Dietro* = bakom. Där stod mokabryggarna. Under = *sotto*.", en: ""}}
 
   - id: E025-e02
     after: E025-c1
     type: gap
     line: E025-c1-13
     et: 15
-    it: "___ la gondola ci sono otto moka!"
-    context: {sv: "Bryggarna sitter som passagerare inuti gondolen.", en: ""}
+    it: "___ il tavolo ci sono otto moka!"
+    context: {sv: "Bryggarna står bakom bordet.", en: ""}
     options:
-      - {it: "Dentro", correct: true}
-      - {it: "Sotto", approved: false, feedback: {sv: "*Sotto* = under. Där låg mandolinerna. Inuti = *dentro*.", en: ""}}
-      - {it: "Dietro", approved: false, feedback: {sv: "*Dietro* = bakom. Inuti = *dentro*.", en: ""}}
+      - {it: "Dietro", correct: true}
+      - {it: "Sotto", approved: false, feedback: {sv: "*Sotto* = under. Där låg mandolinerna. Bakom = *dietro*.", en: ""}}
+      - {it: "Dentro", approved: false, feedback: {sv: "*Dentro* = inuti. Bakom = *dietro*.", en: ""}}
 
   - id: E025-e03
     after: E025-c1
@@ -123,34 +124,34 @@ exercises:
   - id: E025-e05
     after: E025-c2
     type: gap
-    line: E025-c2-10
+    line: E025-c2-05
     et: 15
-    it: "___ la statua? Un parmigiano… molto vecchio!"
-    context: {sv: "Osten står bakom Dante.", en: ""}
+    it: "Perché Dante è ___ una Vespa?"
+    context: {sv: "Dante sitter grensle över Vespan.", en: ""}
     options:
-      - {it: "Dietro", correct: true}
-      - {it: "Sotto", approved: false, feedback: {sv: "*Sotto* = under. Osten står bakom: *dietro la statua*.", en: ""}}
-      - {it: "Dentro", approved: false, feedback: {sv: "*Dentro* = inuti. Osten står bakom: *dietro la statua*.", en: ""}}
+      - {it: "su", correct: true}
+      - {it: "sotto", approved: false, feedback: {sv: "*Sotto* = under. Dante sitter på Vespan: *su*.", en: ""}}
+      - {it: "dietro", approved: false, feedback: {sv: "*Dietro* = bakom. Dante sitter på Vespan: *su*.", en: ""}}
 
   - id: E025-e06
     after: E025-c2
     type: gap
-    line: E025-c2-16
+    line: E025-c2-13
     et: 15
-    it: "Il gatto è ___ una valigia!"
-    context: {sv: "Katten ligger ovanpå väskan.", en: ""}
+    it: "Zio… e ___ la gondola?"
+    context: {sv: "Axel undrar om väskan ligger inuti gondolen.", en: ""}
     options:
-      - {it: "su", correct: true}
-      - {it: "sotto", approved: false, feedback: {sv: "*Sotto* = under. Katten ligger på väskan: *su*.", en: ""}}
-      - {it: "dentro", approved: false, feedback: {sv: "*Dentro* = inuti. Katten ligger på väskan: *su*.", en: ""}}
+      - {it: "dentro", correct: true}
+      - {it: "sotto", approved: false, feedback: {sv: "*Sotto* = under. Inuti = *dentro*.", en: ""}}
+      - {it: "dietro", approved: false, feedback: {sv: "*Dietro* = bakom. Inuti = *dentro*.", en: ""}}
 
   - id: E025-e07
     after: E025-c2
     type: gap
-    line: E025-c2-12
+    line: E025-c2-17
     et: 15
-    it: "Allora è ___ Vespa!"
-    context: {sv: "Farbrorn gissar att väskan står bredvid Vespan.", en: ""}
+    it: "E ___ valigia… un gatto!"
+    context: {sv: "Katten ligger bredvid väskan.", en: ""}
     options:
       - {it: "accanto alla", correct: true}
       - {it: "dietro la", approved: false, feedback: {sv: "*Dietro* = bakom. Bredvid = *accanto a*, och *a* + *la* blir *alla*.", en: ""}}
@@ -159,7 +160,7 @@ exercises:
   - id: E025-e08
     after: E025-c2
     type: translate
-    line: E025-c2-17
+    line: E025-c2-16
     et: 20
     sv: "Äntligen! Min farfars resväska!"
     it: "Finalmente! La valigia di mio nonno!"
@@ -168,8 +169,8 @@ exercises:
   - id: E025-e09
     after: E025-c2
     type: speak
-    line: E025-c2-16
+    line: E025-c2-05
     et: 15
-    it: "Il gatto è su una valigia!"
+    it: "Perché Dante è su una Vespa?"
 
 dessert: d-dante

@@ -40,7 +40,7 @@ chapters:
       - {id: L027-c1-04, who: julian, it: "Può aprire questo scrigno, per favore?", sv: "Kan ni öppna det här skrinet, tack?", cl: "Ni-kan öppna detta skrin, för vänlighet?"}
       - {id: L027-c1-05, action: {sv: "Låssmeden tar ner skrinet från hyllan och skakar det försiktigt. Något skramlar där inne.", en: ""}}
       - {id: L027-c1-06, who: fabbro, it: "Non lo so. Ci vuole tempo.", sv: "Jag vet inte. Det tar tid.", cl: "Inte det jag-vet. Där behövs tid."}   # Edvard
-      - {id: L027-c1-07, action: {sv: "Dörrklockan plingar. In kommer två unga män och en farbror som bär på en gammal resväska.", en: ""}}
+      - {id: L027-c1-07, action: {sv: "Dörrklockan plingar. In kommer två unga män och en farbror som bär på en gammal resväska. En grå katt smiter in efter dem.", en: ""}}
       - {id: L027-c1-08, who: julian, it: "Ma io vi conosco, ragazzi!", sv: "Men er känner jag ju, killar!", cl: "Men jag er känner, killar!"}   # Edvard
       - {id: L027-c1-09, who: axel, it: "Julian! Che sorpresa!", sv: "Julian! Vilken överraskning!", cl: "Julian! Vilken överraskning!"}   # Edvard
       - {id: L027-c1-10, who: jacob, it: "Zio, lui è Julian. È un amico.", sv: "Farbror, det här är Julian. Han är en vän.", cl: "Farbror, han är Julian. Är en vän."}

@@ -7,10 +7,12 @@ decided:
   - "Story #6 (Edvard, 2026-12-07). L008: Jacob at the bar in a small village in Emilia-Romagna; he orders 'un latte, per favore' and gets milk. L009: he crosses paths with Axel in Verona, where his zio lives."
   - "Purpose (Edvard, 2026-12-20): Jacob wants Italian citizenship through his farfar and must collect farfar's papers during his leave, so he races the calendar. Seed in L008: the old man at the bar reads farfar's name on a slip and goes quiet (L008-c2-18)."
   - "Farfar played football for Verona as a young man, before he emigrated to America by boat; the family is still close to the team. Jacob doesn't know (Edvard, L023, 2026-12-21). This explains the old man in L008 (Verona? Lo stadio!, and his silence at farfar's name)."
-  - "Farfar's suitcase: on his last visit to Italy he went home without it (forgot it, or bought a new one); it is locked, so the zio left it standing in the attic. Found in L023 during the match; E025: they rummage through the attic for it the same evening. L027: at the locksmith they meet Julian; the suitcase stays locked for now (Edvard, 2026-12-22)."
+  - "Farfar's suitcase: on his last visit to Italy he went home without it (forgot it, or bought a new one); it is locked, so the zio left it standing in the attic. Found in L023 during the match; E025: they rummage through the attic for it the same evening and find it inside a gondola. L027: at the locksmith they meet Julian; the suitcase stays locked for now (Edvard, 2026-12-22)."
   - "In the zio's attic in Verona: a suitcase left by farfar, with a visiting card from Hotel Amor in Rome, a date and a clue that leads Jacob onwards (Edvard, 2026-12-20). Links Jacob to the hotel arc."
   - "Facts: Italy's 2025 reform (Decree-Law 36/2025, Law 74/2025) limits citizenship by descent; a grandparent born in Italy who held only Italian citizenship still qualifies, per consulate pages (2026-12-20). Rules are litigated: verify before any lesson states them, and keep the story vague ('farfars papper')."
+  - "The grey cat: found asleep beside the suitcase in the gondola (E025); the zio says it is not his. It slips into the locksmith's in L027 and follows Jacob on his entire trip (Edvard, E025 q2)."
 open:
+  - "The cat's name, and how it travels on a motorbike."
   - "Who was farfar to the village above Modena? Why does the old man go quiet? (L008 seed)"
   - "How many days of leave are left, and when does Jacob fly home?"
   - "The date and the clue on the Hotel Amor card."
@@ -30,4 +32,5 @@ address:
   - {from: zio, to: jacob, form: "tu (family); calls him Giacomo", lesson: L023}
   - {from: rosa, to: jacob, form: "Lei (a barista to an adult stranger)", lesson: L008}
   - {from: vecchio, to: jacob, form: "tu (an old man to a younger one: ciao, americano)", lesson: L008}
-running_gags: []
+running_gags:
+  - "The grey cat turns up wherever Jacob goes (from E025)."
