@@ -1,6 +1,6 @@
 # E025: Dov'è la valigia? DRAFT by Claude (2026-12-22), generated in one go on Edvard's request, like E004. Work file: content/drafts/E025.md.
 # Extra lesson (jacob arc): the evening after the match in L023, before the locksmith in L027. Jacob, Axel and the zio look for
-# farfar's suitcase in a very messy attic. No new words; five prepositions of place as side words (they get their own lesson later).
+# farfar's suitcase in a very messy attic. No new words; five prepositions of place and rovesciato as side words (they get their own lesson later).
 # The strange objects are words Swedes recognise. All Italian needs a native check.
 
 id: E025
@@ -22,7 +22,7 @@ pronunciation: []
 
 new_words: []                       # an extra lesson teaches no words (Edvard, 2026-12-22)
 known_words: [w-caos, w-gondola, w-mandolino, w-moka, w-parmigiano, w-tavolo]   # cognates or loanwords: the objects in the attic
-side_words: [w-sotto, w-dentro, w-dietro, w-accanto-a, w-su]                    # prepositions of place (Edvard: side words for now)
+side_words: [w-sotto, w-dentro, w-dietro, w-accanto-a, w-su, w-rovesciato]                    # prepositions of place (Edvard: side words for now) and the overturned table
 names: [Dante, Vespa, Verona, Jacob, Axel]
 
 previously: [L023-c1-20, L023-c1-21]   # farfar's suitcase is at home; up in the attic, locked
@@ -40,12 +40,12 @@ chapters:
       - {id: E025-c1-05, who: axel, it: "Non ci credo. Una gondola?!", sv: "Jag tror det inte. En gondol?! (Ett slags avlång båt)", cl: "Inte det jag-tror. En gondol?!"}
       - {id: E025-c1-06, action: {sv: "Elva meter lång. Trappan upp är en meter bred. Ingen vet hur den kunde baxas upp hit, inte ens farbrorn.", en: ""}}
       - {id: E025-c1-07, who: jacob, it: "Zio, dov'è la valigia?", sv: "Farbror, var är resväskan?", cl: "Farbror, var-är resväskan?"}
-      - {id: E025-c1-08, who: zio, it: "Facile! È sotto il tavolo!", sv: "Lätt! Den är under bordet!", cl: "Lätt! Den-är under bordet!"}
-      - {id: E025-c1-09, action: {sv: "Han lyser på ett gammalt bord med lejonfötter, förgyllda vindruvor och ett helt sjöslag målat på skivan. Axel kryper in. Det hörs en duns och ett plingande. Han kommer ut igen med spindelväv i håret.", en: ""}}
-      - {id: E025-c1-10, who: axel, it: "Sotto il tavolo ci sono due mandolini!", sv: "Under bordet finns det två mandoliner!", cl: "Under bordet där är två mandoliner!"}
-      - {id: E025-c1-11, who: zio, it: "Allora è dietro il tavolo!", sv: "Då är den bakom bordet!", cl: "Då den-är bakom bordet!"}
-      - {id: E025-c1-12, action: {sv: "Jacob kikar bakom bordet. Där står de i prydliga rader, som en publik som väntar på föreställningen: farbrorns mokabryggare.", en: ""}}
-      - {id: E025-c1-13, who: jacob, it: "Dietro il tavolo ci sono otto moka!", sv: "Bakom bordet finns det åtta mokabryggare!", cl: "Bakom bordet där är åtta mokabryggare!"}
+      - {id: E025-c1-08, who: zio, it: "Facile! È sotto il tavolo decorato!", sv: "Lätt! Den är under det utsmyckade bordet!", cl: "Lätt! Den-är under bordet utsmyckat!"}
+      - {id: E025-c1-09, action: {sv: "Han lyser på ett bord från 1800-talet, med lejonfötter, förgyllda vindruvor och ett helt sjöslag målat på skivan. Axel kryper in. Det hörs en duns och ett plingande. Han kommer ut igen med spindelväv i håret.", en: ""}}
+      - {id: E025-c1-10, who: axel, it: "Sotto il tavolo decorato ci sono due mandolini!", sv: "Under det utsmyckade bordet finns det två mandoliner!", cl: "Under bordet utsmyckat där är två mandoliner!"}
+      - {id: E025-c1-11, who: zio, it: "Allora è dietro il tavolo rovesciato!", sv: "Då är den bakom det omkullvälta bordet!", cl: "Då den-är bakom bordet omkullvält!"}
+      - {id: E025-c1-12, action: {sv: "Längre in ligger ett annat bord på sidan, med skivan mot dem som en mur. Jacob kikar över kanten. Där står de i prydliga rader, som en publik som väntar på föreställningen: farbrorns mokabryggare.", en: ""}}
+      - {id: E025-c1-13, who: jacob, it: "Dietro il tavolo rovesciato ci sono otto moka!", sv: "Bakom det omkullvälta bordet finns det åtta mokabryggare!", cl: "Bakom bordet omkullvält där är åtta mokabryggare!"}
       - {id: E025-c1-14, who: axel, it: "Otto?! Perché?", sv: "Åtta?! Varför?", cl: "Åtta?! Varför?"}
       - {id: E025-c1-15, who: zio, it: "Una per me e sette per gli ospiti!", sv: "En till mig och sju till gästerna!", cl: "En för mig och sju för gästerna!"}
     shows_notes: [n-sotto-il-sole]
@@ -65,14 +65,14 @@ chapters:
       - {id: E025-c2-09, action: {sv: "Axel klämmer sig in bredvid poeten. Där står en hel ost, stor som ett bildäck.", en: ""}}
       - {id: E025-c2-10, who: axel, it: "Accanto a Dante? Un parmigiano… molto vecchio!", sv: "Bredvid Dante? En parmesan… väldigt gammal!", cl: "Bredvid Dante? En parmesan… mycket gammal!"}
       - {id: E025-c2-11, who: zio, it: "Vecchio? È perfetto!", sv: "Gammal? Den är perfekt!", cl: "Gammal? Den-är perfekt!"}
-      - {id: E025-c2-12, action: {sv: "Farbrorn har slut på gissningar. Då hörs ett snarkande. Alla tre vänder sig mot gondolen. De har klättrat runt den hela kvällen, men ingen har tänkt på att titta i den.", en: ""}}
+      - {id: E025-c2-12, action: {sv: "Farbrorn har slut på gissningar. Då hörs ett hummande ljud, som från en liten motor. Axel lägger örat mot Vespan. Nej. Alla tre vänder sig mot gondolen. De har klättrat runt den hela kvällen, men ingen har tänkt på att titta i den.", en: ""}}
       - {id: E025-c2-13, who: axel, it: "Zio… e dentro la gondola?", sv: "Farbror… och inuti gondolen?", cl: "Farbror… och inuti gondolen?"}
       - {id: E025-c2-14, who: zio, it: "Dentro la gondola? No! È una gondola!", sv: "Inuti gondolen? Nej! Det är en gondol!", cl: "Inuti gondolen? Nej! Det-är en gondol!"}
       - {id: E025-c2-15, action: {sv: "Jacob viker undan en presenning och lyser ner i båten. Något brunt med läderremmar.", en: ""}}
       - {id: E025-c2-16, who: jacob, it: "Finalmente! La valigia di mio nonno!", sv: "Äntligen! Min farfars resväska!", cl: "Äntligen! Resväskan av min farfar!"}
       - {id: E025-c2-17, who: axel, it: "E accanto alla valigia… un gatto!", sv: "Och bredvid resväskan… en katt!", cl: "Och bredvid resväskan… en katt!"}
-      - {id: E025-c2-18, action: {sv: "Den är grå och tjock. Den öppnar ett öga, ser på Jacob och slutar snarka.", en: ""}}
-      - {id: E025-c2-19, action: {sv: "Väskan är låst, förstås. Men farbrorn känner en låssmed, och dit ska de i morgon. Jacob kliar katten bakom örat.", en: ""}}
+      - {id: E025-c2-18, action: {sv: "Den är grå och tjock, och det är den som är motorn. Den öppnar ett öga, ser på Jacob och spinner vidare.", en: ""}}
+      - {id: E025-c2-19, action: {sv: "Väskan är låst, förstås, men något prasslar där inne. Farbrorn känner en låssmed, och dit ska de i morgon. Jacob kliar katten bakom örat.", en: ""}}
       - {id: E025-c2-20, who: jacob, it: "Zio, come si chiama il gatto?", sv: "Farbror, vad heter katten?", cl: "Farbror, hur sig kallar katten?"}
       - {id: E025-c2-21, action: {sv: "Farbrorn tittar på katten. Katten tittar på Jacob. Det blir tyst länge.", en: ""}}
       - {id: E025-c2-22, who: zio, it: "Il gatto? Io non ho un gatto!", sv: "Katten? Jag har ingen katt!", cl: "Katten? Jag inte har en katt!"}
@@ -84,8 +84,8 @@ exercises:
     type: gap
     line: E025-c1-10
     et: 15
-    it: "___ il tavolo ci sono due mandolini!"
-    context: {sv: "Axel har krupit in under bordet.", en: ""}
+    it: "___ il tavolo decorato ci sono due mandolini!"
+    context: {sv: "Axel har krupit in under det utsmyckade bordet.", en: ""}
     options:
       - {it: "Sotto", correct: true}
       - {it: "Dentro", approved: false, feedback: {sv: "*Dentro* = inuti. Under = *sotto*.", en: ""}}
@@ -96,8 +96,8 @@ exercises:
     type: gap
     line: E025-c1-13
     et: 15
-    it: "___ il tavolo ci sono otto moka!"
-    context: {sv: "Bryggarna står bakom bordet.", en: ""}
+    it: "___ il tavolo rovesciato ci sono otto moka!"
+    context: {sv: "Bryggarna står bakom det omkullvälta bordet.", en: ""}
     options:
       - {it: "Dietro", correct: true}
       - {it: "Sotto", approved: false, feedback: {sv: "*Sotto* = under. Där låg mandolinerna. Bakom = *dietro*.", en: ""}}

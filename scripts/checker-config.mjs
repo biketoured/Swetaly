@@ -23,7 +23,8 @@ export const CONFIG = {
   lengthBlockFactor: 1.5,       // block when a story is longer than 1.5 × the block's upper limit
   cognateShareWarn: 0.20,       // warn when cognates are more than 20% of tokens
   sideTypesWarn: 3,
-  sideTypesBlock: 5,            // the same for extra lessons, which skip the warn at 4 because all their unfamiliar words are side words
+  sideTypesBlock: 5,            // core lessons
+  fillerSideTypesBlock: 6,      // extra lessons, where all unfamiliar words are side words (Edvard, 2026-12-24); they skip the warn at 4
   sidePromoteAfterLessons: 3,   // a side word declared in this many lessons → "promote it to a new word"
   grammarNewWarn: 2,            // new grammar points per lesson: warn at 2
   grammarNewBlock: 3,           //                                 block at 3

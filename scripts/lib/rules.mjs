@@ -187,7 +187,8 @@ export function analyse(content) {
     if ((L.specials ?? []).length >= CONFIG.specialsWarn) add('warn', where, 'specials', `${L.specials.length} new specials (aim ≤ 1)`);
     if ((L.pronunciation ?? []).length >= CONFIG.pronunciationWarn) add('warn', where, 'pronunciation', `${L.pronunciation.length} new pronunciation points (aim ≤ 1)`);
 
-    if (S.size > CONFIG.sideTypesBlock) add('block', where, 'side-words', `${S.size} side words (max ${CONFIG.sideTypesBlock})`);
+    const sideMax = kind === 'filler' ? CONFIG.fillerSideTypesBlock : CONFIG.sideTypesBlock;
+    if (S.size > sideMax) add('block', where, 'side-words', `${S.size} side words (max ${sideMax})`);
     else if (S.size > CONFIG.sideTypesWarn && kind !== 'filler') add('warn', where, 'side-words', `${S.size} side words (aim ≤ ${CONFIG.sideTypesWarn})`);
     for (const id of S) {
       if (!sideTokens.has(id)) add('warn', where, 'side-unused', `side word "${id}" is declared but not in the story`);

@@ -1175,5 +1175,6 @@ words:
   - {id: w-gondola,      it: "la gondola",     pos: noun, gender: f, forms: ["gondola"], sv: "gondolen; uttal GÒN-do-la", en: ""}   # known word (cognate)
   - {id: w-mandolino,    it: "il mandolino",   pos: noun, gender: m, forms: ["mandolino", "mandolini"], sv: "mandolinen", en: ""}   # known word (cognate)
   - {id: w-moka,         it: "la moka",        pos: noun, gender: f, forms: ["moka"], sv: "mokabryggaren (*otto moka* = åtta mokabryggare: ändras inte i plural)", en: ""}   # known word (cognate)
+  - {id: w-rovesciato,   it: "rovesciato",     pos: adj,  forms: ["rovesciato"], sv: "omkullvält (*un tavolo rovesciato* = ett omkullvält bord); uttal ro-ve-SCIÀ-to", en: ""}   # side word E025 (Edvard)
   - {id: w-tavolo,       it: "il tavolo",      pos: noun, gender: m, forms: ["tavolo"], sv: "bordet; uttal TÀ-vo-lo", en: ""}   # known word (cognate: English table)
   - {id: w-parmigiano,   it: "il parmigiano",  pos: noun, gender: m, forms: ["parmigiano"], sv: "parmesanosten", en: ""}   # known word (cognate)

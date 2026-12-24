@@ -67,6 +67,19 @@ test('an extra lesson teaches nothing: new words block, and later lessons cannot
   assert.ok(findings.some(f => f.where === 'L002' && f.rule === 'untaught' && f.msg.includes('"ciao"')), 'ciao was only in the extra lesson');
 });
 
+test('side words: at most 5 in a core lesson, 6 in an extra lesson (Edvard, 2026-12-24)', () => {
+  const blocked = (kind, n) => {
+    const c = basic();
+    c.lessons[0].kind = kind;
+    c.lessons[0].side_words = Array.from({ length: n }, (_, i) => `w-side-${i}`);
+    return has(analyse(c).findings, 'L001', 'side-words', 'block');
+  };
+  assert.ok(!blocked('core', 5));
+  assert.ok(blocked('core', 6));
+  assert.ok(!blocked('filler', 6));
+  assert.ok(blocked('filler', 7));
+});
+
 test('new-encounters counts the line a dictation points at', () => {
   const c = basic();
   const L = c.lessons[0];
