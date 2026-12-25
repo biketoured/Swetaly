@@ -454,12 +454,12 @@ lessons:
     functions: recycle owed words; no new grammar
   - id: L029
     kind: core
-    arc: hotel-roma
+    arc: jacob   # Edvard, 2026-12-25
     core: 20
     new_max: 15
     grammar: [g-ce-ci-sono]
-    theme: The guests
-    functions: describe a room or a hotel
+    theme: Farfar's suitcase is opened at the locksmith's
+    functions: say what there is and isn't
   - id: L030
     kind: core
     arc: hotel-roma
