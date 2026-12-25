@@ -36,26 +36,25 @@ chapters:
     lines:
       - {id: L029-c1-01, action: {sv: "Samma morgon, samma verkstad. Julians skrin står öppet på bänken, och klockan sitter redan på hans arm. Alla böjer sig över den gamla kartan en gång till.", en: ""}}
       - {id: L029-c1-02, who: julian, it: "L'orologio è perfetto!", sv: "Klockan är perfekt!", cl: "Klockan är perfekt!"}
-      - {id: L029-c1-03, action: {sv: "”En annan dag”, sa låssmeden om resväskan. Men farbrorn går ingenstans. Inte katten heller.", en: ""}}
+      - {id: L029-c1-03, action: {sv: "”En annan dag”, sa låssmeden om resväskan. Men farbrorn går ingenstans. Inte den grårufsiga katten heller.", en: ""}}
       - {id: L029-c1-04, who: zio, it: "E la valigia? Oggi, per favore!", sv: "Och resväskan? I dag, tack!", cl: "Och resväskan? I-dag, för vänlighet!"}
-      - {id: L029-c1-05, who: fabbro, it: "Beh… d'accordo. Qui c'è un tavolo.", sv: "Nåja… okej. Här finns det ett bord.", cl: "Nåja… överens. Här där-är ett bord."}
+      - {id: L029-c1-05, who: fabbro, it: "Beh… d'accordo. Ecco, sul tavolo.", sv: "Nåja… okej. Här, på bordet.", cl: "Nåja… överens. Här, på bordet."}
       - {id: L029-c1-06, who: zio, it: "Attento, la valigia è vecchia!", sv: "Försiktigt, resväskan är gammal!", cl: "Försiktig, resväskan är gammal!"}
-      - {id: L029-c1-07, action: {sv: "Låssmeden provar nyckel efter nyckel. Klick! Han tar upp en sak i taget och lägger den på bordet.", en: ""}}
+      - {id: L029-c1-07, action: {sv: "Låssmeden provar sina märkliga verktyg, ett efter ett. Klick! Han tar upp en sak i taget och lägger upp allt innehåll på bordet.", en: ""}}
       - {id: L029-c1-08, who: fabbro, it: "C'è un cappello. C'è una camicia.", sv: "Här finns en hatt. Här finns en skjorta.", cl: "Där-är en hatt. Där-är en skjorta."}
       - {id: L029-c1-09, action: {sv: "Katten kliver ner i hatten och lägger sig.", en: ""}}
-      - {id: L029-c1-10, who: fabbro, it: "E c'è un gatto!", sv: "Och här finns en katt!", cl: "Och där-är en katt!"}
+      - {id: L029-c1-10, who: fabbro, it: "Ed ecco un gatto!", sv: "Och här är en katt!", cl: "Och här-är en katt!"}
       - {id: L029-c1-11, who: axel, it: "Il cappello è piccolo! La camicia è grande!", sv: "Hatten är liten! Skjortan är stor!", cl: "Hatten är liten! Skjortan är stor!"}
       - {id: L029-c1-12, who: jacob, it: "C'è un documento?", sv: "Finns det något dokument?", cl: "Där-är ett dokument?"}
       - {id: L029-c1-13, who: fabbro, it: "No. Ma c'è un rasoio!", sv: "Nej. Men det finns en rakhyvel!", cl: "Nej. Men där-är en rakhyvel!"}
-      - {id: L029-c1-14, action: {sv: "Sedan kommer småsaker från Amerika, äldre än farfar själv: ett munspel, en liten frihetsgudinna. Ingen vet vems de har varit, och ingen frågar. Jacob behöver papper för sitt medborgarskap.", en: ""}}
+      - {id: L029-c1-14, action: {sv: "Sedan kommer småsaker från Amerika, äldre än farfar själv: ett munspel, en liten frihetsgudinna.", en: ""}}
       - {id: L029-c1-15, who: fabbro, it: "Che cosa cerchi, Giacomo?", sv: "Vad letar du efter, Giacomo?", cl: "Vad sak du-söker, Giacomo?"}
       - {id: L029-c1-16, who: jacob, it: "Cerco le carte di mio nonno!", sv: "Jag letar efter min farfars papper!", cl: "Jag-söker papperen av min farfar!"}
       - {id: L029-c1-17, who: fabbro, it: "Ci sono due scarpe. Non c'è nient'altro.", sv: "Det finns två skor. Det finns inget annat.", cl: "Där är två skor. Inte där-är inget annat."}
       - {id: L029-c1-18, who: jacob, it: "Niente?!", sv: "Inget?!", cl: "Inget?!"}
       - {id: L029-c1-19, action: {sv: "Katten hoppar ner i den tomma väskan och krafsar på fodret. Något buktar ut.", en: ""}}
       - {id: L029-c1-20, who: axel, it: "C'è qualcos'altro, in una tasca!", sv: "Det finns något annat, i en ficka!", cl: "Där-är något annat, i en ficka!"}
-      - {id: L029-c1-21, who: jacob, it: "Una tasca?!", sv: "En ficka?!", cl: "En ficka?!"}
-      - {id: L029-c1-22, who: fabbro, it: "Un portafoglio!", sv: "En plånbok!", cl: "En plånbok!"}
+      - {id: L029-c1-21, who: fabbro, it: "Ecco! Un portafoglio!", sv: "Här! En plånbok!", cl: "Här! En plånbok!"}
     shows_notes: []
 
   - id: L029-c2
@@ -154,12 +153,15 @@ exercises:
 
   - id: L029-e06
     after: L029-c1
-    type: translate
+    type: gap
     line: L029-c1-05
     et: 15
-    sv: "Här finns det ett bord."
-    it: "Qui c'è un tavolo."
-    accept: ["C'è un tavolo qui."]
+    it: "Ecco, sul ___."
+    context: {sv: "Låssmeden vill ha resväskan på bordet.", en: ""}
+    options:
+      - {it: "tavolo", correct: true}
+      - {it: "portafoglio", approved: false, feedback: {sv: "*Portafoglio* = plånbok. Bordet heter *il tavolo*, och *sul tavolo* = på bordet.", en: ""}}
+      - {it: "cappello", approved: false, feedback: {sv: "*Cappello* = hatt. Bordet heter *il tavolo*, och *sul tavolo* = på bordet.", en: ""}}
 
   - id: L029-e07
     after: L029-c2

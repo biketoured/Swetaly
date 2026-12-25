@@ -222,7 +222,7 @@ words:
   - {id: w-prendere,  it: "prendere",  pos: verb,    conj: ere, forms: ["prende"], sv: "att ta; beställa (på bar); *prende la strada…* = ni tar gatan…; *prendo cinquanta euro* = jag tar femtio euro (i betalt)", en: ""}   # taught in L023 (g-ere)
   - {id: w-ecco,      it: "ecco!",     pos: phrase,  forms: ["ecco"],      sv: "här är, varsågod (*ecco il coltello*! = här är kniven!)", en: ""}
   - {id: w-ma,        it: "ma",        pos: conj,    forms: ["ma"],        sv: "men",                     en: ""}
-  - {id: w-e,         it: "e",         pos: conj,    forms: ["e"],         sv: "och",                     en: ""}   # not è (= är): accent pair
+  - {id: w-e,         it: "e",         pos: conj,    forms: ["e", "ed"],   sv: "och (*ed* före ord på e-: *ed ecco* = och här är)",                     en: ""}   # not è (= är): accent pair
   - {id: w-questo,    it: "questo",    pos: pronoun, forms: ["questo", "questa"],    sv: "den här, det här",        en: ""}
   - id: w-essere
     it: "essere"
@@ -1176,7 +1176,7 @@ words:
   - {id: w-mandolino,    it: "il mandolino",   pos: noun, gender: m, forms: ["mandolino", "mandolini"], sv: "mandolinen", en: ""}   # known word (cognate)
   - {id: w-moka,         it: "la moka",        pos: noun, gender: f, forms: ["moka"], sv: "mokabryggaren (*otto moka* = åtta mokabryggare: ändras inte i plural)", en: ""}   # known word (cognate)
   - {id: w-rovesciato,   it: "rovesciato",     pos: adj,  forms: ["rovesciato"], sv: "omkullvält (*un tavolo rovesciato* = ett omkullvält bord); uttal ro-ve-SCIÀ-to", en: ""}   # side word E025 (Edvard)
-  - {id: w-tavolo,       it: "il tavolo",      pos: noun, gender: m, forms: ["tavolo"], sv: "bordet; uttal TÀ-vo-lo", en: ""}   # known word (cognate: English table)
+  - {id: w-tavolo,       it: "il tavolo",      pos: noun, gender: m, forms: ["tavolo", "sul tavolo"], sv: "bordet; uttal TÀ-vo-lo (*sul tavolo* = på bordet: *su* + *il* = *sul*)", en: ""}   # known word (cognate: English table)
   - {id: w-parmigiano,   it: "il parmigiano",  pos: noun, gender: m, forms: ["parmigiano"], sv: "parmesanosten", en: ""}   # known word (cognate)
   # L029 (2026-12-25, Claude, from Edvard's brief: farfar's suitcase). w-ce and w-tavolo are above
   - {id: w-cappello,     it: "il cappello",    pos: noun, gender: m, forms: ["cappello"], sv: "hatten", en: ""}
