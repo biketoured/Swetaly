@@ -551,3 +551,68 @@ html[data-nav="back"]::view-transition-new(root) { animation-name: scr-in-back; 
 .pizzawelcome h2 { margin: 0.8rem 0 0; font-size: 1.15rem; font-variant: small-caps; letter-spacing: 0.08em; }
 .pizzawelcome .pname { font-size: 2rem; font-weight: 700; margin: 0; line-height: 1.15; }
 .ovenline { text-align: center; margin: 0.9rem 0 0.4rem; } .ovenline .flame { width: 1.4rem; height: 1.75rem; vertical-align: -0.4rem; margin-right: 0.35rem; }
+
+/* ---------- The map (ui/map/, Edvard 2026-12-25) ----------
+   Its own land colours: one set for the light themes, one for the dark. Each story has a colour and a letter, so colour is
+   never the only sign; a new story without a colour takes the theme's main colour. */
+:root {
+  --m-sea: #b5d8e6; --m-other: #e9e2d0; --m0: #c5d392; --m1: #dfe0a6; --m2: #b3c98f; --m3: #e8d9a4; --m4: #cfcf8a; --m-blank: #f6f0e1; --m-pencil: #b9ad95;
+  --m-border: #fdfaf4; --m-coast: #7d8f5a; --m-water: #7fb4cc; --m-ink: #2b2a1e; --m-halo: #fdfaf4; --m-pin: #b03a1c; --m-hit: #f3b562; --m-seaname: #2f6680;
+  --st-axel: #c22a2a; --st-jacob: #2b7a36; --st-students: #b85600; --st-hotel: #1f5fa8; --st-side: #7a3f9d; --on-st: #fff;
+}
+html:is([data-theme="italia-notte"], [data-theme="venezia-notte"], [data-theme="toscana-notte"]) {
+  --m-sea: #2b3d5c; --m-other: #38423f; --m0: #6f7f52; --m1: #808a5c; --m2: #607249; --m3: #8f8d62; --m4: #76804f; --m-blank: #35413a; --m-pencil: #6d7a6f;
+  --m-border: #2f3a2c; --m-coast: #c9b98a; --m-water: #4a6d94; --m-ink: #fbf3df; --m-halo: #22301f; --m-pin: #ffd66b; --m-hit: #d98f4a; --m-seaname: #bcd4ee;
+  --st-axel: #ff9186; --st-jacob: #93d998; --st-students: #ffb45e; --st-hotel: #92c6ff; --st-side: #d6abf2; --on-st: #14201a;
+}
+.maprow { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.6rem 0; }
+.maprow button { margin: 0; }
+.maprow button[aria-pressed="true"] { background: var(--main); color: var(--on-main); border-color: var(--main); }
+.mapchip { display: inline-flex; align-items: center; gap: 0.4rem; }
+.mapbadge { display: inline-grid; place-items: center; flex: none; width: 1.45rem; height: 1.45rem; border-radius: 50%; color: var(--on-st); font-weight: 800; font-size: 0.95rem; line-height: 1; }
+.mapframe { position: relative; border: 1px solid var(--stone); border-radius: var(--radius); overflow: hidden; background: var(--m-sea); }
+.mapframe svg { display: block; width: 100%; height: auto; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.mapback { position: absolute; left: 0.5rem; bottom: 0.5rem; margin: 0; background: var(--main); color: var(--on-main); border-color: var(--main); }
+.mapframe path, .mapframe rect { vector-effect: non-scaling-stroke; }
+.mapframe .route { vector-effect: none; fill: none; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+.others { fill: var(--m-other); stroke: var(--m-other); stroke-width: 1.5; }
+.coast { fill: none; stroke: var(--m-coast); stroke-width: 2; opacity: 0.55; }
+.reg { stroke: var(--m-border); stroke-width: 1.1; stroke-linejoin: round; cursor: pointer; }
+.l0 { fill: var(--m0); } .l1 { fill: var(--m1); } .l2 { fill: var(--m2); } .l3 { fill: var(--m3); } .l4 { fill: var(--m4); }
+.paint .reg { transition: fill 0.9s; }
+.reg.blank { fill: var(--m-blank); stroke: var(--m-pencil); }
+.reg.dim { opacity: 0.45; }
+.reg.on { stroke: var(--m-ink); stroke-width: 2.2; }
+.reg.hit { fill: var(--m-hit); }
+.reg:focus, .maphit:focus { outline: none; }
+.reg:focus-visible { stroke: var(--m-ink); stroke-width: 3; }
+.rivers { fill: none; stroke: var(--m-water); stroke-linecap: round; pointer-events: none; }
+.lakes { fill: var(--m-water); pointer-events: none; }
+.inset { pointer-events: none; }
+.inset rect { fill: var(--m-sea); stroke: var(--stone); stroke-width: 1; }
+.inset path { stroke: var(--m-coast); stroke-width: 0.8; }
+.inset .blank { fill: var(--m-blank); }
+.mapframe svg text { font-size-adjust: none; } /* the labels are measured at their plain size (geometry.ts), so the page's adjustment must not widen them */
+.maplabel { fill: var(--m-ink); stroke: var(--m-halo); paint-order: stroke; stroke-linejoin: round; font-weight: 500; pointer-events: none; }
+.maplabel.guess, .mappanel .guess { font-style: italic; }
+.maplabel.sea { fill: var(--m-seaname); font-style: italic; }
+.town { fill: var(--m-pin); stroke: var(--m-halo); pointer-events: none; }
+.seal, .ring, .storydot, .pulse { pointer-events: none; }
+.seal { color: var(--main); fill: currentColor; text-anchor: middle; }
+.seal circle { fill: var(--paper); stroke: var(--main); }
+.ring text { fill: var(--text); font-weight: 800; text-anchor: middle; }
+.storydot circle { stroke: var(--m-halo); }
+.storydot text { fill: var(--on-st); font-weight: 800; text-anchor: middle; }
+.maphit { fill: transparent; cursor: pointer; }
+.maphit:focus-visible { stroke: var(--m-ink); }
+.pulse { animation: mappulse 2.4s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes mappulse { from { transform: scale(1); opacity: 0.5; } to { transform: scale(2.3); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .pulse { animation: none; opacity: 0.25; } .paint .reg { transition: none; } }
+.mapemblem { display: block; width: 120px; margin: 0 auto 0.3rem; color: var(--main); }
+.mappanel h2 { margin: 0; }
+.mappanel h3 { display: flex; align-items: center; gap: 0.5rem; margin: 0.8rem 0 0.2rem; }
+.mappanel p { margin: 0.2rem 0; }
+.mappanel ul { list-style: none; margin: 0; padding: 0; }
+button.maplesson { display: block; width: 100%; min-height: 44px; margin: 0; padding: 0.3rem 0; text-align: left; }
+.mapright { color: var(--ok); font-weight: 700; }
+.mapwrong { color: var(--wrong); font-weight: 700; }

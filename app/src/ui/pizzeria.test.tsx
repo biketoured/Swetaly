@@ -76,7 +76,7 @@ test('the Pizzeria tile opens the page: the latest three, newest first, the numb
   await store.save([finish(noon() - 5 * DAY), pizza(noon() - 4 * DAY, a.id, true), pizza(noon() - 3 * DAY, b.id, false), pizza(noon() - 2 * DAY, c.id, true), pizza(noon() - DAY, d.id, true)]);
   await start(store);
   const tiles = [...document.querySelectorAll('.tile .tile-label')].map(x => x.textContent);
-  expect(tiles[tiles.length - 1]).toBe('Pizzeria');
+  expect(tiles).toContain('Pizzeria');
   await click(screen.getByRole('button', { name: /Pizzeria/ }));
   expect(location.hash).toBe('#/pizzeria');
   const latest = [...document.querySelectorAll('.shelf .slot small')].map(x => x.textContent);

@@ -37,13 +37,13 @@ async function start(store: Store = memoryStore(), hash = '#/') {
 
 beforeEach(() => { location.hash = '#/'; });
 
-test('the main page: a greeting, the next lesson, the tiles (Pizzeria last); Grammatikbok and Spel are not there yet', async () => {
+test('the main page: a greeting, the next lesson, the tiles (Karta last); Grammatikbok and Spel are not there yet', async () => {
   await start();
   expect(screen.getByRole('heading', { level: 1 }).textContent).toMatch(/^(Buongiorno|Salve|Buona sera)$/);
   expect(document.querySelector('.nextlesson')!.textContent).toContain('L001');
   const tiles = [...document.querySelectorAll('.tile')] as HTMLButtonElement[];
   const label = (b: HTMLButtonElement) => b.querySelector('.tile-label')!.textContent!.replace(/\u00ad/g, '');   // soft hyphen in Grammatik-bok
-  expect(tiles.map(label)).toEqual(['Ordlista', 'Grammatikbok', 'Dojo', 'Arkiv', 'Spel', 'Pizzeria']);
+  expect(tiles.map(label)).toEqual(['Ordlista', 'Grammatikbok', 'Dojo', 'Arkiv', 'Spel', 'Pizzeria', 'Karta']);
   expect(tiles.filter(b => b.disabled).map(label)).toEqual(['Grammatikbok', 'Spel']);
   expect(document.querySelector('.mainnav')).toBeNull();
 });
@@ -861,7 +861,7 @@ test('Settings: the font (Garamond or plain) and the main page picture (dotted, 
 test('the main page: a painting at the top and an icon on every tile', async () => {
   await start();
   expect(document.querySelector('.homehero canvas.painting')).not.toBeNull();
-  expect(document.querySelectorAll('.tile svg').length).toBe(6);
+  expect(document.querySelectorAll('.tile svg').length).toBe(7);
   expect(document.querySelector('.homehead .play')).toBeNull();   // no play button by the greeting (Edvard)
 });
 

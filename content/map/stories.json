@@ -1,0 +1,27 @@
+{
+ "note": "Where the stories take place, for the app's map (and the mockup). Edit by hand; the app takes it in at the next content build, which warns about a lesson without a place. visits: [lesson or lesson.chapter, place], in story order. approx: the lesson names no exact place, so the position is Claude's guess (2026-12-24). goal: [place, from which lesson the learner knows it]. loose: separate stories, no line between the stops.",
+ "places": {
+  "vicenza": {"name": "Vicenza", "at": [45.541, 11.540]},
+  "stationen": {"name": "Den lilla stationen", "at": [45.462, 11.385], "approx": true},
+  "vingarden": {"name": "Vingården", "at": [45.420, 11.500], "approx": true},
+  "vagen": {"name": "Romerska vägen", "at": [45.425, 11.225], "approx": true},
+  "verkstaden": {"name": "Verkstaden", "at": [45.340, 11.110], "approx": true},
+  "verona": {"name": "Verona", "at": [45.438, 10.992]},
+  "monza": {"name": "Monza", "at": [45.620, 9.290]},
+  "bergsbyn": {"name": "Byn ovanför Modena", "at": [44.250, 10.750], "approx": true},
+  "autogrill": {"name": "Autogrill", "at": [44.720, 10.900], "approx": true},
+  "marknadsbyn": {"name": "Marknadsbyn", "at": [45.500, 11.130], "approx": true},
+  "padova": {"name": "Padova", "at": [45.417, 11.880]},
+  "roma": {"name": "Hotel Amor, Roma", "at": [41.900, 12.480]},
+  "linkoping": {"name": "Linköping", "at": [58.410, 15.620]},
+  "visby": {"name": "Visby", "at": [57.640, 18.290]},
+  "trento": {"name": "Trento", "at": [46.067, 11.121]}
+ },
+ "stories": [
+  {"id": "axel", "name": "Axel", "letter": "A", "visits": [["L001", "vicenza"], ["L002", "stationen"], ["L003", "stationen"], ["L005", "vingarden"], ["L006", "vingarden"], ["L009.1", "vagen"], ["L011", "verkstaden"], ["L023.1", "verona"], ["E025", "verona"], ["L027", "verona"], ["L029", "verona"]], "goal": ["monza", "L003"]},
+  {"id": "jacob", "name": "Jacob", "letter": "J", "visits": [["L008", "bergsbyn"], ["L009.2", "autogrill"], ["L011", "verkstaden"], ["L023.1", "verona"], ["E025", "verona"], ["L027", "verona"], ["L029", "verona"]]},
+  {"id": "students", "name": "Studenterna", "letter": "S", "visits": [["L012", "linkoping"], ["L014", "linkoping"], ["L015", "linkoping"], ["L017", "visby"], ["L018", "visby"], ["L026", "linkoping"]], "goal": ["trento", "L012"]},
+  {"id": "hotel", "name": "Hotel Amor", "letter": "H", "visits": [["L020", "roma"], ["L024", "roma"]]},
+  {"id": "side", "name": "Sidohistorier", "letter": "★", "loose": true, "visits": [["E004", "padova"], ["L021", "marknadsbyn"], ["L023.2", "verona"], ["L027", "verona"], ["L029", "verona"]]}
+ ]
+}

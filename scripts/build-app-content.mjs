@@ -5,6 +5,7 @@
 //   - grammar: the points, and the dojo drills found in the story lines (scripts/lib/drills.mjs)
 //   - uttal: the Uttalsdojo's sound lessons (content/uttal/), Swedish text, word links checked
 //   - pizzas: the pizza collection (content/pizzas.yaml), checked; the app draws them
+//   - map: where the stories take place (content/map/stories.json), as positions on the app's map of Italy
 //   - per word: dictionary data, verb tables (generated for regular verbs, or from an optional `tables` field)
 //     and a form index (form → tense + person) for the tap bar's grammar line and verb tree.
 // Usage: node scripts/build-app-content.mjs [--root <dir>] [--out <file>]
@@ -17,6 +18,7 @@ import { loadContent, ContentError, tokenize, linkLine, conjugate, normalise } f
 import { makeCompiler, sv } from './lib/compile.mjs';
 import { buildGrammar, exercisePoints, grammarMarks } from './lib/drills.mjs';
 import { wordPrompt } from './lib/prompts.mjs';
+import { storyMap } from './lib/story-map.mjs';
 import { writeSkeletons, writeAdjSkeletons } from './lib/skeletons.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -269,6 +271,20 @@ function build() {
     return [{ id, name: String(p.name), from: p.from, draw: p.draw, ing: (p.ing ?? []).map(([it, s]) => ({ it: String(it), sv: String(s) })), fact: sv(p.fact), draft: p.draft === true }];
   });
 
+  // ---------- the map: where each lesson takes place ----------
+  // a lesson without a place only warns: the map leaves it out until it has one
+  let map = null;
+  const mapFile = join(root, 'content', 'map', 'stories.json');
+  if (existsSync(mapFile)) {
+    let raw;
+    try { raw = JSON.parse(readFileSync(mapFile, 'utf8')); } catch (e) { throw new ContentError(`content/map/stories.json: ${e.message}`); }
+    const { regions } = JSON.parse(readFileSync(join(here, '..', 'app', 'src', 'ui', 'map', 'italy.json'), 'utf8'));
+    const { errors, missing, ...found } = storyMap(raw, new Map(lessons.map(L => [L.id, L.chapters.length])), regions);
+    for (const e of errors) warnings.push(`map/stories.json: ${e} (left out)`);
+    for (const id of new Set(missing.map(c => c.split('.')[0]))) warnings.push(`map/stories.json: ${id} has no place for chapter ${missing.filter(c => c.startsWith(id + '.')).map(c => c.split('.')[1]).join(', ')}, so it doesn't show on the map`);
+    map = found;
+  }
+
   // every Italian form the app knows, incl. the verb tables (so "parlate" for "parlato" is never taken for a typo)
   const forms = [...new Set(Object.values(words).flatMap(w => [...w.forms, ...Object.values(w.tables ?? {}).flat()].flatMap(f => tokenize(f))))].sort();
   const b = new Date(), p2 = x => String(x).padStart(2, '0');
@@ -278,7 +294,7 @@ function build() {
     persons: PERSONS, personsSv: PERSONS_SV, tenses: TENSES,
     lessons, words, glossary, forms,
     grammar: grammar.points, drills: grammar.drills, noteGrammar: grammar.noteGrammar,
-    uttal, pizzas,
+    uttal, pizzas, map,
   };
   data.marks = markParts(data, t => glossLine(t, content, glossary));
   return { data, warnings: [...new Set(warnings)], wanted: grammar.wanted, wantedAdj: grammar.wantedAdj };
@@ -313,6 +329,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   const perPoint = Object.values(result.data.grammar).filter(g => g.drill).map(g => `${g.id} ${result.data.drills.filter(d => d.point === g.id).length}`);
   console.log(`  Uttalsdojo: ${result.data.uttal.length} sound lessons.`);
   console.log(`  Pizzas: ${result.data.pizzas.length} (${result.data.pizzas.filter(p => p.draft).length} facts still drafts).`);
+  if (result.data.map) console.log(`  Map: ${result.data.map.stories.length} stories, ${Object.keys(result.data.map.places).length} places.`);
   console.log(`  Grammar dojo: ${result.data.drills.length} sentences (${perPoint.join(', ')}).`);
   console.log(`  Output: ${outFile}`);
 }

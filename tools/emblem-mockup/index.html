@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Kapitelprydnader</title>
+<link rel="stylesheet" href="../../app/src/ui/style.css">
+<style>
+/* only the mockup's own layout; colours, fonts and .ornament come from the app */
+body{margin:0;background:var(--bg);color:var(--text)}.wrap{max-width:1180px;margin:0 auto;padding:1rem}.pick{display:flex;flex-wrap:wrap;gap:.4rem;margin:.6rem 0 1rem}.pick button{font:inherit;min-height:44px;width:auto;padding:.2rem .8rem;border-radius:10px;border:1px solid var(--stone);background:var(--paper);color:var(--text);cursor:pointer}.pick button[aria-pressed=true]{background:var(--main);color:var(--on-main)}
+.cols{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.4rem}.big{background:var(--paper);border:1px solid var(--stone);border-radius:10px;padding:1.2rem;color:var(--accent)}.big svg{display:block;width:100%}.what{color:var(--muted);margin:.4rem 0}.head{max-width:390px;margin:0 auto}
+.ornament span{line-height:0}.ornament svg{width:var(--ew,96px);height:auto;display:block}.part{margin:1.6rem 0 .6rem}section .what{min-height:3.2em}.now{font-size:1rem;color:var(--muted)}
+</style></head><body><div class="wrap"><h1>Kapitelprydnader</h1><p class="what">En för Hotel Amor, en för varje region och 22 städer. Stort, och under i verklig storlek ovanför ett kapitel.</p>
+<div class="pick" id="themes"></div><div class="pick" id="sizes"></div><div id="cols"></div></div>
+<script src="emblems.js"></script><script>
+const T={'':'Italia',ink:'Ink',venezia:'Venezia',toscana:'Toscana','italia-notte':'Italia notte','venezia-notte':'Venezia notte','toscana-notte':'Toscana notte'},Z={72:'Liten',96:'Mellan',120:'Stor'},q=new URLSearchParams(location.search),R=document.documentElement;
+const only=q.get('only');const head=(orn,n,t)=>`<div class="ornament" aria-hidden="true"><span>${orn}</span></div><div class="chapno" lang="it">Capitolo ${n}</div><h2 class="chaptitle" lang="it">${t}</h2>`;
+document.getElementById('cols').innerHTML=['Berättelser','Regioner','Städer'].map(g=>`<h2 class="part">${g}</h2><div class="cols">${EMBLEMS.filter(e=>e.group===g).map(e=>`<section id="${e.id}"><div class="big">${e.svg}</div><p class="what">${e.what}</p>${head(e.svg,1,e.name)}</section>`).join('')}</div>`).join('');
+const bar=(id,all,set,first)=>{const el=document.getElementById(id);el.innerHTML=Object.entries(all).map(([k,v])=>`<button data-k="${k}">${v}</button>`).join('');const go=k=>{set(k);el.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k))};el.onclick=e=>{const b=e.target.closest('button');if(b)go(b.dataset.k)};go(first)};
+bar('themes',T,k=>k?R.dataset.theme=k:delete R.dataset.theme,q.get('theme')||'');bar('sizes',Z,k=>R.style.setProperty('--ew',k+'px'),q.get('size')||'120');
+</script></body></html>

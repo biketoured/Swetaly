@@ -163,6 +163,7 @@ export function frameList(content: Content, events: AppEvent[]): FrameDef[] {
     { title: 'Ordträning (dojo)', hash: '#/dojo' },
     { title: 'Grammatikträning', hash: '#/grammar' },
     { title: 'Skrivträning', hash: '#/write' },
+    { title: 'Karta', hash: '#/karta' },
     { title: 'Inställningar', hash: '#/settings' },
   );
   return out;

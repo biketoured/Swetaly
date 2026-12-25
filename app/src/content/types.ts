@@ -182,6 +182,12 @@ export interface UttalLesson {
   words: { it: string; sv: string; word?: string }[];
 }
 
+/** A place in a story, in the units of the app's map (ui/map/italy.json). `abroad` = in the small Sweden box; `approx` = the lesson names no exact place. */
+export interface MapPlace { name: string; x: number; y: number; region?: number; abroad?: boolean; approx?: boolean }
+/** One story line (Axel, Jacob …): where each lesson, or one chapter of it, takes place, in story order. `loose` = separate stories, no journey. */
+export interface MapStory { id: string; name: string; letter: string; loose?: boolean; goal?: { place: string; from: string }; visits: { lesson: string; chapter: number | null; place: string }[] }
+export interface StoryMap { places: Record<string, MapPlace>; stories: MapStory[] }
+
 /** How to draw one pizza (content/pizzas.yaml, `draw:`; the options are explained in ui/pizzaArt.ts). */
 export interface PizzaDraw {
   base?: 'cheese' | 'sauce' | 'bianca'; shape?: 'calzone' | 'square'; crust?: 'rye' | 'frico' | 'malt';
@@ -222,4 +228,6 @@ export interface Content {
   uttal?: UttalLesson[];
   /** the pizza collection, in shelf order (absent in content built before 2026-12-22) */
   pizzas?: Pizza[];
+  /** where the stories take place (content/map/stories.json); absent in content built before 2026-12-25 */
+  map?: StoryMap | null;
 }

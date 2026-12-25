@@ -13,7 +13,7 @@
 | 4. Changes | Edvard | Changes the threads, suggests lines, answers the questions. | §4, `Svar:` |
 | 5. Full draft | Claude | The whole lesson (story, words, grammar, exercises, dessert), checker until no block, the **7 reviewers**, fixes, the remaining questions. | lesson YAML, §5 |
 | 6. Final comments | Edvard | Reads the lesson page; comments and answers. | §6 |
-| 7. Refine → done | Claude | Applies them, writes the word-for-word line (`cl`), checker and pages again, status `done`. Status `draft` in the lesson file until Edvard's native check. | lesson YAML, §7 |
+| 7. Refine → done | Claude | Applies them, writes the word-for-word line (`cl`), adds the lesson's place to `content/map/stories.json` (the content build warns if it is missing), checker and pages again, status `done`. Status `draft` in the lesson file until Edvard's native check. | lesson YAML, §7 |
 
 The step-by-step instructions for Claude are in `.claude/skills/lesson-loop/SKILL.md`.
 

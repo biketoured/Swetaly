@@ -2,7 +2,7 @@
 // the top, fading into the page (style in Settings: dots, mosaic or blur; ui/painting.ts), the place name in its
 // bottom right corner, an Italian greeting for the phone's local time, one big accent-coloured button to the next
 // lesson, then tiles in the main colour with a line icon each, two per row: Ordlista, Grammatikbok (coming), Dojo,
-// Arkiv, Spel (coming), Pizzeria (the pizza collection and the numbers, 2026-12-22). Settings behind the gear.
+// Arkiv, Spel (coming), Pizzeria (the pizza collection and the numbers, 2026-12-22), Karta (the map, 2026-12-25). Settings behind the gear.
 // When a pizza waits in the oven (engine/pizza.ts), the main page takes it out and shows it (ui/PizzeriaScreen.tsx). No bottom menu: every other screen has a back arrow to this page.
 // Also the Dojo page: the three dojos (words, writing, grammar), each saying whether something is waiting.
 import { useEffect, useRef, useState, type ReactNode } from 'react';
@@ -26,6 +26,7 @@ const ICONS: Record<string, ReactNode> = {
   dojo: <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 12h9" /><rect x="4" y="7.5" width="3.5" height="9" rx="1" /><rect x="16.5" y="7.5" width="3.5" height="9" rx="1" /><path d="M2.5 10v4M21.5 10v4" /></svg>,
   archive: <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11.5L20 7.5V19a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z" /><path d="M8 4v5h7.5V4M12.5 5.5v2" /><rect x="7.5" y="13" width="9" height="7" /></svg>,
   pizza: <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 6.5C9 3.2 15 3.2 20.5 6.5L12 21.5Z" /><path d="M5.3 9.6C9.7 7.4 14.3 7.4 18.7 9.6" /><circle cx="10" cy="12.4" r="1.2" /><circle cx="13.8" cy="14.6" r="1.1" /><circle cx="13" cy="11" r="0.9" /></svg>,
+  map: <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 6.5L9 4l6 2.5L20.5 4v13.5L15 20l-6-2.5L3.5 20z" /><path d="M9 4v13.5M15 6.5V20" /></svg>,
   games: <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="15.5" width="18" height="5" rx="1.5" /><path d="M9 15.5V9.5" /><circle cx="9" cy="7" r="2.5" /><circle cx="15" cy="13.6" r="1.1" /><circle cx="18" cy="13.6" r="1.1" /></svg>,
 };
 
@@ -147,6 +148,7 @@ export function HomeScreen({ go, collect = false }: { go: (hash: string) => void
         {tile('archive', t('home.archive'), () => go('#/arkiv'))}
         {tile('games', t('home.games'), null)}
         {tile('pizza', t('home.pizzeria'), () => go('#/pizzeria'))}
+        {tile('map', t('home.map'), () => go('#/karta'))}
       </div>
       {fresh && <PizzaWelcome ev={fresh} onClose={closeFresh} />}
     </main>

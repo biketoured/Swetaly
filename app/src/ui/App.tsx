@@ -5,15 +5,17 @@
 //   #/grammar     the grammar dojo   #/write         the writing dojo
 //   #/arkiv       Arkiv              #/arkiv/L001    a lesson's story to re-read
 //   #/uttal       the Uttalsdojo     #/uttal/U01     a sound lesson
+//   #/karta       the map          #/arkiv/L001/karta  a story opened from the map (Back returns there)
 //   #/pizzeria    Pizzeria          #/pizzeria/alla all pizzas
 //   #/settings    Inställningar
 // The main page (Edvard, 2026-12-14) replaced the bottom menu: every other screen has a back arrow.
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { useTranslation } from 'react-i18next';
 import { AppProvider, useApp } from './AppContext';
 import { HomeScreen, DojosScreen } from './HomeScreen';
 import { PizzeriaScreen, PizzaShelfScreen } from './PizzeriaScreen';
+import { MapMissing } from './MapMissing';
 import { ArkivScreen, ArkivReader } from './ArkivScreen';
 import { LessonRunner } from './LessonRunner';
 import { OrdlistaScreen } from './OrdlistaScreen';
@@ -29,6 +31,9 @@ import { HomeScreenHint } from './HomeScreenHint';
 import { openLessons } from '../engine/queues';
 import { setSpeechRate, stopSpeech } from './speech';
 import { closeBook, openBook, setBookInfo, standInPicture } from './book';
+
+/** The map and its data load when it is first opened. If they can't be read, the screen says so instead of breaking the app. */
+const MapScreen = lazy(() => import('./map/MapScreen').catch(() => ({ default: MapMissing })));
 
 /** How deep a screen sits: going deeper slides the new screen in from the right, going back from the left. */
 export function depth(hash: string): number {
@@ -105,9 +110,10 @@ export function Screens({ startHash }: { startHash?: string } = {}) {
     } else screen = <main><p>{t('lessons.notOpen')}</p><button type="button" onClick={() => go('#/')}>{t('lesson.toLessons')}</button></main>;
   } else if (route === 'arkiv' && arg) {
     const L = content.lessons.find(l => l.id === arg);
-    if (L && state.lessons.get(L.id)?.finished) screen = <ArkivReader key={L.id} lesson={L} go={go} onBack={() => go('#/arkiv')} />;
+    if (L && state.lessons.get(L.id)?.finished) screen = <ArkivReader key={L.id} lesson={L} go={go} onBack={() => go(sub === 'karta' ? '#/karta' : '#/arkiv')} />;
     else screen = <main><p>{t('lessons.notOpen')}</p><button type="button" onClick={() => go('#/arkiv')}>{t('common.back')}</button></main>;
   } else if (route === 'arkiv') screen = <ArkivScreen go={go} onBack={() => go('#/')} />;
+  else if (route === 'karta') screen = <Suspense fallback={<main aria-busy="true" />}><MapScreen go={go} onBack={() => go('#/')} /></Suspense>;
   else if (route === 'ordlista') screen = <OrdlistaScreen go={go} onBack={() => go('#/')} />;
   else if (route === 'word' && arg) screen = <WordScreen key={arg} wordId={arg} onBack={() => go('#/ordlista')} />;
   else if (route === 'dojos') screen = <DojosScreen go={go} onBack={() => go('#/')} />;
