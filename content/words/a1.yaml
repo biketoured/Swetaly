@@ -231,7 +231,7 @@ words:
     tables: {presente: ["sono", "sei", "è", "siamo", "siete", "sono"]}
     sv: "att vara"
     en: ""
-  - {id: w-di,        it: "di",        pos: prep,    forms: ["di", "d'"],        sv: "från (*è di Modena* = är från Modena); av; ofta oöversatt: *un po' di latte* = lite mjölk", en: ""}
+  - {id: w-di,        it: "di",        pos: prep,    forms: ["di", "d'", "del"],        sv: "från (*è di Modena* = är från Modena); av; ofta oöversatt: *un po' di latte* = lite mjölk", en: ""}
   - {id: w-con,       it: "con",       pos: prep,    forms: ["con"],       sv: "med",                     en: ""}
   - {id: w-lei,       it: "Lei",       pos: pronoun, forms: ["Lei"],       sv: "du, ni (artigt); *lei* = hon", en: ""}   # one form, two uses: Lei (polite you, L002) and lei (she, L005)
   - {id: w-non,       it: "non",       pos: adverb,  forms: ["non"],       sv: "inte",                    en: ""}
@@ -976,7 +976,7 @@ words:
   - {id: w-formaggio,    it: "il formaggio",   pos: noun, gender: m, forms: ["formaggio"], sv: "osten", en: ""}   # Edvard
   - {id: w-provare,      it: "provare",        pos: verb,   conj: are, sv: "att prova, att smaka (*vogliamo provare* = vi vill smaka)", en: ""}   # Edvard's line
   - {id: w-lana,         it: "la lana",        pos: noun, gender: f, forms: ["lana"], sv: "ullen", en: ""}   # Edvard's line
-  - {id: w-sentire,      it: "sentire",        pos: verb,   forms: ["senti"], sv: "att känna, att höra (*senti!* = känn!; hör du!)", en: ""}   # Edvard's "Ecco, senti!"; -ire verbs come in L030
+  - {id: w-sentire,      it: "sentire",        pos: verb,   conj: ire, forms: ["senti"], sv: "att känna, att höra (*senti!* = känn!; hör du!)", en: ""}   # Edvard's "Ecco, senti!"; -ire verbs come in L030
   - {id: w-dare-da-mangiare, it: "dare da mangiare", pos: phrase, forms: ["dare da mangiare"], sv: "ge mat åt, mata (*dare da mangiare alle pecore* = mata fåren)", en: ""}   # Edvard's line
   - {id: w-certo,        it: "certo",          pos: adverb, forms: ["certo"], sv: "visst!, självklart!", en: ""}   # Edvard
   - {id: w-gentile,      it: "gentile",        pos: adj,    forms: ["gentile", "gentili"], sv: "snäll, vänlig (*siete gentili* = ni är snälla)", en: ""}   # Edvard
@@ -1133,12 +1133,12 @@ words:
   - {id: w-come-si-dice, it: "come si dice…?", pos: phrase, forms: ["come si dice"], sv: "vad heter… (på ett annat språk)?; ordagrant hur säger man", en: "", prompt: "vad heter … (på ett annat språk)?"}   # Edvard, L026 ending (side)
   # L027 (2026-12-22, Claude, from Edvard's brief: the locksmith, Garibaldi and the code)
   - {id: w-potere,       it: "potere",         pos: verb, forms: ["potere", "posso", "puoi", "può", "possiamo", "potete", "possono"], tables: {presente: ["posso", "puoi", "può", "possiamo", "potete", "possono"]}, sv: "att kunna, att få (*posso?* = kan jag?, får jag?)", en: ""}
-  - {id: w-aprire,       it: "aprire",         pos: verb, forms: ["aprire"], sv: "att öppna", en: ""}   # the forms (apro…) come with the -ire verbs
+  - {id: w-aprire,       it: "aprire",         pos: verb, conj: ire, sv: "att öppna", en: ""}
   - {id: w-entrare,      it: "entrare",        pos: verb, conj: are, sv: "att gå in, att komma in (*posso entrare?* = får jag komma in?)", en: ""}
   - {id: w-ragazzo,      it: "il ragazzo",     pos: noun, gender: m, forms: ["ragazzo", "ragazzi"], sv: "killen, pojken (*ragazzi!* = killar!, hörni!)", en: ""}
   - {id: w-sorpresa,     it: "la sorpresa",    pos: noun, gender: f, forms: ["sorpresa"], sv: "överraskningen (*che sorpresa!* = vilken överraskning!)", en: ""}
   - {id: w-coraggio,     it: "il coraggio",    pos: noun, gender: m, forms: ["coraggio"], sv: "modet (jfr *kurage*)", en: ""}
-  - {id: w-ci-vuole,     it: "ci vuole",       pos: phrase, forms: ["ci vuole"], sv: "det krävs, det behövs (*ci vuole tempo* = det tar tid)", en: ""}
+  - {id: w-ci-vuole,     it: "ci vuole",       pos: phrase, forms: ["ci vuole", "ci vogliono"], sv: "det krävs, det behövs (*ci vuole tempo* = det tar tid; *ci vogliono otto ore* = det tar åtta timmar)", en: ""}
   - {id: w-non-lo-so,    it: "non lo so",      pos: phrase, forms: ["non lo so", "lo so"], sv: "jag vet inte (*lo so* = jag vet)", en: ""}
   - {id: w-vi-conosco,   it: "vi conosco",     pos: phrase, forms: ["vi conosco"], sv: "jag känner er (*vi* = er)", en: ""}
   - {id: w-puo-essere,   it: "può essere",     pos: phrase, forms: ["può essere"], sv: "kanske; det kan vara så", en: ""}
@@ -1213,3 +1213,24 @@ words:
         sv: "Ett litet *i* skiljer skon från halsduken. *Scarpa* (sko) börjar med sk, som i skarp. *Sciarpa* (halsduk) börjar med ett sj-ljud, som sh i engelskans she. Själva *i* hörs inte: det visar bara hur *sc* ska låta. Säg dem efter varandra: *una sciarpa in una scarpa*."
         en: ""
   - {id: w-nemmeno,      it: "nemmeno",        pos: adverb, forms: ["nemmeno"], sv: "inte heller, inte ens (*non è nemmeno tedesco* = det är inte tyska heller)", en: ""}   # side word (Edvard)
+  # L030 (2026-12-25, Claude, from Edvard's brief: Jacob leaves for Rome)
+  - {id: w-dormire,      it: "dormire",        pos: verb, conj: ire, sv: "att sova", en: ""}
+  - {id: w-partire,      it: "partire",        pos: verb, conj: ire, sv: "att åka, att ge sig av (*parto adesso* = jag åker nu)", en: ""}
+  - {id: w-seguire,      it: "seguire",        pos: verb, conj: ire, forms: ["mi segue", "ti segue"], sv: "att följa, att följa efter (*mi segue* = följer efter mig, *ti segue* = följer efter dig)", en: ""}
+  - {id: w-finire,       it: "finire",         pos: verb, conj: isc, sv: "att sluta, att avsluta (*finisci la pasta!* = ät upp pastan!)", en: ""}
+  - {id: w-domani,       it: "domani",         pos: adverb, forms: ["domani"], sv: "i morgon", en: ""}
+  - {id: w-stanco,       it: "stanco",         pos: adj,  forms: ["stanco", "stanca"], sv: "trött", en: ""}
+  - {id: w-letto,        it: "il letto",       pos: noun, gender: m, forms: ["letto"], sv: "sängen", en: ""}
+  - {id: w-li,           it: "lì",             pos: adverb, forms: ["lì"], sv: "där", en: ""}
+  - {id: w-cugino,       it: "il cugino",      pos: noun, gender: m, forms: ["cugino", "cugina"], sv: "kusinen (*mio cugino* = min kusin, *mia cugina* om en kvinna)", en: ""}
+  - {id: w-altrimenti,   it: "altrimenti",     pos: adverb, forms: ["altrimenti"], sv: "annars", en: ""}
+  - {id: w-arrivederci,  it: "arrivederci!",   pos: phrase, forms: ["arrivederci"], sv: "adjö!, på återseende! (artigt; till en vän säger man *ciao*)", en: "", prompt: "adjö! (artigt)"}
+  - {id: w-ora,          it: "l'ora",          pos: noun, gender: f, forms: ["ora", "ore"], sv: "timmen (*otto ore* = åtta timmar)", en: ""}
+  - {id: w-prima,        it: "prima",          pos: adverb, forms: ["prima"], sv: "först (*prima mangiamo, poi dormiamo* = först äter vi, sedan sover vi); förut", en: ""}
+  - {id: w-solo,         it: "solo",           pos: adverb, forms: ["solo"], sv: "bara (*solo una parola* = bara ett ord)", en: ""}
+  - {id: w-parola,       it: "la parola",      pos: noun, gender: f, forms: ["parola"], sv: "ordet", en: ""}
+  - {id: w-numero-di-telefono, it: "il numero di telefono", pos: phrase, forms: ["numero di telefono"], sv: "telefonnumret", en: ""}   # known (Edvard)
+  - {id: w-buonanotte,   it: "buonanotte",     pos: phrase, forms: ["buonanotte"], sv: "god natt", en: ""}   # known (jfr buongiorno; notte, natt)
+  - {id: w-e-stato-un-piacere, it: "è stato un piacere", pos: phrase, forms: ["è stato un piacere"], sv: "det var trevligt att träffas; ordagrant det har varit ett nöje", en: ""}   # side phrase (Edvard)
+  - {id: w-vengo-dagli-stati-uniti, it: "vengo dagli Stati Uniti", pos: phrase, forms: ["vengo dagli stati uniti"], sv: "jag kommer från USA (*dagli* = *da* + *gli*)", en: ""}   # side phrase (Edvard)
+  - {id: w-suo,          it: "suo",            pos: adj,  forms: ["suo", "sua"], sv: "hans, hennes, sin", en: ""}   # side word (Edvard's line)

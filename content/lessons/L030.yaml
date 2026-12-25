@@ -1,0 +1,246 @@
+# L030: Verso Roma. DRAFT by Claude (2026-12-25), lesson loop step 5.
+# Work file: content/drafts/L030.md. Edvard's brief: Jacob leaves Verona and Axel at once, straight after L029, and sleeps
+# in Perugia on the way to Hotel Amor (L036). The grey cat follows him and rides in a basket with the scarf as stuffing.
+# The cousin understands one word of the dialect note: casa (attested in Molise dialect poetry, see the work file).
+# Grammar: verbs in -ire, with and without -isc-. All Italian needs a native check.
+
+id: L030
+schema: 1
+kind: core
+arc: jacob                         # Edvard, 2026-12-25
+status: draft
+checked_by: null
+level: A1
+theme:
+  sv: "Verso Roma"
+  en: ""
+scene:
+  sv: "Verona, utanför låssmedens verkstad, samma förmiddag. Sedan en lång väg söderut."
+  en: ""
+grammar: [g-ire-isc]
+specials: []
+pronunciation: []
+previously: [L029-c2-24, L029-c2-29, L029-c2-30]   # Esilom; the hotel card and its date
+
+new_words:     # 15 items. Edvard's: dormire, partire, seguire, finire, arrivederci, altrimenti, cugino, ora (otto ore), lì. Claude: domani, stanco, letto, prima, solo, parola
+  [w-dormire, w-partire, w-seguire, w-finire, w-domani, w-stanco, w-letto, w-li, w-cugino, w-altrimenti, w-arrivederci, w-ora, w-prima, w-solo, w-parola]
+known_words: [w-numero-di-telefono, w-buonanotte]   # Edvard: numero di telefono; buona + notte (natt)
+side_words: [w-e-stato-un-piacere, w-vengo-dagli-stati-uniti, w-suo]     # Edvard
+names: [Axel, Jacob, Giacomo, Roma, Perugia, Verona, Esilom, Hotel, Amor, Monza]
+ending: [L030-c2-22, L030-c2-23, L030-c2-24, L030-c2-25]   # the cat takes the bed
+
+chapters:
+  - id: L030-c1
+    title: {sv: "Parto adesso!", en: ""}
+    et: 125
+    lines:
+      - {id: L030-c1-01, action: {sv: "Jacob står vid motorcykeln med kortet från Hotel Amor i handen. Årtalet på baksidan är gammalt. Men dagen och månaden är i morgon. Vill han vara där på rätt dag får han bråttom.", en: ""}}
+      - {id: L030-c1-02, who: jacob, it: "Esilom? Non capisco. Ma Roma, sì!", sv: "Esilom? Jag förstår inte. Men Rom, ja!", cl: "Esilom? Inte jag-förstår. Men Rom, ja!"}
+      - {id: L030-c1-03, who: jacob, it: "È domani! Parto adesso!", sv: "Det är i morgon! Jag åker nu!", cl: "Är i-morgon! Jag-åker nu!"}
+      - {id: L030-c1-04, who: zio, it: "Ma Giacomo, capisci? Ci vogliono otto ore!", sv: "Men Giacomo, förstår du? Det tar åtta timmar!", cl: "Men Giacomo, du-förstår? Där behövs åtta timmar!"}
+      - {id: L030-c1-05, who: zio, it: "Altrimenti puoi dormire a Perugia. Mio cugino abita lì.", sv: "Annars kan du sova i Perugia. Min kusin bor där.", cl: "Annars du-kan sova i Perugia. Min kusin bor där."}
+      - {id: L030-c1-06, who: zio, it: "Ecco il suo numero di telefono!", sv: "Här är hans telefonnummer!", cl: "Här-är det hans nummer av telefon!"}
+      - {id: L030-c1-07, who: jacob, it: "D'accordo. Prima Perugia, poi Roma!", sv: "Okej. Först Perugia, sedan Rom!", cl: "Överens. Först Perugia, sedan Rom!"}
+      - {id: L030-c1-08, action: {sv: "Låssmeden kommer ut på trappan och torkar händerna på förklädet. Bakom honom ringer farbrorn redan till kusinen.", en: ""}}
+      - {id: L030-c1-09, who: jacob, it: "Arrivederci! È stato un piacere!", sv: "Adjö! Det var trevligt att träffas!", cl: "På-återseende! Har varit ett nöje!"}
+      - {id: L030-c1-10, action: {sv: "Axel ska åt andra hållet, till Monza. De kramas länge. Julian nickar kort, som en stins.", en: ""}}
+      - {id: L030-c1-11, who: jacob, it: "Ciao, Axel! Ci vediamo!", sv: "Hej då, Axel! Vi ses!", cl: "Hej, Axel! Oss vi-ser!"}
+      - {id: L030-c1-12, who: jacob, it: "Ciao, zio! Grazie!", sv: "Hej då, farbror! Tack!", cl: "Hej, farbror! Tack!"}
+      - {id: L030-c1-13, action: {sv: "Den grå katten sitter redan på sadeln.", en: ""}}
+      - {id: L030-c1-14, who: jacob, it: "Zio, il tuo gatto!", sv: "Farbror, din katt!", cl: "Farbror, den din katt!"}
+      - {id: L030-c1-15, who: zio, it: "Io non ho un gatto!", sv: "Jag har ingen katt!", cl: "Jag inte har en katt!"}
+      - {id: L030-c1-16, action: {sv: "Jacob lyfter ner katten på trottoaren och ser den djupt i ögonen.", en: ""}}
+      - {id: L030-c1-17, who: jacob, it: "Io parto, e tu dormi qui. Capisci?", sv: "Jag åker, och du sover här. Förstår du?", cl: "Jag åker, och du sover här. Du-förstår?"}
+      - {id: L030-c1-18, who: axel, it: "Lui capisce tutto!", sv: "Han förstår allt!", cl: "Han förstår allt!"}
+      - {id: L030-c1-19, action: {sv: "Jacob startar motorn och kör. Vid första hörnet hör han Axel ropa.", en: ""}}
+      - {id: L030-c1-20, who: axel, it: "Il gatto ti segue!", sv: "Katten följer efter dig!", cl: "Katten dig följer!"}
+      - {id: L030-c1-21, action: {sv: "Jacob stannar och suckar. På pakethållaren sitter en korg. Han stoppar ner halsduken i den, och katten hoppar i som om den hade bokat plats.", en: ""}}
+    shows_notes: []
+
+  - id: L030-c2
+    title: {sv: "A Perugia", en: ""}
+    et: 145
+    lines:
+      - {id: L030-c2-01, action: {sv: "Små vägar, många pauser. Det är mörkt när Jacob ringer på dörren i Perugia. Korgen har han på armen.", en: ""}}
+      - {id: L030-c2-02, who: cugino, it: "Ah, sei Giacomo! Vieni con me! Sei stanco?", sv: "Jaha, du är Giacomo! Kom med mig! Är du trött?", cl: "Ah, du-är Giacomo! Kom med mig! Du-är trött?"}
+      - {id: L030-c2-03, who: jacob, it: "Sì, molto stanco.", sv: "Ja, mycket trött.", cl: "Ja, mycket trött."}
+      - {id: L030-c2-04, who: cugino, it: "Sei di Verona?", sv: "Är du från Verona?", cl: "Du-är från Verona?"}
+      - {id: L030-c2-05, who: jacob, it: "No, vengo dagli Stati Uniti!", sv: "Nej, jag kommer från USA!", cl: "Nej, jag-kommer från-de Staterna Förenade!"}
+      - {id: L030-c2-06, who: cugino, it: "Perfetto! Le partite del Verona finiscono sempre uno a uno!", sv: "Perfekt! Veronas matcher slutar alltid ett–ett!", cl: "Perfekt! Matcherna av Verona slutar alltid ett till ett!"}
+      - {id: L030-c2-07, action: {sv: "Korgen rör sig. Ett grått huvud sticker upp.", en: ""}}
+      - {id: L030-c2-08, who: cugino, it: "E il gatto?", sv: "Och katten?", cl: "Och katten?"}
+      - {id: L030-c2-09, who: jacob, it: "Mi segue sempre!", sv: "Den följer alltid efter mig!", cl: "Mig den-följer alltid!"}
+      - {id: L030-c2-10, who: cugino, it: "Allora dormite qui! Ma prima mangiamo!", sv: "Då sover ni här! Men först äter vi!", cl: "Då ni-sover här! Men först vi-äter!"}
+      - {id: L030-c2-11, action: {sv: "Han ställer fram en tallrik pasta, hög som ett kyrktorn. När Jacob lägger ifrån sig gaffeln tittar kusinen förskräckt på honom.", en: ""}}
+      - {id: L030-c2-12, who: cugino, it: "Finisci la pasta! Altrimenti non dormi!", sv: "Ät upp pastan! Annars sover du inte!", cl: "Avsluta pastan! Annars inte du-sover!"}
+      - {id: L030-c2-13, who: jacob, it: "Quante ore ci vogliono per Roma?", sv: "Hur många timmar tar det till Rom?", cl: "Hur-många timmar där behövs för Rom?"}
+      - {id: L030-c2-14, who: cugino, it: "Due, forse tre.", sv: "Två, kanske tre.", cl: "Två, kanske tre."}
+      - {id: L030-c2-15, who: jacob, it: "Allora domani partiamo alle otto!", sv: "Då åker vi klockan åtta i morgon!", cl: "Då i-morgon vi-åker klockan åtta!"}
+      - {id: L030-c2-16, action: {sv: "Jacob lägger fram lappen från plånboken. Kusinen sätter på sig glasögonen, och sedan ett par till ovanpå. Längst ner, under en bläckplump, hittar han något.", en: ""}}
+      - {id: L030-c2-17, who: cugino, it: "Capisco solo una parola…", sv: "Jag förstår bara ett ord…", cl: "Jag-förstår bara ett ord…"}
+      - {id: L030-c2-18, who: jacob, it: "Solo una parola?!", sv: "Bara ett ord?!", cl: "Bara ett ord?!"}
+      - {id: L030-c2-19, who: cugino, it: "Casa.", sv: "Hem.", cl: "Hem."}
+      - {id: L030-c2-20, action: {sv: "Jacob viker ihop lappen igen, mycket försiktigt.", en: ""}}
+      - {id: L030-c2-21, who: cugino, it: "Ecco il letto!", sv: "Här är sängen!", cl: "Här-är sängen!"}
+      - {id: L030-c2-22, action: {sv: "Sängen är smal. Mitt i den ligger något grått och brett.", en: ""}}
+      - {id: L030-c2-23, who: jacob, it: "Il gatto dorme lì!", sv: "Katten sover där!", cl: "Katten sover där!"}
+      - {id: L030-c2-24, who: cugino, it: "Buonanotte, Giacomo. Buonanotte, gatto!", sv: "God natt, Giacomo. God natt, katten!", cl: "God-natt, Giacomo. God-natt, katt!"}
+      - {id: L030-c2-25, action: {sv: "Jacob lägger sig på golvet med halsduken under huvudet. Den luktar katt.", en: ""}}
+    shows_notes: []
+
+exercises:
+  - id: L030-e01
+    after: L030-c1
+    type: translate
+    line: L030-c1-03
+    et: 20
+    sv: "Jag åker nu!"
+    it: "Parto adesso!"
+    accept: ["Io parto adesso!", "Adesso parto!", "Parto ora!", "Ora parto!", "Io parto ora!"]
+
+  - id: L030-e02
+    after: L030-c1
+    type: gap
+    line: L030-c1-05
+    et: 15
+    it: "Altrimenti puoi ___ a Perugia."
+    context: {sv: "Farbrorn föreslår att Jacob sover på vägen.", en: ""}
+    options:
+      - {it: "dormire", correct: true}
+      - {it: "dormi", approved: false, feedback: {sv: "Efter *puoi* står verbet som i ordlistan: *puoi dormire*.", en: ""}}
+      - {it: "partire", approved: false, feedback: {sv: "*Partire* = att åka. Sova = *dormire*.", en: ""}}
+
+  - id: L030-e03
+    after: L030-c1
+    type: gap
+    line: L030-c1-05
+    et: 15
+    it: "Mio ___ abita lì."
+    context: {sv: "Farbrorn berättar vem som bor i Perugia.", en: ""}
+    options:
+      - {it: "cugino", correct: true}
+      - {it: "fratello", approved: false, feedback: {sv: "*Fratello* = bror. Kusin = *cugino*.", en: ""}}
+      - {it: "nonno", approved: false, feedback: {sv: "*Nonno* = farfar eller morfar. Kusin = *cugino*.", en: ""}}
+
+  - id: L030-e04
+    after: L030-c1
+    type: gap
+    line: L030-c1-17
+    et: 15
+    it: "Io parto, e tu ___ qui."
+    context: {sv: "Jacob talar till katten.", en: ""}
+    options:
+      - {it: "dormi", correct: true}
+      - {it: "dorme", approved: false, feedback: {sv: "*Dorme* = han eller hon sover. Till en du: *dormi*.", en: ""}}
+      - {it: "dormo", approved: false, feedback: {sv: "*Dormo* = jag sover. Till en du: *dormi*.", en: ""}}
+
+  - id: L030-e05
+    after: L030-c1
+    type: gap
+    line: L030-c1-18
+    et: 15
+    it: "Lui ___ tutto!"
+    context: {sv: "Axel tror att katten förstår.", en: ""}
+    options:
+      - {it: "capisce", correct: true}
+      - {it: "cape", approved: false, feedback: {sv: "*Capire* skjuter in *-isc-*: *capisce*.", en: ""}}
+      - {it: "capisci", approved: false, feedback: {sv: "*Capisci* = du förstår. Han förstår: *capisce*.", en: ""}}
+
+  - id: L030-e06
+    after: L030-c1
+    type: translate
+    line: L030-c1-20
+    et: 20
+    sv: "Katten följer efter dig!"
+    it: "Il gatto ti segue!"
+    accept: ["Il gatto ti sta seguendo!"]
+
+  - id: L030-e07
+    after: L030-c1
+    type: translate
+    line: L030-c1-09
+    et: 20
+    sv: "Adjö! (till låssmeden)"
+    it: "Arrivederci!"
+    accept: ["Arrivederla!"]
+
+  - id: L030-e08
+    after: L030-c2
+    type: translate
+    line: L030-c2-06
+    et: 25
+    sv: "Veronas matcher slutar alltid ett–ett!"
+    it: "Le partite del Verona finiscono sempre uno a uno!"
+    accept: ["Le partite del Verona finiscono sempre 1 a 1!"]
+
+  - id: L030-e09
+    after: L030-c2
+    type: gap
+    line: L030-c2-10
+    et: 15
+    it: "Allora ___ qui!"
+    context: {sv: "Kusinen talar till både Jacob och katten.", en: ""}
+    options:
+      - {it: "dormite", correct: true}
+      - {it: "dormi", approved: false, feedback: {sv: "*Dormi* är till en. Kusinen bjuder in två: *dormite*.", en: ""}}
+      - {it: "dormono", approved: false, feedback: {sv: "*Dormono* = de sover. Till ni: *dormite*.", en: ""}}
+
+  - id: L030-e10
+    after: L030-c2
+    type: gap
+    line: L030-c2-15
+    et: 15
+    it: "Allora ___ partiamo alle otto!"
+    context: {sv: "Jacob och katten åker inte i kväll, utan dagen efter.", en: ""}
+    options:
+      - {it: "domani", correct: true}
+      - {it: "oggi", approved: false, feedback: {sv: "*Oggi* = i dag. I morgon = *domani*.", en: ""}}
+      - {it: "adesso", approved: false, feedback: {sv: "*Adesso* = nu. I morgon = *domani*.", en: ""}}
+
+  - id: L030-e11
+    after: L030-c2
+    type: translate
+    line: L030-c2-17
+    et: 20
+    sv: "Jag förstår bara ett ord."
+    it: "Capisco solo una parola."
+    accept: ["Io capisco solo una parola.", "Capisco una sola parola.", "Io capisco una sola parola."]
+
+  - id: L030-e12
+    after: L030-c2
+    type: gap
+    line: L030-c2-13
+    et: 15
+    it: "Quante ore ci ___ per Roma?"
+    context: {sv: "Jacob undrar hur lång tid det tar.", en: ""}
+    options:
+      - {it: "vogliono", correct: true}
+      - {it: "vuole", approved: false, feedback: {sv: "*Ci vuole* är för en sak. Timmarna är flera: *ci vogliono*.", en: ""}}
+      - {it: "volete", approved: false, feedback: {sv: "*Volete* = ni vill. I frasen är det *ci vogliono*.", en: ""}}
+
+  - id: L030-e13
+    after: L030-c2
+    type: gap
+    line: L030-c2-21
+    et: 15
+    it: "Ecco il ___!"
+    context: {sv: "Kusinen visar var Jacob ska sova.", en: ""}
+    options:
+      - {it: "letto", correct: true}
+      - {it: "tavolo", approved: false, feedback: {sv: "*Tavolo* = bord. Säng = *letto*.", en: ""}}
+      - {it: "bagno", approved: false, feedback: {sv: "*Bagno* = badrum. Säng = *letto*.", en: ""}}
+
+  - id: L030-e14
+    after: L030-c2
+    type: dictation
+    line: L030-c2-03
+    et: 15
+
+  - id: L030-e15
+    after: L030-c2
+    type: speak
+    line: L030-c1-18
+    et: 15
+    it: "Lui capisce tutto!"
+
+dessert: d-baci

@@ -219,3 +219,12 @@ facts:
     licenseStatus: own-text
     sv: "Varför kan ingen i verkstaden läsa lappen? När Italien enades 1861 kunde bara en liten del av invånarna italienska: 2,5 procent enligt en känd uppskattning, omkring 10 enligt en annan. Resten talade sin egen trakts språk. Italienskan bygger på dialekten i Florens. De andra dialekterna är inte slarvig italienska, utan har vuxit fram ur latinet var för sig, som syskon. Därför kan någon från Verona gå helt vilse i en lapp från södern."
     en: ""
+
+  - id: d-baci
+    lesson: L030
+    status: draft
+    title: {sv: "En smäll från Perugia", en: ""}
+    source: "Read 2026-12-25: it.wikipedia 'Bacio Perugina' and Fine Dining Lovers (2022-04-20): 1922, Luisa Spagnoli (it.wikipedia: 'si dice'), hazelnut bits that were otherwise thrown away, first name Cazzotto because it looked like a fist, renamed Bacio by Giovanni Buitoni, love notes by Federico Seneca, Perugina's artistic director (it.wikipedia: first notes in the 1930s), still inside today. Not used: the story about secret love letters (called a legend)."
+    licenseStatus: own-text
+    sv: "Jacob är inte den enda i Perugia med en lapp på fickan. År 1922, sägs det, ville Luisa Spagnoli inte slänga nötkrosset som blev över i stadens chokladfabrik. Hon rörde ihop det med choklad och satte en hel hasselnöt på toppen. Biten såg ut som en knuten näve och fick heta *Cazzotto*, knytnävsslag. Ingen vidare present, tyckte kollegan Giovanni Buitoni, och döpte om den till *Bacio*, kyss. Sedan kom fabrikens konstnärlige ledare, Federico Seneca, på att lägga in en lapp med ord om kärlek. Den ligger där än."
+    en: ""

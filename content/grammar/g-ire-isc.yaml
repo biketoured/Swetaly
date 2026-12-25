@@ -1,0 +1,53 @@
+# DRAFT 2026-12-25, written by Claude for L030 (Jacob leaves for Rome). Builds on g-ere (L023) and the -ire words met before:
+# capire (L003), sentire and preferire (L018), aprire (L027). Needs native review.
+id: g-ire-isc
+level: A1
+covers:
+  verbs: [w-dormire, w-partire, w-seguire, w-sentire, w-aprire, w-capire, w-finire, w-preferire]
+  tense: presente
+  persons: [io, tu, lei, noi, voi, loro]
+  skip: []
+title:
+  sv: "Verb på *-ire*: *dormo* och *capisco*"
+  en: ""
+
+blocks:
+  - id: g-ire-isc-rule
+    type: rule
+    sv: "Verb på *-ire* finns i två sorter. Den ena går som *dormire*: *dormo*, *dormi*, *dorme*. Den andra skjuter in *-isc-*: *capisco*, *capisci*, *capisce*. Men inte för vi och ni: *capiamo*, *capite*."
+    en: ""
+
+  - id: g-dormire-table
+    type: table
+    verb: dormire
+    persons: ["io", "tu", "lui / lei / Lei", "noi", "voi", "loro"]
+    forms: ["dormo", "dormi", "dorme", "dormiamo", "dormite", "dormono"]
+    sv_persons: ["jag", "du", "han / hon; ni (artigt)", "vi", "ni", "de"]
+
+  - id: g-capire-table
+    type: table
+    verb: capire
+    persons: ["io", "tu", "lui / lei / Lei", "noi", "voi", "loro"]
+    forms: ["capisco", "capisci", "capisce", "capiamo", "capite", "capiscono"]
+    sv_persons: ["jag", "du", "han / hon; ni (artigt)", "vi", "ni", "de"]
+
+  - id: n-capisco-capisci
+    type: trap
+    misleads: [sv]
+    title: {sv: "Samma *sc*, två ljud", en: ""}
+    sv: "*Capisco* och *capiscono* har sk-ljud. *Capisci* och *capisce* låter som sh i engelskans she. Precis som *scarpa* och *sciarpa*."
+    en: ""
+
+  - id: n-ire-which
+    type: trap
+    misleads: [sv]
+    title: {sv: "Vilken sort är det?", en: ""}
+    sv: "Det syns inte i ordlistan, så lär dig jag-formen på köpet: *parto*, *seguo*, *sento*, *apro*, men *finisco*, *preferisco*. Några få går på eget sätt, som *venire*: *vengo*, *vieni*."
+    en: ""
+
+  - id: n-ci-vogliono
+    type: contrast
+    misleads: [sv]
+    title: {sv: "En timme eller flera", en: ""}
+    sv: "*Ci vuole un'ora* = det tar en timme. *Ci vogliono due ore* = det tar två timmar. Samma byte som *c'è* och *ci sono*."
+    en: ""
