@@ -462,11 +462,11 @@ lessons:
     functions: say what there is and isn't
   - id: L030
     kind: core
-    arc: hotel-roma
+    arc: jacob   # Edvard, 2026-12-25
     core: 21
     new_max: 15
     grammar: [g-ire-isc]
-    theme: Going out in Rome
+    theme: Jacob leaves for Rome with the cat
     functions: sleep, leave, understand, prefer
   - id: E031
     kind: filler
