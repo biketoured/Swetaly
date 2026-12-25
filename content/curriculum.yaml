@@ -509,11 +509,11 @@ lessons:
     functions: likes and free time
   - id: L036
     kind: core
-    arc: sicily
+    arc: jacob   # Edvard, 2026-12-25: Jacob arrives at Hotel Amor
     core: 25
     new_max: 15
     grammar: [g-time-days]
-    theme: A day in Sicily
+    theme: Jacob and the cat check in at Hotel Amor
     functions: time, days, opening hours, appointments
   - id: E037
     kind: filler
