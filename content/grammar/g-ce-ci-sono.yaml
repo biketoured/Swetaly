@@ -1,0 +1,37 @@
+# DRAFT 2026-12-25, written by Claude for L029 (farfar's suitcase). c'è was a side word in L005 and L011, ci sono a phrase in L024.
+# Needs native review.
+id: g-ce-ci-sono
+level: A1
+title:
+  sv: "*C'è* och *ci sono*: det finns"
+  en: ""
+
+blocks:
+  - id: g-ce-ci-sono-rule
+    type: rule
+    sv: "Svenskans det finns är likadant för en och för flera. Italienskan byter: *c'è* för en sak, *ci sono* för flera. *C'è un cappello* = det finns en hatt. *Ci sono due scarpe* = det finns två skor. *Ci* betyder ungefär där, så *c'è* är där är."
+    en: ""
+
+  - id: g-ce-ci-sono-table
+    type: table
+    headers: ["", "en", "flera"]
+    persons: ["det finns", "det finns inte", "finns det…?"]
+    forms: ["c'è", "non c'è", "c'è…?"]
+    sv_persons: ["ci sono", "non ci sono", "ci sono…?"]
+
+  - id: n-ce-e
+    type: trap
+    misleads: [sv]
+    title: {sv: "*C'è* eller *è*?", en: ""}
+    sv: "Båda kan bli det är på svenska. Berättar du att något finns där säger du *c'è*: *c'è un gatto* = det är en katt här. Talar du om vad eller vem det är säger du *è*: *è tuo nonno* = det är din farfar. Prova med finns: finns det en katt här? *C'è un gatto*. Finns namnet där? *Non c'è il nome*."
+    en: ""
+    more:
+      sv: "Svenskan säger gärna att saker ligger, står eller sitter: det ligger en lapp i plånboken. Italienskan nöjer sig oftast med *c'è un biglietto*."
+      examples: []
+
+  - id: n-niente-non
+    type: contrast
+    misleads: [sv]
+    title: {sv: "Dubbelt nej", en: ""}
+    sv: "*Non c'è niente* = det finns ingenting, ordagrant det finns inte ingenting. På svenska blir två nej ett ja. På italienska är de fortfarande ett nej, och *non* måste vara med när *niente* kommer efter verbet."
+    en: ""

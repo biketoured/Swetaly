@@ -39,6 +39,7 @@ w-bello	bello	133	981.1
 w-bene	bene	37	4060.9
 w-benvenuto	benvenuto	674	121.4
 w-bicchiere	bicchiere	1268	54.4
+w-biglietto	biglietto	742	106.4
 w-bottiglia	bottiglia	1219	57.5
 w-bravo	bravo	262	410.2
 w-buongiorno	buongiorno	506	173.1
@@ -47,16 +48,20 @@ w-caffellatte	caffellatte	-	0
 w-calcio	calcio	1974	30.3
 w-calzino	calzino	3370	14.0
 w-camera	camera	591	141.6
+w-camicia	camicia	1604	40.6
 w-camminare	camminare	652	127.3
 w-cane	cane	458	194.0
 w-canederli	canederli	-	0
 w-caos	caos	2954	17.3
 w-capire	capire	88	1459.8
+w-cappello	cappello	1433	47.1
 w-cappuccino	cappuccino	5974	5.3
 w-caro	caro	357	271.7
+w-carta	carta	582	145.6
 w-casa	casa	87	1488.5
 w-ce	c'è	-	0
 w-cento	cento	1457	46.3
+w-cercare	cercare	104	1244.0
 w-certo	certo	105	1235.0
 w-che	che	7	25085.5
 w-chi	chi	75	1791.2
@@ -87,9 +92,12 @@ w-davvero	davvero	84	1497.6
 w-decorato	decorato	10632	1.5
 w-dentro	dentro	222	516.0
 w-di	di	3	31580.0
+w-dialetto	dialetto	7490	3.4
 w-dietro	dietro	400	235.7
 w-dipingere	dipingere	1827	33.5
+w-documento	documento	2366	23.7
 w-dolce	dolce	678	120.5
+w-dollaro	dollaro	337	293.4
 w-dove	dove	72	1931.1
 w-due	due	93	1357.7
 w-e	e	4	30567.9
@@ -115,6 +123,8 @@ w-finalmente	finalmente	633	131.7
 w-fontana	fontana	4881	7.6
 w-forchetta	forchetta	5379	6.4
 w-formaggio	formaggio	1803	34.1
+w-forse	forse	117	1120.9
+w-foto	foto	402	234.3
 w-fratello	fratello	260	417.1
 w-fresco	fresco	1695	37.7
 w-frutta	frutta	2887	17.9
@@ -175,7 +185,9 @@ w-mozzarella	mozzarella	11114	1.3
 w-muro	muro	1208	58.2
 w-natura	natura	1258	55.0
 w-nave	nave	598	140.8
+w-nemmeno	nemmeno	305	335.2
 w-nessuno	nessuno	136	963.5
+w-niente	niente	80	1598.5
 w-no	no	28	5929.6
 w-noi	noi	92	1362.1
 w-nome	nome	214	556.1
@@ -212,6 +224,7 @@ w-piccolo	piccolo	209	585.6
 w-piu	più	42	3391.0
 w-pizza	pizza	1686	37.9
 w-poi	poi	125	1054.8
+w-portafoglio	portafoglio	2481	22.3
 w-potere	potere	19	7168.4
 w-preferire	preferire	411	226.6
 w-prego	prego	223	512.3
@@ -220,6 +233,7 @@ w-probabilmente	probabilmente	427	218.8
 w-produrre	produrre	1283	53.4
 w-provare	provare	184	693.8
 w-qualche	qualche	178	731.9
+w-qualcosa	qualcosa	79	1617.2
 w-quando	quando	55	2385.0
 w-quanto	quanto	101	1271.3
 w-quattro	quattro	420	222.3
@@ -228,6 +242,7 @@ w-qui	qui	39	3838.4
 w-quindi	quindi	94	1354.7
 w-ragazzo	ragazzo	123	1060.9
 w-ragu	ragù	-	0
+w-rasoio	rasoio	5269	6.6
 w-re	re	517	169.4
 w-recentemente	recentemente	3727	11.9
 w-repubblica	repubblica	3683	12.2
@@ -238,11 +253,14 @@ w-rovesciato	rovesciare	3619	12.5
 w-sabato	sabato	1534	43.1
 w-salame	salame	7342	3.5
 w-salute	salute	817	95.4
+w-scarpa	scarpa	852	91.0
+w-sciarpa	sciarpa	4993	7.3
 w-sciopero	sciopero	4487	8.7
 w-scontrino	scontrino	9134	2.2
 w-scrigno	scrigno	9584	2.0
 w-seadas	seadas	-	0
 w-sei	sei	241	456.0
+w-sembrare	sembrare	106	1214.9
 w-sempre	sempre	107	1214.0
 w-sentire	sentire	65	2087.5
 w-senza	senza	170	760.0
@@ -273,6 +291,7 @@ w-subito	subito	238	461.2
 w-svedese	svedese	4457	8.8
 w-tagliare	tagliare	569	150.7
 w-tanto	tanto	142	930.6
+w-tasca	tasca	1603	40.6
 w-tavolo	tavolo	917	83.1
 w-taxi	taxi	1377	49.3
 w-te	te	51	2820.7

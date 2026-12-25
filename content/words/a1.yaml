@@ -1178,3 +1178,38 @@ words:
   - {id: w-rovesciato,   it: "rovesciato",     pos: adj,  forms: ["rovesciato"], sv: "omkullvält (*un tavolo rovesciato* = ett omkullvält bord); uttal ro-ve-SCIÀ-to", en: ""}   # side word E025 (Edvard)
   - {id: w-tavolo,       it: "il tavolo",      pos: noun, gender: m, forms: ["tavolo"], sv: "bordet; uttal TÀ-vo-lo", en: ""}   # known word (cognate: English table)
   - {id: w-parmigiano,   it: "il parmigiano",  pos: noun, gender: m, forms: ["parmigiano"], sv: "parmesanosten", en: ""}   # known word (cognate)
+  # L029 (2026-12-25, Claude, from Edvard's brief: farfar's suitcase). w-ce and w-tavolo are above
+  - {id: w-cappello,     it: "il cappello",    pos: noun, gender: m, forms: ["cappello"], sv: "hatten", en: ""}
+  - {id: w-camicia,      it: "la camicia",     pos: noun, gender: f, forms: ["camicia"], sv: "skjortan", en: ""}
+  - {id: w-scarpa,       it: "la scarpa",      pos: noun, gender: f, forms: ["scarpa", "scarpe"], sv: "skon (*due scarpe* = två skor)", en: ""}
+  - {id: w-tasca,        it: "la tasca",       pos: noun, gender: f, forms: ["tasca"], sv: "fickan", en: ""}
+  - {id: w-portafoglio,  it: "il portafoglio", pos: noun, gender: m, forms: ["portafoglio"], sv: "plånboken", en: ""}
+  - {id: w-biglietto,    it: "il biglietto",   pos: noun, gender: m, forms: ["biglietto", "biglietti", "biglietto da visita"], sv: "lappen, kortet; biljetten (*biglietto da visita* = visitkort)", en: ""}
+  - {id: w-carta,        it: "la carta",       pos: noun, gender: f, forms: ["carta", "carte"], sv: "papperet (*le carte* = papperen, dokumenten)", en: ""}
+  - {id: w-niente,       it: "niente",         pos: pronoun, forms: ["niente", "nient'"], sv: "ingenting, inget (*non c'è nient'altro* = det finns inget annat)", en: ""}
+  - {id: w-qualcosa,     it: "qualcosa",       pos: pronoun, forms: ["qualcosa", "qualcos'"], sv: "något (*qualcos'altro* = något annat)", en: ""}
+  - {id: w-forse,        it: "forse",          pos: adverb, forms: ["forse"], sv: "kanske", en: ""}
+  - {id: w-cercare,      it: "cercare",        pos: verb, conj: are, sv: "att leta efter, att söka (*cerco una carta* = jag letar efter ett papper)", en: ""}
+  - {id: w-sembrare,     it: "sembrare",       pos: verb, conj: are, sv: "att verka, att se ut som (*non sembra italiano* = det verkar inte vara italienska)", en: ""}
+  - {id: w-vuol-dire,    it: "che cosa vuol dire?", pos: phrase, forms: ["che cosa vuol dire", "vuol dire"], sv: "vad betyder det? (*vuol dire* = betyder, ordagrant vill säga)", en: ""}
+  - {id: w-documento,    it: "il documento",   pos: noun, gender: m, forms: ["documento"], sv: "dokumentet", en: ""}   # known word (cognate; Edvard)
+  - {id: w-foto,         it: "la foto",        pos: noun, gender: f, forms: ["foto"], sv: "fotot (hon-ord trots *-o*, för det är kort för *fotografia*; *due foto* = två foton)", en: ""}   # known word (cognate)
+  - {id: w-dollaro,      it: "il dollaro",     pos: noun, gender: m, forms: ["dollaro", "dollari"], sv: "dollarn; uttal DÒL-la-ro", en: ""}   # known word (cognate)
+  - {id: w-dialetto,     it: "il dialetto",    pos: noun, gender: m, forms: ["dialetto"], sv: "dialekten", en: ""}   # known word (cognate)
+  - {id: w-del-sud,      it: "del sud",        pos: phrase, forms: ["del sud"], sv: "från södern, sydlig (*del* = *di* + *il*)", en: ""}   # known word (cognate: syd)
+  - {id: w-rasoio,       it: "il rasoio",      pos: noun, gender: m, forms: ["rasoio"], sv: "rakhyveln", en: ""}   # side word (Edvard)
+  - id: w-sciarpa            # side word (Edvard: the scarf)
+    it: "la sciarpa"
+    pos: noun
+    gender: f
+    forms: ["sciarpa"]
+    sv: "halsduken"
+    en: ""
+    notes:
+      - id: n-scarpa-sciarpa
+        type: contrast
+        misleads: [sv]
+        title: {sv: "*Scarpa* eller *sciarpa*?", en: ""}
+        sv: "Ett litet *i* skiljer skon från halsduken. *Scarpa* (sko) börjar med sk, som i skarp. *Sciarpa* (halsduk) börjar med ett sj-ljud, som sh i engelskans she. Själva *i* hörs inte: det visar bara hur *sc* ska låta. Säg dem efter varandra: *una sciarpa in una scarpa*."
+        en: ""
+  - {id: w-nemmeno,      it: "nemmeno",        pos: adverb, forms: ["nemmeno"], sv: "inte heller, inte ens (*non è nemmeno tedesco* = det är inte tyska heller)", en: ""}   # side word (Edvard)

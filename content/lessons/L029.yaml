@@ -1,0 +1,243 @@
+# L029: La valigia. DRAFT by Claude (2026-12-25), lesson loop step 5.
+# Work file: content/drafts/L029.md. Edvard's brief: straight after L027, farfar's suitcase is opened at the locksmith's.
+# Everyone looks for a paper with farfar's name. The scarf says ESILOM: they see the back of it (a secret until much later;
+# content/world/jacob.yaml), so nothing in this lesson may give it away beyond "De ser lite konstiga ut".
+# Grammar: c'è, ci sono. All Italian needs a native check.
+
+id: L029
+schema: 1
+kind: core
+arc: jacob                         # Edvard, 2026-12-25 (with Axel, the zio and Julian)
+status: draft
+checked_by: null
+level: A1
+theme:
+  sv: "La valigia"
+  en: ""
+scene:
+  sv: "Låssmedens verkstad i Verona, några minuter senare. Skrinet är öppet. Resväskan är det inte."
+  en: ""
+grammar: [g-ce-ci-sono]
+specials: []
+pronunciation: []
+previously: [L023-c1-09, L027-c2-20, L027-c2-21]   # the team photo Jacob never saw; the suitcase: another day
+
+new_words:     # 15 items. Edvard's: tavolo, carta, niente, forse, qualcosa, cercare, tasca, che cosa vuol dire, sembrare, portafoglio, scarpa. Claude: cappello, camicia, biglietto; c'è is the grammar
+  [w-ce, w-tavolo, w-cappello, w-camicia, w-scarpa, w-tasca, w-portafoglio, w-biglietto, w-carta, w-niente, w-qualcosa, w-forse, w-cercare, w-sembrare, w-vuol-dire]
+known_words: [w-documento, w-foto, w-dollaro, w-dialetto, w-del-sud]   # cognates (Edvard: documento)
+side_words: [w-rasoio, w-sciarpa, w-nemmeno]     # Edvard
+names: [Julian, Axel, Jacob, Giacomo, Hotel, Amor, Roma, Esilom, Verona]
+ending: [L029-c2-27, L029-c2-28, L029-c2-29, L029-c2-30]   # the card from Hotel Amor (Edvard, q3)
+
+chapters:
+  - id: L029-c1
+    title: {sv: "C'è un documento?", en: ""}
+    et: 125
+    lines:
+      - {id: L029-c1-01, action: {sv: "Samma morgon, samma verkstad. Julians skrin står öppet på bänken, och klockan sitter redan på hans arm. Alla böjer sig över den gamla kartan en gång till.", en: ""}}
+      - {id: L029-c1-02, who: julian, it: "L'orologio è perfetto!", sv: "Klockan är perfekt!", cl: "Klockan är perfekt!"}
+      - {id: L029-c1-03, action: {sv: "”En annan dag”, sa låssmeden om resväskan. Men farbrorn går ingenstans. Inte katten heller.", en: ""}}
+      - {id: L029-c1-04, who: zio, it: "E la valigia? Oggi, per favore!", sv: "Och resväskan? I dag, tack!", cl: "Och resväskan? I-dag, för vänlighet!"}
+      - {id: L029-c1-05, who: fabbro, it: "Beh… d'accordo. Qui c'è un tavolo.", sv: "Nåja… okej. Här finns det ett bord.", cl: "Nåja… överens. Här där-är ett bord."}
+      - {id: L029-c1-06, who: zio, it: "Attento, la valigia è vecchia!", sv: "Försiktigt, resväskan är gammal!", cl: "Försiktig, resväskan är gammal!"}
+      - {id: L029-c1-07, action: {sv: "Låssmeden provar nyckel efter nyckel. Klick! Han tar upp en sak i taget och lägger den på bordet.", en: ""}}
+      - {id: L029-c1-08, who: fabbro, it: "C'è un cappello. C'è una camicia.", sv: "Här finns en hatt. Här finns en skjorta.", cl: "Där-är en hatt. Där-är en skjorta."}
+      - {id: L029-c1-09, action: {sv: "Katten kliver ner i hatten och lägger sig.", en: ""}}
+      - {id: L029-c1-10, who: fabbro, it: "E c'è un gatto!", sv: "Och här finns en katt!", cl: "Och där-är en katt!"}
+      - {id: L029-c1-11, who: axel, it: "Il cappello è piccolo! La camicia è grande!", sv: "Hatten är liten! Skjortan är stor!", cl: "Hatten är liten! Skjortan är stor!"}
+      - {id: L029-c1-12, who: jacob, it: "C'è un documento?", sv: "Finns det något dokument?", cl: "Där-är ett dokument?"}
+      - {id: L029-c1-13, who: fabbro, it: "No. Ma c'è un rasoio!", sv: "Nej. Men det finns en rakhyvel!", cl: "Nej. Men där-är en rakhyvel!"}
+      - {id: L029-c1-14, action: {sv: "Sedan kommer småsaker från Amerika, äldre än farfar själv: ett munspel, en liten frihetsgudinna. Ingen vet vems de har varit, och ingen frågar. Jacob behöver papper för sitt medborgarskap.", en: ""}}
+      - {id: L029-c1-15, who: fabbro, it: "Che cosa cerchi, Giacomo?", sv: "Vad letar du efter, Giacomo?", cl: "Vad sak du-söker, Giacomo?"}
+      - {id: L029-c1-16, who: jacob, it: "Cerco le carte di mio nonno!", sv: "Jag letar efter min farfars papper!", cl: "Jag-söker papperen av min farfar!"}
+      - {id: L029-c1-17, who: fabbro, it: "Ci sono due scarpe. Non c'è nient'altro.", sv: "Det finns två skor. Det finns inget annat.", cl: "Där är två skor. Inte där-är inget annat."}
+      - {id: L029-c1-18, who: jacob, it: "Niente?!", sv: "Inget?!", cl: "Inget?!"}
+      - {id: L029-c1-19, action: {sv: "Katten hoppar ner i den tomma väskan och krafsar på fodret. Något buktar ut.", en: ""}}
+      - {id: L029-c1-20, who: axel, it: "C'è qualcos'altro, in una tasca!", sv: "Det finns något annat, i en ficka!", cl: "Där-är något annat, i en ficka!"}
+      - {id: L029-c1-21, who: jacob, it: "Una tasca?!", sv: "En ficka?!", cl: "En ficka?!"}
+      - {id: L029-c1-22, who: fabbro, it: "Un portafoglio!", sv: "En plånbok!", cl: "En plånbok!"}
+    shows_notes: []
+
+  - id: L029-c2
+    title: {sv: "Esilom", en: ""}
+    et: 145
+    lines:
+      - {id: L029-c2-01, action: {sv: "Brunt läder, nött i hörnen. Jacob torkar händerna på byxorna innan han öppnar den.", en: ""}}
+      - {id: L029-c2-02, who: jacob, it: "Il portafoglio di mio nonno!", sv: "Min farfars plånbok!", cl: "Plånboken av min farfar!"}
+      - {id: L029-c2-03, who: jacob, it: "Ci sono dollari! E c'è una foto!", sv: "Här finns dollar! Och här finns ett foto!", cl: "Där är dollar! Och där-är ett foto!"}
+      - {id: L029-c2-04, action: {sv: "En ung man i gul och blå tröja, med en boll under foten. Farbrorn lutar sig fram och tappar nästan glasögonen.", en: ""}}
+      - {id: L029-c2-05, who: zio, it: "È lui! È tuo nonno!", sv: "Det är han! Det är din farfar!", cl: "Är han! Är din farfar!"}
+      - {id: L029-c2-06, who: jacob, it: "Mio nonno? In una squadra?!", sv: "Min farfar? I ett lag?!", cl: "Min farfar? I ett lag?!"}
+      - {id: L029-c2-07, who: zio, it: "Il Verona!", sv: "Verona!", cl: "Verona!"}
+      - {id: L029-c2-08, action: {sv: "Han jobbade på fabrik och spelade för Verona. Alla i släkten vet det. Alla utom Jacob. Nu vänder han på fotot. Baksidan är tom.", en: ""}}
+      - {id: L029-c2-09, who: jacob, it: "Ma non c'è il nome!", sv: "Men namnet finns inte där!", cl: "Men inte där-är namnet!"}
+      - {id: L029-c2-10, who: zio, it: "È lui! Ne sono sicuro!", sv: "Det är han! Jag är säker på det!", cl: "Är han! Därom jag-är säker!"}
+      - {id: L029-c2-11, who: jacob, it: "Ci vuole una carta…", sv: "Det krävs ett papper…", cl: "Där behövs ett papper…"}
+      - {id: L029-c2-12, action: {sv: "Axel tittar i plånboken. Bakom sedlarna sitter en hopvikt lapp.", en: ""}}
+      - {id: L029-c2-13, who: axel, it: "C'è un biglietto! Forse qui c'è il nome!", sv: "Det finns en lapp! Kanske finns namnet här!", cl: "Där-är en lapp! Kanske här där-är namnet!"}
+      - {id: L029-c2-14, action: {sv: "Lappen är full av slarvig handstil. Axel läser. Jacob läser. Julian vänder den upp och ner.", en: ""}}
+      - {id: L029-c2-15, who: axel, it: "Sembra molto vecchio!", sv: "Den verkar mycket gammal!", cl: "Verkar mycket gammal!"}
+      - {id: L029-c2-16, who: jacob, it: "Che cosa vuol dire?", sv: "Vad betyder det?", cl: "Vad sak vill säga?"}
+      - {id: L029-c2-17, action: {sv: "Låssmeden och farbrorn svarar i munnen på varandra.", en: ""}}
+      - {id: L029-c2-18, who: fabbro, it: "È un dialetto!", sv: "Det är en dialekt!", cl: "Är en dialekt!"}
+      - {id: L029-c2-19, who: zio, it: "Del sud, forse!", sv: "Söderifrån, kanske!", cl: "Från-södern, kanske!"}
+      - {id: L029-c2-20, action: {sv: "Axel flyttar skorna för att få plats med lappen. Ur den ena sticker det fram en frans.", en: ""}}
+      - {id: L029-c2-21, who: axel, it: "C'è qualcosa in una scarpa!", sv: "Det finns något i en sko!", cl: "Där-är något i en sko!"}
+      - {id: L029-c2-22, who: fabbro, it: "Una sciarpa! In una scarpa!", sv: "En halsduk! I en sko!", cl: "En halsduk! I en sko!"}
+      - {id: L029-c2-23, action: {sv: "Den är vävd, i färger som farbrorn inte känner igen från något lag. Mitt på sitter en sköld med sex bokstäver. De ser lite konstiga ut. Katten lägger sig på halsduken innan någon hinner titta närmare.", en: ""}}
+      - {id: L029-c2-24, who: jacob, it: "Esilom? Che cosa vuol dire?", sv: "Esilom? Vad betyder det?", cl: "Esilom? Vad sak vill säga?"}
+      - {id: L029-c2-25, who: zio, it: "Non lo so. Non sembra italiano.", sv: "Jag vet inte. Det verkar inte vara italienska.", cl: "Inte det jag-vet. Inte verkar italienskt."}
+      - {id: L029-c2-26, who: julian, it: "Non è nemmeno tedesco!", sv: "Det är inte tyska heller!", cl: "Inte är inte-heller tyskt!"}
+      - {id: L029-c2-27, action: {sv: "Jacob lägger tillbaka sedlarna. Då glider ett gulnat kort ut ur plånboken.", en: ""}}
+      - {id: L029-c2-28, who: axel, it: "C'è anche un biglietto da visita!", sv: "Det finns ett visitkort också!", cl: "Där-är också ett kort för besök!"}
+      - {id: L029-c2-29, who: jacob, it: "Hotel Amor, Roma…", sv: "Hotel Amor, Rom…", cl: "Hotel Amor, Rom…"}
+      - {id: L029-c2-30, action: {sv: "Han vänder på kortet. På baksidan har någon skrivit ett datum.", en: ""}}
+    shows_notes: [n-scarpa-sciarpa]
+
+exercises:
+  - id: L029-e01
+    after: L029-c1
+    type: gap
+    line: L029-c1-12
+    et: 15
+    it: "___ un documento?"
+    context: {sv: "Jacob undrar om det finns ett dokument i väskan.", en: ""}
+    options:
+      - {it: "C'è", correct: true}
+      - {it: "Ci sono", approved: false, feedback: {sv: "*Ci sono* är för flera. Ett dokument: *c'è*.", en: ""}}
+      - {it: "È", approved: false, feedback: {sv: "*È un documento?* = är det ett dokument? Finns det heter *c'è*.", en: ""}}
+
+  - id: L029-e02
+    after: L029-c1
+    type: gap
+    line: L029-c1-17
+    et: 15
+    it: "___ due scarpe."
+    context: {sv: "Låssmeden säger att det finns två skor i väskan.", en: ""}
+    options:
+      - {it: "Ci sono", correct: true}
+      - {it: "C'è", approved: false, feedback: {sv: "*C'è* är för en sak. Två skor är flera: *ci sono*. På svenska heter det finns i båda fallen.", en: ""}}
+      - {it: "Sono", approved: false, feedback: {sv: "*Sono due scarpe* = det är två skor, om man redan pekar på dem. Det finns heter *ci sono*.", en: ""}}
+
+  - id: L029-e03
+    after: L029-c1
+    type: translate
+    line: L029-c1-15
+    et: 20
+    sv: "Vad letar du efter, Giacomo?"
+    it: "Che cosa cerchi, Giacomo?"
+    accept: ["Cosa cerchi, Giacomo?", "Che cerchi, Giacomo?"]
+
+  - id: L029-e04
+    after: L029-c1
+    type: gap
+    line: L029-c1-20
+    et: 15
+    it: "C'è qualcos'altro, in una ___!"
+    context: {sv: "Det Axel ser är en ficka i väskans foder.", en: ""}
+    options:
+      - {it: "tasca", correct: true}
+      - {it: "scarpa", approved: false, feedback: {sv: "*Scarpa* = sko. En ficka heter *tasca*.", en: ""}}
+      - {it: "camicia", approved: false, feedback: {sv: "*Camicia* = skjorta. Ficka heter *tasca*.", en: ""}}
+
+  - id: L029-e05
+    after: L029-c1
+    type: gap
+    line: L029-c1-17
+    et: 15
+    it: "Ci sono due scarpe. Non c'è ___."
+    context: {sv: "Låssmeden tror att väskan är tom nu.", en: ""}
+    options:
+      - {it: "nient'altro", correct: true}
+      - {it: "qualcos'altro", approved: false, feedback: {sv: "*Qualcos'altro* = något annat. Inget annat: *nient'altro*.", en: ""}}
+      - {it: "nessuno", approved: false, feedback: {sv: "*Nessuno* = ingen, om människor. Om saker: *niente*.", en: ""}}
+
+  - id: L029-e06
+    after: L029-c1
+    type: translate
+    line: L029-c1-05
+    et: 15
+    sv: "Här finns det ett bord."
+    it: "Qui c'è un tavolo."
+    accept: ["C'è un tavolo qui."]
+
+  - id: L029-e07
+    after: L029-c2
+    type: gap
+    line: L029-c2-09
+    et: 15
+    it: "Ma non ___ il nome!"
+    context: {sv: "Jacob letar efter namnet på baksidan av fotot.", en: ""}
+    options:
+      - {it: "c'è", correct: true}
+      - {it: "è", approved: false, feedback: {sv: "*Non è il nome* = det är inte namnet. Finns inte: *non c'è*.", en: ""}}
+      - {it: "ci sono", approved: false, feedback: {sv: "Namnet är en sak: *c'è*. *Ci sono* är för flera.", en: ""}}
+
+  - id: L029-e08
+    after: L029-c2
+    type: gap
+    line: L029-c2-13
+    et: 15
+    it: "C'è un biglietto! ___ qui c'è il nome!"
+    context: {sv: "Axel hoppas, men vet inte säkert.", en: ""}
+    options:
+      - {it: "Forse", correct: true}
+      - {it: "Certo", approved: false, feedback: {sv: "*Certo* = visst, säkert. Axel vet inte: *forse* = kanske.", en: ""}}
+      - {it: "Niente", approved: false, feedback: {sv: "*Niente* = ingenting. Kanske = *forse*.", en: ""}}
+
+  - id: L029-e09
+    after: L029-c2
+    type: translate
+    line: L029-c2-16
+    et: 20
+    sv: "Vad betyder det?"
+    it: "Che cosa vuol dire?"
+    accept: ["Cosa vuol dire?", "Che vuol dire?", "Che cosa vuole dire?"]
+
+  - id: L029-e10
+    after: L029-c2
+    type: gap
+    line: L029-c2-21
+    et: 15
+    it: "C'è ___ in una scarpa!"
+    context: {sv: "Axel ser att det ligger något där, men inte vad.", en: ""}
+    options:
+      - {it: "qualcosa", correct: true}
+      - {it: "niente", approved: false, feedback: {sv: "*Niente* = ingenting. Något = *qualcosa*.", en: ""}}
+      - {it: "nessuno", approved: false, feedback: {sv: "*Nessuno* = ingen. Något = *qualcosa*.", en: ""}}
+
+  - id: L029-e11
+    after: L029-c2
+    type: translate
+    line: L029-c2-25
+    et: 20
+    sv: "Jag vet inte. Det verkar inte vara italienska."
+    it: "Non lo so. Non sembra italiano."
+    accept: ["Non so. Non sembra italiano."]
+
+  - id: L029-e12
+    after: L029-c2
+    type: speak
+    line: L029-c2-22
+    et: 15
+    it: "Una sciarpa! In una scarpa!"
+
+  - id: L029-e13
+    after: L029-c2
+    type: gap
+    line: L029-c2-03
+    et: 15
+    it: "___ dollari! E c'è una foto!"
+    context: {sv: "Jacob hittar flera sedlar i plånboken.", en: ""}
+    options:
+      - {it: "Ci sono", correct: true}
+      - {it: "C'è", approved: false, feedback: {sv: "*C'è* är för en sak, som fotot. Sedlarna är flera: *ci sono*.", en: ""}}
+      - {it: "Siamo", approved: false, feedback: {sv: "*Siamo* = vi är. Det finns, om flera: *ci sono*.", en: ""}}
+
+  - id: L029-e14
+    after: L029-c2
+    type: dictation
+    line: L029-c2-02
+    et: 20
+
+dessert: d-dialetti

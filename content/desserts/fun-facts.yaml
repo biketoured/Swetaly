@@ -210,3 +210,12 @@ facts:
     licenseStatus: own-text
     sv: "Varför sitter Dante på en vind i Verona? Poeten var från Florens, men staden dömde honom till landsflykt. Verona blev hans första tillflykt, skriver han i Den gudomliga komedin. Senare bodde han flera år hos stadens härskare Cangrande, och enligt traditionen tillägnade han honom Paradiset, komedins sista del.\n\nOch gondolen? En riktig är omkring elva meter lång och sned: vänstra sidan är 24 centimeter bredare, så att den går rakt fast man bara ror på ena sidan."
     en: ""
+
+  - id: d-dialetti
+    lesson: L029
+    status: draft
+    title: {sv: "Ett land, många språk", en: ""}
+    source: "Read via search summaries by Claude, 2026-12-25. Share who could speak Italian in 1861: 2.5% (Tullio De Mauro), about 10% (Arrigo Castellani, broader criteria): 'Italiano e dialetto dal 1861 a oggi' (https://is.muni.cz/el/phil/jaro2011/IJIB556/Italiano_e_dialetto_dal_1861_a_oggi.pdf), D'Onghia, 'Da quanto tempo gli italiani parlano italiano' (Sapienza). The dialects evolved from Vulgar Latin independently of standard Italian, which is based on Florentine: Wikipedia 'Languages of Italy', 'Italian language'."
+    licenseStatus: own-text
+    sv: "Varför kan ingen i verkstaden läsa lappen? När Italien enades 1861 kunde bara en liten del av invånarna italienska: 2,5 procent enligt en känd uppskattning, omkring 10 enligt en annan. Resten talade sin egen trakts språk. Italienskan bygger på dialekten i Florens. De andra dialekterna är inte slarvig italienska, utan har vuxit fram ur latinet var för sig, som syskon. Därför kan någon från Verona gå helt vilse i en lapp från södern."
+    en: ""
