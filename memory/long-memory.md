@@ -87,6 +87,7 @@ Current facts and rules only, grouped by topic. When a fact changes, rewrite the
 - Never put local paths with the Windows username in repo files.
 
 ## Legal and data (panel advice)
+- A disclaimer or an "I understand" box does not free Edvard from GDPR: the rights can't be signed away. The way out is to store no personal data (as now) or as little as possible.
 - Sync, if built, is backup only; Edvard then becomes data controller (privacy notice, DPA with the host, export/delete, breach report within 72 h, EU hosting). Content statistics only opt-in and aggregated (≥ ~10 learners per figure). Never send learner notes (NoteEvent.text) off the phone.
 - Friends' backups are personal data: consent text (verbatim) "Jag skickar min backup frivilligt. Den innehåller mina svar och tider. Edvard använder den bara för att förbättra kursen, delar den inte och raderar den senast [datum]. Jag kan ångra mig när som helst." Keep in `.scratch/`, delete by the date.
 - **Typing data (Edvard, 2026-12-12):** what he dropped is only text the learner types and erases before submitting (e.g. *sono italianico* erased, then *sei italiano* sent). The app never records that: the log holds only submitted answers (`given` on answer/exercise events, undone ones included). Using submitted answers stays allowed: results analyser, error patterns, friends' backups with consent. Long term (Edvard: yes): a smart on-phone script that turns the local log into smarter learning.
