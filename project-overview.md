@@ -20,7 +20,7 @@ A phone app for learning Italian from Swedish, built for learning, not for distr
 - What's in and out of v1: `docs/v1-scope.md`.
 
 ## 3. A lesson
-- Story chapters with Swedish narration (to L030) and Italian dialogue; tap any word for its meaning, audio, grammar and verb tree.
+- Story chapters with Swedish narration (a few short Italian lines from L032) and Italian dialogue; tap any word for its meaning, audio, grammar and verb tree.
 - Exercises after each chapter: multiple choice, gap fill, typed translation, dictation, verb grid, light speaking (listen and repeat).
 - Word cards for the lesson's new words, 3–5 due old words, and a few grammar questions.
 - A dessert at the end. Passed at 60% right at the first try; then the next lesson opens.
