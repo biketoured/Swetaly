@@ -7,6 +7,7 @@
   "vagen": {"name": "Romerska vägen", "at": [45.425, 11.225], "approx": true},
   "verkstaden": {"name": "Verkstaden", "at": [45.340, 11.110], "approx": true},
   "verona": {"name": "Verona", "at": [45.438, 10.992]},
+  "perugia": {"name": "Perugia", "at": [43.112, 12.389]},
   "monza": {"name": "Monza", "at": [45.620, 9.290]},
   "bergsbyn": {"name": "Byn ovanför Modena", "at": [44.250, 10.750], "approx": true},
   "autogrill": {"name": "Autogrill", "at": [44.720, 10.900], "approx": true},
@@ -18,8 +19,8 @@
   "trento": {"name": "Trento", "at": [46.067, 11.121]}
  },
  "stories": [
-  {"id": "axel", "name": "Axel", "letter": "A", "visits": [["L001", "vicenza"], ["L002", "stationen"], ["L003", "stationen"], ["L005", "vingarden"], ["L006", "vingarden"], ["L009.1", "vagen"], ["L011", "verkstaden"], ["L023.1", "verona"], ["E025", "verona"], ["L027", "verona"], ["L029", "verona"]], "goal": ["monza", "L003"]},
-  {"id": "jacob", "name": "Jacob", "letter": "J", "visits": [["L008", "bergsbyn"], ["L009.2", "autogrill"], ["L011", "verkstaden"], ["L023.1", "verona"], ["E025", "verona"], ["L027", "verona"], ["L029", "verona"]]},
+  {"id": "axel", "name": "Axel", "letter": "A", "visits": [["L001", "vicenza"], ["L002", "stationen"], ["L003", "stationen"], ["L005", "vingarden"], ["L006", "vingarden"], ["L009.1", "vagen"], ["L011", "verkstaden"], ["L023.1", "verona"], ["E025", "verona"], ["L027", "verona"], ["L029", "verona"], ["L030.1", "verona"]], "goal": ["monza", "L003"]},
+  {"id": "jacob", "name": "Jacob", "letter": "J", "visits": [["L008", "bergsbyn"], ["L009.2", "autogrill"], ["L011", "verkstaden"], ["L023.1", "verona"], ["E025", "verona"], ["L027", "verona"], ["L029", "verona"], ["L030.1", "verona"], ["L030.2", "perugia"]]},
   {"id": "students", "name": "Studenterna", "letter": "S", "visits": [["L012", "linkoping"], ["L014", "linkoping"], ["L015", "linkoping"], ["L017", "visby"], ["L018", "visby"], ["L026", "linkoping"]], "goal": ["trento", "L012"]},
   {"id": "hotel", "name": "Hotel Amor", "letter": "H", "visits": [["L020", "roma"], ["L024", "roma"]]},
   {"id": "side", "name": "Sidohistorier", "letter": "★", "loose": true, "visits": [["E004", "padova"], ["L021", "marknadsbyn"], ["L023.2", "verona"], ["L027", "verona"], ["L029", "verona"]]}
