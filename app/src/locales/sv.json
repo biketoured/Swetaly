@@ -42,6 +42,7 @@
     "chapterNo": "Capitolo {{n}}",
     "tapHint": "Tryck på ett ord för att se vad det betyder. \"sv\" visar repliken på svenska.",
     "showSv": "Visa svenska",
+    "narrator": "berättaren",
     "gmHint": "Dagens grammatik är markerad med färg och understrykning.",
     "previously": "Tidigare…",
     "previouslyHint": "Några repliker från tidigare lektioner.",

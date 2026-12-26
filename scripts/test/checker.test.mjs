@@ -251,3 +251,15 @@ test('line-changed: an exercise that names its story line warns when the line no
   L.chapters[0].lines[0].it = 'Buongiorno! Mi chiamo Roger.';
   assert.equal(warned(), true, 'the line lost "Ciao!"');
 });
+
+test('narration: up to L030 an Italian line without a speaker warns; after that it is listed by name (2026-12-26)', () => {
+  const c = basic();
+  const L = c.lessons[0];
+  const found = () => analyse(c).findings.filter(f => f.rule === 'narration');
+  assert.deepEqual(found(), [], 'every line has a speaker');
+  delete L.chapters[0].lines[0].who;
+  assert.equal(found()[0].level, 'warn');
+  L.id = 'L032';
+  assert.deepEqual(found().map(f => f.level), ['report']);
+  assert.match(found()[0].msg ?? found()[0].message ?? '', /^1 Italian lines without a speaker.*L001-c1-01/);
+});

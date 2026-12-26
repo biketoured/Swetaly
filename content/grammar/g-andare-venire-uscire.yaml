@@ -1,0 +1,52 @@
+# DRAFT 2026-12-26, written by Claude for L032 (Rebecca's bill). Met before: vado, vai (L012), andiamo! (L009), vieni! (L005). Needs native review.
+id: g-andare-venire-uscire
+level: A1
+covers:
+  verbs: [w-andare, w-venire, w-uscire]
+  tense: presente
+  persons: [io, tu, lei, noi, voi, loro]
+  skip: [L032-c1-13]   # "Esce.": one word, nothing to go on
+title:
+  sv: "*Andare*, *venire* och *uscire*: gå, komma, gå ut"
+  en: ""
+
+blocks:
+  - id: g-andare-venire-uscire-rule
+    type: rule
+    sv: "*Andare* = gå, åka. *Venire* = komma. *Uscire* = gå ut. Alla tre är oregelbundna, men vi och ni är lätta: *andiamo*, *andate*, *veniamo*, *venite*, *usciamo*, *uscite*."
+    en: ""
+
+  - id: g-andare-table
+    type: table
+    verb: andare
+    persons: ["io", "tu", "lui / lei / Lei", "noi", "voi", "loro"]
+    forms: ["vado", "vai", "va", "andiamo", "andate", "vanno"]
+    sv_persons: ["jag", "du", "han / hon; ni (artigt)", "vi", "ni", "de"]
+
+  - id: g-venire-table
+    type: table
+    verb: venire
+    persons: ["io", "tu", "lui / lei / Lei", "noi", "voi", "loro"]
+    forms: ["vengo", "vieni", "viene", "veniamo", "venite", "vengono"]
+    sv_persons: ["jag", "du", "han / hon; ni (artigt)", "vi", "ni", "de"]
+
+  - id: g-uscire-table
+    type: table
+    verb: uscire
+    persons: ["io", "tu", "lui / lei / Lei", "noi", "voi", "loro"]
+    forms: ["esco", "esci", "esce", "usciamo", "uscite", "escono"]
+    sv_persons: ["jag", "du", "han / hon; ni (artigt)", "vi", "ni", "de"]
+
+  - id: n-esco-esci
+    type: trap
+    misleads: [sv]
+    title: {sv: "*Esco* och *esci*", en: ""}
+    sv: "*Esco* och *escono* har sk-ljud. Alla de andra låter som sh i engelskans she: *esci*, *esce*, *usciamo*, *uscite*. Precis som *capisco* och *capisci*. Betona början i de-formen: *escono* (ES-co-no), *vengono* (VEN-go-no)."
+    en: ""
+
+  - id: n-andare-ga-aka
+    type: contrast
+    misleads: [sv]
+    title: {sv: "Gå eller åka?", en: ""}
+    sv: "*Andare* säger inte om du går eller åker: *vado in ufficio*, *vado in Australia*. Med *via* blir det ge sig av: *vado via*. Och *torno* = jag kommer tillbaka, till fots eller med flyg."
+    en: ""

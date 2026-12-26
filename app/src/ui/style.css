@@ -196,6 +196,10 @@ button:active:not(:disabled) { transform: scale(0.97); filter: brightness(0.94);
 .story .who .nm::first-letter { font-size: 1.25em; }
 .story .who .pl { font-size: 0.7rem; margin-top: 1px; }
 .story .who:active { background: var(--sky-pale); }
+/* Italian narration (from L032): no name, just a small ▶ next to the line; dark grey like the Swedish narration */
+.story .nar .who { justify-content: center; justify-self: end; width: 44px; }
+.story .nar .who .pl { font-size: 0.9rem; margin: 0; }
+.story .nar .it { color: var(--story-sv); }
 .story .txt { grid-column: 2; }
 .story .btns { grid-column: 3; display: flex; gap: 4px; }
 .story .action { grid-column: 1 / -1; margin: 0.1rem 0; color: var(--story-sv); }
@@ -203,7 +207,7 @@ button:active:not(:disabled) { transform: scale(0.97); filter: brightness(0.94);
 @container (max-width: 20rem) {
   .story { display: block; }
   .story .line { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 0.4rem; align-items: center; margin: 0.9rem 0; }
-  .story .who { grid-column: 1; grid-row: 1; justify-self: start; }
+  .story .who, .story .nar .who { grid-column: 1; grid-row: 1; justify-self: start; }
   .story .btns { grid-column: 2; grid-row: 1; }
   .story .txt { grid-column: 1 / -1; grid-row: 2; }
   .story .action { margin: 0.9rem 0; }

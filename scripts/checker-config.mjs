@@ -10,7 +10,8 @@ export const BLOCKS = [
   { upTo: 11,  newMax: 10, rereadMin: 0.95, firstReadMin: null, tokens: [40, 80],   wordsPerLine: 8,  sideShare: 0.05, ownUsesMin: 2, swedishNarration: true },
   // swedishNarration true up to L030 (Edvard, 2026-12-09: "we need a wider vocab before narrating everything in italian")
   { upTo: 30,  newMax: 15, rereadMin: 0.98, firstReadMin: null, tokens: [80, 150],  wordsPerLine: 10, sideShare: 0.02, ownUsesMin: 2, swedishNarration: true },
-  { upTo: 50,  newMax: 15, rereadMin: 0.98, firstReadMin: 0.85, tokens: [150, 220], wordsPerLine: 14, sideShare: 0.02, ownUsesMin: 2, swedishNarration: false },
+  // tokens 80–150 up to L050 (Edvard, 2026-12-26): the narration stays Swedish with a few short Italian lines, which count here
+  { upTo: 50,  newMax: 15, rereadMin: 0.98, firstReadMin: 0.85, tokens: [80, 150],  wordsPerLine: 14, sideShare: 0.02, ownUsesMin: 2, swedishNarration: false },
   { upTo: 999, newMax: 15, rereadMin: 0.98, firstReadMin: 0.88, tokens: [200, 300], wordsPerLine: 18, sideShare: 0.02, ownUsesMin: 2, swedishNarration: false },
 ];
 

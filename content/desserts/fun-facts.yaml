@@ -228,3 +228,12 @@ facts:
     licenseStatus: own-text
     sv: "Jacob är inte den enda i Perugia med en lapp på fickan. År 1922, sägs det, ville Luisa Spagnoli inte slänga nötkrosset som blev över i stadens chokladfabrik. Hon rörde ihop det med choklad och satte en hel hasselnöt på toppen. Biten såg ut som en knuten näve och fick heta *Cazzotto*, knytnävsslag. Ingen vidare present, tyckte kollegan Giovanni Buitoni, och döpte om den till *Bacio*, kyss. Sedan kom fabrikens konstnärlige ledare, Federico Seneca, på att lägga in en lapp med ord om kärlek. Den ligger där än."
     en: ""
+
+  - id: d-caffe-sospeso
+    lesson: L032
+    status: draft
+    title: {sv: "En kaffe på vänt", en: ""}
+    source: "Read 2026-12-26: it.wikipedia 'Caffè sospeso' (pay for two, drink one, the other for the first stranger in need who asks; 'caduta in disuso'; Giornata del Caffè Sospeso since 10 December 2011) and en.wikipedia 'Caffè sospeso' (declined during the postwar boom; the day since December 2011). Who started the day differs between them, so it isn't said."
+    licenseStatus: own-text
+    sv: "På Rebeccas nota står kaffe som någon annan har druckit. I Neapel gör man det med flit: du betalar två kaffe och dricker bara den ena. Den andra är en *caffè sospeso*, en kaffe på vänt, till nästa främling som inte har råd. Seden var nästan bortglömd, men sedan 2011 har den en egen dag, den 10 december."
+    en: ""

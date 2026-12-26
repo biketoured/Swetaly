@@ -341,7 +341,8 @@ function withGrammar(text: string, off: number, gm?: [number, number][]): React.
 /** Story lines: speaker, audio, tappable words, today's grammar marked, Ordagrant and the Swedish on demand. Also used by Arkiv.
  *  Layout (Edvard, 2026-12-14): one grid; the first column holds the speaker's name as the play button
  *  (a box like the sv button, ▶ under the name), the second the Italian, the third the sv button; narration across the
- *  whole width. Stacked when the column is narrow (style.css). */
+ *  whole width. Stacked when the column is narrow (style.css). A short Italian narration line (Edvard, 2026-12-26) has no
+ *  speaker: only ▶ in the first column, and the narration's dark grey. */
 export function StoryLines({ lines, lessonId, focus, onTap }: { lines: Line[]; lessonId: string; focus: Set<string>; onTap: (t: Tapped) => void }) {
   const { t } = useTranslation();
   const { content, settings } = useApp();
@@ -350,9 +351,9 @@ export function StoryLines({ lines, lessonId, focus, onTap }: { lines: Line[]; l
   return (
     <div className="storywrap"><div className="story">
       {lines.map(l => l.action ? <p key={l.id} className="action">{l.action}</p> : (
-        <div key={l.id} id={`line-${l.id}`} className="line">
-          <button type="button" className="who speak play" aria-label={`${t('common.listen')}: ${l.who}`} onClick={() => say(l.it!)}>
-            <span className="nm">{l.who}</span><span className="pl" aria-hidden="true">▶</span>
+        <div key={l.id} id={`line-${l.id}`} className={l.who ? 'line' : 'line nar'}>
+          <button type="button" className="who speak play" aria-label={`${t('common.listen')}: ${l.who ?? t('lesson.narrator')}`} onClick={() => say(l.it!)}>
+            {l.who && <span className="nm">{l.who}</span>}<span className="pl" aria-hidden="true">▶</span>
           </button>
           <div className="txt">
             <div className="it" lang="it">

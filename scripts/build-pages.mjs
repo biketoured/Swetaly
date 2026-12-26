@@ -168,7 +168,7 @@ function lessonPage(r, content, findings) {
     h += `<h3>${esc(sv(ch.title) || ch.id)}${ch.et ? ` <span class="tag">${ch.et} s</span>` : ''}</h3>`;
     for (const l of ch.lines ?? []) {
       if (l.action) h += `<p class="action">(${esc(sv(l.action))})</p>`;
-      else h += `<p class="line"><span class="who">${esc(who(l.who))}:</span> ${highlight(l.it, newForms, sideForms)}<span class="sv">${esc(l.sv)}</span></p>`;
+      else h += `<p class="line${l.who ? '' : ' action'}">${l.who ? `<span class="who">${esc(who(l.who))}:</span> ` : ''}${highlight(l.it, newForms, sideForms)}<span class="sv">${esc(l.sv)}</span></p>`;
     }
     for (const n of ch.shows_notes ?? []) h += noteHtml(content.notes.get(n));
   }

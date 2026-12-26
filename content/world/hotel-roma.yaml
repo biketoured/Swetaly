@@ -31,6 +31,7 @@ characters:
   - {id: pappagallo, name: "Papegojan", first: L024, about: {sv: "En av ambassadörens två papegojor. Har lärt sig Rauls *Non preoccuparti!* (Claude, L024 review)."}}
   - {id: rebecca, name: "Rebecca", first: L024, about: {sv: "Långtidsgäst från Australien. Älskar Rom så mycket att hon förlänger vistelsen hela tiden; taxin till flygplatsen får vända (Edvard, L024)."}}
   - {id: linda, name: "Linda", first: L024, about: {sv: "Gäst. Tysk journalist, vegetarian, mycket kräsen med maten (Edvard, L024)."}}
+  - {id: tassista, name: "Chauffören", first: L032, about: {sv: "Kör Rebecca varje vecka, och körde Arianna till hotellet i L020. Drygt sextio. Lugn, vardaglig, känner till varje skåp på hotellet. Säger Lei till Rebecca. Se hemligheten under decided."}}
   - {id: dama, name: "Damen i trappan", first: L020, about: {sv: "En gammal dam i pälsboa och solglasögon som har bott på hotellet 'da sempre'. Den dolda sjätte gästen, i rum 46: det utsmetade namnet i gästboken (Edvard, L024). Namnet är öppet."}}
 places:
   - {id: hotel-amor, name: "Hotel Amor", about: {sv: "Mitt i Rom, på en av stadens vackraste gator. Flagnande fasad, foton på filmstjärnor som bott där i lobbyn (Claude, L020-utkast), dolda rum och antikviteter (Edvard)."}}

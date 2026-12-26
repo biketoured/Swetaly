@@ -21,7 +21,7 @@ The process is defined in `docs/lesson-workflow.md`; the curriculum in `docs/cur
 He picks the arc (or two, one per chapter) and gives a short brief if he has one. Quote his words into §2 if he answered in chat.
 
 ## Step 3 (Claude): story threads, questions, early checks
-1. §3: one or two **story threads**: per chapter, what happens in 3–6 bullets, the ending or cliffhanger, the key Italian lines sketched, and where each new and owed word falls. Narration in Swedish up to L030; L1–11 stand-alone and light.
+1. §3: one or two **story threads**: per chapter, what happens in 3–6 bullets, the ending or cliffhanger, the key Italian lines sketched, and where each new and owed word falls. Narration in Swedish; from L032 a few short Italian lines mixed in, for small things without detail (Edvard's trial). L1–11 stand-alone and light.
 2. **Early checks**, before Edvard reads it: every word in the sketched lines is in the dictionary or listed as new/known/side (`linkLine` via a quick `.scratch` script, or a first lesson YAML run through `npm run check:content -- --lesson L0NN`); the word count against the block's length; the grammar point's order. Report what you ran.
 3. **Questions** in §3 (numbered, options and a recommendation, an empty `Svar:` line under each). A question about whether Italian is natural goes to `panel-italian-teacher` first; put its ranked options in the question. Before offering an option, check what it does to the checker (e.g. it removes a new word's only use).
 4. Status → `step 4 (waiting for Edvard's changes)`. Commit. Tell Edvard the threads in short and the most important question.

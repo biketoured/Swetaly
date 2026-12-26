@@ -18,6 +18,7 @@ export interface GlossPart { t: string; g?: string }
 export interface Line {
   id: string;
   action?: string;
+  /** the speaker; an Italian line without one is narration (from L032) */
   who?: string;
   it?: string;
   sv?: string;

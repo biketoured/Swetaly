@@ -752,6 +752,24 @@ test('"Ordagrant" shows the word-for-word line (CL) under every Italian line, an
   expect(document.querySelectorAll('.line .cl')).toHaveLength(0);
 });
 
+test('an Italian narration line has no speaker: only the play button, and the Swedish on demand (Edvard, 2026-12-26)', async () => {
+  const L = content.lessons.find(l => l.chapters[0].lines.some(x => x.it && !x.who))!;
+  expect(L, 'a lesson with Italian narration in its first chapter').toBeTruthy();
+  const store = memoryStore();
+  await upTo(store, content.lessons[content.lessons.indexOf(L) - 1].id);   // a lesson opens when the one before is passed
+  await start(store, `#/lesson/${L.id}`);
+  await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Börja' })); });
+  if (L.previously?.length) await act(async () => { fireEvent.click(screen.getByRole('button', { name: /Fortsätt|Vidare|Till berättelsen/ })); });
+  const line = L.chapters[0].lines.find(x => x.it && !x.who)!;
+  const row = document.querySelector(`#line-${line.id}`)!;
+  expect(row.className).toContain('nar');
+  expect(row.querySelector('.nm')).toBeNull();
+  expect(row.querySelector('.who')!.getAttribute('aria-label')).toBe('Lyssna: berättaren');
+  expect(row.querySelector('.it')!.textContent).toBe(line.it);
+  await act(async () => { fireEvent.click(row.querySelector('.btns button')!); });
+  expect(row.querySelector('.sv')!.textContent).toBe(line.sv);
+});
+
 // ---------- D1 ending, D3 "Tidigare…", F3 grammar marks (2026-12-12) ----------
 test('steps: "Tidigare…" comes right after the start, the ending lines right after the dessert', () => {
   const L014 = content.lessons.find(l => l.id === 'L014')!;

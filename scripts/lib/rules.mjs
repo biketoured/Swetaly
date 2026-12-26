@@ -131,6 +131,9 @@ export function analyse(content) {
     const miss = (kind, text, ids, lineId) => { const k = kind + "|" + text; if (!missing.has(k)) missing.set(k, { kind, text, ids, lines: [] }); missing.get(k).lines.push(lineId); };
     const lines = storyLines(L);
     if (lines.length === 0) add('block', where, 'story', 'the story has no Italian lines');
+    // allowed from L031; listed, so a dialogue line that lost its `who:` is seen
+    const told = lines.filter(l => l.narration);
+    if (told.length && !blk.swedishNarration) add('report', where, 'narration', `${told.length} Italian lines without a speaker, read as narration: ${told.map(l => `${l.id} "${l.it}"`).join(', ')}`);
     for (const line of lines) {
       const items = linkLine(line.it, content.index, L.names ?? []);
       if (line.narration && blk.swedishNarration) add('warn', where, 'narration', `${line.id}: Italian narration; lessons 1–30 narrate in Swedish (Edvard, 2026-12-06; to L030 since 2026-12-09)`);

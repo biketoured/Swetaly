@@ -800,10 +800,11 @@ words:
   - id: w-andare
     it: "andare"
     pos: verb
-    forms: ["vado", "vai"]
+    forms: ["andare", "vado", "vai", "va", "andiamo", "andate", "vanno"]
+    tables: {presente: ["vado", "vai", "va", "andiamo", "andate", "vanno"]}
     sv: "att gå, att åka (*vado* = jag går/åker, *vai* = du går/åker)"
     en: ""
-    # irregular; only vado / vai so far (the slot's chunk: vado in Italia). andiamo is its own chunk (w-andiamo, L009).
+    # vado / vai from L012, the whole table in L032. andiamo! is also its own chunk (w-andiamo, L009).
     notes:
       - id: n-verb-groups
         type: contrast
@@ -824,7 +825,7 @@ words:
   - {id: w-quando,       it: "quando",         pos: adverb, forms: ["quando"],           sv: "när (*quando vai*? = när åker du?; *quando sei a Trento* = när du är i Trento)", en: ""}
   - {id: w-tra,          it: "tra",            pos: prep,   forms: ["tra"],              sv: "om (om en tid: *tra quattro mesi* = om fyra månader); mellan. *Fra* betyder samma sak.", en: "", prompt: "om (till exempel om fyra månader); mellan"}
   - {id: w-mese,         it: "il mese",        pos: noun, gender: m, forms: ["mese", "mesi"], sv: "månaden; *mesi* = månader", en: ""}
-  - {id: w-anche,        it: "anche",          pos: adverb, forms: ["anche"],            sv: "också (*anche io*! = jag också!)", en: ""}
+  - {id: w-anche,        it: "anche",          pos: adverb, forms: ["anche", "anch'"],            sv: "också (*anche io*! = jag också!)", en: ""}
   - {id: w-studiare,     it: "studiare",       pos: verb,   conj: are, sv: "att studera, att plugga", en: ""}   # side word (Edvard: "easy")
   - {id: w-all-estero,   it: "all'estero",     pos: phrase, forms: ["all'estero"],       sv: "utomlands (*studiare all'estero* = plugga utomlands)", en: ""}   # side phrase (Edvard)
   - {id: w-montagna,     it: "la montagna",    pos: noun, gender: f, forms: ["montagna", "montagne"], sv: "berget; *in montagna* = till bergen, i bergen", en: ""}
@@ -1234,3 +1235,24 @@ words:
   - {id: w-e-stato-un-piacere, it: "è stato un piacere", pos: phrase, forms: ["è stato un piacere"], sv: "det var trevligt att träffas; ordagrant det har varit ett nöje", en: ""}   # side phrase (Edvard)
   - {id: w-vengo-dagli-stati-uniti, it: "vengo dagli Stati Uniti", pos: phrase, forms: ["vengo dagli stati uniti"], sv: "jag kommer från USA (*dagli* = *da* + *gli*)", en: ""}   # side phrase (Edvard)
   - {id: w-suo,          it: "suo",            pos: adj,  forms: ["suo", "sua"], sv: "hans, hennes, sin", en: ""}   # side word (Edvard's line)
+  # L032 (2026-12-26, Claude, from the threads Edvard approved: Rebecca's bill)
+  - {id: w-uscire,       it: "uscire",         pos: verb, forms: ["uscire", "esco", "esci", "esce", "usciamo", "uscite", "escono"], tables: {presente: ["esco", "esci", "esce", "usciamo", "uscite", "escono"]}, sv: "att gå ut (*esce* = han eller hon går ut)", en: ""}
+  - {id: w-venire,       it: "venire",         pos: verb, forms: ["venire", "vengo", "vieni", "viene", "veniamo", "venite", "vengono"], tables: {presente: ["vengo", "vieni", "viene", "veniamo", "venite", "vengono"]}, sv: "att komma (*vengo!* = jag kommer!)", en: ""}
+  - {id: w-tornare,      it: "tornare",        pos: verb, conj: are, sv: "att komma tillbaka, att återvända", en: ""}
+  - {id: w-conto,        it: "il conto",       pos: noun, gender: m, forms: ["conto"], sv: "notan (*il conto, per favore!* = notan, tack!)", en: ""}
+  - {id: w-pagare,       it: "pagare",         pos: verb, conj: are, sv: "att betala", en: ""}
+  - {id: w-aspettare,    it: "aspettare",      pos: verb, conj: are, sv: "att vänta", en: ""}
+  - {id: w-mattina,      it: "la mattina",     pos: noun, gender: f, forms: ["mattina"], sv: "morgonen (*ogni mattina* = varje morgon)", en: ""}
+  - {id: w-ufficio,      it: "l'ufficio",      pos: noun, gender: m, forms: ["ufficio"], sv: "kontoret (*in ufficio* = på eller till kontoret)", en: ""}
+  - {id: w-mai,          it: "mai",            pos: adverb, forms: ["mai"], sv: "aldrig (*non torno mai* = jag kommer aldrig tillbaka)", en: ""}
+  - {id: w-o,            it: "o",              pos: conj, forms: ["o"], sv: "eller (*esce o entra?* = går hon ut eller in?)", en: ""}
+  - {id: w-via,          it: "via",            pos: adverb, forms: ["via"], sv: "bort, iväg (*vado via* = jag ger mig av)", en: ""}
+  - {id: w-bere,         it: "bere",           pos: verb, forms: ["bere", "bevo", "bevi", "beve", "beviamo", "bevete", "bevono"], tables: {presente: ["bevo", "bevi", "beve", "beviamo", "bevete", "bevono"]}, sv: "att dricka (*bevo* = jag dricker)", en: ""}
+  - {id: w-tazza,        it: "la tazza",       pos: noun, gender: f, forms: ["tazza"], sv: "koppen", en: ""}
+  - {id: w-qualcuno,     it: "qualcuno",       pos: pronoun, forms: ["qualcuno"], sv: "någon (*c'è qualcuno?* = är det någon där?)", en: ""}
+  - {id: w-dopo,         it: "dopo",           pos: adverb, forms: ["dopo"], sv: "sedan, efteråt", en: ""}
+  - {id: w-direttore,    it: "il direttore",   pos: noun, gender: m, forms: ["direttore"], sv: "direktören", en: ""}   # cognate
+  - {id: w-silenzio,     it: "il silenzio",    pos: noun, gender: m, forms: ["silenzio"], sv: "tystnaden", en: ""}   # cognate (silentium)
+  - {id: w-bancomat,     it: "il bancomat",    pos: noun, gender: m, forms: ["bancomat"], sv: "bankomaten", en: ""}   # cognate
+  - {id: w-procedura,    it: "la procedura",   pos: noun, gender: f, forms: ["procedura"], sv: "proceduren", en: ""}   # cognate (Edvard's line)
+  - {id: w-il-solito,    it: "il solito",      pos: phrase, forms: ["il solito"], sv: "det vanliga (som stamgästen säger på baren)", en: ""}   # side (Edvard)
