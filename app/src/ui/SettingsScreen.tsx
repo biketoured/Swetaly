@@ -3,7 +3,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useApp, THEMES, type Theme, type Settings } from './AppContext';
-import { backupNow, importBackup, BackupError } from '../storage/backup';
+import { importBackup, BackupError } from '../storage/backup';
+import { useBackup } from './useBackup';
 import { italianVoiceName, setSpeechRate, speechAvailable, recognitionAvailable } from './speech';
 import { Rich, TopBar } from './parts';
 import { isLeech, lapses } from '../engine/levels';
@@ -23,25 +24,24 @@ export function SettingsScreen({ onBack }: { onBack: () => void }) {
   const { t } = useTranslation();
   const { settings, setSettings, store, memoryOnly, content, events, reload, state } = useApp();
   const leeches = [...state.words.values()].filter(w => content.words[w.wordId] && isLeech(w)).sort((a, b) => lapses(b) - lapses(a));
+  const makeBackup = useBackup();
   const [msg, setMsg] = useState('');
   const [lastBackup, setLastBackup] = useState<string | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);
   useEffect(() => { void store.get<string>('lastBackup').then(v => setLastBackup(v ?? null)); }, [store]);
 
+  const readLast = async () => setLastBackup((await store.get<string>('lastBackup')) ?? null);
   const backup = async () => {
-    try {
-      const how = await backupNow(store, content.version);
-      setLastBackup((await store.get<string>('lastBackup')) ?? null);
-      setMsg(how === 'shared' ? t('settings.backupShared') : t('settings.backupDownloaded'));
-    } catch (e) {
-      if ((e as DOMException)?.name === 'AbortError') return;   // the learner closed the share menu
-      setMsg(t('settings.backupFailed', { error: (e as Error).message }));
-    }
+    const r = await makeBackup();
+    if (!r) return;
+    if (r.ok) await readLast();
+    setMsg(r.msg);
   };
   const doImport = async (f: File) => {
     try {
       const r = await importBackup(store, await f.text());
       await reload();
+      await readLast();
       setMsg(t('settings.imported', { added: r.added, total: r.total }));
     } catch (e) {
       setMsg(e instanceof BackupError ? e.message : t('settings.importFailed', { error: (e as Error).message }));

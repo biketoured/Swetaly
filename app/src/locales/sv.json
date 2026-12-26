@@ -405,7 +405,10 @@
     "share": "Du har mött <b>{{met}}\u00a0%</b> av orden i en vanlig italiensk text och känner <b>{{known}}\u00a0%</b> väl.",
     "close": "Stäng boken",
     "again": "Gör om lektionen",
-    "dojoNote": "kända av de {{n}} vanligaste orden"
+    "dojoNote": "kända av de {{n}} vanligaste orden",
+    "backupNone": "Dina framsteg finns bara i telefonen än så länge.",
+    "backupOld": "Senaste backupen är från {{date}}.",
+    "backupSave": "Spara backup"
   },
   "pizza": {
     "title": "Pizzeria",

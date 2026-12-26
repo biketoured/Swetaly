@@ -8,6 +8,7 @@ import { createPortal } from 'react-dom';
 import { Trans, useTranslation } from 'react-i18next';
 import { CONFIG } from '../engine/config';
 import { SKILL_KEYS, type Snapshot } from '../engine/summary';
+import { BackupLine } from './BackupLine';
 import { backGone, fullBox, px, showBack } from './book';
 import { topWordsText } from './dojoNote';
 import { OvenLine } from './PizzeriaScreen';
@@ -116,6 +117,7 @@ export function EndBack({ lessonId, label, title, practice, score, right, total,
         <h3>{t('end.reading')}</h3>
         <p><Trans i18nKey="end.share" values={{ met: round(after.share.met), known: round(after.share.known) }} components={{ b: <b /> }} /></p>
         <OvenLine />
+        <BackupLine />
         <div className="btns">
           {!practice && !pass
             ? <><button type="button" className="close" onClick={onRetry}>{t('lesson.retry')}</button><button type="button" className="again" onClick={onClose}>{t('end.close')}</button></>

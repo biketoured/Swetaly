@@ -508,6 +508,9 @@ html[data-nav="back"]::view-transition-new(root) { animation-name: scr-in-back; 
 .book-back .btns button { font-size: 1.15rem; min-height: 48px; border-radius: 10px; }
 .book-back .btns .close { background: var(--accent); color: var(--on-accent); border: 1px solid var(--accent); font-weight: 600; }
 .book-back .btns .again { background: transparent; color: var(--on-cover, var(--on-main)); border: 1px solid color-mix(in srgb, var(--on-cover, var(--on-main)) 50%, transparent); }
+/* the quiet backup reminder (BackupLine.tsx) */
+.backupline { margin: 1rem 0 0.4rem; text-wrap: balance; } .backupline p:focus { outline: none; }
+.backupline button { min-height: 44px; padding: 0.4rem 1.1rem; margin-top: 0.3rem; border-radius: 10px; font-size: 1.05rem; background: transparent; color: inherit; border: 1px solid color-mix(in srgb, currentColor 50%, transparent); }
 /* leaving the word dojo: a short note with the known words (Edvard 2026-12-20), slides up and goes */
 .dojo-note { position: fixed; left: 50%; bottom: calc(1.2rem + env(safe-area-inset-bottom)); transform: translateX(-50%); width: min(calc(100% - 2rem), 26rem); box-sizing: border-box;
   z-index: 40; display: flex; align-items: center; gap: 0.8rem; padding: 0.7rem 1rem; border-radius: 12px; line-height: 1.25; text-align: left; pointer-events: none;

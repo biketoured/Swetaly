@@ -405,7 +405,10 @@
     "share": "You have met <b>{{met}}\u00a0%</b> of the words in an ordinary Italian text and know <b>{{known}}\u00a0%</b> well.",
     "close": "Close the book",
     "again": "Do the lesson again",
-    "dojoNote": "known of the {{n}} commonest words"
+    "dojoNote": "known of the {{n}} commonest words",
+    "backupNone": "So far your progress is only on this phone.",
+    "backupOld": "Your last backup is from {{date}}.",
+    "backupSave": "Save a backup"
   },
   "pizza": {
     "title": "Pizzeria",

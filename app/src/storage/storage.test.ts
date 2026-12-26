@@ -1,7 +1,7 @@
 // Storage tests on an in-memory IndexedDB (fake-indexeddb): the log, merge-import, broken backups,
 // and an old log loaded with new content.
 import { openStore, memoryStore } from './db';
-import { makeBackup, parseBackup, importBackup, BackupError } from './backup';
+import { makeBackup, parseBackup, importBackup, backupDue, BackupError } from './backup';
 import { replay } from '../engine/state';
 import type { Content } from '../content/types';
 
@@ -52,4 +52,24 @@ test('an old log loaded with new content keeps all progress for words that still
   expect(st.words.get('w-a')!.recognise!.reps).toBe(1);
   expect(st.words.has('w-removed')).toBe(false);          // ignored, but still in the log
   expect((await s.all()).length).toBe(2);
+});
+
+test('loading a backup on a new phone dates it, so no reminder follows; a file that lacks something here, or is older, does not', async () => {
+  const DAY = 86_400_000, now = Date.now();
+  const old = await fresh();
+  await old.append({ type: 'note', wordId: 'w', text: 'a' }, now - 40 * DAY);
+  const file = await makeBackup(old, 'v1');
+  const phone = await fresh();
+  await importBackup(phone, JSON.stringify(file));
+  expect(await phone.get('lastBackup')).toBe(file.exportedAt);
+  expect(backupDue(await phone.all(), file.exportedAt, now)).toBe(false);
+  expect(backupDue(await phone.all(), null, now)).toBe(true);
+  // an older file doesn't move the date back
+  await importBackup(phone, JSON.stringify({ ...file, exportedAt: new Date(now - 30 * DAY).toISOString() }));
+  expect(await phone.get('lastBackup')).toBe(file.exportedAt);
+  // this phone has an answer that isn't in the file: it has no backup of its own yet
+  const own = await fresh();
+  await own.append({ type: 'note', wordId: 'w', text: 'b' }, now);
+  await importBackup(own, JSON.stringify(file));
+  expect(await own.get('lastBackup')).toBeUndefined();
 });

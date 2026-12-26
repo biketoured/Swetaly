@@ -2,7 +2,9 @@
 // A backup is the whole event log + settings as JSON, shared as a .txt file: Chrome on Android refused to
 // share .json files in the 2026-12-06 phone test (NotAllowedError) but shared .txt. Import accepts both.
 // Import MERGES by event id, so importing the same backup twice changes nothing, and nothing is ever deleted.
+import { CONFIG } from '../engine/config';
 import type { AppEvent } from '../engine/events';
+import { learningDay } from '../engine/pizza';
 import type { Store } from './db';
 
 export const BACKUP_FORMAT = 'hippolangus-backup';
@@ -46,14 +48,33 @@ export function parseBackup(text: string): Backup {
   return b as Backup;
 }
 
+/** Is it time to remind about a backup? Counted from the last one, or from the first thing logged if there is none. */
+export function backupDue(events: AppEvent[], lastBackup: string | null, now: number): boolean {
+  const last = lastBackup ? Date.parse(lastBackup) : NaN;
+  const since = Number.isNaN(last) ? events.reduce((min, e) => Math.min(min, e.ts), Infinity) : last;
+  return now - since > CONFIG.backupReminderDays * 86_400_000;
+}
+
+/** The reminder's weekdays, by the learning day: 01:00 on the night to Wednesday is still Tuesday. */
+export function isReminderDay(now: number): boolean {
+  return CONFIG.backupReminderWeekdays.includes(new Date(learningDay(now) * 86_400_000).getUTCDay());
+}
+
 export async function importBackup(store: Store, text: string): Promise<{ added: number; total: number }> {
   const b = parseBackup(text);
   const added = await store.merge(b.events);
   if (b.settings && !(await store.get('settings'))) await store.set('settings', b.settings);
+  // If the file holds everything on this phone, it is this phone's backup: without its date, a learner who has just
+  // moved to a new phone would be reminded at once. An older file never replaces a newer date.
+  const inFile = new Set(b.events.map(e => e.id)), made = Date.parse(b.exportedAt);
+  if (!Number.isNaN(made) && (await store.all()).every(e => inFile.has(e.id))) {
+    const last = Date.parse((await store.get<string>('lastBackup')) ?? '');
+    if (Number.isNaN(last) || made > last) await store.set('lastBackup', b.exportedAt);
+  }
   return { added, total: b.events.length };
 }
 
-/** Makes, shares and dates a backup (Settings and the home-screen pop-up). Throws AbortError if the learner closes the share menu. */
+/** Makes, shares and dates a backup (screens use it through ui/useBackup.ts). Throws AbortError if the learner closes the share menu. */
 export async function backupNow(store: Store, contentVersion: string): Promise<'shared' | 'downloaded'> {
   const how = await shareBackup(await makeBackup(store, contentVersion));
   await store.set('lastBackup', new Date().toISOString());

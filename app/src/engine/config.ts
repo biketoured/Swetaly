@@ -32,6 +32,10 @@ export const CONFIG = {
    * its recognition stability reaches `fromStability` days (the review's proposal): normally after two right reviews.
    */
   writeDojo: { perDay: 15, fromStability: 10 },
+  /** The lesson end offers a backup when the last one is more than this many days old (Edvard, 2026-12-13: about 14). */
+  backupReminderDays: 14,
+  /** … and only on these weekdays, so it doesn't follow every lesson (Edvard, 2026-12-26): Sunday 0, Tuesday 2, Thursday 4. */
+  backupReminderWeekdays: [0, 2, 4] as readonly number[],
   /** Pass mark: share right at the first try on checked exercises (Edvard, 2026-12-10), weighted by each task's weight. */
   passMark: 0.6,
   /**

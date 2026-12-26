@@ -8,7 +8,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useApp } from './AppContext';
-import { backupNow } from '../storage/backup';
+import { useBackup } from './useBackup';
 
 export const HINT_KEY = 'homeHintShown';
 export const SHOW_MS = 8000;
@@ -65,7 +65,7 @@ export function HomeScreenHint() {
 /** The pop-up: the steps for this phone (both lists on a computer), and a close button (Escape also closes). */
 export function HomeScreenHelp({ onClose }: { onClose: () => void }) {
   const { t } = useTranslation();
-  const { store, content } = useApp();
+  const makeBackup = useBackup();
   const [msg, setMsg] = useState('');
   const closeRef = useRef<HTMLButtonElement>(null);
   const kind = phoneKind();
@@ -77,13 +77,8 @@ export function HomeScreenHelp({ onClose }: { onClose: () => void }) {
   }, [onClose]);
 
   const backup = async () => {
-    try {
-      const how = await backupNow(store, content.version);
-      setMsg(how === 'shared' ? t('settings.backupShared') : t('settings.backupDownloaded'));
-    } catch (e) {
-      if ((e as DOMException)?.name === 'AbortError') return;   // the learner closed the share menu
-      setMsg(t('settings.backupFailed', { error: (e as Error).message }));
-    }
+    const r = await makeBackup();
+    if (r) setMsg(r.msg);
   };
 
   const ios = (
