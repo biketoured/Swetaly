@@ -1,6 +1,6 @@
 # The Hotel Amor mystery
 
-**Status:** four alternatives, tested by the mystery plotter and the devil's advocate (2026-12-26); waiting for Edvard's choice. After that the facts move to `content/world/hotel-roma.yaml` and `jacob.yaml`, and this file keeps the clue plan.
+**Status:** Edvard chose **A, the two names**, solved around **L075** with smaller answers and red herrings on the way (2026-12-26: "I like the plan, just make it within a lesser span of lessons"). The facts are in `content/world/hotel-roma.yaml` and `jacob.yaml`; this file holds the clue plan. B–D are kept for ideas.
 
 ## 1. What is fixed (told in lessons or decided by Edvard)
 **The course:** Italian for Swedes, A1. Short comic stories, about 80–150 Italian words each, with Swedish narration. A new reader knows few words, so a clue must be simple to show: an object, a name, a number, a habit. Family-friendly. No crime with blood. Readers may be 16 or 68.
@@ -45,13 +45,13 @@
 ## 3. The alternatives (Claude, from nine idea bots, one history bot and own ideas)
 All of them can use the same good clues: the lift with no button for 46 (45, 47), the breakfast menu *Mele, Olio, Latte, Insalata, Sale, Espresso* (first letters: MOLISE), a stopped clock that shows the date on the card, and **the taxi driver**. He drives Arianna to the hotel in the arc's very first scene (L020) and laughs when Raul says *Non preoccuparti!*; he has driven Rebecca a hundred times (L024); in L032 he sits down for a cappuccino as if he lived there. He is the director's son, about 62: an ordinary job outside, in and out every day, and nobody ever looks at a taxi driver.
 
-### A. The two names (*I due nomi*), recommended
+### A. The two names (*I due nomi*), chosen
 **The truth:** on a day in early September 1951 two friends, both 21, swapped names at Hotel Amor.
 - **Farfar** was born in Molise and grew up in the village above Modena. Verona wanted him in the team, but without the right papers he couldn't settle there.
 - **Ettore** was from Rome and had inherited a hotel full of debts. His family wanted him to sell it and marry well. He loved **Nives**, who carried up the coffee.
 - So farfar went to Verona, and later to America, with Ettore's name. Ettore stayed with farfar's name, married Nives, signed the hotel over to his brother and went on running it from behind the walls. Orders came in envelopes signed *Il Direttore*. Everyone in the street thought that nobody owned the place.
 
-**Why it is still secret:** Ettore and Nives have lived, married and had a son under a name that isn't theirs, and he promised farfar never to tell. No crime, no villain: an unfair rule and two friends who tricked it.
+**Why it is still secret:** Ettore and Nives have lived, married and had a son under a name that isn't theirs, and he promised farfar never to tell. No villain: an unfair rule and two friends who tricked it (against the law, but long ago).
 **Arianna** inherited the hotel in the normal way, through the brother's family. She has no idea why light bulbs change themselves.
 **The card:** the date is the day they swapped, and the day they promised to meet again every year. Farfar managed it once, on his last visit. Every year on that day Ettore puts out two cups.
 **What it explains:** farfar's "Modena"; the photo without a name; the note (*casa*) in Molise dialect; why Jacob's papers don't fit; and why the old man in L008 went quiet: he knew farfar as a boy, under another name.
@@ -60,20 +60,26 @@ All of them can use the same good clues: the lift with no button for 46 (45, 47)
 **The picture of it all:** everything is mirrored: AMOR/ROMA, ESILOM/MOLISE, one friend and the other.
 **Last scene:** Jacob comes back on farfar's behalf. He says his surname to a man of 96 with a coffee. The old man: *Anch'io.*
 
-**Clue plan (slots can move; new details are invented)**
-| Lesson | What is shown | What the reader thinks | What it means |
-|---|---|---|---|
-| L020, L024 (told) | The taxi driver laughs; a hundred taxis for Rebecca | A joke | He is the son |
-| L032 | He sits down as if at home; the coffee cup comes back with red lipstick | Rebecca drank it | The lady did. **First answer, L045** |
-| L036 | Two cups on the tray, on this day only; a photo in the lobby of two young men, one with a ball, one with a tray | Film stars | Farfar and Ettore |
-| L044 | Jacob says his surname; the lady drops her spoon | She dislikes Americans | It is her husband's real name |
-| L045 | The lift has 45 and 47 but no 46; a fur boa disappears behind a wall | A ghost | She lives there, and not alone |
-| L047 | *Red herring:* Linda writes down everything Raul does | A spy | A hotel review; she counts his *Non preoccuparti!* |
-| L063 | Rebecca posts a letter to an old address in America | A boyfriend | "Il solito". **Second answer** |
-| L064 | *Red herring:* Roger has circled Isernia on his map | He knows something | He wants a house; he can drive Jacob to Molise |
-| L080 | A name on the taxi licence, and the same name on a grave in a village in Molise | A cousin | Farfar's real name. **Third answer** |
-| L091 | Farfar's old letters to Rome, in the same hand as the dialect note | A girlfriend | Two friends |
-| L099 | *Anch'io.* | | Everything |
+**Clue plan, L032–L075** (Edvard picks each lesson's arc, so slots can move; new details are invented)
+| Lesson | Grammar there | What is shown | What the reader thinks | What it means |
+|---|---|---|---|---|
+| L020, L024 (told) | | The taxi driver laughs; a hundred taxis for Rebecca | A joke | He is the son |
+| L032 | andare, venire, uscire | The driver finds a cup without looking; the coffee cup comes back with red lipstick; Rebecca comes back from "il solito" with a stamp stuck to her sleeve | Rebecca drank it | The lady did; Rebecca posts letters |
+| L036 | time and days | Jacob arrives on the day on the card. Two cups on the tray, only today. A lobby photo of two young men, one with a ball, one with a tray. AMOR in the mirror | Film stars | Farfar and Ettore |
+| L044 | possessives, family | Jacob says his surname; the lady drops her spoon | She dislikes Americans | It is her husband's real name |
+| L045 | al, nel … | The lift has 45 and 47, no 46; a fur boa disappears behind a wall. **Answer 1: the lady lives in 46 and drinks the coffee.** But there are two cups | A lonely old lady | She is not alone |
+| L047 | del, dal, sul | *Red herring:* Linda writes down everything Raul does | A spy | A hotel review; she counts his *Non preoccuparti!* |
+| one lesson in L053–L057 | | One clue outside the hotel, so the thread isn't silent for 16 lessons: Axel sees the same photo, or the old man above Modena has one | A coincidence | Three boys knew each other |
+| L063 | sto bevendo … | **Answer 2: "il solito" is the post office.** Rebecca posts a letter to America; the envelope is returned | A boyfriend | The letters go to farfar, who is dead |
+| L064 | | *Red herring:* Roger has circled Isernia on his map | He knows something | He wants a house, and has a car |
+| L068 | "What did you see?" | Arianna questions everybody, detective style; every answer is true, and one is missing: nobody asks the taxi driver | Ottavio did it | The reader can solve it here |
+| L070–L071 | past tense with *essere* | Roger and Jacob in the village in Molise. **Answer 3: farfar was born here** (*è nato qui*), under another surname. It is the name on the taxi licence | A cousin | The driver carries farfar's real name |
+| **L075** | "This morning" | Jacob comes back with the photo. Two cups become three. He says his surname. *Anch'io.* | | **The big answer** |
+
+**After L075:** the hotel's later slots (L080, L082, L091, L092, L099) are free for lighter stories: what Jacob does with his papers, the mayor, a new season.
+**No clue in an E lesson:** they are extra, and a learner may skip them.
+**Before L067** every clue works in the present tense.
+**L075 is Sicily's slot in the curriculum today, and L068 is Axel's:** both change to the hotel when we get there.
 
 **Weak points left:** two people with swapped names can confuse a learner who forgets between lessons, so the names are kept out until late and shown with pictures (the ball, the tray). Jacob's cousins near Modena must have known farfar's first name and kept quiet: they need a scene where they change the subject. Ettore is very old. The rule about the papers must be told as unfair, never as if the south were worse.
 
