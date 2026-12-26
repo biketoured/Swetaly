@@ -2,8 +2,8 @@
 
 Input for the native-speaker check (planned at about L020) and for fact checks before a dessert is marked `checked`. Remove a line when it is checked. Every Italian line still needs the native check; the lines below are the ones reviewers doubted.
 
-## Pizza facts
-- **content/pizzas.yaml:** all 100 facts are drafts (`draft: true`, shown with an "utkast" mark). Source each; then delete `draft` and add `source:`. Also check that the Italian ingredient names are what an Italian menu would say.
+## Pizzas
+- **content/pizzas.yaml:** the facts are approved by Edvard (no source hunt). Left: check that the Italian ingredient names are what an Italian menu would say.
 
 ## Native check, per lesson
 - **L001:** Teresa's "Grazie, Axel! Ciao!"; Luca's "Come stai?" to a stranger his age.
