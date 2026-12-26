@@ -48,6 +48,7 @@ Keep within the word limit the caller gives.
 | `panel-ux-accessibility` | UX and accessibility designer: screens, typography, palette, inclusive design | 2026-12-05 |
 | `panel-devils-advocate` | Devil's advocate: argues against the consensus | 2026-12-05 |
 | `panel-legal-privacy` | Legal and privacy adviser: copyright, GDPR, store terms (normally on call) | 2026-12-05 |
+| `panel-mystery-plotter` | Mystery plotter: clues, red herrings, fair play over many lessons | 2026-12-26 |
 
 ### Personas
 | Agent | Who |
