@@ -185,7 +185,7 @@ pizzas:
       - [guanciale, 'grisens kind, saltad']
       - [pecorino, fårost]
       - [pepe nero, svartpeppar]
-    fact: Il carbonaro är kolaren. Ingen vet säkert var carbonaran kommer från, men grädde hör inte dit.
+    fact: Il carbonaro är 'kolaren'. Ingen vet säkert var pasta carbonara först lagades, men grädde hör inte hemma i en äkta carbonara.
     draft: true
   - id: wurstel-patatine
     name: Würstel e patatine
@@ -196,7 +196,7 @@ pizzas:
       - [mozzarella, mozzarella]
       - [würstel, varmkorv]
       - [patatine fritte, pommes frites]
-    fact: 'Barnens favorit i Italien: korv och pommes frites, direkt på pizzan.'
+    fact: 'Barnens favorit i Italien: korv och pommes frites, direkt på valfri pizza.'
     draft: true
   - id: calzone
     name: Calzone
@@ -250,7 +250,7 @@ pizzas:
       - [mozzarella, mozzarella]
       - [tonno, tonfisk]
       - [cipolla rossa, rödlök]
-    fact: Den röda löken från Tropea i Kalabrien är så söt att den kan ätas rå.
+    fact: Den röda löken från Tropea i Kalabrien är så söt att den kan ätas rå, ett måste att provsmaka.
     draft: true
   - id: bresaola
     name: Bresaola e rucola
@@ -294,7 +294,7 @@ pizzas:
       - [mozzarella, mozzarella]
       - ['''nduja', stark bredbar salami]
       - [cipolla rossa, rödlök]
-    fact: '''Nduja är en stark, bredbar korv från Spilinga i Kalabrien. Namnet tros komma från franskans andouille.'
+    fact: '''Nduja är en stark, bredbar salami från Spilinga i Kalabrien. Namnet tros komma från franskans andouille.'
     draft: true
   - id: siciliana
     name: Siciliana
@@ -374,7 +374,7 @@ pizzas:
       - [pomodorini, körsbärstomater]
       - [acciughe, ansjovis]
       - [pepe nero, svartpeppar]
-    fact: Från Messina på Sicilien, ofta bakad i långpanna som en focaccia. Sallad på pizza låter konstigt, men här bakas den med.
+    fact: Från Messina på Sicilien, ofta bakad i långpanna som en focaccia. Sallad på pizza låter kanske fel, men här bakas den med.
     draft: true
   - id: fiori-di-zucca
     name: Fiori di zucca e alici
@@ -384,7 +384,7 @@ pizzas:
       - [mozzarella, mozzarella]
       - [fiori di zucca, zucchiniblommor]
       - [alici, ansjovis]
-    fact: En romersk klassiker. Zucchiniblommorna plockas samma morgon, för de vissnar på några timmar.
+    fact: En romersk klassiker. Zucchiniblommorna bör plockas samma morgon, för de vissnar på några timmar.
     draft: true
   - id: radicchio
     name: Radicchio e gorgonzola
@@ -490,7 +490,7 @@ pizzas:
       - [ananas, ananas]
       - [curry, curry]
       - [arachidi, jordnötter]
-    fact: Banan och curry på pizza är svenskt; i Italien skulle få beställa den.
+    fact: Banan och curry på pizza är svenskt; i Italien går det nog inte att beställa den.
     draft: true
   - id: opera
     name: Opera
@@ -537,7 +537,7 @@ pizzas:
       - [mozzarella, ost]
       - [manzo macinato, köttfärs]
       - [cipolla, lök]
-    fact: Köttfärs och lök, som en köttfärssås på pizza. I Bologna heter såsen ragù, och på pizza lägger man den sällan.
+    fact: Köttfärs och lök, som en köttfärssås på pizza. I Bologna heter såsen ragù, och den läggs sällan på pizza i Italien.
     draft: true
   - id: billys
     name: Billys Pan Pizza
@@ -547,7 +547,7 @@ pizzas:
       - [pomodoro, tomat]
       - [formaggio, ost]
       - [carne di maiale, griskött]
-    fact: En fyrkantig fryspizza utan kant från Dafgårds i Källby, som värms på några minuter i mikron. Ost och små bitar griskött.
+    fact: En fyrkantig fryspizza utan kant från Dafgårds i Källby, som värms på några minuter i mikron.
     draft: true
   - id: strutspizza
     name: Strutspizza
@@ -608,7 +608,7 @@ pizzas:
     draw: {base: sauce, drizzle: '#f5b52a', toppings: [[chevre, 8], [walnut, 4], [greenDot, 10]]}
     ing:
       - [pomodoro, tomat]
-      - [formaggio di capra, getost]
+      - [formaggio di capra, getost (chèvre)]
       - [miele, honung]
       - [noci, valnötter]
     fact: Getost och honung, en fransk favorit. Honungen ringlas över när pizzan kommer ut ur ugnen.
