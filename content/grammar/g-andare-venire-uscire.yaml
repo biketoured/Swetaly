@@ -5,7 +5,7 @@ covers:
   verbs: [w-andare, w-venire, w-uscire]
   tense: presente
   persons: [io, tu, lei, noi, voi, loro]
-  skip: [L032-c1-13]   # "Esce.": one word, nothing to go on
+  skip: []
 title:
   sv: "*Andare*, *venire* och *uscire*: gå, komma, gå ut"
   en: ""

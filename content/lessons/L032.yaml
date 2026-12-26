@@ -28,51 +28,47 @@ new_words:     # 15 items. Claude, from the threads Edvard approved
 known_words: [w-direttore, w-silenzio, w-bancomat, w-procedura]   # as in Swedish: direktör, silentium, bankomat, procedur (Edvard's line)
 side_words: [w-il-solito]     # Edvard
 names: [Rebecca, Ottavio, Arianna, Raul, Australia]
-ending: [L032-c2-24, L032-c2-25, L032-c2-26, L032-c2-27]   # the cat comes out
+ending: [L032-c2-21, L032-c2-22, L032-c2-23, L032-c2-24]   # the cat comes out
 
 chapters:
   - id: L032-c1
     title: {sv: "Il conto", en: ""}
-    et: 120
+    et: 105
     lines:
       - {id: L032-c1-01, it: "È mattina.", sv: "Det är morgon.", cl: "Är morgon."}
       - {id: L032-c1-02, action: {sv: "Rebecca står vid disken med hatt, resväska, boardingkort och rött läppstift.", en: ""}}
       - {id: L032-c1-03, who: rebecca, it: "Buongiorno! Il conto, per favore! Vado via!", sv: "God morgon! Notan, tack! Jag ger mig av!", cl: "God-dag! Notan, för vänlighet! Jag-går bort!"}
-      - {id: L032-c1-04, who: ottavio, it: "Va via, signora? Quando?", sv: "Ger ni er av, signora? När?", cl: "Ni-går bort, fru? När?"}
-      - {id: L032-c1-05, who: rebecca, it: "Adesso! Torno in Australia! E non torno mai più!", sv: "Nu! Jag åker tillbaka till Australien! Och jag kommer aldrig mer tillbaka!", cl: "Nu! Jag-återvänder till Australien! Och inte jag-återvänder aldrig mer!"}
+      - {id: L032-c1-04, who: ottavio, it: "Va via, signora?", sv: "Ger ni er av, signora?", cl: "Ni-går bort, fru?"}
+      - {id: L032-c1-05, who: rebecca, it: "Torno in Australia! E non torno mai più!", sv: "Jag åker tillbaka till Australien! Och jag kommer aldrig mer tillbaka!", cl: "Jag-återvänder till Australien! Och inte jag-återvänder aldrig mer!"}
       - {id: L032-c1-06, action: {sv: "Ottavio slår in notan. Det tar tid, för kassaapparaten är från 2004 och varje dag är en egen vara. Remsan ringlar över disken, ner på golvet och rullar ihop sig. En katt har fått en ny leksak.", en: ""}}
       - {id: L032-c1-07, it: "Il taxi aspetta.", sv: "Taxin väntar.", cl: "Taxin väntar."}
       - {id: L032-c1-08, who: rebecca, it: "Arrivederci a tutti!", sv: "Adjö, allihop!", cl: "På-återseende till alla!"}
       - {id: L032-c1-09, it: "Rebecca esce.", sv: "Rebecca går ut.", cl: "Rebecca går-ut."}
       - {id: L032-c1-10, it: "Rebecca torna.", sv: "Rebecca kommer tillbaka.", cl: "Rebecca återvänder."}
       - {id: L032-c1-11, who: rebecca, it: "La chiave!", sv: "Nyckeln!", cl: "Nyckeln!"}
-      - {id: L032-c1-12, action: {sv: "Den har hon glömt att lämna. Hon glömmer det igen.", en: ""}}
-      - {id: L032-c1-13, it: "Esce.", sv: "Hon går ut.", cl: "Går-ut."}
-      - {id: L032-c1-14, it: "Torna.", sv: "Hon kommer tillbaka.", cl: "Återvänder."}
-      - {id: L032-c1-15, who: rebecca, it: "Ciao, gatti!", sv: "Hej då, katter!", cl: "Hej, katter!"}
-      - {id: L032-c1-16, action: {sv: "Alla åtta ska ha varsin klapp.", en: ""}}
-      - {id: L032-c1-17, who: arianna, it: "Ma… esce o entra?", sv: "Men… går hon ut eller in?", cl: "Men… hon-går-ut eller går-in?"}
-      - {id: L032-c1-18, who: rebecca, it: "Adesso esco!", sv: "Nu går jag ut!", cl: "Nu jag-går-ut!"}
-      - {id: L032-c1-19, who: raul, it: "Esce, torna, esce, torna…", sv: "Ut, tillbaka, ut, tillbaka…", cl: "Hon-går-ut, återvänder, går-ut, återvänder…"}
-      - {id: L032-c1-20, action: {sv: "Taxichauffören kommer in. Det är samma chaufför som de senaste hundra gångerna.", en: ""}}
-      - {id: L032-c1-21, who: tassista, it: "Allora, signora? Viene o non viene?", sv: "Nå, signora? Kommer ni eller kommer ni inte?", cl: "Nå, fru? Ni-kommer eller inte ni-kommer?"}
-      - {id: L032-c1-22, who: rebecca, it: "Vengo, vengo!", sv: "Jag kommer, jag kommer!", cl: "Jag-kommer, jag-kommer!"}
-      - {id: L032-c1-23, action: {sv: "Det har han hört förut. Han tar en kopp ur rätt skåp utan att leta och slår sig ner vid frukostbordet.", en: ""}}
-      - {id: L032-c1-24, who: tassista, it: "Io aspetto. Un cappuccino, per favore!", sv: "Jag väntar. En cappuccino, tack!", cl: "Jag väntar. En cappuccino, för vänlighet!"}
-      - {id: L032-c1-25, who: ottavio, it: "E il conto, signora?", sv: "Och notan, signora?", cl: "Och notan, fru?"}
-      - {id: L032-c1-26, who: rebecca, it: "Pago dopo! Prima cerco un bancomat.", sv: "Jag betalar sedan! Först letar jag efter en bankomat.", cl: "Jag-betalar efteråt! Först jag-söker en bankomat."}
-      - {id: L032-c1-27, who: tassista, it: "Il solito?", sv: "Det vanliga?", cl: "Det vanliga?"}
-      - {id: L032-c1-28, who: rebecca, it: "Il solito!", sv: "Det vanliga!", cl: "Det vanliga!"}
-      - {id: L032-c1-29, action: {sv: "Chauffören sveper sin cappuccino. Rebecca hoppar in i taxin. Resväskan får stå kvar.", en: ""}}
-      - {id: L032-c1-30, it: "Il taxi va via.", sv: "Taxin kör iväg.", cl: "Taxin går bort."}
-      - {id: L032-c1-31, who: arianna, it: "Il solito? Che cosa vuol dire?", sv: "Det vanliga? Vad betyder det?", cl: "Det vanliga? Vad sak vill säga?"}
-      - {id: L032-c1-32, who: ottavio, it: "Non lo so.", sv: "Jag vet inte.", cl: "Inte det jag-vet."}
-      - {id: L032-c1-33, who: raul, it: "Non preoccuparti!", sv: "Oroa dig inte!", cl: "Inte oroa-dig!"}
+      - {id: L032-c1-12, action: {sv: "Den har hon glömt att lämna. Nu glömmer hon att gå.", en: ""}}
+      - {id: L032-c1-13, who: arianna, it: "Ma… esce o entra?", sv: "Men… går hon ut eller in?", cl: "Men… hon-går-ut eller går-in?"}
+      - {id: L032-c1-14, who: rebecca, it: "Adesso esco!", sv: "Nu går jag ut!", cl: "Nu jag-går-ut!"}
+      - {id: L032-c1-15, who: raul, it: "Esce, torna, esce, torna…", sv: "Ut, tillbaka, ut, tillbaka…", cl: "Hon-går-ut, återvänder, går-ut, återvänder…"}
+      - {id: L032-c1-16, action: {sv: "Taxichauffören kommer in. Det är samma chaufför som de senaste hundra gångerna.", en: ""}}
+      - {id: L032-c1-17, who: tassista, it: "Allora, signora? Viene o non viene?", sv: "Nå, signora? Kommer ni eller kommer ni inte?", cl: "Nå, fru? Ni-kommer eller inte ni-kommer?"}
+      - {id: L032-c1-18, who: rebecca, it: "Vengo, vengo!", sv: "Jag kommer, jag kommer!", cl: "Jag-kommer, jag-kommer!"}
+      - {id: L032-c1-19, action: {sv: "Det har han hört förut. Han tar en kopp ur rätt skåp utan att leta och slår sig ner vid frukostbordet.", en: ""}}
+      - {id: L032-c1-20, who: tassista, it: "Io aspetto. Un cappuccino, per favore!", sv: "Jag väntar. En cappuccino, tack!", cl: "Jag väntar. En cappuccino, för vänlighet!"}
+      - {id: L032-c1-21, who: ottavio, it: "E il conto, signora?", sv: "Och notan, signora?", cl: "Och notan, fru?"}
+      - {id: L032-c1-22, who: rebecca, it: "Pago dopo! Prima cerco un bancomat.", sv: "Jag betalar sedan! Först letar jag efter en bankomat.", cl: "Jag-betalar efteråt! Först jag-söker en bankomat."}
+      - {id: L032-c1-23, who: tassista, it: "Il solito?", sv: "Det vanliga?", cl: "Det vanliga?"}
+      - {id: L032-c1-24, who: rebecca, it: "Il solito!", sv: "Det vanliga!", cl: "Det vanliga!"}
+      - {id: L032-c1-25, action: {sv: "Chauffören sveper sin cappuccino. Rebecca hoppar in i taxin. Resväskan får stå kvar.", en: ""}}
+      - {id: L032-c1-26, it: "Il taxi va via.", sv: "Taxin kör iväg.", cl: "Taxin går bort."}
+      - {id: L032-c1-27, who: arianna, it: "Il solito? Che cosa vuol dire?", sv: "Det vanliga? Vad betyder det?", cl: "Det vanliga? Vad sak vill säga?"}
+      - {id: L032-c1-28, who: ottavio, it: "Non lo so.", sv: "Jag vet inte.", cl: "Inte det jag-vet."}
+      - {id: L032-c1-29, who: raul, it: "Non preoccuparti!", sv: "Oroa dig inte!", cl: "Inte oroa-dig!"}
     shows_notes: []
 
   - id: L032-c2
     title: {sv: "Un caffè ogni mattina", en: ""}
-    et: 125
+    et: 110
     lines:
       - {id: L032-c2-01, action: {sv: "Arianna får tillbaka notan från katten. När hon rullar ut den ser hon samma rad om och om igen.", en: ""}}
       - {id: L032-c2-02, who: arianna, it: "Un caffè ogni mattina?", sv: "En kaffe varje morgon?", cl: "En kaffe varje morgon?"}
@@ -81,26 +77,23 @@ chapters:
       - {id: L032-c2-05, who: rebecca, it: "Non vado via. Pago domani!", sv: "Jag åker inte. Jag betalar i morgon!", cl: "Inte jag-går bort. Jag-betalar i-morgon!"}
       - {id: L032-c2-06, who: arianna, it: "Il caffè è per Lei, signora?", sv: "Är kaffet till er, signora?", cl: "Kaffet är för Er, fru?"}
       - {id: L032-c2-07, who: rebecca, it: "Per me? Mai! Non bevo caffè!", sv: "Till mig? Aldrig! Jag dricker inte kaffe!", cl: "För mig? Aldrig! Inte jag-dricker kaffe!"}
-      - {id: L032-c2-08, action: {sv: "Raul går förbi med en rykande kopp på en bricka.", en: ""}}
+      - {id: L032-c2-08, action: {sv: "Raul går förbi med en bricka: en rykande kopp, och gårdagens tomma med rött läppstift på kanten.", en: ""}}
       - {id: L032-c2-09, who: arianna, it: "Raul, dove va questo caffè?", sv: "Raul, vart går det här kaffet?", cl: "Raul, var går detta kaffe?"}
       - {id: L032-c2-10, who: raul, it: "In ufficio.", sv: "Till kontoret.", cl: "I kontor."}
-      - {id: L032-c2-11, action: {sv: "Arianna har inte glömt den varma koppen där inne.", en: ""}}
-      - {id: L032-c2-12, who: arianna, it: "Chi va in ufficio?", sv: "Vem går till kontoret?", cl: "Vem går i kontor?"}
-      - {id: L032-c2-13, who: ottavio, it: "Nessuno, signora. In ufficio non va mai nessuno.", sv: "Ingen, signora. Ingen går någonsin till kontoret.", cl: "Ingen, fru. I kontor inte går aldrig ingen."}
-      - {id: L032-c2-14, action: {sv: "På brickan står också gårdagens kopp, tom. På kanten sitter rött läppstift.", en: ""}}
-      - {id: L032-c2-15, who: raul, it: "Il caffè va, la tazza torna. Ogni giorno la stessa procedura!", sv: "Kaffet går dit, koppen kommer tillbaka. Samma procedur varje dag!", cl: "Kaffet går, koppen återvänder. Varje dag den samma proceduren!"}
-      - {id: L032-c2-16, who: rebecca, it: "E io pago!", sv: "Och det är jag som betalar!", cl: "Och jag betalar!"}   # also a famous line of Totò's (47 morto che parla, 1950; it.wikiquote, read 2026-12-26)
-      - {id: L032-c2-17, action: {sv: "Ottavio stirrar på Raul. Raul studerar taket.", en: ""}}
-      - {id: L032-c2-18, who: arianna, it: "Andiamo! Venite!", sv: "Nu går vi! Kom!", cl: "Vi-går! Kom-ni!"}
-      - {id: L032-c2-19, who: rebecca, it: "Vengo anch'io!", sv: "Jag kommer också!", cl: "Jag-kommer också jag!"}
-      - {id: L032-c2-20, action: {sv: "Raul ställer koppen innanför direktörens dörr och stänger, som varje morgon. De andra smyger efter. Strax klirrar en sked mot porslin.", en: ""}}
-      - {id: L032-c2-21, who: arianna, it: "C'è qualcuno!", sv: "Det är någon där!", cl: "Där-är någon!"}
-      - {id: L032-c2-22, action: {sv: "Skeden tystnar.", en: ""}}
-      - {id: L032-c2-23, it: "Silenzio.", sv: "Tystnad.", cl: "Tystnad."}
-      - {id: L032-c2-24, action: {sv: "Dörren glider upp, mycket långsamt.", en: ""}}
-      - {id: L032-c2-25, it: "Esce… un gatto.", sv: "Ut kommer… en katt.", cl: "Går-ut… en katt."}
-      - {id: L032-c2-26, action: {sv: "Den har skum på morrhåren. Ottavio bugar djupt.", en: ""}}
-      - {id: L032-c2-27, who: ottavio, it: "Buongiorno, direttore!", sv: "God morgon, herr direktör!", cl: "God-dag, direktör!"}
+      - {id: L032-c2-11, who: arianna, it: "Chi va in ufficio?", sv: "Vem går till kontoret?", cl: "Vem går i kontor?"}
+      - {id: L032-c2-12, who: ottavio, it: "Nessuno, signora. In ufficio non va mai nessuno.", sv: "Ingen, signora. Ingen går någonsin till kontoret.", cl: "Ingen, fru. I kontor inte går aldrig ingen."}
+      - {id: L032-c2-13, who: raul, it: "Il caffè va, la tazza torna. Ogni giorno la stessa procedura!", sv: "Kaffet går dit, koppen kommer tillbaka. Samma procedur varje dag!", cl: "Kaffet går, koppen återvänder. Varje dag den samma proceduren!"}
+      - {id: L032-c2-14, who: rebecca, it: "E io pago!", sv: "Och det är jag som betalar!", cl: "Och jag betalar!"}   # also a famous line of Totò's (47 morto che parla, 1950; it.wikiquote, read 2026-12-26)
+      - {id: L032-c2-15, action: {sv: "Ottavio stirrar på Raul. Raul studerar taket.", en: ""}}
+      - {id: L032-c2-16, who: arianna, it: "Andiamo! Venite!", sv: "Nu går vi! Kom!", cl: "Vi-går! Kom-ni!"}
+      - {id: L032-c2-17, who: rebecca, it: "Vengo anch'io!", sv: "Jag kommer också!", cl: "Jag-kommer också jag!"}
+      - {id: L032-c2-18, action: {sv: "Raul ställer koppen innanför direktörens dörr och stänger, som varje morgon. De andra smyger efter. Strax klirrar en sked mot porslin.", en: ""}}
+      - {id: L032-c2-19, who: arianna, it: "C'è qualcuno!", sv: "Det är någon där!", cl: "Där-är någon!"}
+      - {id: L032-c2-20, it: "Silenzio.", sv: "Tystnad.", cl: "Tystnad."}
+      - {id: L032-c2-21, action: {sv: "Skeden har stannat. Dörren glider upp, mycket långsamt.", en: ""}}
+      - {id: L032-c2-22, it: "Esce… un gatto.", sv: "Ut kommer… en katt.", cl: "Går-ut… en katt."}
+      - {id: L032-c2-23, action: {sv: "Den har skum på morrhåren. Ottavio bugar djupt.", en: ""}}
+      - {id: L032-c2-24, who: ottavio, it: "Buongiorno, direttore!", sv: "God morgon, herr direktör!", cl: "God-dag, direktör!"}
     shows_notes: []
 
 exercises:
@@ -116,7 +109,7 @@ exercises:
   - id: L032-e02
     after: L032-c1
     type: gap
-    line: L032-c1-18
+    line: L032-c1-14
     et: 15
     it: "Adesso ___!"
     context: {sv: "Rebecca svarar Arianna om sig själv. Den här gången menar hon det.", en: ""}
@@ -136,7 +129,7 @@ exercises:
   - id: L032-e04
     after: L032-c1
     type: gap
-    line: L032-c1-24
+    line: L032-c1-20
     et: 15
     it: "Io ___. Un cappuccino, per favore!"
     context: {sv: "Chauffören slår sig ner. Han har gott om tid.", en: ""}
@@ -148,7 +141,7 @@ exercises:
   - id: L032-e05
     after: L032-c1
     type: translate
-    line: L032-c1-21
+    line: L032-c1-17
     et: 20
     sv: "Kommer ni eller kommer ni inte? (artigt, till signora)"
     it: "Viene o non viene?"
@@ -157,7 +150,7 @@ exercises:
   - id: L032-e06
     after: L032-c1
     type: translate
-    line: L032-c1-25
+    line: L032-c1-21
     et: 20
     sv: "Och notan, signora?"
     it: "E il conto, signora?"
@@ -166,7 +159,7 @@ exercises:
   - id: L032-e07
     after: L032-c1
     type: gap
-    line: L032-c1-26
+    line: L032-c1-22
     et: 15
     it: "Pago ___! Prima cerco un bancomat."
     context: {sv: "Först bankomaten, sedan pengarna.", en: ""}
@@ -199,7 +192,7 @@ exercises:
   - id: L032-e10
     after: L032-c2
     type: gap
-    line: L032-c2-12
+    line: L032-c2-11
     et: 15
     it: "Chi ___ in ufficio?"
     context: {sv: "Arianna undrar vem som går till kontoret.", en: ""}
@@ -211,19 +204,7 @@ exercises:
   - id: L032-e11
     after: L032-c2
     type: gap
-    line: L032-c2-15
-    et: 15
-    it: "Il caffè va, la tazza ___."
-    context: {sv: "Koppen kommer tillbaka, säger Raul.", en: ""}
-    options:
-      - {it: "torna", correct: true}
-      - {it: "torno", approved: false, feedback: {sv: "*Torno* = jag kommer tillbaka. Koppen kommer tillbaka: *torna*.", en: ""}}
-      - {it: "torni", approved: false, feedback: {sv: "*Torni* = du kommer tillbaka. Koppen kommer tillbaka: *torna*.", en: ""}}
-
-  - id: L032-e12
-    after: L032-c2
-    type: gap
-    line: L032-c2-18
+    line: L032-c2-16
     et: 15
     it: "Andiamo! ___!"
     context: {sv: "Arianna ropar till Raul, Ottavio och Rebecca.", en: ""}
@@ -232,26 +213,26 @@ exercises:
       - {it: "Vieni", approved: false, feedback: {sv: "*Vieni* säger man till en. De är flera: *venite*.", en: ""}}
       - {it: "Vengo", approved: false, feedback: {sv: "*Vengo* = jag kommer. Hon ropar till de andra: *venite*.", en: ""}}
 
-  - id: L032-e13
+  - id: L032-e12
     after: L032-c2
     type: translate
-    line: L032-c2-19
+    line: L032-c2-17
     et: 20
     sv: "Jag kommer också!"
     it: "Vengo anch'io!"
     accept: ["Anch'io vengo!", "Vengo anche io!", "Anche io vengo!"]
 
-  - id: L032-e14
+  - id: L032-e13
     after: L032-c2
     type: dictation
-    line: L032-c2-21
+    line: L032-c2-19
     et: 15
 
-  - id: L032-e15
+  - id: L032-e14
     after: L032-c2
     type: speak
-    line: L032-c1-19
+    line: L032-c2-13
     et: 15
-    it: "Esce, torna, esce, torna…"
+    it: "Il caffè va, la tazza torna."
 
 dessert: d-caffe-sospeso

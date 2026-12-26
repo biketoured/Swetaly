@@ -7,7 +7,7 @@ covers:
   conj: are
   tense: presente
   persons: [io, tu, lei]
-  skip: [L006-c1-16, L014-c1-14, L014-c2-02, L017-c1-08, L032-c1-14]   # commands (Taglia! Guarda!), not "han/hon"; L032-c1-14 "Torna." is one word, nothing to go on
+  skip: [L006-c1-16, L014-c1-14, L014-c2-02, L017-c1-08]   # commands (Taglia! Guarda!), not "han/hon"
 title:
   sv: "Verb på *-are*: jag, du, han, hon"
   en: ""
