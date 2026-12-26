@@ -1,9 +1,11 @@
 // The quiet backup reminder on the lesson-end screen (Edvard, 2026-12-13): one line and a button when the last backup
-// is more than CONFIG.backupReminderDays old, on Tuesdays, Thursdays and Sundays only (Edvard, 2026-12-26). It states a fact and never blames. After a backup it says how that went.
+// is more than CONFIG.backupReminderDays old, on Tuesdays, Thursdays and Sundays only (Edvard, 2026-12-26). It states a fact, says where to put
+// the file (a place outside the phone, named as on this kind of phone) and never blames. After a backup it says how that went.
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { backupDue, isReminderDay } from '../storage/backup';
 import { useApp } from './AppContext';
+import { phoneKind } from './HomeScreenHint';
 import { useBackup } from './useBackup';
 
 export function BackupLine() {
@@ -30,7 +32,7 @@ export function BackupLine() {
   const date = last && new Date(last).toLocaleDateString(settings.uiLang === 'sv' ? 'sv-SE' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
   return (
     <div className="backupline">
-      <p ref={line} tabIndex={-1} role="status">{result?.msg ?? (date ? t('end.backupOld', { date }) : t('end.backupNone'))}</p>
+      <p ref={line} tabIndex={-1} role="status">{result?.msg ?? `${date ? t('end.backupOld', { date }) : t('end.backupNone')} ${t(`settings.backupWhere.${phoneKind()}`)}`}</p>
       {!result?.ok && <button type="button" disabled={busy} onClick={() => void run()}>{t('end.backupSave')}</button>}
     </div>
   );

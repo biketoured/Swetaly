@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useApp, THEMES, type Theme, type Settings } from './AppContext';
 import { importBackup, BackupError } from '../storage/backup';
+import { phoneKind } from './HomeScreenHint';
 import { useBackup } from './useBackup';
 import { italianVoiceName, setSpeechRate, speechAvailable, recognitionAvailable } from './speech';
 import { Rich, TopBar } from './parts';
@@ -109,6 +110,7 @@ export function SettingsScreen({ onBack }: { onBack: () => void }) {
 
       <h2>{t('settings.backupTitle')}</h2>
       <p className="muted">{lastBackup ? t('settings.lastBackup', { date: new Date(lastBackup).toLocaleDateString(settings.uiLang === 'sv' ? 'sv-SE' : 'en-GB') }) : t('settings.noBackup')}</p>
+      <p className="muted">{t(`settings.backupWhere.${phoneKind()}`)}</p>
       <button type="button" className="primary" onClick={() => void backup()}>{t('settings.backupNow')}</button>
       <button type="button" onClick={() => fileRef.current?.click()}>{t('settings.import')}</button>
       <input ref={fileRef} type="file" accept=".txt,.json,text/plain,application/json" hidden

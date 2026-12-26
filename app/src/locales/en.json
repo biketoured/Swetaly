@@ -323,6 +323,7 @@
     "lastBackup": "Last backup: {{date}}",
     "noBackup": "No backup made yet.",
     "backupNow": "Back up now",
+    "backupWhere": { "android": "Save a backup in Google Drive or email it to yourself.", "ios": "Save a backup in Files (iCloud Drive) or email it to yourself.", "other": "Save a backup in the cloud or email it to yourself." },
     "backupShared": "The backup was sent. Keep the file somewhere safe.",
     "backupDownloaded": "The backup was downloaded.",
     "backupFailed": "The backup failed: {{error}}",

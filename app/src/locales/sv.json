@@ -323,6 +323,7 @@
     "lastBackup": "Senaste backup: {{date}}",
     "noBackup": "Ingen backup gjord än.",
     "backupNow": "Gör backup nu",
+    "backupWhere": { "android": "Spara en backup i Google Drive eller mejla den till dig själv.", "ios": "Spara en backup i Filer (iCloud Drive) eller mejla den till dig själv.", "other": "Spara en backup i molnet eller mejla den till dig själv." },
     "backupShared": "Backupen är skickad. Spara filen på ett säkert ställe.",
     "backupDownloaded": "Backupen är nedladdad.",
     "backupFailed": "Backupen misslyckades: {{error}}",

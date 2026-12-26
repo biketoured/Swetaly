@@ -40,7 +40,7 @@ test('no backup yet: nothing for the first two weeks, then the line', async () =
   expect(line()).toBeNull();
   cleanup();
   await show(15);
-  expect(line()!.textContent).toBe('Dina framsteg finns bara i telefonen än så länge.Spara backup');
+  expect(line()!.textContent).toBe('Dina framsteg finns bara i telefonen än så länge. Spara en backup i molnet eller mejla den till dig själv.Spara backup');
 });
 
 test('an old backup shows its date; a recent one shows nothing, however long the history', async () => {
@@ -61,6 +61,19 @@ test('only on Tuesdays, Thursdays and Sundays, by the learning day that starts a
   cleanup();
   await show(30, undefined, undefined, NOW + 2 * DAY);   // Tuesday
   expect(line()).toBeTruthy();
+});
+
+test('the line names the place as it is called on this kind of phone', async () => {
+  const ua = vi.spyOn(navigator, 'userAgent', 'get');
+  try {
+    ua.mockReturnValue('Mozilla/5.0 (Linux; Android 15) Chrome/140 Mobile');
+    await show(30);
+    expect(line()!.textContent).toContain('Spara en backup i Google Drive eller mejla den till dig själv.');
+    cleanup();
+    ua.mockReturnValue('Mozilla/5.0 (iPhone; CPU iPhone OS 19_0 like Mac OS X) Safari');
+    await show(30);
+    expect(line()!.textContent).toContain('Spara en backup i Filer (iCloud Drive) eller mejla den till dig själv.');
+  } finally { ua.mockRestore(); }
 });
 
 test('a backup that works: it is dated, the button goes and the line says so, with the focus', async () => {
