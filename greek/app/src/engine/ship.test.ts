@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { AppEvent } from './events';
 import { learningDay } from './day';
-import { arrival, lessonWind, nextIsland, reached, voyageOf, windDays } from './ship';
+import { arrival, dojoAnswers, nextIsland, reached, voyageOf, windDays, windToday } from './ship';
 
 /** local time, December 2026 */
 const at = (d: number, h: number, m = 0) => new Date(2026, 11, d, h, m).getTime();
@@ -10,11 +10,30 @@ let n = 0;
 const id = (p: string) => `${p}${String(n++).padStart(4, '0')}`;
 const finish = (ts: number): AppEvent => ({ id: id('f'), ts, type: 'lesson-finish', lessonId: 'L001', practice: false, firstTryRight: 1, firstTryChecked: 1, minutes: 5 });
 const uttal = (ts: number): AppEvent => ({ id: id('u'), ts, type: 'uttal', lessonId: 'U01', score: 90, words: [] });
+const dojo = (ts: number, count: number): AppEvent[] => Array.from({ length: count }, (_, i): AppEvent => {
+  const b = { id: id('d'), ts: ts + i };                                      // all three dojos, and every kind of answer
+  return i % 4 === 0 ? { ...b, type: 'answer', wordId: 'w', card: 'recognise', rating: 1, source: 'self', where: 'dojo' }
+    : i % 4 === 1 ? { ...b, type: 'dont-know', wordId: 'w', card: 'produce', where: 'dojo' }
+    : i % 4 === 2 ? { ...b, type: 'grammar', pointId: 'p', drillId: 'x', grade: 'wrong', where: 'dojo' } : { ...b, type: 'known', wordId: 'w' };
+});
 const island = (ts: number, islandId: string, wind: number, fair = true): AppEvent => ({ id: id('i'), ts, type: 'island', islandId, wind, fair });
 
 describe('wind', () => {
   it('comes with a finished lesson, a replay and an Uttal lesson, once per learning day', () => {
     expect(windDays([finish(at(9, 10)), finish(at(9, 20)), uttal(at(11, 8)), finish(at(12, 2))])).toEqual([learningDay(at(9, 10)), learningDay(at(11, 8))]);   // 02:00 on the 12th is still the 11th
+  });
+  it('comes with ten answers in the dojos on one learning day, not nine, and not ten over two days', () => {
+    expect(windDays(dojo(at(9, 10), 9))).toEqual([]);
+    expect(windDays([...dojo(at(9, 10), 6), ...dojo(at(10, 2), 4)])).toEqual([learningDay(at(9, 10))]);
+    expect(windDays([...dojo(at(9, 10), 6), ...dojo(at(10, 5), 6)])).toEqual([]);
+    expect(arrival(dojo(at(9, 10), 10), route, at(10, 8))).toMatchObject({ islandId: 'kea', fair: true });
+  });
+  it('an undone dojo answer and an answer in a lesson do not count', () => {
+    const ten = dojo(at(9, 10), 10), undo: AppEvent = { id: id('x'), ts: at(9, 11), type: 'undo', target: ten[0].id };
+    expect(windDays([...ten, undo])).toEqual([]);
+    expect(dojoAnswers([...ten, undo, ...dojo(at(9, 12), 1)], at(9, 13))).toBe(10);
+    const inLesson = Array.from({ length: 12 }, (): AppEvent => ({ id: id('l'), ts: at(9, 9), type: 'answer', wordId: 'w', card: 'recognise', rating: 3, source: 'self', where: 'review' }));
+    expect(windDays(inLesson)).toEqual([]);
   });
 });
 
@@ -45,7 +64,7 @@ describe('the next island', () => {
     expect(nextIsland(log.slice(0, 2), route)).toBe('serifos');
     expect(nextIsland(log, route)).toBeNull();
     expect(arrival([...log, finish(at(20, 9))], route, at(21, 9))).toBeNull();
-    expect(lessonWind([...log, finish(at(20, 9))], route, at(20, 9))).toBeNull();
+    expect(windToday([...log, finish(at(20, 9))], route, at(20, 9))).toBeNull();
     expect(voyageOf([...log, finish(at(20, 9))], route)).toMatchObject({ here: 'sifnos', next: null, sailing: false });
   });
 });
@@ -72,15 +91,21 @@ describe('the ship under way', () => {
   });
   it('the lesson end names tomorrow\'s island', () => {
     const log = [finish(at(9, 8))];
-    expect(lessonWind(log, route, at(9, 8))).toEqual({ to: 'kea', already: false });
+    expect(windToday(log, route, at(9, 8))).toEqual({ to: 'kea', already: false });
     log.push(finish(at(9, 9)));
-    expect(lessonWind(log, route, at(9, 9))).toEqual({ to: 'kea', already: true });
+    expect(windToday(log, route, at(9, 9))).toEqual({ to: 'kea', already: true });
     log.push(finish(at(10, 1)));                                              // 01:00: still the same learning day
-    expect(lessonWind(log, route, at(10, 1))).toEqual({ to: 'kea', already: true });
+    expect(windToday(log, route, at(10, 1))).toEqual({ to: 'kea', already: true });
+  });
+  it('ten dojo answers and a lesson on one day are one wind', () => {
+    const ten = dojo(at(9, 8), 10);
+    expect(windToday(ten, route, at(9, 9))).toEqual({ to: 'kea', already: false });
+    expect(windToday([...ten, finish(at(9, 10))], route, at(9, 10))).toEqual({ to: 'kea', already: true });
+    expect(windToday([...dojo(at(9, 8), 9), finish(at(9, 10))], route, at(9, 10))).toEqual({ to: 'kea', already: false });
   });
   it('an island still waiting from yesterday comes first', () => {
     const log = [finish(at(9, 8)), finish(at(10, 9))];                        // a lesson opened directly, before the main page was seen
-    expect(lessonWind(log, route, at(10, 9))).toEqual({ to: 'kythnos', already: false });
+    expect(windToday(log, route, at(10, 9))).toEqual({ to: 'kythnos', already: false });
     expect(arrival(log, route, at(10, 9))).toMatchObject({ islandId: 'kea', fair: true });
   });
 });

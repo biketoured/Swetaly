@@ -76,6 +76,31 @@ test('a lesson several days ago: one island, with the current; a lesson today: n
   expect(await islands(today)).toEqual([]);
 });
 
+test('the tenth dojo answer gives wind: said once under the card, not after the next answer, and not when a lesson had given it', async () => {
+  const answers = async (store: Store, n: number) => { for (let i = 0; i < n; i++) await store.append({ type: 'dont-know', wordId: Object.keys(content.words)[0], card: 'produce', where: 'dojo' }, Date.now() - 5000 + i); };
+  const due = async (store: Store) => { for (const w of content.lessons[0].newWords.slice(0, 4)) await store.append({ type: 'answer', wordId: w, card: 'recognise', rating: 1, source: 'self', where: 'lesson' }, Date.now() - 2 * DAY); };
+  const rate = async () => { await click(byName(/^Visa$/)!); await click(byName(/^Bra$/)!); };
+  const store = memoryStore();
+  await pass(store, 'L001', Date.now() - 3 * DAY);
+  await store.append({ type: 'island', islandId: 'kea', wind: learningDay(Date.now()) - 1, fair: true }, Date.now() - 6000);
+  await due(store); await answers(store, 8);
+  const r = await open(store, '#/dojo');
+  await rate();
+  expect(document.querySelector('.windline')).toBeNull();
+  await rate();
+  expect(text('[role=status] .windline')).toContain('Κύθνος');
+  await rate();
+  expect(document.querySelector('.windline')).toBeNull();
+  r.unmount();
+  const both = memoryStore();
+  await pass(both, 'L001', Date.now() - 3 * DAY); await pass(both, 'L001', Date.now() - 7000);
+  await due(both); await answers(both, 9);
+  await open(both, '#/dojo');
+  await rate();
+  expect((await both.all()).filter(e => e.type === 'answer' && e.where === 'dojo').length).toBe(1);
+  expect(document.querySelector('.windline')).toBeNull();
+});
+
 test('no arrival in the middle of a lesson: the card waits for the main page', async () => {
   const store = memoryStore();
   await pass(store, 'L001', Date.now() - DAY);

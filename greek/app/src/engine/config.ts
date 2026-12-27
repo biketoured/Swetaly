@@ -56,6 +56,8 @@ export const CONFIG = {
    *   self    Svårt / Bra / Lätt (rating 2 / 3 / 4)
    */
   uttal: { pass: 80, voice: [100, 70, 30] as const, self: { 2: 40, 3: 80, 4: 100 } as const },
+  /** This many answers in the dojos on one learning day give the ship wind, like a finished lesson (Edvard, 2026-12-27). */
+  dojoWind: 10,
   /** A wrong exercise or an "Igen" word comes back at most once more in the same lesson. */
   maxAttempts: 2,
   /** "Vet inte": no FSRS change, but the word is due again within this many days (decided 2026-12-05: 1–3). */

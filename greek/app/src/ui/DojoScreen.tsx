@@ -11,6 +11,7 @@ import { dojoQueue, hiddenPool, lockedQueue, moreWords, nextAhead } from '../eng
 import { CONFIG } from '../engine/config';
 import { RevealCard } from './answering';
 import { TopBar } from './parts';
+import { DojoWind } from './ship/WindLine';
 import type { AppEvent } from '../engine/events';
 
 export function DojoScreen({ onBack }: { onBack: () => void }) {
@@ -59,6 +60,7 @@ export function DojoScreen({ onBack }: { onBack: () => void }) {
       ) : (
         <div className="card"><p>{doneCount ? t('dojo.finished', { n: doneCount }) : t('dojo.nothingDue')}</p></div>
       )}
+      <DojoWind end={!w} />
       {history.length > 0 && (
         <button type="button" className="link" onClick={() => void undo()}>{t('dojo.undo')}</button>
       )}

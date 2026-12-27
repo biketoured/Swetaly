@@ -17,7 +17,7 @@ theme:
   sv: "Cento euro"
   en: ""
 scene:
-  sv: "Peschiera del Garda, dagen efter avskedet i Verona. Axel är på väg till Monza, men har ingen brådska."
+  sv: "Peschiera del Garda, dagen efter avskedet i Verona. Axel är på väg vidare till Monza, men har ingen brådska."
   en: ""
 grammar: [g-numeri]
 specials: []
@@ -54,7 +54,7 @@ chapters:
       - {id: L033-c1-16, who: axel, it: "Ottanta?! Lo comprerei, se fossi ricco. Ma non sono ricco.", sv: "Åttio?! Jag skulle köpa den, om jag vore rik. Men jag är inte rik.", cl: "Åttio?! Den jag-skulle-köpa, om jag-vore rik. Men inte jag-är rik."}
       - {id: L033-c1-17, action: {sv: "Axel pekar på ett par röda badbyxor i stället.", en: ""}}
       - {id: L033-c1-18, who: mercante, it: "Che taglia?", sv: "Vilken storlek?", cl: "Vilken storlek?"}
-      - {id: L033-c1-19, action: {sv: "Taglia känner Axel igen från tiramisun på vingården. Där betydde det skär. Han ser sig om efter en kniv.", en: ""}}
+      - {id: L033-c1-19, action: {sv: "Taglia känner Axel igen från tiramisun på vingården. Där betydde det skär. Han ser sig om efter en sax.", en: ""}}
       - {id: L033-c1-20, who: axel, it: "Taglio? Che cosa taglio?", sv: "Ska jag skära? Vad ska jag skära?", cl: "Jag-skär? Vad sak jag-skär?"}
       - {id: L033-c1-21, action: {sv: "Försäljaren håller badbyxorna mot Axels höfter och gissar storleken.", en: ""}}
       - {id: L033-c1-22, who: mercante, it: "La taglia! Quarantotto! … Quaranta euro.", sv: "Storleken! Fyrtioåtta! … Fyrtio euro.", cl: "Storleken! Fyrtioåtta! … Fyrtio euro."}

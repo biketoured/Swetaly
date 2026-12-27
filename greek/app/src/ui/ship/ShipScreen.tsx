@@ -6,6 +6,7 @@ import { Trans, useTranslation } from 'react-i18next';
 import { useApp } from '../AppContext';
 import { Web } from '../EndBack';
 import { Chart } from '../map/Chart';
+import { CONFIG } from '../../engine/config';
 import { snapshot } from '../../engine/summary';
 import { Deck } from './Deck';
 import IslandCard from './IslandCard';
@@ -47,7 +48,7 @@ export default function ShipScreen({ go, onBack }: { go: (hash: string) => void;
       <p className="sk-line">
         {sailing ? <Trans i18nKey={at ? 'ship.underWay' : 'ship.firstWay'} values={{ from: at ? bare(at.it) : plan.start.sv, island: name, nm: f.nm(to!.nm) }} components={G} />
           : !to ? t('ship.done', { total, nm: f.n(Math.round(trip.sailed)), place: plan.start.sv })
-          : <Trans i18nKey={at ? 'ship.nextIs' : 'ship.waiting'} values={{ island: bare(to.it), nm: f.nm(to.nm) }} components={G} />}
+          : <Trans i18nKey={at ? 'ship.nextIs' : 'ship.waiting'} values={{ island: bare(to.it), nm: f.nm(to.nm), answers: CONFIG.dojoWind }} components={G} />}
       </p>
       <button type="button" className="chartb" aria-label={t('ship.openMap')} onClick={() => go('#/karta/skepp')}><Chart trip={trip} /></button>
       {at ? (

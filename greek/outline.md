@@ -41,7 +41,7 @@ At most one grammar point per lesson. Extras teach no new words.
 **In all:** 63 words and 6 grammar points.
 
 ## The ship instead of the pizzas
-Any finished lesson, also one done again, gives wind. The next day (from 04:00) the ship is at the next island: in a fair wind when the lesson was yesterday, with the current when it was longer ago. One island per visit, and nothing is ever taken back.
+Any finished lesson, also one done again, gives wind, and so do ten answers in the dojos on one day. The next day (from 04:00) the ship is at the next island: in a fair wind when that was yesterday, with the current when it was longer ago. One island per visit, and nothing is ever taken back.
 
 A hundred islands in a fixed order, about 2,650 nautical miles: Piraeus, Cyclades (13), Crete (5), Dodecanese (20), North Aegean (12), Sporades (8), Cyclades again (19), Saronic Gulf (7), Peloponnese (5), Ionian Sea (11), ending at Ithaca. The list is `content/islands.yaml`.
 

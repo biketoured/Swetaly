@@ -9,6 +9,7 @@ import { lockedQueue, nextAhead, writeQueue } from '../engine/queues';
 import { useApp } from './AppContext';
 import { ProduceCard } from './ProduceCard';
 import { TopBar } from './parts';
+import { DojoWind } from './ship/WindLine';
 import { stopSpeech } from './speech';
 import { scrollTop } from './designMode';
 
@@ -38,6 +39,7 @@ export function WriteDojoScreen({ onBack }: { onBack: () => void }) {
       ) : (
         <div className="card"><p>{full ? t('writeDojo.full', { n: CONFIG.writeDojo.perDay }) : today ? t('writeDojo.finished', { n: today }) : t('writeDojo.nothingDue')}</p></div>
       )}
+      <DojoWind end={!wordId} />
     </main>
   );
 }

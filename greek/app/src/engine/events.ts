@@ -87,7 +87,7 @@ export interface UttalEvent extends Base {
   words: { it: string; voice: number | null; self: 2 | 3 | 4; heard?: string }[];
 }
 
-/** The ship came to an island (engine/ship.ts). `wind` = the learning day (a day number) whose lesson brought it there;
+/** The ship came to an island (engine/ship.ts). `wind` = the learning day (a day number) whose lesson or dojo answers brought it there;
  *  `fair` = that was the day before, so it came in a fair wind; otherwise with the current. */
 export interface IslandEvent extends Base { type: 'island'; islandId: string; wind: number; fair: boolean }
 

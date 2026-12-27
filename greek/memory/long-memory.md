@@ -11,6 +11,7 @@ Current facts only. When one changes, rewrite the line.
 
 ## The ship, the islands and the map (Edvard, 2026-12-27)
 - A hundred islands, also little-known ones. No animations. The design was left to Claude together with design agents.
+- Wind comes from a finished lesson (also a repeated one), an Uttal lesson, or ten answers in the three dojos together on one learning day (`dojoWind` in `app/src/engine/config.ts`). "Vet inte" and "Kan redan" count, undone answers don't.
 - Fixed route in `content/islands.yaml`; the build stops unless there are exactly 100. The log keeps island ids, so the order can change without losing progress (`tools/islands/README.md` says what must be recalculated).
 - The object words are a bonus: never counted as met, never in the Dojo. Names of islands ahead are shown; their cards are not.
 - The map shows what the Italian one does (Story, Namn, Städer, the exercise) plus Öar. Mount Athos is explained but never asked for: it isn't one of the 13 regions.

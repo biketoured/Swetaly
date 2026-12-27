@@ -9,6 +9,7 @@ import { duePoints, drillFor, openDrills } from '../engine/grammar';
 import { lockedQueue, nextAhead } from '../engine/queues';
 import { DrillView } from './DrillView';
 import { Rich, TopBar } from './parts';
+import { DojoWind } from './ship/WindLine';
 import { stopSpeech } from './speech';
 import { scrollTop } from './designMode';
 
@@ -46,6 +47,7 @@ export function GrammarDojoScreen({ onBack }: { onBack: () => void }) {
           </>}
         </div>
       )}
+      <DojoWind end={!drill} />
     </main>
   );
 }

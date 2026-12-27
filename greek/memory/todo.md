@@ -5,7 +5,6 @@ Open items only. When done, delete the line.
 ## Waiting for Edvard
 - [ ] (2026-12-27) **Try L001 on the phone.** Is the Greek voice there, and is it good? Does holding down a vowel give the accent? Can the phone hear his Greek? Is the joke clear? Are ten exercises right?
 - [ ] (2026-12-26) **A Greek speaker who reads the ten lessons once.** Not needed to start.
-- [ ] (2026-12-27) **Should a Dojo session give wind too?** Now only lessons (also repeated ones) and Uttal do. One place to change: `windDays` in `app/src/engine/ship.ts`.
 - [ ] (2026-12-27) **Try the ship and the map on the phone:** taps on small islands, the sound of the names, Android's Back.
 
 ## Next (Claude)
