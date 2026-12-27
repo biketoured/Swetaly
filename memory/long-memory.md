@@ -99,6 +99,7 @@ Current facts and rules only, grouped by topic. When a fact changes, rewrite the
 - Pricing anchors for later: HSK Nest €10/month, Babbel ≈ €96/year.
 
 ## Working with this repo (lessons for Claude)
+- **Obsolete material (Edvard, 2026-12-27):** remove it when it is no longer needed: old comparison pages, unused code, texts and drawings, temporary files. Check first that nothing points to it, and say what was deleted. Git keeps the history.
 - Start the app tests from `C:\Ego\…` with a capital C (or `cd /c/Ego/…` from another folder first): from `c:\…` vitest loads twice and `pizza.test.ts` fails with "reading 'config'".
 - Bash has no npm on PATH: `export PATH="/c/Program Files/nodejs:$PATH"`, then `node "/c/Program Files/nodejs/node_modules/npm/bin/npm-cli.js" run -s check` in `app/`. Python is not installed; use Node. PowerShell 5.1 mangles quotes in `git commit -m`: use Bash or `-F file`.
 - Scripted edits: small node scripts with exact single-match replacements (CRLF-safe). They are not idempotent: if one throws midway, rerun only the rest.

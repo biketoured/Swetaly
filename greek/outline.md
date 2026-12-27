@@ -41,11 +41,13 @@ At most one grammar point per lesson. Extras teach no new words.
 **In all:** 63 words and 6 grammar points.
 
 ## The ship instead of the pizzas
-A finished lesson gives wind. The next day the ship reaches a new island: with a tailwind the day right after, drifting in if you come later. One card per island: name, a drawing, and a fact.
+Any finished lesson, also one done again, gives wind. The next day (from 04:00) the ship is at the next island: in a fair wind when the lesson was yesterday, with the current when it was longer ago. One island per visit, and nothing is ever taken back.
 
-The ship's route has nothing to do with where the stories play out (Edvard, 2026-12-26): it only follows the days you study. An island can be on the route without being in a story, and the other way round.
+A hundred islands in a fixed order, about 2,650 nautical miles: Piraeus, Cyclades (13), Crete (5), Dodecanese (20), North Aegean (12), Sporades (8), Cyclades again (19), Saronic Gulf (7), Peloponnese (5), Ionian Sea (11), ending at Ithaca. The list is `content/islands.yaml`.
 
-Ten islands for the pilot, in sailing order: Κέα, Κύθνος, Σέριφος, Σίφνος, Μήλος, Πάρος, Νάξος, Αμοργός, Ίος, Σαντορίνη.
+Each island gives a card: its real shape and heights, a fact, and a thing the ship takes aboard with its Greek word. These words are a bonus: they don't count as met and never come up in the Dojo.
+
+The ship's route has nothing to do with where the stories play out (Edvard, 2026-12-26): it only follows the days you study.
 
 ## Rewriting a lesson later
 Change the story freely. The checker then lists what no longer fits, and Claude fixes it. To keep that list short:
@@ -59,4 +61,4 @@ Change the story freely. The checker then lists what no longer fits, and Claude 
 1. Copy the app's code from a committed version, with its own storage name, so Greek never mixes with the Italian progress.
 2. Greek voice, answer checking (η, ι, υ, ει, οι sound alike; ς and σ are the same letter; accents) and the verb and case drills.
 3. L001 all the way into the app, so Edvard can try it on his phone before the other nine are written.
-4. The other nine lessons, then the ship and the islands.
+4. The other nine lessons. (The ship, the islands and the map came first, 2026-12-27.)

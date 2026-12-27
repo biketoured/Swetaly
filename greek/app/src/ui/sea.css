@@ -1,0 +1,204 @@
+/* The ship, the islands and the map (ui/ship/, ui/map/; Edvard, 2026-12-27: no animations here). Colours first, one set per theme:
+     --i-*    an island's portrait: sea, the lines along its coast, the heights 0 25 100 250 500 1000 m (--i-l0 … --i-l5)
+     --obj-*  the things the ship takes aboard: one ink, one tint, paper
+     --m-*    the map; --m0 … --m4 are the painted regions
+     --sky*, --sea*, --r*, --wood* … the view from the deck
+   The text pairs are checked by scripts/check-colours.mjs, together with style.css. */
+:root {
+  --i-sea: #cfe6f3; --i-wline: #7fb2cf; --i-surf: #f4fafd; --i-near: #e9e6d8; --i-coast: #5f3f26; --i-l0: #f9ecce;
+  --i-l1: #f2d7a3; --i-l2: #e5b975; --i-l3: #d19350; --i-l4: #ad683a; --i-l5: #78422d; --i-frame: #5f3f26;
+  --i-pencil: #788a98; --obj-ink: #5f3f26; --obj-tint: #e5b975; --obj-paper: #ffffff; --m-sea: #cfe6f3;
+  --m-wline: #7fb2cf; --m-other: #e6e6dd; --m-blank: #f8f1e0; --m-pencil: #b6a888; --m-border: #fffaf0; --m0: #ecd6a0;
+  --m1: #d3d49a; --m2: #e8c08c; --m3: #bfcd9b; --m4: #dfcfa9; --m-relief: #7a5a34; --m-coast: #5f3f26;
+  --m-water: #7fb2cf; --m-ink: #14202b; --m-halo: #fffaf0; --m-pin: #a8431f; --m-hit: #f2a65a; --m-seaname: #2b6a91;
+  --sky1: #b7dbee; --sky2: #edf6fa; --sea1: #a8d1e7; --sea2: #8bc0dc; --sea3: #62a4c9; --sea4: #3d84ae; --far: #d8e2df;
+  --r1: #f0d29a; --r2: #dca35c; --r3: #c27a3c; --wood: #dda565; --wood2: #c08648; --cap: #a4663a; --cap2: #d59a5c;
+  --bulw: #ffffff; --bulw2: #174f86; --sail: #ffffff; --sail2: #d9e4eb; --rope: #8a6236; --deckink: #5a3d24;
+  --skysub: #44535e; --m-route: #a8431f; --ship-line: #5f3f26; --ship-hull: #174f86; --ship-sail: #fffaf0;
+  --ship-jib: #f2a65a;
+}
+html[data-theme="olympos"] {
+  --i-sea: #cfe1e8; --i-wline: #86afbf; --i-surf: #f6faf9; --i-near: #e4e5da; --i-coast: #3b4434; --i-l0: #f5f1e1;
+  --i-l1: #e4ddb9; --i-l2: #c9c592; --i-l3: #a0a770; --i-l4: #6c8156; --i-l5: #39573f; --i-frame: #3b4434;
+  --i-pencil: #85866f; --obj-ink: #3b4434; --obj-tint: #c9c592; --obj-paper: #fdfcf7; --m-sea: #cfe1e8;
+  --m-wline: #86afbf; --m-other: #e4e4da; --m-blank: #f7f4e9; --m-pencil: #aeac95; --m-border: #fdfcf5; --m0: #dcd9a3;
+  --m1: #bccba0; --m2: #e6d6b0; --m3: #a5bf98; --m4: #cfcfb0; --m-relief: #4a5a3c; --m-coast: #3b4434;
+  --m-water: #86afbf; --m-ink: #1b1d18; --m-halo: #fdfcf5; --m-pin: #7b4a94; --m-hit: #c3a3d6; --m-seaname: #38687e;
+  --sky1: #c3dbe2; --sky2: #f4f2ea; --sea1: #abcbd6; --sea2: #8fb7c6; --sea3: #6a9cb0; --sea4: #487f96; --far: #dbe2dc;
+  --r1: #d6d29c; --r2: #a9ae74; --r3: #778a57; --bulw: #fdfcf7; --bulw2: #35523f; --skysub: #474c44; --deckink: #4a3a26;
+  --m-route: #7b4a94; --ship-line: #3b4434; --ship-hull: #35523f; --ship-jib: #c3a3d6;
+}
+html[data-theme="aigaio-night"] {
+  --i-sea: #1b3850; --i-wline: #33607f; --i-surf: #6f9cb8; --i-near: #3d5160; --i-coast: #0a1826; --i-l0: #d7c5a3;
+  --i-l1: #c8ab7f; --i-l2: #b78c5a; --i-l3: #a16b3e; --i-l4: #834a2e; --i-l5: #5d3123; --i-frame: #8a7a5e;
+  --i-pencil: #5f7a90; --obj-ink: #5f3f26; --obj-tint: #c98f48; --obj-paper: #ddd0b3; --m-sea: #1b3850;
+  --m-wline: #33607f; --m-other: #22384c; --m-blank: #33475a; --m-pencil: #6b8094; --m-border: #0f2233; --m0: #7f6a40;
+  --m1: #626a41; --m2: #835a38; --m3: #4c664a; --m4: #6b644e; --m-relief: #e3ecf2; --m-coast: #0a1826;
+  --m-water: #4a7ea0; --m-ink: #eef3f6; --m-halo: #0f2233; --m-pin: #f0b45e; --m-hit: #9a5f27; --m-seaname: #9cc7e3;
+  --sky1: #0a1522; --sky2: #2b5270; --sea1: #234a68; --sea2: #1c3e59; --sea3: #16334b; --sea4: #10283c; --far: #35566b;
+  --r1: #6d6a5e; --r2: #5a4f45; --r3: #443a35; --wood: #6e4c30; --wood2: #543822; --cap: #4a301e; --cap2: #8a613c;
+  --bulw: #9fb2c2; --bulw2: #1f4263; --sail: #cfd9e2; --sail2: #a9b9c7; --rope: #b99a6c; --deckink: #1d130b;
+  --skysub: #bccad5; --m-route: #f0b45e; --ship-line: #0a1826; --ship-hull: #8fc4ec; --ship-sail: #efe5cf;
+  --ship-jib: #f0b45e;
+}
+html[data-theme="olympos-night"] {
+  --i-sea: #223842; --i-wline: #3f6471; --i-surf: #7c9fa8; --i-near: #45514c; --i-coast: #141a12; --i-l0: #cbc6af;
+  --i-l1: #b4af8e; --i-l2: #96956c; --i-l3: #72794f; --i-l4: #4b5d3c; --i-l5: #29412e; --i-frame: #7f8468;
+  --i-pencil: #6d796f; --obj-ink: #3b4434; --obj-tint: #9fa36c; --obj-paper: #d6d3be; --m-sea: #223842;
+  --m-wline: #3f6471; --m-other: #2b3834; --m-blank: #3c4740; --m-pencil: #77857a; --m-border: #1b221e; --m0: #6f6c40;
+  --m1: #4f6740; --m2: #7a6a4a; --m3: #3f5c43; --m4: #5f634d; --m-relief: #eef0e0; --m-coast: #141a12;
+  --m-water: #557f8d; --m-ink: #f0eee5; --m-halo: #1b221e; --m-pin: #d9bcea; --m-hit: #80609a; --m-seaname: #a4c8d4;
+  --sky1: #141815; --sky2: #3c5560; --sea1: #2f4a56; --sea2: #273f4a; --sea3: #20343d; --sea4: #1a2b32; --far: #465a5e;
+  --r1: #7d8a5a; --r2: #36442f; --r3: #26331f; --wood: #6b5136; --wood2: #523c27; --cap: #46331f; --cap2: #86663f;
+  --bulw: #a9b3a4; --bulw2: #37473a; --sail: #d3d6cb; --sail2: #afb5a6; --rope: #b99a6c; --deckink: #1b140c;
+  --skysub: #c9ccbf; --m-route: #d9bcea; --ship-line: #141a12; --ship-hull: #b4cfa8; --ship-sail: #efe5cf;
+  --ship-jib: #cdaee0;
+}
+
+/* Greek names inside Swedish sentences: a little heavier, never slanted */
+.gr { font-weight: 700; }
+/* a small round mark with the ship in it: "the ship is here" */
+.shipmark { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---------- portraits ---------- */
+.pt { display: block; width: 100%; height: auto; }
+.pt .sea { fill: var(--i-sea); } .pt .paper { fill: var(--paper); } .pt .near { fill: var(--i-near); }
+.pt .l0 { fill: var(--i-l0); } .pt .l1 { fill: var(--i-l1); } .pt .l2 { fill: var(--i-l2); } .pt .l3 { fill: var(--i-l3); } .pt .l4 { fill: var(--i-l4); } .pt .l5 { fill: var(--i-l5); }
+.pt .edge { fill: var(--i-coast); opacity: 0.3; }
+.pt .wl { fill: none; stroke: var(--i-wline); stroke-linejoin: round; } .pt .ws { fill: none; stroke: var(--i-sea); stroke-linejoin: round; } .pt .surf { fill: none; stroke: var(--i-surf); stroke-width: 3.4; stroke-linejoin: round; }
+.pt .coast { fill: none; stroke: var(--i-coast); stroke-linejoin: round; }
+.pt .frame { fill: none; stroke: var(--i-frame); } .pt .frame.on { fill: var(--paper); } .pt .bars { fill: var(--i-frame); }
+.pt .dots { fill: none; stroke: var(--i-pencil); stroke-width: 2.6; stroke-dasharray: 0.1 5.4; stroke-linecap: round; }
+/* what the ship takes aboard: black, one tint, paper */
+.thing { display: block; }
+.thing .i, .thing .c { fill: none; stroke-linecap: round; stroke-linejoin: round; } .thing .i { stroke: var(--obj-ink); stroke-width: 3; } .thing .c { stroke: var(--obj-paper); }
+.thing .s { fill: var(--obj-ink); } .thing .t { fill: var(--obj-tint); } .thing .p { fill: var(--obj-paper); }
+
+/* ---------- the main page's ship tile: the whole width ---------- */
+.tile.shiptile { grid-column: 1 / -1; flex-direction: row; justify-content: flex-start; gap: 0.9rem; min-height: 5rem; padding: 0.5rem 0.6rem 0.5rem 1.1rem; text-align: left; }
+.shiptile .tx { flex: 1; min-width: 0; } .shiptile .tile-label, .shiptile .tile-sub { display: block; line-height: 1.25; } .shiptile .tile-sub { font-size: 1rem; }
+.shiptile .pic { flex: none; width: 3.75rem; height: 3.75rem; } .tile.shiptile .pt { width: 100%; height: 100%; stroke: none; stroke-width: initial; }
+.tile.shiptile .pt .dots { stroke: currentColor; stroke-width: 3; }
+
+/* ---------- the ship's page: the deck, up to the top edge ---------- */
+main.skepp { padding-top: 0; }
+.sk { position: relative; margin: 0 -1rem; overflow: hidden; background: linear-gradient(var(--sky1), var(--sky2) 70%); color: var(--text); container-type: inline-size; }
+.sk .back { position: relative; z-index: 3; padding: calc(0.5rem + env(safe-area-inset-top)) 0.5rem 0; }
+.sk-name { position: relative; z-index: 3; padding: 0 1rem; margin: 0.1rem 0 -0.6rem; }
+.sk-name h1, .sk-name p { max-width: calc(60.5cqi - 1rem); }
+/* the name keeps clear of the sail: its longest word (--n letters) always fits */
+.sk-name h1 { margin: 0; font-size: min(2.2rem, calc((60.5cqi - 1rem) / (var(--n, 6) * 0.58))); line-height: 1.1; font-weight: 600; text-wrap: balance; }
+.sk-name p { margin: 0.1rem 0 0; font-size: 1rem; line-height: 1.3; color: var(--skysub); }
+.view { position: relative; }
+/* the island on the horizon is a button to its card, from the sky down to the water */
+.isle { position: absolute; z-index: 2; left: 0; top: 0; width: 100%; height: 36.5%; min-height: 0; margin: 0; padding: 0; border: 0; background: none; }
+.isle:active:not(:disabled) { transform: none; }
+.deck { display: block; width: 100%; height: auto; overflow: visible; }
+.skyl .s0 { fill: var(--far); } .skyl .s1 { fill: var(--r1); } .skyl .s2 { fill: var(--r2); } .skyl .s3 { fill: var(--r3); }
+.sea1 { fill: var(--sea1); } .sea2 { fill: var(--sea2); } .sea3 { fill: var(--sea3); } .sea4 { fill: var(--sea4); } .foam { fill: #fff; opacity: 0.75; }
+html[data-theme$="night"] .foam { opacity: 0.35; }
+.spar { fill: var(--cap2); stroke: var(--deckink); stroke-width: 1; } .stay { fill: none; stroke: var(--deckink); stroke-width: 1.2; } .furl, .jib { fill: var(--sail); stroke: var(--deckink); stroke-width: 1; }
+.ties, .sheet { fill: none; stroke: var(--rope); stroke-width: 3; } .sheet { stroke-width: 2; } .fold { fill: none; stroke: var(--sail2); stroke-width: 2; }
+.k-in { fill: var(--bulw); } .k-line { fill: none; stroke: var(--bulw2); stroke-width: 4; } .k-cap { fill: var(--cap); } .k-edge { fill: none; stroke: var(--cap2); stroke-width: 2.5; } .k-edge2 { fill: none; stroke: var(--cap); stroke-width: 2.5; }
+.k-deck { fill: var(--wood); } .k-plank { fill: none; stroke: var(--wood2); stroke-width: 1.4; } .k-king { fill: var(--wood2); opacity: 0.35; } .k-stem { fill: var(--cap); stroke: var(--deckink); stroke-width: 1; }
+.coil { fill: var(--rope); stroke: var(--deckink); stroke-width: 1.6; } .coil.top { fill: var(--cap2); } .coil.end { fill: none; stroke: var(--rope); stroke-width: 4; stroke-linecap: round; }
+/* the latest things, each on its own paper label with the word */
+.things { position: absolute; z-index: 2; left: 1rem; right: 1rem; bottom: 0.7rem; display: flex; justify-content: center; align-items: flex-end; gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
+.things li { flex: 1 1 0; min-width: 0; max-width: 7.4rem; }
+.things button { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; width: 100%; min-height: 48px; margin: 0; padding: 0.3rem 0.2rem 0.2rem; border: 1px solid var(--deckink); border-radius: 4px; background: var(--obj-paper); color: #14202b; line-height: 1.2; }
+.things .thing { width: 3.6rem; height: 3.6rem; } .things span { font-size: 0.98rem; text-align: center; max-width: 100%; overflow-wrap: anywhere; }
+@container (max-width: 21rem) { .things li:nth-child(n+3) { display: none; } .things .thing { width: 2.6rem; height: 2.6rem; } }
+.sk-line { margin: 0.8rem 0 0.7rem; line-height: 1.4; }
+.sk-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; margin-top: 0.75rem; } .sk-two.one { grid-template-columns: 1fr; }
+.sk-two button { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 60px; padding: 0.3rem 0.5rem; line-height: 1.25; }
+.sk-two b { font-size: 1.125rem; } .sk-two span { font-size: 0.95rem; color: var(--muted); }
+.log { margin-top: 1rem; border-top: 1px solid var(--stone); border-bottom: 1px solid var(--stone); }
+.log summary { display: flex; justify-content: space-between; align-items: center; min-height: 52px; list-style: none; color: var(--text); font-weight: 700; } .log summary::-webkit-details-marker { display: none; }
+.log summary .opens { font-weight: 400; color: var(--muted); font-size: 1rem; } .log h2 { font-size: 1.125rem; } .log .counts { margin: 0; } .log p { margin: 0.2rem 0; }
+.opens::after { content: ''; display: inline-block; width: 0.42em; height: 0.42em; margin-left: 0.55em; border: solid currentColor; border-width: 0 1.6px 1.6px 0; transform: translateY(-0.2em) rotate(45deg); }
+[open] > summary .opens::after { transform: translateY(0.05em) rotate(-135deg); }
+
+/* ---------- all islands and the cargo ---------- */
+.shiphead { display: flex; align-items: baseline; justify-content: space-between; gap: 0.75rem; margin: 0.6rem 0 0.1rem; } .shiphead h1 { margin: 0; } .shiphead span { color: var(--muted); white-space: nowrap; }
+.legbox { border: 1px solid var(--stone); border-radius: var(--radius); background: var(--paper); margin: 0.6rem 0; }
+.legbox summary { display: block; list-style: none; min-height: 48px; padding: 0.55rem 0.8rem 0.6rem; color: var(--text); } .legbox summary::-webkit-details-marker { display: none; }
+.legbox .t { display: flex; justify-content: space-between; align-items: baseline; gap: 0.6rem; } .legbox .t b { font-size: 1.2rem; line-height: 1.3; } .legbox .t .opens { color: var(--muted); font-size: 1rem; white-space: nowrap; }
+.legbox .sv { display: block; margin: 0; color: var(--muted); font-size: 0.95rem; line-height: 1.25; }
+.frieze { display: grid; grid-template-columns: repeat(auto-fill, minmax(30px, 1fr)); gap: 2px; margin-top: 0.45rem; } .frieze svg { display: block; width: 100%; height: auto; }
+.frieze path { stroke-linejoin: round; stroke-width: 5; } .frieze .on { fill: var(--i-l2); stroke: var(--i-l4); } .frieze .off { fill: none; stroke: var(--i-pencil); stroke-dasharray: 0.1 9; stroke-linecap: round; stroke-width: 6; }
+html[data-theme$="night"] .frieze .on { stroke: var(--i-l1); }
+.isl { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(5.3rem, 44%), 1fr)); gap: 0.75rem 0.6rem; margin: 0; padding: 0.2rem 0.7rem 0.9rem; list-style: none; }
+.isl button { position: relative; display: block; width: 100%; min-height: 0; margin: 0; padding: 0; border: 0; border-radius: 4px; background: none; color: var(--text); font-size: 1rem; line-height: 1.2; text-align: center; }
+.isl li, .shelf li { container-type: inline-size; } /* a long word gets smaller letters, never a break (--n = its letters) */
+.isl .nm { display: block; margin-top: 0.3rem; font-size: min(1rem, calc(175cqi / var(--n))); } .isl .off { color: var(--muted); } .isl em { display: block; color: var(--main); font-size: 0.95rem; font-style: normal; font-weight: 700; }
+.isl .here { position: absolute; right: -6px; top: -6px; width: 32px; height: 32px; display: grid; place-items: center; border-radius: 50%; background: var(--paper); border: 1.6px solid var(--main); color: var(--main); } .isl .here svg { width: 20px; height: 20px; }
+.scalenote { display: grid; gap: 0.35rem; margin: 1rem 0 0; font-size: 1rem; color: var(--muted); line-height: 1.4; } .scalenote p { margin: 0; }
+.scalebar { display: flex; list-style: none; margin: 0; padding: 0; font-size: 0.9rem; line-height: 1.3; } .scalebar li { flex: 1; text-align: center; } .scalebar i { display: block; height: 0.9rem; border: 1px solid var(--i-coast); border-left-width: 0; } .scalebar li:first-child i { border-left-width: 1px; }
+.shelf { display: grid; grid-template-columns: 2.6rem minmax(0, 1fr); gap: 0.4rem; align-items: end; margin: 0.7rem 0; padding-top: 0.5rem; border-bottom: 7px solid var(--wood2); }
+.shelf h2 { align-self: start; position: sticky; top: 4rem; margin: 0.4rem 0; font-size: 2.1rem; line-height: 1; text-align: center; color: var(--main); }
+.shelf ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(5.6rem, 46%), 1fr)); gap: 0.6rem 0.5rem; margin: 0; padding: 0 0 0.35rem; list-style: none; }
+.cargoword .inner { flex-wrap: wrap; } .cargoword .txt { flex: 1 1 8.5rem; } .cargoword b { white-space: nowrap; }
+.shelf button { display: flex; flex-direction: column; align-items: center; justify-content: space-between; width: 100%; height: 100%; min-height: 48px; margin: 0; padding: 0.35rem 0.15rem 0.25rem; border: 1px solid var(--stone); border-radius: 4px; background: var(--obj-paper); color: #14202b; font-size: 1rem; line-height: 1.2; }
+.shelf .thing { width: 3.7rem; height: 3.7rem; } .shelf button[aria-pressed="true"] { outline: 2.5px solid var(--main); outline-offset: 1px; } .shelf span { font-size: min(1rem, calc(168cqi / var(--n))); text-align: center; }
+
+/* ---------- the island's card ---------- */
+.modal.isecard { display: flex; flex-direction: column; padding: 0; overflow: hidden; }
+.isecard .scroll { container-type: inline-size; overflow-y: auto; padding: 1rem 1.1rem 0.4rem; text-align: center; }
+.isecard .pic { width: min(11.6rem, 62%); margin: 0 auto 0.35rem; }
+.isecard .kick { margin: 0; color: var(--main); font-weight: 700; line-height: 1.3; }
+.isecard h2 { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 0.2rem 0.5rem; margin: 0; font-size: 1.9rem; line-height: 1.15; } .isecard .sv { margin: 0; color: var(--muted); font-size: 1rem; line-height: 1.3; }
+.isecard .ob { display: grid; grid-template-columns: 5.25rem minmax(0, 1fr) auto; gap: 0.8rem; align-items: center; margin: 0.6rem 0 0.2rem; padding: 0.5rem 0; border-top: 1px solid var(--stone); border-bottom: 1px solid var(--stone); text-align: left; }
+.isecard .ob .thing { width: 5.25rem; height: 5.25rem; padding: 0.15rem; border-radius: 4px; background: var(--obj-paper); }
+.isecard .ob small { display: block; color: var(--muted); font-size: 0.95rem; line-height: 1.2; } .isecard .ob b { display: block; font-size: 1.45rem; line-height: 1.2; } .isecard .ob .word span { display: block; margin-top: 0.1rem; line-height: 1.3; }
+/* a small screen with large text: the picture smaller, the sound beside the small line, the word under both */
+@container (max-width: 17.5rem) {
+  .isecard h2 { font-size: 1.6rem; }
+  .isecard .ob { grid-template-columns: 3.6rem minmax(0, 1fr) auto; gap: 0 0.6rem; } .isecard .ob .thing { grid-row: 1 / 3; width: 3.6rem; height: 3.6rem; }
+  .isecard .ob > div { display: contents; } .isecard .ob small { grid-area: 1 / 2; align-self: center; } .isecard .ob > button { grid-area: 1 / 3; } .isecard .ob .word { grid-area: 2 / 2 / 3 / 4; } .isecard .ob b { font-size: 1.25rem; }
+}
+.isecard .fact { margin: 0.55rem 0; text-align: left; line-height: 1.42; } .isecard .nums { margin: 0.2rem 0; font-size: 1rem; line-height: 1.35; } .isecard .got { margin: 0.1rem 0 0.4rem; color: var(--muted); font-size: 0.95rem; line-height: 1.35; }
+.isecard .btns { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; padding: 0.6rem 1.1rem 1rem; border-top: 1px solid var(--stone); background: var(--paper); } .isecard .btns.one { grid-template-columns: 1fr; } .isecard .btns button { width: auto; margin: 0; padding: 0.4rem 0.5rem; line-height: 1.2; }
+/* the line at a lesson's end */
+.windline { display: flex; align-items: center; justify-content: center; gap: 0.6rem; margin: 0.9rem 0 0.4rem; text-align: left; line-height: 1.35; } .windline svg { flex: none; width: 2rem; height: 2rem; color: var(--main); }
+.book-back .windline { display: block; margin: 1.2rem 0 0.4rem; text-align: center; text-wrap: balance; } .book-back .windline svg { display: none; } /* centred like the rest of the cover */
+
+/* ---------- the map ---------- */
+.maprow { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.6rem 0; } .maprow button { margin: 0; }
+.maprow button[aria-pressed="true"] { background: var(--main); color: var(--on-main); border-color: var(--main); }
+.maprow.layers { flex-wrap: nowrap; } .maprow.layers button { flex: 0 1 auto; padding-inline: clamp(0.2rem, 2.2vw, 0.7rem); }
+.mapchip { display: inline-flex; align-items: center; gap: 0.4rem; }
+.mapbadge { display: inline-grid; place-items: center; flex: none; width: 1.45rem; height: 1.45rem; border-radius: 50%; color: var(--on-st); font-weight: 800; font-size: 0.95rem; line-height: 1; }
+:root { --st-serifos: #a33c1c; --st-olympos: #35523f; --on-st: #ffffff; }
+html[data-theme$="night"] { --st-serifos: #f2a183; --st-olympos: #b4cfa8; --on-st: #14201a; }
+.mapframe { position: relative; border: 1px solid var(--stone); border-radius: var(--radius); overflow: hidden; background: var(--m-sea); }
+.mapframe svg { display: block; width: 100%; height: auto; touch-action: manipulation; }
+button.chartb { display: block; width: 100%; min-height: 0; margin: 0; padding: 0; border: 1px solid var(--stone); border-radius: var(--radius); overflow: hidden; background: var(--m-sea); } .chartb svg { display: block; width: 100%; height: auto; }
+.mp .sea { fill: var(--m-sea); } .mp .wl { fill: none; stroke: var(--m-wline); stroke-linejoin: round; } .mp .ws { fill: none; stroke: var(--m-sea); stroke-linejoin: round; }
+.mp .other { fill: var(--m-other); } .mp .islet { fill: var(--i-near); } .mp .blank { fill: var(--m-blank); } .mp .pencil { fill: none; stroke: var(--m-pencil); stroke-linejoin: round; }
+.mp .coast { fill: none; stroke: var(--m-coast); stroke-linejoin: round; } .mp .got { fill: var(--i-l2); } .mp .lake { fill: var(--m-sea); stroke: var(--m-water); } .mp .river { fill: none; stroke: var(--m-water); stroke-linecap: round; }
+.mp .relief path { fill: var(--m-relief); } .mp .rl0 { opacity: 0.1; } .mp .rl1 { opacity: 0.13; } .mp .rl2 { opacity: 0.16; }
+.mp .other, .mp .islet, .mp .relief, .mp .lake, .mp .river, .mp .pencil, .mp .coast, .mp .wl, .mp .ws, .mp .route, .mp text, .mp .ship, .mp .inset { pointer-events: none; }
+.mp .reg { fill: transparent; stroke: none; cursor: pointer; } .mp .t0 { fill: var(--m0); } .mp .t1 { fill: var(--m1); } .mp .t2 { fill: var(--m2); } .mp .t3 { fill: var(--m3); } .mp .t4 { fill: var(--m4); } .mp .reg.hit { fill: var(--m-hit); }
+.mp .border { fill: none; stroke: var(--m-border); pointer-events: none; } .mp .border.off { stroke: var(--m-pencil); } .mp .ring1 { fill: none; stroke: var(--m-ink); pointer-events: none; stroke-linejoin: round; }
+.mp .reg:focus, .maphit:focus { outline: none; } .mp .reg:focus-visible { stroke: var(--m-ink); stroke-width: 2.5px; vector-effect: non-scaling-stroke; }
+.mp .route { fill: none; stroke: var(--m-route); stroke-linecap: round; stroke-linejoin: round; } .mp .route.halo { stroke: var(--m-halo); stroke-opacity: 0.75; } .mp .goal { fill: var(--m-halo); stroke: var(--m-route); } .mp .port { fill: var(--m-route); stroke: var(--m-halo); }
+.mp .ship .h { fill: var(--m-halo); stroke: var(--m-halo); stroke-width: 4; } .mp .ship .hull { fill: var(--ship-hull); } .mp .ship .main { fill: var(--ship-sail); } .mp .ship .jib2 { fill: var(--ship-jib); } .mp .ship .o { stroke: var(--ship-line); stroke-width: 1.2; }
+.mp text { font-size-adjust: none; font-family: var(--font); } /* labels are measured at their plain size, so the page's adjustment must not widen them */
+.maplabel { fill: var(--m-ink); stroke: var(--m-halo); paint-order: stroke; stroke-linejoin: round; font-weight: 500; }
+.maplabel.bold { font-weight: 700; } .maplabel.ahead { fill: var(--muted); } .maplabel.guess, .mappanel .guess { font-style: italic; } .maplabel.lsea { fill: var(--m-seaname); font-style: italic; stroke: var(--m-sea); letter-spacing: 0.04em; } .maplabel.mid { text-anchor: middle; } .maplabel.lreg { fill: var(--m-ink); font-weight: 600; text-anchor: middle; }
+.inset .box { fill: var(--paper); stroke: var(--i-frame); } .inset .line { fill: none; stroke: var(--i-frame); } .inset .on { fill: var(--i-l2); stroke: var(--m-coast); } .inset .off { fill: var(--m-blank); stroke: var(--m-pencil); } .inset .painted { fill: var(--m1); stroke: var(--m-coast); }
+.town { fill: var(--m-pin); stroke: var(--m-halo); pointer-events: none; }
+.seal, .ring, .storydot { pointer-events: none; }
+.seal circle { fill: var(--paper); stroke: var(--main); } .seal { color: var(--main); }
+.mp .ring text { fill: var(--text); font-weight: 800; text-anchor: middle; } .storydot circle { stroke: var(--m-halo); } .mp .storydot text { fill: var(--on-st); font-weight: 800; text-anchor: middle; }
+.maphit { fill: transparent; cursor: pointer; } .maphit:focus-visible { stroke: var(--m-ink); }
+.pick { fill: none; stroke: var(--main); pointer-events: none; } .pick.halo { stroke: var(--m-halo); }
+.coin { display: block; width: 5rem; height: 5rem; margin: 0 auto 0.3rem; color: var(--main); }
+.mappanel h2 { margin: 0; } .mappanel p { margin: 0.2rem 0; } .mappanel h3 { display: flex; align-items: center; gap: 0.5rem; margin: 0.8rem 0 0.2rem; } .mappanel ul { list-style: none; margin: 0; padding: 0; }
+.mappanel .one { display: grid; grid-template-columns: 4.6rem minmax(0, 1fr); gap: 0 0.8rem; align-items: center; } .mappanel .one h2 { line-height: 1.15; } .mappanel .one p { line-height: 1.35; } .mappanel .by { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; margin-top: 0.6rem; color: var(--muted); } .mappanel .by button { margin: 0; }
+.mappanel .wide { width: 100%; margin: 0.7rem 0 0; }
+.seachips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.6rem !important; } .seachips button { margin: 0; } .seachips .off { color: var(--muted); } .seachips .n { color: var(--muted); font-size: 0.95rem; }
+button.maplesson { display: block; width: 100%; min-height: 44px; margin: 0; padding: 0.3rem 0; text-align: left; }
+.mapright { color: var(--ok); font-weight: 700; } .mapwrong { color: var(--wrong); font-weight: 700; }
+/* the skills web in the log stands on the page, not on a book cover */
+.log .web text { fill: var(--text); } .log .web .before { stroke: none; } .log .counts { display: flex; gap: 1.6rem; } .log .counts b { font-size: 1.3rem; }

@@ -1,0 +1,10 @@
+// Every leg now ends on the shore of its island (it used to stop a kilometre or two out), and the next one starts there. The distance is the length of the line.
+import fs from 'node:fs'; import { ROUTE } from '../route.mjs'; const f = 'map.sea.json', S = JSON.parse(fs.readFileSync(f, 'utf8')), shape = id => JSON.parse(fs.readFileSync('isl/' + id + '.json', 'utf8')).shape;
+const near = (id, p) => { let m = [1e9]; for (const r of shape(id)) for (let i = 0, j = r.length - 1; i < r.length; j = i++) { const [ax, ay] = r[j], [bx, by] = r[i], l = (bx - ax) ** 2 + (by - ay) ** 2, t = l ? Math.max(0, Math.min(1, ((p[0] - ax) * (bx - ax) + (p[1] - ay) * (by - ay)) / l)) : 0, q = [ax + t * (bx - ax), ay + t * (by - ay)], d = Math.hypot(q[0] - p[0], q[1] - p[1]); if (d < m[0]) m = [d, q.map(v => +v.toFixed(1))]; } return m; };
+const len = p => p.slice(1).reduce((s, q, i) => s + Math.hypot(q[0] - p[i][0], q[1] - p[i][1]), 0), out = ['ro', 'kastellorizo'], moved = []; let at = S.start;
+for (const r of ROUTE) { const leg = S.legs.find(l => l.id === r.id), was = leg.nm;
+  if (r.id === 'ro') { leg.p[0] = at; const h = near('ro', S.edge); leg.nm = (len(leg.p) + Math.hypot(h[1][0] - S.edge[0], h[1][1] - S.edge[1])) / 1.852; at = h[1]; }
+  else if (r.id === 'kastellorizo') { const h = near(r.id, at); leg.nm = Math.hypot(h[1][0] - at[0], h[1][1] - at[1]) / 1.852; at = h[1]; }
+  else { const end = near(r.id, leg.p.at(-1)); if (end[0] > .3) moved.push(r.id + ' ' + end[0].toFixed(1)); if (r.id === 'symi') { leg.p[leg.p.length - 1] = end[1]; leg.nm = (Math.hypot(at[0] - leg.p[0][0], at[1] - leg.p[0][1]) + len(leg.p)) / 1.852; } else { leg.p = [at, ...leg.p.slice(1, -1), end[1]]; leg.nm = len(leg.p) / 1.852; } at = end[1]; }
+  leg.nm = Math.round(leg.nm * 10) / 10; if (Math.abs(leg.nm - was) > 1.5) console.log(r.id, was, '→', leg.nm); }
+fs.writeFileSync(f, JSON.stringify(S)); console.log('ends moved (km):', moved.join(', ')); console.log('sum', S.legs.reduce((s, l) => s + l.nm, 0).toFixed(0), 'nm, shortest', [...S.legs].sort((a, b) => a.nm - b.nm).slice(0, 6).map(l => l.id + ' ' + l.nm).join(', '));

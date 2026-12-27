@@ -1,0 +1,6 @@
+// Downloads elevation tiles (Copernicus DEM GLO-90) named in names.txt into the same folder. Files already there are kept. node getdem.mjs <folder> <bytes per tile>
+import fs from 'node:fs'; import path from 'node:path';
+const [dir, bytes = '1500000'] = process.argv.slice(2), HOST = 'https://copernicus-dem-90m.s3.amazonaws.com', names = fs.readFileSync(path.join(dir, 'names.txt'), 'utf8').split(/\r?\n/).filter(Boolean), queue = [...names], bad = [];
+await Promise.all(Array.from({ length: 10 }, async () => { for (let n; (n = queue.shift());) { const f = path.join(dir, n.match(/N\d\d_00_E\d{3}/)[0].replace('_00_', '_') + '.tif'); if (fs.existsSync(f)) continue;
+  for (let t = 1; ; t++) try { const r = await fetch(`${HOST}/${n}/${n}.tif`, { headers: { Range: `bytes=0-${bytes}` }, signal: AbortSignal.timeout(60000) }); if (r.status !== 206) throw new Error('answer ' + r.status); fs.writeFileSync(f + '.part', Buffer.from(await r.arrayBuffer())); fs.renameSync(f + '.part', f); break; } catch (e) { if (t === 3) { bad.push(`${n}: ${e.message}`); break; } } } }));
+console.log(`${names.length - bad.length} of ${names.length} tiles`); if (bad.length) { console.error('BLOCK\n' + bad.join('\n')); process.exit(1); }

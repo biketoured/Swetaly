@@ -1,0 +1,1019 @@
+# The hundred islands of the ship, in sailing order: the order here is the route (see outline.md, "The ship").
+# it = the name with its article · sv = the Swedish name · leg = which part of the voyage (above) · nm = nautical miles from the island
+# before, over water · km2, top (metres) = measured on the satellite map (tools/islands/README.md); the app rounds them and says "ca"
+# object = what the ship takes aboard: a Greek word with its article, and what it means · fact = one short, true thing, mostly about
+# the object · source = the pages the fact was read on (2026-12-27). The drawings are in app/src/ui/ship/*.json, by the same ids.
+# The build stops if there are not a hundred, or if something is missing, spelled with Latin letters or has the wrong article.
+count: 100
+start: {it: Πειραιάς, sv: Pireus}
+legs:
+  - {id: kyklades-ut, it: Κυκλάδες, sv: Kykladerna, note: på vägen ut, sea: kyklades}
+  - {id: kriti, it: Κρήτη, sv: Kreta, sea: kriti}
+  - {id: dodekanisa, it: Δωδεκάνησα, sv: Dodekaneserna, sea: dodekanisa}
+  - {id: voreio-aigaio, it: Βόρειο Αιγαίο, sv: Norra Egeiska havet, sea: voreio-aigaio}
+  - {id: sporades, it: Σποράδες, sv: Sporaderna, sea: sporades}
+  - {id: kyklades-hem, it: Κυκλάδες, sv: Kykladerna, note: på vägen hem, sea: kyklades}
+  - {id: saronikos, it: Σαρωνικός, sv: Saroniska bukten, sea: saronikos}
+  - {id: peloponnisos, it: Πελοπόννησος, sv: Runt Peloponnesos, sea: peloponnisos}
+  - {id: ionio, it: Ιόνιο, sv: Joniska havet, sea: ionio}
+islands:
+  - id: kea
+    it: η Κέα
+    sv: Kea
+    leg: kyklades-ut
+    nm: 42.1
+    km2: 132
+    top: 562
+    object: {it: το λιοντάρι, sv: lejonet}
+    fact: 'Nära huvudorten ligger ett stort lejon uthugget ur berget. Det låg där redan 600 f.Kr.'
+    source: ['https://en.wikipedia.org/wiki/Kea_(island)', 'https://el.wikipedia.org/wiki/Κέα']
+  - id: kythnos
+    it: η Κύθνος
+    sv: Kythnos
+    leg: kyklades-ut
+    nm: 6.8
+    km2: 98.4
+    top: 352
+    object: {it: η πηγή, sv: källan}
+    fact: 'Ön kallas också *Θερμιά*, efter de varma källorna i byn *Λουτρά*, ”baden”. Kung Otto och drottning Amalia ska ha badat där.'
+    source: ['https://el.wikipedia.org/wiki/Κύθνος']
+  - id: serifos
+    it: η Σέριφος
+    sv: Serifos
+    leg: kyklades-ut
+    nm: 21.2
+    km2: 72.3
+    top: 578
+    object: {it: ο βάτραχος, sv: grodan}
+    fact: 'Under antiken sa man att grodorna på Serifos var stumma. ”En groda från Serifos” var någon som aldrig sa något.'
+    source: ['https://el.wikipedia.org/wiki/Σέριφος', 'https://en.wikipedia.org/wiki/Serifos']
+  - id: sifnos
+    it: η Σίφνος
+    sv: Sifnos
+    leg: kyklades-ut
+    nm: 13.3
+    km2: 76.3
+    top: 675
+    object: {it: ο τσελεμεντές, sv: kokboken}
+    fact: 'Kocken Nikolaos Tselementes kom härifrån. Hans recept blev så kända att en kokbok kan heta *τσελεμεντές* på grekiska.'
+    source: ['https://en.wikipedia.org/wiki/Nikolaos_Tselementes', 'https://el.wiktionary.org/wiki/τσελεμεντές']
+  - id: milos
+    it: η Μήλος
+    sv: Milos
+    leg: kyklades-ut
+    nm: 18
+    km2: 157
+    top: 747
+    object: {it: το άγαλμα, sv: statyn}
+    fact: 'Venus från Milo hittades här 1820. I dag står hon i Louvren, fortfarande utan armar.'
+    source: ['https://en.wikipedia.org/wiki/Venus_de_Milo']
+  - id: paros
+    it: η Πάρος
+    sv: Paros
+    leg: kyklades-ut
+    nm: 35.5
+    km2: 195
+    top: 755
+    object: {it: το μάρμαρο, sv: marmorn}
+    fact: 'Venus från Milo och Nike från Samothrake är båda huggna i marmor från Paros.'
+    source: ['https://en.wikipedia.org/wiki/Parian_marble']
+  - id: naxos
+    it: η Νάξος
+    sv: Naxos
+    leg: kyklades-ut
+    nm: 21.5
+    km2: 427
+    top: 992
+    object: {it: η πύλη, sv: porten}
+    fact: 'Vid hamnen står en ensam port av marmor. Den är allt som blev kvar av ett Apollontempel som påbörjades på 500-talet f.Kr.'
+    source: ['https://el.wikipedia.org/wiki/Νάξος']
+  - id: amorgos
+    it: η Αμοργός
+    sv: Amorgos
+    leg: kyklades-ut
+    nm: 15.8
+    km2: 121
+    top: 821
+    object: {it: το μοναστήρι, sv: klostret}
+    fact: 'Klostret *Παναγία Χοζοβιώτισσα* sitter på en klippvägg. Det är 40 meter långt men högst fem meter brett, och dit upp går 271 trappsteg.'
+    source: ['https://en.wikipedia.org/wiki/Panagia_Hozoviotissa_Monastery']
+  - id: ios
+    it: η Ίος
+    sv: Ios
+    leg: kyklades-ut
+    nm: 18.9
+    km2: 109
+    top: 717
+    object: {it: η ψείρα, sv: lusen}
+    fact: 'Enligt sägnen dog Homeros här, grubblande på en gåta: ”Det vi fångade lämnade vi kvar. Det vi inte fångade har vi med oss.” Svaret är löss.'
+    source: ['https://en.wikipedia.org/wiki/Ios']
+  - id: santorini
+    it: η Σαντορίνη
+    sv: Santorini
+    leg: kyklades-ut
+    nm: 15.1
+    km2: 76
+    top: 560
+    object: {it: το καλάθι, sv: korgen}
+    fact: 'Vinrankorna flätas till låga korgar på marken. Druvorna växer inuti, i lä för vinden.'
+    source: ['https://en.wikipedia.org/wiki/Santorini', 'https://en.wikipedia.org/wiki/Santorini_(wine)']
+  - id: nea-kameni
+    it: η Νέα Καμένη
+    sv: Nea Kameni
+    leg: kyklades-ut
+    nm: 1.5
+    km2: 3.3
+    top: 123
+    object: {it: η λάβα, sv: lavan}
+    fact: 'Namnet betyder ”den nya brända”. Hela ön är lava från de senaste 2 000 åren, och det senaste utbrottet kom 1950.'
+    source: ['https://en.wikipedia.org/wiki/Nea_Kameni']
+  - id: thirasia
+    it: η Θηρασία
+    sv: Thirasia
+    leg: kyklades-ut
+    nm: 2.1
+    km2: 9.3
+    top: 290
+    object: {it: το φτυάρι, sv: spaden}
+    fact: 'På 1860-talet grävde man aska här till bygget av Suezkanalen. Då stötte spadarna på hus från bronsåldern.'
+    source: ['https://el.wikipedia.org/wiki/Θηρασιά_(νησί)']
+  - id: anafi
+    it: η Ανάφη
+    sv: Anafi
+    leg: kyklades-ut
+    nm: 23.2
+    km2: 38.1
+    top: 568
+    object: {it: το τόξο, sv: pilbågen}
+    fact: 'Argonauterna höll på att gå under i en storm. Då lyfte Apollon sin båge, och i skenet från den fick de syn på ön.'
+    source: ['https://en.wikipedia.org/wiki/Anafi']
+  - id: dia
+    it: η Δία
+    sv: Dia
+    leg: kriti
+    nm: 60.6
+    km2: 11.6
+    top: 261
+    object: {it: ο δύτης, sv: dykaren}
+    fact: '1976 dök Jacques Cousteau här och hittade spår av en antik hamn på havets botten.'
+    source: ['https://en.wikipedia.org/wiki/Dia_(island)', 'https://el.wikipedia.org/wiki/Δία_Ηρακλείου']
+  - id: kriti
+    it: η Κρήτη
+    sv: Kreta
+    leg: kriti
+    nm: 162
+    km2: 8245
+    top: 2453
+    object: {it: ο λαβύρινθος, sv: labyrinten}
+    fact: 'I myten låg labyrinten vid palatset i Knossos. Där inne väntade Minotauros, till hälften människa och till hälften tjur.'
+    source: ['https://en.wikipedia.org/wiki/Crete', 'https://en.wikipedia.org/wiki/Minotaur']
+  - id: gavdos
+    it: η Γαύδος
+    sv: Gavdos
+    leg: kriti
+    nm: 26.2
+    km2: 32.7
+    top: 369
+    object: {it: η καρέκλα, sv: stolen}
+    fact: 'Här är Europas sydligaste ö. På sydspetsen står en jättestor stol av betong, byggd av ryssar som kom hit på 1990-talet.'
+    source: ['https://en.wikipedia.org/wiki/Gavdos']
+  - id: chrysi
+    it: η Χρυσή
+    sv: Chrysi
+    leg: kriti
+    nm: 76.9
+    km2: 4.9
+    top: 28
+    object: {it: ο κέδρος, sv: cedern}
+    fact: 'Öns träd är egentligen enar, men här kallas de cedrar. De flesta är 200 år gamla och upp till sju meter höga.'
+    source: ['https://el.wikipedia.org/wiki/Χρυσή_Λασιθίου']
+  - id: spinalonga
+    it: η Σπιναλόγκα
+    sv: Spinalonga
+    leg: kriti
+    nm: 81.2
+    km2: 0.08
+    top: 48
+    object: {it: το κάστρο, sv: borgen}
+    fact: 'Venetianarna började bygga borgen 1579. Mellan 1904 och 1957 fick människor med lepra leva isolerade här.'
+    source: ['https://en.wikipedia.org/wiki/Spinalonga', 'https://el.wikipedia.org/wiki/Σπιναλόγκα']
+  - id: kasos
+    it: η Κάσος
+    sv: Kasos
+    leg: dodekanisa
+    nm: 62.3
+    km2: 66.2
+    top: 597
+    object: {it: το τιμόνι, sv: 'ratten, rodret'}
+    fact: 'Många härifrån flyttade till Suezkanalen. En visa anklagar byggherren: han gjorde öknen till hem och Kasos till öken. Kanalens förste lots kom från ön.'
+    source: ['https://en.wikipedia.org/wiki/Kasos', 'https://www.greek-language.gr/digitalResources/literature/education/chronology/iframe.html?cid=101&id=253']
+  - id: karpathos
+    it: η Κάρπαθος
+    sv: Karpathos
+    leg: dodekanisa
+    nm: 11.1
+    km2: 301
+    top: 1203
+    object: {it: η μπότα, sv: stöveln}
+    fact: 'I bergsbyn *Όλυμπος* bär äldre kvinnor fortfarande den gamla dräkten till vardags. Till den hör höga stövlar.'
+    source: ['https://el.wikipedia.org/wiki/Όλυμπος_Καρπάθου', 'https://www.odigostoupoliti.eu/olimpos-karpathou-pascha/amp/', 'https://www.allovergreece.com/Local-Products/29/el']
+  - id: chalki
+    it: η Χάλκη
+    sv: Chalki
+    leg: dodekanisa
+    nm: 51.1
+    km2: 27.5
+    top: 597
+    object: {it: το σχολείο, sv: skolan}
+    fact: 'Skolan byggdes 1914 för pengar från Florida. Dit hade många härifrån flyttat för att dyka efter tvättsvamp.'
+    source: ['https://el.wikipedia.org/wiki/Χάλκη_Δωδεκανήσου', 'https://en.wikipedia.org/wiki/Halki_(Greece)']
+  - id: rodos
+    it: η Ρόδος
+    sv: Rhodos
+    leg: dodekanisa
+    nm: 12.7
+    km2: 1399
+    top: 1215
+    object: {it: το ελάφι, sv: hjorten}
+    fact: 'Dovhjorten är öns symbol. De vilda hjortarna här är mindre till växten än släktingarna längre norrut.'
+    source: ['https://el.wikipedia.org/wiki/Ρόδος', 'https://el.wikipedia.org/wiki/Πλατώνι']
+  - id: ro
+    it: η Ρω
+    sv: Ro
+    leg: dodekanisa
+    nm: 102
+    km2: 1.5
+    top: 79
+    object: {it: η σημαία, sv: flaggan}
+    fact: 'Despina Achladioti bodde här, länge ensam, och hissade flaggan varje dag tills hon dog 1982. I dag gör soldater det.'
+    source: ['https://en.wikipedia.org/wiki/Ro,_Greece', 'https://en.wikipedia.org/wiki/Despina_Achladioti']
+  - id: kastellorizo
+    it: το Καστελλόριζο
+    sv: Kastellorizo
+    leg: dodekanisa
+    nm: 3.9
+    km2: 9.2
+    top: 266
+    object: {it: η ταινία, sv: filmen}
+    fact: 'Den italienska filmen Mediterraneo spelades in här och fick en Oscar. Den handlar om soldater som glöms bort på en grekisk ö.'
+    source: ['https://en.wikipedia.org/wiki/Kastellorizo', 'https://en.wikipedia.org/wiki/Mediterraneo']
+  - id: symi
+    it: η Σύμη
+    sv: Symi
+    leg: dodekanisa
+    nm: 89.3
+    km2: 57.4
+    top: 614
+    object: {it: το γαριδάκι, sv: den lilla räkan}
+    fact: 'Räkorna här är så små att de steks hela och äts med skalet på. I kiosken betyder *γαριδάκια* något annat: ostbågar.'
+    source: ['https://el.wikipedia.org/wiki/Σύμη', 'https://el.wiktionary.org/wiki/γαριδάκι']
+  - id: tilos
+    it: η Τήλος
+    sv: Tilos
+    leg: dodekanisa
+    nm: 23.4
+    km2: 61.4
+    top: 644
+    object: {it: ο ελέφαντας, sv: elefanten}
+    fact: 'I en grotta låg ben från dvärgelefanter, mindre än två meter höga. De kan ha varit de sista elefanterna i Europa.'
+    source: ['https://en.wikipedia.org/wiki/Tilos', 'https://en.wikipedia.org/wiki/Palaeoloxodon_tiliensis']
+  - id: nisyros
+    it: η Νίσυρος
+    sv: Nisyros
+    leg: dodekanisa
+    nm: 8.8
+    km2: 41
+    top: 695
+    object: {it: το ηφαίστειο, sv: vulkanen}
+    fact: 'Poseidon bröt loss en bit av Kos och slängde den på jätten Polybotes. Biten blev den här ön, och den är en vulkan.'
+    source: ['https://en.wikipedia.org/wiki/Nisyros', 'https://en.wikipedia.org/wiki/Polybotes']
+  - id: gyali
+    it: το Γυαλί
+    sv: Gyali
+    leg: dodekanisa
+    nm: 10.5
+    km2: 4.6
+    top: 177
+    object: {it: το γυαλί, sv: glaset}
+    fact: 'Namnet betyder glas. Ön är full av obsidian, vulkanens eget glas, som man gjorde verktyg av förr.'
+    source: ['https://en.wikipedia.org/wiki/Gyali', 'https://el.wikipedia.org/wiki/Γυαλί_Δωδεκανήσου']
+  - id: astypalaia
+    it: η Αστυπάλαια
+    sv: Astypalaia
+    leg: dodekanisa
+    nm: 31
+    km2: 96.7
+    top: 481
+    object: {it: η πεταλούδα, sv: fjärilen}
+    fact: 'Titta på formen. Ön kallas Egeiska havets fjäril.'
+    source: ['https://el.wikipedia.org/wiki/Αστυπάλαια']
+  - id: kos
+    it: η Κως
+    sv: Kos
+    leg: dodekanisa
+    nm: 24.2
+    km2: 285
+    top: 839
+    object: {it: ο πλάτανος, sv: platanen}
+    fact: 'Hippokrates sägs ha undervisat under en platan på torget. Trädet där i dag är 500 år, så det är i bästa fall ett barnbarn.'
+    source: ['https://en.wikipedia.org/wiki/Tree_of_Hippocrates']
+  - id: kalymnos
+    it: η Κάλυμνος
+    sv: Kalymnos
+    leg: dodekanisa
+    nm: 10.4
+    km2: 110
+    top: 675
+    object: {it: το σφουγγάρι, sv: tvättsvampen}
+    fact: 'Ön levde länge på tvättsvamp. Dykarna gick ner nakna och utan luft, med en 15 kilo tung sten som drog dem mot botten.'
+    source: ['https://en.wikipedia.org/wiki/Kalymnos', 'https://en.wikipedia.org/wiki/Sponge_diving']
+  - id: telendos
+    it: η Τέλενδος
+    sv: Telendos
+    leg: dodekanisa
+    nm: 12.6
+    km2: 4.6
+    top: 457
+    object: {it: η βάρκα, sv: den lilla båten}
+    fact: 'Ön satt ihop med Kalymnos tills jordbävningar skilde dem åt på 500-talet. Här finns inga bilar, bara båtar över sundet.'
+    source: ['https://en.wikipedia.org/wiki/Telendos']
+  - id: leros
+    it: η Λέρος
+    sv: Leros
+    leg: dodekanisa
+    nm: 15.9
+    km2: 54
+    top: 331
+    object: {it: το κανόνι, sv: kanonen}
+    fact: 'Kanonerna på Leros gav idén till boken Kanonerna på Navarone. Någon ö som heter Navarone finns inte.'
+    source: ['https://en.wikipedia.org/wiki/The_Guns_of_Navarone_(novel)']
+  - id: leipsoi
+    it: οι Λειψοί
+    sv: Lipsi
+    leg: dodekanisa
+    nm: 7.4
+    km2: 15.8
+    top: 276
+    object: {it: το κρίνο, sv: liljan}
+    fact: 'På våren läggs liljor vid en Mariabild i en liten kyrka. De torkar, men till den 23 augusti sägs de slå ut igen.'
+    source: ['https://www.johnsanidopoulos.com/2010/08/annual-miracle-of-panagia-of-harou-in.html']
+  - id: patmos
+    it: η Πάτμος
+    sv: Patmos
+    leg: dodekanisa
+    nm: 5.7
+    km2: 33.9
+    top: 264
+    object: {it: το βιβλίο, sv: boken}
+    fact: 'Enligt traditionen fick Johannes sina syner här. De blev Uppenbarelseboken, den sista boken i Bibeln.'
+    source: ['https://en.wikipedia.org/wiki/Patmos']
+  - id: arkoi
+    it: οι Αρκιοί
+    sv: Arki
+    leg: dodekanisa
+    nm: 8
+    km2: 6.7
+    top: 112
+    object: {it: το θρανίο, sv: skolbänken}
+    fact: 'Skolan här har haft en enda elev och en enda lärare. På hela ön bor ett femtiotal personer.'
+    source: ['https://en.wikipedia.org/wiki/Arkoi', 'https://www.alfavita.gr/ekpaideysi/231386_mia-daskala-enas-mathitis-sto-dimotiko-sholeio-arkion']
+  - id: agathonisi
+    it: το Αγαθονήσι
+    sv: Agathonisi
+    leg: dodekanisa
+    nm: 10
+    km2: 13.4
+    top: 208
+    object: {it: το χωριό, sv: byn}
+    fact: 'Den största byn syns inte från havet. Den byggdes så med flit, för att piraterna skulle segla förbi.'
+    source: ['https://el.wikipedia.org/wiki/Αγαθονήσι']
+  - id: farmakonisi
+    it: το Φαρμακονήσι
+    sv: Farmakonisi
+    leg: dodekanisa
+    nm: 10.8
+    km2: 4
+    top: 108
+    object: {it: ο πειρατής, sv: piraten}
+    fact: 'Pirater fångade den unge Julius Caesar här och ville ha 20 talenter i lösen. Han skrattade och erbjöd dem 50.'
+    source: ['https://el.wikipedia.org/wiki/Φαρμακονήσι', 'https://www.gutenberg.org/ebooks/674']
+  - id: samos
+    it: η Σάμος
+    sv: Samos
+    leg: voreio-aigaio
+    nm: 32.4
+    km2: 475
+    top: 1430
+    object: {it: η κούπα, sv: muggen}
+    fact: 'Pythagoras kom från Samos. Muggen som bär hans namn har ett trick: häller du i för mycket rinner allt ut genom botten.'
+    source: ['https://en.wikipedia.org/wiki/Samos', 'https://en.wikipedia.org/wiki/Pythagorean_cup']
+  - id: fournoi
+    it: οι Φούρνοι
+    sv: Fourni
+    leg: voreio-aigaio
+    nm: 5.9
+    km2: 30.1
+    top: 509
+    object: {it: ο αμφορέας, sv: amforan}
+    fact: 'Dykare har hittat 58 skeppsvrak runt de här små öarna. De äldsta är från 300-talet f.Kr.'
+    source: ['https://en.wikipedia.org/wiki/Fournoi_Korseon']
+  - id: ikaria
+    it: η Ικαρία
+    sv: Ikaria
+    leg: voreio-aigaio
+    nm: 7
+    km2: 254
+    top: 1034
+    object: {it: το φτερό, sv: 'fjädern, vingen'}
+    fact: 'Ikaros flög för nära solen, vaxet i vingarna smälte och han föll i havet här. Ön fick hans namn.'
+    source: ['https://en.wikipedia.org/wiki/Ikaria', 'https://en.wikipedia.org/wiki/Icarus']
+  - id: chios
+    it: η Χίος
+    sv: Chios
+    leg: voreio-aigaio
+    nm: 38.3
+    km2: 842
+    top: 1286
+    object: {it: η μαστίχα, sv: mastixen}
+    fact: 'På södra Chios samlar man kåda som man kan tugga på. Först är den besk, sedan smakar den tall.'
+    source: ['https://en.wikipedia.org/wiki/Chios', 'https://en.wikipedia.org/wiki/Mastic_(plant_resin)']
+  - id: oinousses
+    it: οι Οινούσσες
+    sv: Oinousses
+    leg: voreio-aigaio
+    nm: 15
+    km2: 14.2
+    top: 173
+    object: {it: η γοργόνα, sv: sjöjungfrun}
+    fact: 'I hamnen står en sjöjungfru av brons med krona på huvudet och ett segelfartyg i handen. Många grekiska redare kommer härifrån.'
+    source: ['https://el.wikipedia.org/wiki/Οινούσσες']
+  - id: psara
+    it: τα Ψαρά
+    sv: Psara
+    leg: voreio-aigaio
+    nm: 30.2
+    km2: 38.9
+    top: 526
+    object: {it: η φωτιά, sv: elden}
+    fact: 'Konstantinos Kanaris härifrån satte eld på fiendens fartyg med brinnande skepp. Sedan blev han premiärminister, fem gånger om.'
+    source: ['https://el.wikipedia.org/wiki/Κωνσταντίνος_Κανάρης']
+  - id: lesvos
+    it: η Λέσβος
+    sv: Lesbos
+    leg: voreio-aigaio
+    nm: 37.3
+    km2: 1622
+    top: 963
+    object: {it: το ούζο, sv: ouzon}
+    fact: 'Lesbos brukar kallas ouzons hemö. Häller du vatten i glaset blir drycken vit som mjölk.'
+    source: ['https://el.wikipedia.org/wiki/Λέσβος', 'https://en.wikipedia.org/wiki/Ouzo']
+  - id: ai-stratis
+    it: ο Άγιος Ευστράτιος
+    sv: Agios Efstratios
+    leg: voreio-aigaio
+    nm: 42
+    km2: 41.5
+    top: 297
+    object: {it: ο κουβάς, sv: hinken}
+    fact: 'Den helige Efstratios blev så sjösjuk i en storm att han bad att få gå i land här. Sedan fick ön hans namn.'
+    source: ['https://el.wikipedia.org/wiki/Άγιος_Ευστράτιος']
+  - id: limnos
+    it: η Λήμνος
+    sv: Lemnos
+    leg: voreio-aigaio
+    nm: 43.8
+    km2: 462
+    top: 428
+    object: {it: το σφυρί, sv: hammaren}
+    fact: 'Zeus slängde ut Hefaistos från Olympen, och här landade han. Smedernas gud hade sin smedja på ön.'
+    source: ['https://en.wikipedia.org/wiki/Lemnos', 'https://el.wikipedia.org/wiki/Λήμνος']
+  - id: samothraki
+    it: η Σαμοθράκη
+    sv: Samothrake
+    leg: voreio-aigaio
+    nm: 29.6
+    km2: 180
+    top: 1608
+    object: {it: η νίκη, sv: segern}
+    fact: 'Segergudinnan Nike i Louvren hittades här 1863, i många bitar och utan huvud.'
+    source: ['https://en.wikipedia.org/wiki/Samothrace', 'https://en.wikipedia.org/wiki/Winged_Victory_of_Samothrace']
+  - id: thasos
+    it: η Θάσος
+    sv: Thasos
+    leg: voreio-aigaio
+    nm: 37.1
+    km2: 382
+    top: 1194
+    object: {it: ο χρυσός, sv: guldet}
+    fact: 'Herodotos såg guldgruvorna här med egna ögon: ett helt berg, skrev han, som hade vänts upp och ner i letandet.'
+    source: ['https://www.gutenberg.org/ebooks/2456', 'https://en.wikipedia.org/wiki/Thasos']
+  - id: ammouliani
+    it: η Αμμουλιανή
+    sv: Ammouliani
+    leg: voreio-aigaio
+    nm: 56.9
+    km2: 6.9
+    top: 96
+    object: {it: η βαλίτσα, sv: resväskan}
+    fact: '1925 fick flyktingfamiljer från öarna i Marmarasjön slå sig ner här. Innan dess hörde ön till ett kloster på Athos.'
+    source: ['https://en.wikipedia.org/wiki/Ammouliani', 'https://el.wikipedia.org/wiki/Αμμουλιανή_Χαλκιδικής']
+  - id: gioura
+    it: τα Γιούρα
+    sv: Gioura
+    leg: sporades
+    nm: 57.2
+    km2: 10.9
+    top: 567
+    object: {it: το μάτι, sv: ögat}
+    fact: 'Den stora grottan här heter Cyklopens grotta. Där bodde folk redan på stenåldern.'
+    source: ['https://en.wikipedia.org/wiki/Gioura', 'https://el.wikipedia.org/wiki/Γιούρα_Αλοννήσου']
+  - id: kyra-panagia
+    it: η Κυρά Παναγιά
+    sv: Kyra Panagia
+    leg: sporades
+    nm: 6.7
+    km2: 24.9
+    top: 303
+    object: {it: η καμπάνα, sv: kyrkklockan}
+    fact: 'Ön har tillhört ett kloster på Athos sedan år 963. I det lilla klostret här bor en enda munk.'
+    source: ['https://en.wikipedia.org/wiki/Kyra_Panagia']
+  - id: peristera
+    it: η Περιστέρα
+    sv: Peristera
+    leg: sporades
+    nm: 7
+    km2: 14.2
+    top: 258
+    object: {it: το μουσείο, sv: museet}
+    fact: 'På botten ligger ett lastfartyg från 400-talet f.Kr. med tusentals vinkrukor. Det är Greklands första museum under vattnet.'
+    source: ['https://en.wikipedia.org/wiki/Peristera_shipwreck']
+  - id: alonnisos
+    it: η Αλόννησος
+    sv: Alonnisos
+    leg: sporades
+    nm: 16.5
+    km2: 64.2
+    top: 473
+    object: {it: η φώκια, sv: sälen}
+    fact: 'Runt ön lever munksälen, som tros vara världens ovanligaste säl. Sedan 1992 är havet här skyddat för dess skull.'
+    source: ['https://en.wikipedia.org/wiki/Alonnisos', 'https://en.wikipedia.org/wiki/Mediterranean_monk_seal']
+  - id: skopelos
+    it: η Σκόπελος
+    sv: Skopelos
+    leg: sporades
+    nm: 11
+    km2: 95
+    top: 679
+    object: {it: το εκκλησάκι, sv: det lilla kapellet}
+    fact: 'Mamma Mia! spelades in här 2007. Kapellet i bröllopsscenen heter *Άγιος Ιωάννης* och finns på riktigt.'
+    source: ['https://en.wikipedia.org/wiki/Skopelos', 'https://en.wikipedia.org/wiki/Mamma_Mia!_(film)']
+  - id: skiathos
+    it: η Σκιάθος
+    sv: Skiathos
+    leg: sporades
+    nm: 8.1
+    km2: 46.6
+    top: 430
+    object: {it: ο αργαλειός, sv: vävstolen}
+    fact: 'I ett kloster här vävdes 1807 en ny grekisk flagga, ett vitt kors på blått. Vävstolen står kvar.'
+    source: ['https://en.wikipedia.org/wiki/Evangelistria_Monastery,_Skiathos']
+  - id: evvoia
+    it: η Εύβοια
+    sv: Evia
+    leg: sporades
+    nm: 15.1
+    km2: 3646
+    top: 1738
+    object: {it: η γέφυρα, sv: bron}
+    fact: 'Mellan ön och fastlandet är det som smalast 40 meter. Strömmen under bron vänder ungefär fyra gånger om dygnet.'
+    source: ['https://en.wikipedia.org/wiki/Euboea', 'https://en.wikipedia.org/wiki/Euripus_Strait']
+  - id: skyros
+    it: η Σκύρος
+    sv: Skyros
+    leg: sporades
+    nm: 54.2
+    km2: 209
+    top: 786
+    object: {it: το αλογάκι, sv: den lilla hästen}
+    fact: 'Ön har en egen hästras som är ungefär en meter hög. Den är en av de ovanligaste i världen.'
+    source: ['https://en.wikipedia.org/wiki/Skyros_Pony']
+  - id: andros
+    it: η Άνδρος
+    sv: Andros
+    leg: kyklades-hem
+    nm: 61.1
+    km2: 380
+    top: 994
+    object: {it: ο ναύτης, sv: sjömannen}
+    fact: 'Vid havet står en sjöman av brons till minne av alla som inte kom hem. 2001 blåste han omkull, men nu står han igen.'
+    source: ['https://andros.travelfind.gr/en/node/12482']
+  - id: tinos
+    it: η Τήνος
+    sv: Tinos
+    leg: kyklades-hem
+    nm: 11.9
+    km2: 195
+    top: 715
+    object: {it: το περιστέρι, sv: duvan}
+    fact: 'Ungefär tusen duvslag står utspridda på ön, med mönster av rutor och trianglar i stenen.'
+    source: ['https://en.wikipedia.org/wiki/Tinos', 'https://el.wikipedia.org/wiki/Περιστεριώνας']
+  - id: gyaros
+    it: η Γυάρος
+    sv: Gyaros
+    leg: kyklades-hem
+    nm: 11.6
+    km2: 17.6
+    top: 490
+    object: {it: το ποντίκι, sv: musen}
+    fact: 'Under antiken sa man att mössen här åt järn. På 1900-talet var ön fängelse för minst 22 000 människor.'
+    source: ['https://en.wikipedia.org/wiki/Gyaros']
+  - id: syros
+    it: η Σύρος
+    sv: Syros
+    leg: kyklades-hem
+    nm: 12.8
+    km2: 84.4
+    top: 439
+    object: {it: το λουκούμι, sv: 'lokum, gelégodiset'}
+    fact: 'Lokum härifrån är känt i hela Grekland. Redan 1837 hade en tillverkare på ön sin egen stämpel.'
+    source: ['https://el.wikipedia.org/wiki/Σύρος', 'https://en.wikipedia.org/wiki/Turkish_delight']
+  - id: rineia
+    it: η Ρήνεια
+    sv: Rineia
+    leg: kyklades-hem
+    nm: 12.9
+    km2: 13.9
+    top: 135
+    object: {it: η αλυσίδα, sv: kedjan}
+    fact: 'Tyrannen Polykrates kedjade fast ön vid Delos för att ge den till Apollon. Det skriver historikern Thukydides.'
+    source: ['https://www.gutenberg.org/ebooks/7142']
+  - id: dilos
+    it: η Δήλος
+    sv: Delos
+    leg: kyklades-hem
+    nm: 6.8
+    km2: 3.5
+    top: 108
+    object: {it: η κούνια, sv: vaggan}
+    fact: 'Apollon föddes här. 426 f.Kr. bestämde Aten att ingen annan fick födas på ön, och att ingen fick dö där heller.'
+    source: ['https://www.gutenberg.org/ebooks/7142', 'https://en.wikipedia.org/wiki/Delos']
+  - id: mykonos
+    it: η Μύκονος
+    sv: Mykonos
+    leg: kyklades-hem
+    nm: 3.1
+    km2: 86.2
+    top: 373
+    object: {it: ο πελεκάνος, sv: pelikanen}
+    fact: '1958 hittade en fiskare en skadad pelikan utanför ön. Han fick heta Petros, stannade kvar och blev öns maskot.'
+    source: ['https://en.wikipedia.org/wiki/Petros_(pelican)']
+  - id: donousa
+    it: η Δονούσα
+    sv: Donousa
+    leg: kyklades-hem
+    nm: 27.9
+    km2: 13.2
+    top: 384
+    object: {it: η εφημερίδα, sv: tidningen}
+    fact: 'Kung Otto avsattes 1862. På Donousa sägs man ha fått veta det fjorton år senare, när nästa kung kom på besök.'
+    source: ['https://el.wikipedia.org/wiki/Δονούσα']
+  - id: koufonisi
+    it: το Κουφονήσι
+    sv: Koufonisi
+    leg: kyklades-hem
+    nm: 13.4
+    km2: 5.7
+    top: 112
+    object: {it: το ψάρι, sv: fisken}
+    fact: 'På knappt sex kvadratkilometer bor 366 personer, och de flesta lever på fiske.'
+    source: ['https://el.wikipedia.org/wiki/Άνω_Κουφονήσι_Κυκλάδων', 'https://en.wikipedia.org/wiki/Ano_Koufonisi']
+  - id: keros
+    it: η Κέρος
+    sv: Keros
+    leg: kyklades-hem
+    nm: 4.3
+    km2: 15.2
+    top: 429
+    object: {it: η άρπα, sv: harpan}
+    fact: 'En harpspelare av marmor, över 4 000 år gammal, kommer från Keros. Ingen bor här, och det är förbjudet att gå i land.'
+    source: ['https://el.wikipedia.org/wiki/Κέρος_Κυκλάδων', 'https://en.wikipedia.org/wiki/Keros']
+  - id: schinoussa
+    it: η Σχοινούσα
+    sv: Schinoussa
+    leg: kyklades-hem
+    nm: 3.4
+    km2: 8.1
+    top: 132
+    object: {it: η φάβα, sv: 'favan, ärtpurén'}
+    fact: '*Φάβα* är gula ärtor kokta till en slät röra. Ön har en egen sort, och den firas med en fest på sommaren.'
+    source: ['https://www.athensvoice.gr/life/geusi/themata/349797/fava-apo-ti-shoinoysa/', 'https://en.protothema.gr/2014/07/01/the-3rd-fava-festival-of-schinoussa/']
+  - id: irakleia
+    it: η Ηρακλειά
+    sv: Iraklia
+    leg: kyklades-hem
+    nm: 10.2
+    km2: 18.1
+    top: 418
+    object: {it: το κερί, sv: vaxljuset}
+    fact: 'Den 28 augusti går folk till en grotta med en helgonbild, tänder ljus där inne och firar gudstjänst.'
+    source: ['https://www.naxos.gr/august-28th-on-iraklia-agios-ioannis-st-john-the-baptist-celebration/?lang=en']
+  - id: sikinos
+    it: η Σίκινος
+    sv: Sikinos
+    leg: kyklades-hem
+    nm: 19.8
+    km2: 41.4
+    top: 550
+    object: {it: το δαχτυλίδι, sv: ringen}
+    fact: '2018 hittade arkeologer graven efter en kvinna som hette *Νεικώ*. Hon hade kvar sina guldringar, för graven låg gömd mellan två väggar.'
+    source: ['https://el.wikipedia.org/wiki/Σίκινος', 'https://www.livescience.com/63155-why-robbers-missed-ancient-grave.html']
+  - id: folegandros
+    it: η Φολέγανδρος
+    sv: Folegandros
+    leg: kyklades-hem
+    nm: 11.2
+    km2: 32.5
+    top: 413
+    object: {it: ο κόκορας, sv: tuppen}
+    fact: 'Öns egen pasta heter *ματσάτα*. Den äts gärna med tupp i tomatsås.'
+    source: ['https://el.wikipedia.org/wiki/Φολέγανδρος']
+  - id: polyaigos
+    it: η Πολύαιγος
+    sv: Polyaigos
+    leg: kyklades-hem
+    nm: 10.9
+    km2: 17.9
+    top: 351
+    object: {it: η κατσίκα, sv: geten}
+    fact: 'Namnet betyder ”många getter”, och det stämmer. Ingen annan bor här.'
+    source: ['https://en.wikipedia.org/wiki/Polyaigos', 'https://el.wikipedia.org/wiki/Πολύαιγος_Κιμώλου']
+  - id: kimolos
+    it: η Κίμωλος
+    sv: Kimolos
+    leg: kyklades-hem
+    nm: 6.3
+    km2: 37.4
+    top: 355
+    object: {it: η κιμωλία, sv: kritan}
+    fact: 'Krita heter *κιμωλία* efter ön. Den vita jorten härifrån var en handelsvara redan under antiken.'
+    source: ['https://el.wikipedia.org/wiki/Κίμωλος', 'https://en.wikipedia.org/wiki/Kimolos']
+  - id: despotiko
+    it: το Δεσποτικό
+    sv: Despotiko
+    leg: kyklades-hem
+    nm: 20.5
+    km2: 7.7
+    top: 186
+    object: {it: η κολόνα, sv: kolonnen}
+    fact: 'Ingen bor här, men en gång stod här ett stort Apollontempel. Sedan 1997 gräver arkeologer fram det och reser det igen.'
+    source: ['https://neoskosmos.com/en/2019/07/29/life/arts/yannos-kourayos-brings-despotiko-to-life-in-revival-of-greek-antiquity-in-the-cyclades', 'https://el.wikipedia.org/wiki/Δεσποτικό_Κυκλάδων']
+  - id: antiparos
+    it: η Αντίπαρος
+    sv: Antiparos
+    leg: kyklades-hem
+    nm: 3.6
+    km2: 34.4
+    top: 300
+    object: {it: ο σταλακτίτης, sv: stalaktiten}
+    fact: 'Juldagen 1673 firade Frankrikes ambassadör mässa nere i droppstensgrottan. Han stannade i tre dagar.'
+    source: ['https://en.wikipedia.org/wiki/Antiparos']
+  - id: makronisos
+    it: η Μακρόνησος
+    sv: Makronisos
+    leg: kyklades-hem
+    nm: 61.1
+    km2: 18.4
+    top: 272
+    object: {it: η σκηνή, sv: tältet}
+    fact: 'Mellan 1947 och 1958 låg här ett läger för politiska fångar. Tiotusentals människor fick bo i tält.'
+    source: ['https://el.wikipedia.org/wiki/Στρατόπεδο_συγκέντρωσης_Μακρονήσου', 'https://el.wikipedia.org/wiki/Μακρόνησος']
+  - id: salamina
+    it: η Σαλαμίνα
+    sv: Salamis
+    leg: saronikos
+    nm: 34.7
+    km2: 94.7
+    top: 376
+    object: {it: η τριήρης, sv: triremen}
+    fact: 'I sundet här slog grekerna den persiska flottan 480 f.Kr. En trirem hade 170 åror i tre rader, med en man vid varje.'
+    source: ['https://en.wikipedia.org/wiki/Salamis_Island', 'https://en.wikipedia.org/wiki/Trireme']
+  - id: aigina
+    it: η Αίγινα
+    sv: Egina
+    leg: saronikos
+    nm: 9.2
+    km2: 83.2
+    top: 525
+    object: {it: το φιστίκι, sv: pistagenöten}
+    fact: 'En läkare började odla pistagenötter här 1896. I dag är det dem ön är känd för.'
+    source: ['https://el.wikipedia.org/wiki/Αίγινα']
+  - id: agistri
+    it: το Αγκίστρι
+    sv: Agistri
+    leg: saronikos
+    nm: 4.6
+    km2: 11.7
+    top: 297
+    object: {it: το αγκίστρι, sv: fiskekroken}
+    fact: 'Namnet betyder fiskekrok. Nästan hela ön är täckt av tallskog.'
+    source: ['https://el.wikipedia.org/wiki/Αγκίστρι_(νησί)', 'https://el.wiktionary.org/wiki/αγκίστρι']
+  - id: poros
+    it: ο Πόρος
+    sv: Poros
+    leg: saronikos
+    nm: 11.1
+    km2: 22.7
+    top: 358
+    object: {it: το λεμόνι, sv: citronen}
+    fact: 'På andra sidan det smala sundet ligger *Λεμονοδάσος*, citronskogen.'
+    source: ['https://el.wikipedia.org/wiki/Πόρος']
+  - id: ydra
+    it: η Ύδρα
+    sv: Hydra
+    leg: saronikos
+    nm: 24.6
+    km2: 49.3
+    top: 583
+    object: {it: ο γάιδαρος, sv: åsnan}
+    fact: 'Bilar, mopeder och cyklar är förbjudna här. Den som inte vill gå får ta en åsna eller en båt.'
+    source: ['https://en.wikipedia.org/wiki/Hydra_(island)']
+  - id: dokos
+    it: η Δοκός
+    sv: Dokos
+    leg: saronikos
+    nm: 4.4
+    km2: 13.4
+    top: 297
+    object: {it: η κανάτα, sv: kannan}
+    fact: 'På botten utanför ön låg hundratals lerkrukor från ungefär 2200 f.Kr. De var lasten i ett av världens äldsta kända vrak.'
+    source: ['https://en.wikipedia.org/wiki/Dokos_shipwreck']
+  - id: spetses
+    it: οι Σπέτσες
+    sv: Spetses
+    leg: saronikos
+    nm: 8
+    km2: 20
+    top: 244
+    object: {it: η καπετάνισσα, sv: den kvinnliga kaptenen}
+    fact: 'Laskarina Bouboulina ledde en flotta mot osmanerna 1821. Ryssland utnämnde henne till amiral, några dagar efter hennes död.'
+    source: ['https://en.wikipedia.org/wiki/Laskarina_Bouboulina']
+  - id: elafonisos
+    it: η Ελαφόνησος
+    sv: Elafonisos
+    leg: peloponnisos
+    nm: 64.5
+    km2: 17.5
+    top: 272
+    object: {it: το σπίτι, sv: huset}
+    fact: 'Under vattnet utanför ön ligger en stad med gator, hus och gravar. Den är ungefär 5 000 år gammal.'
+    source: ['https://en.wikipedia.org/wiki/Elafonisos', 'https://en.wikipedia.org/wiki/Pavlopetri']
+  - id: kythira
+    it: τα Κύθηρα
+    sv: Kythira
+    leg: peloponnisos
+    nm: 14.8
+    km2: 277
+    top: 506
+    object: {it: το κοχύλι, sv: snäckan}
+    fact: 'I en gammal myt föddes Afrodite ur havsskummet just här utanför. Därför kallas hon ibland *Κυθέρεια*.'
+    source: ['https://en.wikipedia.org/wiki/Kythira']
+  - id: antikythira
+    it: τα Αντικύθηρα
+    sv: Antikythira
+    leg: peloponnisos
+    nm: 24.8
+    km2: 20.8
+    top: 373
+    object: {it: το γρανάζι, sv: kugghjulet}
+    fact: '1901 hittades en maskin med kugghjul i ett vrak här. Den kunde förutsäga förmörkelser, och den är över 2 000 år gammal.'
+    source: ['https://en.wikipedia.org/wiki/Antikythera', 'https://en.wikipedia.org/wiki/Antikythera_mechanism']
+  - id: sapientza
+    it: η Σαπιέντζα
+    sv: Sapientza
+    leg: peloponnisos
+    nm: 97.2
+    km2: 9
+    top: 229
+    object: {it: ο φάρος, sv: fyren}
+    fact: 'Fyren på sydspetsen stod klar 1885. Drottning Victoria av England sägs ha bett om den.'
+    source: ['https://el.wikipedia.org/wiki/Σαπιέντζα', 'https://en.wikipedia.org/wiki/Sapientza']
+  - id: sfaktiria
+    it: η Σφακτηρία
+    sv: Sfaktiria
+    leg: peloponnisos
+    nm: 8.1
+    km2: 3
+    top: 147
+    object: {it: η ασπίδα, sv: skölden}
+    fact: '425 f.Kr. gjorde spartanska soldater något ovanligt på den här ön: de kastade sina sköldar och gav upp.'
+    source: ['https://en.wikipedia.org/wiki/Battle_of_Sphacteria']
+  - id: zakynthos
+    it: η Ζάκυνθος
+    sv: Zakynthos
+    leg: ionio
+    nm: 60.7
+    km2: 404
+    top: 755
+    object: {it: η χελώνα, sv: sköldpaddan}
+    fact: 'Havssköldpaddor gräver ner sina ägg på stränderna i söder. Sedan 1999 är bukten nationalpark.'
+    source: ['https://el.wikipedia.org/wiki/Ζάκυνθος', 'https://en.wikipedia.org/wiki/Zakynthos']
+  - id: kefalonia
+    it: η Κεφαλονιά
+    sv: Kefalonia
+    leg: ionio
+    nm: 22.3
+    km2: 777
+    top: 1621
+    object: {it: το φιδάκι, sv: den lilla ormen}
+    fact: 'I två byar dyker det upp små ormar i mitten av augusti. Enligt traditionen är det Jungfru Maria som skickar dem.'
+    source: ['https://el.wikipedia.org/wiki/Κεφαλονιά']
+  - id: kalamos
+    it: ο Κάλαμος
+    sv: Kalamos
+    leg: ionio
+    nm: 31.1
+    km2: 24.8
+    top: 739
+    object: {it: το καλαμάρι, sv: bläckfisken}
+    fact: 'Ön heter vass. Av vass gjorde man pennor, och bläckhornet hette *καλαμάρι*. Bläckfisken fick namn efter det.'
+    source: ['https://en.wikipedia.org/wiki/Kalamos_(island)', 'https://el.wiktionary.org/wiki/καλαμάρι']
+  - id: meganisi
+    it: το Μεγανήσι
+    sv: Meganisi
+    leg: ionio
+    nm: 5.7
+    km2: 19.6
+    top: 295
+    object: {it: το υποβρύχιο, sv: ubåten}
+    fact: 'I en havsgrotta här ska ubåten Papanikolis ha gömt sig under kriget. På kafé är en ubåt något annat: en sked vit, seg sötsak i ett glas isvatten.'
+    source: ['https://el.wikipedia.org/wiki/Μεγανήσι', 'https://en.wikipedia.org/wiki/Spoon_sweets']
+  - id: skorpios
+    it: ο Σκορπιός
+    sv: Skorpios
+    leg: ionio
+    nm: 4.6
+    km2: 0.82
+    top: 82
+    object: {it: το νυφικό, sv: brudklänningen}
+    fact: 'Den 20 oktober 1968 gifte sig Jackie Kennedy med redaren Aristoteles Onassis här. Ön var hans egen.'
+    source: ['https://en.wikipedia.org/wiki/Skorpios']
+  - id: lefkada
+    it: η Λευκάδα
+    sv: Lefkada
+    leg: ionio
+    nm: 16.4
+    km2: 297
+    top: 1174
+    object: {it: ο βράχος, sv: klippan}
+    fact: 'Från en klippa på sydspetsen ska skalden Sapfo ha hoppat i havet av olycklig kärlek.'
+    source: ['https://el.wikipedia.org/wiki/Λευκάδα', 'https://en.wikipedia.org/wiki/Lefkada']
+  - id: antipaxoi
+    it: οι Αντίπαξοι
+    sv: Antipaxi
+    leg: ionio
+    nm: 27
+    km2: 3.6
+    top: 113
+    object: {it: το σταφύλι, sv: vindruvan}
+    fact: 'Större delen av ön är vingårdar. Året om bor det bara ett tjugotal personer här.'
+    source: ['https://en.wikipedia.org/wiki/Antipaxos']
+  - id: paxoi
+    it: οι Παξοί
+    sv: Paxi
+    leg: ionio
+    nm: 11.3
+    km2: 20.5
+    top: 233
+    object: {it: η τρίαινα, sv: treudden}
+    fact: 'Poseidon slog till Korfu med sin treudd så att en bit gick loss. Där kunde han vara i fred med sin Amfitrite.'
+    source: ['https://en.wikipedia.org/wiki/Paxos', 'https://el.wikipedia.org/wiki/Παξοί']
+  - id: kerkyra
+    it: η Κέρκυρα
+    sv: Korfu
+    leg: ionio
+    nm: 14.1
+    km2: 580
+    top: 910
+    object: {it: η μπάλα, sv: bollen}
+    fact: 'Mitt i stan ligger en cricketplan. Sporten kom hit med britterna, som styrde ön 1815–1864.'
+    source: ['https://en.wikipedia.org/wiki/Corfu', 'https://en.wikipedia.org/wiki/Cricket_in_Greece']
+  - id: othonoi
+    it: οι Οθωνοί
+    sv: Othoni
+    leg: ionio
+    nm: 37
+    km2: 10.5
+    top: 383
+    object: {it: η σπηλιά, sv: grottan}
+    fact: 'Det här är Greklands västligaste punkt. I en grotta på ön sägs nymfen Kalypso ha hållit kvar Odysseus i sju år.'
+    source: ['https://el.wikipedia.org/wiki/Οθωνοί', 'https://en.wikipedia.org/wiki/Calypso_(mythology)']
+  - id: ithaki
+    it: η Ιθάκη
+    sv: Ithaka
+    leg: ionio
+    nm: 99.9
+    km2: 95.4
+    top: 804
+    object: {it: ο σκύλος, sv: hunden}
+    fact: 'Odysseus kom hem efter tjugo år, utklädd till tiggare. Hunden Argos kände igen honom ändå, viftade på svansen och dog.'
+    source: ['https://en.wikipedia.org/wiki/Argos_(dog)']

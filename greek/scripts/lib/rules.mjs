@@ -5,6 +5,7 @@
 //   report = information
 import { linkLine, storyLines, conjugate, tokenize } from './content.mjs';
 import { accentProblem, isGreek, isLatin, mixedLetters, normalise } from './greek.mjs';
+import { voyageProblems } from './islands.mjs';
 import { CONFIG, blockFor } from '../checker-config.mjs';
 
 export const lessonNumber = id => Number(String(id).replace(/\D/g, '')) || 0;
@@ -290,6 +291,9 @@ export function analyse(content) {
     t.rows.forEach((r, i) => { if (!Array.isArray(r) || r.length !== t.headers.length) add('block', id, 'note-table', `row ${i + 1} has ${Array.isArray(r) ? r.length : 0} cells, the headers have ${t.headers.length}`); });
   }
 
+  // --- the ship's islands: a hundred, each with its name, object, fact and source (islands.mjs)
+  if (content.voyage) for (const p of voyageProblems(content.voyage)) add('block', content.voyage.file, 'islands', p);
+
   findings.push(...checkLetters(content), ...checkCurriculum(content));
   return { findings, results, owed };
 }
@@ -326,6 +330,8 @@ export function checkLetters(content) {
   for (const L of content.lessons) walk(L, L.id, L.id, false, false);
   for (const key of ['words', 'grammar', 'desserts', 'specials', 'pronunciation', 'arcs']) for (const [id, x] of content[key]) walk(x, id, id, false, false);
   for (const U of content.uttal ?? []) walk(U, U.id, U.id, false, false);
+  for (const { source, ...x } of content.voyage?.islands ?? []) walk(x, content.voyage.file, String(x.id), false, false);
+  for (const l of content.voyage?.legs ?? []) walk(l, content.voyage.file, String(l.id), false, false);
   for (const { file, examples } of [...(content.verbExamples ?? []), ...(content.drillExamples ?? [])]) walk(examples, file, file, false, false);
   return out;
 }

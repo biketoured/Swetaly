@@ -11,6 +11,7 @@ import { SKILL_KEYS, type Snapshot } from '../engine/summary';
 import { BackupLine } from './BackupLine';
 import { backGone, fullBox, px, showBack } from './book';
 import { Wave } from './emblems';
+import { WindLine } from './ship/WindLine';
 
 const calm = () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches === true;
 const animates = () => typeof Element.prototype.animate === 'function' && !calm();
@@ -41,7 +42,7 @@ export function Web({ before, after, k }: { before: Snapshot['skills']; after: S
   const now = a.map((v, i) => b[i] + (v - b[i]) * k);
   const label = SKILL_KEYS.map(s => `${t(`end.skill.${s}`)} ${round(after[s])} %`).join(', ');
   return (
-    <svg className="web" viewBox="0 0 300 300" role="img" aria-label={t('end.webLabel', { list: label })}>
+    <svg className="web" viewBox="0 36 300 224" role="img" aria-label={t('end.webLabel', { list: label })}>
       {[25, 50, 75, 100].map(r => <polygon key={r} className="ring" points={poly(SKILL_KEYS.map(() => r))} />)}
       {SKILL_KEYS.map((_, i) => { const [x, y] = pt(i, 100); return <line key={i} className="spoke" x1={C} y1={C} x2={x.toFixed(1)} y2={y.toFixed(1)} />; })}
       <polygon className="before" points={poly(b)} />
@@ -104,6 +105,7 @@ export function EndBack({ lessonId, label, title, practice, score, right, total,
         <h3>{t('end.words')}</h3>
         <p className="counts">{count('met')}{count('known')}</p>
         <p className="small">{t('end.knownHelp')}</p>
+        <WindLine />
         <BackupLine />
         <div className="btns">
           {!practice && !pass

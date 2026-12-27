@@ -1,0 +1,13 @@
+# Six islands for the tests, with the real ids (the drawings are the app's own). Facts and sources are placeholders.
+count: 6
+start: {it: Πειραιάς, sv: Pireus}
+legs:
+  - {id: kyklades-ut, it: Κυκλάδες, sv: Kykladerna, note: på vägen ut, sea: kyklades}
+  - {id: kriti, it: Κρήτη, sv: Kreta, sea: kriti}
+islands:
+  - {id: kea, it: η Κέα, sv: Kea, leg: kyklades-ut, nm: 42, km2: 132, top: 562, object: {it: το λιοντάρι, sv: lejonet}, fact: 'Ett lejon av sten.', source: ['https://example.org/kea']}
+  - {id: kythnos, it: η Κύθνος, sv: Kythnos, leg: kyklades-ut, nm: 6.8, km2: 98.4, top: 352, object: {it: η πηγή, sv: källan}, fact: 'Ön kallas också *Θερμιά*.', source: ['https://example.org/kythnos']}
+  - {id: serifos, it: η Σέριφος, sv: Serifos, leg: kyklades-ut, nm: 21.2, km2: 72.3, top: 578, object: {it: ο βάτραχος, sv: grodan}, fact: 'Stumma grodor.', source: ['https://example.org/serifos']}
+  - {id: sifnos, it: η Σίφνος, sv: Sifnos, leg: kyklades-ut, nm: 13.3, km2: 76.3, top: 675, object: {it: ο τσελεμεντές, sv: kokboken}, fact: 'En kock.', source: ['https://example.org/sifnos']}
+  - {id: spinalonga, it: η Σπιναλόγκα, sv: Spinalonga, leg: kriti, nm: 81.2, km2: 0.08, top: 48, object: {it: το κάστρο, sv: borgen}, fact: 'En borg.', source: ['https://example.org/spinalonga']}
+  - {id: kriti, it: η Κρήτη, sv: Kreta, leg: kriti, nm: 161, km2: 8245, top: 2453, object: {it: ο λαβύρινθος, sv: labyrinten}, fact: 'En labyrint.', source: ['https://example.org/kriti']}

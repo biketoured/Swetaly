@@ -16,6 +16,15 @@ const LICENCES = [
   ['EB Garamond (typsnitt)', 'OFL 1.1'],
 ];
 
+/** What the map and the islands are drawn from, word for word as the sources ask (tools/islands/README.md). */
+const MAP_DATA = [
+  'Islands: produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. The organisations in charge of the Copernicus programme by law or by delegation do not incur any liability for any use of the Copernicus WorldDEM-30.',
+  'Mountains on the map: the same, with Copernicus WorldDEM-90.',
+  'Coast of Spinalonga and Donousa: © ESA WorldCover project / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium (CC BY 4.0).',
+  'Heights of Donousa: NASA SRTM, via Terrain Tiles (Mapzen/Tilezen).',
+  'Regions, lakes and rivers: Made with Natural Earth.',
+];
+
 export function SettingsScreen({ onBack }: { onBack: () => void }) {
   const { t } = useTranslation();
   const { settings, setSettings, store, memoryOnly, content, events, reload, state } = useApp();
@@ -123,6 +132,10 @@ export function SettingsScreen({ onBack }: { onBack: () => void }) {
       <p className="muted">{t('settings.contentVersion', { v: content.version })}</p>
       <details><summary>{t('settings.licences')}</summary>
         <ul>{LICENCES.map(([n, l]) => <li key={n}>{n}: {l}</li>)}</ul>
+      </details>
+      <details><summary>{t('settings.mapData')}</summary>
+        <p>{t('settings.mapDataHelp')}</p>
+        <ul lang="en">{MAP_DATA.map(x => <li key={x}>{x}</li>)}</ul>
       </details>
     </main>
   );

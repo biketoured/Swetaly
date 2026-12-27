@@ -87,9 +87,13 @@ export interface UttalEvent extends Base {
   words: { it: string; voice: number | null; self: 2 | 3 | 4; heard?: string }[];
 }
 
+/** The ship came to an island (engine/ship.ts). `wind` = the learning day (a day number) whose lesson brought it there;
+ *  `fair` = that was the day before, so it came in a fair wind; otherwise with the current. */
+export interface IslandEvent extends Base { type: 'island'; islandId: string; wind: number; fair: boolean }
+
 export type AppEvent =
   | AnswerEvent | DontKnowEvent | KnownEvent | UnknownEvent | AddEvent | UndoEvent | OverrideEvent
-  | ExerciseEvent | GrammarEvent | LessonStartEvent | LessonFinishEvent | NoteEvent | LookupEvent | UttalEvent;
+  | ExerciseEvent | GrammarEvent | LessonStartEvent | LessonFinishEvent | NoteEvent | LookupEvent | UttalEvent | IslandEvent;
 
 /** Distributes Omit over the union, so each event type keeps its own fields. */
 export type NewEvent = AppEvent extends infer E ? E extends AppEvent ? Omit<E, 'id' | 'ts'> : never : never;

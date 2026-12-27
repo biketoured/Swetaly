@@ -191,6 +191,34 @@ export interface UttalLesson {
   words: { it: string; sv: string; word?: string }[];
 }
 
+/** One of the ship's islands (content/islands.yaml), in the order of the route. Its drawings have the same id (ui/ship/, ui/map/). */
+export interface Island {
+  id: string;
+  /** the name with its article: η Σέριφος */
+  it: string;
+  /** the Swedish name */
+  sv: string;
+  leg: string;
+  /** nautical miles from the island before */
+  nm: number;
+  /** measured on the satellite map: size in km², highest point in metres */
+  km2: number; top: number;
+  /** what the ship takes aboard */
+  object: { it: string; sv: string };
+  fact: string;
+}
+/** A part of the voyage. Two legs can cross the same sea (the Cyclades, on the way out and home). */
+export interface VoyageLeg { id: string; it: string; sv: string; note?: string; sea: string }
+export interface VoyagePlan { start: { it: string; sv: string }; legs: VoyageLeg[]; islands: Island[] }
+
+/** Where a story takes place, in map units (1 = 1 km); approx = the lesson names no exact place. */
+export interface MapPlace { name: string; x: number; y: number; region: number; approx?: boolean }
+export interface MapStory {
+  id: string; name: string; letter: string;
+  goal?: { place: string; from: string };
+  visits: { lesson: string; chapter: number | null; place: string }[];
+}
+
 export interface Content {
   schema: number;
   version: string;
@@ -209,4 +237,8 @@ export interface Content {
   marks?: Record<string, GlossPart[]>;
   /** the Uttalsdojo, in order (absent in content built before 2026-12-17) */
   uttal?: UttalLesson[];
+  /** the ship's route (absent or null in content built before 2026-12-27) */
+  voyage?: VoyagePlan | null;
+  /** where the stories take place (absent or null in content built before 2026-12-27) */
+  map?: { places: Record<string, MapPlace>; stories: MapStory[] } | null;
 }

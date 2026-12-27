@@ -1,0 +1,7 @@
+// Shore to shore for every leg, measured on the real shapes, next to the number in the file: a leg can't be shorter than the gap between the two islands.
+import fs from 'node:fs'; import { ROUTE } from '../route.mjs'; const f = 'map.sea.json', S = JSON.parse(fs.readFileSync(f, 'utf8')), sh = id => JSON.parse(fs.readFileSync('isl/' + id + '.json', 'utf8')).shape.flat();
+const dense = p => p, gap = (a, b) => { let m = [1e9]; for (const p of a) for (const q of b) { const d = Math.hypot(p[0] - q[0], p[1] - q[1]); if (d < m[0]) m = [d, p, q]; } return m; };
+const len = p => p.slice(1).reduce((s, q, i) => s + Math.hypot(q[0] - p[i][0], q[1] - p[i][1]), 0); let fixed = [];
+for (let i = 1; i < 100; i++) { const [d, p, q] = gap(sh(ROUTE[i - 1].id), sh(ROUTE[i].id)), leg = S.legs.find(l => l.id === ROUTE[i].id), g = d / 1.852, l = leg.p ? len(leg.p) / 1.852 : null;
+  if (leg.nm < g - .05 || (l !== null && Math.abs(l - leg.nm) > 1 && !['ro', 'symi'].includes(leg.id)) || leg.nm < .5) { fixed.push([ROUTE[i].id, 'file', leg.nm, 'gap', g.toFixed(1), 'line', l?.toFixed(1), JSON.stringify(leg.p)]); if (process.argv[2] === 'fix' && leg.nm < Math.max(g, .5)) { leg.p = [p, q].map(v => v.map(n => +n.toFixed(1))); leg.nm = +g.toFixed(1); } } }
+console.log(fixed.map(x => x.join(' ')).join('\n') || 'all legs at least as long as the gap'); if (process.argv[2] === 'fix') fs.writeFileSync(f, JSON.stringify(S)); console.log('sum', S.legs.reduce((s, l) => s + l.nm, 0).toFixed(0));

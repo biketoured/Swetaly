@@ -9,6 +9,13 @@ Current facts only. When one changes, rewrite the line.
 - More stories later, on the mainland and on islands. The ship's route follows the days he studies and has nothing to do with where the stories play out.
 - Look: sea and mountains. The pictures are drawings made for the app; his photos are only in the Italian one.
 
+## The ship, the islands and the map (Edvard, 2026-12-27)
+- A hundred islands, also little-known ones. No animations. The design was left to Claude together with design agents.
+- Fixed route in `content/islands.yaml`; the build stops unless there are exactly 100. The log keeps island ids, so the order can change without losing progress (`tools/islands/README.md` says what must be recalculated).
+- The object words are a bonus: never counted as met, never in the Dojo. Names of islands ahead are shown; their cards are not.
+- The map shows what the Italian one does (Story, Namn, Städer, the exercise) plus Öar. Mount Athos is explained but never asked for: it isn't one of the 13 regions.
+- The numbers are measured from satellite data and differ a little from official ones, so the app says "ca".
+
 ## The web page
 - Public repo **biketoured/hellenized**, only the built app, served at https://biketoured.github.io/hellenized/. Edvard creates and pushes; Claude never does.
 - `greek/.web` is a git folder of its own, not a branch of the private repo as the Italian site is, so a mistyped push can't publish the source. Its commits use GitHub's no-reply address.

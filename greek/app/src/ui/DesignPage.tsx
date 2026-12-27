@@ -109,7 +109,7 @@ export function draftText(d: Draft): string {
   return out.join('\n') || 'Inga ändringar.';
 }
 
-/** A sample learner: the first three lessons passed, their words at different levels, some due today. */
+/** A sample learner: the first three lessons passed, their words at different levels, some due today, the ship at its ninth island. */
 export function sampleEvents(content: Content, now: number): AppEvent[] {
   const evs: AppEvent[] = [];
   const add = (e: NewEvent, daysAgo: number) => evs.push(stamp(e, now - daysAgo * DAY));
@@ -127,6 +127,7 @@ export function sampleEvents(content: Content, now: number): AppEvent[] {
       if (j % 4 === 3) { answer('recognise', 4, d - 3); answer('produce', 3, d - 3); }
     });
   });
+  (content.voyage?.islands ?? []).slice(0, 9).forEach((x, i) => add({ type: 'island', islandId: x.id, wind: 0, fair: i % 3 !== 1 }, 22 - i));
   return evs;
 }
 
@@ -165,6 +166,11 @@ export function frameList(content: Content, events: AppEvent[]): FrameDef[] {
     { title: 'Ordträning (dojo)', hash: '#/dojo' },
     { title: 'Grammatikträning', hash: '#/grammar' },
     { title: 'Skrivträning', hash: '#/write' },
+    { title: 'Skeppet', hash: '#/skepp' },
+    { title: 'Alla öar', hash: '#/skepp/oar' },
+    { title: 'Lasten', hash: '#/skepp/last' },
+    { title: 'Karta', hash: '#/karta' },
+    { title: 'Karta: där skeppet är', hash: '#/karta/skepp' },
     { title: 'Inställningar', hash: '#/settings' },
   );
   return out;

@@ -13,6 +13,7 @@ import { heardRight, lessonScore, openUttal, TRIES, uttalStatus, voiceScore, wor
 import { PlayButton, Rich, TopBar } from './parts';
 import { listen, recognitionAvailable, say, stopSpeech } from './speech';
 import { scrollTop } from './designMode';
+import { WindLine } from './ship/WindLine';
 
 type Self = 2 | 3 | 4;
 interface Result { it: string; voice: number | null; self: Self; heard?: string }
@@ -205,6 +206,7 @@ function UttalEnd({ lesson, results, onLeave, onRetry }: { lesson: UttalLesson; 
       {pass ? <div className="infobox ok">✓ {t('uttal.passed')}</div>
         : <div className="infobox warn">{t('uttal.notPassed', { pass: CONFIG.uttal.pass })}</div>}
       {weak.length > 0 && <p>{t('uttal.practise')} <span lang="el" className="itw">{weak.join(', ')}</span></p>}
+      <WindLine />
       {!pass && <button type="button" className="primary" onClick={onRetry}>{t('uttal.retry')}</button>}
       <button type="button" className={pass ? 'primary' : ''} onClick={onLeave}>{t('uttal.toList')}</button>
     </>

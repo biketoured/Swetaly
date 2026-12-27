@@ -36,7 +36,8 @@ The checker also blocks a missing or wrong accent, and Greek words with a Latin 
 
 ## What is different from the Italian app
 - **Typed answers** (`app/src/engine/answer.ts`): a missing accent is forgiven unless it makes another word (πού / που). A word spelled by ear (η ι υ ει οι, ο ω, ε αι) is "almost". A missing final -ς is a form error. Latin letters are not graded: the app asks for the Greek keyboard.
-- **No Pizzeria and no map.** The ship and the islands come later, on the tile "Skeppet".
+- **The ship instead of the Pizzeria:** 100 islands on a fixed route (`content/islands.yaml`, rules in `app/src/engine/ship.ts`, screens in `app/src/ui/ship/`).
+- **A map of Greece** with the Italian map's three layers and one for the islands (`content/map/stories.json`, `app/src/ui/map/`). Where the drawings and the data come from: `tools/islands/README.md`.
 - **The lesson end counts words met and known**, not "the 1,000 commonest words", which would need a Greek word-frequency list.
 - **Its own storage** (`hippolangus-greek`) and its own backup files. A backup from one app is refused by the other.
 

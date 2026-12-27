@@ -1,0 +1,11 @@
+# downloads and half-finished data
+dem*/
+wc/
+isl/
+ne/
+wd/
+*.bin
+*.json
+!towns/own.json
+*.txt
+*.zip

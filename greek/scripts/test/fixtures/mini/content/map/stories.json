@@ -1,0 +1,12 @@
+{
+ "places": {
+  "peiraias": {"name": "Πειραιάς", "at": [37.943, 23.640]},
+  "serifos": {"name": "Σέριφος", "at": [37.143, 24.505]},
+  "santorini": {"name": "Σαντορίνη", "at": [36.417, 25.432]},
+  "litochoro": {"name": "Λιτόχωρο", "at": [40.103, 22.502], "approx": true}
+ },
+ "stories": [
+  {"id": "serifos", "name": "Αλέξανδρος", "letter": "Α", "visits": [["L001", "peiraias"], ["L002", "peiraias"], ["L003", "serifos"], ["L005", "serifos"], ["L006", "serifos"], ["L007", "serifos"]], "goal": ["santorini", "L001"]},
+  {"id": "olympos", "name": "Σοφία", "letter": "Σ", "visits": [["E004", "litochoro"]]}
+ ]
+}

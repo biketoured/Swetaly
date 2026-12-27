@@ -4,6 +4,7 @@
 //   - per lesson: `kind` (core / filler), `number` (place in the course), `newWords` (word ids), `emblem` and `picture`
 //   - grammar: the points, and the dojo drills found in the story lines (scripts/lib/drills.mjs)
 //   - uttal: the Uttalsdojo's sound lessons (content/uttal/), Swedish text, word links checked
+//   - voyage: the ship's hundred islands (content/islands.yaml); map: where the stories take place (content/map/stories.json)
 //   - per word: dictionary data, verb tables (generated for regular verbs, or from an optional `tables` field)
 //     and a form index (form → tense + person) for the tap bar's grammar line and verb tree.
 // Usage: node scripts/build-app-content.mjs [--root <dir>] [--out <file>]
@@ -11,11 +12,13 @@
 // content.json stays; the new file is written to a temporary name and swapped in at the end.
 import { fileURLToPath } from 'node:url';
 import { dirname, resolve, join } from 'node:path';
-import { mkdirSync, writeFileSync, renameSync, existsSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync, renameSync, existsSync } from 'node:fs';
 import { loadContent, ContentError, tokenize, linkLine, conjugate, normalise } from './lib/content.mjs';
 import { makeCompiler, sv } from './lib/compile.mjs';
 import { buildGrammar, exercisePoints, grammarMarks } from './lib/drills.mjs';
 import { wordPrompt } from './lib/prompts.mjs';
+import { voyageOut, voyageProblems } from './lib/islands.mjs';
+import { storyMap } from './lib/story-map.mjs';
 
 /** greek/, the folder that holds content/ and app/. */
 export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -244,6 +247,25 @@ export function build(root = ROOT) {
     };
   });
 
+  // ---------- the ship's islands: anything wrong stops the build, because a hole in the route would stop the ship ----------
+  const wrong = content.voyage ? voyageProblems(content.voyage) : [];
+  if (wrong.length) throw new ContentError(content.voyage.file, wrong.join('; '));
+  const voyage = content.voyage ? voyageOut(content.voyage) : null;
+
+  // ---------- the map: where each lesson takes place ----------
+  // a lesson without a place only warns: the map leaves it out until it has one
+  let map = null;
+  const mapFile = join(root, 'content', 'map', 'stories.json');
+  if (existsSync(mapFile)) {
+    let raw;
+    try { raw = JSON.parse(readFileSync(mapFile, 'utf8')); } catch (e) { throw new ContentError('content/map/stories.json', e.message); }
+    const greece = JSON.parse(readFileSync(join(ROOT, 'app', 'src', 'ui', 'map', 'greece.json'), 'utf8'));
+    const { errors, missing, ...found } = storyMap(raw, new Map(lessons.map(L => [L.id, L.chapters.length])), greece);
+    for (const e of errors) warnings.push(`map/stories.json: ${e} (left out)`);
+    for (const id of new Set(missing.map(c => c.split('.')[0]))) warnings.push(`map/stories.json: ${id} has no place for chapter ${missing.filter(c => c.startsWith(id + '.')).map(c => c.split('.')[1]).join(', ')}, so it doesn't show on the map`);
+    map = found;
+  }
+
   // every Greek form the app knows, incl. the verb tables (so έχει for έχεις is never taken for a typo)
   const forms = [...new Set(Object.values(words).flatMap(w => [...w.forms, ...Object.values(w.tables ?? {}).flat()].flatMap(f => tokenize(f))))].sort();
   const b = new Date(), p2 = x => String(x).padStart(2, '0');
@@ -253,7 +275,7 @@ export function build(root = ROOT) {
     persons: PERSONS, personsSv: PERSONS_SV, tenses: TENSES,
     lessons, words, glossary, forms,
     grammar: grammar.points, drills: grammar.drills, noteGrammar: grammar.noteGrammar,
-    uttal,
+    uttal, voyage, map,
   };
   data.marks = markParts(data, t => glossLine(t, content, glossary));
   return { data, warnings: [...new Set(warnings)], lacking: grammar.lacking };
@@ -282,6 +304,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   console.log(`✓ App content built: ${lessons.length} lessons, ${nEx} exercises (${nLinked} linked to words), ${Object.keys(words).length} words, version ${result.data.version}.`);
   const perPoint = Object.values(result.data.grammar).filter(g => g.drill).map(g => `${g.id} ${result.data.drills.filter(d => d.point === g.id).length}`);
   console.log(`  Uttalsdojo: ${result.data.uttal.length} sound lessons.`);
+  if (result.data.voyage) console.log(`  The ship: ${result.data.voyage.islands.length} islands, ${Math.round(result.data.voyage.islands.reduce((s, x) => s + x.nm, 0))} nautical miles.`);
   console.log(`  Grammar dojo: ${result.data.drills.length} sentences${perPoint.length ? ` (${perPoint.join(', ')})` : ''}.`);
   if (result.lacking.length) console.log(`  Drilled verbs without example sentences (content/words/verb-examples.yaml): ${result.lacking.join(', ')}.`);
   console.log(`  Output: ${outFile}`);

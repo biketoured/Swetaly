@@ -1,0 +1,8 @@
+// The way from Rhodes to Ro: round the south cape and then straight east, instead of by the corner of the map.
+import fs from 'node:fs';
+const f = 'map.sea.json', S = JSON.parse(fs.readFileSync(f, 'utf8')), L = new Uint8Array(fs.readFileSync('map.l2.bin')), isl = JSON.parse(fs.readFileSync('isl/rodos.json', 'utf8')).shape;
+const inside = (x, y) => { let c = false; for (const r of isl) for (let i = 0, j = r.length - 1; i < r.length; j = i++) if ((r[i][1] > y) !== (r[j][1] > y) && x < (r[j][0] - r[i][0]) * (y - r[i][1]) / (r[j][1] - r[i][1]) + r[i][0]) c = !c; return c; };
+const Ro = [900.5, 621], a = [735.8, 655.5], b = [738.5, 660.8], t = (796 - b[0]) / (Ro[0] - b[0]), edge = [796, +(b[1] + (Ro[1] - b[1]) * t).toFixed(1)], p = [[742.7, 640.9], a, b, edge], way = [...p, Ro];
+let hit = 0; for (let k = 1; k < p.length; k++) { const [x0, y0] = p[k - 1], [x1, y1] = p[k]; for (let i = 1; i <= 400; i++) { const x = x0 + (x1 - x0) * i / 400, y = y0 + (y1 - y0) * i / 400; if (inside(x, y) || (x < 800 && L[Math.floor(y * 4) * 3200 + Math.floor(x * 4)])) hit++; } }
+const km = way.slice(1).reduce((s, q, i) => s + Math.hypot(q[0] - way[i][0], q[1] - way[i][1]), 0), leg = S.legs.find(l => l.id === 'ro'); console.log('edge', edge, 'nm', (km / 1.852).toFixed(1), 'was', leg.nm, 'points on land', hit);
+leg.p = p; leg.nm = +(km / 1.852).toFixed(1); S.edge = edge; fs.writeFileSync(f, JSON.stringify(S)); console.log('all legs', S.legs.reduce((s, l) => s + l.nm, 0).toFixed(0), 'nm; longest', [...S.legs].sort((x, y) => y.nm - x.nm).slice(0, 8).map(l => l.id + ' ' + l.nm).join(', '), '; shortest', [...S.legs].sort((x, y) => x.nm - y.nm).slice(0, 8).map(l => l.id + ' ' + l.nm).join(', '));

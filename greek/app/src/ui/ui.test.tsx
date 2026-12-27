@@ -24,7 +24,7 @@ test('every UI text key exists in both sv and en, and every key used in the code
   walk(join(__dirname, '..'));
   const used = new Set<string>();
   for (const f of files) for (const m of readFileSync(f, 'utf8').matchAll(/\bt\(\s*['`]([a-zA-Z.]+)(\$\{[^}]+\}[a-zA-Z.]*)?['`]/g)) if (!m[2]) used.add(m[1]);
-  const missing = [...used].filter(k => !s.includes(k));
+  const missing = [...used].filter(k => !s.includes(k) && !(s.includes(`${k}_one`) && s.includes(`${k}_other`)));
   expect(missing).toEqual([]);
 });
 
@@ -37,14 +37,14 @@ async function start(store: Store = memoryStore(), hash = '#/') {
 
 beforeEach(() => { location.hash = '#/'; });
 
-test('the main page: a greeting, the next lesson, the tiles (Skeppet last); Grammatikbok, Spel and Skeppet are not there yet', async () => {
+test('the main page: a greeting, the next lesson, the tiles (the ship first); Grammatikbok and Spel are not there yet', async () => {
   await start();
   expect(screen.getByRole('heading', { level: 1 }).textContent).toMatch(/^(Καλημέρα|Γεια σου|Καλησπέρα)$/);
   expect(document.querySelector('.nextlesson')!.textContent).toContain('L001');
   const tiles = [...document.querySelectorAll('.tile')] as HTMLButtonElement[];
   const label = (b: HTMLButtonElement) => b.querySelector('.tile-label')!.textContent!.replace(/\u00ad/g, '');   // soft hyphen in Grammatik-bok
-  expect(tiles.map(label)).toEqual(['Ordlista', 'Grammatikbok', 'Dojo', 'Arkiv', 'Spel', 'Skeppet']);
-  expect(tiles.filter(b => b.disabled).map(label)).toEqual(['Grammatikbok', 'Spel', 'Skeppet']);
+  expect(tiles.map(label)).toEqual(['Skeppet', 'Ordlista', 'Grammatikbok', 'Dojo', 'Arkiv', 'Karta', 'Spel']);
+  expect(tiles.filter(b => b.disabled).map(label)).toEqual(['Grammatikbok', 'Spel']);
   expect(document.querySelector('.mainnav')).toBeNull();
 });
 
@@ -851,7 +851,7 @@ test('Settings: the font (Garamond or plain) and the main page picture (dotted, 
 test('the main page: a painting at the top and an icon on every tile', async () => {
   await start();
   expect(document.querySelector('.homehero canvas.painting')).not.toBeNull();
-  expect(document.querySelectorAll('.tile svg').length).toBe(6);
+  expect([...document.querySelectorAll('.tile')].every(b => b.querySelector('svg'))).toBe(true);
   expect(document.querySelector('.homehead .play')).toBeNull();   // no play button by the greeting (Edvard)
 });
 

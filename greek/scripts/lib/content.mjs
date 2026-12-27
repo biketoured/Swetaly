@@ -155,6 +155,11 @@ export function loadContent(root) {
   const curFile = join(c, 'content', 'curriculum.yaml');
   if (existsSync(curFile)) { files.push(relative(root, curFile)); curriculum = readYaml(root, curFile); }
 
+  // the ship's route (optional): the islands in sailing order (checked by islands.mjs)
+  let voyage = null;
+  const isleFile = join(c, 'content', 'islands.yaml');
+  if (existsSync(isleFile)) { const rel = relative(root, isleFile); files.push(rel); voyage = { ...readYaml(root, isleFile), file: rel }; }
+
   // lessons, in course order by number (L001, L002, L003, E004, L005 …; E = extra)
   const lessons = [];
   for (const f of yamlFiles(join(c, 'content', 'lessons'))) {
@@ -169,7 +174,7 @@ export function loadContent(root) {
   lessons.sort((a, b) => Number(String(a.id).slice(1)) - Number(String(b.id).slice(1)));
 
   const index = buildIndex(words, characters, places);
-  return { root, files, ids, problems, words, verbExamples, drillExamples, notes, grammar, specials, pronunciation, desserts, characters, places, arcs, curriculum, lessons, uttal, index };
+  return { root, files, ids, problems, words, verbExamples, drillExamples, notes, grammar, specials, pronunciation, desserts, characters, places, arcs, curriculum, voyage, lessons, uttal, index };
 }
 
 /** A noun's `cases: {nom: [singular, plural], acc: […], gen: […], voc: […]}`, without articles. */

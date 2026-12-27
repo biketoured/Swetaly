@@ -24,7 +24,7 @@ The page is https://biketoured.github.io/hellenized/. Its public repo, **biketou
 **The first time**
 1. On github.com, create a new repository: name `hellenized`, **Public**, and nothing else ticked (no README, no .gitignore, no licence).
 2. Push what `npm run web` has built: `git -C C:/Ego/Hippolangus/greek/.web push -u origin main`
-3. In the new repo, open Settings, then Pages. Under "Branch", choose `main` and `/ (root)`, then Save. The page is up after a minute or two.
+3. In the new repo, open Settings, then Pages. Source: "Deploy from a branch". Branch: `main` and `/ (root)`, then Save. Leave "Custom domain" empty. The page is up after a few minutes. Still 404? The repo's Actions tab should show a run called "pages build and deployment"; if there is none, Source and Branch weren't saved.
 4. On the phone, open the address in Chrome and choose "Install app" (or "Add to home screen") in the menu.
 
 **A new version:** `npm run web` here, then the same push. The phone finds it the next time the app is opened with a connection, and the start page then shows "En ny version av appen finns." with the button "Uppdatera nu". The progress is kept.
