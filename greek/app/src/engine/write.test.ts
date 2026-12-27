@@ -58,7 +58,7 @@ test('due words come before words never written', () => {
   expect(q(evs, T0).queue[0]).toBe('w19');
 });
 
-test('a word without a prompt is never asked for in Italian in a lesson either', () => {
+test('a word without a prompt is never asked for in Greek in a lesson either', () => {
   const many = Array.from({ length: 6 }, (_, i) => see(T0 - (200 - i * 30) * DAY, 'never'));
   expect(lessonReviews(lesson, content, replay(many, content), T0 + 400 * DAY)).toEqual([{ wordId: 'never', card: 'recognise' }]);
 });

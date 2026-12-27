@@ -5,3 +5,4 @@
 - [todo.md](todo.md): open tasks only.
 - [../project-overview.md](../project-overview.md): what the app is and how it works, in brief.
 - Native and fact checks still to do: [../content/checks-pending.md](../content/checks-pending.md).
+- **Greek pilot** (an app of its own in `greek/`): [../greek/memory/MEMORY.md](../greek/memory/MEMORY.md).

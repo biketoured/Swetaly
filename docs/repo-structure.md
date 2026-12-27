@@ -66,6 +66,8 @@ Hippolangus/
 │   ├─ scripts/          check-licences.mjs, publish-web.mjs (builds the test site into .web/)
 │   └─ public/           icon; content.json is generated, not committed
 │
+├─ greek/                the Greek pilot: an app of its own (app/, scripts/, content/, memory/, README.md, outline.md), copied from the Italian one 2026-12-26; nothing is shared, fixes are moved by hand
+│
 ├─ tools/pizza-mockup/  index.html only: the design mockup of the pizza collection (all 100 pizzas, the shelf, the card, the welcome), kept as a picture of how it was designed (Edvard 2026-12-22); the scripts that made it are deleted (git history keeps them); the live data is content/pizzas.yaml, the drawing app/src/ui/pizzaArt.ts
 ├─ tools/preposition-mockup/  cards.html: the 27 picture cards for place and direction words with a quiz and a dark mode button; cards.js (words), art.js (drawing), page.js (the page). Not in the app yet
 ├─ tools/emblem-mockup/  index.html: chapter emblems for Hotel Amor, the 20 regions and 22 cities (emblems.js draws them; uses the app's stylesheet). Not in the app yet

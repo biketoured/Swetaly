@@ -15,7 +15,7 @@ A phone app for learning Italian from Swedish, built for learning, not for distr
 
 ## 2. Scope
 - Target: **A1**, in 100 lesson slots: 71 core lessons (L) with new material and 29 fillers (E) that mostly recycle. Order checked against course syllabi and CILS A1 (`docs/curriculum.md`, `content/curriculum.yaml`).
-- One language pair (Swedish → Italian), content in Swedish only for now.
+- One language pair (Swedish → Italian), content in Swedish only for now. A Greek pilot for Edvard alone lives beside it in `greek/`.
 - User so far: Edvard. Friends test later, after a native check.
 - What's in and out of v1: `docs/v1-scope.md`.
 

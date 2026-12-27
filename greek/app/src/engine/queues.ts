@@ -103,7 +103,7 @@ export function dojoBacklog(content: Content, state: LearnerState, now: number):
 }
 
 /**
- * The writing dojo (Edvard, 2026-12-11): words to write in Italian, at most 15 different ones per learning day.
+ * The writing dojo (Edvard, 2026-12-11): words to write in Greek, at most 15 different ones per learning day.
  * Due words first (the least remembered first), then words never written (the best recognised first). A word answered
  * right is done for the day; a wrong one comes back last, until it is right. Words tagged "Kan redan" stay out.
  */

@@ -1,6 +1,6 @@
 # Greek pilot: outline for the ten lessons
 
-**Status:** approved by Edvard, 2026-12-26. Building L001 first (see the last section).
+**Status:** approved by Edvard, 2026-12-26. L001 is in the app as a draft (2026-12-27). The other nine are written after he has tried it.
 
 **Decided (Edvard, 2026-12-26):** 7 lessons + 3 extras. Only Edvard uses the app. Everything Greek lives in `greek/`. He reads the alphabet fluently, but the course starts from zero words. He types with the phone's Greek keyboard. One outline is approved, then Claude writes all ten.
 

@@ -18,6 +18,8 @@ $env:Path = "C:\Program Files\nodejs;" + $env:Path
 | Look at every screen at once, change colours | `npm run dev`, then `#/design` |
 
 ## On the phone, over USB (nothing is published)
+The computer's half is tested; the phone's half isn't yet. A work laptop may block USB debugging.
+
 1. `npm run phone` serves the built app at `127.0.0.1:4174`, on this computer only.
 2. Connect the phone with USB, with USB debugging switched on (Android developer options).
 3. On the computer, open `chrome://inspect/#devices`. Under **Port forwarding**, add `4174` → `localhost:4174` and tick "Enable port forwarding".

@@ -14,9 +14,9 @@ test('the status bar takes the page colour', () => {
 test('depth: the main page, its lists, and what lies under them', () => {
   expect(depth('#/')).toBe(0);
   expect(['#/arkiv', '#/ordlista', '#/dojos', '#/settings'].map(depth)).toEqual([1, 1, 1, 1]);
-  expect(['#/arkiv/L001', '#/word/w-ciao', '#/dojo', '#/grammar', '#/uttal'].map(depth)).toEqual([2, 2, 2, 2, 2]);
+  expect(['#/arkiv/L001', '#/word/w-nai', '#/dojo', '#/grammar', '#/uttal'].map(depth)).toEqual([2, 2, 2, 2, 2]);
   expect(depth('#/uttal/U01')).toBe(3);
-  expect(depth('#/ordlista')).toBeLessThan(depth('#/word/w-ciao'));
+  expect(depth('#/ordlista')).toBeLessThan(depth('#/word/w-nai'));
 });
 
 test('the painting is painted a slice per frame, at a pace, and stops when the page is left (Edvard, 2026-12-19)', async () => {
