@@ -76,7 +76,7 @@ Hippolangus/
 └─ .claude/              agents/ (the panel and personas), skills/: lesson-loop/ (ours), accessibility/, performance/, web-quality-audit/ (copied from addyosmani/web-quality-skills, MIT; SOURCE.md in each)
 ```
 
-**Not committed (in .gitignore):** `node_modules/`, `build/` (review pages), `.scratch/` (Claude's working files; `wordlists/` there holds licensed lists that must never be committed), `.web/` (the test-site branch `site`), `.claude/worktrees/` (parallel sessions).
+**Not committed (in .gitignore):** `node_modules/`, `build/` (review pages), `.scratch/` (Claude's working files; `wordlists/` there holds licensed lists that must never be committed), `.web/` (the test-site branch `site`), `greek/.web/` (the Greek app's web page, a git folder of its own), `.claude/worktrees/` (parallel sessions).
 
 ## Rules that keep it tidy
 1. **`app/src/engine` imports nothing from `ui` or `storage`, and nothing from React or the browser.** So the learning logic can be tested alone. Checked by hand today, not by the linter.

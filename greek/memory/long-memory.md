@@ -9,6 +9,12 @@ Current facts only. When one changes, rewrite the line.
 - More stories later, on the mainland and on islands. The ship's route follows the days he studies and has nothing to do with where the stories play out.
 - Look: sea and mountains. The pictures are drawings made for the app; his photos are only in the Italian one.
 
+## The web page
+- Public repo **biketoured/hellenized**, only the built app, served at https://biketoured.github.io/hellenized/. Edvard creates and pushes; Claude never does.
+- `greek/.web` is a git folder of its own, not a branch of the private repo as the Italian site is, so a mistyped push can't publish the source. Its commits use GitHub's no-reply address.
+- It can't be a folder inside the Italian site: that app's offline worker answers every page load under its own address.
+- The two apps share the address biketoured.github.io, and with it the phone's storage. So every storage name in the Greek app must differ from the Italian one (`hippolangus-greek`, `hippo-greek-design-draft`).
+
 ## Stories
 - **Serifos** (`content/world/serifos.yaml`): Alexander, Eleni, her boat η Γοργόνα, her father barba-Nikos. **Olympos** (`olympos.yaml`): yiayia Sofia and the goat Δίας, for the extras.
 - **The thread that pays off in L009:** the mermaid who asks if King Alexander lives. L001 plants it: Eleni says his name on the radio, and it goes silent.

@@ -9,9 +9,10 @@ The plan for the ten lessons is in `outline.md`. What is done and what is left i
 |---|---|
 | `content/` | The course, YAML only: `lessons/`, `words/a1.yaml`, `grammar/`, `desserts/`, `world/` (one file per story), `curriculum.yaml` (the ten slots) |
 | `app/` | The phone app (`app/README.md`: run, build, put it on the phone) |
-| `scripts/` | The checker, the content build and their tests |
+| `scripts/` | The checker, the content build and the tests of all scripts |
 | `scripts/test/fixtures/mini/` | The tests' own small course, so rewriting a real lesson never breaks a test |
 | `memory/` | Where things stand, facts and rules, open tasks |
+| `.web/` | The built web page in a git folder of its own, pushed to the public repo `hellenized`. Not in this repo |
 
 ## Write or change a lesson
 1. Edit the files in `content/`. Everything else follows from them.

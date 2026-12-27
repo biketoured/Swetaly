@@ -34,7 +34,7 @@ Open items only. Format: `- [ ] (date added) task — context`. When done, delet
 - [ ] (2026-12-08) Rewrite notes in his style for L001, L002, L005–L009? (L003 is the model.) Ask.
 - [ ] (2026-12-05) Decide: app name; reference exam for the A1 claim (CILS recommended); verb-trio adaptation rules; N1, who checks the Italian (the panel: a native speaker reviews the first 5 lessons, and a `checked_by` field in the content files). The panel's contested items (placement test, audio-only mode, one reminder, monthly mock test, transparency panel, grammar reference, human voices, paywall plumbing) are in the v2 product item below. (v1 success criterion decided 2026-12-13, in long memory; D5–D9 parked.)
 - [ ] (2026-12-05) When convenient: try impara-italiano as a benchmark; Frantastique screenshots; cultural excerpts and quotes he likes, with sources.
-- [ ] (2026-12-27) **Greek pilot:** it has its own list, `greek/memory/todo.md`. First on it: how the app reaches his phone.
+- [ ] (2026-12-27) **Greek pilot:** it has its own list, `greek/memory/todo.md`. First on it: the first push of its web page (new public repo `hellenized`).
 
 ## Content and stories
 - [ ] (2026-12-11) **g-prep-di-a-in: Edvard edits the draft note n-di-per** (*di* as Swedish -s / "av", *per* = för; the uses the dojo asks about). Native check line in content/checks-pending.md.

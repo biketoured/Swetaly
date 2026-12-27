@@ -3,7 +3,7 @@
 Open items only. When done, delete the line.
 
 ## Waiting for Edvard
-- [ ] (2026-12-27) **How the app reaches the phone.** (a) A public web page of its own, like the Italian test site (Claude recommends it: updates arrive by themselves; he creates the repo and pushes). (b) USB, nothing published (`app/README.md`; works today). Not a folder inside the Italian test site: that app's offline copy would answer for the Greek address.
+- [ ] (2026-12-27) **Put the app on the web, the first time:** create the empty public repo `hellenized`, push `.web`, switch on Pages. The steps are in `app/README.md`.
 - [ ] (2026-12-27) **Try L001 on the phone.** Is the Greek voice there, and is it good? Does holding down a vowel give the accent? Can the phone hear his Greek? Is the joke clear? Are ten exercises right?
 - [ ] (2026-12-26) **A Greek speaker who reads the ten lessons once.** Not needed to start.
 

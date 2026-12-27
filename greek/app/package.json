@@ -9,6 +9,7 @@
     "dev": "npm run content && vite",
     "build": "npm run content && vite build",
     "preview": "vite preview",
+    "web": "npm run check && node ../scripts/check-content.mjs --no-report && node scripts/publish-web.mjs",
     "phone": "npm run build && vite preview --host 127.0.0.1 --port 4174 --strictPort",
     "typecheck": "tsc --noEmit -p .",
     "test": "vitest run",
