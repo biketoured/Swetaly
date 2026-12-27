@@ -237,3 +237,12 @@ facts:
     licenseStatus: own-text
     sv: "På Rebeccas nota står kaffe som någon annan har druckit. I Neapel gör man det med flit: du betalar två kaffe och dricker bara den ena. Den andra är en *caffè sospeso*, en kaffe på vänt, till nästa främling som inte har råd. Seden var nästan bortglömd, men sedan 2011 har den en egen dag, den 10 december."
     en: ""
+
+  - id: d-monete
+    lesson: L033
+    status: draft
+    title: {sv: "Titta på växeln", en: ""}
+    source: "Read 2026-12-27: it.wikipedia 'Monete euro italiane' (2 euro: Dante after Raphael's fresco Disputa del Sacramento; 1 euro: Leonardo's Vitruvian Man; 1 cent: Castel del Monte; the Mole Antonelliana belongs on the 2 cent). Il Post 2013-05-23, ilpost.it/2013/05/23/centesimo-mole (about a hundred 'centesimi Mole' estimated still in circulation; found in euro starter kits in the provinces of Bergamo and Brescia; one sold at Bolaffi's auction for 6,600 euros). Wikipedia says a hundred were struck; Il Post says a hundred are left, so the text says 'tros finnas kvar'."
+    licenseStatus: own-text
+    sv: "Vänd på ett italienskt mynt. På två euro sitter Dante, efter en väggmålning av Rafael. På en euro står Leonardos man i cirkeln. Och på en cent ska det vara ett slott i Apulien. Några encentare fick av misstag ett torn i Turin i stället. Ungefär hundra tros finnas kvar där ute, och 2013 såldes en på auktion för 6 600 euro. Flera dök upp i trakterna kring Bergamo och Brescia. Axel borde titta noga på växeln."
+    en: ""

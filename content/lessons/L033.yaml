@@ -1,0 +1,239 @@
+# L033: Cento euro. DRAFT by Claude (2026-12-27), lesson loop step 5.
+# Work file: content/drafts/L033.md. Edvard: Axel at a tourist market in Peschiera del Garda; magnet, sunglasses, red swim shorts,
+# a bike for a day; the phrases with pagare; the two euros from being taken for a lifeguard; nonna's letter at the end, and
+# Bergamo before Monza (one or two lessons): Axel is not in an extreme hurry.
+# The sum: 100 - 9 - 20 - 40 - 3 (ice cream) = 28; the bike costs 30.
+# Grammar: the numbers to 100 (tens, and how 21-99 are built). 11-12 come in L036, 13-19 with the dates. No 46 (the hotel mystery).
+# All Italian needs a native check.
+
+id: L033
+schema: 1
+kind: core
+arc: axel                          # Edvard, 2026-12-27
+status: draft
+checked_by: null
+level: A1
+theme:
+  sv: "Cento euro"
+  en: ""
+scene:
+  sv: "Peschiera del Garda, dagen efter avskedet i Verona. Axel är på väg till Monza, men har ingen brådska."
+  en: ""
+grammar: [g-numeri]
+specials: []
+pronunciation: []
+previously: [L030-c1-10, L006-c1-16, L009-c1-07]   # Axel heads for Monza; Taglia!; nonna's envelope
+
+new_words:     # 15 items: the tens (Edvard, q1 A), and words from his brief
+  [w-nove, w-dieci, w-venti, w-trenta, w-quaranta, w-sessanta, w-settanta, w-ottanta, w-novanta, w-comprare, w-mancare, w-taglia, w-se, w-rosso, w-bici]
+known_words: [w-ricco, w-magnete, w-gelato, w-elettrico]   # as in Swedish: rik, magnet, gelato, elektrisk
+side_words: [w-occhiali-da-sole, w-fossi, w-piu-tardi, w-tagliare]     # Edvard; tagliare: also a side word in L006, for the joke
+names: [Axel, Monza, Bergamo]
+ending: [L033-c2-21, L033-c2-22, L033-c2-23, L033-c2-24]   # the letter, Bergamo, still no ATM
+
+chapters:
+  - id: L033-c1
+    title: {sv: "Il mercato", en: ""}
+    et: 110
+    lines:
+      - {id: L033-c1-01, action: {sv: "Axel har frågat efter Pescheria del Garda och fått precis det: en fiskaffär. Staden heter Peschiera.", en: ""}}
+      - {id: L033-c1-02, it: "Axel ha cento euro.", sv: "Axel har hundra euro.", cl: "Axel har hundra euro."}
+      - {id: L033-c1-03, action: {sv: "Sedlarna fick han av Jacobs farbror, för hjälpen på vinden. Nu ska han bara titta lite på turistmarknaden.", en: ""}}
+      - {id: L033-c1-04, who: axel, it: "Buongiorno! Quanto costa questo magnete?", sv: "God morgon! Vad kostar den här magneten?", cl: "God-dag! Hur-mycket kostar denna magnet?"}
+      - {id: L033-c1-05, who: magnetgubben, it: "Dieci euro! Se paghi adesso, nove!", sv: "Tio euro! Om du betalar nu, nio!", cl: "Tio euro! Om du-betalar nu, nio!"}
+      - {id: L033-c1-06, who: axel, it: "Nove! Pago adesso!", sv: "Nio! Jag betalar nu!", cl: "Nio! Jag-betalar nu!"}
+      - {id: L033-c1-07, action: {sv: "En hel euro billigare! Axel räknar stolt vad han har kvar.", en: ""}}
+      - {id: L033-c1-08, who: axel, it: "Novantuno…", sv: "Nittioett…", cl: "Nittioett…"}
+      - {id: L033-c1-09, action: {sv: "I nästa stånd provar han ett par solglasögon och letar länge efter det italienska ordet för snygga. Försäljerskan tror att han prutar.", en: ""}}
+      - {id: L033-c1-10, who: venditrice, it: "Quaranta euro! … Trenta! … Venti e basta!", sv: "Fyrtio euro! … Trettio! … Tjugo, och inte en cent mindre!", cl: "Fyrtio euro! … Trettio! … Tjugo och det-räcker!"}
+      - {id: L033-c1-11, it: "Axel compra gli occhiali da sole.", sv: "Axel köper solglasögonen.", cl: "Axel köper glasögonen av sol."}
+      - {id: L033-c1-12, who: axel, it: "Settantuno…", sv: "Sjuttioett…", cl: "Sjuttioett…"}
+      - {id: L033-c1-13, action: {sv: "Längst bort hänger en röd keps med en racerbil på.", en: ""}}
+      - {id: L033-c1-14, who: axel, it: "E il cappello rosso? Quanto costa?", sv: "Och den röda kepsen? Vad kostar den?", cl: "Och kepsen röd? Hur-mycket kostar?"}
+      - {id: L033-c1-15, who: mercante, it: "Ottanta euro.", sv: "Åttio euro.", cl: "Åttio euro."}
+      - {id: L033-c1-16, who: axel, it: "Ottanta?! Lo comprerei, se fossi ricco. Ma non sono ricco.", sv: "Åttio?! Jag skulle köpa den, om jag vore rik. Men jag är inte rik.", cl: "Åttio?! Den jag-skulle-köpa, om jag-vore rik. Men inte jag-är rik."}
+      - {id: L033-c1-17, action: {sv: "Axel pekar på ett par röda badbyxor i stället.", en: ""}}
+      - {id: L033-c1-18, who: mercante, it: "Che taglia?", sv: "Vilken storlek?", cl: "Vilken storlek?"}
+      - {id: L033-c1-19, action: {sv: "Taglia känner Axel igen från tiramisun på vingården. Där betydde det skär. Han ser sig om efter en kniv.", en: ""}}
+      - {id: L033-c1-20, who: axel, it: "Taglio? Che cosa taglio?", sv: "Ska jag skära? Vad ska jag skära?", cl: "Jag-skär? Vad sak jag-skär?"}
+      - {id: L033-c1-21, action: {sv: "Försäljaren håller badbyxorna mot Axels höfter och gissar storleken.", en: ""}}
+      - {id: L033-c1-22, who: mercante, it: "La taglia! Quarantotto! … Quaranta euro.", sv: "Storleken! Fyrtioåtta! … Fyrtio euro.", cl: "Storleken! Fyrtioåtta! … Fyrtio euro."}
+      - {id: L033-c1-23, who: axel, it: "Trentuno…", sv: "Trettioett…", cl: "Trettioett…"}
+      - {id: L033-c1-24, action: {sv: "Det räcker länge, tänker Axel.", en: ""}}
+    shows_notes: []
+
+  - id: L033-c2
+    title: {sv: "La bici", en: ""}
+    et: 110
+    lines:
+      - {id: L033-c2-01, it: "Axel compra un gelato: tre euro.", sv: "Axel köper en glass: tre euro.", cl: "Axel köper en glass: tre euro."}
+      - {id: L033-c2-02, who: axel, it: "Ventotto…", sv: "Tjugoåtta…", cl: "Tjugoåtta…"}
+      - {id: L033-c2-03, action: {sv: "Vid hamnen hyr en äldre man ut cyklar, en dag i taget. Han läser tidningen och litar på folk.", en: ""}}
+      - {id: L033-c2-04, who: noleggiatore, it: "Questa bici è elettrica. Sessanta euro.", sv: "Den här cykeln är elektrisk. Sextio euro.", cl: "Denna cykel är elektrisk. Sextio euro."}
+      - {id: L033-c2-05, who: axel, it: "Sessanta?! E questa bici rossa?", sv: "Sextio?! Och den här röda cykeln?", cl: "Sextio?! Och denna cykel röd?"}
+      - {id: L033-c2-06, who: noleggiatore, it: "È molto vecchia! Per questa ci vogliono trenta euro.", sv: "Den är väldigt gammal! För den här behövs det trettio euro.", cl: "Är mycket gammal! För denna där behövs trettio euro."}
+      - {id: L033-c2-07, who: axel, it: "Pago adesso! Dieci, venti… ventotto!", sv: "Jag betalar nu! Tio, tjugo… tjugoåtta!", cl: "Jag-betalar nu! Tio, tjugo… tjugoåtta!"}
+      - {id: L033-c2-08, action: {sv: "Axel lägger allt han har i uthyrarens hand och vänder ut och in på fickorna. Det var glassen. Och här går det inte att betala med kort.", en: ""}}
+      - {id: L033-c2-09, who: noleggiatore, it: "Mancano due euro.", sv: "Det fattas två euro.", cl: "Fattas två euro."}
+      - {id: L033-c2-10, who: axel, it: "Pagherei adesso, ma non ho più soldi!", sv: "Jag skulle betala nu, men jag har inga pengar kvar!", cl: "Jag-skulle-betala nu, men inte jag-har mer pengar!"}
+      - {id: L033-c2-11, who: noleggiatore, it: "Va bene. Paghi più tardi!", sv: "Det är okej. Du betalar senare!", cl: "Går bra. Du-betalar mer sent!"}
+      - {id: L033-c2-12, it: "Axel cerca un bancomat.", sv: "Axel letar efter en bankomat.", cl: "Axel letar-efter en bankomat."}
+      - {id: L033-c2-13, action: {sv: "Pengar har han på banken, men någon bankomat hittar han inte. Han cyklar längs sjön i röda badbyxor och nya solglasögon och stannar vid en strand. En familj vinkar glatt till honom och springer tryggt ut i vattnet. En halvtimme senare kommer mamman med ett mynt.", en: ""}}
+      - {id: L033-c2-14, who: mamma-spiaggia, it: "Ecco due euro per te! Grazie!", sv: "Här är två euro till dig! Tack!", cl: "Här-är två euro för dig! Tack!"}
+      - {id: L033-c2-15, who: axel, it: "Per me? Ma io non sono…", sv: "Till mig? Men jag är inte…", cl: "För mig? Men jag inte är…"}
+      - {id: L033-c2-16, action: {sv: "Axel vänder sig om. Han har stått bredvid badvaktens tomma stol hela tiden.", en: ""}}
+      - {id: L033-c2-17, it: "Axel torna.", sv: "Axel kommer tillbaka.", cl: "Axel återvänder."}
+      - {id: L033-c2-18, who: axel, it: "Ecco due euro!", sv: "Här är två euro!", cl: "Här-är två euro!"}
+      - {id: L033-c2-19, action: {sv: "Uthyraren stämplar kvittot.", en: ""}}
+      - {id: L033-c2-20, who: noleggiatore, it: "Pagato!", sv: "Betalt!", cl: "Betalt!"}
+      - {id: L033-c2-21, action: {sv: "Ur Axels väska glider kuvertet från nonnan på vingården, det med en adress i Monza. Uthyraren, som kommer från Bergamo, tar upp det.", en: ""}}
+      - {id: L033-c2-22, who: noleggiatore, it: "Monza? Se hai tempo, vai prima a Bergamo!", sv: "Monza? Om du har tid, åk först till Bergamo!", cl: "Monza? Om du-har tid, gå först till Bergamo!"}
+      - {id: L033-c2-23, who: axel, it: "Sì! C'è tempo!", sv: "Ja! Det finns tid!", cl: "Ja! Där-är tid!"}
+      - {id: L033-c2-24, action: {sv: "Tid har han, och pengar på banken. Det enda som fattas är en bankomat.", en: ""}}
+    shows_notes: []
+
+exercises:
+  - id: L033-e01
+    after: L033-c1
+    type: gap
+    line: L033-c1-05
+    et: 15
+    it: "Dieci euro! ___ paghi adesso, nove!"
+    context: {sv: "Priset sjunker, men bara på ett villkor.", en: ""}
+    options:
+      - {it: "Se", correct: true}
+      - {it: "Ma", approved: false, feedback: {sv: "*Ma* = men. Här är det ett villkor: om du betalar nu. Om = *se*.", en: ""}}
+      - {it: "Che", approved: false, feedback: {sv: "*Che* = vad, vilken eller att. Om = *se*.", en: ""}}
+
+  - id: L033-e02
+    after: L033-c1
+    type: gap
+    line: L033-c1-08
+    et: 15
+    it: "___…"
+    context: {sv: "Axel hade hundra euro och betalade nio. Hur många är kvar?", en: ""}
+    options:
+      - {it: "Novantuno", correct: true}
+      - {it: "Ottantuno", approved: false, feedback: {sv: "*Ottantuno* = 81. Hundra minus nio är 91: *novantuno*.", en: ""}}
+      - {it: "Settantuno", approved: false, feedback: {sv: "*Settantuno* = 71. Hundra minus nio är 91: *novantuno*.", en: ""}}
+
+  - id: L033-e03
+    after: L033-c1
+    type: gap
+    line: L033-c1-10
+    et: 15
+    it: "Quaranta euro! … Trenta! … ___ e basta!"
+    context: {sv: "Priset sjunker med tio euro i taget.", en: ""}
+    options:
+      - {it: "Venti", correct: true}
+      - {it: "Dieci", approved: false, feedback: {sv: "*Dieci* = 10. Efter 40 och 30 kommer 20: *venti*.", en: ""}}
+      - {it: "Cinquanta", approved: false, feedback: {sv: "*Cinquanta* = 50. Priset sjunker: 40, 30, 20. Tjugo = *venti*.", en: ""}}
+
+  - id: L033-e04
+    after: L033-c1
+    type: dictation
+    line: L033-c1-12
+    et: 15
+
+  - id: L033-e05
+    after: L033-c1
+    type: gap
+    line: L033-c1-16
+    et: 15
+    it: "Lo ___, se fossi ricco."
+    context: {sv: "Axel drömmer om den röda kepsen.", en: ""}
+    options:
+      - {it: "comprerei", correct: true}
+      - {it: "compro", approved: false, feedback: {sv: "*Compro* = jag köper. Axel köper den inte, han skulle köpa den: *comprerei*. Slutet *-rei* känner du igen från *vorrei* och *preferirei*.", en: ""}}
+      - {it: "compri", approved: false, feedback: {sv: "*Compri* = du köper. Jag skulle köpa: *comprerei*.", en: ""}}
+
+  - id: L033-e06
+    after: L033-c1
+    type: dictation
+    line: L033-c1-22
+    et: 15
+
+  - id: L033-e07
+    after: L033-c1
+    type: translate
+    et: 20
+    sv: "Nittio euro"
+    it: "Novanta euro"
+
+  - id: L033-e08
+    after: L033-c2
+    type: dictation
+    line: L033-c2-04
+    et: 15
+
+  - id: L033-e09
+    after: L033-c2
+    type: translate
+    et: 20
+    sv: "Tjugoåtta euro"
+    it: "Ventotto euro"
+    common_errors:
+      - {it: "Ventiotto euro", feedback: {sv: "Före *otto* tappar tiotalet sin sista vokal: *ventotto*.", en: ""}}
+
+  - id: L033-e10
+    after: L033-c2
+    type: gap
+    line: L033-c2-06
+    et: 15
+    it: "Per questa ci ___ trenta euro."
+    context: {sv: "Uthyraren säger vad den gamla cykeln kostar.", en: ""}
+    options:
+      - {it: "vogliono", correct: true}
+      - {it: "vuole", approved: false, feedback: {sv: "*Ci vuole* går med en enda sak: *ci vuole un euro*. Trettio euro är flera: *ci vogliono*.", en: ""}}
+      - {it: "voglio", approved: false, feedback: {sv: "*Voglio* = jag vill. Det behövs = *ci vuole*, *ci vogliono*. Här flera: *ci vogliono*.", en: ""}}
+
+  - id: L033-e11
+    after: L033-c2
+    type: gap
+    line: L033-c2-09
+    et: 15
+    it: "___ due euro."
+    context: {sv: "Cykeln kostar trettio euro. Axel har tjugoåtta.", en: ""}
+    options:
+      - {it: "Mancano", correct: true}
+      - {it: "Manca", approved: false, feedback: {sv: "*Manca* går med en enda: *manca un euro*. Två euro är flera: *mancano*.", en: ""}}
+      - {it: "Mancare", approved: false, feedback: {sv: "*Mancare* är grundformen, att fattas. Två euro fattas: *mancano*.", en: ""}}
+
+  - id: L033-e12
+    after: L033-c2
+    type: gap
+    line: L033-c2-10
+    et: 15
+    it: "___ adesso, ma non ho più soldi!"
+    context: {sv: "Axel skulle betala, om fickorna inte vore tomma.", en: ""}
+    options:
+      - {it: "Pagherei", correct: true}
+      - {it: "Pago", approved: false, feedback: {sv: "*Pago* = jag betalar. Axel kan inte. Jag skulle betala = *pagherei*.", en: ""}}
+      - {it: "Paghi", approved: false, feedback: {sv: "*Paghi* = du betalar. Jag skulle betala = *pagherei*.", en: ""}}
+
+  - id: L033-e13
+    after: L033-c2
+    type: translate
+    line: L033-c2-11
+    et: 20
+    sv: "Du betalar senare!"
+    it: "Paghi più tardi!"
+    accept: ["Tu paghi più tardi!", "Paghi dopo!", "Tu paghi dopo!", "Pagherai più tardi!"]
+
+  - id: L033-e14
+    after: L033-c2
+    type: translate
+    line: L033-c2-22
+    et: 20
+    sv: "Om du har tid…"
+    it: "Se hai tempo…"
+    accept: ["Se tu hai tempo…", "Se hai del tempo…"]
+
+  - id: L033-e15
+    after: L033-c2
+    type: speak
+    line: L033-c2-07
+    et: 15
+    it: "Pago adesso! Dieci, venti… ventotto!"
+
+dessert: d-monete

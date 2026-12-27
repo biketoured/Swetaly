@@ -90,6 +90,10 @@ grammar_points:
     title: {sv: "andare, venire, uscire"}
     requires: [g-are-pl, g-ire-isc, g-prep-di-a-in]
     note: majority
+  - id: g-numeri
+    title: {sv: "talen till hundra: tiotalen, och hur 21–99 byggs"}
+    requires: []
+    note: added 2026-12-27 (Edvard, L033 q1 A); 11–12 with the time (L036), 13–19 with the dates
   - id: g-mi-piace-piacciono
     title: {sv: mi piace / mi piacciono (som system)}
     requires: [g-def-article-pl, g-plural-nouns]
@@ -485,11 +489,11 @@ lessons:
     functions: say where you go and when you come back
   - id: L033
     kind: core
-    arc: students
+    arc: axel   # Edvard, 2026-12-27
     core: 23
     new_max: 15
-    grammar: []
-    theme: Free time
+    grammar: [g-numeri]
+    theme: Axel's hundred euros in Peschiera del Garda
     functions: numbers to 100; prices; paying
     chunks: il conto, quanto costa?
   - id: E034

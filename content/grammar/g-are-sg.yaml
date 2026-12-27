@@ -7,7 +7,7 @@ covers:
   conj: are
   tense: presente
   persons: [io, tu, lei]
-  skip: [L006-c1-16, L014-c1-14, L014-c2-02, L017-c1-08]   # commands (Taglia! Guarda!), not "han/hon"
+  skip: [L006-c1-16, L014-c1-14, L014-c2-02, L017-c1-08, L033-c1-18, L033-c1-22]   # commands (Taglia! Guarda!), not "han/hon"; L033: la taglia = the size, a noun
 title:
   sv: "Verb på *-are*: jag, du, han, hon"
   en: ""

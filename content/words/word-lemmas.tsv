@@ -44,6 +44,7 @@ w-bene	bene	37	4060.9
 w-benvenuto	benvenuto	674	121.4
 w-bere	bere	281	370.9
 w-bicchiere	bicchiere	1268	54.4
+w-bici	bici	2743	19.2
 w-biglietto	biglietto	742	106.4
 w-bottiglia	bottiglia	1219	57.5
 w-bravo	bravo	262	410.2
@@ -82,6 +83,7 @@ w-citta	città	490	178.9
 w-codice	codice	907	84.1
 w-coltello	coltello	1187	59.2
 w-come	come	31	5412.8
+w-comprare	comprare	349	279.0
 w-comunicare	comunicare	1840	33.2
 w-con	con	25	6321.3
 w-concorso	concorso	4008	10.5
@@ -101,6 +103,7 @@ w-decorato	decorato	10632	1.5
 w-dentro	dentro	222	516.0
 w-di	di	3	31580.0
 w-dialetto	dialetto	7490	3.4
+w-dieci	dieci	585	144.9
 w-dietro	dietro	400	235.7
 w-dipingere	dipingere	1827	33.5
 w-direttore	direttore	877	86.9
@@ -116,6 +119,7 @@ w-e	e	4	30567.9
 w-ecco	ecco	179	715.8
 w-eh	eh	251	432.6
 w-ehi	ehi	-	0
+w-elettrico	elettrico	1874	32.3
 w-entrare	entrare	168	771.1
 w-essere	essere	2	39108.3
 w-euro	euro	3084	16.2
@@ -137,11 +141,13 @@ w-fontana	fontana	4881	7.6
 w-forchetta	forchetta	5379	6.4
 w-formaggio	formaggio	1803	34.1
 w-forse	forse	117	1120.9
+w-fossi	essere	2	39108.3
 w-foto	foto	402	234.3
 w-fratello	fratello	260	417.1
 w-fresco	fresco	1695	37.7
 w-frutta	frutta	2887	17.9
 w-gatto	gatto	1137	63.1
+w-gelato	gelato	2033	29.1
 w-gente	gente	220	534.7
 w-gentile	gentile	655	125.3
 w-gentilmente	gentilmente	-	0
@@ -180,9 +186,11 @@ w-logico	logico	3981	10.7
 w-loro	loro	115	1151.5
 w-lui	lui	77	1658.2
 w-ma	ma	23	6826.6
+w-magnete	magnete	-	0
 w-mai	mai	68	1973.7
 w-male	male	188	683.4
 w-mamma	mamma	186	689.2
+w-mancare	mancare	403	234.2
 w-mandolino	mandolino	14429	0.6
 w-mangiare	mangiare	234	470.3
 w-mano	mano	204	606.2
@@ -212,6 +220,8 @@ w-nome	nome	214	556.1
 w-non	non	6	25887.4
 w-nonna	nonna	766	103.9
 w-nonno	nonno	878	86.7
+w-novanta	novanta	6714	4.1
+w-nove	nove	1172	59.8
 w-numero	numero	359	269.9
 w-nuovo	nuovo	131	992.3
 w-o	o	70	1937.8
@@ -220,6 +230,7 @@ w-ogni	ogni	173	747.1
 w-ora	ora	53	2600.6
 w-orologio	orologio	1409	48.3
 w-ospite	ospite	1083	67.1
+w-ottanta	ottanta	5973	5.3
 w-ottantasei	ottantasei	-	0
 w-otto	otto	846	92.0
 w-pagare	pagare	268	389.4
@@ -262,6 +273,7 @@ w-qualcosa	qualcosa	79	1617.2
 w-qualcuno	qualcuno	137	962.0
 w-quando	quando	55	2385.0
 w-quanto	quanto	101	1271.3
+w-quaranta	quaranta	3898	11.1
 w-quattro	quattro	420	222.3
 w-questo	questo	22	6836.7
 w-qui	qui	39	3838.4
@@ -272,9 +284,11 @@ w-rasoio	rasoio	5269	6.6
 w-re	re	517	169.4
 w-recentemente	recentemente	3727	11.9
 w-repubblica	repubblica	3683	12.2
+w-ricco	ricco	937	81.9
 w-riparazione	riparazione	4781	7.9
 w-riposare	riposare	870	87.9
 w-rosa	rosa	1601	40.7
+w-rosso	rosso	687	118.4
 w-rovesciato	rovesciare	3619	12.5
 w-sabato	sabato	1534	43.1
 w-salame	salame	7342	3.5
@@ -284,6 +298,7 @@ w-sciarpa	sciarpa	4993	7.3
 w-sciopero	sciopero	4487	8.7
 w-scontrino	scontrino	9134	2.2
 w-scrigno	scrigno	9584	2.0
+w-se	se	30	5496.2
 w-seadas	seadas	-	0
 w-seguire	seguire	312	329.5
 w-sei	sei	241	456.0
@@ -291,7 +306,9 @@ w-sembrare	sembrare	106	1214.9
 w-sempre	sempre	107	1214.0
 w-sentire	sentire	65	2087.5
 w-senza	senza	170	760.0
+w-sessanta	sessanta	5707	5.7
 w-sete	sete	3595	12.6
+w-settanta	settanta	7318	3.5
 w-sette	sette	868	88.3
 w-settimana	settimana	255	426.3
 w-sfogliatella	sfogliatella	-	0
@@ -320,6 +337,7 @@ w-su	su	40	3607.7
 w-subito	subito	238	461.2
 w-suo	suo	49	2916.6
 w-svedese	svedese	4457	8.8
+w-taglia	taglia	2809	18.6
 w-tagliare	tagliare	569	150.7
 w-tanto	tanto	142	930.6
 w-tasca	tasca	1603	40.6
@@ -333,6 +351,7 @@ w-tiramisu	tiramisù	-	0
 w-tornare	tornare	109	1184.0
 w-tra	tra	187	683.5
 w-tre	tre	217	549.5
+w-trenta	trenta	2157	26.8
 w-trovare	trovare	74	1797.8
 w-tuo	tuo	45	3096.3
 w-turista	turista	3738	11.8
@@ -351,6 +370,7 @@ w-vegetariano	vegetariano	5571	6.0
 w-veloce	veloce	586	143.8
 w-vendemmia	vendemmia	-	0
 w-venire	venire	54	2456.5
+w-venti	venti	2910	17.7
 w-verme	verme	2615	20.9
 w-vero	vero	81	1575.6
 w-via	via	155	824.5

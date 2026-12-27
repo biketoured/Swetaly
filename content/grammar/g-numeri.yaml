@@ -1,0 +1,41 @@
+# DRAFT 2026-12-27, written by Claude for L033 (Axel's hundred euros). 1-8 since L011, 50 and 100 earlier. 11-19 are not taught yet
+# (11-12 in L036, 13-19 with the dates). The box on paghi/pagherei: Edvard's brief ("learns how soft g works again"). Needs native review.
+id: g-numeri
+level: A1
+title:
+  sv: "Talen till hundra: *ventidue*, *ventuno*, *ventotto*"
+  en: ""
+
+blocks:
+  - id: g-numeri-rule
+    type: rule
+    sv: "Tiotalet först och entalet sedan, i ett enda ord, precis som på svenska: *ventidue* (22), *trentacinque* (35), *novantanove* (99). Talen 11 till 19 är oregelbundna och kommer senare."
+    en: ""
+
+  - id: g-numeri-table
+    type: table
+    headers: ["tal", "tiotalet", "jämför med"]
+    persons: ["10", "20", "30", "40", "50", "60", "70", "80", "90"]
+    forms: ["dieci", "venti", "trenta", "quaranta", "cinquanta", "sessanta", "settanta", "ottanta", "novanta"]
+    sv_persons: ["", "", "tre", "quattro", "cinque", "sei", "sette", "otto", "nove"]
+
+  - id: n-numeri-vokal
+    type: trap
+    misleads: [sv]
+    title: {sv: "*Ventuno*, inte *ventiuno*", en: ""}
+    sv: "Före *uno* och *otto* tappar tiotalet sin sista vokal: *venti* + *uno* = *ventuno*, *quaranta* + *otto* = *quarantotto*. *Tre* får en accent sist i ett längre tal: *ventitré*. Framför ett substantiv hör du ofta *ventun euro*, utan o."
+    en: ""
+
+  - id: n-sessanta-settanta
+    type: trap
+    misleads: [sv]
+    title: {sv: "60 eller 70?", en: ""}
+    sv: "*Sessanta* kommer av *sei*, *settanta* av *sette*. Lyssna på början: *sess-* är 60, *sett-* är 70. Betoningen ligger på *an*: ses-SAN-ta, set-TAN-ta. På marknaden är det tio euros skillnad."
+    en: ""
+
+  - id: n-paghi-pagherei
+    type: contrast
+    misleads: [sv]
+    title: {sv: "*Paghi* och *pagherei*: h:et håller g:et hårt", en: ""}
+    sv: "Före e och i blir ett g mjukt, som i *gelato*. *Pago* klarar sig utan h, men *paghi*, *paghiamo* och *pagherei* (jag skulle betala) får ett, så att g:et låter hårt även där. Samma sak med c: *cerco*, men *cerchi*. *Pagherei* betonas på slutet: paghe-REI."
+    en: ""

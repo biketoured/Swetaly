@@ -1180,7 +1180,7 @@ words:
   - {id: w-tavolo,       it: "il tavolo",      pos: noun, gender: m, forms: ["tavolo", "sul tavolo"], sv: "bordet; uttal TÀ-vo-lo (*sul tavolo* = på bordet: *su* + *il* = *sul*)", en: ""}   # known word (cognate: English table)
   - {id: w-parmigiano,   it: "il parmigiano",  pos: noun, gender: m, forms: ["parmigiano"], sv: "parmesanosten", en: ""}   # known word (cognate)
   # L029 (2026-12-25, Claude, from Edvard's brief: farfar's suitcase). w-ce and w-tavolo are above
-  - {id: w-cappello,     it: "il cappello",    pos: noun, gender: m, forms: ["cappello"], sv: "hatten", en: ""}
+  - {id: w-cappello,     it: "il cappello",    pos: noun, gender: m, forms: ["cappello"], sv: "hatten; också kepsen", en: ""}
   - {id: w-camicia,      it: "la camicia",     pos: noun, gender: f, forms: ["camicia"], sv: "skjortan", en: ""}
   - {id: w-scarpa,       it: "la scarpa",      pos: noun, gender: f, forms: ["scarpa", "scarpe"], sv: "skon (*due scarpe* = två skor)", en: ""}
   - {id: w-tasca,        it: "la tasca",       pos: noun, gender: f, forms: ["tasca"], sv: "fickan", en: ""}
@@ -1240,7 +1240,7 @@ words:
   - {id: w-venire,       it: "venire",         pos: verb, forms: ["venire", "vengo", "vieni", "viene", "veniamo", "venite", "vengono"], tables: {presente: ["vengo", "vieni", "viene", "veniamo", "venite", "vengono"]}, sv: "att komma (*vengo!* = jag kommer!)", en: ""}
   - {id: w-tornare,      it: "tornare",        pos: verb, conj: are, sv: "att komma tillbaka, att återvända", en: ""}
   - {id: w-conto,        it: "il conto",       pos: noun, gender: m, forms: ["conto"], sv: "notan (*il conto, per favore!* = notan, tack!)", en: ""}
-  - {id: w-pagare,       it: "pagare",         pos: verb, conj: are, sv: "att betala", en: ""}
+  - {id: w-pagare,       it: "pagare",         pos: verb, conj: are, forms: ["pagherei", "pagato"], sv: "att betala (*pagherei* = jag skulle betala; *pagato* = betalt)", en: ""}
   - {id: w-aspettare,    it: "aspettare",      pos: verb, conj: are, sv: "att vänta", en: ""}
   - {id: w-mattina,      it: "la mattina",     pos: noun, gender: f, forms: ["mattina"], sv: "morgonen (*ogni mattina* = varje morgon)", en: ""}
   - {id: w-ufficio,      it: "l'ufficio",      pos: noun, gender: m, forms: ["ufficio"], sv: "kontoret (*in ufficio* = på eller till kontoret)", en: ""}
@@ -1256,3 +1256,26 @@ words:
   - {id: w-bancomat,     it: "il bancomat",    pos: noun, gender: m, forms: ["bancomat"], sv: "bankomaten", en: ""}   # cognate
   - {id: w-procedura,    it: "la procedura",   pos: noun, gender: f, forms: ["procedura"], sv: "proceduren", en: ""}   # cognate (Edvard's line)
   - {id: w-il-solito,    it: "il solito",      pos: phrase, forms: ["il solito"], sv: "det vanliga (som stamgästen säger på baren)", en: ""}   # side (Edvard)
+  # L033 (2026-12-27; the tens: Edvard q1 A; the others from Edvard's brief). One card per number; ventuno, ventotto … count as the ten.
+  - {id: w-nove,         it: "nove", pos: num, forms: ["nove"], sv: "nio", en: ""}
+  - {id: w-dieci,        it: "dieci", pos: num, forms: ["dieci"], sv: "tio", en: ""}
+  - {id: w-venti,        it: "venti", pos: num, forms: ["venti", "ventotto"], sv: "tjugo (*ventotto* = 28)", en: ""}
+  - {id: w-trenta,       it: "trenta", pos: num, forms: ["trenta", "trentuno"], sv: "trettio (*trentuno* = 31)", en: ""}
+  - {id: w-quaranta,     it: "quaranta", pos: num, forms: ["quaranta", "quarantotto"], sv: "fyrtio (*quarantotto* = 48)", en: ""}
+  - {id: w-sessanta,     it: "sessanta", pos: num, forms: ["sessanta"], sv: "sextio", en: ""}
+  - {id: w-settanta,     it: "settanta", pos: num, forms: ["settanta", "settantuno"], sv: "sjuttio (*settantuno* = 71)", en: ""}
+  - {id: w-ottanta,      it: "ottanta", pos: num, forms: ["ottanta"], sv: "åttio", en: ""}
+  - {id: w-novanta,      it: "novanta", pos: num, forms: ["novanta", "novantuno"], sv: "nittio (*novantuno* = 91)", en: ""}
+  - {id: w-comprare,     it: "comprare",       pos: verb, conj: are, forms: ["comprerei"], sv: "att köpa (*comprerei* = jag skulle köpa)", en: ""}
+  - {id: w-mancare,      it: "mancare",        pos: verb, conj: are, sv: "att fattas, att saknas (*manca un euro* = det fattas en euro, *mancano due euro* = det fattas två)", en: ""}
+  - {id: w-taglia,       it: "la taglia",      pos: noun, gender: f, forms: ["taglia"], sv: "storleken, på kläder (*che taglia?* = vilken storlek?)", en: ""}
+  - {id: w-se,           it: "se",             pos: conj, forms: ["se"], sv: "om (*se hai tempo* = om du har tid)", en: ""}
+  - {id: w-rosso,        it: "rosso",          pos: adj,  forms: ["rosso", "rossa", "rossi", "rosse"], sv: "röd", en: ""}
+  - {id: w-bici,         it: "la bici",        pos: noun, gender: f, forms: ["bici"], sv: "cykeln (kort för *la bicicletta*)", en: ""}
+  - {id: w-ricco,        it: "ricco",          pos: adj,  forms: ["ricco", "ricca", "ricchi", "ricche"], sv: "rik", en: ""}   # cognate (Edvard)
+  - {id: w-magnete,      it: "il magnete",     pos: noun, gender: m, forms: ["magnete"], sv: "magneten (på kylskåpet säger många *la calamita*)", en: ""}   # cognate
+  - {id: w-gelato,       it: "il gelato",      pos: noun, gender: m, forms: ["gelato"], sv: "glassen", en: ""}   # cognate
+  - {id: w-elettrico,    it: "elettrico",      pos: adj,  forms: ["elettrico", "elettrica"], sv: "elektrisk", en: ""}   # cognate
+  - {id: w-occhiali-da-sole, it: "gli occhiali da sole", pos: phrase, forms: ["occhiali da sole"], sv: "solglasögonen", en: ""}   # side (Edvard)
+  - {id: w-fossi,        it: "fossi",          pos: phrase, forms: ["fossi"], sv: "vore, till jag (*se fossi ricco* = om jag vore rik; för han och hon: *fosse*)", en: ""}   # side: a phrase, the grammar comes much later (Edvard)
+  - {id: w-piu-tardi,    it: "più tardi",      pos: phrase, forms: ["più tardi"], sv: "senare", en: ""}   # side (Edvard)
