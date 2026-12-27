@@ -1,0 +1,212 @@
+// The shape of app/public/content.json, written by scripts/build-app-content.mjs.
+// Keep the two in step: a field added there is added here.
+
+export type CardKind = 'recognise' | 'produce';
+
+export interface Note {
+  id: string;
+  title: string;
+  text: string;
+  examples?: { it: string; sv: string }[];
+  more?: { text: string; examples: { it: string; sv: string }[] } | null;
+  /** a small table in the note (content model: note tables); cells may mark Greek *…*; first column = row heading */
+  table?: { headers: string[]; rows: string[][]; caption: string | null } | null;
+}
+
+export interface GlossPart { t: string; g?: string }
+
+export interface Line {
+  id: string;
+  action?: string;
+  /** the speaker; a Greek line without one is narration */
+  who?: string;
+  it?: string;
+  sv?: string;
+  /** word for word Swedish in Greek order (CL) */
+  cl?: string;
+  parts?: GlossPart[];
+  /** today's grammar in this line (F3): character ranges in `it` */
+  gm?: [number, number][];
+}
+
+export interface Chapter { id: string; title: string; lines: Line[]; notes: Note[] }
+
+export interface Option { it: string; correct: boolean; feedback: string; notes: Note[] }
+
+export interface CommonError { it: string; result: string | null; feedback: string; notes: Note[] }
+
+export type ExerciseType = 'choice' | 'gap' | 'translate' | 'dictation' | 'speak' | 'verb-grid';
+/** The skill an exercise counts for on the lesson-end screen (by type, or the lesson file's `skill:`). */
+export type Skill = 'reading' | 'listening' | 'writing' | 'speaking' | 'grammar';
+
+/** A verb grid: one verb, one tense, six persons; the app blanks 2–3 at random (Edvard, 2026-12-10). */
+export interface Grid {
+  verb: string; infinitive: string; tense: string; tenseName: string;
+  /** εγώ, εσύ, αυτός/αυτή/αυτό, εμείς, εσείς, αυτοί (from the dictionary's table) */
+  forms: string[];
+  /** model verbs shown as a pattern, with their forms in the same tense */
+  models: { it: string; forms: string[] }[];
+}
+
+export interface Exercise {
+  id: string;
+  type: ExerciseType;
+  after: string;
+  mode: string | null;
+  prompt: string;
+  context: string;
+  hint: string;
+  sv: string | null;
+  it: string | null;
+  accept: string[];
+  common_errors: CommonError[];
+  options: Option[];
+  notes: Note[];
+  /** The full correct answer (a gap filled in). */
+  correct: string | null;
+  /** Taught words found in the correct answer: the cards this exercise updates. */
+  links: string[];
+  /** Which memory it trains; null = none (speaking, postponed). */
+  card: CardKind | null;
+  /** Counts for the pass mark. */
+  checked: boolean;
+  /** Expected time in seconds (from the lesson file), for the Today estimate. */
+  et: number | null;
+  /** grammar points it tests (from its notes; scripts/lib/drills.mjs) */
+  grammar?: string[];
+  /** its weight in the lesson's score: 1, or 2–3 for tasks that matter more (absent in content built before 2026-12-21 = 1) */
+  weight?: number;
+  /** the skill it counts for on the lesson-end screen (absent in older content: by type) */
+  skill?: Skill | null;
+  /** only for type 'verb-grid' */
+  grid?: Grid;
+}
+
+export interface GrammarBlock {
+  part: number;
+  type: 'table' | 'rule' | 'note';
+  text?: string;
+  headers?: string[];
+  rows?: string[][];
+  id?: string;
+  title?: string;
+  examples?: { it: string; sv: string }[];
+}
+
+export interface GrammarPoint { id: string; title: string; parts: string[]; blocks: GrammarBlock[] }
+
+export interface Lesson {
+  id: string;
+  kind: 'core' | 'filler';
+  number: number;
+  theme: string;
+  status: string;
+  scene: string;
+  chapters: Chapter[];
+  exercises: Exercise[];
+  grammar: GrammarPoint[];
+  specials: Note[];
+  vocab: { id: string; it: string; sv: string; notes: Note[] }[];
+  newWords: string[];
+  /** known words (cognates) and side words: no card in the lesson; "Lägg till fler ord" in the dojo adds them */
+  hiddenWords: string[];
+  dessert: { title: string; text: string; kind: string } | null;
+  /** the picture on its cover: an id in public/pictures (absent = one of the main page's in turn) */
+  picture?: string | null;
+  /** the drawing above its chapters, from the story's world file (ui/emblems.tsx) */
+  emblem?: string | null;
+  /** D1: lines moved out of the story to the last screen, after the dessert */
+  ending?: Line[];
+  /** D3 "Tidigare…": lines from earlier lessons, read aloud at the start */
+  previously?: (Line & { lessonId: string })[];
+}
+
+export interface Word {
+  id: string;
+  it: string;
+  sv: string;
+  /** what to show when the learner must write the word (the meaning without the answer); absent = sv, null = never asked */
+  prompt?: string | null;
+  pos: string | null;
+  gender: string | null;
+  forms: string[];
+  /** a noun's forms without article, [singular, plural]: nom, gen, acc, voc */
+  cases?: Record<string, string[]>;
+  notes: { id: string; title: string; text: string }[];
+  /** tense → six forms (εγώ, εσύ, αυτός/αυτή/αυτό, εμείς, εσείς, αυτοί) */
+  tables: Record<string, string[]> | null;
+  /** form → where it sits in the tables */
+  formInfo: Record<string, { tense: string; person: number }[]> | null;
+  taughtIn: string | null;
+  /** example sentences per tense, filled in for all six persons (content/words/verb-examples.yaml) */
+  examples?: Record<string, VerbExample[]>;
+}
+
+export interface VerbExample { it: string[]; sv: string[]; gap: string }
+
+/** What a drill blanks: a verb form (typed), or an article, a noun with its article, or a preposition (buttons). */
+export type DrillKind = 'verb' | 'article' | 'case' | 'preposition';
+
+/** A grammar point the lessons teach; drill = null when the dojo can't drill it yet. */
+export interface GrammarInfo {
+  id: string; title: string; taughtIn: string; drill: DrillKind | null;
+  /** drills a core verb: a right review strengthens it less (CONFIG.grammar.growth; absent = normal growth) */
+  growth?: 'slow' | 'medium';
+}
+
+/** One question in the grammar dojo: a sentence with one word blanked (built by scripts/lib/drills.mjs). */
+export interface Drill {
+  id: string;
+  point: string;
+  kind: DrillKind;
+  /** the lesson that must be passed first */
+  lesson: string;
+  /** the sentence with ___ */
+  it: string;
+  answer: string;
+  /** the whole sentence, shown and read aloud after the answer */
+  full: string;
+  sv: string;
+  /** every kind but 'verb': the buttons */
+  options?: string[];
+  /** kinds 'verb' and 'case': the dictionary word */
+  word?: string; tense?: string;
+  /** kind 'verb'; absent when the form fits two persons (είναι) and only the sentence says which */
+  person?: number;
+}
+
+export interface Gloss { ids: string[]; it: string; sv: string }
+
+/** An Uttalsdojo lesson (content/uttal/*.yaml; Edvard, 2026-12-17): one phonetic letter, how it is made, where else
+ *  it occurs, then words to hear, repeat and be rated on. A word with `word` is one of the course's words. */
+export interface UttalLesson {
+  id: string;
+  title: string;
+  /** the phonetic letter, without brackets, e.g. "ç" */
+  sound: string;
+  spelling: string;
+  theory: string;
+  mouth: string;
+  others: { lang: string; text: string }[];
+  words: { it: string; sv: string; word?: string }[];
+}
+
+export interface Content {
+  schema: number;
+  version: string;
+  persons: string[];
+  personsSv: string[];
+  tenses: Record<string, string>;
+  lessons: Lesson[];
+  words: Record<string, Word>;
+  glossary: Record<string, Gloss>;
+  forms: string[];
+  /** grammar dojo (absent in content built before 2026-12-11) */
+  grammar?: Record<string, GrammarInfo>;
+  drills?: Drill[];
+  noteGrammar?: Record<string, string>;
+  /** every *…* text and note example line → its words, glossed (absent in content built before 2026-12-12) */
+  marks?: Record<string, GlossPart[]>;
+  /** the Uttalsdojo, in order (absent in content built before 2026-12-17) */
+  uttal?: UttalLesson[];
+}

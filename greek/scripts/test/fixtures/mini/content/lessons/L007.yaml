@@ -1,0 +1,21 @@
+id: L007
+kind: core
+arc: serifos
+theme: {sv: "Kvällen"}
+scene: {sv: "Kväll."}
+new_words: []
+dessert: d-7
+previously: [L006-c1-01, L006-c1-02]
+ending: [L007-c1-04, L007-c1-05]
+chapters:
+  - id: L007-c1
+    title: {sv: "Kväll på kajen"}
+    lines:
+      - {id: L007-c1-01, it: "Το πλοίο είναι εδώ.", sv: "Båten är här.", cl: "båten är här"}
+      - {id: L007-c1-02, who: eleni, it: "Θέλεις έναν καφέ;", sv: "Vill du ha en kaffe?", cl: "vill-ha en kaffe"}
+      - {id: L007-c1-03, who: alexandros, it: "Ναι, ευχαριστώ.", sv: "Ja, tack.", cl: "ja tack"}
+      - {id: L007-c1-04, action: {sv: "De dricker sitt kaffe."}}
+      - {id: L007-c1-05, who: eleni, it: "Γεια σου, Αλέξανδρε.", sv: "Hej då, Alexander.", cl: "hej Alexander"}
+exercises:
+  - {id: L007-e01, after: L007-c1, type: choice, et: 15, prompt: {sv: "Vill du ha en kaffe?"}, options: [{it: "Θέλεις έναν καφέ;", correct: true}, {it: "Έχεις έναν καφέ;"}]}
+  - {id: L007-e02, after: L007-c1, type: translate, et: 30, sv: "Ja, tack.", it: "Ναι, ευχαριστώ."}

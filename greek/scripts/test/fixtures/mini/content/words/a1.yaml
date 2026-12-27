@@ -1,0 +1,40 @@
+words:
+  - {id: w-geia-sou, it: "γεια σου", pos: phrase, sv: "hej"}
+  - id: w-kalimera
+    it: "καλημέρα"
+    pos: phrase
+    sv: "god morgon"
+    notes:
+      - {id: n-kalimera, type: usage, title: {sv: "Till ungefär klockan tolv"}, sv: "Senare på dagen säger man *γεια σου*."}
+  - {id: w-nai, it: "ναι", pos: adverb, sv: "ja"}
+  - {id: w-ochi, it: "όχι", pos: adverb, sv: "nej"}
+  - {id: w-me-lene, it: "με λένε", pos: phrase, sv: "jag heter"}
+  - {id: w-pos-se-lene, it: "πώς σε λένε;", pos: phrase, sv: "vad heter du?"}
+  - {id: w-efcharisto, it: "ευχαριστώ", pos: phrase, sv: "tack (*ευχαριστώ, Ελένη*)"}
+  - {id: w-ploio, it: "το πλοίο", pos: noun, gender: n, cases: {nom: [πλοίο, πλοία], acc: [πλοίο, πλοία]}, sv: "båten"}
+  - {id: w-taxi, it: "το ταξί", pos: noun, gender: n, sv: "taxin"}
+  - {id: w-gia, it: "για", pos: prep, sv: "till, för"}
+  - {id: w-eimai, it: "είμαι", pos: verb, tables: {present: [είμαι, είσαι, είναι, είμαστε, είστε, είναι]}, sv: "vara"}
+  - {id: w-edo, it: "εδώ", pos: adverb, sv: "här"}
+  - {id: w-pou, it: "πού", pos: adverb, sv: "var (*πού είσαι;* = var är du?)", prompt: "var (i en fråga)"}
+  - {id: w-apo, it: "από", pos: prep, sv: "från"}
+  - {id: w-o, it: "ο, η, το", pos: article, forms: [ο, η, το, οι, τα, τον, την, τη, τους, τις], sv: "bestämd artikel", prompt: false}
+  - {id: w-gata, it: "η γάτα", pos: noun, gender: f, cases: {nom: [γάτα, γάτες], acc: [γάτα, γάτες]}, sv: "katten"}
+  - {id: w-skylos, it: "ο σκύλος", pos: noun, gender: m, cases: {nom: [σκύλος, σκύλοι], acc: [σκύλο, σκύλους]}, sv: "hunden"}
+  - {id: w-thalassa, it: "η θάλασσα", pos: noun, gender: f, cases: {nom: [θάλασσα, θάλασσες], acc: [θάλασσα, θάλασσες]}, sv: "havet"}
+  - {id: w-echo, it: "έχω", pos: verb, conj: a, sv: "ha"}
+  - {id: w-thelo, it: "θέλω", pos: verb, conj: a, sv: "vilja, vilja ha"}
+  - {id: w-enas, it: "ένας, μία, ένα", pos: article, forms: [ένας, μία, μια, ένα, έναν], sv: "en, ett"}
+  - {id: w-kafes, it: "ο καφές", pos: noun, gender: m, cases: {nom: [καφές, καφέδες], acc: [καφέ, καφέδες]}, sv: "kaffet"}
+  - {id: w-filos, it: "ο φίλος", pos: noun, gender: m, cases: {nom: [φίλος, φίλοι], acc: [φίλο, φίλους]}, sv: "vännen"}
+  - {id: w-se, it: "σε", pos: prep, sv: "i, på, till"}
+  - {id: w-me, it: "με", pos: prep, sv: "med"}
+  - {id: w-kai, it: "και", pos: conj, forms: [και, κι], sv: "och"}
+  # not taught by any lesson
+  - {id: w-spiti, it: "το σπίτι", pos: noun, gender: n, cases: {nom: [σπίτι, σπίτια], acc: [σπίτι, σπίτια]}, sv: "huset"}
+  - {id: w-milao, it: "μιλάω", pos: verb, conj: b1, sv: "prata"}
+  - {id: w-boro, it: "μπορώ", pos: verb, conj: b2, sv: "kunna"}
+  - {id: w-erchomai, it: "έρχομαι", pos: verb, conj: omai, sv: "komma"}
+  - {id: w-kalos, it: "καλός", pos: adj, forms: [καλός, καλή, καλό], sv: "bra, god"}
+  - {id: w-to-onoma, it: "το όνομα", pos: noun, gender: n, cases: {nom: [όνομα, ονόματα], acc: [όνομα, ονόματα]}, sv: "namnet"}
+  - {id: w-mou, it: "μου", pos: pronoun, sv: "min, mitt, mina"}

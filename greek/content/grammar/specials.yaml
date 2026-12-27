@@ -1,0 +1,5 @@
+# Small grammar snippets (s-), shown under a chapter ("Bra att veta") when the chapter lists them in shows_notes.
+specials:
+  - id: s-namn-tre-former
+    title: {sv: "Ett namn, tre former"}
+    sv: "Han heter *Αλέξανδρος*, det är så det står i passet. Men själv säger han *με λένε Αλέξανδρο*, och Eleni kallar honom *Αλέξανδρε*. Grekiska namn byter ändelse efter vad de gör i meningen. I *με λένε* är det andra som gör något, inte han, och då faller s:et bort. När man talar till honom blir det *-ε*. Kvinnonamn är lättare: *Ελένη* är *Ελένη* i alla tre fallen. Reglerna kommer längre fram. Nu räcker det att du känner igen honom."

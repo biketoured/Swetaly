@@ -1,0 +1,15 @@
+id: U01
+sound: "e"
+title: {sv: "*Ε* och *αι*"}
+theory: {sv: "Ett öppet e."}
+mouth: {sv: "Öppna munnen lite mer än i *se*."}
+spelling: {sv: "Stavas *ε* eller *αι*."}
+others:
+  - {lang: {sv: "Engelska"}, sv: "Som i bed."}
+words:
+  - {it: "ναι", sv: "ja", word: w-nai}
+  - {it: "πέντε", sv: "fem"}
+  - {it: "καλημέρα", sv: "god morgon", word: w-kalimera}
+  - {it: "και", sv: "och", word: w-kai}
+  - {it: "με", sv: "med", word: w-me}
+  - {it: "έχω", sv: "jag har", word: w-echo}

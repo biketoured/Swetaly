@@ -1,0 +1,8 @@
+facts:
+  - {id: d-1, lesson: L001, title: {sv: "En dag för ett ord"}, sv: "Text om *όχι*."}
+  - {id: d-2, lesson: L002, title: {sv: "Två"}, sv: "Text."}
+  - {id: d-3, lesson: L003, title: {sv: "Tre"}, sv: "Text."}
+  - {id: d-4, lesson: E004, title: {sv: "Fyra"}, sv: "Text."}
+  - {id: d-5, lesson: L005, title: {sv: "Fem"}, sv: "Text."}
+  - {id: d-6, lesson: L006, title: {sv: "Sex"}, sv: "Text."}
+  - {id: d-7, lesson: L007, title: {sv: "Sju"}, sv: "Text."}

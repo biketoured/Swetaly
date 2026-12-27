@@ -1,0 +1,13 @@
+grammar_points:
+  - {id: g-eimai-sg, title: "είμαι", requires: []}
+  - {id: g-arthra, title: "ο, η, το", requires: []}
+  - {id: g-aitiatiki, title: "object form", requires: [g-arthra]}
+  - {id: g-protheseis, title: "prepositions", requires: []}
+lessons:
+  - {id: L001, kind: core, arc: serifos, grammar: [], new_max: 8}
+  - {id: L002, kind: core, arc: serifos, grammar: [g-eimai-sg], new_max: 8}
+  - {id: L003, kind: core, arc: serifos, grammar: [g-arthra], new_max: 8}
+  - {id: E004, kind: filler, arc: olympos, grammar: [], new_max: 0}
+  - {id: L005, kind: core, arc: serifos, grammar: [g-aitiatiki], new_max: 10}
+  - {id: L006, kind: core, arc: serifos, grammar: [g-protheseis], new_max: 10}
+  - {id: L007, kind: core, arc: serifos, grammar: [], new_max: 10}

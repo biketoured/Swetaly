@@ -1,0 +1,167 @@
+# L001: Ναι eller nä? Draft by Claude, 2026-12-27, from the approved outline. No native speaker has read the Greek.
+# The joke is the lesson: ναι (ja) sounds like nä, so he leaves the right boat; όχι (nej) sounds like okej, so he boards the wrong one.
+id: L001
+schema: 1
+kind: core
+arc: serifos
+status: draft
+checked_by: null
+level: A1
+theme: {sv: "Ναι eller nä?"}
+picture: limani
+scene: {sv: "Pireus, klockan sju på morgonen. Alexander ska till Santorini. Han har en ryggsäck, en stråhatt och en parlör som han inte har öppnat än."}
+grammar: []
+specials: []
+pronunciation: [p-g-ch]
+new_words: [w-geia-sou, w-kalimera, w-nai, w-ochi, w-me-lene, w-pos-se-lene, w-efcharisto, w-ploio]
+known_words: []
+side_words: [w-gia]
+dessert: d-ochi-dagen
+ending: [L001-c2-18, L001-c2-19]
+
+chapters:
+  - id: L001-c1
+    title: {sv: "En stor vit färja"}
+    et: 90
+    shows_notes: [n-nai-ochi]
+    lines:
+      - {id: L001-c1-01, action: {sv: "Alexander går fram till en stor vit färja. En sjöman står vid landgången och dricker kaffe."}}
+      - {id: L001-c1-02, who: alexandros, it: "Καλημέρα!", sv: "God morgon!", cl: "Goddag!"}
+      - {id: L001-c1-03, who: naftis, it: "Καλημέρα!", sv: "God morgon!", cl: "Goddag!"}
+      - {id: L001-c1-04, who: alexandros, it: "Το πλοίο για Σαντορίνη;", sv: "Båten till Santorini?", cl: "Båten till Santorini?"}
+      - {id: L001-c1-05, who: naftis, it: "Ναι.", sv: "Ja.", cl: "Ja."}
+      - {id: L001-c1-06, action: {sv: "Nä? Alexander är besviken men väluppfostrad."}}
+      - {id: L001-c1-07, who: alexandros, it: "Ευχαριστώ.", sv: "Tack.", cl: "Jag-tackar."}
+      - {id: L001-c1-08, who: naftis, it: "Ναι, ναι! Σαντορίνη!", sv: "Ja, ja! Santorini!", cl: "Ja, ja! Santorini!"}
+      - {id: L001-c1-09, action: {sv: "Nänä, inte Santorini. Han går vidare, förbi alla stora färjor, ända till slutet av kajen. Där ligger en gammal träbåt, och en kvinna håller på att lossa tampen."}}
+      - {id: L001-c1-10, who: alexandros, it: "Καλημέρα! Το πλοίο για Σαντορίνη;", sv: "God morgon! Båten till Santorini?", cl: "Goddag! Båten till Santorini?"}
+      - {id: L001-c1-11, who: gynaika, it: "Όχι.", sv: "Nej.", cl: "Nej."}
+      - {id: L001-c1-12, action: {sv: "Okej! Äntligen."}}
+      - {id: L001-c1-13, who: alexandros, it: "Ευχαριστώ! Ευχαριστώ!", sv: "Tack! Tack!", cl: "Jag-tackar! Jag-tackar!"}
+      - {id: L001-c1-14, action: {sv: "Han kliver ombord."}}
+      - {id: L001-c1-15, who: gynaika, it: "Όχι! Όχι, όχι, όχι!", sv: "Nej! Nej, nej, nej!", cl: "Nej! Nej, nej, nej!"}
+      - {id: L001-c1-16, action: {sv: "Okej, okej, okej. Vilket trevligt folk, tänker Alexander."}}
+
+  - id: L001-c2
+    title: {sv: "En liten gammal båt"}
+    et: 100
+    shows_notes: [n-me-lene, n-geia-sou, s-namn-tre-former]
+    lines:
+      - {id: L001-c2-01, action: {sv: "Kvinnan suckar, startar motorn och lägger ut ändå. När de har kommit ut ur hamnen vänder hon sig om."}}
+      - {id: L001-c2-02, who: gynaika, it: "Πώς σε λένε;", sv: "Vad heter du?", cl: "Hur dig kallar-de?"}
+      - {id: L001-c2-03, action: {sv: "Alexander öppnar parlören för första gången. Den faller upp på sidan fyra, och där står det!"}}
+      - {id: L001-c2-04, who: alexandros, it: "Με λένε Αλέξανδρο.", sv: "Jag heter Alexander.", cl: "Mig kallar-de Alexander."}
+      - {id: L001-c2-05, who: gynaika, it: "Γεια σου, Αλέξανδρε.", sv: "Hej, Alexander.", cl: "Hälsa till-dig, Alexander."}
+      - {id: L001-c2-06, action: {sv: "*Αλέξανδρε*? Han sa ju *Αλέξανδρο*. Men hon ler, så han låter det vara."}}
+      - {id: L001-c2-07, who: alexandros, it: "Γεια σου! Πώς σε λένε;", sv: "Hej! Vad heter du?", cl: "Hälsa till-dig! Hur dig kallar-de?"}
+      - {id: L001-c2-08, who: gynaika, it: "Με λένε Ελένη.", sv: "Jag heter Eleni.", cl: "Mig kallar-de Eleni."}
+      - {id: L001-c2-09, action: {sv: "Okej, tänker Alexander. Och det ordet har han ju redan lärt sig."}}
+      - {id: L001-c2-10, who: alexandros, it: "Όχι!", sv: "Nej!", cl: "Nej!"}
+      - {id: L001-c2-11, who: eleni, it: "Ναι! Με λένε Ελένη!", sv: "Jo! Jag heter Eleni!", cl: "Ja! Mig kallar-de Eleni!"}
+      - {id: L001-c2-12, action: {sv: "Nä? Vad heter hon då?"}}
+      - {id: L001-c2-13, who: alexandros, it: "Πώς σε λένε;", sv: "Vad heter du?", cl: "Hur dig kallar-de?"}
+      - {id: L001-c2-14, who: eleni, it: "Ελένη! Με λένε Ελένη!", sv: "Eleni! Jag heter Eleni!", cl: "Eleni! Mig kallar-de Eleni!"}
+      - {id: L001-c2-15, action: {sv: "Något stämmer inte. Alexander bläddrar tillbaka till sidan ett. Där står bara två ord: *ναι* = ja, *όχι* = nej. Han läser dem en gång till. Långt bakom dem lägger den vita färjan ut, och på sidan står det *ΣΑΝΤΟΡΙΝΗ*."}}
+      - {id: L001-c2-16, who: alexandros, it: "Το πλοίο…", sv: "Båten…", cl: "Båten…"}
+      - {id: L001-c2-17, who: eleni, it: "Ναι, Αλέξανδρε. Το πλοίο.", sv: "Ja, Alexander. Båten.", cl: "Ja, Alexander. Båten."}
+      - {id: L001-c2-18, who: alexandros, it: "Γεια σου, Σαντορίνη.", sv: "Hej då, Santorini.", cl: "Hälsa till-dig, Santorini."}
+      - {id: L001-c2-19, action: {sv: "Eleni säger något i radion. Det enda Alexander uppfattar är sitt eget namn. I andra änden blir det alldeles tyst."}}
+
+exercises:
+  - id: L001-e01
+    after: L001-c1
+    type: choice
+    et: 15
+    prompt: {sv: "Klockan är åtta på morgonen och någon kommer emot dig på kajen. Vad säger du?"}
+    options:
+      - {it: "Καλημέρα!", correct: true}
+      - {it: "Ευχαριστώ!", feedback: {sv: "*Ευχαριστώ* är tack. Du har inte fått något än."}}
+      - {it: "Όχι!", feedback: {sv: "*Όχι* är nej."}}
+
+  - id: L001-e02
+    after: L001-c1
+    type: choice
+    et: 15
+    prompt: {sv: "Du står vid Santorinifärjan. En turist pekar på den och frågar: *Το πλοίο για Σαντορίνη;* Vad svarar du?"}
+    options:
+      - {it: "Ναι.", correct: true}
+      - {it: "Όχι.", feedback: {sv: "*Όχι* är nej, fast det låter som okej. Nu gick turisten till fel båt."}, notes: [n-nai-ochi]}
+      - {it: "Ευχαριστώ.", feedback: {sv: "*Ευχαριστώ* är tack. Turisten vet fortfarande inte."}}
+
+  - id: L001-e03
+    after: L001-c1
+    type: gap
+    et: 15
+    it: "___ για Σαντορίνη;"
+    context: {sv: "Du letar efter båten."}
+    options:
+      - {it: "Το πλοίο", correct: true}
+      - {it: "Ευχαριστώ", feedback: {sv: "*Ευχαριστώ* är tack. Båten är *το πλοίο*."}}
+      - {it: "Καλημέρα", feedback: {sv: "*Καλημέρα* är god morgon. Båten är *το πλοίο*."}}
+
+  - id: L001-e04
+    after: L001-c1
+    type: translate
+    et: 25
+    sv: "Tack!"
+    hint: {sv: "Byt till det grekiska tangentbordet. På de flesta telefoner får du accenten genom att hålla in vokalen. Glömmer du den räknas svaret oftast ändå."}
+    it: "Ευχαριστώ!"
+    accept: ["Σ' ευχαριστώ!", "Σε ευχαριστώ!", "Σας ευχαριστώ!", "Ευχαριστώ πολύ!"]
+
+  - id: L001-e05
+    after: L001-c2
+    type: choice
+    et: 15
+    prompt: {sv: "Kaptenen vill veta vad du heter. Vad frågar hon?"}
+    options:
+      - {it: "Πώς σε λένε;", correct: true}
+      - {it: "Με λένε Ελένη.", feedback: {sv: "Då berättar hon vad hon själv heter."}, notes: [n-me-lene]}
+      - {it: "Το πλοίο;", feedback: {sv: "*Το πλοίο* är båten, och vad den heter vet hon nog redan."}}
+
+  - id: L001-e06
+    after: L001-c2
+    type: gap
+    et: 15
+    it: "___ Αλέξανδρο."
+    context: {sv: "Jag heter Alexander."}
+    options:
+      - {it: "Με λένε", correct: true}
+      - {it: "Σε λένε", feedback: {sv: "*Σε* är dig: du heter Alexander. Mig är *με*."}, notes: [n-me-lene]}
+      - {it: "Γεια σου", feedback: {sv: "Då hälsar du på honom, och då är han *Αλέξανδρε*."}, notes: [s-namn-tre-former]}
+
+  - id: L001-e07
+    after: L001-c2
+    type: dictation
+    et: 25
+    line: L001-c2-05
+    common_errors:
+      - {it: "Γεια σου, Αλέξανδρο.", result: hard, feedback: {sv: "När någon ropar på honom slutar namnet på *-ε*: *Αλέξανδρε*."}, notes: [s-namn-tre-former]}
+
+  - id: L001-e08
+    after: L001-c2
+    type: translate
+    et: 25
+    sv: "Vad heter du?"
+    it: "Πώς σε λένε;"
+    accept: ["Εσένα πώς σε λένε;", "Πώς σας λένε;", "Πώς λέγεσαι;"]
+    common_errors:
+      - {it: "Πώς με λένε;", result: hard, feedback: {sv: "*Με* är mig, så nu frågar du vad du själv heter. Dig är *σε*."}, notes: [n-me-lene]}
+      - {it: "Τι σε λένε;", result: hard, feedback: {sv: "På grekiska frågar man hur någon kallas, inte vad: *πώς*."}, notes: [n-me-lene]}
+
+  - id: L001-e09
+    after: L001-c2
+    type: translate
+    et: 20
+    sv: "Nej, tack!"
+    it: "Όχι, ευχαριστώ!"
+    common_errors:
+      - {it: "Ναι, ευχαριστώ!", feedback: {sv: "*Ναι* är ja, så nu sa du ja, tack."}, notes: [n-nai-ochi]}
+
+  - id: L001-e10
+    after: L001-c2
+    type: speak
+    mode: repeat
+    fsrs: false
+    et: 15
+    sv: "Hej! Vad heter du?"
+    it: "Γεια σου! Πώς σε λένε;"

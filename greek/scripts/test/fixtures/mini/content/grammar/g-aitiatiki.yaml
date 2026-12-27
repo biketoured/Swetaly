@@ -1,0 +1,7 @@
+id: g-aitiatiki
+title: {sv: "Den som får något gjort med sig: *ο καφές* → *τον καφέ*"}
+covers: {cases: [nom, acc]}
+parts: [{sv: "Med *έναν*"}, {sv: "Med *τον* och *την*"}]
+blocks:
+  - {id: g-aitiatiki-rule, type: rule, part: 1, sv: "*Ένας καφές* blir *έναν καφέ*."}
+  - {id: g-aitiatiki-rule-2, type: rule, part: 2, sv: "*Ο καφές* blir *τον καφέ*."}

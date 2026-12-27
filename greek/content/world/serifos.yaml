@@ -1,0 +1,22 @@
+# Alexander's story (island). Characters and places listed here count as names in the stories.
+# name = the subject form (shown as the speaker), forms = the other forms a story uses.
+arc: serifos
+emblem: boat
+status: started
+title: {sv: "Alexander på fel ö"}
+premise:
+  sv: "Alexander är på väg till Santorini. I Pireus hör han fel på ja och nej, går ombord på fel båt och hamnar på Serifos. Han kommer aldrig fram till Santorini."
+threads:
+  - "The mermaid (pays off in L009). In the legend she stops ships at night and asks if King Alexander lives; the right answer is Ζει και βασιλεύει. Eleni's father, barba-Nikos, asks every stranger the same odd question. L001 plants it: Eleni says Alexander's name on the radio, and the other end goes silent."
+running_gags:
+  - "Ναι sounds like nä, όχι sounds like okej."
+  - "His name keeps changing: ο Αλέξανδρος, Αλέξανδρε!, με λένε Αλέξανδρο. The speaker label is always the subject form."
+  - "He never gets to Santorini."
+characters:
+  - {id: alexandros, name: "Αλέξανδρος", gender: m, forms: [Αλέξανδρο, Αλέξανδρε], note: "Swedish; Alexander in the Swedish narration. Carries a phrasebook."}
+  - {id: eleni, name: "Ελένη", gender: f, forms: [Ελένης], note: "Captain of the old wooden boat η Γοργόνα (the Mermaid). Says εσύ to everyone. Kvinnan until she gives her name in L001."}
+  # Barba-Nikos, Eleni's father: added with L003, when he first speaks.
+places:
+  - {id: peiraias, name: "Πειραιάς", gender: m, forms: [Πειραιά]}
+  - {id: santorini, name: "Σαντορίνη", gender: f, forms: [Σαντορίνης]}
+  - {id: serifos-island, name: "Σέριφος", gender: f, forms: [Σέριφο, Σερίφου]}

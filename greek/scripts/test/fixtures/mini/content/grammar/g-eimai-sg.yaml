@@ -1,0 +1,7 @@
+id: g-eimai-sg
+title: {sv: "*Είμαι*: jag är, du är, hon är"}
+covers: {verbs: [w-eimai], tense: present, persons: [1sg, 2sg, 3sg]}
+blocks:
+  - {id: g-eimai-sg-table, type: table, verb: "είμαι", persons: [εγώ, εσύ, "αυτός, αυτή, αυτό"], forms: [είμαι, είσαι, είναι], sv_persons: [jag är, du är, "han, hon, det är"]}
+  - {id: g-eimai-sg-rule, type: rule, sv: "Ordet för jag behövs inte: *Είμαι εδώ.*"}
+  - {id: n-einai, type: note, title: {sv: "*Είναι* är både är och är"}, sv: "Han är och de är heter likadant: *είναι*.", examples: [{it: "Το πλοίο είναι εδώ.", sv: "Båten är här."}]}

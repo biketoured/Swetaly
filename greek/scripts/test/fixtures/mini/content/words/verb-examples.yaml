@@ -1,0 +1,9 @@
+verb_examples:
+  w-eimai:
+    present:
+      - {it: "[verb] εδώ.", sv: "[jag] är här."}
+      - {it: "[verb] από Σέριφο.", sv: "[jag] är från Serifos."}
+      - {it: "Ναι, [verb] σε σπίτι.", sv: "Ja, [jag] är i ett hus."}      # waits: no lesson teaches σπίτι
+  w-echo:
+    present:
+      - {it: "[verb] έναν φίλο.", sv: "[jag] har en vän."}

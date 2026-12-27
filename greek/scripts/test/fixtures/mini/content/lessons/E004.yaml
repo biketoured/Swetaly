@@ -1,0 +1,15 @@
+id: E004
+kind: filler
+arc: olympos
+theme: {sv: "Katten på berget"}
+scene: {sv: "Ett berg."}
+new_words: []
+dessert: d-4
+chapters:
+  - id: E004-c1
+    title: {sv: "Uppe"}
+    lines:
+      - {id: E004-c1-01, who: sofia, it: "Καλημέρα! Πού είναι ο σκύλος;", sv: "God morgon! Var är hunden?", cl: "god morgon var är hunden"}
+      - {id: E004-c1-02, who: oloi, it: "Εδώ!", sv: "Här!", cl: "här"}
+exercises:
+  - {id: E004-e01, after: E004-c1, type: translate, et: 30, sv: "Var är hunden?", it: "Πού είναι ο σκύλος;"}

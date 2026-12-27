@@ -1,0 +1,4 @@
+arc: olympos
+emblem: mountain
+characters:
+  - {id: sofia, name: "Σοφία", gender: f}

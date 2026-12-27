@@ -1,0 +1,473 @@
+/* Hippolangus, the Greek pilot: the Italian app's stylesheet with its own colours (sea and mountain), checked by
+   app/scripts/check-colours.mjs (npm run colours): every text pair ≥ 4.5:1.
+   Font sizes are in rem, so the text-size setting (root font size) scales everything.
+   Phone width only: on a computer it is a centred phone-width column (Edvard, 2026-12-07). */
+/* EB Garamond (Edvard, 2026-12-14); SIL Open Font License, text in public/fonts/OFL-EB-Garamond.txt. Variable weight
+   400–800, from @fontsource-variable/eb-garamond 6.0.0. The browser fetches the Greek files only for Greek letters. */
+@font-face { font-family: 'EB Garamond'; font-style: normal; font-display: swap; font-weight: 400 800; src: url(./fonts/eb-garamond-latin-wght-normal.woff2) format('woff2'); }
+@font-face { font-family: 'EB Garamond'; font-style: italic; font-display: swap; font-weight: 400 800; src: url(./fonts/eb-garamond-latin-wght-italic.woff2) format('woff2'); }
+@font-face { font-family: 'EB Garamond'; font-style: normal; font-display: swap; font-weight: 400 800; src: url(./fonts/eb-garamond-greek-wght-normal.woff2) format('woff2'); unicode-range: U+370-3FF; }
+@font-face { font-family: 'EB Garamond'; font-style: italic; font-display: swap; font-weight: 400 800; src: url(./fonts/eb-garamond-greek-wght-italic.woff2) format('woff2'); unicode-range: U+370-3FF; }
+:root {
+  /* the default theme, Αιγαίο: a whitewashed page with a breath of blue, deep sea blue, apricot like a wall in the evening sun */
+  --bg: #f2f7fa; --paper: #ffffff; --main: #174f86; --on-main: #ffffff; --text: #14202b; --muted: #55646f;
+  --accent: #f2a65a; /* apricot: fills and edges only, never text */
+  --on-accent: #1d1509;
+  /* feedback: the Italian app's colour-blind-safe hues (teal, amber, dark rust) */
+  --ok: #157365; --almost: #8d5e00; --wrong: #791a00;
+  --ok-bg: #ccf1e9; --almost-bg: #f8e5cb; --wrong-bg: #ffe0d8;
+  --slip: #519e8f; --slip-bg: #e6f8f4; /* the forgiven-slip tier: a lighter teal */
+  --stone: #bccdd8; --sky-deep: #2f7ba6; --sky-pale: #cfe6f3; --it-blue: #123f70;
+  --story-sv: #46545f; --story-cl: #6b5235; --prev: #586670;
+  --gram: #6E3FA3; /* F3 today's grammar in the story */
+  --radius: 10px; --font: 'EB Garamond', Georgia, serif; --lh: 1.55;
+}
+/* Όλυμπος: limestone page, pine-green buttons, thyme accent */
+html[data-theme="olympos"] {
+  --bg: #f4f2ea; --paper: #fdfcf7; --main: #35523f; --on-main: #fdfcf7; --text: #1b1d18; --muted: #626459;
+  --accent: #c3a3d6; --on-accent: #1d1424;
+  --ok: #146c5f; --almost: #865900; --wrong: #7d1f0c; --ok-bg: #cdf0e6; --almost-bg: #f8e4c6; --wrong-bg: #ffe0d8;
+  --slip: #4f9a8a; --slip-bg: #e6f7f2;
+  --stone: #cdc9b8; --sky-deep: #3f7590; --sky-pale: #cfe1e8; --it-blue: #1d4a68;
+  --story-sv: #4d5047; --story-cl: #654b38; --prev: #5d6056; --gram: #6a3a96;
+}
+/* Αιγαίο, night (dark): the sea at night, light-blue buttons, a lantern's yellow */
+html[data-theme="aigaio-night"] {
+  --cover: #1f4263; --on-cover: #f4f8fb;   /* the book's cover: darker than --main */
+  color-scheme: dark;
+  --bg: #0c1926; --paper: #142638; --main: #8fc4ec; --on-main: #0a1826; --text: #eef3f6; --muted: #a3b1bd;
+  --accent: #f0b45e; --on-accent: #1c1408;
+  --ok: #66d1c4; --almost: #efc36c; --wrong: #ff978c; --ok-bg: #123838; --almost-bg: #3d3015; --wrong-bg: #451c1c;
+  --slip: #88d6cc; --slip-bg: #143a3a;
+  --stone: #30465b; --sky-deep: #7fb9dc; --sky-pale: #1f3d57; --it-blue: #add0f6;
+  --story-sv: #c6d0d9; --story-cl: #e3c3a0; --prev: #9eacb8; --gram: #cbabf4;
+}
+/* Όλυμπος, night (dark): granite, moss-green buttons, thyme accent */
+html[data-theme="olympos-night"] {
+  --cover: #37473a; --on-cover: #f8f6ee;
+  color-scheme: dark;
+  --bg: #171b18; --paper: #212722; --main: #b4cfa8; --on-main: #141a12; --text: #f0eee5; --muted: #abada0;
+  --accent: #cdaee0; --on-accent: #1d1424;
+  --ok: #6fd3bd; --almost: #f0bf5e; --wrong: #ff9a88; --ok-bg: #173b33; --almost-bg: #3d3014; --wrong-bg: #45211b;
+  --slip: #8fd6c6; --slip-bg: #183a34;
+  --stone: #434b44; --sky-deep: #86b9d2; --sky-pale: #263d48; --it-blue: #a9cfec;
+  --story-sv: #cfcec3; --story-cl: #dfc09c; --prev: #a5a79b; --gram: #d3aff5;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+/* no lone word on a paragraph's last line (browsers without it ignore the line) */
+p { text-wrap: pretty; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 1.125rem/var(--lh) var(--font); }
+/* Garamond's small letters are about 15% smaller than the plain font's at the same size: font-size-adjust evens that out */
+html[data-font="garamond"] body { font-size-adjust: 0.46; }
+/* Settings → Typsnitt → Enkelt: the phone's own plain font, easier for some readers (dyslexia, weak eyesight) */
+html[data-font="plain"] { --font: system-ui, sans-serif; }
+main { max-width: 30rem; margin: 0 auto; padding: 0.5rem 1rem 9rem; }
+h1 { font-size: 1.5rem; margin: 0.75rem 0 0.25rem; } h2 { font-size: 1.3rem; margin: 1rem 0 0.5rem; } h3 { font-size: 1.125rem; margin: 0.9rem 0 0.4rem; }
+.muted { color: var(--muted); font-size: 1rem; }
+a { color: var(--main); }
+
+/* the main page (Edvard, 2026-12-14; layout A): the painting fading into the page, the place name
+   bottom right, the greeting, the next lesson in the accent colour, tiles in the main colour with icons, two per row */
+main.home { padding-top: 0; }
+.homehero { position: relative; height: 270px; margin: 0 -1rem; }
+/* the painting fades in when it is first painted (Edvard, 2026-12-17); an already painted one shows at once */
+canvas.painting { opacity: 0; transition: opacity 0.4s ease-out; } canvas.painting.shown { opacity: 1; } canvas.painting.instant { transition: none; }
+canvas.painting { display: block; width: 100%; height: 100%; -webkit-mask-image: linear-gradient(#000 62%, transparent); mask-image: linear-gradient(#000 62%, transparent); }
+.homehero .gear { position: absolute; top: calc(0.75rem + env(safe-area-inset-top)); right: 0.9rem; background: color-mix(in srgb, var(--paper) 88%, transparent); }
+.homehead { position: relative; margin-top: -74px; }
+/* the place name on a soft, frosted patch of the page colour, so it reads over a picture of similar colour (Edvard,
+   2026-12-19): the page colour rather than white, so the dark themes keep light text on a dark patch */
+.homehead .place { width: fit-content; margin-left: auto; padding: 0.05rem 0.6rem; border-radius: 999px; font-size: 0.9rem; font-style: italic;
+  color: var(--muted); background: color-mix(in srgb, var(--bg) 72%, transparent); box-shadow: 0 0 10px 6px color-mix(in srgb, var(--bg) 55%, transparent);
+  -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px); }
+.homehead h1 { margin: 0; font-size: 2rem; font-weight: 600; line-height: 1.15; text-wrap: balance; }
+.nextlesson { display: flex; flex-direction: column; align-items: flex-start; gap: 0.2rem; width: 100%; min-height: 8rem; margin: 1rem 0;
+  padding: 1rem 1.1rem; text-align: left; background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.nextlesson .nl-kind { font-size: 1rem; }
+.nextlesson .nl-title { font-size: 1.4rem; font-weight: 700; }
+.nextlesson .nl-go { margin-top: auto; font-weight: 700; }
+/* two equal columns that never grow past the screen; a long word breaks at its soft hyphen ("Grammatik-bok") at the
+   largest text size on a narrow phone (audit 2026-12-20) */
+.tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+.tile-label { overflow-wrap: break-word; }
+.tile { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 0.2rem; min-height: 6.25rem; background: var(--main); color: var(--on-main); text-align: center; }
+.tile svg { width: 30px; height: 30px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.tile svg text { fill: currentColor; stroke: none; font-family: 'EB Garamond', Georgia, serif; font-size: 21px; font-weight: 600; }
+.tile-label { font-weight: 700; font-size: 1.15rem; }
+.tile-sub { font-size: 0.9rem; }
+.tile.soon:disabled { opacity: 1; background: var(--bg); color: var(--muted); border: 2px dashed var(--stone); }
+/* the Dojo page */
+.dojorow { display: flex; flex-direction: column; align-items: flex-start; gap: 0.15rem; width: 100%; margin: 0.6rem 0; text-align: left; }
+.dojorow .waiting { color: var(--main); font-weight: 700; }
+/* The Uttalsdojo (2026-12-17): the phonetic letter, and the word list (word, ▶, Långsamt, Swedish, "met" tag) */
+.ipa { font-family: system-ui, sans-serif; font-weight: 700; color: var(--main); }
+.ipa.big { font-size: 2.6rem; text-align: center; margin: 0.4rem 0; }
+.uttalwords { list-style: none; padding: 0; }
+.uttalwords li { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.6rem; padding: 0.4rem 0; border-bottom: 1px solid var(--stone); }
+.uttalwords .itw { font-size: 1.2rem; min-width: 6rem; }
+.uttalwords .sv { flex: 1 1 8rem; color: var(--muted); }
+
+/* top bar with progress */
+.top { position: sticky; top: 0; background: var(--bg); padding: 0.5rem 0 0.4rem; z-index: 5; display: flex; align-items: center; gap: 0.5rem; }
+.top .title { flex: 1; font-size: 0.95rem; color: var(--muted); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.bar { height: 6px; background: var(--stone); border-radius: 3px; overflow: hidden; margin-bottom: 0.5rem; }
+.bar > div { height: 100%; background: var(--main); transition: width 0.35s cubic-bezier(.3,.7,.3,1); }   /* glides (Edvard, 2026-12-20) */
+
+/* buttons: touch targets ≥ 44 px (§9) */
+/* buttons: a 1.5 px border, softer than the old 2 px (Edvard, 2026-12-17) */
+button { font: inherit; min-height: 48px; padding: 0.5rem 1rem; border-radius: var(--radius); border: 1.5px solid var(--main); background: var(--paper); color: var(--main); cursor: pointer; }
+button.primary { background: var(--main); color: var(--on-main); width: 100%; margin-top: 1rem; }
+button.solid { background: var(--main); color: var(--on-main); }
+button.small { min-height: 44px; min-width: 44px; padding: 0.25rem 0.6rem; font-size: 1rem; }
+button.link { border: none; background: none; color: var(--main); text-decoration: underline; min-height: 44px; padding: 0.25rem 0.5rem; }
+button:disabled { opacity: .55; cursor: default; }
+/* small polish (Edvard, 2026-12-20; "Små detaljer"): a button gives a little when pressed, and
+   Android's grey tap flash is gone (the press shows the tap instead) */
+html { -webkit-tap-highlight-color: transparent; }
+/* one focus ring for keyboard use, in every theme (audit 2026-12-20); single rules below (.w, .tap, the book) refine it */
+:focus-visible { outline: 2px solid var(--sky-deep); outline-offset: 2px; }
+button { transition: transform 0.08s ease-out, filter 0.08s; }
+button:active:not(:disabled) { transform: scale(0.97); filter: brightness(0.94); }
+@media (prefers-reduced-motion: reduce) { button:active:not(:disabled) { transform: none; } .bar > div { transition: none; } }
+.row { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.75rem; }
+.row > button { flex: 1; }
+.icon { width: 22px; height: 22px; vertical-align: middle; }
+
+/* Today and the lesson list */
+.card { background: var(--paper); border: 1px solid var(--stone); border-radius: var(--radius); padding: 0.75rem 0.9rem; margin: 0.6rem 0; }
+.today-title { font-size: 1.2rem; font-weight: 700; }
+.dojo-link { width: 100%; margin-top: 0.6rem; }
+.lesson { display: flex; width: 100%; text-align: left; align-items: center; gap: 0.75rem; padding: 0.75rem; margin: 0.5rem 0; border: 1px solid var(--stone); border-radius: var(--radius); background: var(--paper); color: var(--text); min-height: 64px; }
+.lesson .id { font-weight: 700; min-width: 3rem; }
+.lesson .th { flex: 1; }
+.lesson.locked { opacity: 1; color: var(--muted); background: var(--bg); }
+.tag { font-size: 0.875rem; border: 1px solid var(--stone); border-radius: var(--radius); padding: 0 0.5rem; color: var(--muted); white-space: nowrap; }
+.tag.done { border-color: var(--ok); color: var(--ok); }
+
+/* story (Edvard, 2026-12-14): one grid, so the names column is as wide as the longest name; the name is the
+   play button (a box like the sv button, every box as wide as the longest name, the name and ▶ centred, the first letter a
+   little larger); the Greek starts on the other side; sv on the right; narration across the whole width */
+.storywrap { container-type: inline-size; }
+.story { display: grid; grid-template-columns: max-content minmax(0, 1fr) auto; column-gap: 0.6rem; row-gap: 0.75rem; align-items: start; margin: 0.9rem 0; }
+.story .line { display: contents; }
+.story .who { grid-column: 1; justify-self: stretch; display: flex; flex-direction: column; align-items: center; min-height: 44px; min-width: 44px;
+  margin: 0; padding: 2px 8px 3px; font-weight: 700; font-size: 1.1rem; line-height: 1.2; }
+.story .who .nm { display: block; }
+.story .who .nm::first-letter { font-size: 1.25em; }
+.story .who .pl { font-size: 0.7rem; margin-top: 1px; }
+.story .who:active { background: var(--sky-pale); }
+/* Greek narration: no name, just a small ▶ next to the line; dark grey like the Swedish narration */
+.story .nar .who { justify-content: center; justify-self: end; width: 44px; }
+.story .nar .who .pl { font-size: 0.9rem; margin: 0; }
+.story .nar .it { color: var(--story-sv); }
+.story .txt { grid-column: 2; }
+.story .btns { grid-column: 3; display: flex; gap: 4px; }
+.story .action { grid-column: 1 / -1; margin: 0.1rem 0; color: var(--story-sv); }
+/* a narrow column (large text in Settings, a small phone): name above the line, as before, so the Greek keeps its width */
+@container (max-width: 20rem) {
+  .story { display: block; }
+  .story .line { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 0.4rem; align-items: center; margin: 0.9rem 0; }
+  .story .who, .story .nar .who { grid-column: 1; grid-row: 1; justify-self: start; }
+  .story .btns { grid-column: 2; grid-row: 1; }
+  .story .txt { grid-column: 1 / -1; grid-row: 2; }
+  .story .action { margin: 0.9rem 0; }
+}
+.it { font-size: 1.25rem; }
+/* the book feel: the scene as plain text with a large initial, an ornament and "Κεφάλαιο n" before each chapter */
+.scene { font-size: 1.12rem; margin: 0.6rem 0 1rem; }
+.scene::first-letter { float: left; font-size: 3.6rem; line-height: 0.85; padding: 0.4rem 0.5rem 0 0; color: var(--accent); font-weight: 600; }
+.ornament { display: flex; align-items: center; gap: 0.75rem; color: var(--accent); margin: 1.4rem 0 0.25rem; }
+.ornament::before, .ornament::after { content: ''; flex: 1; border-top: 1px solid var(--stone); }
+.chapno { text-align: center; font-variant: small-caps; letter-spacing: 0.08em; color: var(--muted); font-size: 1rem; }
+h2.chaptitle { text-align: center; margin-top: 0; }
+.w { border-bottom: 2px dashed var(--sky-deep); cursor: pointer; }
+.w:focus-visible { outline: 2px solid var(--sky-deep); }
+/* only the lesson's new, side and known words are underlined; the others can still be tapped (Edvard, 2026-12-12) */
+.w.plain { border-bottom: none; }
+/* Settings: the underline in the accent colour instead of blue (Edvard, 2026-12-12): paler */
+html[data-wordline="accent"] .w:not(.plain) { border-bottom-color: var(--accent); }
+.previously .it, .previously .action { color: var(--prev); }
+.gm { color: var(--gram); text-decoration: underline 2px var(--gram); text-underline-offset: 3px; }
+/* Swedish in the story (translations and narration) is dark grey, the Greek lines stay in the normal text colour
+   (Edvard, 2026-12-10). #55534c is 6.7:1 on the beige page and 7.4:1 on cards. */
+.sv { margin-top: 0.25rem; font-size: 1.125rem; color: var(--story-sv); }
+.cl { margin-top: 0.15rem; font-size: 1.0625rem; font-style: italic; color: var(--story-cl); }
+.chaphead { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
+.chaphead p { margin: 0.4rem 0; }
+.chaphead button { flex-shrink: 0; white-space: nowrap; }   /* "Ordagrant" kept whole on narrow phones (audit 2026-12-20) */
+.chaphead button[aria-pressed="true"] { background: var(--sky-pale); border-color: var(--sky-deep); }
+.note { background: var(--paper); border-left: 4px solid var(--stone); padding: 0.5rem 0.75rem; margin: 0.6rem 0; font-size: 1.06rem; white-space: pre-line; }
+.note i { font-style: normal; font-weight: 600; }
+details summary { cursor: pointer; color: var(--main); min-height: 44px; padding: 0.45rem 0; box-sizing: border-box; }   /* 44 px tap row (audit 2026-12-20) */
+table { border-collapse: collapse; width: 100%; font-size: 1.06rem; } td, th { border-bottom: 1px solid var(--stone); padding: 0.35rem; text-align: left; }
+
+/* exercises */
+/* the task type ("Välj rätt", "Skriv"…) is the sheet's heading for screen readers, styled as the small label it was (audit 2026-12-20) */
+.kind { font-size: 0.875rem; font-weight: 400; line-height: inherit; letter-spacing: .02em; color: var(--muted); margin: 0.75rem 0 0; }
+.prompt { font-size: 1.25rem; margin: 0.5rem 0; }
+.gapline { font-size: 1.375rem; margin: 0.75rem 0; }
+.blank { display: inline-block; min-width: 3em; border-bottom: 3px solid var(--text); }
+.opt { display: block; width: 100%; text-align: left; margin: 0.5rem 0; font-size: 1.25rem; }
+.opt:disabled { opacity: 1; }
+.opt.right { border-color: var(--ok); background: var(--ok-bg); }
+.opt.chosen-wrong { border-color: var(--wrong); background: var(--wrong-bg); }
+.opt .mark { font-weight: 700; }
+.opt.right .mark { color: var(--ok); } .opt.chosen-wrong .mark { color: var(--wrong); }
+input[type=text], textarea, select { font: inherit; font-size: 1.25rem; width: 100%; padding: 0.6rem; border: 2px solid var(--stone); border-radius: var(--radius); background: var(--paper); color: var(--text); }
+select { font-size: 1.06rem; min-height: 48px; margin-top: 0.25rem; }
+textarea { font-size: 1.06rem; min-height: 7rem; }
+/* the clue: grey letters in the empty answer field (C6). #8c887f on white is about 3.5:1: pale, but readable at this size */
+.typed { display: grid; }
+.typed > * { grid-area: 1 / 1; min-width: 0; }
+.clue { font-size: 1.25rem; color: #8c887f; letter-spacing: .12em; word-spacing: .3em; overflow-wrap: anywhere; margin: 0.4rem 0 0; }
+.typed .clue { pointer-events: none; align-self: center; margin: 0; padding: calc(0.6rem + 2px) calc(0.6rem + 2px); }
+.clue.off { visibility: hidden; }
+.sronly { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.big { font-size: 1.6rem; font-weight: 600; margin: 1rem 0 0.5rem; }
+
+/* feedback */
+.fb { border-radius: var(--radius); padding: 0.75rem 0.9rem; margin-top: 0.9rem; border: 2px solid var(--stone); background: var(--paper); }
+/* verb grid: one input per blank row */
+table.grid input { width: 100%; min-height: 44px; font-size: 1.06rem; }
+table.grid td:last-child { width: 5.5rem; }
+/* a table in a note (pronunciation c/g, 2026-12-11): row headings bold, caption under the table */
+.notetable { margin: 0.6rem 0; font-size: 1rem; white-space: normal; }
+.notetable th, .notetable td { vertical-align: top; }
+.notetable thead th { font-size: 0.95rem; color: var(--main); }
+.notetable tbody th { font-weight: 700; width: 4.5rem; }
+.notetable caption { caption-side: bottom; text-align: left; font-size: 0.95rem; padding-top: 0.4rem; }
+/* dojo: "Lägg till fler ord" */
+.more { margin-top: 2rem; border-top: 1px solid var(--stone); padding-top: 1rem; }
+.more button { width: 100%; }
+/* four tiers (Edvard, 2026-12-10; colours 2026-12-12): teal exact, light teal forgiven slip, amber almost, dark rust wrong */
+.fb.ok { border-color: var(--ok); background: var(--ok-bg); }
+.fb.ok.slip { border-color: var(--slip); background: var(--slip-bg); }
+.fb.almost { border-color: var(--almost); background: var(--almost-bg); }
+.fb.wrong { border-color: var(--wrong); background: var(--wrong-bg); }
+.fb .label { font-weight: 700; }
+.fb.ok .label { color: var(--ok); } .fb.ok.slip .label { color: var(--ok); }
+/* Greek words marked *…* in notes (Settings: itStyle) */
+.itw { font-weight: 700; }
+html[data-itstyle="italic"] .itw { font-style: italic; }
+/* a marked word you can tap to hear (Edvard, 2026-12-12): dotted, unlike the dashed "tap for meaning" line in stories */
+.itw .tap, i .tap { cursor: pointer; text-decoration: underline dotted var(--sky-deep); text-decoration-thickness: 2px; text-underline-offset: 0.2em; border-radius: 3px; }
+.itw .tap:focus-visible, i .tap:focus-visible { outline: 2px solid var(--sky-deep); outline-offset: 1px; }
+.itw.say { cursor: pointer; text-decoration: underline dotted var(--sky-deep); text-decoration-thickness: 2px; text-underline-offset: 0.2em; border-radius: 3px; }
+.itw.say:focus-visible { outline: 2px solid var(--sky-deep); outline-offset: 1px; }
+html[data-itstyle="green"] .itw { color: var(--main); }
+html[data-itstyle="blue"] .itw { color: var(--it-blue); } .fb.wrong .label { color: var(--wrong); } .fb.almost .label { color: var(--almost); }
+.answer { font-size: 1.25rem; font-weight: 600; margin: 0.4rem 0; }
+
+/* reveal card (word round, reviews, dojo) */
+.reveal { text-align: center; }
+.reveal .row { justify-content: center; }
+.reveal .rate button { min-width: 4.5rem; }
+.reveal .known { width: 100%; margin-top: 0.75rem; border-style: dashed; }
+.dojo .reveal .big { font-size: 2rem; margin-top: 2rem; }
+
+.dessert { background: var(--paper); border-left: 4px solid var(--accent); border-radius: var(--radius); padding: 0.9rem; margin: 0.75rem 0; }
+.warnbox { background: var(--almost-bg); border-radius: var(--radius); padding: 0.6rem 0.75rem; margin: 0.6rem 0; font-size: 1rem; }
+.infobox { background: var(--sky-pale); border-radius: var(--radius); padding: 0.6rem 0.75rem; margin: 0.6rem 0; font-size: 1rem; }
+.infobox.ok { background: var(--ok-bg); } .infobox.warn { background: var(--almost-bg); }
+
+/* Ordlista */
+.tabs { display: flex; gap: 0.5rem; margin: 1rem 0 0.25rem; }
+.tabs button { flex: 1; }
+.tabs button.on { background: var(--main); color: var(--on-main); }
+.wordlist { list-style: none; padding: 0; margin: 0; }
+.wordrow { display: flex; width: 100%; gap: 0.75rem; text-align: left; border: none; border-bottom: 1px solid var(--stone); border-radius: 0; background: none; color: var(--text); padding: 0.5rem 0.25rem; }
+.wordrow .wit { font-weight: 600; min-width: 40%; }
+.wordrow .wsv { color: var(--muted); }
+.field { display: block; margin: 0.75rem 0; }
+.field.check { display: flex; gap: 0.6rem; align-items: center; min-height: 48px; }
+.field.check input { width: 24px; height: 24px; }
+
+/* the tap-word bar at the bottom */
+.gloss { position: fixed; left: 0; right: 0; bottom: 0; background: var(--sky-pale); border-top: 2px solid var(--sky-deep); padding: 0.75rem 1rem calc(1.1rem + env(safe-area-inset-bottom)); z-index: 10; max-height: 70vh; overflow-y: auto; }
+.gloss .inner, .gloss .gloss-more { max-width: 30rem; margin: 0 auto; }
+.gloss .inner { display: flex; align-items: center; gap: 0.6rem; }
+.gloss .txt { flex: 1; font-size: 1.2rem; }
+.gloss .txt b { display: block; }
+.gloss .gloss-more { margin-top: 0.5rem; font-size: 1.06rem; }
+.gloss .gloss-more p { margin: 0.3rem 0; }
+.verbtree { background: var(--paper); border-radius: var(--radius); padding: 0.5rem 0.75rem; margin: 0.5rem 0; }
+.verbtree tr.hl td { background: var(--sky-pale); }
+
+/* grammar dojo */
+.drillverb { font-size: 1.0625rem; margin: 0.25rem 0 0.5rem; }
+.verbex { list-style: none; padding: 0; margin: 0.5rem 0 0; }
+.verbex li { margin: 0.375rem 0; }
+
+/* "Spara på hemskärmen" (Edvard, 2026-12-13): slides down, stays 8 s (HomeScreenHint.tsx), slides out; the pop-up */
+button.accent { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 700; }
+.homehint { position: fixed; z-index: 30; top: calc(0.5rem + env(safe-area-inset-top)); left: 0.5rem; right: 0.5rem; max-width: 29rem; margin: 0 auto;
+  display: flex; align-items: center; gap: 0.75rem; background: var(--paper); border: 2px solid var(--main); border-radius: var(--radius);
+  padding: 0.6rem 0.75rem; box-shadow: 0 4px 14px rgba(0,0,0,.18); animation: hint-in 0.4s ease-out both; }
+.homehint p { flex: 1; margin: 0; font-size: 1.06rem; }
+.homehint button { flex: none; }
+.homehint.out { animation: hint-out 0.4s ease-in both; }
+@keyframes hint-in { from { transform: translateY(-140%); } to { transform: translateY(0); } }
+@keyframes hint-out { from { transform: translateY(0); } to { transform: translateY(-140%); } }
+@media (prefers-reduced-motion: reduce) {
+  .homehint { animation: hint-fade 0.4s both; } .homehint.out { animation: hint-fade 0.4s reverse both; }
+  @keyframes hint-fade { from { opacity: 0; } to { opacity: 1; } }
+}
+.modal-back { position: fixed; inset: 0; z-index: 40; background: rgba(0,0,0,.45); display: flex; align-items: center; justify-content: center; padding: 1rem; }
+.modal { background: var(--paper); border-radius: var(--radius); padding: 1rem 1.1rem; max-width: 28rem; width: 100%; max-height: 90vh; overflow-y: auto; }
+.modal h2 { margin-top: 0; }
+.modal ol { padding-left: 1.3rem; } .modal li { margin: 0.5rem 0; }
+.modal li button { margin-top: 0.4rem; display: block; }
+
+/* answers not saved */
+.savebanner { position: sticky; top: 0; z-index: 20; background: var(--almost-bg); border-bottom: 2px solid var(--text); padding: 0.6rem 0.9rem; font-size: 1rem; }
+
+/* ---- Design page (#/design, Edvard 2026-12-11): every screen in a phone-sized frame, plus live controls ---- */
+.design { font-size: 1rem; }
+.design .dhead { position: sticky; top: 0; z-index: 20; background: var(--bg); border-bottom: 1px solid var(--stone); padding: 0.5rem 1rem; }
+.design .dhead h1 { font-size: 1.2rem; margin: 0; }
+.design .dhead .row { margin-top: 0.4rem; align-items: center; }
+.design .dhead .row > button { flex: 0 0 auto; }
+.design details.panel { max-height: 60vh; overflow: auto; }
+.design .controls { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 0.4rem 1rem; padding: 0.5rem 0; }
+.design .controls label { display: flex; align-items: center; gap: 0.5rem; font-size: 0.95rem; min-height: 44px; }
+.design .controls input[type=color] { width: 44px; height: 36px; padding: 0; border: 1px solid var(--stone); border-radius: 6px; flex: none; }
+.design .controls input[type=range] { flex: 1; min-width: 6rem; }
+.design .controls select { font-size: 1rem; padding: 0.3rem; width: auto; }
+.design .controls .what { color: var(--muted); font-size: 0.85rem; display: block; }
+.design .frames { display: flex; flex-wrap: wrap; gap: 1.5rem; padding: 1rem; justify-content: center; }
+.design figure { margin: 0; }
+.design figcaption { font-weight: 700; margin-bottom: 0.3rem; font-size: 0.95rem; }
+/* transform makes the frame the containing block for the app's fixed bars (menu, tap bar), so they stay inside it */
+.dframe { position: relative; transform: translateZ(0); overflow: hidden; height: 780px; border: 1px solid var(--stone); border-radius: 18px; background: var(--bg); box-shadow: 0 2px 10px rgba(0,0,0,.08); }
+.dframe-scroll { height: 100%; overflow-y: auto; }
+.dframe-scroll main { padding-bottom: 6rem; }
+.design .copied { white-space: pre; font: 0.8rem/1.4 ui-monospace, monospace; background: var(--paper); border: 1px solid var(--stone); padding: 0.5rem; width: 100%; height: 8rem; }
+
+/* Edvard, 2026-12-12 */
+h2.center { text-align: center; }
+/* rating buttons take a colour while pressed (Edvard, 2026-12-12): Igen, Svårt, Bra = the three feedback tints,
+   Lätt = light blue; "Kan redan" stays plain */
+.rate button.r1:active { background: var(--wrong-bg); }
+.rate button.r2:active { background: var(--almost-bg); }
+.rate button.r3:active { background: var(--ok-bg); }
+.rate button.r4:active { background: var(--sky-pale); }
+/* ---- Hand-drawn marks (Edvard: picked 2026-12-19, built 2026-12-20; marks.tsx). They replace the ring (exact) and the
+   shake (wrong): a pen-stroke check or cross, an ink underline, a circle round the letters that matter, drawn once.
+   Every path has pathLength 1, so the dash offset draws any stroke from start to end. ---- */
+.hd { overflow: visible; }
+.hd path { fill: none; stroke: currentColor; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round;
+  stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; animation: hd-draw 0.42s cubic-bezier(.45,.05,.3,1) both; }
+.hd path.d1 { animation-delay: 0.3s; } .hd path.d2 { animation-delay: 0.45s; } .hd path.slow { animation-duration: 0.6s; }
+.hd-mark.d1 path { animation-delay: 0.3s; }
+@keyframes hd-draw { 0% { stroke-dashoffset: 1; opacity: 0; } 1% { opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 1; } }
+.hd-mark { width: 1.35em; height: 1.08em; vertical-align: -0.18em; margin-right: 0.15em; flex: none; }
+.hd-check { color: var(--ok); } .hd-cross { color: var(--wrong); }
+.hd-under { position: relative; display: inline-block; }
+.hd-under svg { position: absolute; left: -2%; bottom: -0.32em; width: 104%; height: 0.42em; }
+.hd-under path { stroke-width: 2.6; }
+.hd-circle { position: relative; display: inline-block; }
+.hd-circle svg { position: absolute; left: -0.42em; top: -0.22em; width: calc(100% + 0.84em); height: calc(100% + 0.44em); }
+.hd-circle path { stroke-width: 2.4; }
+.fb.ok .hd-under, .fb.ok .hd-circle { color: var(--ok); } .fb.ok.slip .hd-circle { color: var(--slip); }
+.fb.almost .hd-under, .fb.almost .hd-circle { color: var(--almost); } .fb.wrong .hd-under, .fb.wrong .hd-circle { color: var(--wrong); }
+/* the feedback box settles like a slip of paper */
+.fb { animation: hd-box 0.25s ease-out both; }
+@keyframes hd-box { from { opacity: 0.4; transform: translateY(5px); } to { opacity: 1; transform: none; } }
+@keyframes hd-fade { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .hd path { stroke-dashoffset: 0; animation-name: hd-fade; }
+  .fb { animation-name: hd-fade; }
+}
+
+/* ---- The lesson as a book (Edvard: v2 approved 2026-12-19, built 2026-12-20; book.ts): a cloth-bound cover in the main
+   colour with a double gold rule, the lesson's number, its picture in mosaic in a thin gold frame and its title.
+   The motion itself is in book.ts (Web Animations), the look here. ---- */
+.book-cover { position: fixed; z-index: 60; box-sizing: border-box; border-radius: 4px 12px 12px 4px; background: var(--cover, var(--main)); color: var(--on-cover, var(--on-main));
+  overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.9rem; text-align: center;
+  touch-action: pan-y; user-select: none; -webkit-user-select: none; transform-origin: left center; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  box-shadow: inset 10px 0 14px -8px rgba(0,0,0,.45), 0 10px 30px rgba(0,0,0,.25); cursor: grab; }
+.book-cover[hidden] { display: none; }
+.book-cover:focus { outline: none; } .book-cover:focus-visible { outline: 3px solid var(--accent); outline-offset: -8px; }
+.book-cover::before { content: ''; position: absolute; inset: 14px 14px 14px 22px; border: 1.5px solid color-mix(in srgb, var(--accent) 85%, transparent); border-radius: 6px; pointer-events: none; }
+.book-cover::after { content: ''; position: absolute; inset: 20px 20px 20px 28px; border: 0.75px solid color-mix(in srgb, var(--accent) 70%, transparent); border-radius: 4px; pointer-events: none; }
+.book-cover .num { font-variant: small-caps; letter-spacing: 0.15em; font-size: 1rem; }
+.book-cover .ttl { font-size: 2.1rem; font-weight: 700; padding: 0 2.2rem; line-height: 1.1; text-wrap: balance; }
+.book-cover canvas.coverpic { width: min(56%, 210px); aspect-ratio: 1; display: block; border-radius: 2px;
+  box-shadow: 0 0 0 4px var(--cover, var(--main)), 0 0 0 5px color-mix(in srgb, var(--accent) 85%, transparent), 0 3px 8px 5px rgba(0,0,0,.25); }
+.book-cover .hint { position: absolute; bottom: calc(48px + env(safe-area-inset-bottom)); left: 0; right: 0; font-size: 0.95rem; opacity: 0.85; }
+.book-cover .cback { position: absolute; top: calc(26px + env(safe-area-inset-top)); left: 34px; z-index: 1; color: var(--on-cover, var(--on-main)); }
+.book-cover.ending .hint, .book-cover.ending .cback { visibility: hidden; }   /* closing at the end of a lesson */
+
+/* ---- Task cards as paper ("lägg ett blad", Edvard: picked 2026-12-19, built 2026-12-20; LessonRunner.tsx): each task
+   is a sheet on a small pile; the next one is laid on top, the one left sinks under it (a copy, .ghost) ---- */
+.pile { position: relative; margin-top: 0.4rem; }
+.pile::before { content: ''; position: absolute; inset: 0; background: var(--paper); border: 1px solid var(--stone); border-radius: var(--radius);
+  transform: rotate(0.8deg) translate(3px, 4px); }
+.sheet { position: relative; background: var(--paper); border: 1px solid var(--stone); border-radius: var(--radius); padding: 0.1rem 0.9rem 0.9rem;
+  box-shadow: 0 1px 3px rgba(0,0,0,.12); animation: task-lay 0.42s cubic-bezier(.2,.7,.3,1) both; }
+@keyframes task-lay { 0% { opacity: 0; transform: translate(8px, -22px) rotate(-1.5deg); box-shadow: 0 16px 24px rgba(0,0,0,.2); }
+  30% { opacity: 1; } 100% { transform: none; box-shadow: 0 1px 3px rgba(0,0,0,.12); } }
+.sheet.ghost { z-index: -1; pointer-events: none; overflow: hidden; }
+.sheet.ghost, .sheet.ghost * { animation: none !important; }
+.sheet.ghost .hd path { stroke-dashoffset: 0; opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .sheet { animation-name: hd-fade; animation-duration: 0.2s; } }
+
+/* ---- Screen changes (Edvard, 2026-12-17): a soft slide of 0.25 s (App.tsx changeScreen; view transitions).
+   Forward: the old screen drifts a little left and fades, the new one comes in from the right; back: mirrored. ---- */
+::view-transition-old(root) { animation: scr-out 0.2s ease-in both; }
+::view-transition-new(root) { animation: scr-in 0.26s cubic-bezier(.2,.7,.3,1) both; }
+html[data-nav="back"]::view-transition-old(root) { animation-name: scr-out-back; }
+html[data-nav="back"]::view-transition-new(root) { animation-name: scr-in-back; }
+@keyframes scr-in { from { opacity: 0; transform: translateX(28px); } to { opacity: 1; transform: none; } }
+@keyframes scr-out { to { opacity: 0; transform: translateX(-16px); } }
+@keyframes scr-in-back { from { opacity: 0; transform: translateX(-28px); } to { opacity: 1; transform: none; } }
+@keyframes scr-out-back { to { opacity: 0; transform: translateX(16px); } }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root) { animation: screen-fade 0.15s reverse both; }
+  ::view-transition-new(root) { animation: screen-fade 0.15s both; }
+}
+@keyframes screen-fade { from { opacity: 0; } to { opacity: 1; } }
+
+/* ---- The back of the book: the lesson-end screen (EndBack.tsx; Edvard 2026-12-20/21). The spine is on
+   the right now, so the inner shadow and the gold rule's wider side swap. It scrolls inside the rules. ---- */
+.book-back { position: fixed; z-index: 60; box-sizing: border-box; border-radius: 12px 4px 4px 12px; overflow: hidden; text-align: center;
+  background: var(--cover, var(--main)); color: var(--on-cover, var(--on-main)); box-shadow: inset -10px 0 14px -8px rgba(0,0,0,.45), 0 10px 30px rgba(0,0,0,.25); }
+.book-back::before { content: ''; position: absolute; inset: 14px 22px 14px 14px; z-index: 1; border: 1.5px solid color-mix(in srgb, var(--accent) 85%, transparent); border-radius: 6px; pointer-events: none; }
+.book-back::after { content: ''; position: absolute; inset: 20px 28px 20px 20px; z-index: 1; border: 0.75px solid color-mix(in srgb, var(--accent) 70%, transparent); border-radius: 4px; pointer-events: none; }
+.book-back .inner { position: absolute; inset: 24px 32px 24px 24px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none;
+  padding: calc(1.2rem + env(safe-area-inset-top)) 0.9rem calc(1.4rem + env(safe-area-inset-bottom)); }
+.book-back .inner:focus { outline: none; }
+.book-back.ghost { pointer-events: none; }
+.book-back .num { font-variant: small-caps; letter-spacing: 0.15em; font-size: 1rem; }
+.book-back .ttl { font-size: 1.7rem; font-weight: 700; line-height: 1.1; margin: 0.2rem 0 0; text-wrap: balance; }
+.book-back .score { display: flex; align-items: baseline; justify-content: center; gap: 0.5rem; margin-top: 1rem; }
+.book-back .score b { font-size: 4rem; line-height: 1; font-weight: 700; color: color-mix(in srgb, var(--accent) 70%, var(--on-cover, var(--on-main))); }
+.book-back .score span { font-size: 1.1rem; }
+.book-back p { margin: 0.35rem 0; font-size: 1.1rem; line-height: 1.35; }
+.book-back .small { font-size: 0.95rem; opacity: 0.85; }
+.book-back .warnline { font-weight: 600; }   /* "Inte godkänd än": plain words, no alarm colour on the cover */
+.book-back h3 { font-variant: small-caps; letter-spacing: 0.1em; font-weight: 600; font-size: 1.05rem; margin: 0.2rem 0 0.4rem; }
+.book-back .rule { color: var(--accent); margin: 1.1rem 0 0.6rem; }
+/* growth this lesson: green mixed with the cover's text colour, so it reads on every cover */
+.plus { color: color-mix(in srgb, var(--ok) 40%, var(--on-cover, var(--on-main))); fill: color-mix(in srgb, var(--ok) 40%, var(--on-cover, var(--on-main))); font-weight: 600; }
+.web { width: 100%; max-width: 330px; overflow: visible; display: block; margin: 0 auto; }
+.web .ring { fill: none; stroke: color-mix(in srgb, var(--accent) 55%, transparent); stroke-width: 0.8; }
+.web .spoke { stroke: color-mix(in srgb, var(--accent) 45%, transparent); stroke-width: 0.8; }
+.web .before { fill: none; stroke: color-mix(in srgb, var(--on-cover, var(--on-main)) 55%, transparent); stroke-width: 1.2; stroke-dasharray: 3 3; }
+.web .after { fill: color-mix(in srgb, var(--accent) 38%, transparent); stroke: var(--accent); stroke-width: 2; stroke-linejoin: round; }
+.web text { fill: var(--on-cover, var(--on-main)); font-size: 13px; font-family: var(--font); }
+.web .val { font-weight: 700; } .web .val .plus { font-size: 11px; }
+/* met and known words, in figures */
+.book-back .counts { display: flex; justify-content: center; gap: 1.6rem; } .book-back .counts b { font-size: 1.3rem; }
+.book-back .btns { display: flex; flex-direction: column; gap: 0.6rem; margin-top: 1.4rem; }
+.book-back .btns button { font-size: 1.15rem; min-height: 48px; border-radius: 10px; }
+.book-back .btns .close { background: var(--accent); color: var(--on-accent); border: 1px solid var(--accent); font-weight: 600; }
+.book-back .btns .again { background: transparent; color: var(--on-cover, var(--on-main)); border: 1px solid color-mix(in srgb, var(--on-cover, var(--on-main)) 50%, transparent); }
+/* the quiet backup reminder (BackupLine.tsx) */
+.backupline { margin: 1rem 0 0.4rem; text-wrap: balance; } .backupline p:focus { outline: none; }
+.backupline button { min-height: 44px; padding: 0.4rem 1.1rem; margin-top: 0.3rem; border-radius: 10px; font-size: 1.05rem; background: transparent; color: inherit; border: 1px solid color-mix(in srgb, currentColor 50%, transparent); }
+/* the line drawings instead of ❦ (emblems.tsx): they take the text colour of where they stand */
+.emblem, .wave { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; display: block; }
+.emblem { width: 48px; height: 36px; }
+.wave { width: 60px; height: 12px; margin: 0 auto; }

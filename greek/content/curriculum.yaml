@@ -1,0 +1,22 @@
+# The course plan: one slot per lesson. The stories and the reasons are in ../outline.md (approved 2026-12-26).
+# The checker compares each written lesson with its slot, and makes sure a grammar point comes after those it builds on.
+# kind: core | filler (filler = extra, no new words). new_max = most new words allowed.
+level_target: A1
+grammar_points:
+  - {id: g-eimai-sg, title: {sv: "*Είμαι, είσαι, είναι*: jag är, du är, hon är"}, requires: []}
+  - {id: g-den-erotiseis, title: {sv: "*Δεν* (inte) och frågor"}, requires: [g-eimai-sg]}
+  - {id: g-rimata-o, title: {sv: "Verb på *-ω*: *έχω, έχεις, έχει*"}, requires: [g-eimai-sg]}
+  - {id: g-arthra, title: {sv: "*Ο, η, το*: tre kön"}, requires: []}
+  - {id: g-aitiatiki, title: {sv: "Objektsformen: *ο καφές* blir *έναν καφέ*"}, requires: [g-arthra, g-rimata-o]}
+  - {id: g-thelo-na, title: {sv: "*Θέλω να …*: jag vill …"}, requires: [g-rimata-o]}
+lessons:
+  - {id: L001, kind: core,   arc: serifos, grammar: [], new_max: 8}                  # Ναι eller nä?
+  - {id: L002, kind: core,   arc: serifos, grammar: [g-eimai-sg], new_max: 8}        # Var är jag?
+  - {id: L003, kind: core,   arc: serifos, grammar: [g-den-erotiseis], new_max: 8}   # Γιατί; Γιατί!
+  - {id: E004, kind: filler, arc: olympos, grammar: [], new_max: 0}                  # Var är Zeus?
+  - {id: L005, kind: core,   arc: serifos, grammar: [g-rimata-o], new_max: 10}       # Τι κάνεις;
+  - {id: L006, kind: core,   arc: serifos, grammar: [g-arthra], new_max: 10}         # Den, den och det
+  - {id: E007, kind: filler, arc: olympos, grammar: [], new_max: 0}                  # Zeus är hungrig
+  - {id: L008, kind: core,   arc: serifos, grammar: [g-aitiatiki], new_max: 10}      # En kaffe, tack
+  - {id: L009, kind: core,   arc: serifos, grammar: [g-thelo-na], new_max: 10}       # Lever Alexander?
+  - {id: E010, kind: filler, arc: olympos, grammar: [], new_max: 0}                  # Zeus vill inte gå hem

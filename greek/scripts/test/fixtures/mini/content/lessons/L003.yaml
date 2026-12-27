@@ -1,0 +1,20 @@
+id: L003
+kind: core
+arc: serifos
+theme: {sv: "Den, den och det"}
+scene: {sv: "På däck."}
+grammar: [g-arthra]
+new_words: [w-o, w-gata, w-skylos, w-thalassa]
+dessert: d-3
+chapters:
+  - id: L003-c1
+    title: {sv: "Allt har ett kön"}
+    lines:
+      - {id: L003-c1-01, who: eleni, it: "Η γάτα είναι εδώ. Ο σκύλος;", sv: "Katten är här. Hunden?", cl: "katten är här hunden"}
+      - {id: L003-c1-02, who: alexandros, it: "Πού είναι η θάλασσα;", sv: "Var är havet?", cl: "var är havet"}
+      - {id: L003-c1-03, who: eleni, it: "Η θάλασσα είναι εδώ! Το πλοίο είναι εδώ!", sv: "Havet är här! Båten är här!", cl: "havet är här båten är här"}
+      - {id: L003-c1-04, who: alexandros, it: "Όχι, ο σκύλος! Η γάτα;", sv: "Nej, hunden! Katten?", cl: "nej hunden katten"}
+      - {id: L003-c1-05, who: eleni, it: "Η Ελένη είναι από Σέριφο. Ο Αλέξανδρος;", sv: "Eleni är från Serifos. Alexander?", cl: "Eleni är från Serifos Alexander"}
+exercises:
+  - {id: L003-e01, after: L003-c1, type: choice, et: 15, prompt: {sv: "Hunden"}, options: [{it: "ο σκύλος", correct: true}, {it: "η σκύλος"}], grammar: [g-arthra]}
+  - {id: L003-e02, after: L003-c1, type: translate, et: 30, sv: "Katten är här.", it: "Η γάτα είναι εδώ."}

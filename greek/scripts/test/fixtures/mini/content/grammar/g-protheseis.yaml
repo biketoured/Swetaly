@@ -1,0 +1,5 @@
+id: g-protheseis
+title: {sv: "Fyra små ord: *σε, από, για, με*"}
+covers: {prepositions: [σε, από, για, με]}
+blocks:
+  - {id: g-protheseis-rule, type: rule, sv: "*Από* är från, *για* är till."}

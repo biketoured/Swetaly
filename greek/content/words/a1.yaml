@@ -1,0 +1,61 @@
+# The dictionary. it = the Greek (the field name is the Italian app's); a noun has its article, and sv mirrors it.
+# forms = everything a story may use and a typed answer may be. An ID is never changed: the progress hangs on it.
+words:
+  # ---------- L001 ----------
+  - id: w-geia-sou
+    it: "γεια σου"
+    pos: phrase
+    forms: ["γεια σου", "γεια σας", "γεια"]
+    sv: "hej, hej då"
+    notes:
+      - id: n-geia-sou
+        title: {sv: "Hej och hälsa"}
+        sv: "Ett ord till som lurar en svensk: *γεια* låter som ja och betyder hej. Egentligen betyder det hälsa, så *γεια σου* är ungefär \"hälsa till dig\". Det passar både när man kommer och när man går. Till flera personer, eller till någon du vill vara artig mot, säger du *γεια σας*."
+  - id: w-kalimera
+    it: "καλημέρα"
+    pos: phrase
+    sv: "god morgon, god dag"
+    notes:
+      - id: n-kalimera
+        title: {sv: "God dag på morgonen"}
+        sv: "*Καλή* är god och *μέρα* är dag. Man säger det från att man vaknar till ungefär lunch."
+  - id: w-nai
+    it: "ναι"
+    pos: adverb
+    sv: "ja"
+    notes:
+      - id: n-nai-ochi
+        title: {sv: "*Ναι* är ja"}
+        sv: "*Ναι* låter som nä men betyder ja. *Όχι* låter som okej men betyder nej. Alexander fick alltså rätt svar av båda två. I de flesta språk i Europa är det nej som börjar på n: no, non, nein, nej. Därför sitter felet djupt, och det hjälper inte att veta om det. Det som hjälper är att svara *ναι* högt på vanliga frågor hemma, tills det slutar kännas som ett nej."
+  - id: w-ochi
+    it: "όχι"
+    pos: adverb
+    sv: "nej"
+  - id: w-me-lene
+    it: "με λένε"
+    pos: phrase
+    sv: "jag heter"
+    notes:
+      - id: n-me-lene
+        title: {sv: "Mig kallar de"}
+        sv: "*Με λένε* betyder ordagrant \"mig kallar de\". Vilka de är får man aldrig veta, det är folk i allmänhet. Frågan är byggd likadant: *πώς σε λένε;* är \"hur dig kallar de?\". *Με* är mig och *σε* är dig. *Λένε* är alltid likadant, så det är bara det lilla ordet du byter. Och frågetecknet ser ut som vårt semikolon."
+  - id: w-pos-se-lene
+    it: "πώς σε λένε;"
+    pos: phrase
+    sv: "vad heter du?"
+  - id: w-efcharisto
+    it: "ευχαριστώ"
+    pos: phrase
+    forms: ["ευχαριστώ", "σ' ευχαριστώ", "σε ευχαριστώ", "σας ευχαριστώ"]
+    sv: "tack"
+    notes:
+      - id: n-efcharisto
+        title: {sv: "Tack, som i kyrkan"}
+        sv: "Ordagrant \"jag tackar\". Eukaristin, som nattvarden också kallas, är samma ord: en tacksägelse."
+  - id: w-ploio
+    it: "το πλοίο"
+    pos: noun
+    gender: n
+    cases: {nom: [πλοίο, πλοία], acc: [πλοίο, πλοία], gen: [πλοίου, πλοίων]}
+    sv: "båten, fartyget"
+  - {id: w-gia, it: "για", pos: prep, sv: "till, för"}       # side word in L001

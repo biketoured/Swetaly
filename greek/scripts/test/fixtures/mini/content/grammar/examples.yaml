@@ -1,0 +1,15 @@
+drill_examples:
+  g-arthra:
+    - {it: "[Η] θάλασσα είναι εδώ.", sv: "Havet är här."}
+    - {it: "[Ο] σκύλος είναι από Σέριφο.", sv: "Hunden är från Serifos."}
+    - {it: "Πού είναι [η] Ελένη;", sv: "Var är Eleni?"}
+  g-aitiatiki:
+    - {it: "Θέλω [έναν καφέ].", sv: "Jag vill ha en kaffe."}
+    - {it: "[Ένας καφές];", sv: "En kaffe?"}
+    - {it: "Έχει [τη γάτα].", sv: "Hon har katten."}
+    - {it: "Πού είναι [ο φίλος];", sv: "Var är vännen?"}
+  g-protheseis:
+    - {it: "Είναι [από] Σέριφο.", sv: "Hon är från Serifos."}
+    - {it: "Το ταξί είναι [για] την Ελένη.", sv: "Taxin är till Eleni."}
+    - {it: "Θέλω έναν καφέ [με] την Ελένη.", sv: "Jag vill ha en kaffe med Eleni."}
+    - {it: "Είναι [σε] ταξί.", sv: "Hon är i en taxi."}

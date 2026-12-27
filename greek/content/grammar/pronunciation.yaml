@@ -1,0 +1,13 @@
+# Pronunciation notes (p-). Shown after a lesson's first chapter.
+pronunciation:
+  - id: p-g-ch
+    title: {sv: "Mjukt och hårt: *γ* och *χ*"}
+    sv: "*Γ* och *χ* låter på två sätt, beroende på vilket ljud som kommer efter. Svenskan gör likadant med k: mjukt i köra, hårt i kran."
+    table:
+      sv:
+        headers: ["", "Mjukt: före i-ljud och e-ljud", "Hårt: före allt annat"]
+        rows:
+          - ["Γ", "som j i ja: *γεια σου*", "som ett g där tungan inte når ända upp: *εγώ* (jag)"]
+          - ["Χ", "som ch i tyskans ich: *όχι*", "som ch i tyskans Bach: *ευχαριστώ*"]
+        caption: "Det är ljudet som räknas, inte bokstaven: *ι, η, υ, ει* och *οι* är alla i-ljud, *ε* och *αι* är e-ljud."
+    check: "Not checked by a Greek teacher."

@@ -1,0 +1,29 @@
+# Long memory: decisions and rules
+
+Current facts only. When one changes, rewrite the line.
+
+## The pilot (Edvard, 2026-12-26)
+- Seven lessons and three extras (E004, E007, E010). Only he uses the app; the Italian one is for friends and maybe later the public. The two may drift apart.
+- He knows a few phrases, but the course starts from zero words. He reads the alphabet fluently, so there is no alphabet lesson and no Latin-letter version. He types with the phone's Greek keyboard, so the app has no Greek keys of its own.
+- Lessons will be rewritten, so a lesson may depend on earlier ones only through its words and its grammar point.
+- More stories later, on the mainland and on islands. The ship's route follows the days he studies and has nothing to do with where the stories play out.
+- Look: sea and mountains. The pictures are drawings made for the app; his photos are only in the Italian one.
+
+## Stories
+- **Serifos** (`content/world/serifos.yaml`): Alexander, Eleni, her boat η Γοργόνα, her father barba-Nikos. **Olympos** (`olympos.yaml`): yiayia Sofia and the goat Δίας, for the extras.
+- **The thread that pays off in L009:** the mermaid who asks if King Alexander lives. L001 plants it: Eleni says his name on the radio, and it goes silent.
+- **Running gags:** ναι sounds like nä, όχι like okej; his name in three forms; he never reaches Santorini.
+- Named speakers are shown in Greek letters (Αλέξανδρος), unnamed ones in Swedish (Kvinnan). The Swedish narration says Alexander and Eleni.
+
+## Content rules
+- Up to L003: at most 8 new words, each at least 3 times in the story, 40–80 Greek words, at most 8 in a line. After that up to 10 new words. The numbers are in `scripts/checker-config.mjs` and come from the Italian course.
+- Narration in Swedish. Every line has `cl:` (word for word, hyphens where one Greek word needs several Swedish ones).
+- Notes are written for a Swede, in plain spoken Swedish, with something to remember. Nothing in them may read like AI.
+- An exercise asks only for what the story has shown. A wrong option never has the same text as a right option in the same lesson (the test that plays the lessons picks by text).
+- A dessert says in `source:` what was read, and what wasn't.
+- A form that fits two persons (*είναι*) is drilled without naming the person.
+
+## How the Greek is checked today
+- Accents and look-alike Latin letters: the checker, every time.
+- Spelling: against the Greek Hunspell dictionary (npm `dictionary-el`, 829,000 forms), in a temporary folder. It is GPL and 19 MB, so it isn't in the repo.
+- Whether a sentence sounds natural: nobody yet.

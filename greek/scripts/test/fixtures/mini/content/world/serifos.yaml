@@ -1,0 +1,7 @@
+arc: serifos
+emblem: boat
+characters:
+  - {id: alexandros, name: "Αλέξανδρος", gender: m, forms: [Αλέξανδρο, Αλέξανδρε]}
+  - {id: eleni, name: "Ελένη", gender: f}
+places:
+  - {id: serifos-island, name: "Σέριφος", gender: f, forms: [Σέριφο]}

@@ -1,0 +1,11 @@
+specials:
+  - {id: s-erotimatiko, title: {sv: "Frågetecknet ser ut som ett semikolon"}, sv: "*Πού είσαι;* är en fråga."}
+pronunciation:
+  - id: p-ch
+    title: {sv: "Två sorters *γ* och *χ*"}
+    sv: "Före i-ljud och e-ljud är de mjuka."
+    table:
+      sv:
+        caption: "Tumregel: mjukt före *ι* och *ε*"
+        headers: ["", "Mjukt", "Hårt"]
+        rows: [["Γ", "*γεια σου*", "*εγώ*"], ["Χ", "*όχι*", "*ευχαριστώ*"]]

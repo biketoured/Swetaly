@@ -1,0 +1,12 @@
+# The extras' story (mainland): the village below Olympus. Same rules as serifos.yaml.
+arc: olympos
+emblem: mountain
+status: planned
+title: {sv: "Getten som heter Zeus"}
+premise:
+  sv: "Yiayia Sofia bor i en by under Olympos med en get som heter Dias, alltså Zeus. Turister kommer för att hitta gudarna och hittar getten."
+characters:
+  - {id: sofia, name: "Σοφία", gender: f, forms: [Σοφίας], note: "Yiayia Sofia. Has an answer for everything."}
+  - {id: dias, name: "Δίας", gender: m, forms: [Δία], note: "The goat."}
+places:
+  - {id: olympos-mountain, name: "Όλυμπος", gender: m, forms: [Όλυμπο, Ολύμπου]}

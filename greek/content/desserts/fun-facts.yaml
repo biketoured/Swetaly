@@ -1,0 +1,9 @@
+# Desserts: one fact at the end of each lesson. status: draft until the primary source has been read.
+facts:
+  - id: d-ochi-dagen
+    lesson: L001
+    status: draft
+    source: "Wikipedia (en), 'Ohi Day', and in.gr, 'October 28: Greco-Italian War began in 1940' (2022-10-28), both read 2026-12-27; they agree on the time (shortly after 03:00), the place (Metaxas's home in Kifissia), the ultimatum and the French reply. The headline ΟΧΙ! in Ellinikon Mellon on 30 October 1940, that he seems never to have said the word no (P. Hager 2021, cited there) and the public holiday: Wikipedia only. Not read: a primary source (the ambassador's memoir, E. Grazzi, Il principio della fine)."
+    licenseStatus: own-text
+    title: {sv: "Helgdagen som heter Nej"}
+    sv: "Den 28 oktober är det *Όχι*-dagen i Grekland: en helgdag som heter Nej. Den handlar om en natt 1940. Strax efter tre kom Italiens ambassadör hem till Greklands ledare Ioannis Metaxas med ett ultimatum från Mussolini: släpp in våra trupper, eller så blir det krig. Metaxas svarade på franska, som var diplomaternas språk: Alors, c'est la guerre (då är det krig). Något *όχι* sa han troligen aldrig. Men två dagar senare stod *ΟΧΙ!* som rubrik på en förstasida i Aten, och det är så svaret har blivit ihågkommet. I dag firas det med flaggor och parader. Den gången var det ingen som hörde okej."

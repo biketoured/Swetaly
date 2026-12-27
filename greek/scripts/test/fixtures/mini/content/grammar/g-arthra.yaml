@@ -1,0 +1,6 @@
+id: g-arthra
+title: {sv: "Tre kön: *ο, η, το*"}
+covers: {articles: [ο, η, το]}
+blocks:
+  - {id: g-arthra-rule, type: rule, sv: "*Ο σκύλος*, *η γάτα*, *το πλοίο*."}
+  - {id: n-arthra-onoma, type: note, title: {sv: "Namn har också artikel"}, sv: "Man säger *η Ελένη*."}

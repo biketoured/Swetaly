@@ -1,0 +1,18 @@
+id: L006
+kind: core
+arc: serifos
+theme: {sv: "Till, från, med"}
+scene: {sv: "Taxin."}
+grammar: [g-protheseis]
+new_words: [w-se, w-me, w-gia, w-kai]
+dessert: d-6
+chapters:
+  - id: L006-c1
+    title: {sv: "I taxin"}
+    lines:
+      - {id: L006-c1-01, who: alexandros, it: "Είμαι σε ταξί με την Ελένη.", sv: "Jag är i en taxi med Eleni.", cl: "är i taxi med Eleni"}
+      - {id: L006-c1-02, who: eleni, it: "Το ταξί για Σέριφο; Όχι από εδώ!", sv: "Taxin till Serifos? Inte härifrån!", cl: "taxin till Serifos nej från här"}
+      - {id: L006-c1-03, who: alexandros, it: "Θέλω έναν καφέ με έναν φίλο.", sv: "Jag vill ha en kaffe med en vän.", cl: "vill-ha en kaffe med en vän"}
+      - {id: L006-c1-04, who: eleni, it: "Και εδώ και από εδώ. Σε ταξί;", sv: "Både här och härifrån. I en taxi?", cl: "och här och från här i taxi"}
+exercises:
+  - {id: L006-e01, after: L006-c1, type: gap, et: 20, it: "Είμαι ___ ταξί.", context: {sv: "Jag är i en taxi."}, options: [{it: "σε", correct: true}, {it: "από"}], grammar: [g-protheseis]}

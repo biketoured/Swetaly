@@ -1,0 +1,23 @@
+id: L005
+kind: core
+arc: serifos
+theme: {sv: "En kaffe, tack"}
+scene: {sv: "Kaféet."}
+grammar: [g-aitiatiki]
+new_words: [w-echo, w-thelo, w-enas, w-kafes, w-filos]
+dessert: d-5
+chapters:
+  - id: L005-c1
+    title: {sv: "Vid disken"}
+    lines:
+      - {id: L005-c1-01, who: alexandros, it: "Θέλω έναν καφέ. Έχεις;", sv: "Jag vill ha en kaffe. Har du?", cl: "vill-ha en kaffe har"}
+      - {id: L005-c1-02, who: eleni, it: "Ναι. Ο καφές είναι εδώ.", sv: "Ja. Kaffet är här.", cl: "ja kaffet är här"}
+      - {id: L005-c1-03, who: alexandros, it: "Έχω έναν φίλο. Θέλει τον καφέ.", sv: "Jag har en vän. Han vill ha kaffet.", cl: "har en vän vill-ha kaffet"}
+  - id: L005-c2
+    title: {sv: "Två kaffe"}
+    lines:
+      - {id: L005-c2-01, who: eleni, it: "Ένας φίλος; Πού είναι ο φίλος;", sv: "En vän? Var är vännen?", cl: "en vän var är vännen"}
+      - {id: L005-c2-02, who: alexandros, it: "Θέλει έναν σκύλο!", sv: "Han vill ha en hund!", cl: "vill-ha en hund"}
+exercises:
+  - {id: L005-e01, after: L005-c1, type: gap, et: 20, it: "Θέλω ___.", context: {sv: "Jag vill ha en kaffe."}, options: [{it: "έναν καφέ", correct: true}, {it: "ένας καφές"}], grammar: [g-aitiatiki]}
+  - {id: L005-e02, after: L005-c2, type: translate, et: 30, sv: "Jag har en vän.", it: "Έχω έναν φίλο."}
