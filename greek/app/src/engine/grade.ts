@@ -60,7 +60,8 @@ export function exerciseEvents(
     if (typed && out.grade !== 'ok' && out.result !== 'hint') {
       const w = content.words[wordId];
       const found = !!w && containsForm(out.given ?? '', w.forms);
-      rating = found ? (out.grade === 'almost' ? 2 : 3) : 1;
+      // two wrong letters ("typos"): every word is there, one or two of them misspelled, so none is Igen
+      rating = found ? (out.grade === 'almost' ? 2 : 3) : out.result === 'typos' ? 2 : 1;
     }
     if (hint && rating > 2) rating = 2;   // with a clue: Svårt at best (C6)
     // Picking among options (fair grading, C4 + E3, Edvard 2026-12-10/11): a right pick may be a guess, so it counts

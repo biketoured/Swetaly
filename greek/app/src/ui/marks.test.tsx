@@ -4,9 +4,15 @@ import { differing } from './marks';
 import { Feedback } from './answering';
 
 test('differing: the letters to circle in the right answer', () => {
-  expect(differing('Είμαι Σουηδς.', 'Είμαι Σουηδός.')).toEqual([11, 12]);   // the missing ό
-  expect(differing('θάλασα', 'θάλασσα')).toEqual([4, 6]);                    // a doubled letter: both σ
-  expect(differing('ειμαι', 'είμαι')).toEqual([1, 2]);                       // the accent
+  expect(differing('Είμαι Σουηδς.', 'Είμαι Σουηδός.')).toEqual([[11, 12]]);   // the missing ό
+  expect(differing('θάλασα', 'θάλασσα')).toEqual([[4, 6]]);                    // a doubled letter: both σ
+  expect(differing('ειμαι', 'είμαι')).toEqual([[1, 2]]);                       // the accent
+  expect(differing('κσλημετα', 'Καλημέρα!')).toEqual([[1, 2], [6, 7]]);       // two wrong letters, one circle each; the accent isn't circled as well
+  expect(differing('πως σε λενε', 'Πώς σε λένε;')).toEqual([[1, 2], [8, 9]]); // no letter wrong: both accents
+  expect(differing("πω'ς σε λένε", 'Πώς σε λένε;')).toEqual([[1, 2]]);
+  expect(differing('ευχαρισωτ', 'ευχαριστω')).toEqual([[7, 9]]);              // two letters swapped
+  expect(differing('γειασου', 'Γεια σου!')).toEqual([[3, 6]]);                // the missing space
+  expect(differing('καλξημέρα', 'Καλημέρα!')).toEqual([[2, 4]]);              // one letter too many, between λ and η
   expect(differing('είμαι σουηδός', 'Είμαι Σουηδός.')).toBeNull();           // only case and the full stop: nothing
   expect(differing('θέλω νερό', 'είμαι σουηδός')).toBeNull();                // too different: underline instead
   expect(differing('', 'γεια')).toBeNull();

@@ -29,20 +29,40 @@ test('"also accepted" and the item\'s own common errors come first', () => {
   expect([ce.result, ce.grade, ce.error?.feedback]).toEqual(['hard', 'almost', 'με = mig']);
 });
 
-test('accents: a missing or misplaced one is a forgiven slip, unless it makes another word', () => {
+test('accents: a missing one is always a forgiven slip, a misplaced one unless it makes another word', () => {
+  for (const [typed, it] of [['Πως σε λενε', 'Πώς σε λένε;'], ['Που ειναι;', 'Πού είναι;'], ['καφε η γαλα', 'Καφέ ή γάλα;'], ['αλλα', 'αλλά'], ['το τσαι', 'το τσάι'], ['Μαιου', 'Μαΐου']]) {
+    expect([typed, check(typed, it)]).toEqual([typed, { result: 'accent-mild', grade: 'ok' }]);
+  }
   expect(check('Ευχαριστω', 'Ευχαριστώ!')).toEqual({ result: 'accent-mild', grade: 'ok' });
   expect(check('Ευχάριστω', 'Ευχαριστώ!')).toEqual({ result: 'accent-mild', grade: 'ok' });
-  expect(check('Που είναι;', 'Πού είναι;')).toEqual({ result: 'accent-meaning', grade: 'almost' });
+  expect(check('Καφέ, πού είναι ζεστός', 'Καφέ, που είναι ζεστός')).toEqual({ result: 'accent-meaning', grade: 'almost' });
   expect(check('Πότε!', 'Ποτέ!')).toEqual({ result: 'accent-meaning', grade: 'almost' });
   expect(check('Ποτε;', 'Πότε;').result).toBe('accent-mild');          // no accent at all is only a missing accent
 });
 
-test('spelled by ear is "almost": η ι υ ει οι, ο ω, ε αι and double consonants', () => {
-  for (const [typed, it] of [['καλιμέρα', 'Καλημέρα!'], ['ίμε', 'Είμαι.'], ['ευχαριστό', 'Ευχαριστώ.'], ['θάλασα', 'θάλασσα'], ['κε', 'και'], ['το πλίο', 'το πλοίο']]) {
+test('an apostrophe typed as the accent counts as the accent, wherever it stands and however many (Edvard, 2026-12-28)', () => {
+  for (const [typed, it] of [["καλημε'ρα", 'Καλημέρα!'], ["καλημ'ερα", 'Καλημέρα!'], ["Πω'ς σε λε'νε", 'Πώς σε λένε;'], ["που' εισαι", 'Πού είσαι;'], ['σ ευχαριστω', "Σ' ευχαριστώ!"]]) {
+    expect([typed, check(typed, it)]).toEqual([typed, { result: 'accent-mild', grade: 'ok' }]);
+  }
+  expect(containsForm("Πω'ς σε λε'νε", ['λένε'])).toBe(true);
+});
+
+test('letters (Edvard, 2026-12-28): one wrong is right with a slip, two are "almost", three are wrong, over the whole answer', () => {
+  const all = (it: string, list: string[]) => list.map(typed => check(typed, it).result);
+  expect(all('Καλημέρα!', ['καλημετα', 'καλιμέρα', 'καληέρα', 'καλημέραα'])).toEqual(['typo', 'typo', 'typo', 'typo']);
+  expect(all('Καλημέρα!', ['κσλημετα', 'καλιμετα', 'καλμετα'])).toEqual(['typos', 'typos', 'typos']);
+  expect(all('Καλημέρα!', ['κσλιμετα', 'καλησπερα'])).toEqual(['wrong', 'typos']);
+  expect(all('Είμαι από τη Σουηδία.', ['ειμαι απο τη Σουηδοα', 'ειμια απο τη Σουηδοα', 'ειμια απι τη Σουηδοα', 'ειμαι Σουηδια'])).toEqual(['typo', 'typos', 'wrong', 'wrong']);
+  expect(gradeOf('typos')).toBe('almost');
+  expect(all('Γεια σου!', ['γειασου', 'γει α σου'])).toEqual(['typo', 'typo']);          // a space counts as a letter
+  expect(check('πεδί', 'παιδί').result).toBe('typo');                  // αι is one wrong letter
+});
+
+test('spelled by ear is never worse than "almost", also with many letters, in a short word or as another form', () => {
+  for (const [typed, it] of [['καλιμαίρα', 'Καλημέρα!'], ['ίμε', 'Είμαι.'], ['κε', 'και'], ['πόλη', 'πολύ'], ['ι θάλασα', 'η θάλασσα']]) {
     expect([typed, check(typed, it).result]).toEqual([typed, 'sound']);
   }
   expect(soundKey(norm('τσάι'))).not.toBe(soundKey(norm('τσε')));      // two sounds, not one
-  expect(check('τσε', 'τσάι').grade).toBe('wrong');
 });
 
 test('a one-key typo is forgiven; another form of the word, a missing -ς and a short word are not', () => {
@@ -52,13 +72,16 @@ test('a one-key typo is forgiven; another form of the word, a missing -ς and a 
   expect(check('Ο φίλο', 'Ο φίλος').result).toBe('wrong');
   expect(check('Σουηδό', 'Σουηδός').result).toBe('wrong');             // not a form it knows, but -ς is grammar
   expect(check('νακ', 'ναι').result).toBe('wrong');
+  expect(check('και', 'Ναι!').result).toBe('wrong');
+  expect(check('Σουιδό', 'Σουηδός').result).toBe('wrong');             // two letters, and one of them is the ending
+  expect(check('Έχει έναν φίκο.', 'Έχεις έναν φίλο;').result).toBe('wrong');
   expect(check('Είσαι εδώ.', 'Είναι εδώ.').result).toBe('wrong');
   expect(editDistance('ευχαριστω', 'ευχαρισωτ')).toBe(1);
 });
 
 test('every result has its grade', () => {
   expect(['exact', 'accepted-variant', 'accent-mild', 'typo'].map(gradeOf)).toEqual(['ok', 'ok', 'ok', 'ok']);
-  expect(['accent-meaning', 'sound', 'hard', 'hint'].map(gradeOf)).toEqual(['almost', 'almost', 'almost', 'almost']);
+  expect(['accent-meaning', 'sound', 'typos', 'hard', 'hint'].map(gradeOf)).toEqual(['almost', 'almost', 'almost', 'almost', 'almost']);
   expect(['empty', 'latin', 'wrong'].map(gradeOf)).toEqual(['empty', 'empty', 'wrong']);
 });
 

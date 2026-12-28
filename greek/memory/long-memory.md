@@ -9,6 +9,11 @@ Current facts only. When one changes, rewrite the line.
 - More stories later, on the mainland and on islands. The ship's route follows the days he studies and has nothing to do with where the stories play out.
 - Look: sea and mountains. The pictures are drawings made for the app; his photos are only in the Italian one.
 
+## Typed answers (Edvard, 2026-12-28)
+- Be very kind to accents (he calls them apostrophes): a missing one is always light green, also in πώς, πού and ή. Never red; yellow only when a written accent makes another word. An apostrophe typed as an accent counts as the accent.
+- Wrong letters over the whole answer: 1 = light green, 2 = yellow, 3 = red. Spelled by ear is never worse than yellow.
+- Another Greek word or form stays red (έχει for έχεις), and so does any wrong letter in a word of 2–3 letters. Known forms are those in the course, so this guard grows with the lessons. Code: `app/src/engine/answer.ts`. The Italian app's checker is separate and unchanged.
+
 ## The ship, the islands and the map (Edvard, 2026-12-27)
 - A hundred islands, also little-known ones. No animations. The design was left to Claude together with design agents.
 - Wind comes from a finished lesson (also a repeated one), an Uttal lesson, or ten answers in the three dojos together on one learning day (`dojoWind` in `app/src/engine/config.ts`). "Vet inte" and "Kan redan" count, undone answers don't.
@@ -18,7 +23,7 @@ Current facts only. When one changes, rewrite the line.
 - The numbers are measured from satellite data and differ a little from official ones, so the app says "ca".
 
 ## The web page
-- Public repo **biketoured/hellenized**, only the built app, served at https://biketoured.github.io/hellenized/. Edvard creates and pushes; Claude never does.
+- Public repo **biketoured/hellenized**, only the built app, served at https://biketoured.github.io/hellenized/. Claude pushes it only when Edvard asks: a normal `git -C C:/Ego/Hippolangus/greek/.web push` works (Git Credential Manager; with prompts switched off it fails). Afterwards compare the live files with the build; it takes about a minute.
 - `greek/.web` is a git folder of its own, not a branch of the private repo as the Italian site is, so a mistyped push can't publish the source. Its commits use GitHub's no-reply address.
 - It can't be a folder inside the Italian site: that app's offline worker answers every page load under its own address.
 - The two apps share the address biketoured.github.io, and with it the phone's storage. So every storage name in the Greek app must differ from the Italian one (`hippolangus-greek`, `hippo-greek-design-draft`).

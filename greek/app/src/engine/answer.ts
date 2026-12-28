@@ -2,21 +2,26 @@
 // Pure functions, no DOM.
 //
 // Order: empty / Latin letters → exact → "also accepted" → the item's common errors → accent-only difference
-// → right sound, wrong letter → one-keystroke typo → wrong.
+// → misspelled letters → wrong.
+//
+// Kind to accents and to spelling (Edvard, 2026-12-28):
+// - A missing accent is always right with a slip, also in πώς, πού and ή. Accents alone never make an answer wrong. An
+//   apostrophe typed as an accent (Πω'ς) counts as the accent.
+// - Letters, over the whole answer: one wrong is right with a slip, two are "almost", three or more are wrong. A word spelled
+//   by ear is never worse than "almost", however many letters differ. A missing or extra space counts as a letter.
+// - Still wrong: another Greek form (έχει / έχεις), a final -ς left out, and any wrong letter in a word under 4 letters.
 //
 // What is different from Italian:
 // - ς and σ are the same letter, and · is punctuation.
-// - Nearly every Greek word carries an accent, so a missing or misplaced one is a forgiven slip, unless it makes
-//   another word (πού / που, ποτέ / πότε): then "almost". Everything after that step ignores accents.
-// - Several letters share a sound (η ι υ ει οι, ο ω, ε αι, double consonants). A word spelled by ear is "almost".
+// - Nearly every Greek word carries an accent, so a missing or misplaced one is a forgiven slip, unless the learner writes
+//   an accent that makes another word (πού for που, ποτέ for πότε): then "almost". Everything after that step ignores accents.
+// - Several letters share a sound (η ι υ ει οι, ο ω, ε αι, double consonants).
 // - A final -ς is grammar (case, person), so a missing one is never a typo.
 // - Latin letters only = the wrong keyboard: nothing is graded, the learner is told to switch.
-// A typo is forgiven only inside ONE word, never in a word under 4 letters, and never when the typed word is
-// itself a known Greek form (έχει / έχεις): that is a form error, so it is "wrong".
 
 export type Result =
   | 'exact' | 'accepted-variant' | 'accent-mild' | 'typo'
-  | 'accent-meaning' | 'sound' | 'hard' | 'hint'
+  | 'accent-meaning' | 'sound' | 'typos' | 'hard' | 'hint'
   | 'wrong' | 'empty' | 'latin';
 export type Grade = 'ok' | 'almost' | 'wrong' | 'empty';
 
@@ -49,6 +54,8 @@ export function norm(s: string | null | undefined): string {
 export const isLatinOnly = (s: string): boolean => LATIN.test(s) && !GREEK.test(s);
 
 export const stripAccents = (s: string): string => s.normalize('NFD').replace(/\p{M}/gu, '').normalize('NFC');
+/** Without apostrophes: on a phone they are often typed as accents, and σ' / απ' are understood without them. */
+const unquote = (s: string): string => s.replace(/'/g, '').replace(/\s+/g, ' ').trim();
 const hasAccent = (s: string): boolean => stripAccents(s) !== s;
 const words = (s: string): string[] => (s ? s.split(' ') : []);
 
@@ -91,27 +98,54 @@ function diffWords(a: string, b: string): [string, string][] | null {
 function accentResult(input: string, target: string): Result | null {
   if (stripAccents(input) !== stripAccents(target)) return null;
   const diffs = diffWords(input, target) ?? [];
-  // a longer word with no accent at all is not another word, only a word without its accent
-  const meaning = diffs.some(([typed]) => { const bare = stripAccents(typed); return SHORT_PAIRS.has(bare) || (MOVED_PAIRS.has(bare) && hasAccent(typed)); });
+  // a word with no accent at all is not another word, only a word without its accent (Edvard, 2026-12-28)
+  const meaning = diffs.some(([typed]) => hasAccent(typed) && (SHORT_PAIRS.has(stripAccents(typed)) || MOVED_PAIRS.has(stripAccents(typed))));
   return meaning ? 'accent-meaning' : 'accent-mild';
 }
 
-/** Every Greek form of the dictionary, as checkTyped compares them (no accents, ς as σ). */
+/** Every Greek form of the dictionary, as the checker compares them (no accents, ς as σ). */
 export const formSet = (forms: string[]): Set<string> => new Set(forms.map(f => stripAccents(norm(f))));
 
-function typoResult(input: string, target: string, knownForms?: Set<string>): Result | null {
-  const diffs = diffWords(stripAccents(input), stripAccents(target));
-  if (!diffs || diffs.length !== 1) return null;
-  const [typed, wanted] = diffs[0];
-  if (wanted.length < 4) return null;
-  if (knownForms?.has(typed)) return null;
+/** αι ει οι ου as one letter each, so that "πεδί" for παιδί is one wrong letter, not two. */
+const pairsAsOne = (s: string): string => s.replace(/ου/g, 'U').replace(/αι/g, 'A').replace(/ει/g, 'E').replace(/οι/g, 'O');
+const sigmas = (s: string): number => s.split('σ').length;
+
+/** Wrong letters in one word (accents ignored), or null when it is not a misspelling but another word or form.
+ *  `almost`: spelled by ear, but as another form (φίλη / φίλοι) or in a short word (κε / και), so never quite right. */
+function wordMisses(typedWord: string, wantedWord: string, knownForms?: Set<string>): { n: number; byEar: boolean; almost: boolean } | null {
+  const typed = stripAccents(typedWord), wanted = stripAccents(wantedWord), n = editDistance(typed, wanted);
+  if (n === 0) return { n, byEar: true, almost: false };
+  const known = !!knownForms?.has(typed);
+  if (soundKey(typedWord) === soundKey(wantedWord)) {
+    return { n: Math.min(n, editDistance(pairsAsOne(typed), pairsAsOne(wanted))), byEar: true, almost: known || Math.min(typed.length, wanted.length) < 4 };
+  }
+  if (known || wanted.length < 4) return null;
   if (typed + 'σ' === wanted || wanted + 'σ' === typed) return null;
-  return editDistance(typed, wanted) === 1 ? 'typo' : null;
+  if (n > 1 && typed.endsWith('σ') !== wanted.endsWith('σ') && sigmas(typed) !== sigmas(wanted)) return null;   // the ending as well
+  return { n, byEar: false, almost: false };
+}
+
+function spellingResult(input: string, target: string, knownForms?: Set<string>): Result | null {
+  const a = words(input), b = words(target);
+  if (a.length !== b.length) {                       // only the spaces differ (γειασου)
+    const bare = (s: string) => stripAccents(s).replace(/ /g, ''), n = Math.abs(a.length - b.length);
+    if (bare(input) !== bare(target) || n > 2) return null;
+    const other = a.map(stripAccents).filter(w => !b.map(stripAccents).includes(w));
+    return n === 1 && !other.every(w => knownForms?.has(w)) ? 'typo' : 'typos';
+  }
+  let n = 0, byEar = true, almost = false;
+  for (let i = 0; i < a.length; i++) {
+    const m = wordMisses(a[i], b[i], knownForms);
+    if (!m) return null;
+    n += m.n; byEar &&= m.byEar; almost ||= m.almost;
+  }
+  if (n === 1 && !almost) return 'typo';
+  return byEar ? 'sound' : n <= 2 ? 'typos' : null;
 }
 
 export function gradeOf(result: string): Grade {
   if (['exact', 'accepted-variant', 'accent-mild', 'typo'].includes(result)) return 'ok';
-  if (['accent-meaning', 'sound', 'hard', 'hint'].includes(result)) return 'almost';
+  if (['accent-meaning', 'sound', 'typos', 'hard', 'hint'].includes(result)) return 'almost';
   if (result === 'empty' || result === 'latin') return 'empty';
   return 'wrong';
 }
@@ -127,15 +161,19 @@ export function checkTyped(input: string, item: CheckItem, knownForms?: Set<stri
   if (n === targets[0]) return { result: 'exact', grade: 'ok' };
   if (targets.slice(1).includes(n)) return { result: 'accepted-variant', grade: 'ok' };
   if (isLatinOnly(n) && GREEK.test(targets[0])) return { result: 'latin', grade: 'empty' };
-  const ce = (item.common_errors ?? []).find(c => norm(c.it) === n) ?? (item.common_errors ?? []).find(c => stripAccents(norm(c.it)) === stripAccents(n));
-  if (ce && !targets.some(t => stripAccents(t) === stripAccents(n))) {
+  const plain = (s: string) => stripAccents(unquote(s)), typed = unquote(n);
+  const ce = (item.common_errors ?? []).find(c => norm(c.it) === n) ?? (item.common_errors ?? []).find(c => plain(norm(c.it)) === plain(n));
+  if (ce && !targets.some(t => plain(t) === plain(n))) {
     const result = (ce.result ?? 'wrong') as Result;
     return { result, grade: gradeOf(result), error: ce };
   }
-  for (const t of targets) { const r = accentResult(n, t); if (r) return { result: r, grade: gradeOf(r) }; }
-  for (const t of targets) if (soundKey(n) === soundKey(t)) return { result: 'sound', grade: 'almost' };
-  for (const t of targets) { const r = typoResult(n, t, knownForms); if (r) return { result: r, grade: 'ok' }; }
-  return { result: 'wrong', grade: 'wrong' };
+  for (const t of targets) {
+    const result = accentResult(typed, unquote(t));
+    if (result) return { result, grade: gradeOf(result) };
+  }
+  const found = targets.map(t => spellingResult(typed, unquote(t), knownForms)).filter(r => r !== null);
+  const result = found.find(r => gradeOf(r) === 'ok') ?? found[0] ?? 'wrong';   // the kindest of the accepted answers
+  return { result, grade: gradeOf(result) };
 }
 
 /** An answer typed after a clue counts as Svårt at best (Edvard, 2026-12-11: C6). */
@@ -149,13 +187,13 @@ export const withHint = (r: CheckResult, hint: number): CheckResult =>
 export function containsForm(input: string, forms: string[]): boolean {
   // tokens with elision split off: "απ' το" → ["απ'", "το"]
   const toks = (s: string) => norm(s).replace(/'/g, "' ").split(/\s+/).filter(Boolean).map(soundKey);
-  const typed = toks(input);
-  return forms.some(f => {
+  // and once with the apostrophes away, for those typed as accents (λε'νε)
+  return [toks(input), toks(unquote(norm(input)))].some(typed => forms.some(f => {
     const ft = toks(f);
     if (ft.length === 0) return false;
     for (let i = 0; i + ft.length <= typed.length; i++) if (ft.every((t, j) => typed[i + j] === t)) return true;
     return false;
-  });
+  }));
 }
 
 // Swedish labels shown to the learner (moved to i18n with the screens).
@@ -166,6 +204,7 @@ export const LABELS: Record<Result, string> = {
   'accent-meaning': 'Nästan: accenten ändrar betydelsen.',
   'sound': 'Nästan: det låter rätt men stavas annorlunda.',
   'typo': 'Rätt, med ett litet stavfel.',
+  'typos': 'Nästan: ett par stavfel.',
   'hard': 'Nästan.',
   'hint': 'Rätt, med ledtråd.',
   'wrong': 'Inte riktigt.',

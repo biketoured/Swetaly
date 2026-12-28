@@ -2,7 +2,8 @@
 // teacher's pen, a check or a cross, an ink underline and a circle round the letters that matter are drawn once, in
 // about half a second. They replace the ring, the shake and the ✓ ✗ characters. Every path has pathLength 1, so one
 // CSS animation (style.css, "Hand-drawn marks") draws any of them from start to end; with "reduce motion" they fade in.
-import type { ReactNode } from 'react';
+import { Fragment, type ReactNode } from 'react';
+import { stripAccents } from '../engine/answer';
 
 export function Check({ late }: { late?: boolean }) {
   return <svg className={`hd hd-mark hd-check${late ? ' d1' : ''}`} viewBox="0 0 40 32" aria-hidden="true"><path pathLength={1} d="M5 17 C8 19 11 22 14 27 C19 17 26 9 36 4" /></svg>;
@@ -38,29 +39,43 @@ export function Circled({ children }: { children: ReactNode }) {
 const END = /[\s.,!?;:·¡¿…]+$/;
 
 /**
- * The letters of `correct` that the learner got wrong, as [start, end) in `correct`, for the circle: what is left
- * when the common start and end are taken away (case ignored, end punctuation ignored). A doubled letter is circled
- * whole (nona → no(nn)a). Null when there is nothing to circle, or when more than three letters differ (then the
- * whole answer is underlined instead).
+ * The letters of `correct` that the learner got wrong, as [start, end) pairs in `correct`, one circle each: the two texts are
+ * laid side by side with as few changes as possible (case, end punctuation and typed apostrophes ignored). Wrong letters are
+ * circled; accents only when every letter is right. A doubled letter is circled whole (θάλασα → θάλα(σσ)α), and an extra letter
+ * shows as a circle round its neighbours. Null when there is nothing to circle or too much of it (then the answer is underlined).
  */
-export function differing(given: string, correct: string): [number, number] | null {
-  const g = given.replace(END, '').toLowerCase(), c = correct.replace(END, '').toLowerCase();
+export function differing(given: string, correct: string): [number, number][] | null {
+  const plain = (s: string) => s.normalize('NFC').replace(END, '').toLowerCase().replace(/ς/g, 'σ');
+  const g = plain(given).replace(/['’‘`´΄]/g, ''), c = plain(correct);
   if (!g || g === c) return null;
-  let p = 0;
-  while (p < g.length && p < c.length && g[p] === c[p]) p++;
-  let s = 0;
-  while (s < g.length - p && s < c.length - p && g[g.length - 1 - s] === c[c.length - 1 - s]) s++;
-  let a = p, b = c.length - s;
-  if (b <= a || b - a > 3) return null;
-  if (b - a === 1 && c[a - 1] === c[a]) a--;          // the second n of nonna: circle both
-  else if (b - a === 1 && c[b] === c[a]) b++;
-  return [a, b];
+  const ACCENT = 0.01, change = (x: string, y: string) => (x === y ? 0 : stripAccents(x) === stripAccents(y) ? ACCENT : 1);
+  const d = Array.from({ length: g.length + 1 }, (_row, i) => Array.from({ length: c.length + 1 }, (_cell, j) => (i ? (j ? 0 : i) : j)));
+  for (let i = 1; i <= g.length; i++) for (let j = 1; j <= c.length; j++) {
+    d[i][j] = Math.min(d[i - 1][j - 1] + change(g[i - 1], c[j - 1]), d[i - 1][j] + 1, d[i][j - 1] + (/['’]/.test(c[j - 1]) ? ACCENT : 1));
+  }
+  const letters = new Set<number>(), accents = new Set<number>();
+  for (let i = g.length, j = c.length; i > 0 || j > 0;) {
+    const cost = i && j ? change(g[i - 1], c[j - 1]) : 2;
+    if (i && j && d[i][j] === d[i - 1][j - 1] + cost) { i--; j--; if (cost) (cost === 1 ? letters : accents).add(j); }
+    else if (j && d[i][j] !== d[i - 1]?.[j] + 1) { j--; if (c[j] === ' ') { letters.add(j - 1).add(j).add(j + 1); } else (/['’]/.test(c[j]) ? accents : letters).add(j); }
+    else { i--; if (j && c[j - 1] !== ' ') letters.add(j - 1); if (j < c.length && c[j] !== ' ' && c[j - 1] !== g[i]) letters.add(j); }
+  }
+  const spans: [number, number][] = [];
+  for (const k of [...(letters.size ? letters : accents)].sort((x, y) => x - y)) {
+    const last = spans.at(-1);
+    if (last && last[1] === k) last[1]++; else spans.push([k, k + 1]);
+  }
+  if (!spans.length || spans.length > 3 || spans.some(([a, b]) => b - a > 3)) return null;
+  if (spans.length === 1 && spans[0][1] - spans[0][0] === 1) {
+    const [a, b] = spans[0];
+    if (c[a - 1] === c[a]) spans[0][0]--; else if (c[b] === c[a]) spans[0][1]++;   // the second σ of θάλασσα: circle both
+  }
+  return spans;
 }
 
 /** The right answer with its hand-drawn mark: the differing letters circled (slips and "almost"), or underlined. */
 export function MarkedAnswer({ answer, given, circle }: { answer: string; given?: string; circle: boolean }) {
-  const span = circle && given ? differing(given, answer) : null;
-  if (!span) return <Under>{answer}</Under>;
-  const [a, b] = span;
-  return <>{answer.slice(0, a)}<Circled>{answer.slice(a, b)}</Circled>{answer.slice(b)}</>;
+  const spans = circle && given ? differing(given, answer) : null;
+  if (!spans) return <Under>{answer}</Under>;
+  return <>{spans.map(([a, b], i) => <Fragment key={a}>{answer.slice(i ? spans[i - 1][1] : 0, a)}<Circled>{answer.slice(a, b)}</Circled></Fragment>)}{answer.slice(spans.at(-1)![1])}</>;
 }

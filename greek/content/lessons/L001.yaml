@@ -104,7 +104,7 @@ exercises:
     type: translate
     et: 25
     sv: "Tack!"
-    hint: {sv: "Byt till det grekiska tangentbordet. På de flesta telefoner får du accenten genom att hålla in vokalen. Glömmer du den räknas svaret oftast ändå."}
+    hint: {sv: "Byt till det grekiska tangentbordet. På de flesta telefoner får du accenten genom att hålla in vokalen. Glömmer du den räknas svaret ändå."}
     it: "Ευχαριστώ!"
     accept: ["Σ' ευχαριστώ!", "Σε ευχαριστώ!", "Σας ευχαριστώ!", "Ευχαριστώ πολύ!"]
 

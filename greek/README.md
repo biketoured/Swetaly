@@ -35,7 +35,7 @@ The Italian app's formats (`../docs/content-model.md`, `../content/README.md`) a
 The checker also blocks a missing or wrong accent, and Greek words with a Latin letter in them (o and ο look alike).
 
 ## What is different from the Italian app
-- **Typed answers** (`app/src/engine/answer.ts`): a missing accent is forgiven unless it makes another word (πού / που). A word spelled by ear (η ι υ ει οι, ο ω, ε αι) is "almost". A missing final -ς is a form error. Latin letters are not graded: the app asks for the Greek keyboard.
+- **Typed answers** (`app/src/engine/answer.ts`): a missing accent is always right with a slip. Accents alone never make an answer wrong; they are "almost" only when the learner writes one that makes another word (πού for που). An apostrophe typed as an accent counts as the accent. One wrong letter in the whole answer is right with a slip, two are "almost", three or more are wrong; a word spelled by ear (η ι υ ει οι, ο ω, ε αι) is never worse than "almost". Still wrong: another Greek form, a missing final -ς, and any wrong letter in a word under 4 letters. Latin letters are not graded: the app asks for the Greek keyboard.
 - **The ship instead of the Pizzeria:** 100 islands on a fixed route (`content/islands.yaml`, rules in `app/src/engine/ship.ts`, screens in `app/src/ui/ship/`).
 - **A map of Greece** with the Italian map's three layers and one for the islands (`content/map/stories.json`, `app/src/ui/map/`). Where the drawings and the data come from: `tools/islands/README.md`.
 - **The lesson end counts words met and known**, not "the 1,000 commonest words", which would need a Greek word-frequency list.

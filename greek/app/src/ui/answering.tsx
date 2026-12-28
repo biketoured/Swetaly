@@ -163,7 +163,7 @@ export type FbGrade = 'ok' | 'almost' | 'wrong' | 'dont-know';
 
 /** Feedback after a checked answer: a text label as well as the colour (never colour alone). */
 // Colours (Edvard, 2026-12-10): dark green = exact; light green = right with a forgiven slip (typo, harmless
-// accent); yellow = "almost" (right sound but wrong letter, meaning-changing accent; Svårt); red = wrong.
+// accent); yellow = "almost" (two wrong letters, spelled by ear, meaning-changing accent; Svårt); red = wrong.
 // Marks (2026-12-20, marks.tsx): a hand-drawn check (right) or cross (wrong) by the label; the shown answer is
 // underlined, or the letters that differ from `given` are circled (slips and "almost").
 export function Feedback({ grade, result, label, answer, given, feedback, children, onNext, onOverride, onUndo, overridden }: {
